@@ -615,11 +615,41 @@ module.exports = async function checkWorkroom(browser, origin) {
     const before = Number(await count.textContent());
     const overviewPriority = dashboard.locator('.due-list .task-badge-priority').first();
     assert.equal(await overviewPriority.evaluate(badge => getComputedStyle(badge).color), 'rgb(255, 255, 255)');
-    await dashboard.getByRole('checkbox', { name: 'Tandai selesai: Tugas Ringkasan' }).click();
+    const overviewCheckbox = dashboard.getByRole('checkbox', { name: 'Tandai selesai: Tugas Ringkasan' });
+    const pixel = overviewCheckbox.locator('.task-pixel-checkbox');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const layout = await overviewCheckbox.evaluate(button => {
+      const face = button.querySelector('.task-pixel-checkbox');
+      const a = button.getBoundingClientRect();
+      const b = face.getBoundingClientRect();
+      const root = document.documentElement;
+      const original = root.getAttribute('data-workroom-theme');
+      const colors = ['graphite', 'midnight', 'blue', 'light'].map(theme => {
+        root.setAttribute('data-workroom-theme', theme);
+        return getComputedStyle(face).backgroundColor;
+      });
+      if (original === null) root.removeAttribute('data-workroom-theme');
+      else root.setAttribute('data-workroom-theme', original);
+      return {
+        centered: Math.abs((a.left + a.right) / 2 - (b.left + b.right) / 2) < .5 &&
+          Math.abs((a.top + a.bottom) / 2 - (b.top + b.bottom) / 2) < .5,
+        colors: new Set(colors).size,
+        width: a.width, height: a.height,
+      };
+    });
+    assert.deepEqual(layout, { centered: true, colors: 4, width: 44, height: 44 });
+    assert.equal(await pixel.evaluate(element => getComputedStyle(element).transitionDuration), '0s');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    assert.match(await pixel.evaluate(element => getComputedStyle(element, '::before').transform), /^matrix\(0,/);
+    await overviewCheckbox.press('Space');
     await dashboard.getByText('Tugas selesai.', { exact: true }).waitFor();
     assert.equal(Number(await count.textContent()), before - 1);
     const completedLabel = 'Buka kembali: Tugas Ringkasan';
     await dashboard.getByRole('checkbox', { name: completedLabel }).waitFor();
+    await page.waitForFunction(() => {
+      const completed = document.querySelector('.due-list [role="checkbox"][aria-checked="true"] .task-pixel-checkbox');
+      return completed && getComputedStyle(completed, '::before').transform === 'matrix(1, 0, 0, 1, 0, 0)';
+    });
     const completedTask = dashboard.getByRole('link', { name: 'Tugas Ringkasan', exact: true });
     assert.equal(await completedTask.evaluate(element => getComputedStyle(element).textDecorationLine), 'line-through');
     await page.getByLabel('Lainnya', { exact: true }).click();

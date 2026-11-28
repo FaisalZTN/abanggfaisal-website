@@ -38,10 +38,6 @@ function workroomIcon(name, classes = 'ui-icon') {
   return `<svg class="${classes}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/gentleface-icons.svg#${name}"/></svg>`;
 }
 
-function taskCheckboxIcons() {
-  return workroomIcon('square', 'ui-icon check-empty') + workroomIcon('checkbox', 'ui-icon check-marked');
-}
-
 function workroomDriveLink(item, content) {
   const title = escapeWorkroom(item.title);
   return `<a href="${escapeWorkroom(item.href)}" target="_blank" rel="noopener noreferrer" aria-label="${title} (dibuka di tab baru)">${content}</a>`;
@@ -410,7 +406,7 @@ function workroomTaskToggle(task, context) {
   return `<form method="post" action="${workroomPages.task.path}" data-task-toggle>
     ${Object.entries({ kind: 'task', id: task.id, expected: task.status, status: done ? 'reopen' : 'done', ...context })
       .map(([name, value]) => `<input type="hidden" name="${name}" value="${escapeWorkroom(value)}">`).join('')}
-    <button name="action" value="status" class="task-checkbox" role="checkbox" aria-checked="${done}" data-title="${title}" aria-label="${done ? 'Buka kembali' : 'Tandai selesai'}: ${title}">${taskCheckboxIcons()}</button>
+    <button name="action" value="status" class="task-checkbox" role="checkbox" aria-checked="${done}" data-title="${title}" aria-label="${done ? 'Buka kembali' : 'Tandai selesai'}: ${title}"><span class="task-pixel-checkbox" aria-hidden="true"></span></button>
   </form>`;
 }
 
