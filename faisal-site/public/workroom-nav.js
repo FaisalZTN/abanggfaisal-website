@@ -112,16 +112,39 @@
     }
   }
 
-  const status = document.createElement('p');
-  status.className = 'workroom-route-status';
-  status.setAttribute('role', 'status');
-  status.hidden = true;
-  sidebar.after(status);
+  const status = document.querySelector('.workroom-route-status');
+  const message = status.querySelector('[role="status"]');
+  const retry = status.querySelector('button');
+  let retryUrl;
+
+  function showStatus(state, text, url) {
+    retryUrl = url;
+    retry.hidden = !url;
+    status.dataset.state = state;
+    message.textContent = text;
+    status.hidden = false;
+  }
+
+  function showOffline(url) {
+    showStatus('offline', 'Koneksi terputus. Periksa internetmu.', url);
+  }
+
+  retry.addEventListener('click', () => {
+    if (retryUrl && canLeave()) void navigate(retryUrl, true);
+  });
+  window.addEventListener('offline', () => showOffline(retryUrl));
+  window.addEventListener('online', () => {
+    if (status.dataset.state !== 'offline') return;
+    if (retryUrl) showStatus('online', 'Koneksi tersambung kembali.', retryUrl);
+    else status.hidden = true;
+  });
+  if (!navigator.onLine) showOffline();
 
   function clearPending() {
     pending?.abort();
     pending = undefined;
     status.hidden = true;
+    retryUrl = undefined;
     panel.inert = false;
     panel.removeAttribute('aria-busy');
     markRoute(null, 'data-pending');
@@ -134,16 +157,31 @@
     markRoute(url.pathname, 'data-pending');
     panel.inert = true;
     panel.setAttribute('aria-busy', 'true');
+    function showFailure() {
+      clearPending();
+      if (!push) history.pushState(null, '', shownUrl);
+      if (navigator.onLine) showStatus('error', 'Halaman gagal dimuat.', url);
+      else showOffline(url);
+    }
     const timer = setTimeout(() => {
-      status.textContent = 'Memuat halaman…';
-      status.hidden = false;
+      if (navigator.onLine) showStatus('loading', 'Memuat halaman…');
     }, 150);
     try {
-      const response = await fetch(url, { signal: request.signal, cache: 'no-store' });
-      if (!response.ok || response.redirected || !response.headers.get('Content-Type')?.startsWith('text/html')) {
-        throw new Error('Workroom navigation failed');
+      if (!navigator.onLine) return showFailure();
+      let response, html;
+      try {
+        response = await fetch(url, { signal: request.signal, cache: 'no-store' });
+        if (request.signal.aborted) return;
+        if (response.status >= 500) return showFailure();
+        if (response.ok && !response.redirected && response.headers.get('Content-Type')?.startsWith('text/html')) {
+          html = await response.text();
+        }
+      } catch {
+        if (!request.signal.aborted) showFailure();
+        return;
       }
-      const next = new DOMParser().parseFromString(await response.text(), 'text/html');
+      if (!html) throw new Error('Workroom navigation failed');
+      const next = new DOMParser().parseFromString(html, 'text/html');
       const nextPanel = next.querySelector('main[data-workroom-panel]');
       const nextSidebar = next.querySelector('.workroom-nav');
       if (nextPanel?.dataset.workroomPanel !== routes.get(url.pathname) || !nextSidebar) {

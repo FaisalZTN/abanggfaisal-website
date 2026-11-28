@@ -47,6 +47,13 @@ function workroomDriveLink(item, content) {
   return `<a href="${escapeWorkroom(item.href)}" target="_blank" rel="noopener noreferrer" aria-label="${title} (dibuka di tab baru)">${content}</a>`;
 }
 
+function workroomPulse() {
+  const shape = 'M1 13h13l4-4 4 4h5l5-11 6 20 5-9h20';
+  return `<svg class="workroom-ekg" viewBox="0 0 64 24" aria-hidden="true" focusable="false">
+    <path d="${shape}"/><path class="workroom-ekg-trace" pathLength="100" d="${shape}"/>
+  </svg>`;
+}
+
 function workroomDocument(content, page) {
   const wordmark = '<a class="workroom-wordmark" href="/">Faysaruworks.</a>';
   const currentPage = page;
@@ -94,6 +101,9 @@ function workroomDocument(content, page) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="/workroom-theme.js"></script><title>${page && page !== 'home' ? workroomPages[page].title + ' · ' : ''}Workroom · Faysaruworks.</title><link rel="icon" type="image/svg+xml" href="/workroom-favicon.svg"><link rel="stylesheet" href="/workroom.css"></head>
     <body${page ? ' class="workroom-layout"' : ''}><a class="workroom-skip" href="#workroom-main">Lewati ke konten</a>${sidebar}
+    ${page ? `<div class="workroom-route-status workroom-status-signal" hidden>
+      ${workroomPulse()}<span role="status"></span><button type="button" hidden>Coba lagi</button>
+    </div>` : ''}
     ${['home', 'today', 'task'].includes(page) ? '<script type="application/workroom-module" data-src="/workroom-agenda-check.js"></script>' : ''}
     <header class="workroom-header">
       ${wordmark}
@@ -120,13 +130,15 @@ function streamWorkroomPage(page, render) {
   const body = new ReadableStream({
     async start(controller) {
       controller.enqueue(encoder.encode(before + `<div class="dashboard-content workroom-loading" role="status">
-        <p>Memuat ${workroomPages[page].title}…</p>
+        <p class="workroom-status-signal" data-state="loading">${workroomPulse()} Memuat ${workroomPages[page].title}…</p>
       </div>`));
       let content;
       try {
         content = await render();
       } catch {
-        content = '<div class="dashboard-content"><p role="alert">Halaman sedang tidak tersedia. <a href="">Muat ulang</a></p></div>';
+        content = `<div class="dashboard-content"><p class="workroom-status-signal" data-state="error" role="alert">
+          ${workroomPulse()} <span>Halaman sedang tidak tersedia. <a href="">Muat ulang</a></span>
+        </p></div>`;
       }
       controller.enqueue(encoder.encode(`<div class="workroom-loaded">${content}</div>` + after));
       controller.close();

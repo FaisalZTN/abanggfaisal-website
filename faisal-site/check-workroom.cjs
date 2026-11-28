@@ -141,6 +141,8 @@ module.exports = async function checkWorkroom(browser, origin) {
     await notesDestination.click();
     try {
       await page.getByText('Memuat halaman…', { exact: true }).waitFor();
+      const pulse = page.locator('.workroom-route-status .workroom-ekg-trace');
+      assert.equal(await pulse.evaluate(element => getComputedStyle(element).animationName), 'workroom-ekg-sweep');
       assert.equal(await reviewDestination.getAttribute('aria-current'), 'page');
       assert.equal(await notesDestination.getAttribute('aria-current'), null);
       assert.equal(await notesDestination.getAttribute('data-pending'), '');
@@ -1059,6 +1061,30 @@ module.exports = async function checkWorkroom(browser, origin) {
     await page.reload();
     await group.getByRole('link', { name: 'Proyek', exact: true }).waitFor();
     console.log('PASS Workroom dashboard, calendar, editors and Drive at all target widths');
+    const routeStatus = page.locator('.workroom-route-status');
+    const retryRoute = routeStatus.getByRole('button', { name: 'Coba lagi' });
+    await page.route(origin + '/workroom/review/', route => route.fulfill({ status: 503 }), { times: 1 });
+    await reviewDestination.click();
+    await routeStatus.getByText('Halaman gagal dimuat.').waitFor();
+    assert.ok(await page.locator('main[data-workroom-panel="project"]').isVisible());
+    assert.equal(await routeStatus.locator('.workroom-ekg-trace').evaluate(node => getComputedStyle(node).animationName), 'none');
+    await retryRoute.click();
+    await page.locator('main[data-workroom-panel="review"]').waitFor();
+    await routeStatus.waitFor({ state: 'hidden' });
+
+    await page.context().setOffline(true);
+    try {
+      await routeStatus.getByText('Koneksi terputus. Periksa internetmu.').waitFor();
+      await notesDestination.click();
+      await retryRoute.waitFor();
+      assert.ok(await page.locator('main[data-workroom-panel="review"]').isVisible());
+    } finally {
+      await page.context().setOffline(false);
+    }
+    await routeStatus.getByText('Koneksi tersambung kembali.').waitFor();
+    await retryRoute.click();
+    await page.locator('main[data-workroom-panel="note"]').waitFor();
+    await routeStatus.waitFor({ state: 'hidden' });
     assert.deepEqual(errors, []);
     console.log('Drive shortcuts: desktop and mobile placement, popup, shared edits, and authentication');
     console.log('Authenticated worker and Chromium: all Workroom panels, history, draft protection, mobile menu and persisted themes');
