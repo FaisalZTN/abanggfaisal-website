@@ -949,28 +949,29 @@ main:has(.notes-desk) { padding-top:1.5rem; }
  * MIT License, Copyright (c) xbeat_5120 (X Beat Ghost.611)
  */
 .task-pixel-checkbox {
-  position: relative;
-  display: block;
-  inline-size: 1.5em;
-  block-size: 1.5em;
-  font-size: 1rem;
+  display: grid;
+  place-items: center;
+  inline-size: 16px;
+  block-size: 16px;
   background: var(--accent);
   box-shadow:
-    0 0 0 .15em var(--paper),
-    0 0 0 .3em var(--ink),
-    0 0 0 .45em var(--paper);
+    0 0 0 1.5px var(--paper),
+    0 0 0 3px var(--ink),
+    0 0 0 4.5px var(--paper);
   image-rendering: pixelated;
   pointer-events: none;
 }
-.task-pixel-checkbox::before {
-  content: "";
-  position: absolute;
-  inset: 25%;
-  background: var(--paper);
-  box-shadow: 0 0 0 1px var(--paper);
+.task-pixel-checkmark {
+  inline-size: 16px;
+  block-size: 16px;
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 3;
+  stroke-linecap: square;
+  stroke-linejoin: round;
   transform: scale(0);
 }
-.task-checkbox[aria-checked="true"] .task-pixel-checkbox::before { transform: scale(1); }
+.task-checkbox[aria-checked="true"] .task-pixel-checkmark { transform: scale(1); }
 @media (hover: hover) {
   .task-checkbox:hover .task-pixel-checkbox { background: color-mix(in srgb, var(--accent) 80%, var(--paper)); }
 }
@@ -978,20 +979,17 @@ main:has(.notes-desk) { padding-top:1.5rem; }
 .task-checkbox:focus-visible { outline: 2px dashed var(--ink); outline-offset: 1px; }
 @media (prefers-reduced-motion: no-preference) {
   .task-pixel-checkbox { transition: background-color .1s steps(1), transform .1s steps(1); }
-  .task-pixel-checkbox::before { transition: transform .1s ease-out; }
-  .task-checkbox:active .task-pixel-checkbox { transform: translateY(.125em); }
+  .task-pixel-checkmark { transition: transform .1s ease-out; }
+  .task-checkbox:active .task-pixel-checkbox { transform: translateY(1px); }
 }
 @media (forced-colors: active) {
   .task-checkbox:is(:hover, :active) .task-pixel-checkbox,
   .task-pixel-checkbox {
     forced-color-adjust: none;
     background: Canvas;
-    box-shadow: 0 0 0 .15em ButtonText;
+    box-shadow: 0 0 0 1.5px ButtonText;
   }
-  .task-checkbox[aria-checked="true"] .task-pixel-checkbox::before {
-    background: ButtonText;
-    box-shadow: none;
-  }
+  .task-pixel-checkmark { stroke: ButtonText; }
 }
 .quick-check-feedback { color: var(--muted); }
 .quick-check-feedback:empty, .daily-task-meta:not(:has(small:not([hidden]))), [data-task-doing][hidden], [data-task-overdue][hidden] { display: none; }
