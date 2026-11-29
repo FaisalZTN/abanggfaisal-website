@@ -156,8 +156,9 @@ export function mount(panel, signal) {
   const editor = panel.querySelector('.workspace-editor form');
   const attachment = panel.querySelector('[data-task-attachment]');
   if (attachment) {
-    mountAttachment(attachment, 'task', attachment.dataset.taskAttachment, signal);
-    panel.querySelector('[data-task-proof-link]').hidden = false;
+    const proofLink = panel.querySelector('[data-task-proof-link]');
+    mountAttachment(attachment, 'task', attachment.dataset.taskAttachment, signal, proofLink.querySelector('[data-task-proof-count]'));
+    proofLink.hidden = false;
   }
   let guard;
   if (editor) {
