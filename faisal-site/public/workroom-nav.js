@@ -22,7 +22,6 @@
 
   const wide = matchMedia('(min-width: 960px)');
   const collapse = sidebar.querySelector('.workroom-nav-collapse');
-  const group = sidebar.querySelector('.workroom-nav-group');
   let preference;
   try { preference = localStorage.getItem('workroom-sidebar'); } catch {}
   const isCollapsed = () => preference === 'rail' || (preference !== 'expanded' && !wide.matches);
@@ -41,12 +40,6 @@
   }
   collapse.hidden = false;
   collapse.addEventListener('click', () => setCollapsed(!isCollapsed()));
-  group.querySelector('summary').addEventListener('click', event => {
-    if (!isCollapsed()) return;
-    event.preventDefault();
-    setCollapsed(false);
-    group.open = true;
-  });
   wide.addEventListener('change', updateSidebar);
   updateSidebar();
 })();
@@ -109,10 +102,7 @@
       }
     }
     more.toggleAttribute(marker, inMore);
-    if (attribute === 'aria-current') {
-      const group = sidebar.querySelector('.workroom-nav-group');
-      if (group.querySelector('[aria-current="page"]')) group.open = true;
-    }
+
   }
 
   const status = document.querySelector('.workroom-route-status');

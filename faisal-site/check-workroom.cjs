@@ -888,7 +888,7 @@ module.exports = async function checkWorkroom(browser, origin) {
     await page.evaluate(() => { window.testDocument = true; });
     await page.getByRole('navigation', { name: 'Kelola tugas' }).getByRole('link', { name: 'Proyek' }).click();
     await page.locator('main[data-workroom-panel="project"]').waitFor();
-    assert.equal(await page.locator('.workroom-nav-group a[aria-label="Proyek"]').getAttribute('aria-current'), 'page');
+    assert.equal(await page.locator('.workroom-nav-menu a[aria-label="Proyek"]').getAttribute('aria-current'), 'page');
     await page.locator('.project-card').getByText('1 dari 2 tugas selesai', { exact: true }).waitFor();
     await page.getByRole('link', { name: 'Baca jurnal' }).waitFor();
     await page.locator('.workroom-nav > a[aria-label="Pengaturan"]').click();
@@ -1090,28 +1090,17 @@ module.exports = async function checkWorkroom(browser, origin) {
     await page.setViewportSize({ width: 1280, height: 800 });
     assert.ok(await create.isHidden());
     await page.goto(overview);
-    const sidebarRowsAlign = await page.locator('.workroom-nav-group summary').evaluate(summary => {
-      const center = element => {
-        const box = element.getBoundingClientRect();
-        return box.top + box.height / 2;
-      };
-      return [...summary.children].every(child => Math.abs(center(child) - center(summary)) < 1);
-    });
-    assert.ok(sidebarRowsAlign, 'Workspace label, icon, and chevron should share one row');
     const collapse = page.getByRole('button', { name: 'Ciutkan sidebar' });
     await collapse.click();
     const nav = page.locator('.workroom-nav');
     assert.equal(await nav.evaluate(node => node.getBoundingClientRect().width), 64);
     await page.reload();
     await page.getByRole('button', { name: 'Bentangkan sidebar' }).waitFor();
-    const group = nav.locator('.workroom-nav-group');
-    await group.getByLabel('Ruang kerja').click();
-    await group.getByRole('link', { name: 'Proyek', exact: true }).click();
-    await page.locator('main[data-workroom-panel="project"]').waitFor();
-    assert.equal(await group.getByRole('link', { name: 'Proyek', exact: true }).getAttribute('aria-current'), 'page');
-    assert.equal(await nav.locator('[aria-current="page"]:visible').count(), 1);
-    await page.reload();
-    await group.getByRole('link', { name: 'Proyek', exact: true }).waitFor();
+    assert.equal(await nav.getByLabel('Ruang kerja', { exact: true }).count(), 0);
+    const gaps = await nav.locator(':scope > a:visible').evaluateAll(links => links.slice(1).map((link, index) =>
+      link.getBoundingClientRect().top - links[index].getBoundingClientRect().bottom));
+    assert.ok(gaps.length > 0 && gaps.every(gap => Math.abs(gap - gaps[0]) < 1), 'Sidebar links should be evenly spaced');
+    await page.goto(origin + '/workroom/projects/');
     console.log('PASS Workroom dashboard, calendar, editors and Drive at all target widths');
     const routeStatus = page.locator('.workroom-route-status');
     const retryRoute = routeStatus.getByRole('button', { name: 'Coba lagi' });

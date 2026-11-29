@@ -54,8 +54,7 @@ function workroomDocument(content, page) {
   const wordmark = '<a class="workroom-wordmark" href="/">Faysaruworks.</a>';
   const currentPage = page;
   const secondaryPages = ['goal', 'review', 'drive', 'settings'];
-  const childPages = ['project', 'privateNotes'];
-  const morePages = ['today', ...secondaryPages, ...childPages];
+  const morePages = ['today', ...secondaryPages, 'project', 'privateNotes'];
   const sidebarLink = ([key, { path, title, icon }], extra = false) => {
     const secondary = secondaryPages.includes(key);
     return `<a href="${key === 'home' ? workroomOverviewUrl : path}" aria-label="${title}"${currentPage === key ? ' aria-current="page"' : ''}${!extra && (secondary || key === 'today') ? ` class="workroom-nav-${secondary ? 'secondary' : 'mobile-secondary'}"` : ''}>
@@ -70,12 +69,6 @@ function workroomDocument(content, page) {
     </button>
     ${Object.entries(workroomPages).filter(([key]) => !['privateNotes', 'project'].includes(key)).map(entry =>
       (entry[0] === 'note' ? `<a class="workroom-nav-create" href="${workroomPages.note.path}?new=1" aria-label="Catatan baru" title="Catatan baru" data-nav-action>${workroomIcon('plus')}</a>` : '') + sidebarLink(entry)).join('')}
-    <details class="workroom-nav-group"${childPages.includes(currentPage) ? ' open' : ''}>
-      <summary aria-label="Ruang kerja">${workroomIcon('folder')}<span>Ruang kerja</span>${workroomIcon('chevron-right', 'ui-icon workroom-group-chevron')}</summary>
-      <div id="workroom-sidebar-group">
-        ${childPages.map(key => sidebarLink([key, workroomPages[key]], true)).join('')}
-      </div>
-    </details>
     <details class="workroom-nav-more"${morePages.includes(currentPage) ? ' data-active' : ''}>
       <summary aria-label="Lainnya">
         ${workroomIcon('more-horizontal')}
