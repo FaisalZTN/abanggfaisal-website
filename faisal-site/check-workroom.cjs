@@ -48,7 +48,7 @@ module.exports = async function checkWorkroom(browser, origin) {
     } }, WORKROOM_ACCESS_ISSUER:issuer, WORKROOM_ACCESS_AUD:'test',WORKROOM_OWNER_EMAIL:'test@example.com',
     WORKROOM_PRIVATE_NOTES_PASSWORD: 'local-test-password', WORKROOM_PRIVATE_NOTES_KEY: 'a'.repeat(64),
     WORKROOM_DB:{prepare:adapt,batch:async statements=>Promise.all(statements.map(statement => statement.all()))}};
-  const page = await browser.newPage();
+  const page = await browser.newPage({ serviceWorkers: 'block' });
   try {
     const commentsEnv = { ...env, COMMENTS_DB: env.WORKROOM_DB };
     const commentsUrl = origin + '/api/study-comments';
@@ -1138,6 +1138,37 @@ module.exports = async function checkWorkroom(browser, origin) {
     await page.locator('main[data-workroom-panel="note"]').waitFor();
     await routeStatus.waitFor({ state: 'hidden' });
     assert.deepEqual(errors, []);
+    const offlinePage = await browser.newPage({ viewport: { width: 400, height: 867 }, reducedMotion: 'reduce' });
+    try {
+      const offlineUrl = origin + '/workroom/tasks/?view=daily';
+      const initial = await worker.fetch(new Request(offlineUrl, { headers: attachmentHeaders }), env);
+      const initialHtml = await initial.text();
+      await offlinePage.route(offlineUrl, route => route.fulfill({
+        status: initial.status,
+        headers: Object.fromEntries(initial.headers),
+        body: initialHtml,
+      }), { times: 1 });
+      await offlinePage.goto(offlineUrl + '#workspace');
+      await offlinePage.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+      assert.equal(await offlinePage.evaluate(async () => (await navigator.serviceWorker.ready).scope), origin + '/workroom/');
+      await offlinePage.context().setOffline(true);
+      const fallback = await offlinePage.reload();
+      assert.equal(fallback.status(), 503);
+      await offlinePage.getByRole('heading', { name: 'Koneksi terputus' }).waitFor();
+      assert.equal(await offlinePage.locator('.ekg').getAttribute('aria-hidden'), 'true');
+      assert.equal(await offlinePage.locator('.trace').evaluate(node => getComputedStyle(node).animationName), 'none');
+      assert.doesNotMatch(await fallback.text(), /Tugas Ringkasan|workroom-nav/);
+      assert.deepEqual(await offlinePage.evaluate(() => caches.keys()), []);
+      await offlinePage.context().setOffline(false);
+      const retry = offlinePage.waitForNavigation();
+      await offlinePage.getByRole('link', { name: 'Coba lagi' }).click();
+      const online = await retry;
+      // The static preview has no protected Workroom handler for this network request.
+      assert.equal(online.status(), 404);
+      assert.equal(offlinePage.url(), offlineUrl + '#workspace');
+    } finally {
+      await offlinePage.close();
+    }
     console.log('Drive shortcuts: desktop and mobile placement, popup, shared edits, and authentication');
     console.log('Authenticated worker and Chromium: all Workroom panels, history, draft protection, mobile menu and persisted themes');
   } finally {
