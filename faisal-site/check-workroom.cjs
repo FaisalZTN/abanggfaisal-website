@@ -636,21 +636,21 @@ module.exports = async function checkWorkroom(browser, origin) {
         centered: Math.abs((a.left + a.right) / 2 - (b.left + b.right) / 2) < .5 &&
           Math.abs((a.top + a.bottom) / 2 - (b.top + b.bottom) / 2) < .5,
         colors: new Set(colors).size,
-        width: a.width, height: a.height,
+        width: a.width, height: a.height, faceSize: b.width,
       };
     });
-    assert.deepEqual(layout, { centered: true, colors: 4, width: 44, height: 44 });
+    assert.deepEqual(layout, { centered: true, colors: 4, width: 44, height: 44, faceSize: 16 });
     assert.equal(await pixel.evaluate(element => getComputedStyle(element).transitionDuration), '0s');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    assert.match(await pixel.evaluate(element => getComputedStyle(element, '::before').transform), /^matrix\(0,/);
+    assert.match(await pixel.locator('.task-pixel-checkmark').evaluate(element => getComputedStyle(element).transform), /^matrix\(0,/);
     await overviewCheckbox.press('Space');
     await dashboard.getByText('Tugas selesai.', { exact: true }).waitFor();
     assert.equal(Number(await count.textContent()), before - 1);
     const completedLabel = 'Buka kembali: Tugas Ringkasan';
     await dashboard.getByRole('checkbox', { name: completedLabel }).waitFor();
     await page.waitForFunction(() => {
-      const completed = document.querySelector('.due-list [role="checkbox"][aria-checked="true"] .task-pixel-checkbox');
-      return completed && getComputedStyle(completed, '::before').transform === 'matrix(1, 0, 0, 1, 0, 0)';
+      const completed = document.querySelector('.due-list [role="checkbox"][aria-checked="true"] .task-pixel-checkmark');
+      return completed && getComputedStyle(completed).transform === 'matrix(1, 0, 0, 1, 0, 0)';
     });
     const completedTask = dashboard.getByRole('link', { name: 'Tugas Ringkasan', exact: true });
     assert.equal(await completedTask.evaluate(element => getComputedStyle(element).textDecorationLine), 'line-through');

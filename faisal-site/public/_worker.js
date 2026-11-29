@@ -418,7 +418,7 @@ function workroomTaskToggle(task, context) {
   return `<form method="post" action="${workroomPages.task.path}" data-task-toggle>
     ${Object.entries({ kind: 'task', id: task.id, expected: task.status, status: done ? 'reopen' : 'done', ...context })
       .map(([name, value]) => `<input type="hidden" name="${name}" value="${escapeWorkroom(value)}">`).join('')}
-    <button name="action" value="status" class="task-checkbox" role="checkbox" aria-checked="${done}" data-title="${title}" aria-label="${done ? 'Buka kembali' : 'Tandai selesai'}: ${title}"><span class="task-pixel-checkbox" aria-hidden="true"></span></button>
+    <button name="action" value="status" class="task-checkbox" role="checkbox" aria-checked="${done}" data-title="${title}" aria-label="${done ? 'Buka kembali' : 'Tandai selesai'}: ${title}"><span class="task-pixel-checkbox" aria-hidden="true"><svg class="task-pixel-checkmark" viewBox="0 0 20 20" focusable="false"><path d="m2 10 5 5.5 11-11"/></svg></span></button>
   </form>`;
 }
 
