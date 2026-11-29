@@ -56,6 +56,9 @@
   const sidebar = document.querySelector('.workroom-nav');
   let panel = document.querySelector('main');
   if (!sidebar || !panel) return;
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/workroom/offline-worker.js').catch(() => {});
+  }
 
   const routes = new Map([
     ['/workroom/', 'home'],

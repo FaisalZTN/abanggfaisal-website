@@ -5,5 +5,5 @@
     "/workroom",
     "/workroom/*"
   ],
-  "exclude": []
+  "exclude": ["/workroom/offline-worker.js"]
 }
