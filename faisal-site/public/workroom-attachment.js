@@ -31,7 +31,7 @@ const uploadTime = new Intl.DateTimeFormat('id-ID', {
   dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Makassar',
 });
 
-export function mountAttachment(section, kind, id, signal) {
+export function mountAttachment(section, kind, id, signal, shortcutCount) {
   const endpoint = new URL(kind === 'task' ? '/workroom/tasks/' : '/workroom/notes/', location.origin);
   endpoint.searchParams.set('attachment', id);
   function fileUrl(id, action) {
@@ -80,10 +80,15 @@ export function mountAttachment(section, kind, id, signal) {
   const image = dialog.querySelector('img');
   let files = [];
   let busy = true;
+  let filesLoaded = false;
 
   function render(reveal = []) {
     count.hidden = false;
     count.textContent = files.length + ' dari ' + maxFiles + ' lampiran';
+    if (shortcutCount && filesLoaded) {
+      shortcutCount.textContent = count.textContent;
+      shortcutCount.hidden = false;
+    }
     zone.hidden = files.length >= maxFiles;
     list.hidden = !files.length;
     input.disabled = files.length >= maxFiles || busy;
@@ -104,12 +109,27 @@ export function mountAttachment(section, kind, id, signal) {
       action.setAttribute('aria-label', action.textContent);
       action.classList.add('workroom-file-action');
       action.innerHTML = fileIcon(file.media_type.startsWith('image/')) + '<span></span>';
-      action.lastElementChild.textContent = file.name;
+      const metadata = action.lastElementChild;
+      metadata.className = 'workroom-file-metadata';
+      const name = document.createElement('span');
+      name.className = 'workroom-file-name';
+      name.title = file.name;
+      const extension = /\.[a-z0-9]+$/i.exec(file.name);
+      const stem = document.createElement('span');
+      stem.className = 'workroom-file-stem';
+      stem.textContent = extension?.index ? file.name.slice(0, extension.index) : file.name;
+      name.append(stem);
+      if (extension?.index) {
+        const suffix = document.createElement('span');
+        suffix.textContent = extension[0];
+        name.append(suffix);
+      }
+      metadata.append(name);
       row.classList.toggle('workroom-file-added', reveal.includes(file));
       if (Number.isFinite(file.size)) {
         const size = document.createElement('small');
         size.textContent = formatSize(file.size);
-        action.lastElementChild.append(size);
+        metadata.append(size);
       }
       const timestamp = document.createElement('small');
       timestamp.dataset.attachmentUploaded = '';
@@ -120,7 +140,7 @@ export function mountAttachment(section, kind, id, signal) {
       confirmation.querySelector('summary').setAttribute('aria-label', 'Hapus ' + file.name);
       confirmation.querySelector('button').onclick = () => remove(file);
       row.append(action, confirmation);
-      action.lastElementChild.append(timestamp);
+      metadata.append(timestamp);
       return row;
     }));
   }
@@ -293,7 +313,7 @@ export function mountAttachment(section, kind, id, signal) {
     event.preventDefault();
     void addFiles([...event.dataTransfer.files]);
   }, { signal });
-  void request(endpoint).then(data => { files = data.files; }).catch(() => {
+  void request(endpoint).then(data => { files = data.files; filesLoaded = true; }).catch(() => {
     if (!signal.aborted) status.textContent = 'Lampiran belum bisa dimuat.';
   }).finally(() => {
     if (signal.aborted) return;

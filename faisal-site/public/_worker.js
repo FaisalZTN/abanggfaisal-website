@@ -191,9 +191,9 @@ function workroomForm(kind, entry, projects, standalone = false, defaultDue = ''
     <input type="hidden" name="kind" value="${kind}">
     <input type="hidden" name="id" value="${entry?.id ?? ''}">
     <label>Judul<input name="title" required maxlength="160" value="${e(entry?.title)}"></label>
-    ${taskEditor ? '<div class="task-editor-actions"><a href="#task-proof" data-task-proof-link hidden>Bukti tugas</a><p data-task-save-status role="status"></p></div>' : ''}
+    ${taskEditor ? '<div class="task-editor-actions"><a href="#task-proof" data-task-proof-link hidden>Bukti tugas <small data-task-proof-count hidden></small></a><p data-task-save-status role="status"></p></div>' : ''}
     ${taskEditor ? '<details class="task-detail-disclosure" open><summary>Detail</summary>' : ''}
-    <label${kind === 'task' ? ' data-task-detail-source' : ''}${richTask ? ' hidden' : ''}>${kind === 'note' ? 'Isi catatan (Markdown)' : 'Detail'}<textarea name="body" rows="${standalone ? 12 : 3}" maxlength="${richTask ? 100000 : 10000}"${blockBody ? ' disabled' : ''}>${e(blockBody ? noteBodyText(entry.body) : entry?.body)}</textarea></label>
+    <label${kind === 'task' ? ' data-task-detail-source' : ''}${richTask ? ' hidden' : ''}>${kind === 'note' ? 'Isi catatan (Markdown)' : 'Detail'}<textarea name="body" rows="${standalone && !taskEditor ? 12 : 3}" maxlength="${richTask ? 100000 : 10000}"${blockBody ? ' disabled' : ''}>${e(blockBody ? noteBodyText(entry.body) : entry?.body)}</textarea></label>
     ${blockBody ? `<p><a href="${workroomPages.note.path}?edit=${entry.id}">Edit isi di editor blok</a></p>` : ''}
     ${richTask ? `<noscript><p>Detail</p><p>${e(noteBodyText(entry.body))}</p></noscript>` : ''}
     ${kind === 'task' ? `<div class="task-detail-tools" hidden>
@@ -914,13 +914,13 @@ async function workroomToday(request, url, env, renderPage) {
     ${studySchedule}
     <div class="today-workspace-grid">
       <section class="collection today-focus"><h2>Fokus hari ini</h2>
-        ${items.some(Boolean) ? `<ol>${items.filter(Boolean).map(item => `<li>${e(item)}</li>`).join('')}</ol>` : '<p>Belum ada fokus.</p>'}
         <details><summary class="today-icon" aria-label="Edit fokus" title="Edit fokus">${workroomIcon('pencil')}</summary>
         <form method="post" action="${path}">
           <input type="hidden" name="action" value="focus"><input type="hidden" name="day" value="${today}">
           ${[1, 2, 3].map(number => `<label>Fokus ${number}<input name="focus-${number}" maxlength="160" value="${e(items[number - 1])}"></label>`).join('')}
           <button>Simpan fokus</button>
         </form></details>
+        ${items.some(Boolean) ? `<ol>${items.filter(Boolean).map(item => `<li>${e(item)}</li>`).join('')}</ol>` : '<p>Belum ada fokus.</p>'}
       </section>
       <section class="collection"><h2>Agenda hari ini</h2>
         <div data-workroom-deferred data-url="${deferred ? path + '?agenda=data' : ''}" data-retry="${path}?agenda=full">
