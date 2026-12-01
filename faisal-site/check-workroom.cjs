@@ -1146,8 +1146,8 @@ module.exports = async function checkWorkroom(browser, origin) {
           response.writeHead(initial.status, Object.fromEntries(initial.headers));
           return response.end(initialHtml);
         }
-        response.writeHead(404);
-        return response.end();
+        response.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+        return response.end('<!doctype html><title>Not found</title><h1>Not found</h1>');
       }
       try {
         const asset = await originalFetch(new URL(request.url, origin));
@@ -1174,9 +1174,10 @@ module.exports = async function checkWorkroom(browser, origin) {
       assert.doesNotMatch(await fallback.text(), /Tugas Ringkasan|workroom-nav/);
       assert.deepEqual(await offlinePage.evaluate(() => caches.keys()), []);
       network = 'online';
-      const retry = offlinePage.waitForNavigation();
-      await offlinePage.getByRole('link', { name: 'Coba lagi' }).click();
-      const online = await retry;
+      const [online] = await Promise.all([
+        offlinePage.waitForNavigation(),
+        offlinePage.getByRole('link', { name: 'Coba lagi' }).click(),
+      ]);
       // The static preview has no protected Workroom handler for this network request.
       assert.equal(online.status(), 404);
       assert.equal(offlinePage.url(), offlineUrl + '#workspace');
