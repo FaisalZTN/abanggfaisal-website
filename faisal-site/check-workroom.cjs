@@ -402,12 +402,25 @@ module.exports = async function checkWorkroom(browser, origin) {
     await dragImageControl(leftHandle, -Math.ceil((await imageFrame.boundingBox()).width / 3), 0);
     await page.waitForFunction(() => document.querySelector('#edit-body img[data-image-layout="right"]')?.naturalWidth === 80);
     await page.setViewportSize({ width: 1280, height: 720 });
-    const draftSaved = page.waitForResponse(response =>
-      response.request().method() === 'POST' && response.request().postData()?.includes('Draf tersimpan otomatis'));
-    await page.locator('#edit-title').fill('Draf tersimpan otomatis');
-    assert.equal((await draftSaved).status(), 200);
+    const draftTitle = 'Draf tersimpan otomatis';
+    const draftSaved = page.waitForResponse(response => {
+      const request = response.request();
+      return request.method() === 'POST' &&
+        new URL(request.url()).pathname === '/workroom/notes/' &&
+        request.postDataJSON()?.title === draftTitle;
+    });
+    await page.locator('#edit-title').fill(draftTitle);
+    const draftResponse = await draftSaved;
+    assert.equal(draftResponse.status(), 200);
+    const savedDraft = await draftResponse.json();
+    assert.equal(savedDraft.title, draftTitle);
     await page.getByText('Tersimpan otomatis.', { exact: true }).waitFor();
-    assert.equal(db.prepare("SELECT COUNT(*) AS total FROM workroom_entries WHERE title = ?").get('Draf tersimpan otomatis').total, 1);
+    const countDraft = db.prepare("SELECT COUNT(*) AS total FROM workroom_entries WHERE title = ? AND kind = 'note'");
+    const deadline = Date.now() + 5000;
+    while (countDraft.get(draftTitle).total === 0 && Date.now() < deadline) {
+      await new Promise(resolve => setTimeout(resolve, 50));
+    }
+    assert.equal(countDraft.get(draftTitle).total, 1, 'Autosave must persist the exact draft title');
     await page.locator('.workroom-nav > a[aria-label="Tugas"]').click();
     await page.waitForSelector('#workspace');
     assert.equal(await page.evaluate(()=>window.testDocument), true);
@@ -1108,11 +1121,19 @@ module.exports = async function checkWorkroom(browser, origin) {
     const gaps = await nav.locator(':scope > a:visible').evaluateAll(links => links.slice(1).map((link, index) =>
       link.getBoundingClientRect().top - links[index].getBoundingClientRect().bottom));
     assert.ok(gaps.length > 0 && gaps.every(gap => Math.abs(gap - gaps[0]) < 1), 'Sidebar links should be evenly spaced');
-    assert.ok(await brand.isVisible());
+    assert.ok(await brand.isHidden());
     assert.ok(await brandName.isHidden());
     const expand = page.getByRole('button', { name: 'Buka sidebar' });
-    const [logoBox, openBox] = await Promise.all([brand.boundingBox(), expand.boundingBox()]);
-    assert.ok(Math.abs(logoBox.x + logoBox.width / 2 - openBox.x - openBox.width / 2) < 1);
+    const railLogo = expand.locator('img');
+    const expandIcon = expand.locator('svg');
+    await page.mouse.move(400, 20);
+    assert.ok(await railLogo.isVisible());
+    assert.ok(await expandIcon.isHidden());
+    const expandBounds = await expand.boundingBox();
+    await expand.hover();
+    assert.ok(await railLogo.isHidden());
+    assert.ok(await expandIcon.isVisible());
+    assert.deepEqual(await expand.boundingBox(), expandBounds);
     await expand.click();
     await brandName.waitFor();
     assert.equal(await collapse.getAttribute('aria-expanded'), 'true');
