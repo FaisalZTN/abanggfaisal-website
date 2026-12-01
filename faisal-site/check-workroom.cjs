@@ -1036,7 +1036,7 @@ module.exports = async function checkWorkroom(browser, origin) {
     await page.getByText('Tambah pintasan', { exact: true }).click();
     await addForm.getByLabel('Nama pintasan').fill('PubMed');
     await addForm.getByLabel('URL tautan').fill('https://pubmed.ncbi.nlm.nih.gov/');
-    await addForm.getByLabel('Kategori', { exact: true }).selectOption(categoryId);
+    await addForm.locator('select[name=category]').selectOption(categoryId);
     await addForm.getByRole('button', { name: 'Simpan pintasan' }).click();
     await checkShortcut(newCategory.getByRole('link', { name: /PubMed/ }), 'PubMed', 'https://pubmed.ncbi.nlm.nih.gov/');
     await newCategory.getByLabel('Kelola kategori Referensi web').click();
