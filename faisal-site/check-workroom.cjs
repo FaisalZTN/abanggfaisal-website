@@ -1,3 +1,4 @@
+const { createServer } = require('node:http');
 const assert = require('node:assert/strict');
 const { DatabaseSync } = require('node:sqlite');
 module.exports = async function checkWorkroom(browser, origin) {
@@ -1090,16 +1091,22 @@ module.exports = async function checkWorkroom(browser, origin) {
     await page.setViewportSize({ width: 1280, height: 800 });
     assert.ok(await create.isHidden());
     await page.goto(overview);
-    const collapse = page.getByRole('button', { name: 'Ciutkan sidebar' });
+    const brand = page.locator('.workroom-nav-brand .workroom-wordmark img');
+    await brand.waitFor();
+    assert.match(await brand.getAttribute('src'), /workroom-favicon/);
+    const collapse = page.getByRole('button', { name: 'Tutup sidebar' });
     await collapse.click();
     const nav = page.locator('.workroom-nav');
     assert.equal(await nav.evaluate(node => node.getBoundingClientRect().width), 64);
     await page.reload();
-    await page.getByRole('button', { name: 'Bentangkan sidebar' }).waitFor();
+    await page.getByRole('button', { name: 'Buka sidebar' }).waitFor();
     assert.equal(await nav.getByLabel('Ruang kerja', { exact: true }).count(), 0);
     const gaps = await nav.locator(':scope > a:visible').evaluateAll(links => links.slice(1).map((link, index) =>
       link.getBoundingClientRect().top - links[index].getBoundingClientRect().bottom));
     assert.ok(gaps.length > 0 && gaps.every(gap => Math.abs(gap - gaps[0]) < 1), 'Sidebar links should be evenly spaced');
+    assert.ok(await brand.isVisible());
+    await page.getByRole('button', { name: 'Buka sidebar' }).click();
+    assert.equal(await collapse.getAttribute('aria-expanded'), 'true');
     await page.goto(origin + '/workroom/projects/');
     console.log('PASS Workroom dashboard, calendar, editors and Drive at all target widths');
     const routeStatus = page.locator('.workroom-route-status');
@@ -1127,20 +1134,38 @@ module.exports = async function checkWorkroom(browser, origin) {
     await page.locator('main[data-workroom-panel="note"]').waitFor();
     await routeStatus.waitFor({ state: 'hidden' });
     assert.deepEqual(errors, []);
+    // Drop the upstream connection so the service worker itself sees a network failure.
+    const offlinePath = '/workroom/tasks/?view=daily';
+    const initial = await worker.fetch(new Request(origin + offlinePath, { headers: attachmentHeaders }), env);
+    const initialHtml = await initial.text();
+    let network = 'initial';
+    const offlineServer = createServer(async (request, response) => {
+      if (request.url === offlinePath) {
+        if (network === 'offline') return response.destroy();
+        if (network === 'initial') {
+          response.writeHead(initial.status, Object.fromEntries(initial.headers));
+          return response.end(initialHtml);
+        }
+        response.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+        return response.end('<!doctype html><title>Not found</title><h1>Not found</h1>');
+      }
+      try {
+        const asset = await originalFetch(new URL(request.url, origin));
+        response.writeHead(asset.status, { 'Content-Type': asset.headers.get('Content-Type') ?? 'application/octet-stream' });
+        response.end(Buffer.from(await asset.arrayBuffer()));
+      } catch {
+        response.destroy();
+      }
+    });
+    await new Promise(resolve => offlineServer.listen(0, '127.0.0.1', resolve));
+    const offlineOrigin = 'http://127.0.0.1:' + offlineServer.address().port;
+    const offlineUrl = offlineOrigin + offlinePath;
     const offlinePage = await browser.newPage({ viewport: { width: 400, height: 867 }, reducedMotion: 'reduce' });
     try {
-      const offlineUrl = origin + '/workroom/tasks/?view=daily';
-      const initial = await worker.fetch(new Request(offlineUrl, { headers: attachmentHeaders }), env);
-      const initialHtml = await initial.text();
-      await offlinePage.route(offlineUrl, route => route.fulfill({
-        status: initial.status,
-        headers: Object.fromEntries(initial.headers),
-        body: initialHtml,
-      }), { times: 1 });
       await offlinePage.goto(offlineUrl + '#workspace');
       await offlinePage.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
-      assert.equal(await offlinePage.evaluate(async () => (await navigator.serviceWorker.ready).scope), origin + '/workroom/');
-      await offlinePage.context().setOffline(true);
+      assert.equal(await offlinePage.evaluate(async () => (await navigator.serviceWorker.ready).scope), offlineOrigin + '/workroom/');
+      network = 'offline';
       const fallback = await offlinePage.reload();
       assert.equal(fallback.status(), 503);
       await offlinePage.getByRole('heading', { name: 'Koneksi terputus' }).waitFor();
@@ -1148,15 +1173,17 @@ module.exports = async function checkWorkroom(browser, origin) {
       assert.equal(await offlinePage.locator('.trace').evaluate(node => getComputedStyle(node).animationName), 'none');
       assert.doesNotMatch(await fallback.text(), /Tugas Ringkasan|workroom-nav/);
       assert.deepEqual(await offlinePage.evaluate(() => caches.keys()), []);
-      await offlinePage.context().setOffline(false);
-      const retry = offlinePage.waitForNavigation();
-      await offlinePage.getByRole('link', { name: 'Coba lagi' }).click();
-      const online = await retry;
+      network = 'online';
+      const [online] = await Promise.all([
+        offlinePage.waitForNavigation(),
+        offlinePage.getByRole('link', { name: 'Coba lagi' }).click(),
+      ]);
       // The static preview has no protected Workroom handler for this network request.
       assert.equal(online.status(), 404);
       assert.equal(offlinePage.url(), offlineUrl + '#workspace');
     } finally {
       await offlinePage.close();
+      await new Promise(resolve => offlineServer.close(resolve));
     }
     console.log('Drive shortcuts: desktop and mobile placement, popup, shared edits, and authentication');
     console.log('Authenticated worker and Chromium: all Workroom panels, history, draft protection, mobile menu and persisted themes');
