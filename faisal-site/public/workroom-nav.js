@@ -55,7 +55,6 @@
 
   const routes = new Map([
     ['/workroom/', 'home'],
-    ['/workroom/today/', 'today'],
     ['/workroom/tasks/', 'task'],
     ['/workroom/projects/', 'project'],
     ['/workroom/goals/', 'goal'],

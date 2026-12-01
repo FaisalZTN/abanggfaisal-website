@@ -459,7 +459,7 @@ main:has(.notes-desk) { padding-top:1.5rem; }
 }
 .workroom-drive-toolbar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
   gap: .75rem;
   padding: clamp(.8rem, 2.5vw, 1.4rem);
@@ -538,6 +538,13 @@ main:has(.notes-desk) { padding-top:1.5rem; }
 .workroom-drive details[open] > form { padding: .75rem; }
 .workroom-drive :is(a, summary):is(:hover, :focus-visible) { background: var(--selected); }
 .workroom-drive :is(a, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.shortcut-category-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem; }
+.shortcut-category-heading h2 { overflow-wrap: anywhere; min-width: 0; }
+.shortcut-category-edit { min-width: 0; }
+.shortcut-category-edit[open] { flex-basis: 100%; }
+.shortcut-delete button { display: inline-flex; align-items: center; gap: .4rem; background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.shortcut-delete p { color: var(--muted); font-size: .8rem; margin: 0; }
+.workroom-drive-index a span { min-width: 0; overflow-wrap: anywhere; }
 .workroom-drive-group:target h2 { text-decoration: underline; text-underline-offset: .25em; }
 @media (prefers-reduced-motion: no-preference) {
   .workroom-drive :is(a, summary) { transition: background-color var(--workroom-motion-quick) ease-out, transform var(--workroom-motion-reveal) var(--workroom-motion-ease); }

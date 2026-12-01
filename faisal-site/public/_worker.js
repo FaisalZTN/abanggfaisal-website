@@ -17,7 +17,7 @@ const workroomPages = {
   project: { path: WORKROOM + 'projects/', title: 'Proyek', icon: 'folder' },
   goal: { path: WORKROOM + 'goals/', title: 'Goals', icon: 'target' },
   review: { path: WORKROOM + 'review/', title: 'Review', icon: 'book-open' },
-  drive: { path: WORKROOM + 'drive/', title: 'Pintasan Drive', icon: 'folder' },
+  drive: { path: WORKROOM + 'drive/', title: 'Pintasan', icon: 'folder' },
   settings: { path: WORKROOM + 'settings/', title: 'Pengaturan', icon: 'settings' },
 };
 const privateHeaders = {
@@ -55,10 +55,10 @@ function workroomDocument(content, page) {
   const wordmark = `<a class="workroom-wordmark" href="/" aria-label="AbanggFaisal · Website utama">${brandIcon}</a>`;
   const currentPage = page;
   const secondaryPages = ['goal', 'review', 'drive', 'settings'];
-  const morePages = ['today', ...secondaryPages, 'project', 'privateNotes'];
+  const morePages = [...secondaryPages, 'project', 'privateNotes'];
   const sidebarLink = ([key, { path, title, icon }], extra = false) => {
     const secondary = secondaryPages.includes(key);
-    return `<a href="${key === 'home' ? workroomOverviewUrl : path}" aria-label="${title}"${currentPage === key ? ' aria-current="page"' : ''}${!extra && (secondary || key === 'today') ? ` class="workroom-nav-${secondary ? 'secondary' : 'mobile-secondary'}"` : ''}>
+    return `<a href="${key === 'home' ? workroomOverviewUrl : path}" aria-label="${title}"${currentPage === key ? ' aria-current="page"' : ''}${!extra && secondary ? ' class="workroom-nav-secondary"' : ''}>
       ${workroomIcon(icon)}
       <span aria-hidden="true">${!extra && key === 'home' ? '<span class="workroom-nav-full">Ringkasan</span><span class="workroom-nav-short">Ringkas</span>' : title}</span>
     </a>`;
@@ -71,7 +71,7 @@ function workroomDocument(content, page) {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M9 5v14m7-9-2 2 2 2"/></svg>
     </button>
     </div>
-    ${Object.entries(workroomPages).filter(([key]) => !['privateNotes', 'project'].includes(key)).map(entry =>
+    ${Object.entries(workroomPages).filter(([key]) => !['today', 'privateNotes', 'project'].includes(key)).map(entry =>
       (entry[0] === 'note' ? `<a class="workroom-nav-create" href="${workroomPages.note.path}?new=1" aria-label="Catatan baru" title="Catatan baru" data-nav-action>${workroomIcon('plus')}</a>` : '') + sidebarLink(entry)).join('')}
     <details class="workroom-nav-more"${morePages.includes(currentPage) ? ' data-active' : ''}>
       <summary aria-label="Lainnya">
@@ -1044,86 +1044,147 @@ async function ensureWorkroomDriveShortcuts(db) {
       if (!await hasCategory()) throw error;
     }
   }
+  await db.batch([
+    db.prepare(`CREATE TABLE IF NOT EXISTS workroom_shortcut_categories (
+      id TEXT PRIMARY KEY, name TEXT NOT NULL COLLATE NOCASE, active INTEGER NOT NULL DEFAULT 1
+    )`),
+    db.prepare('CREATE UNIQUE INDEX IF NOT EXISTS workroom_shortcut_category_name ON workroom_shortcut_categories(name) WHERE active = 1'),
+    ...Object.entries(workroomDriveCategories).map(([id, name]) =>
+      db.prepare('INSERT OR IGNORE INTO workroom_shortcut_categories (id, name) VALUES (?, ?)').bind(id, name)),
+  ]);
 }
 
 async function readWorkroomDriveShortcuts(db) {
   await ensureWorkroomDriveShortcuts(db);
-  const { results } = await db.prepare('SELECT id, title, href, category FROM workroom_drive_shortcuts ORDER BY id').all();
-  return results;
+  const [links, groups] = await db.batch([
+    db.prepare('SELECT id, title, href, category FROM workroom_drive_shortcuts ORDER BY id'),
+    db.prepare('SELECT id, name FROM workroom_shortcut_categories WHERE active = 1 ORDER BY rowid'),
+  ]);
+  return { items: links.results, categories: groups.results };
 }
 
 async function saveWorkroomDriveShortcut(db, request, url, page) {
   await ensureWorkroomDriveShortcuts(db);
   const data = await request.formData();
-  const title = String(data.get('title') ?? '').trim();
-  const href = String(data.get('href') ?? '').trim();
-  const id = String(data.get('id') ?? '');
-  const category = String(data.get('category') ?? 'lainnya');
+  const get = key => String(data.get(key) ?? '').trim();
+  const action = url.searchParams.get('drive');
+  const id = get('id');
+  const category = get('category') || 'lainnya';
   const destination = page === 'drive' ? workroomPages.drive.path + '?' : workroomOverviewUrl + '&';
+  const redirect = status => workroomRedirect(url, destination + 'drive=' + status + '#pintasan-drive', 303);
+  const validId = /^[1-9][0-9]{0,14}$/.test(id);
+  if (action === 'delete') {
+    if (!validId) return redirect('invalid');
+    const result = await db.prepare('DELETE FROM workroom_drive_shortcuts WHERE id = ?').bind(Number(id)).run();
+    return redirect(result.meta.changes ? 'deleted' : 'invalid');
+  }
+  if (action === 'category-add' || action === 'category-rename') {
+    const name = get('name');
+    if (!name || name.length > 60 || (action === 'category-rename' && !get('category'))) return redirect('invalid');
+    const result = action === 'category-add'
+      ? await db.prepare('INSERT OR IGNORE INTO workroom_shortcut_categories (id, name) VALUES (?, ?)').bind('custom-' + crypto.randomUUID(), name).run()
+      : await db.prepare('UPDATE OR IGNORE workroom_shortcut_categories SET name = ? WHERE id = ? AND active = 1').bind(name, category).run();
+    return redirect(result.meta.changes ? 'category-saved' : 'category-invalid');
+  }
+  if (action === 'category-delete') {
+    if (!get('category') || category === 'lainnya') return redirect('invalid');
+    const active = await db.prepare('SELECT id FROM workroom_shortcut_categories WHERE id = ? AND active = 1').bind(category).first();
+    if (!active) return redirect('invalid');
+    await db.batch([
+      db.prepare('UPDATE workroom_drive_shortcuts SET category = ? WHERE category = ?').bind('lainnya', category),
+      db.prepare('UPDATE workroom_shortcut_categories SET active = 0 WHERE id = ?').bind(category),
+    ]);
+    return redirect('category-deleted');
+  }
+  const title = get('title');
+  const href = get('href');
   const link = URL.canParse(href) ? new URL(href) : null;
-  if (!Object.hasOwn(workroomDriveCategories, category) || !title || title.length > 100 ||
-      href.length > 2048 || link?.protocol !== 'https:' ||
-      !['drive.google.com', 'docs.google.com'].includes(link.hostname) ||
-      link.username || link.password || link.port || (id && !/^[1-9][0-9]{0,14}$/.test(id))) {
-    return workroomRedirect(url, destination + 'drive=invalid#pintasan-drive', 303);
+  if (action !== 'save' || !title || title.length > 100 || !href || href.length > 2048 ||
+      !link || !['http:', 'https:'].includes(link.protocol) || link.username || link.password || (id && !validId)) {
+    return redirect('invalid');
   }
-  if (id) {
-    await db.prepare('UPDATE workroom_drive_shortcuts SET title = ?, href = ?, category = ? WHERE id = ?')
-      .bind(title, link.href, category, Number(id)).run();
-  } else {
-    await db.prepare('INSERT INTO workroom_drive_shortcuts (title, href, category) VALUES (?, ?, ?)')
-      .bind(title, link.href, category).run();
-  }
-  return workroomRedirect(url, destination + 'drive=saved#pintasan-drive', 303);
+  const activeCategory = 'EXISTS (SELECT 1 FROM workroom_shortcut_categories WHERE id = ? AND active = 1)';
+  const result = id
+    ? await db.prepare(`UPDATE workroom_drive_shortcuts SET title = ?, href = ?, category = ? WHERE id = ? AND ${activeCategory}`)
+      .bind(title, link.href, category, Number(id), category).run()
+    : await db.prepare(`INSERT INTO workroom_drive_shortcuts (title, href, category) SELECT ?, ?, ? WHERE ${activeCategory}`)
+      .bind(title, link.href, category, category).run();
+  return redirect(result.meta.changes ? 'saved' : 'invalid');
 }
 
-function renderWorkroomDriveShortcuts(results, url, fullPage = false) {
+function renderWorkroomDriveShortcuts({ items: results, categories: groups }, url, fullPage = false) {
   const e = escapeWorkroom;
   const path = fullPage ? workroomPages.drive.path : WORKROOM;
   const form = (item = {}) => `<form method="post" action="${path}?drive=save">
     <input type="hidden" name="id" value="${e(item.id)}">
     <label>Nama pintasan<input name="title" required maxlength="100" value="${e(item.title)}"></label>
-    <label>Tautan Google Drive<input name="href" type="url" required maxlength="2048" value="${e(item.href)}"></label>
-    <label>Kategori<select name="category">${Object.entries(workroomDriveCategories).map(([key, label]) =>
-      `<option value="${key}"${key === (item.category ?? 'lainnya') ? ' selected' : ''}>${label}</option>`).join('')}</select></label>
+    <label>URL tautan<input name="href" type="url" required maxlength="2048" value="${e(item.href)}"></label>
+    <label>Kategori<select name="category">${groups.map(({id: key, name: label}) =>
+      `<option value="${e(key)}"${key === (item.category ?? 'lainnya') ? ' selected' : ''}>${e(label)}</option>`).join('')}</select></label>
     <button>Simpan pintasan</button>
   </form>`;
+  const remove = item => `<form class="shortcut-delete" method="post" action="${path}?drive=delete">
+    <input type="hidden" name="id" value="${e(item.id)}">
+    <button type="submit" aria-label="Hapus pintasan ${e(item.title)}">${workroomIcon('trash')} Hapus pintasan</button>
+  </form>`;
+  const categoryEdit = ({ key, label }) => `<details class="shortcut-category-edit">
+    <summary aria-label="Kelola kategori ${e(label)}">${workroomIcon('pencil')} Kelola kategori</summary>
+    <form method="post" action="${path}?drive=category-rename">
+      <input type="hidden" name="category" value="${e(key)}">
+      <label>Nama kategori<input name="name" maxlength="60" required value="${e(label)}"></label>
+      <button>Simpan kategori</button>
+    </form>
+    ${key === 'lainnya' ? '' : `<form class="shortcut-delete" method="post" action="${path}?drive=category-delete">
+      <input type="hidden" name="category" value="${e(key)}">
+      <p>Pintasan di kategori ini akan dipindahkan ke ${e(groups.find(group => group.id === 'lainnya')?.name ?? 'Lainnya')}.</p>
+      <button>Hapus kategori</button>
+    </form>`}
+  </details>`;
   const list = items => items.length ? '<ul>' + items.map(item => `<li>
     ${workroomDriveLink(item, `<strong>${e(item.title)}</strong>`)}
-    <details><summary aria-label="Edit pintasan ${e(item.title)}">Edit</summary>${form(item)}</details>
+    <details><summary aria-label="Edit pintasan ${e(item.title)}">Edit</summary>${form(item)}${remove(item)}</details>
   </li>`).join('') + '</ul>' : '<p>Belum ada pintasan.</p>';
   const status = url.searchParams.get('drive');
   const feedback = `${status === 'saved' ? '<p role="status">Pintasan tersimpan.</p>' : ''}
-    ${status === 'invalid' ? '<p role="alert">Periksa nama, kategori, dan tautan HTTPS Google Drive atau Google Docs.</p>' : ''}`;
+    ${status === 'invalid' ? '<p role="alert">Periksa nama, kategori, dan URL HTTP atau HTTPS.</p>' : ''}
+    ${status === 'deleted' ? '<p role="status">Pintasan dihapus.</p>' : ''}
+    ${status === 'category-saved' ? '<p role="status">Kategori tersimpan.</p>' : ''}
+    ${status === 'category-deleted' ? '<p role="status">Kategori dihapus. Pintasan dipindahkan.</p>' : ''}
+    ${status === 'category-invalid' ? '<p role="alert">Nama kategori sudah digunakan atau kategori tidak tersedia.</p>' : ''}`;
   const add = `<details><summary>Tambah pintasan</summary>${form()}</details>`;
   if (fullPage) {
-    const categories = Object.entries(workroomDriveCategories).map(([key, label]) =>
+    const categories = groups.map(({id: key, name: label}) =>
       ({ key, label, items: results.filter(item => item.category === key) }));
     return `<div class="dashboard-content workroom-drive" id="pintasan-drive">
       <div class="workroom-drive-toolbar">
         <div class="workroom-drive-title">
           <span>${workroomIcon('folder')}</span>
-          <h1>Pintasan Drive</h1>
+          <h1>Pintasan</h1>
         </div>
         <details class="workroom-drive-add">
           <summary>${workroomIcon('plus')} Tambah pintasan</summary>
           ${form()}
+        </details>
+        <details class="workroom-drive-add"><summary>${workroomIcon('plus')} Tambah kategori</summary>
+          <form method="post" action="${path}?drive=category-add">
+            <label>Nama kategori<input name="name" maxlength="60" required></label><button>Tambah kategori</button>
+          </form>
         </details>
         ${feedback}
       </div>
       <div class="workroom-drive-browser">
         <nav class="workroom-drive-index" aria-label="Kategori pintasan">
           ${categories.map(({ key, label, items }) => `<a href="#drive-${key}">
-            <span>${label}</span><small aria-label="${items.length} pintasan">${items.length}</small>
+            <span>${e(label)}</span><small aria-label="${items.length} pintasan">${items.length}</small>
           </a>`).join('')}
         </nav>
         <div class="workroom-drive-groups">
           ${categories.map(({ key, label, items }) =>
             `<section class="workroom-drive-group" id="drive-${key}" aria-labelledby="drive-label-${key}">
-              <h2 id="drive-label-${key}">${label}</h2>
+              <div class="shortcut-category-heading"><h2 id="drive-label-${key}">${e(label)}</h2>${categoryEdit({ key, label })}</div>
               ${items.length ? `<ul>${items.map(item => `<li>
-                ${workroomDriveLink(item, `${workroomIcon('folder')}<strong>${e(item.title)}</strong>${workroomIcon('external-link')}`)}
-                <details><summary aria-label="Edit pintasan ${e(item.title)}">${workroomIcon('pencil')}<span>Edit</span></summary>${form(item)}</details>
+                ${workroomDriveLink(item, `${workroomIcon('link')}<strong>${e(item.title)}</strong>${workroomIcon('external-link')}`)}
+                <details><summary aria-label="Edit pintasan ${e(item.title)}">${workroomIcon('pencil')}<span>Edit</span></summary>${form(item)}${remove(item)}</details>
               </li>`).join('')}</ul>` : '<p>Belum ada pintasan.</p>'}
             </section>`).join('')}
         </div>
@@ -1131,7 +1192,7 @@ function renderWorkroomDriveShortcuts(results, url, fullPage = false) {
     </div>`;
   }
   return `<section class="collection recent-notes" id="pintasan-drive">
-    <h2>Pintasan Drive</h2>
+    <h2>Pintasan</h2>
     ${feedback}
     ${list(results)}
     ${add}
@@ -1846,7 +1907,7 @@ async function handleWorkroom(request, env, url) {
 
   const db = env.WORKROOM_DB;
   const renderPage = workroomPage;
-  if ((page === 'home' || page === 'drive') && request.method === 'POST' && url.searchParams.get('drive') === 'save') {
+  if ((page === 'home' || page === 'drive') && request.method === 'POST' && ['save', 'delete', 'category-add', 'category-rename', 'category-delete'].includes(url.searchParams.get('drive'))) {
     return saveWorkroomDriveShortcut(db, request, url, page);
   }
   if (page === 'drive') {
@@ -1946,9 +2007,12 @@ async function handleWorkroom(request, env, url) {
   }
   await ensureEntries();
   if (page === 'home' && request.method === 'GET' && !url.search) {
-    return workroomRedirect(url, workroomPages.today.path);
+    return workroomRedirect(url, workroomOverviewUrl);
   }
-  if (page === 'today') return workroomToday(request, url, env, renderPage);
+  if (page === 'today') {
+    if (request.method === 'GET') return workroomRedirect(url, workroomOverviewUrl);
+    return workroomToday(request, url, env, renderPage);
+  }
   if (request.method === 'POST' || page === 'review') await ensureWorkroomActivity(db);
   if (page === 'review' && request.method === 'GET') return renderWorkroomReview(db, url, env, renderPage);
   if ((page === 'home' || page === 'note') && url.searchParams.has('notes-data')) {
@@ -1988,7 +2052,7 @@ async function handleWorkroom(request, env, url) {
         headers: { ...privateHeaders, 'Content-Type': 'application/json; charset=utf-8' },
       });
     }
-    if (get('return_to') === 'today') return workroomRedirect(url, workroomPages.today.path + (task ? '?saved' : '?status-conflict'), 303);
+    if (get('return_to') === 'today') return workroomRedirect(url, workroomOverviewUrl + (task ? '&saved' : '&status-conflict'), 303);
     if (get('return_to') === 'home') {
       const day = get('day');
       const query = new URLSearchParams({ view: 'overview', [task ? 'saved' : 'status-conflict']: '' });

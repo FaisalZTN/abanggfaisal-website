@@ -555,7 +555,7 @@ module.exports = async function checkWorkroom(browser, origin) {
     await page.waitForSelector('.workroom-review h1');
     assert.equal(await page.evaluate(()=>window.testDocument), true);
     for (const [label, panel] of [
-      ['Ringkasan', 'home'], ['Hari Ini', 'today'], ['Tugas', 'task'],
+      ['Ringkasan', 'home'], ['Tugas', 'task'],
       ['Goals', 'goal'], ['Pengaturan', 'settings'],
     ]) {
       await page.locator(`.workroom-nav > a[aria-label="${label}"]`).click();
@@ -668,10 +668,12 @@ module.exports = async function checkWorkroom(browser, origin) {
     });
     const completedTask = dashboard.getByRole('link', { name: 'Tugas Ringkasan', exact: true });
     assert.equal(await completedTask.evaluate(element => getComputedStyle(element).textDecorationLine), 'line-through');
-    await page.getByLabel('Lainnya', { exact: true }).click();
-    await page.locator('.workroom-nav-menu').getByRole('link', { name: 'Hari Ini', exact: true }).click();
-    const todayPanel = page.locator('.workroom-today');
-    await todayPanel.getByRole('checkbox', { name: completedLabel }).waitFor();
+    assert.equal(await page.locator('.workroom-nav a[aria-label="Hari Ini"]').count(), 0);
+    for (const path of ['/workroom/', '/workroom/today/']) {
+      const initial = await worker.fetch(new Request(origin + path, { headers: { 'Cf-Access-Jwt-Assertion': token } }), env);
+      assert.equal(initial.status, 302);
+      assert.equal(initial.headers.get('Location'), origin + '/workroom/?view=overview');
+    }
     await page.getByRole('link', { name: 'Tugas', exact: true }).first().click();
     const dailyTask = page.locator('.daily-task-card').filter({ hasText: 'Tugas Ringkasan' });
     const misalignment = await dailyTask.evaluate(card => {
@@ -959,11 +961,11 @@ module.exports = async function checkWorkroom(browser, origin) {
     assert.doesNotMatch(await unauthenticated.text(), /pintasan-drive/);
 
     await page.setViewportSize({ width: 1280, height: 900 });
-    const desktopDrive = page.locator('.workroom-nav > a[aria-label="Pintasan Drive"]');
+    const desktopDrive = page.locator('.workroom-nav > a[aria-label="Pintasan"]');
     assert.match(await desktopDrive.locator('use').getAttribute('href'), /#folder$/);
     await desktopDrive.click();
     await page.waitForURL(drivePageUrl);
-    await page.getByRole('heading', { name: 'Pintasan Drive', exact: true }).waitFor();
+    await page.getByRole('heading', { name: 'Pintasan', exact: true }).waitFor();
     assert.equal(await page.locator('main').evaluate(element => getComputedStyle(element).animationName), 'none');
     for (const name of ['Proyek', 'Akademik', 'TBM-Cs', 'Tugas Akhir', 'Lainnya']) {
       await page.getByRole('region', { name, exact: true }).waitFor();
@@ -975,11 +977,12 @@ module.exports = async function checkWorkroom(browser, origin) {
     await page.waitForURL(drivePageUrl + '#drive-tugas-akhir');
     await page.getByText('Tambah pintasan', { exact: true }).click();
     const add = page.locator('.workroom-drive-toolbar');
-    assert.equal(await add.locator('form').evaluate(form => getComputedStyle(form).animationName), 'none');
-    await add.getByLabel('Nama pintasan').fill('Folder Drive');
-    await add.getByLabel('Tautan Google Drive').fill(folderUrl + '&test=1');
-    await add.getByLabel('Kategori').selectOption('proyek');
-    await add.getByRole('button', { name: 'Simpan pintasan' }).click();
+    const addForm = add.locator('form[action$="drive=save"]');
+    assert.equal(await addForm.evaluate(form => getComputedStyle(form).animationName), 'none');
+    await addForm.getByLabel('Nama pintasan').fill('Folder Drive');
+    await addForm.getByLabel('URL tautan').fill(folderUrl + '&test=1');
+    await addForm.getByLabel('Kategori').selectOption('proyek');
+    await addForm.getByRole('button', { name: 'Simpan pintasan' }).click();
     await add.getByRole('status').filter({ hasText: 'Pintasan tersimpan.' }).waitFor();
 
     const checkShortcut = async (link, title, href) => {
@@ -1004,9 +1007,9 @@ module.exports = async function checkWorkroom(browser, origin) {
     const card = page.locator('#pintasan-drive');
     await checkShortcut(card.getByRole('link', { name: /Folder Drive/ }), 'Folder Drive', folderUrl + '&test=1');
     await card.getByLabel('Edit pintasan Folder Drive').click();
-    const edit = card.locator('details[open] form');
+    const edit = card.locator('details[open] form[action$="drive=save"]');
     await edit.getByLabel('Nama pintasan').fill('Folder Kerja');
-    await edit.getByLabel('Tautan Google Drive').fill(editedUrl);
+    await edit.getByLabel('URL tautan').fill(editedUrl);
     await edit.getByLabel('Kategori').selectOption('akademik');
     await edit.getByRole('button', { name: 'Simpan pintasan' }).click();
     await checkShortcut(card.getByRole('link', { name: /Folder Kerja/ }), 'Folder Kerja', editedUrl);
@@ -1015,14 +1018,56 @@ module.exports = async function checkWorkroom(browser, origin) {
     await page.setViewportSize({ width: 360, height: 800 });
     assert.equal(await desktopDrive.isVisible(), false);
     await page.getByLabel('Lainnya', { exact: true }).click();
-    await page.locator('.workroom-nav-menu').getByRole('link', { name: 'Pintasan Drive' }).click();
+    await page.locator('.workroom-nav-menu').getByRole('link', { name: 'Pintasan' }).click();
     await page.waitForURL(drivePageUrl);
     const academic = page.getByRole('region', { name: 'Akademik', exact: true });
     await checkShortcut(academic.getByRole('link', { name: /Folder Kerja/ }), 'Folder Kerja', editedUrl);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 360);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await academic.getByLabel('Edit pintasan Folder Kerja').click();
-    assert.equal(await academic.locator('form').evaluate(form => getComputedStyle(form).animationName), 'workroom-drive-reveal');
+    assert.equal(await academic.locator('form[action$="drive=save"]').evaluate(form => getComputedStyle(form).animationName), 'workroom-drive-reveal');
+    await page.getByText('Tambah kategori', { exact: true }).first().click();
+    const addCategory = page.locator('form[action$="drive=category-add"]');
+    await addCategory.getByLabel('Nama kategori').fill('Referensi web');
+    await addCategory.getByRole('button', { name: 'Tambah kategori' }).click();
+    const newCategory = page.getByRole('region', { name: 'Referensi web', exact: true });
+    await newCategory.waitFor();
+    const categoryId = db.prepare("SELECT id FROM workroom_shortcut_categories WHERE name = ? AND active = 1").get('Referensi web').id;
+    await page.getByText('Tambah pintasan', { exact: true }).click();
+    await addForm.getByLabel('Nama pintasan').fill('PubMed');
+    await addForm.getByLabel('URL tautan').fill('https://pubmed.ncbi.nlm.nih.gov/');
+    await addForm.locator('select[name=category]').selectOption(categoryId);
+    await addForm.getByRole('button', { name: 'Simpan pintasan' }).click();
+    await checkShortcut(newCategory.getByRole('link', { name: /PubMed/ }), 'PubMed', 'https://pubmed.ncbi.nlm.nih.gov/');
+    await newCategory.getByLabel('Kelola kategori Referensi web').click();
+    const rename = newCategory.locator('form[action$="drive=category-rename"]');
+    await rename.getByLabel('Nama kategori').fill('Penelitian');
+    await rename.getByRole('button', { name: 'Simpan kategori' }).click();
+    const renamed = page.getByRole('region', { name: 'Penelitian', exact: true });
+    await checkShortcut(renamed.getByRole('link', { name: /PubMed/ }), 'PubMed', 'https://pubmed.ncbi.nlm.nih.gov/');
+    await renamed.getByLabel('Kelola kategori Penelitian').click();
+    await renamed.getByRole('button', { name: 'Hapus kategori' }).click();
+    await checkShortcut(legacy.getByRole('link', { name: /PubMed/ }), 'PubMed', 'https://pubmed.ncbi.nlm.nih.gov/');
+    assert.equal(await renamed.count(), 0);
+    await legacy.getByLabel('Edit pintasan PubMed').click();
+    await legacy.getByRole('button', { name: 'Hapus pintasan PubMed' }).click();
+    await page.getByText('Pintasan dihapus.', { exact: true }).waitFor();
+    assert.equal(db.prepare("SELECT COUNT(*) AS total FROM workroom_drive_shortcuts WHERE title = ?").get('PubMed').total, 0);
+    assert.equal(db.prepare("SELECT COUNT(*) AS total FROM workroom_drive_shortcuts").get().total, 2);
+    const shortcutPost = (action, data) => worker.fetch(new Request(drivePageUrl + '?drive=' + action, {
+      method: 'POST', headers: { Origin: origin, 'Cf-Access-Jwt-Assertion': token },
+      body: new URLSearchParams(data),
+    }), env);
+    const invalidProtocol = await shortcutPost('save', { title: 'Invalid', href: 'ftp://example.test/', category: 'lainnya' });
+    assert.match(invalidProtocol.headers.get('Location'), /drive=invalid/);
+    const httpLink = await shortcutPost('save', { title: 'HTTP fixture', href: 'http://example.test/', category: 'proyek' });
+    assert.match(httpLink.headers.get('Location'), /drive=saved/);
+    await shortcutPost('category-delete', { category: 'proyek' });
+    const afterDelete = await worker.fetch(new Request(drivePageUrl, { headers: { 'Cf-Access-Jwt-Assertion': token } }), env);
+    assert.doesNotMatch(await afterDelete.text(), /id="drive-proyek"/);
+    const movedLink = db.prepare("SELECT id, category FROM workroom_drive_shortcuts WHERE title = ?").get('HTTP fixture');
+    assert.equal(movedLink.category, 'lainnya');
+    await shortcutPost('delete', { id: String(movedLink.id) });
     const deniedAfterSave = await worker.fetch(new Request(drivePageUrl), env);
     assert.equal(deniedAfterSave.status, 403);
     assert.doesNotMatch(await deniedAfterSave.text(), /another-folder|pintasan-drive/);
