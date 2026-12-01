@@ -67,6 +67,7 @@ function workroomDocument(content, page) {
     <div class="workroom-nav-brand">
     <a class="workroom-wordmark" href="/" aria-label="AbanggFaisal · Website utama">${brandIcon}<strong>AbanggFaisal</strong></a>
     <button class="workroom-nav-collapse" type="button" aria-label="Tutup sidebar" aria-expanded="true" aria-controls="workroom-sidebar" hidden>
+      ${brandIcon}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M9 5v14m7-9-2 2 2 2"/></svg>
     </button>
     </div>
