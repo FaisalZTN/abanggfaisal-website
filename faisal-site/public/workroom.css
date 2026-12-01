@@ -2194,7 +2194,16 @@ img[data-image-selected] { opacity: 0; }
   .workroom-nav .workroom-nav-brand .workroom-wordmark {
     display: grid; flex: none; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0;
   }
-  [data-sidebar-mode="rail"] .workroom-nav-brand { flex-direction: column-reverse; }
+  .workroom-nav-brand .workroom-wordmark img { margin-inline: auto; }
+  .workroom-nav-brand .workroom-wordmark strong { display: none; }
+  [data-sidebar-mode="expanded"] .workroom-nav-brand .workroom-wordmark {
+    width: auto; padding-inline: .65rem; justify-items: start;
+  }
+  [data-sidebar-mode="expanded"] .workroom-nav-brand .workroom-wordmark img { display: none; }
+  [data-sidebar-mode="expanded"] .workroom-nav-brand .workroom-wordmark strong {
+    display: block; font-size: 1.05rem; font-weight: 680; white-space: nowrap;
+  }
+  [data-sidebar-mode="rail"] .workroom-nav-brand { flex-direction: column-reverse; width: 100%; }
   .workroom-nav .workroom-nav-collapse {
     display: grid;
     place-items: center;
