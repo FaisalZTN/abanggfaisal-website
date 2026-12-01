@@ -28,7 +28,7 @@
   function updateSidebar() {
     const collapsed = isCollapsed();
     document.body.dataset.sidebarMode = collapsed ? 'rail' : 'expanded';
-    const label = collapsed ? 'Bentangkan sidebar' : 'Ciutkan sidebar';
+    const label = collapsed ? 'Buka sidebar' : 'Tutup sidebar';
     collapse.setAttribute('aria-label', label);
     collapse.setAttribute('title', label);
     collapse.setAttribute('aria-expanded', String(!collapsed));

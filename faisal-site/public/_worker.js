@@ -51,7 +51,7 @@ function workroomPulse() {
 }
 
 function workroomDocument(content, page) {
-  const wordmark = '<a class="workroom-wordmark" href="/">Faysaruworks.</a>';
+  const wordmark = '<a class="workroom-wordmark" href="/" aria-label="Faysaruworks · Website utama"><img src="/workroom-favicon.svg" alt="" width="32" height="32"></a>';
   const currentPage = page;
   const secondaryPages = ['goal', 'review', 'drive', 'settings'];
   const morePages = ['today', ...secondaryPages, 'project', 'privateNotes'];
@@ -63,10 +63,12 @@ function workroomDocument(content, page) {
     </a>`;
   };
   const sidebar = page ? `<nav id="workroom-sidebar" class="workroom-nav" aria-label="Navigasi Workroom">
+    <div class="workroom-nav-brand">
     ${wordmark}
-    <button class="workroom-nav-collapse" type="button" aria-label="Ciutkan sidebar" aria-expanded="true" aria-controls="workroom-sidebar" hidden>
-      ${workroomIcon('chevron-left')}
+    <button class="workroom-nav-collapse" type="button" aria-label="Tutup sidebar" aria-expanded="true" aria-controls="workroom-sidebar" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M9 5v14m7-9-2 2 2 2"/></svg>
     </button>
+    </div>
     ${Object.entries(workroomPages).filter(([key]) => !['privateNotes', 'project'].includes(key)).map(entry =>
       (entry[0] === 'note' ? `<a class="workroom-nav-create" href="${workroomPages.note.path}?new=1" aria-label="Catatan baru" title="Catatan baru" data-nav-action>${workroomIcon('plus')}</a>` : '') + sidebarLink(entry)).join('')}
     <details class="workroom-nav-more"${morePages.includes(currentPage) ? ' data-active' : ''}>

@@ -1090,16 +1090,22 @@ module.exports = async function checkWorkroom(browser, origin) {
     await page.setViewportSize({ width: 1280, height: 800 });
     assert.ok(await create.isHidden());
     await page.goto(overview);
-    const collapse = page.getByRole('button', { name: 'Ciutkan sidebar' });
+    const brand = page.locator('.workroom-nav-brand .workroom-wordmark img');
+    await brand.waitFor();
+    assert.match(await brand.getAttribute('src'), /workroom-favicon/);
+    const collapse = page.getByRole('button', { name: 'Tutup sidebar' });
     await collapse.click();
     const nav = page.locator('.workroom-nav');
     assert.equal(await nav.evaluate(node => node.getBoundingClientRect().width), 64);
     await page.reload();
-    await page.getByRole('button', { name: 'Bentangkan sidebar' }).waitFor();
+    await page.getByRole('button', { name: 'Buka sidebar' }).waitFor();
     assert.equal(await nav.getByLabel('Ruang kerja', { exact: true }).count(), 0);
     const gaps = await nav.locator(':scope > a:visible').evaluateAll(links => links.slice(1).map((link, index) =>
       link.getBoundingClientRect().top - links[index].getBoundingClientRect().bottom));
     assert.ok(gaps.length > 0 && gaps.every(gap => Math.abs(gap - gaps[0]) < 1), 'Sidebar links should be evenly spaced');
+    assert.ok(await brand.isVisible());
+    await page.getByRole('button', { name: 'Buka sidebar' }).click();
+    assert.equal(await collapse.getAttribute('aria-expanded'), 'true');
     await page.goto(origin + '/workroom/projects/');
     console.log('PASS Workroom dashboard, calendar, editors and Drive at all target widths');
     const routeStatus = page.locator('.workroom-route-status');
