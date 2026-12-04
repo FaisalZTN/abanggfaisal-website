@@ -222,10 +222,10 @@ const workroomDay = new Intl.DateTimeFormat('en-CA', { timeZone: workroomTimeZon
 const workroomTime = new Intl.DateTimeFormat('id-ID', { timeZone: workroomTimeZone, hour: '2-digit', minute: '2-digit' });
 const googleConfigured = env => Boolean(env.WORKROOM_GOOGLE_CLIENT_ID && env.WORKROOM_GOOGLE_CLIENT_SECRET);
 
-function googleRedirect(url, target, cookie) {
+function googleRedirect(url, target, cookie, cookieName = googleStateCookie) {
   const headers = new Headers(privateHeaders);
   headers.set('Location', new URL(target, url).href);
-  if (cookie) headers.set('Set-Cookie', googleStateCookie + '=' + cookie + '; Path=/; Secure; HttpOnly; SameSite=Lax');
+  if (cookie) headers.set('Set-Cookie', cookieName + '=' + cookie + '; Path=/; Secure; HttpOnly; SameSite=Lax');
   return new Response(null, { status: 303, headers });
 }
 
@@ -249,37 +249,171 @@ async function googleCalendarConnection(db) {
   return db.prepare('SELECT refresh_token FROM workroom_google_calendar WHERE id = 1').first();
 }
 
-async function connectGoogleCalendar(request, env, url) {
+async function connectWorkroomGoogle(request, env, url, drive = false) {
   if (!googleConfigured(env)) return googleRedirect(url, WORKROOM);
-  const redirectUri = url.origin + WORKROOM + 'google-calendar/';
-  if (url.searchParams.get('google') === 'connect') {
+  const redirectUri = url.origin + WORKROOM + (drive ? 'google-drive/' : 'google-calendar/');
+  const scope = drive ? googleDriveScope : googleScope;
+  const stateCookie = drive ? '__Host-workroom-drive-state' : googleStateCookie;
+  if (url.searchParams.get(drive ? 'drive-auth' : 'google') === 'connect') {
     const state = crypto.randomUUID();
     const authorize = new URL('https://accounts.google.com/o/oauth2/v2/auth');
     authorize.search = new URLSearchParams({
       client_id: env.WORKROOM_GOOGLE_CLIENT_ID, redirect_uri: redirectUri,
-      response_type: 'code', scope: googleScope, access_type: 'offline',
+      response_type: 'code', scope, access_type: 'offline',
       prompt: 'consent select_account', state,
     });
-    return googleRedirect(url, authorize.href, state + '; Max-Age=600');
+    return googleRedirect(url, authorize.href, state + '; Max-Age=600', stateCookie);
   }
 
   const state = request.headers.get('Cookie')?.split(';').map(value => value.trim())
-    .find(value => value.startsWith(googleStateCookie + '='))?.slice(googleStateCookie.length + 1);
+    .find(value => value.startsWith(stateCookie + '='))?.slice(stateCookie.length + 1);
   const code = url.searchParams.get('code');
-  const result = status => googleRedirect(url, WORKROOM + '?google=' + status + '#agenda', '; Max-Age=0');
+  const result = status => googleRedirect(url, drive ? driveBrowserLink({ 'drive-auth': status }) : WORKROOM + '?google=' + status + '#agenda', '; Max-Age=0', stateCookie);
   if (!state || state !== url.searchParams.get('state')) return result('error');
   if (!code) return result('error');
 
   try {
     const token = await googleToken(env, { grant_type: 'authorization_code', code, redirect_uri: redirectUri });
-    if (!token.refresh_token || !token.scope?.split(' ').includes(googleScope)) return result('error');
-    await googleCalendarConnection(env.WORKROOM_DB);
-    await env.WORKROOM_DB.prepare('INSERT INTO workroom_google_calendar (id, refresh_token) VALUES (1, ?) ON CONFLICT(id) DO UPDATE SET refresh_token = excluded.refresh_token').bind(token.refresh_token).run();
+    if (!token.refresh_token || !token.scope?.split(' ').includes(scope)) return result('error');
+    await (drive ? googleDriveConnection : googleCalendarConnection)(env.WORKROOM_DB);
+    const table = drive ? 'workroom_google_drive' : 'workroom_google_calendar';
+    await env.WORKROOM_DB.prepare(`INSERT INTO ${table} (id, refresh_token) VALUES (1, ?) ON CONFLICT(id) DO UPDATE SET refresh_token = excluded.refresh_token`).bind(token.refresh_token).run();
     return result('connected');
   } catch {
     return result('error');
   }
 }
+
+const googleDriveScope = 'https://www.googleapis.com/auth/drive.readonly';
+const drivePath = WORKROOM + 'drive/';
+const driveFolderType = 'application/vnd.google-apps.folder';
+
+async function googleDriveConnection(db) {
+  await db.prepare('CREATE TABLE IF NOT EXISTS workroom_google_drive (id INTEGER PRIMARY KEY CHECK (id = 1), refresh_token TEXT NOT NULL)').run();
+  return db.prepare('SELECT refresh_token FROM workroom_google_drive WHERE id = 1').first();
+}
+
+async function callGoogleDrive(token, path, params) {
+  const url = new URL('https://www.googleapis.com/drive/v3/' + path);
+  url.search = new URLSearchParams(params);
+  const response = await fetch(url, {
+    headers: { Authorization: 'Bearer ' + token }, signal: AbortSignal.timeout(10000),
+  });
+  if (!response.ok) throw new Error('Drive request failed');
+  return response;
+}
+
+function driveBrowserLink(params = {}) {
+  return drivePath + '?' + new URLSearchParams({ browser: '1', ...params });
+}
+
+async function workroomGoogleDrive(request, url, env) {
+  const e = escapeWorkroom;
+  const db = env.WORKROOM_DB;
+  const params = url.searchParams;
+  const disconnect = request.method === 'POST' && params.get('browser') === 'disconnect';
+  const fileRequest = params.has('file');
+  if (request.method !== 'GET' && !disconnect) return workroomPage('<h1>Metode tidak didukung</h1>', 405);
+  const section = html => workroomPage(`<div class="dashboard-content">
+    <h1>Drive Saya</h1><p><a href="${drivePath}">Kembali ke Pintasan</a></p>
+    <section class="collection drive-browser">${html}</section></div>`, 200, 'drive');
+  if (!googleConfigured(env)) return section('<p>Koneksi Google belum dikonfigurasi.</p>');
+  const connection = await googleDriveConnection(db);
+  if (disconnect) {
+    await db.prepare('DELETE FROM workroom_google_drive WHERE id = 1').run();
+    return workroomRedirect(url, driveBrowserLink(), 303);
+  }
+  if (!connection) return fileRequest ? new Response(null, { status: 403, headers: privateHeaders }) :
+    section(`${params.get('drive-auth') === 'error' ? '<p role="alert">Drive belum tersambung.</p>' : ''}
+      <p>Buka folder, cari file, dan unduh dari akun Google kamu.</p>
+      <a class="overview-text-action" href="${drivePath}?drive-auth=connect">Hubungkan Google Drive</a>`);
+
+  const idPattern = /^[A-Za-z0-9_-]{1,200}$/;
+  const folder = params.get('folder') || 'root';
+  const file = params.get('file');
+  const search = (params.get('q') || '').trim().slice(0, 160);
+  if (!idPattern.test(folder) || (fileRequest && !idPattern.test(file || ''))) {
+    return workroomPage('<h1>File atau folder tidak valid</h1>', 400, 'drive');
+  }
+  try {
+    const { access_token: token } = await googleToken(env, {
+      grant_type: 'refresh_token', refresh_token: connection.refresh_token,
+    });
+    if (fileRequest) {
+      const metadata = await (await callGoogleDrive(token, 'files/' + file, {
+        fields: 'id,name,mimeType,capabilities(canDownload)',
+      })).json();
+      if (!metadata.capabilities?.canDownload) return new Response(null, { status: 403, headers: privateHeaders });
+      const preview = params.has('preview');
+      if (preview && !/^image\/(?:jpe?g|png|gif|webp|avif)$/i.test(metadata.mimeType)) {
+        return new Response(null, { status: 415, headers: privateHeaders });
+      }
+      const googleTypes = {
+        'application/vnd.google-apps.document': ['application/pdf', '.pdf'],
+        'application/vnd.google-apps.spreadsheet': ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '.xlsx'],
+        'application/vnd.google-apps.presentation': ['application/vnd.openxmlformats-officedocument.presentationml.presentation', '.pptx'],
+      };
+      const format = googleTypes[metadata.mimeType];
+      if (!format && metadata.mimeType.startsWith('application/vnd.google-apps.')) {
+        return new Response(null, { status: 415, headers: privateHeaders });
+      }
+      const content = format
+        ? await callGoogleDrive(token, 'files/' + file + '/export', { mimeType: format[0] })
+        : await callGoogleDrive(token, 'files/' + file, { alt: 'media' });
+      const safeName = encodeURIComponent(metadata.name + (format?.[1] ?? '')).replace(/'/g, '%27');
+      return new Response(content.body, { headers: {
+        ...privateHeaders,
+        'Content-Type': preview ? metadata.mimeType : format?.[0] ?? 'application/octet-stream',
+        'Content-Disposition': (preview ? 'inline' : 'attachment') + "; filename*=UTF-8''" + safeName,
+      } });
+    }
+    const quote = value => value.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    const query = ['trashed = false'];
+    if (search) query.push("name contains '" + quote(search) + "'");
+    else if (params.has('shared')) query.push('sharedWithMe = true');
+    else query.push("'" + folder + "' in parents");
+    const next = params.get('next');
+    const [listing, parent] = await Promise.all([
+      callGoogleDrive(token, 'files', {
+        q: query.join(' and '), pageSize: '40', orderBy: 'folder,name_natural',
+        fields: 'nextPageToken,files(id,name,mimeType,capabilities(canDownload))',
+        ...(next ? { pageToken: next } : {}),
+      }).then(response => response.json()),
+      folder === 'root' ? null : callGoogleDrive(token, 'files/' + folder, { fields: 'name,parents' }).then(response => response.json()),
+    ]);
+    const files = (listing.files || []).filter(item => idPattern.test(item.id));
+    return section(`
+      <nav class="review-controls" aria-label="Lokasi Drive">
+        <a href="${driveBrowserLink()}">Drive Saya</a>
+        <a href="${e(driveBrowserLink({ shared: '1' }))}">Dibagikan kepada saya</a>
+        ${parent ? `<a href="${e(driveBrowserLink({ folder: parent.parents?.[0] || 'root' }))}">Folder induk</a>` : ''}
+      </nav>
+      <form method="get" action="${drivePath}" class="planner-form">
+        <input type="hidden" name="browser" value="1">
+        <label>Cari nama file di Drive<input type="search" name="q" maxlength="160" value="${e(search)}"></label>
+        <button>Cari</button>
+      </form>
+      <h2>${search ? 'Hasil pencarian' : parent ? e(parent.name) : params.has('shared') ? 'Dibagikan kepada saya' : 'File dan folder'}</h2>
+      ${files.length ? `<ul class="planner-block-list">${files.map(item => {
+        const folder = item.mimeType === driveFolderType;
+        const download = driveBrowserLink({ file: item.id });
+        const preview = /^image\/(?:jpe?g|png|gif|webp|avif)$/i.test(item.mimeType);
+        return `<li><div>${folder ? `<a href="${e(driveBrowserLink({ folder: item.id }))}">${e(item.name)}</a>` : `<strong>${e(item.name)}</strong>`}</div>
+          ${!folder && item.capabilities?.canDownload ? `<div>${preview ? `<a href="${e(driveBrowserLink({ file: item.id, preview: '1' }))}" target="_blank" rel="noopener">Lihat foto</a>` : ''}
+          <a href="${e(download)}" download aria-label="Unduh ${e(item.name)}">Unduh</a></div>` : ''}</li>`;
+      }).join('')}</ul>` : '<p>Belum ada file di tampilan ini.</p>'}
+      ${listing.nextPageToken ? `<a class="overview-text-action" href="${e(driveBrowserLink({
+        folder, ...(search ? { q: search } : {}), ...(params.has('shared') ? { shared: '1' } : {}), next: listing.nextPageToken,
+      }))}">Halaman berikutnya</a>` : ''}
+      <details><summary>Koneksi Google Drive</summary>
+        <form method="post" action="${drivePath}?browser=disconnect"><button>Putuskan koneksi</button></form>
+      </details>`);
+  } catch {
+    return fileRequest ? new Response('File belum bisa dimuat.', { status: 502, headers: { ...privateHeaders, 'Content-Type': 'text/plain; charset=utf-8' } }) :
+      section(`<p role="alert">Drive belum bisa dimuat.</p><a href="${drivePath}?drive-auth=connect">Hubungkan ulang Google Drive</a>`);
+  }
+}
+
 
 async function googleCalendarEvents(id, accessToken, query, signal) {
   const url = new URL(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(id)}/events`);
@@ -1642,6 +1776,7 @@ function renderWorkroomDriveShortcuts({ items: results, categories: groups }, ur
         </details>
         ${feedback}
       </div>
+      <div><a class="overview-text-action" href="${driveBrowserLink()}">Buka Drive Saya</a></div>
       <div class="workroom-drive-browser">
         <nav class="workroom-drive-index" aria-label="Kategori pintasan">
           ${categories.map(({ key, label, items }) => `<a href="#drive-${key}">
@@ -2372,7 +2507,11 @@ async function handleWorkroom(request, env, url) {
   if (url.pathname.startsWith(WORKROOM + 'images/')) return workroomImage(request, url, env.WORKROOM_DB);
   if (request.method === 'GET' && (url.pathname === WORKROOM + 'google-calendar/' ||
       (url.pathname === WORKROOM && url.searchParams.get('google') === 'connect'))) {
-    return connectGoogleCalendar(request, env, url);
+    return connectWorkroomGoogle(request, env, url);
+  }
+  if (request.method === 'GET' && (url.pathname === WORKROOM + 'google-drive/' ||
+      (url.pathname === drivePath && url.searchParams.get('drive-auth') === 'connect'))) {
+    return connectWorkroomGoogle(request, env, url, true);
   }
   const path = url.pathname.endsWith('/') ? url.pathname : url.pathname + '/';
   const page = Object.keys(workroomPages).find(key => workroomPages[key].path === path);
@@ -2393,6 +2532,7 @@ async function handleWorkroom(request, env, url) {
     return saveWorkroomDriveShortcut(db, request, url, page);
   }
   if (page === 'drive') {
+    if (url.searchParams.has('browser')) return workroomGoogleDrive(request, url, env);
     if (request.method !== 'GET') return workroomPage('<h1>Metode tidak didukung</h1>', 405);
     return workroomPage(renderWorkroomDriveShortcuts(await readWorkroomDriveShortcuts(db), url, true), 200, page);
   }

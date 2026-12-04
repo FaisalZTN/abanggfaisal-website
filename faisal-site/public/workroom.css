@@ -2313,3 +2313,10 @@ img[data-image-selected] { opacity: 0; }
 .planner-task-followup { grid-column: 1 / -1; min-inline-size: 0; }
 .planner-measure { margin-block: .75rem; }
 .planner-measure progress { inline-size: min(100%, 20rem); accent-color: var(--accent); }
+
+.drive-browser .planner-form { margin-block: 1rem; }
+.drive-browser .planner-block-list a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
