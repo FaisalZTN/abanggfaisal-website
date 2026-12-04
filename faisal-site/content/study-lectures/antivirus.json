@@ -8,5 +8,9 @@
   "number": 10,
   "source_page": "9",
   "status": "published",
-  "schedule_note": "Dijadwalkan ulang. Waktu baru belum ditentukan."
+  "lecture_date": "2026-12-08",
+  "schedule_page": 5,
+  "lecture_start": "08:30",
+  "lecture_end": "10:00",
+  "lecture_location": "Zoom"
 }
