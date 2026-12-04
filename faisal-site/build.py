@@ -91,6 +91,7 @@ workroom_source = workroom_source.replace('/* BUILD_COMMENT_SCHEMA */ []', json.
 ))
 workroom_worker.write_text(workroom_source, encoding='utf-8')
 style_url=asset('style.css')
+social_cover_url=asset('social-cover.jpg')
 script_url=asset('app.js')
 journal_story_url=asset('journal-story.js')
 theme_bootstrap = '''<script>
@@ -139,11 +140,11 @@ def grid(items,kind,heading=3,first_cover_eager=False):return '<div class="grid"
 def head(eyebrow,title,desc):return f'<section class="page-hero"><div class="eyebrow">{eyebrow}</div><h1>{title}</h1><p class="intro">{desc}</p></section>'
 def write(path,title,desc,body,section='home',item=None):
     item=item or {}
-    brand = 'abangfaisal'
+    brand = 'abanggfaisal'
     title=item.get('seo_title') or title
     desc=item.get('seo_description') or desc
     extra=''
-    image = item.get('cover') or item.get('thumbnail') or '/social-cover.jpg'
+    image = item.get('cover') or item.get('thumbnail') or social_cover_url
     extra = f'<meta property="og:image" content="https://abanggfaisal.my.id{e(image)}">'
     if section=='journal' and item:
         extra+='<meta property="article:published_time" content="'+e(item['iso_date'])+'">'
