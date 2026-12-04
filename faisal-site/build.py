@@ -92,6 +92,7 @@ workroom_source = workroom_source.replace('/* BUILD_COMMENT_SCHEMA */ []', json.
 workroom_worker.write_text(workroom_source, encoding='utf-8')
 style_url=asset('style.css')
 social_cover_url=asset('social-cover.jpg')
+(D/'social-cover.jpg').write_bytes((P/'public/social-cover.jpg').read_bytes())
 script_url=asset('app.js')
 journal_story_url=asset('journal-story.js')
 theme_bootstrap = '''<script>
