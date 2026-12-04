@@ -409,10 +409,10 @@ function validWorkroomDay(value) {
   return Number.isFinite(+date) && date.toISOString().slice(0, 10) === value;
 }
 
-function workroomTaskToggle(task, context, enhance = true) {
+function workroomTaskToggle(task, context) {
   const done = task.status === 'done';
   const title = escapeWorkroom(task.title);
-  return `<form method="post" action="${workroomPages.task.path}"${enhance ? ' data-task-toggle' : ''}>
+  return `<form method="post" action="${workroomPages.task.path}" data-task-toggle>
     ${Object.entries({ kind: 'task', id: task.id, expected: task.status, status: done ? 'reopen' : 'done', ...context })
       .map(([name, value]) => `<input type="hidden" name="${name}" value="${escapeWorkroom(value)}">`).join('')}
     <button name="action" value="status" class="task-checkbox" role="checkbox" aria-checked="${done}" data-title="${title}" aria-label="${done ? 'Buka kembali' : 'Tandai selesai'}: ${title}"><span class="task-pixel-checkbox" aria-hidden="true"><svg class="task-pixel-checkmark" viewBox="0 0 20 20" focusable="false"><path d="m2 10 5 5.5 11-11"/></svg></span></button>
@@ -728,35 +728,327 @@ function plannerOptions(entries, selected, placeholder) {
     `<option value="${entry.id}"${selected === entry.id ? ' selected' : ''}>${e(entry.title)}${entry.status === 'done' ? ' · Selesai' : ''}</option>`).join('');
 }
 
-function renderDailyFocus(items, tasks, weeklyLabels, today, params) {
+function plannerWeekLink(day, section = 'hasil-mingguan') {
+  return workroomPages.review.path + '?' + new URLSearchParams({ day }) + '#' + section;
+}
+
+function plannerWeek(value) {
+  return validWorkroomDay(value) && new Date(value + 'T12:00:00Z').getUTCDay() === 1;
+}
+
+function shiftPlannerDay(day, offset) {
+  const date = new Date(day + 'T12:00:00Z');
+  date.setUTCDate(date.getUTCDate() + offset);
+  return date.toISOString().slice(0, 10);
+}
+
+function ensurePlannerReflections(db) {
+  return db.prepare(`CREATE TABLE IF NOT EXISTS workroom_weekly_reflections (
+    week TEXT PRIMARY KEY, wins TEXT NOT NULL, blockers TEXT NOT NULL, changes TEXT NOT NULL
+  )`).run();
+}
+
+function ensurePlannerMeasures(db) {
+  return db.prepare(`CREATE TABLE IF NOT EXISTS workroom_goal_measures (
+    goal_id INTEGER PRIMARY KEY REFERENCES workroom_entries(id) ON DELETE CASCADE,
+    unit TEXT NOT NULL, target REAL NOT NULL, progress REAL NOT NULL
+  )`).run();
+}
+
+function ensurePlannerQuarters(db) {
+  return db.prepare(`CREATE TABLE IF NOT EXISTS workroom_quarter_goals (
+    quarter TEXT PRIMARY KEY, goal_ids TEXT NOT NULL
+  )`).run();
+}
+
+function ensurePlannerBlocks(db) {
+  return db.prepare(`CREATE TABLE IF NOT EXISTS workroom_planner_blocks (
+    id INTEGER PRIMARY KEY, day TEXT NOT NULL, weekday INTEGER,
+    starts TEXT NOT NULL, ends TEXT NOT NULL, title TEXT NOT NULL,
+    task_id INTEGER REFERENCES workroom_entries(id) ON DELETE CASCADE
+  )`).run();
+}
+
+function plannerQuarter(day, offset = 0) {
+  const date = new Date(day + 'T12:00:00Z');
+  const month = Math.floor(date.getUTCMonth() / 3) * 3;
+  date.setUTCMonth(month + 3 * offset, 1);
+  return date.toISOString().slice(0, 10);
+}
+
+const plannerWeekdays = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+const plannerReflection = [
+  ['wins', 'Apa yang berhasil?'],
+  ['blockers', 'Apa yang menghambat?'],
+  ['changes', 'Apa yang mau diubah minggu depan?'],
+];
+
+function plannerSaved(params, key) {
+  if (params.get('planner') === key + '-saved') return '<p role="status">Perubahan tersimpan.</p>';
+  if (params.get('planner') === key + '-error') return '<p role="alert">Perubahan belum tersimpan. Periksa isian atau muat ulang halaman.</p>';
+  return '';
+}
+
+function plannerRedirect(url, path, params, section, key, saved) {
+  const query = new URLSearchParams({ ...params, planner: key + (saved ? '-saved' : '-error') });
+  return workroomRedirect(url, path + '?' + query + '#' + section, 303);
+}
+
+async function savePlannerReview(db, data, url) {
+  const week = data.get('week');
+  const reviewDay = data.get('day');
+  if (!plannerWeek(week) || !validWorkroomDay(reviewDay) ||
+      reviewPeriod(new URLSearchParams({ day: reviewDay }), week).start !== week) {
+    return workroomPage('<h1>Periode tidak valid</h1><a href="/workroom/review/">Kembali ke Review</a>', 400, 'review');
+  }
+  const action = data.get('action');
+  const done = (section, key, saved) => plannerRedirect(url, workroomPages.review.path, { day: reviewDay }, section, key, saved);
+  if (action === 'planner-reflection') {
+    const values = plannerReflection.map(([key]) => String(data.get(key) ?? '').trim());
+    if (values.some(value => value.length > 2000)) return done('refleksi-mingguan', 'reflection', false);
+    await ensurePlannerReflections(db);
+    await db.prepare(`INSERT INTO workroom_weekly_reflections (week, wins, blockers, changes) VALUES (?, ?, ?, ?)
+      ON CONFLICT(week) DO UPDATE SET wins = excluded.wins, blockers = excluded.blockers, changes = excluded.changes`)
+      .bind(week, ...values).run();
+    return done('refleksi-mingguan', 'reflection', true);
+  }
+  if (action === 'planner-quarter') {
+    const raw = focusSlots.map(slot => data.get('goal-' + slot));
+    const selected = raw.filter(Boolean).map(plannerId);
+    const ids = [...new Set(selected)];
+    if (ids.includes(null) || ids.length !== selected.length) return done('rencana-kuartal', 'quarter', false);
+    await ensurePlannerQuarters(db);
+    const json = JSON.stringify(ids);
+    const result = await db.prepare(`INSERT INTO workroom_quarter_goals (quarter, goal_ids)
+      SELECT ?, ? WHERE ? = (SELECT count(*) FROM workroom_entries
+        WHERE kind = 'goal' AND status <> 'trashed' AND id IN (SELECT value FROM json_each(?)))
+      ON CONFLICT(quarter) DO UPDATE SET goal_ids = excluded.goal_ids RETURNING quarter`)
+      .bind(plannerQuarter(reviewDay), json, ids.length, json).first();
+    return done('rencana-kuartal', 'quarter', Boolean(result));
+  }
+  if (action === 'planner-add-routine' || action === 'planner-remove-routine') {
+    const saved = await savePlannerBlock(db, data, true);
+    return done('minggu-ideal', 'routine', saved);
+  }
+  return done('hasil-mingguan', 'carry', false);
+}
+
+async function savePlannerTaskFollowup(db, data, week, slot) {
+  const id = plannerId(data.get('task-id'));
+  const action = data.get('action');
+  if (!id) return false;
+  const source = `FROM workroom_weekly_focus AS source
+    JOIN workroom_entries AS task ON task.id = ? AND task.kind = 'task' AND task.status IN ('active', 'doing')
+    WHERE source.week = ? AND source.slot = ? AND task.id IN (SELECT value FROM json_each(source.task_ids))`;
+  if (action === 'planner-carry') {
+    const target = plannerId(data.get('target-slot'));
+    if (!focusSlots.includes(target)) return false;
+    return Boolean(await db.prepare(`INSERT INTO workroom_weekly_focus (week, slot, title, achieved, goal_id, task_ids)
+      SELECT ?, ?, source.title, 0, source.goal_id, json_array(task.id) ${source}
+      ON CONFLICT(week, slot) DO UPDATE SET task_ids = CASE
+        WHEN ? IN (SELECT value FROM json_each(task_ids)) THEN task_ids ELSE json_insert(task_ids, '$[#]', ?) END
+      RETURNING slot`).bind(shiftPlannerDay(week, 7), target, id, week, slot, id, id).first());
+  }
+  if (action === 'planner-reschedule') {
+    const due = data.get('new-due');
+    if (!validWorkroomDay(due)) return false;
+    return Boolean(await db.prepare(`UPDATE workroom_entries SET due = ? WHERE id = (SELECT task.id ${source}) RETURNING id`)
+      .bind(due, id, week, slot).first());
+  }
+  if (action !== 'planner-unlink') return false;
+  return Boolean(await db.prepare(`UPDATE workroom_weekly_focus SET task_ids = (
+    SELECT json_group_array(value) FROM json_each(task_ids) WHERE value <> ?
+  ) WHERE week = ? AND slot = ? AND EXISTS (SELECT 1 ${source}) RETURNING slot`)
+    .bind(id, week, slot, id, week, slot).first());
+}
+
+async function savePlannerMeasure(db, data, url) {
+  const id = plannerId(data.get('goal-id'));
+  const unit = String(data.get('unit') ?? '').trim();
+  const target = String(data.get('target') ?? '');
+  const progress = String(data.get('progress') ?? '');
+  const validAmount = value => /^\d{1,9}(?:\.\d{1,3})?$/.test(value);
+  let result;
+  if (id && unit && unit.length <= 60 && validAmount(target) && Number(target) > 0 && validAmount(progress)) {
+    await ensurePlannerMeasures(db);
+    result = await db.prepare(`INSERT INTO workroom_goal_measures (goal_id, unit, target, progress)
+      SELECT id, ?, ?, ? FROM workroom_entries WHERE id = ? AND kind = 'goal' AND status <> 'trashed'
+      ON CONFLICT(goal_id) DO UPDATE SET unit = excluded.unit, target = excluded.target, progress = excluded.progress
+      RETURNING goal_id`).bind(unit, Number(target), Number(progress), id).first();
+  }
+  return plannerRedirect(url, workroomPages.goal.path, id ? { edit: id } : {}, id ? 'ukuran-' + id : 'goal', 'measure', Boolean(result));
+}
+
+async function savePlannerBlock(db, data, routine) {
+  await ensurePlannerBlocks(db);
+  const action = data.get('action');
+  if (action === 'planner-remove-routine' || action === 'planner-remove-session') {
+    const id = plannerId(data.get('block-id'));
+    const day = data.get('day');
+    if (!id || (!routine && !validWorkroomDay(day))) return false;
+    const statement = routine
+      ? db.prepare('DELETE FROM workroom_planner_blocks WHERE id = ? AND weekday IS NOT NULL RETURNING id').bind(id)
+      : db.prepare('DELETE FROM workroom_planner_blocks WHERE id = ? AND day = ? AND weekday IS NULL RETURNING id').bind(id, day);
+    return Boolean(await statement.first());
+  }
+  const starts = data.get('starts');
+  const ends = data.get('ends');
+  const time = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+  if (!time.test(starts) || !time.test(ends) || starts >= ends) return false;
+  if (routine) {
+    const title = String(data.get('title') ?? '').trim();
+    const weekday = data.get('weekday');
+    if (!title || title.length > 160 || !/^[0-6]$/.test(weekday)) return false;
+    await db.prepare("INSERT INTO workroom_planner_blocks (day, weekday, starts, ends, title) VALUES ('', ?, ?, ?, ?)")
+      .bind(Number(weekday), starts, ends, title).run();
+    return true;
+  }
+  if (action !== 'planner-add-session') return false;
+  const day = data.get('day');
+  const task = plannerId(data.get('task-id'));
+  if (!validWorkroomDay(day) || !task) return false;
+  return Boolean(await db.prepare(`INSERT INTO workroom_planner_blocks (day, starts, ends, title, task_id)
+    SELECT ?, ?, ?, '', id FROM workroom_entries WHERE id = ? AND kind = 'task' AND status IN ('active', 'doing') RETURNING id`)
+    .bind(day, starts, ends, task).first());
+}
+
+function renderPlannerMeasure(goal, measure, params) {
   const e = escapeWorkroom;
-  const byId = new Map(tasks.map(task => [task.id, task]));
-  const rows = items.map(item => {
-    if (!item.text && !item.task) return '';
-    const task = byId.get(item.task);
-    if (!task) return `<li>${e(item.text || 'Tugas sudah dihapus.')}</li>`;
-    return `<li class="planner-focus-task${task.status === 'done' ? ' is-done' : ''}">
-      ${workroomTaskToggle(task, { return_to: 'focus' }, false)}
-      <div><a href="${workroomEntryLink(task)}">${e(task.title)}</a>${item.text ? `<small>${e(item.text)}</small>` : ''}${weeklyLabels.has(task.id) ? `<small>Hasil minggu ini · ${e(weeklyLabels.get(task.id))}</small>` : ''}</div>
-    </li>`;
-  }).join('');
-  return `<section class="collection planner-daily" id="fokus-hari-ini" aria-labelledby="planner-daily-title">
-    <h2 id="planner-daily-title">Fokus hari ini</h2>
-    ${params.has('focus-saved') ? '<p role="status">Fokus tersimpan.</p>' : ''}
-    ${params.has('focus-error') ? '<p role="alert">Fokus belum tersimpan. Pilih tugas yang masih tersedia dan gunakan satu tugas per slot.</p>' : ''}
-    ${rows ? `<ol class="planner-focus-list">${rows}</ol>` : '<p>Pilih hingga tiga tugas atau tulis fokus sendiri.</p>'}
-    <details${params.has('focus-error') ? ' open' : ''}>
-      <summary>${rows ? 'Ubah fokus' : 'Atur fokus'}</summary>
-      <form method="post" action="${workroomPages.today.path}" class="planner-form">
-        <input type="hidden" name="action" value="focus"><input type="hidden" name="day" value="${today}">
-        ${items.map((item, index) => `<fieldset><legend>Fokus ${index + 1}</legend>
-          <label>Tugas<select name="focus-task-${index + 1}">${plannerOptions(tasks.filter(task => task.status !== 'done' || task.id === item.task), item.task, 'Pilih tugas (opsional)')}</select></label>
-          <label>Teks fokus<input name="focus-${index + 1}" maxlength="160" value="${e(item.text)}"></label>
-        </fieldset>`).join('')}
-        <button>Simpan fokus</button>
+  const formatted = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 3 });
+  return `<details class="planner-measure" id="ukuran-${goal.id}"${params.has('planner') ? ' open' : ''}>
+    <summary>Ukuran keberhasilan</summary>
+    ${plannerSaved(params, 'measure')}
+    ${measure ? `<p>${formatted.format(measure.progress)} dari ${formatted.format(measure.target)} ${e(measure.unit)}</p>
+      <progress aria-label="Progres ${e(goal.title)}" max="${measure.target}" value="${Math.min(measure.progress, measure.target)}"></progress>` : ''}
+    <form class="planner-form" method="post" action="${workroomPages.goal.path}?planner=measure">
+      <input type="hidden" name="goal-id" value="${goal.id}">
+      <label>Satuan<input name="unit" required maxlength="60" placeholder="Misalnya simulasi" value="${e(measure?.unit ?? '')}"></label>
+      <div class="planner-fields">
+        <label>Target<input name="target" type="number" required min="0.001" max="999999999" step="0.001" value="${measure?.target ?? ''}"></label>
+        <label>Tercapai<input name="progress" type="number" required min="0" max="999999999" step="0.001" value="${measure?.progress ?? 0}"></label>
+      </div><button>Simpan ukuran</button>
+    </form>
+  </details>`;
+}
+
+function plannerTaskFollowup(task, week, slot) {
+  if (task.status === 'done') return '';
+  return `<details class="planner-task-followup"><summary>Tindak lanjuti</summary>
+    <form method="post" action="${workroomPages.review.path}" class="planner-form">
+      <input type="hidden" name="week" value="${week}">
+      <input type="hidden" name="slot" value="${slot}">
+      <input type="hidden" name="task-id" value="${task.id}">
+      <label>Hasil di minggu berikutnya<select name="target-slot">${focusSlots.map(number =>
+        `<option value="${number}"${number === slot ? ' selected' : ''}>Hasil ${number}</option>`).join('')}</select></label>
+      <button name="action" value="planner-carry">Bawa ke minggu depan</button>
+      <label>Tenggat baru<input name="new-due" type="date"></label>
+      <button name="action" value="planner-reschedule">Ubah tenggat tugas</button>
+      <button name="action" value="planner-unlink">Lepas dari hasil ini</button>
+    </form></details>`;
+}
+
+function plannerTimeFields(starts = '', ends = '') {
+  return `<div class="planner-fields"><label>Mulai<input name="starts" type="time" value="${starts}" required></label>
+    <label>Selesai<input name="ends" type="time" value="${ends}" required></label></div>`;
+}
+
+function plannerBlockRows(blocks, { linkTasks = false, action, day = '', fields = '' } = {}) {
+  const e = escapeWorkroom;
+  return blocks.length ? `<ul class="planner-block-list">${blocks.map(block => `<li>
+    <div><small>${block.starts}–${block.ends} WITA${block.weekday === null ? '' : ' · Rutin'}</small>
+    ${linkTasks && block.task_id ? `<a href="${workroomEntryLink({ id: block.task_id, kind: 'task' })}">${e(block.task_title)}</a>` : `<strong>${e(block.title)}</strong>`}</div>
+    ${action && (block.weekday === null || !linkTasks) ? `<form method="post" action="${action}">
+      <input type="hidden" name="block-id" value="${block.id}">${fields || `<input type="hidden" name="day" value="${day}">`}
+      <button name="action" value="${linkTasks ? 'planner-remove-session' : 'planner-remove-routine'}"
+        aria-label="Hapus ${e(block.task_title || block.title)} pada ${block.starts}">Hapus</button></form>` : ''}
+  </li>`).join('')}</ul>` : '<p>Belum ada blok waktu.</p>';
+}
+
+async function renderPlannerAgenda(db, day, params) {
+  await ensurePlannerBlocks(db);
+  const weekday = (new Date(day + 'T12:00:00Z').getUTCDay() + 6) % 7;
+  const [{ results: blocks }, tasks] = await Promise.all([
+    db.prepare(`SELECT block.*, task.title AS task_title FROM workroom_planner_blocks AS block
+      LEFT JOIN workroom_entries AS task ON task.id = block.task_id AND task.kind = 'task'
+      WHERE (block.weekday = ? OR block.day = ?) AND (block.task_id IS NULL OR task.id IS NOT NULL)
+      ORDER BY starts, ends, block.id`).bind(weekday, day).all(),
+    plannerEntries(db, 'task', []),
+  ]);
+  const action = WORKROOM + '?planner=session';
+  return `<div data-planner-agenda-content>
+    <p>${reviewDateLabel(day)} · WITA</p>
+    ${plannerSaved(params, 'session')}
+    ${plannerBlockRows(blocks, { linkTasks: true, action, day })}
+    <details><summary>Jadwalkan sesi fokus</summary>
+      <form method="post" action="${action}" class="planner-form">
+        <input type="hidden" name="day" value="${day}">
+        <label>Tugas<select name="task-id" required>${plannerOptions(tasks, null, 'Pilih tugas')}</select></label>
+        ${plannerTimeFields()}
+        <button name="action" value="planner-add-session">Simpan sesi</button>
       </form>
     </details>
-    <a class="overview-text-action" href="${workroomPages.review.path}#hasil-mingguan">Lihat hasil minggu ini</a>
+  </div>`;
+}
+
+async function renderPlannerReviewExtras(db, week, day, params) {
+  await Promise.all([ensurePlannerReflections(db), ensurePlannerQuarters(db), ensurePlannerBlocks(db)]);
+  const quarter = plannerQuarter(day);
+  const quarterNumber = Math.ceil(Number(quarter.slice(5, 7)) / 3);
+  const [notes, plan, { results: blocks }] = await Promise.all([
+    db.prepare('SELECT wins, blockers, changes FROM workroom_weekly_reflections WHERE week = ?').bind(week).first(),
+    db.prepare('SELECT goal_ids FROM workroom_quarter_goals WHERE quarter = ?').bind(quarter).first(),
+    db.prepare('SELECT * FROM workroom_planner_blocks WHERE weekday IS NOT NULL ORDER BY weekday, starts, ends, id').all(),
+  ]);
+  const ids = JSON.parse(plan?.goal_ids ?? '[]');
+  const goals = await plannerEntries(db, 'goal', ids);
+  const e = escapeWorkroom;
+  const base = `<input type="hidden" name="week" value="${week}"><input type="hidden" name="day" value="${day}">`;
+  const action = escapeWorkroom(workroomPages.review.path + '?planner=review');
+  const detailOpen = key => params.get('planner')?.startsWith(key + '-') ? ' open' : '';
+  return `<section class="collection planner-extra" id="refleksi-mingguan">
+    <h2>Refleksi mingguan</h2>${plannerSaved(params, 'reflection')}
+    ${notes ? `<dl class="planner-reflections">${plannerReflection.filter(([key]) => notes[key]).map(([key, label]) =>
+      `<dt>${label}</dt><dd>${e(notes[key])}</dd>`).join('')}</dl>` : ''}
+    <details${detailOpen('reflection')}><summary>${notes ? 'Ubah refleksi' : 'Tulis refleksi'}</summary>
+      <form method="post" action="${action}" class="planner-form">${base}
+        ${plannerReflection.map(([key, label]) => `<label>${label}<textarea name="${key}" rows="3" maxlength="2000">${e(notes?.[key] ?? '')}</textarea></label>`).join('')}
+        <button name="action" value="planner-reflection">Simpan refleksi</button>
+      </form>
+    </details>
+  </section>
+  <section class="collection planner-extra" id="rencana-kuartal">
+    <h2>Rencana kuartal</h2><p>Kuartal ${quarterNumber} · ${quarter.slice(0, 4)}</p>
+    <nav class="review-controls" aria-label="Pilih kuartal">
+      <a href="${plannerWeekLink(plannerQuarter(day, -1), 'rencana-kuartal')}">Kuartal sebelumnya</a>
+      <a href="${plannerWeekLink(plannerQuarter(day, 1), 'rencana-kuartal')}">Kuartal berikutnya</a>
+    </nav>${plannerSaved(params, 'quarter')}
+    ${ids.length ? `<ol>${ids.map(id => {
+      const goal = goals.find(item => item.id === id);
+      return goal ? `<li><a href="${workroomEntryLink(goal)}">${e(goal.title)}</a></li>` : '<li>Goal sudah dihapus.</li>';
+    }).join('')}</ol>` : ''}
+    <details${detailOpen('quarter')}><summary>Pilih hingga tiga Goal</summary>
+      <form method="post" action="${action}" class="planner-form">${base}
+        ${focusSlots.map(slot => `<label>Prioritas ${slot}<select name="goal-${slot}">${plannerOptions(goals, ids[slot - 1], 'Pilih goal (opsional)')}</select></label>`).join('')}
+        <button name="action" value="planner-quarter">Simpan rencana kuartal</button>
+      </form>
+    </details>
+  </section>
+  <section class="collection planner-extra" id="minggu-ideal">
+    <h2>Minggu ideal</h2><p>Blok rutin muncul di Agenda pada hari yang sama setiap minggu.</p>${plannerSaved(params, 'routine')}
+    ${plannerWeekdays.map((name, weekday) => {
+      const daily = blocks.filter(block => block.weekday === weekday);
+      return daily.length ? `<section><h3>${name}</h3>
+        ${plannerBlockRows(daily, { action, fields: base })}
+      </section>` : '';
+    }).join('')}
+    <details${detailOpen('routine')}><summary>Tambah blok rutin</summary>
+      <form method="post" action="${action}" class="planner-form">${base}
+        <label>Kegiatan<input name="title" required maxlength="160"></label>
+        <label>Hari<select name="weekday">${plannerWeekdays.map((name, index) => `<option value="${index}">${name}</option>`).join('')}</select></label>
+        ${plannerTimeFields()}
+        <button name="action" value="planner-add-routine">Simpan blok rutin</button>
+      </form>
+    </details>
   </section>`;
 }
 
@@ -787,6 +1079,13 @@ async function saveWeeklyFocus(db, request, url) {
   const destination = saved => workroomPages.review.path + '?' + new URLSearchParams({
     day: week, [saved ? 'focus-saved' : 'focus-error']: '',
   }) + '#hasil-mingguan';
+  if (['planner-carry', 'planner-reschedule', 'planner-unlink'].includes(data.get('action'))) {
+    const saved = await savePlannerTaskFollowup(db, data, week, slot);
+    if (saved && data.get('action') === 'planner-carry') {
+      return workroomRedirect(url, plannerWeekLink(shiftPlannerDay(week, 7)), 303);
+    }
+    return plannerRedirect(url, workroomPages.review.path, { day: week }, 'hasil-mingguan', 'carry', saved);
+  }
   if (data.get('action') === 'remove-weekly-focus') {
     await db.prepare('DELETE FROM workroom_weekly_focus WHERE week = ? AND slot = ?').bind(week, slot).run();
     return workroomRedirect(url, destination(true), 303);
@@ -818,6 +1117,7 @@ async function renderWeeklyFocus(db, week, params, current) {
     <p>Tentukan hasil yang ingin dicapai, lalu kaitkan tugas yang membantu mencapainya.</p>
     ${params.has('focus-saved') ? '<p role="status">Rencana mingguan tersimpan.</p>' : ''}
     ${params.has('focus-error') ? '<p role="alert">Hasil belum tersimpan. Periksa judul dan tugas yang dipilih.</p>' : ''}
+    ${plannerSaved(params, 'carry')}
     <div class="planner-outcomes">
       ${focusSlots.map(slot => {
         const row = rows.find(item => item.slot === slot);
@@ -828,7 +1128,7 @@ async function renderWeeklyFocus(db, week, params, current) {
           <h3 id="planner-outcome-${slot}">${slot}. ${e(row?.title ?? 'Hasil belum ditentukan')}</h3>
           ${row ? `<p>${row.achieved ? 'Tercapai' : 'Belum tercapai'}${goal ? ' · ' + e(goal.title) : ''}</p>` : ''}
           ${linked.length ? `<ul class="review-list">${linked.map(task => task ?
-            `<li><a href="${workroomEntryLink(task)}">${e(task.title)}</a><small>${e(workroomKinds.task.statuses[task.status])}</small></li>` :
+            `<li><a href="${workroomEntryLink(task)}">${e(task.title)}</a><small>${e(workroomKinds.task.statuses[task.status])}</small>${plannerTaskFollowup(task, week, slot)}</li>` :
             '<li>Tugas sudah dihapus.</li>').join('')}</ul>` : ''}
           <details>
             <summary>${row ? 'Ubah hasil' : 'Tentukan hasil'} ${slot}</summary>
@@ -946,6 +1246,7 @@ async function renderWorkroomReview(db, url, env, renderPage = workroomPage) {
         <noscript><p><a href="${e(fullUrl)}">Muat Google Calendar</a></p></noscript>
         <script type="application/workroom-module" data-src="/workroom-review.js"></script>` : ''}
     </section>
+    ${monthly ? '' : await renderPlannerReviewExtras(db, start, anchor, url.searchParams)}
   </div>`, 200, 'review');
 }
 
@@ -1042,7 +1343,7 @@ async function workroomToday(request, url, env, renderPage) {
     }
     if (data.get('action') === 'focus') {
       const saved = await saveDailyFocus(db, data, today);
-      return workroomRedirect(url, workroomOverviewUrl + (saved ? '&focus-saved' : '&focus-error') + '#fokus-hari-ini', 303);
+      return workroomRedirect(url, workroomOverviewUrl + (saved ? '&saved' : '&status-conflict'), 303);
     } else if (data.get('action') === 'complete' && /^[1-9]\d*$/.test(String(data.get('id')))) {
       await ensureWorkroomActivity(db);
       await db.prepare("UPDATE workroom_entries SET status = 'done' WHERE id = ? AND kind = 'task'").bind(data.get('id')).run();
@@ -1413,6 +1714,12 @@ async function renderWorkroom(db, page, url, env, renderPage, driveShortcuts = [
   const notice = params.has('status-conflict') ? '<p class="save-notice" role="status">Status tugas sudah berubah. Periksa status terbaru.</p>'
     : params.has('saved') ? '<p class="save-notice" role="status">Perubahan tersimpan.</p>' : '';
   const projects = entries.filter(entry => entry.kind === 'project');
+  const measures = new Map();
+  if (page === 'goal') {
+    await ensurePlannerMeasures(db);
+    const { results } = await db.prepare('SELECT goal_id, unit, target, progress FROM workroom_goal_measures').all();
+    for (const measure of results) measures.set(measure.goal_id, measure);
+  }
   const collection = kind => {
     if (kind === 'project') {
       return `<section class="project-list" id="project" aria-label="Daftar proyek">
@@ -1434,6 +1741,7 @@ async function renderWorkroom(db, page, url, env, renderPage, driveShortcuts = [
         `<details id="entry-${entry.id}"${params.get('edit') === String(entry.id) ? ' open' : ''}>
           <summary>${e(entry.title)} <small>${statuses[entry.status]}${entry.due ? ' · ' + e(entry.due) : ''}</small></summary>
           ${workroomForm(kind, entry, projects)}
+          ${kind === 'goal' ? renderPlannerMeasure(entry, measures.get(entry.id), params.get('edit') === String(entry.id) ? params : new URLSearchParams()) : ''}
         </details>`).join('')}
     </section>`;
   };
@@ -1453,24 +1761,12 @@ async function renderWorkroom(db, page, url, env, renderPage, driveShortcuts = [
   const showGoogle = googleConfigured(env);
   const fullCalendar = params.get('calendar') === 'full';
   const fullExams = params.get('exams') === 'full';
-  await Promise.all([ensureDailyFocus(db), ensureWeeklyFocus(db)]);
-  const week = reviewPeriod(new URLSearchParams(), today).start;
-  const [google, studySchedule, exams, focus, { results: weeklyRows }] = await Promise.all([
+  const [google, studySchedule, exams, plannerAgenda] = await Promise.all([
     fullCalendar ? googleMonth(env, day) : { entries: new Map(), status: 'disabled' },
     workroomStudySchedule(env, url, today),
     fullExams || !showGoogle ? workroomUpcomingExams(env, today) : null,
-    db.prepare('SELECT items FROM workroom_daily_focus WHERE day = ?').bind(today).first(),
-    db.prepare('SELECT title, task_ids FROM workroom_weekly_focus WHERE week = ? ORDER BY slot').bind(week).all(),
+    renderPlannerAgenda(db, day, params),
   ]);
-  const focusItems = dailyFocusItems(focus?.items);
-  const focusTasks = await plannerEntries(db, 'task', focusItems.flatMap(item => item.task ? [item.task] : []));
-  const weeklyLabels = new Map();
-  for (const row of weeklyRows) {
-    for (const id of JSON.parse(row.task_ids)) {
-      if (!weeklyLabels.has(id)) weeklyLabels.set(id, row.title);
-    }
-  }
-  focusTasks.sort((a, b) => Number(weeklyLabels.has(b.id)) - Number(weeklyLabels.has(a.id)));
   const tasks = entries.filter(entry => entry.kind === 'task' && entry.due)
     .sort((a, b) => a.due.localeCompare(b.due));
   const isDue = entry => day === today ? entry.due <= today : entry.due === day;
@@ -1527,7 +1823,6 @@ async function renderWorkroom(db, page, url, env, renderPage, driveShortcuts = [
             <noscript><p><a href="${workroomOverviewUrl}&amp;exams=full#ujian-terdekat">Muat jadwal ujian</a></p></noscript>
             <script type="application/workroom-module" data-src="/workroom-review.js"></script>` : ''}
           </section>
-          ${renderDailyFocus(focusItems, focusTasks, weeklyLabels, today, params)}
           <section id="overview-tasks" tabindex="-1" class="collection overview-tasks agenda-tasks" aria-labelledby="overview-task-heading">
             <div class="overview-card-heading">
               <div><h2 id="overview-task-heading">Tugas</h2><p data-overview-task-date>${day === today ? 'Hari ini dan lewat tenggat' : e(reviewDateLabel(day))}</p></div>
@@ -1538,6 +1833,10 @@ async function renderWorkroom(db, page, url, env, renderPage, driveShortcuts = [
               <p role="status">Tidak ada tugas jatuh tempo.</p>
               <a class="overview-text-action" href="${workroomPages.task.path}">Lihat semua tugas</a>
             </div>
+          </section>
+          <section class="collection planner-extra" id="sesi-fokus" aria-labelledby="planner-agenda-title">
+            <h2 id="planner-agenda-title">Blok waktu di Agenda</h2>
+            ${plannerAgenda}
           </section>
         </div>
         <div class="dashboard-stats">
@@ -2196,7 +2495,24 @@ async function handleWorkroom(request, env, url) {
     if (request.method === 'GET') return workroomRedirect(url, workroomOverviewUrl);
     return workroomToday(request, url, env, renderPage);
   }
-  if (page === 'review' && request.method === 'POST') return saveWeeklyFocus(db, request, url);
+  if (page === 'review' && request.method === 'POST') {
+    return url.searchParams.get('planner') === 'review'
+      ? savePlannerReview(db, await request.formData(), url) : saveWeeklyFocus(db, request, url);
+  }
+  if (page === 'goal' && request.method === 'POST' && url.searchParams.get('planner') === 'measure') {
+    return savePlannerMeasure(db, await request.formData(), url);
+  }
+  if (page === 'home' && request.method === 'POST' && url.searchParams.get('planner') === 'session') {
+    const data = await request.formData();
+    const saved = await savePlannerBlock(db, data, false);
+    const day = data.get('day');
+    return plannerRedirect(url, WORKROOM, validWorkroomDay(day) ? { day } : {}, 'sesi-fokus', 'session', saved);
+  }
+  if (page === 'home' && request.method === 'GET' && url.searchParams.has('planner-day')) {
+    const day = url.searchParams.get('planner-day');
+    if (!validWorkroomDay(day)) return new Response(null, { status: 400, headers: privateHeaders });
+    return new Response(await renderPlannerAgenda(db, day, url.searchParams), { headers: privateHeaders });
+  }
   if (request.method === 'POST' || page === 'review') await ensureWorkroomActivity(db);
   if (page === 'review') return renderWorkroomReview(db, url, env, renderPage);
   if ((page === 'home' || page === 'note') && url.searchParams.has('notes-data')) {
@@ -2236,7 +2552,6 @@ async function handleWorkroom(request, env, url) {
         headers: { ...privateHeaders, 'Content-Type': 'application/json; charset=utf-8' },
       });
     }
-    if (get('return_to') === 'focus') return workroomRedirect(url, workroomOverviewUrl + (task ? '&saved' : '&status-conflict') + '#fokus-hari-ini', 303);
     if (get('return_to') === 'today') return workroomRedirect(url, workroomOverviewUrl + (task ? '&saved' : '&status-conflict'), 303);
     if (get('return_to') === 'home') {
       const day = get('day');

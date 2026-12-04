@@ -41,6 +41,39 @@ export function mount(panel, signal) {
   let visibleMonth = selected.slice(0, 7);
   let revision = 0;
 
+  const planner = root.querySelector('#sesi-fokus');
+  let plannerDay = initialDay;
+  let plannerRequest;
+
+  async function showPlannerDay(day) {
+    if (!planner || day === plannerDay) return;
+    plannerDay = day;
+    plannerRequest?.abort();
+    const controller = new AbortController();
+    plannerRequest = controller;
+    const requestSignal = AbortSignal.any([signal, controller.signal]);
+    const content = planner.querySelector('[data-planner-agenda-content]');
+    content.textContent = 'Memuat blok waktu…';
+    content.setAttribute('aria-busy', 'true');
+    try {
+      const response = await fetch(calendarPath + '?planner-day=' + encodeURIComponent(day), { signal: requestSignal });
+      if (!response.ok) throw new Error('Planner request failed');
+      const template = document.createElement('template');
+      template.innerHTML = await response.text();
+      const nextContent = template.content.firstElementChild;
+      if (!nextContent?.matches('[data-planner-agenda-content]')) throw new Error('Missing planner content');
+      if (!requestSignal.aborted) content.replaceWith(nextContent);
+    } catch {
+      if (requestSignal.aborted) return;
+      plannerDay = null;
+      content.removeAttribute('aria-busy');
+      const retry = document.createElement('a');
+      retry.href = calendarPath + '?day=' + encodeURIComponent(day) + '#sesi-fokus';
+      retry.textContent = 'Muat ulang blok waktu';
+      content.replaceChildren(retry);
+    }
+  }
+
   function setLink(link, day) {
     link.dataset.calendarDate = day;
     link.href = dayLink(day);
@@ -135,6 +168,7 @@ export function mount(panel, signal) {
   async function showDay(day) {
     const requestRevision = ++revision;
     selected = day;
+    void showPlannerDay(day);
     const month = day.slice(0, 7);
     showMonth(day);
     showWeek(day);
