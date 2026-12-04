@@ -244,6 +244,9 @@
       if (!link || link.target || link.hasAttribute('download')) return;
       if (!sidebar.contains(link) && !panel.contains(link)) return;
       const url = new URL(link.href);
+      const startsGoogleConsent = (url.pathname === '/workroom/' && url.searchParams.get('google') === 'connect') ||
+        (url.pathname === '/workroom/drive/' && url.searchParams.get('drive-auth') === 'connect');
+      if (startsGoogleConsent) return;
       if (url.origin !== location.origin || !routes.has(url.pathname) || (url.pathname === '/workroom/' && !url.search) ||
           (url.pathname === location.pathname && url.search === location.search && url.hash)) return;
       event.preventDefault();
