@@ -17,7 +17,7 @@ const workroomPages = {
   project: { path: WORKROOM + 'projects/', title: 'Proyek', icon: 'folder' },
   goal: { path: WORKROOM + 'goals/', title: 'Goals', icon: 'target' },
   review: { path: WORKROOM + 'review/', title: 'Review', icon: 'book-open' },
-  drive: { path: WORKROOM + 'drive/', title: 'Pintasan', icon: 'folder' },
+  drive: { path: WORKROOM + 'drive/', title: 'Pintasan Link', icon: 'link' },
   settings: { path: WORKROOM + 'settings/', title: 'Pengaturan', icon: 'settings' },
 };
 const privateHeaders = {
@@ -34,8 +34,15 @@ function escapeWorkroom(value) {
   })[character]);
 }
 
+const tablerIcons = new Set([
+  'home', 'checklist', 'lock', 'file-text', 'folder', 'target', 'book-open', 'link', 'settings',
+  'plus', 'more-horizontal', 'external-link', 'pencil', 'trash', 'check', 'chevron-right',
+  'calendar-day', 'sidebar-toggle', 'x',
+]);
+
 function workroomIcon(name, classes = 'ui-icon') {
-  return `<svg class="${classes}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/gentleface-icons.svg#${name}"/></svg>`;
+  const sprite = tablerIcons.has(name) ? '/workroom-tabler.svg' : '/gentleface-icons.svg';
+  return `<svg class="${classes}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="${sprite}#${name}"/></svg>`;
 }
 
 function workroomDriveLink(item, content) {
@@ -68,7 +75,7 @@ function workroomDocument(content, page) {
     <a class="workroom-wordmark" href="/" aria-label="AbanggFaisal · Website utama">${brandIcon}<strong>AbanggFaisal</strong></a>
     <button class="workroom-nav-collapse" type="button" aria-label="Tutup sidebar" aria-expanded="true" aria-controls="workroom-sidebar" hidden>
       ${brandIcon}
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M9 5v14m7-9-2 2 2 2"/></svg>
+      ${workroomIcon('sidebar-toggle')}
     </button>
     </div>
     ${Object.entries(workroomPages).filter(([key]) => !['today', 'privateNotes', 'project'].includes(key)).map(entry =>
@@ -549,7 +556,7 @@ function workroomTaskToggle(task, context) {
   return `<form method="post" action="${workroomPages.task.path}" data-task-toggle>
     ${Object.entries({ kind: 'task', id: task.id, expected: task.status, status: done ? 'reopen' : 'done', ...context })
       .map(([name, value]) => `<input type="hidden" name="${name}" value="${escapeWorkroom(value)}">`).join('')}
-    <button name="action" value="status" class="task-checkbox" role="checkbox" aria-checked="${done}" data-title="${title}" aria-label="${done ? 'Buka kembali' : 'Tandai selesai'}: ${title}"><span class="task-pixel-checkbox" aria-hidden="true"><svg class="task-pixel-checkmark" viewBox="0 0 20 20" focusable="false"><path d="m2 10 5 5.5 11-11"/></svg></span></button>
+    <button name="action" value="status" class="task-checkbox" role="checkbox" aria-checked="${done}" data-title="${title}" aria-label="${done ? 'Buka kembali' : 'Tandai selesai'}: ${title}"><span class="task-pixel-checkbox" aria-hidden="true">${workroomIcon('check', 'task-pixel-checkmark')}</span></button>
   </form>`;
 }
 
@@ -1744,10 +1751,16 @@ function renderWorkroomDriveShortcuts({ items: results, categories: groups }, ur
       <button>Hapus kategori</button>
     </form>`}
   </details>`;
-  const list = items => items.length ? '<ul>' + items.map(item => `<li>
-    ${workroomDriveLink(item, `<strong>${e(item.title)}</strong>`)}
-    <details><summary aria-label="Edit pintasan ${e(item.title)}">Edit</summary>${form(item)}${remove(item)}</details>
-  </li>`).join('') + '</ul>' : '<p>Belum ada pintasan.</p>';
+  const list = items => items.length ? '<ul class="shortcut-list">' + items.map(item => {
+    const domain = URL.canParse(item.href) ? new URL(item.href).hostname : '';
+    return `<li>
+      ${workroomDriveLink(item, `${workroomIcon('link')}<span class="shortcut-label"><strong>${e(item.title)}</strong>${domain ? `<small>${e(domain)}</small>` : ''}</span>${workroomIcon('external-link')}`)}
+      <details class="shortcut-edit">
+        <summary aria-label="Edit pintasan ${e(item.title)}" title="Edit pintasan">${workroomIcon('pencil')}</summary>
+        ${form(item)}${remove(item)}
+      </details>
+    </li>`;
+  }).join('') + '</ul>' : '<p>Belum ada pintasan.</p>';
   const status = url.searchParams.get('drive');
   const feedback = `${status === 'saved' ? '<p role="status">Pintasan tersimpan.</p>' : ''}
     ${status === 'invalid' ? '<p role="alert">Periksa nama, kategori, dan URL HTTP atau HTTPS.</p>' : ''}
@@ -1762,8 +1775,8 @@ function renderWorkroomDriveShortcuts({ items: results, categories: groups }, ur
     return `<div class="dashboard-content workroom-drive" id="pintasan-drive">
       <div class="workroom-drive-toolbar">
         <div class="workroom-drive-title">
-          <span>${workroomIcon('folder')}</span>
-          <h1>Pintasan</h1>
+          <span>${workroomIcon('link')}</span>
+          <h1>Pintasan Link</h1>
         </div>
         <details class="workroom-drive-add">
           <summary>${workroomIcon('plus')} Tambah pintasan</summary>
@@ -1787,17 +1800,14 @@ function renderWorkroomDriveShortcuts({ items: results, categories: groups }, ur
           ${categories.map(({ key, label, items }) =>
             `<section class="workroom-drive-group" id="drive-${key}" aria-labelledby="drive-label-${key}">
               <div class="shortcut-category-heading"><h2 id="drive-label-${key}">${e(label)}</h2>${categoryEdit({ key, label })}</div>
-              ${items.length ? `<ul>${items.map(item => `<li>
-                ${workroomDriveLink(item, `${workroomIcon('link')}<strong>${e(item.title)}</strong>${workroomIcon('external-link')}`)}
-                <details><summary aria-label="Edit pintasan ${e(item.title)}">${workroomIcon('pencil')}<span>Edit</span></summary>${form(item)}${remove(item)}</details>
-              </li>`).join('')}</ul>` : '<p>Belum ada pintasan.</p>'}
+              ${list(items)}
             </section>`).join('')}
         </div>
       </div>
     </div>`;
   }
   return `<section class="collection recent-notes" id="pintasan-drive">
-    <h2>Pintasan</h2>
+    <h2>Pintasan Link</h2>
     ${feedback}
     ${list(results)}
     ${add}
@@ -1975,10 +1985,10 @@ async function renderWorkroom(db, page, url, env, renderPage, driveShortcuts = [
           </section>
         </div>
         <div class="dashboard-stats">
-          <a href="${workroomPages.task.path}">Tugas terbuka<strong data-overview-open-count>${counts.tasks}</strong></a>
-          <a href="${workroomPages.project.path}">Proyek aktif<strong>${counts.projects}</strong></a>
-          <a href="${workroomPages.note.path}">Catatan<strong>${counts.notes}</strong></a>
-          <a href="${workroomPages.goal.path}">Goals aktif<strong>${counts.goals}</strong></a>
+          <a href="${workroomPages.task.path}"><span>${workroomIcon('checklist')} Tugas terbuka</span><strong data-overview-open-count>${counts.tasks}</strong></a>
+          <a href="${workroomPages.project.path}"><span>${workroomIcon('folder')} Proyek aktif</span><strong>${counts.projects}</strong></a>
+          <a href="${workroomPages.note.path}"><span>${workroomIcon('file-text')} Catatan</span><strong>${counts.notes}</strong></a>
+          <a href="${workroomPages.goal.path}"><span>${workroomIcon('target')} Goals aktif</span><strong>${counts.goals}</strong></a>
         </div>
         <section class="collection recent-notes"><h2>Catatan terbaru</h2>
           ${entries.some(entry => entry.kind === 'note') ? '<ul>' + entries.filter(entry => entry.kind === 'note').slice(0,3).map(note => {

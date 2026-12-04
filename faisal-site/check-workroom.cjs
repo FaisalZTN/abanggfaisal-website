@@ -642,18 +642,19 @@ module.exports = async function checkWorkroom(browser, origin) {
       const original = root.getAttribute('data-workroom-theme');
       const colors = ['graphite', 'midnight', 'blue', 'light'].map(theme => {
         root.setAttribute('data-workroom-theme', theme);
-        return getComputedStyle(face).backgroundColor;
+        return getComputedStyle(face).borderTopColor;
       });
       if (original === null) root.removeAttribute('data-workroom-theme');
       else root.setAttribute('data-workroom-theme', original);
       return {
         centered: Math.abs((a.left + a.right) / 2 - (b.left + b.right) / 2) < .5 &&
           Math.abs((a.top + a.bottom) / 2 - (b.top + b.bottom) / 2) < .5,
-        colors: new Set(colors).size,
+        outlined: colors.every(color => color !== "rgba(0, 0, 0, 0)"),
+        empty: getComputedStyle(face).backgroundColor === "rgba(0, 0, 0, 0)",
         width: a.width, height: a.height, faceSize: b.width,
       };
     });
-    assert.deepEqual(layout, { centered: true, colors: 4, width: 44, height: 44, faceSize: 16 });
+    assert.deepEqual(layout, { centered: true, outlined: true, empty: true, width: 44, height: 44, faceSize: 16 });
     assert.equal(await pixel.evaluate(element => getComputedStyle(element).transitionDuration), '0s');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     assert.match(await pixel.locator('.task-pixel-checkmark').evaluate(element => getComputedStyle(element).transform), /^matrix\(0,/);
@@ -961,11 +962,11 @@ module.exports = async function checkWorkroom(browser, origin) {
     assert.doesNotMatch(await unauthenticated.text(), /pintasan-drive/);
 
     await page.setViewportSize({ width: 1280, height: 900 });
-    const desktopDrive = page.locator('.workroom-nav > a[aria-label="Pintasan"]');
-    assert.match(await desktopDrive.locator('use').getAttribute('href'), /#folder$/);
+    const desktopDrive = page.locator('.workroom-nav > a[aria-label="Pintasan Link"]');
+    assert.match(await desktopDrive.locator('use').getAttribute('href'), /^\/workroom-tabler\.[a-f0-9]{12}\.svg#link$/);
     await desktopDrive.click();
     await page.waitForURL(drivePageUrl);
-    await page.getByRole('heading', { name: 'Pintasan', exact: true }).waitFor();
+    await page.getByRole('heading', { name: 'Pintasan Link', exact: true }).waitFor();
     assert.equal(await page.locator('main').evaluate(element => getComputedStyle(element).animationName), 'none');
     for (const name of ['Proyek', 'Akademik', 'TBM-Cs', 'Tugas Akhir', 'Lainnya']) {
       await page.getByRole('region', { name, exact: true }).waitFor();
@@ -1018,7 +1019,7 @@ module.exports = async function checkWorkroom(browser, origin) {
     await page.setViewportSize({ width: 360, height: 800 });
     assert.equal(await desktopDrive.isVisible(), false);
     await page.getByLabel('Lainnya', { exact: true }).click();
-    await page.locator('.workroom-nav-menu').getByRole('link', { name: 'Pintasan' }).click();
+    await page.locator('.workroom-nav-menu').getByRole('link', { name: 'Pintasan Link' }).click();
     await page.waitForURL(drivePageUrl);
     const academic = page.getByRole('region', { name: 'Akademik', exact: true });
     await checkShortcut(academic.getByRole('link', { name: /Folder Kerja/ }), 'Folder Kerja', editedUrl);

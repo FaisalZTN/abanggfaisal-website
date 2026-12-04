@@ -22,6 +22,7 @@ def asset(name, data=None):
     return '/'+versioned
 icon_source = (P/'public/gentleface-icons.svg').read_text()
 gentleface_url = asset('gentleface-icons.svg')
+tabler_url = asset('workroom-tabler.svg')
 public_icons = {'arrow-left', 'arrow-right', 'arrow-up', 'external-link', 'brand-instagram', 'chevron-left', 'chevron-right'}
 selected_symbols = ''.join(re.findall(
     r'<symbol id="(?:' + '|'.join(sorted(public_icons)) + r')"[^>]*>.*?</symbol>', icon_source, flags=re.S,
@@ -49,7 +50,7 @@ def workroom_asset_data(name):
     return (P / 'public' / name).read_bytes().replace(b'/gentleface-icons.svg', gentleface_url.encode())
 
 workroom_worker = D / '_worker.js'
-workroom_source = workroom_worker.read_text(encoding='utf-8').replace('/gentleface-icons.svg', gentleface_url)
+workroom_source = workroom_worker.read_text(encoding='utf-8').replace('/gentleface-icons.svg', gentleface_url).replace('/workroom-tabler.svg', tabler_url)
 # Bundle the editor only for the Notes panel. Keep the existing Pages build command.
 editor_lock = hashlib.sha256((P / 'package-lock.json').read_bytes()).hexdigest()
 editor_stamp = P / 'node_modules/.workroom-editor-lock'
