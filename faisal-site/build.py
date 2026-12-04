@@ -139,7 +139,9 @@ def card(x,kind,heading=3,eager=False):
     meta=x['category']+(' · '+x['iso_date']+' · '+str(x['minutes'])+' menit baca' if kind=='journal' else ' · Digital')
     return f'<a class="card" data-category="{e(x["category"])}" data-search="{e(x["title"]+" "+x["short"])}" href="{url}">{media(x,art(x["art"],"a thought to keep" if kind=="journal" else x["title"]), eager, decorative=True)}<div class="meta">{e(meta)}</div><h{heading}>{e(x["title"])}</h{heading}><p>{e(x["short"])}</p><span class="text-link">'+('Baca tulisan @@arrow-right@@' if kind=='journal' else label(x))+'</span></a>'
 def grid(items,kind,heading=3,first_cover_eager=False):return '<div class="grid">'+''.join(card(x,kind,heading,first_cover_eager and index == 0) for index,x in enumerate(items))+'</div>' if items else '<p class="notice">'+('Tulisan sedang dipersiapkan.' if kind=='journal' else 'Karya digital sedang dipersiapkan. Nantikan pembaruannya di sini.')+'</p>'
-def head(eyebrow,title,desc):return f'<section class="page-hero"><div class="eyebrow">{eyebrow}</div><h1>{title}</h1><p class="intro">{desc}</p></section>'
+def head(eyebrow,title,desc,extra_class=""):
+    classes = "page-hero" + (" " + extra_class if extra_class else "")
+    return f'<section class="{classes}"><div class="eyebrow">{eyebrow}</div><h1>{title}</h1><p class="intro">{desc}</p></section>'
 def write(path,title,desc,body,section='home',item=None):
     item=item or {}
     brand = 'abanggfaisal'
@@ -200,8 +202,8 @@ home_links = f"""
 write('/','Ruang untuk berpikir, menulis, dan berkarya','Journal personal dan karya digital Faisal.',f'''<section class="hero"><div><div class="eyebrow">A PERSONAL SPACE · EST. 2026</div><h1>Thoughts to keep.<br><em>Stories to share.</em></h1><p class="intro">Ruang kecil untuk merawat rasa ingin tahu, menuliskan pengalaman, dan membagikan karya yang berguna.</p><div class="actions"><a class="btn" href="/journal/">Jelajahi Journal @@arrow-right@@</a><a class="text-link" href="/shop/">Temukan karya saya @@arrow-right@@</a></div></div>{art(1,'a quiet place to begin')}</section>{home_links}<section class="section"><div class="section-head"><div><div class="eyebrow">01 / WORDS & REFLECTIONS</div><h2>From the journal.</h2></div><a href="/journal/">Semua tulisan @@arrow-right@@</a></div>{grid(articles[:3],'journal')}</section><section class="section"><div class="section-head"><div><div class="eyebrow">02 / DIGITAL CREATIONS</div><h2>Made with intention.</h2></div><a href="/shop/">Kunjungi Shop @@arrow-right@@</a></div>{grid(products[:3],'shop')}</section><section class="section split"><div><div class="eyebrow">03 / THE PERSON BEHIND IT</div><h2>Belajar. Mencatat.<br><em>Berbagi.</em></h2></div><div><p class="intro">Saya Faisal, mahasiswa kedokteran yang tertarik pada proses belajar, tulisan reflektif, dan desain. Website ini menjadi ruang untuk mempertemukan ketiganya.</p><a class="link-action" href="/about/">Kenali saya lebih dekat @@arrow-right@@</a></div></section>''')
 for kind,items,title,desc in [('journal',articles,'A collection of thoughts.','Refleksi, opini, dan catatan personal. Satu tulisan, satu cara baru melihat pengalaman.'),('shop',products,'Useful things, thoughtfully made.','E-book, template, desain, dan materi pembelajaran untuk menemani proses Anda.')]:
     cats=sorted({x['category'] for x in items})
-    toolbar='<div class="toolbar"><label for="search">Cari '+('tulisan' if kind=='journal' else 'produk')+'</label><input id="search" type="search" placeholder="Ketik kata kunci…"><label for="category">Kategori</label><select id="category"><option value="">Semua kategori</option>'+''.join(f'<option>{e(c)}</option>' for c in cats)+'</select></div><p id="count" role="status"></p>' if items else ''
-    write('/'+kind+'/',kind.title(),desc,head('THE '+kind.upper(),title,desc)+toolbar+'<div id="results">'+grid(items,kind,2,first_cover_eager=kind=='journal')+'</div>'+'<p id="empty" hidden>Tidak ditemukan. Coba kata kunci atau kategori lain.</p>',kind)
+    toolbar='<div class="toolbar catalog-toolbar"><label for="search">Cari '+('tulisan' if kind=='journal' else 'produk')+'</label><input id="search" type="search" placeholder="Ketik kata kunci…"><label for="category">Kategori</label><select id="category"><option value="">Semua kategori</option>'+''.join(f'<option>{e(c)}</option>' for c in cats)+'</select></div><p id="count" role="status"></p>' if items else ''
+    write('/'+kind+'/',kind.title(),desc,head('THE '+kind.upper(),title,desc,extra_class='catalog-intro')+toolbar+'<div id="results">'+grid(items,kind,2,first_cover_eager=kind=='journal')+'</div>'+'<p id="empty" hidden>Tidak ditemukan. Coba kata kunci atau kategori lain.</p>',kind)
 for a in articles:
     outline = []
     prose = render_article(a, outline=outline)
@@ -221,7 +223,7 @@ for a in articles:
           <div class="journal-actions">
             <a class="btn journal-start" href="#isi-artikel">Mulai baca @@arrow-right@@</a>
             <button type="button" class="btn journal-story-trigger" data-journal-story="{journal_story_url}"
-              data-article-slug="{a['id']}" hidden>@@brand-instagram@@ Bagikan ke Story</button>
+              data-article-slug="{a['id']}" hidden>{site_icon("brand-instagram")} Bagikan ke Story</button>
             <p class="journal-story-status" role="status"></p>
           </div>
         </div>
