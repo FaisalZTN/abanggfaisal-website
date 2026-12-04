@@ -950,52 +950,32 @@ main:has(.notes-desk) { padding-top:1.5rem; }
   background: transparent;
   color: var(--muted);
 }
-/*
- * From Uiverse.io by xbeat_5120 - https://uiverse.io/xbeat_5120/quiet-firefox-74
- * MIT License, Copyright (c) xbeat_5120 (X Beat Ghost.611)
- */
 .task-pixel-checkbox {
   display: grid;
   place-items: center;
   inline-size: 16px;
   block-size: 16px;
-  background: var(--accent);
-  box-shadow:
-    0 0 0 1.5px var(--paper),
-    0 0 0 3px var(--ink),
-    0 0 0 4.5px var(--paper);
-  image-rendering: pixelated;
+  box-sizing: border-box;
+  border: 1.5px solid var(--muted);
+  border-radius: 3px;
   pointer-events: none;
 }
 .task-pixel-checkmark {
-  inline-size: 16px;
-  block-size: 16px;
-  fill: none;
-  stroke: var(--paper);
-  stroke-width: 3;
-  stroke-linecap: square;
-  stroke-linejoin: round;
+  inline-size: 13px;
+  block-size: 13px;
   transform: scale(0);
+}
+.task-checkbox[aria-checked="true"] .task-pixel-checkbox {
+  color: var(--accent);
+  border-color: currentColor;
 }
 .task-checkbox[aria-checked="true"] .task-pixel-checkmark { transform: scale(1); }
 @media (hover: hover) {
-  .task-checkbox:hover .task-pixel-checkbox { background: color-mix(in srgb, var(--accent) 80%, var(--paper)); }
+  .task-checkbox:hover .task-pixel-checkbox { border-color: var(--ink); }
 }
-.task-checkbox:active .task-pixel-checkbox { background: color-mix(in srgb, var(--accent) 70%, var(--paper)); }
-.task-checkbox:focus-visible { outline: 2px dashed var(--ink); outline-offset: 1px; }
+.task-checkbox:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
 @media (prefers-reduced-motion: no-preference) {
-  .task-pixel-checkbox { transition: background-color .1s steps(1), transform .1s steps(1); }
   .task-pixel-checkmark { transition: transform .1s ease-out; }
-  .task-checkbox:active .task-pixel-checkbox { transform: translateY(1px); }
-}
-@media (forced-colors: active) {
-  .task-checkbox:is(:hover, :active) .task-pixel-checkbox,
-  .task-pixel-checkbox {
-    forced-color-adjust: none;
-    background: Canvas;
-    box-shadow: 0 0 0 1.5px ButtonText;
-  }
-  .task-pixel-checkmark { stroke: ButtonText; }
 }
 .quick-check-feedback { color: var(--muted); }
 .quick-check-feedback:empty, .daily-task-meta:not(:has(small:not([hidden]))), [data-task-doing][hidden], [data-task-overdue][hidden] { display: none; }
@@ -2319,4 +2299,52 @@ img[data-image-selected] { opacity: 0; }
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;
+}
+
+/* Workroom cards and shortcut rows */
+.dashboard-stats a > span {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.dashboard-stats .ui-icon, .shortcut-list .ui-icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.dashboard-stats .ui-icon { color: var(--accent); }
+.shortcut-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .25rem;
+  align-items: start;
+}
+.shortcut-list > li > a {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 44px;
+}
+.shortcut-label {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.shortcut-label small { color: var(--muted); font-size: .8125rem; }
+.shortcut-list > li > details[open] { grid-column: 1 / -1; }
+.shortcut-list .shortcut-edit > summary {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  border-radius: .6rem;
+  cursor: pointer;
+  list-style: none;
+}
+.shortcut-edit > summary::-webkit-details-marker { display: none; }
+.shortcut-edit > summary:hover { background: var(--selected); }
+:is(.dashboard-stats a, .shortcut-list a, .shortcut-list summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
