@@ -109,6 +109,7 @@ async function makeStory(article) {
 
 export async function openJournalStory(trigger) {
   const article = trigger.closest('article');
+  const articleUrl = document.querySelector('link[rel=canonical]').href;
   const filename = trigger.dataset.articleSlug + '-story.png';
   const image = await makeStory(article);
   const file = new File([image], filename, { type: 'image/png' });
@@ -123,16 +124,32 @@ export async function openJournalStory(trigger) {
       <form method="dialog"><button type="submit" aria-label="Tutup">×</button></form>
     </div>
     <img width="1080" height="1920" alt="Pratinjau kartu Story artikel">
-    <p data-story-help>Pilih Instagram Stories jika tersedia di menu berbagi, atau unggah gambar dari galeri.</p>
+    <p>Salin link artikel. Di editor Instagram Story, pilih stiker <strong>Link</strong> lalu tempel tautannya.</p>
     <div class="journal-story-actions">
       <button type="button" class="btn" data-story-share hidden>Bagikan gambar</button>
       <a class="btn journal-story-trigger" download>Unduh PNG</a>
+      <button type="button" class="btn journal-story-trigger" data-story-copy>Salin link artikel</button>
     </div>
+    <input type="url" class="journal-story-url" aria-label="Link artikel" readonly hidden>
     <p role="status"></p>`;
   dialog.querySelector('img').src = url;
   const download = dialog.querySelector('a');
   download.href = url;
   download.download = filename;
+  const status = dialog.querySelector('[role="status"]');
+  const linkField = dialog.querySelector('input');
+  linkField.value = articleUrl;
+  dialog.querySelector('[data-story-copy]').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(articleUrl);
+      status.textContent = 'Link artikel disalin.';
+    } catch {
+      linkField.hidden = false;
+      linkField.focus();
+      linkField.select();
+      status.textContent = 'Salin link dari kolom di atas.';
+    }
+  });
   const share = dialog.querySelector('[data-story-share]');
   if (navigator.share && navigator.canShare?.(payload)) {
     share.hidden = false;
@@ -140,13 +157,10 @@ export async function openJournalStory(trigger) {
       try {
         await navigator.share(payload);
       } catch (error) {
-        if (error.name !== 'AbortError') dialog.querySelector('[role="status"]').textContent =
+        if (error.name !== 'AbortError') status.textContent =
           'Gambar belum bisa dibagikan. Kamu bisa mengunduh PNG.';
       }
     });
-  } else {
-    dialog.querySelector('[data-story-help]').textContent =
-      'Unduh PNG, lalu unggah gambar dari galeri ke Instagram Story.';
   }
   dialog.addEventListener('close', () => {
     dialog.remove();
