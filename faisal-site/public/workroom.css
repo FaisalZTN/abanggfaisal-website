@@ -2277,7 +2277,7 @@ img[data-image-selected] { opacity: 0; }
   .workroom-nav { transition: width .2s var(--workroom-motion-ease); }
 }
 
-:is(.planner-daily, .planner-weekly) { min-inline-size: 0; scroll-margin-block-start: 1rem; }
+.planner-weekly { min-inline-size: 0; scroll-margin-block-start: 1rem; }
 .planner-outcomes, .planner-form { display: grid; gap: .75rem; }
 .planner-outcome { min-inline-size: 0; padding: .75rem; border: 1px solid var(--line); border-radius: .65rem; }
 .planner-outcome h3 { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
@@ -2290,7 +2290,26 @@ img[data-image-selected] { opacity: 0; }
 .planner-form .planner-check { display: flex; align-items: center; gap: .6rem; min-block-size: 44px; padding: .25rem; overflow-wrap: anywhere; cursor: pointer; }
 .planner-check input { flex: 0 0 1.25rem; inline-size: 1.25rem; block-size: 1.25rem; min-block-size: 0; margin: 0; accent-color: var(--accent); }
 .planner-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-.planner-focus-list { display: grid; gap: .35rem; padding-inline-start: 1.25rem; overflow-wrap: anywhere; }
-.planner-focus-task { display: flex; align-items: center; gap: .5rem; }
-.planner-focus-task form { margin: 0; padding: 0; }
-.planner-focus-task small { display: block; color: var(--muted); }
+
+.planner-extra { min-inline-size: 0; }
+:is(.planner-extra, .planner-measure, .planner-weekly) { scroll-margin-block-start: 1rem; }
+.planner-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .6rem; }
+.planner-reflections { overflow-wrap: anywhere; }
+.planner-reflections dt { font-weight: 650; }
+.planner-reflections dd { margin: .15rem 0 .85rem; white-space: pre-wrap; }
+.planner-block-list { list-style: none; padding: 0; }
+.planner-block-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-block: .45rem;
+  border-block-end: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.planner-block-list li > div { display: grid; min-inline-size: 0; }
+.planner-block-list li > form { flex: none; margin: 0; }
+.planner-block-list small { color: var(--muted); }
+.planner-task-followup { grid-column: 1 / -1; min-inline-size: 0; }
+.planner-measure { margin-block: .75rem; }
+.planner-measure progress { inline-size: min(100%, 20rem); accent-color: var(--accent); }
