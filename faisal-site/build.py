@@ -186,7 +186,7 @@ home_destinations = (
 destination_cards = []
 for destination_title, url, summary, cover in home_destinations:
     image = tag(cover, '', css='site-destination-cover', sizes='(max-width: 600px) 100vw, 50vw') if cover else ''
-    schedule = '<a class="link-action" href="/ruang-belajar/#ringkasan-jadwal">Jadwal kuliah hari ini</a>' if url == '/ruang-belajar/' else ''
+    schedule = '<a class="link-action" href="/ruang-belajar/#jadwal-kuliah">Jadwal kuliah hari ini</a>' if url == '/ruang-belajar/' else ''
     destination_cards.append(
         f'<li>{image}<div><h3><a href="{url}">{destination_title} {site_icon("arrow-right")}</a></h3>'
         f'<p>{summary}</p>{schedule}</div></li>'
