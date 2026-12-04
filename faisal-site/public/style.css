@@ -1127,3 +1127,4 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
   border-radius: .5rem;
 }
 .journal-story-dialog p { font-size: .875rem; line-height: 1.5; }
+.journal-story-url { display: block; inline-size: 100%; margin-block-start: .75rem; font: inherit; }
