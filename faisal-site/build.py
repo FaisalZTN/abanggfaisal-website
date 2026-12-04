@@ -199,7 +199,29 @@ for kind,items,title,desc in [('journal',articles,'A collection of thoughts.','R
     toolbar='<div class="toolbar"><label for="search">Cari '+('tulisan' if kind=='journal' else 'produk')+'</label><input id="search" type="search" placeholder="Ketik kata kunci…"><label for="category">Kategori</label><select id="category"><option value="">Semua kategori</option>'+''.join(f'<option>{e(c)}</option>' for c in cats)+'</select></div><p id="count" role="status"></p>' if items else ''
     write('/'+kind+'/',kind.title(),desc,head('THE '+kind.upper(),title,desc)+toolbar+'<div id="results">'+grid(items,kind,2,first_cover_eager=kind=='journal')+'</div>'+'<p id="empty" hidden>Tidak ditemukan. Coba kata kunci atau kategori lain.</p>',kind)
 for a in articles:
-    body='<article class="reading"><a class="link-action" href="/journal/">@@arrow-left@@ Kembali ke Journal</a>'+head(e(a['category'])+' · '+e(a['iso_date']),e(a['title']),e(a['short']))+f'<p class="meta">{a["minutes"]} menit baca · Faisal</p>'+media(a,'',True)+'<div class="prose">'+render_article(a)+'</div>'+'<hr><a href="/journal/">Jelajahi tulisan lainnya @@arrow-right@@</a></article>'
+    outline = []
+    prose = render_article(a, outline=outline)
+    cover = media(a, '', True)
+    contents = ''
+    if outline:
+        links = ''.join(f'<li><a href="#{anchor}">{e(title)}</a></li>' for anchor, title in outline)
+        contents = f'<nav class="journal-contents" aria-labelledby="journal-contents-title"><h2 id="journal-contents-title">Daftar isi</h2><ol>{links}</ol></nav>'
+    body = f'''<article class="journal-reading">
+      <a class="link-action journal-back" href="/journal/">@@arrow-left@@ Kembali ke Journal</a>
+      <header class="journal-intro{' journal-intro-with-cover' if cover else ''}">
+        <div class="journal-intro-copy">
+          <p class="journal-category">{e(a['category'])}</p>
+          <h1>{e(a['title'])}</h1>
+          <p class="journal-byline">Faisal <span aria-hidden="true">·</span> <time datetime="{e(a['iso_date'])}">{e(a['date'])}</time> <span aria-hidden="true">·</span> {a['minutes']} menit baca</p>
+          <p class="journal-summary">{e(a['short'])}</p>
+          <a class="btn journal-start" href="#isi-artikel">Mulai baca @@arrow-right@@</a>
+        </div>
+        {cover}
+      </header>
+      {contents}
+      <div id="isi-artikel" class="prose journal-prose" tabindex="-1">{prose}</div>
+      <div class="journal-end"><a class="link-action" href="/journal/">Jelajahi tulisan lainnya @@arrow-right@@</a></div>
+    </article>'''
     related=sorted([x for x in articles if x['id']!=a['id']],key=lambda x:x['category']!=a['category'])[:3]
     if related:body+='<section class="section"><h2>Lanjutkan membaca.</h2>'+grid(related,'journal')+'</section>'
     write('/journal/'+a['id']+'/',a['title'],a['short'],body,'journal',a)

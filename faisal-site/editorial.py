@@ -66,6 +66,10 @@ def normalize(x,kind):
     return x
 
 class ArticleRenderer(mistune.HTMLRenderer):
+    def __init__(self, outline=None):
+        super().__init__(escape=True)
+        self.outline = outline
+        self.heading_count = 0
     def link(self, text, url, title=None):
         if not https_url(url):return text
         return '<a href="'+esc(url)+'" rel="noopener noreferrer">'+text+'</a>'
@@ -74,16 +78,25 @@ class ArticleRenderer(mistune.HTMLRenderer):
         return tag(url,html.unescape(re.sub('<[^>]*>','',text)),css='inline-media')
     def heading(self, text, level, **attrs):
         level=max(2,min(level,4))
-        return f'<h{level}>'+text+f'</h{level}>\n'
+        if self.outline is None:
+            return f'<h{level}>{text}</h{level}>\n'
+        self.heading_count += 1
+        anchor = f'bagian-{self.heading_count}'
+        if level == 2:
+            label = html.unescape(re.sub('<[^>]*>', '', text)).strip()
+            if label:
+                self.outline.append((anchor, label))
+        return f'<h{level} id="{anchor}">{text}</h{level}>\n'
 
-renderer=ArticleRenderer(escape=True)
-markdown=mistune.create_markdown(renderer=renderer,plugins=['table','strikethrough'])
 def table(renderer,text):
     return '<div class="table-scroll" role="region" aria-label="Tabel artikel" tabindex="0"><table>'+text+'</table></div>\n'
-renderer.register('table',table)
 
-def render_article(x):
-    if not x.get('article','').strip():return ''.join('<p>'+esc(p)+'</p>' for p in x['body'])
+def render_article(x, *, outline=None):
+    if not x.get('article', '').strip():
+        return ''.join('<p>'+esc(p)+'</p>' for p in x['body'])
+    renderer = ArticleRenderer(outline)
+    markdown = mistune.create_markdown(renderer=renderer, plugins=['table', 'strikethrough'])
+    renderer.register('table', table)
     return markdown(x['article'])
 
 def media(x, fallback, eager=False, decorative=False):
