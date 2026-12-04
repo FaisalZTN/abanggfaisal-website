@@ -704,3 +704,22 @@ if (primaryRoutes.has(renderedPath) && !location.search) {
     else location.reload();
   });
 }
+
+const journalStory = document.querySelector('[data-journal-story]');
+if (journalStory) {
+  journalStory.hidden = false;
+  journalStory.addEventListener('click', async () => {
+    const status = journalStory.parentElement.querySelector('[role="status"]');
+    journalStory.disabled = true;
+    status.textContent = 'Menyiapkan gambar Story…';
+    try {
+      const { openJournalStory } = await import(journalStory.dataset.journalStory);
+      await openJournalStory(journalStory);
+      status.textContent = '';
+    } catch {
+      status.textContent = 'Gambar Story gagal dibuat. Coba lagi.';
+    } finally {
+      journalStory.disabled = false;
+    }
+  });
+}

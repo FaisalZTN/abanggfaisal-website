@@ -92,6 +92,7 @@ workroom_source = workroom_source.replace('/* BUILD_COMMENT_SCHEMA */ []', json.
 workroom_worker.write_text(workroom_source, encoding='utf-8')
 style_url=asset('style.css')
 script_url=asset('app.js')
+journal_story_url=asset('journal-story.js')
 theme_bootstrap = '''<script>
 (() => {
   let dark = matchMedia('(prefers-color-scheme: dark)').matches;
@@ -214,7 +215,12 @@ for a in articles:
           <h1>{e(a['title'])}</h1>
           <p class="journal-byline">Faisal <span aria-hidden="true">·</span> <time datetime="{e(a['iso_date'])}">{e(a['date'])}</time> <span aria-hidden="true">·</span> {a['minutes']} menit baca</p>
           <p class="journal-summary">{e(a['short'])}</p>
-          <a class="btn journal-start" href="#isi-artikel">Mulai baca @@arrow-right@@</a>
+          <div class="journal-actions">
+            <a class="btn journal-start" href="#isi-artikel">Mulai baca @@arrow-right@@</a>
+            <button type="button" class="btn journal-story-trigger" data-journal-story="{journal_story_url}"
+              data-article-slug="{a['id']}" hidden>@@brand-instagram@@ Bagikan ke Story</button>
+            <p class="journal-story-status" role="status"></p>
+          </div>
         </div>
         {cover}
       </header>
@@ -262,7 +268,7 @@ with (D/'_headers').open('a') as headers:
         headers.write(f'\n{url}\n  Cache-Control: public, max-age=31536000, immutable\n')
     headers.write(f"""
 /*
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'sha256-{theme_hash}' https://static.cloudflareinsights.com/beacon.min.js https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; base-uri 'self'; frame-ancestors 'none'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'sha256-{theme_hash}' https://static.cloudflareinsights.com/beacon.min.js https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; base-uri 'self'; frame-ancestors 'none'
 /admin/*
   ! Content-Security-Policy-Report-Only
 """)
