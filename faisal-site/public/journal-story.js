@@ -54,7 +54,7 @@ async function makeStory(article) {
 
   context.fillStyle = '#f0f0df';
   context.font = '750 43px Inter, system-ui, sans-serif';
-  context.fillText('abangfaisal.', 84, 225);
+  context.fillText('abanggfaisal.', 84, 225);
   context.fillStyle = '#c0d7a7';
   context.font = '600 32px Inter, system-ui, sans-serif';
   context.textAlign = 'right';

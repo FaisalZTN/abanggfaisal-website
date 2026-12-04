@@ -49,7 +49,7 @@ def write_calendar(output, lectures, teachers, base, block_id, block_name, sched
         return set()
     folder = output / base.strip('/') / 'kalender'
     folder.mkdir(parents=True, exist_ok=True)
-    header = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//abangfaisal.my.id//Ruang Belajar//ID',
+    header = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//abanggfaisal.my.id//Ruang Belajar//ID',
               'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + calendar_text('Jadwal Kuliah ' + block_name)]
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     events = []
