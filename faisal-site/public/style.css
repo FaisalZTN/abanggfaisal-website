@@ -1085,7 +1085,7 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
 .journal-prose h3 { font-size: clamp(1.1875rem, 2.5vw, 1.375rem); }
 .journal-prose h4 { font-size: 1.0625rem; }
 .journal-prose > :first-child { margin-block-start: 0; }
-.journal-prose, .journal-prose [id] { scroll-margin-block-start: 6rem; }
+.journal-prose, .journal-prose [id] { scroll-margin-block-start: .75rem; }
 .journal-end { margin-block-start: 2rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); }
 
 .journal-actions, .journal-story-actions {
@@ -1128,3 +1128,52 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
 }
 .journal-story-dialog p { font-size: .875rem; line-height: 1.5; }
 .journal-story-url { display: block; inline-size: 100%; margin-block-start: .75rem; font: inherit; }
+
+.journal-prose a:any-link {
+  color: var(--accent);
+  text-decoration-line: underline !important;
+}
+
+@media (max-width: 600px) {
+  html { scroll-padding-top: 5.5rem; }
+  .hero { padding-block: 2rem; gap: 1.25rem; }
+  .hero .eyebrow { margin-block-end: .75rem; }
+  .hero h1 {
+    font-size: clamp(2rem, 10.5vw, 3.25rem);
+    margin-block: .5rem .875rem;
+  }
+  .hero .intro { margin-block: 0; }
+  .hero .actions { gap: .35rem 1rem; margin-block-start: 1rem; }
+
+  .catalog-intro { padding-block: 1.75rem 1.125rem; }
+  .catalog-intro .eyebrow { margin-block-end: .6rem; }
+  .catalog-intro h1 { font-size: clamp(2rem, 9vw, 2.75rem); margin-block: 0 .75rem; }
+  .catalog-intro .intro { margin: 0; }
+  .catalog-toolbar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: .65rem;
+    row-gap: .5rem;
+    padding: .65rem;
+  }
+  .catalog-toolbar :is(input, select) { width: 100%; min-width: 0; min-block-size: 44px; }
+
+  .journal-intro { gap: .875rem; padding-block: .75rem 1rem; }
+  .journal-intro > .cover { inline-size: min(100%, 20rem); justify-self: center; }
+  .journal-actions { gap: .5rem; }
+  .journal-actions .btn { padding: .5rem .7rem; min-block-size: 44px; }
+  .journal-actions .ui-icon { width: 20px; height: 20px; }
+  .journal-prose { margin-block-start: 1.125rem; }
+}
+
+@media (min-width: 601px) and (max-width: 959px) and (max-height: 30rem) {
+  html { scroll-padding-top: 4.75rem; }
+  .header-inner { min-height: 64px; }
+  .hero { padding-block: 1.5rem; }
+  .hero h1 { margin-block: .6rem .85rem; }
+  .hero .actions { margin-block-start: 1rem; }
+  .hero > .art { block-size: clamp(15rem, 70dvh, 22rem); }
+  .catalog-intro { padding-block: 1.5rem 1rem; }
+  .catalog-intro h1 { margin-block: .6rem .9rem; }
+}
