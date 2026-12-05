@@ -34,62 +34,73 @@ const storyPalettes = {
   white: { paper: '#ffffff', ink: '#121212', muted: '#565656', line: '#d4d4d4', cover: '#ededed' },
 };
 
-function drawBlur(context, palette, cover) {
-  const glow = context.createRadialGradient(780, 680, 80, 690, 790, 970);
-  glow.addColorStop(0, palette.cover);
-  glow.addColorStop(1, palette.paper);
-  context.fillStyle = glow;
-  context.fillRect(0, 0, 1080, 1920);
-  if (!cover?.naturalWidth) return;
-  context.save();
-  const scale = Math.max(1300 / cover.naturalWidth, 1350 / cover.naturalHeight);
-  const width = cover.naturalWidth * scale;
-  const height = cover.naturalHeight * scale;
-  context.filter = 'grayscale(1) blur(105px)';
-  const fade = context.createLinearGradient(0, 720, 0, 1500);
-  fade.addColorStop(0, 'transparent');
-  fade.addColorStop(1, palette.paper);
-  context.globalAlpha = 0.16;
-  context.drawImage(cover, (1080 - width) / 2, 530 - height / 2, width, height);
-  context.restore();
-  context.fillStyle = fade;
-  context.fillRect(0, 720, 1080, 1200);
+const coverFrame = { x: 84, y: 322, width: 912, height: 540 };
+
+function drawBlur(context, cover, artwork, palette) {
+  if (!artwork) return;
+  const strip = document.createElement('canvas');
+  strip.width = coverFrame.width;
+  strip.height = 192;
+  const effect = strip.getContext('2d');
+  const sampleHeight = Math.max(1, Math.round(cover.naturalHeight * 0.3));
+  const offset = artwork.x - coverFrame.x;
+
+  effect.fillStyle = palette.cover;
+  effect.fillRect(offset, 0, artwork.width, strip.height);
+  effect.globalAlpha = .72;
+  effect.filter = 'saturate(.6) blur(26px)';
+  effect.drawImage(cover, 0, cover.naturalHeight - sampleHeight, cover.naturalWidth, sampleHeight,
+    offset, -40, artwork.width, strip.height + 40);
+  effect.filter = 'none';
+  effect.globalAlpha = 1;
+  effect.globalCompositeOperation = 'destination-in';
+  const fade = effect.createLinearGradient(0, 0, 0, strip.height);
+  fade.addColorStop(0, 'rgba(0, 0, 0, .32)');
+  fade.addColorStop(.38, 'rgba(0, 0, 0, .14)');
+  fade.addColorStop(1, 'transparent');
+  effect.fillStyle = fade;
+  effect.fillRect(0, 0, strip.width, strip.height);
+
+  context.drawImage(strip, coverFrame.x, coverFrame.y + coverFrame.height);
 }
 
-function drawBirds(context, color) {
-  const flock = [
-    [860, 1745, 0.84, -0.26], [959, 1698, 0.52, 0.29],
-    [737, 1822, 1.04, -0.38], [954, 1813, 0.67, -0.62],
+function drawBirds(context) {
+  const birds = [
+    {
+      body: 'M-57 19 Q-33 10 -15 11 C-31 -6 -52 -26 -61 -57 Q-33 -45 -12 -23 L2 -5 Q11 -35 35 -52 Q28 -30 35 -12 Q48 -16 55 -6 L68 0 L55 5 Q45 26 22 29 Q-5 33 -24 24 Q-43 32 -63 29 Z',
+      details: 'M-52 -44 Q-36 -23 -18 -12 M-42 -37 Q-31 -20 -16 -9 M4 -5 Q18 -17 27 -36 M-32 20 L-54 25 M-11 19 Q9 28 22 22 M31 14 L38 10 M46 -4 h1',
+    },
+    {
+      body: 'M-67 9 Q-41 5 -19 3 Q-46 -19 -55 -44 Q-24 -33 -4 -11 Q5 -20 24 -49 Q22 -26 15 -8 Q31 -17 47 -9 Q55 -6 55 1 L66 7 L51 12 Q31 37 2 25 Q-11 21 -22 15 Q-46 20 -64 17 Z',
+      details: 'M-44 -34 Q-29 -17 -14 -8 M-33 -27 L-11 -10 M11 -10 Q22 -24 22 -35 M-30 12 L-55 14 M-5 18 Q10 26 23 20 M34 15 L41 10 M45 0 h1',
+    },
+    {
+      body: 'M-57 15 Q-35 4 -11 6 Q-15 -15 -38 -47 Q-10 -38 10 -5 Q27 -17 41 -6 L53 1 L44 8 Q35 20 20 22 Q40 36 46 55 Q17 47 4 28 Q-14 25 -25 19 L-60 24 Z',
+      details: 'M-29 -37 Q-15 -21 -9 -8 M-22 -36 L-3 -10 M12 26 Q24 41 36 45 M21 27 L39 49 M-37 15 L-52 19 M1 15 Q16 21 26 15 M34 -1 h1',
+    },
   ];
-  for (const [x, y, scale, rotation] of flock) {
+  const flock = [
+    [695, 1763, .73, -.28, 1, '#f6e9cf'],
+    [822, 1710, .87, -.36, 0, '#ebbb9e'],
+    [958, 1694, .47, -.54, 2, '#f6e9cf'],
+    [916, 1801, 1.0, -.19, 2, '#ebbb9e'],
+  ];
+  for (const [x, y, scale, rotation, pose, feather] of flock) {
+    const bird = birds[pose];
+    const body = new Path2D(bird.body);
     context.save();
     context.translate(x, y);
     context.rotate(rotation);
     context.scale(scale, scale);
-    context.strokeStyle = color;
-    context.lineWidth = 3.4;
-    context.lineCap = 'round';
+    context.fillStyle = feather;
+    context.strokeStyle = '#292132';
+    context.lineWidth = 4;
     context.lineJoin = 'round';
-    context.globalAlpha = 0.66;
-    context.beginPath();
-    context.moveTo(-45, 14);
-    context.bezierCurveTo(-14, 4, -58, -21, -70, -53);
-    context.bezierCurveTo(-45, -34, -14, -31, 2, -5);
-    context.bezierCurveTo(23, -15, 37, -13, 42, 0);
-    context.lineTo(54, 5);
-    context.lineTo(42, 10);
-    context.bezierCurveTo(27, 29, 3, 34, -19, 25);
-    context.lineTo(-56, 28);
-    context.lineTo(-45, 14);
-    context.moveTo(-48, -31);
-    context.bezierCurveTo(-33, -20, -19, -14, -12, 1);
-    context.moveTo(-26, 12);
-    context.quadraticCurveTo(-4, 22, 12, 19);
-    context.stroke();
-    context.beginPath();
-    context.arc(32, 0, 2.2, 0, Math.PI * 2);
-    context.fillStyle = color;
-    context.fill();
+    context.lineCap = 'round';
+    context.fill(body);
+    context.stroke(body);
+    context.lineWidth = 2.5;
+    context.stroke(new Path2D(bird.details));
     context.restore();
   }
 }
@@ -113,8 +124,16 @@ async function makeStory(article, theme, backdrop) {
 
   context.fillStyle = palette.paper;
   context.fillRect(0, 0, 1080, 1920);
-  if (backdrop === 'blur') drawBlur(context, palette, cover);
-  if (backdrop === 'birds') drawBirds(context, palette.muted);
+  const frame = coverFrame;
+  let artwork;
+  if (cover?.naturalWidth && cover.naturalHeight) {
+    const scale = Math.min(frame.width / cover.naturalWidth, frame.height / cover.naturalHeight);
+    const width = cover.naturalWidth * scale;
+    const height = cover.naturalHeight * scale;
+    artwork = { x: frame.x + (frame.width - width) / 2, y: frame.y + (frame.height - height) / 2, width, height };
+  }
+  if (backdrop === 'blur') drawBlur(context, cover, artwork, palette);
+  if (backdrop === 'birds') drawBirds(context);
   context.textBaseline = 'top';
 
   context.fillStyle = palette.ink;
@@ -128,15 +147,12 @@ async function makeStory(article, theme, backdrop) {
 
   context.save();
   context.beginPath();
-  context.roundRect(84, 322, 912, 540, 30);
+  context.roundRect(frame.x, frame.y, frame.width, frame.height, 30);
   context.clip();
   context.fillStyle = palette.cover;
-  context.fillRect(84, 322, 912, 540);
-  if (cover?.naturalWidth && cover.naturalHeight) {
-    const scale = Math.min(912 / cover.naturalWidth, 540 / cover.naturalHeight);
-    const width = cover.naturalWidth * scale;
-    const height = cover.naturalHeight * scale;
-    context.drawImage(cover, 84 + (912 - width) / 2, 322 + (540 - height) / 2, width, height);
+  context.fillRect(frame.x, frame.y, frame.width, frame.height);
+  if (artwork) {
+    context.drawImage(cover, artwork.x, artwork.y, artwork.width, artwork.height);
   } else {
     context.strokeStyle = palette.muted;
     context.lineWidth = 4;
