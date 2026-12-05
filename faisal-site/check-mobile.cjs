@@ -78,10 +78,13 @@ async function checkStudyFlow(page, width) {
   assert.doesNotMatch(await tomorrow.textContent(), /Antivirus/);
   if (width === 320) {
     const result = await page.request.get(base + '/ruang-belajar/kalender/kuliah-antivirus.ics');
-    assert.equal(result.status(), 404);
-    const rescheduled = page.locator('#antivirus');
-    assert.match(await rescheduled.textContent(), /Waktu baru belum ditentukan/);
-    assert.equal(await rescheduled.locator('a[href$=".ics"]').count(), 0);
+    assert.equal(result.status(), 200);
+    const calendar = await result.text();
+    assert.match(calendar, /^DTSTART:20261208T003000Z\r?$/m);
+    assert.match(calendar, /^DTEND:20261208T020000Z\r?$/m);
+    assert.match(calendar, /^LOCATION:Zoom\r?$/m);
+    const antivirus = page.locator('#antivirus');
+    assert.equal(await antivirus.locator('a[href$="kuliah-antivirus.ics"]').count(), 1);
   }
 
   await page.evaluate(() => {
