@@ -113,9 +113,12 @@ theme_bootstrap = '''<script>
   document.querySelector('meta[name=theme-color]').content = dark ? '#18261f' : '#f6f4ed';
 })();
 </script>'''
-editor_url=asset('admin/editor.js')
-admin=D/'admin/index.html'
-admin.write_text(admin.read_text().replace('/admin/editor.js',editor_url))
+admin = D / 'admin/index.html'
+admin_html = admin.read_text()
+for filename in ('editor.js', 'editor.css', 'journal-layout.js'):
+    path = 'admin/' + filename
+    admin_html = admin_html.replace('/' + path, asset(path))
+admin.write_text(admin_html)
 e=lambda x:html.escape(str(x),quote=True)
 preview=os.getenv('PREVIEW_CONTENT')=='1'
 noindex=preview or (bool(os.getenv('CF_PAGES_BRANCH')) and os.getenv('CF_PAGES_BRANCH')!='main')

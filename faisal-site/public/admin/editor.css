@@ -1,0 +1,127 @@
+/* Journal layout hooks for the Decap version pinned in index.html. */
+.journal-admin-editor [class*="-EditorContainer"] {
+  min-width: 0;
+  background: #f3f4f0;
+}
+.journal-admin-editor [class*="-ToolbarContainer"] {
+  min-width: 0;
+}
+.journal-admin-editor [class*="-PreviewPaneContainer-ControlPaneContainer"]:has(label[for^="article-field-"]) {
+  background: #f3f4f0;
+  padding: 4rem clamp(1rem, 3vw, 2rem) 3rem;
+}
+.journal-admin-editor [class*="-PreviewPaneContainer-ControlPaneContainer"] > [class*="-ControlPaneContainer"]:has(label[for^="article-field-"]) {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding: 0;
+}
+.journal-admin-editor [class*="-ViewControls"] {
+  right: clamp(1rem, 3vw, 2rem);
+}
+.journal-admin-editor [class*="-Editor"]:has(> [class*="-NoPreviewContainer"]) > [class*="-ViewControls"] {
+  right: max(clamp(1rem, 3vw, 2rem), calc((100% - 52rem) / 2));
+}
+.journal-admin-editor [data-journal-preview],
+.journal-admin-editor [data-journal-settings] {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  width: auto;
+  min-height: 44px;
+  padding: 0 .85rem;
+  border-radius: .45rem;
+  border: 1px solid #c6cec4;
+  background: #fff;
+  color: #24392f;
+  font: 600 14px/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.journal-admin-editor :is([data-journal-preview], [data-journal-settings]):hover {
+  background: #e6ece5;
+}
+.journal-admin-editor [data-journal-preview] [class*="-IconWrapper"] {
+  position: static;
+  display: inline-flex;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.journal-admin-editor [data-journal-preview] svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+.journal-admin-editor [data-journal-settings] {
+  display: flex;
+  margin-block: 1.25rem .75rem;
+}
+.journal-admin-editor [data-journal-settings]::after { content: "▾"; }
+.journal-admin-editor [data-journal-settings][aria-expanded="true"]::after { content: "▴"; }
+.journal-admin-editor [class*="-ControlContainer"][hidden] { display: none !important; }
+.journal-admin-editor [class*="-ControlContainer"]:has(> [class*="-ControlTopbar"] label[for^="title-field-"]) {
+  margin-top: .5rem;
+}
+.journal-admin-editor input[id^="title-field-"] {
+  font-size: clamp(1.35rem, 4vw, 1.875rem);
+  font-weight: 650;
+  color: #24392f;
+}
+.journal-admin-editor [class*="-ControlTopbar"] label {
+  background: transparent;
+  color: #38473c;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: none;
+}
+.journal-admin-editor [class*="-ControlContainer"]:has(label[for^="article-field-"]) [contenteditable="true"] {
+  min-height: 18rem;
+}
+.journal-admin-editor [class*="-ViewControls"] button[title="Sync scrolling"] { display: none; }
+.journal-admin-editor #preview-pane { margin-top: 3.5rem; height: calc(100% - 3.5rem); }
+
+@media (max-width: 750px) {
+  .journal-admin-editor [class*="-EditorControlBar"] > [class*="-ToolbarContainer"] {
+    flex-wrap: wrap;
+    gap: .25rem;
+  }
+  .journal-admin-editor [class*="-EditorControlBar"] > [class*="-ToolbarContainer"] > :first-child {
+    flex-basis: 100%;
+  }
+  .journal-admin-editor [class*="-ToolbarSectionMeta"] { display: none; }
+  .journal-admin-editor [class*="-ToolbarSectionBackLink"] {
+    max-inline-size: 58%;
+    padding-inline: .65rem;
+  }
+  .journal-admin-editor [class*="-ToolbarSectionBackLink"] > div:last-child { min-inline-size: 0; }
+  .journal-admin-editor [class*="-BackCollection"] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .journal-admin-editor [class*="-ToolbarSectionMain"] { padding-inline: .35rem; min-width: 0; }
+  .journal-admin-editor .SplitPane:has(#preview-pane) > :is(.Pane1, .Resizer) { display: none; }
+  .journal-admin-editor .SplitPane:has(#preview-pane) > .Pane2 { width: 100% !important; }
+}
+
+.cms-journal-preview {
+  box-sizing: border-box;
+  max-inline-size: 46rem;
+  min-block-size: 100vh;
+  margin: auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  overflow-wrap: anywhere;
+  color: #24392f;
+  background: #f6f4ed;
+  font: 1rem/1.65 system-ui, sans-serif;
+}
+.cms-journal-preview h1 {
+  margin: .25rem 0 .75rem;
+  font-size: clamp(1.75rem, 6vw, 2.75rem);
+  line-height: 1.1;
+}
+.cms-preview-meta { margin-block: .25rem; color: #586459; font-size: .875rem; }
+.cms-preview-summary { font-size: 1.125rem; }
+.cms-journal-preview img { max-inline-size: 100%; height: auto; }
+.cms-journal-preview pre { overflow: auto; }
+.cms-preview-prose { margin-block-start: 1.5rem; }

@@ -67,5 +67,27 @@ if (!window.CMS) {
       }
     }
   });
+  CMS.registerPreviewStyle(document.getElementById('cms-editor-style').href);
+  CMS.registerPreviewTemplate('journal', ({ entry, widgetFor, getAsset }) => {
+    const data = entry.get('data');
+    const element = window.h;
+    const cover = data.get('cover');
+    const date = data.get('date');
+    const legacy = data.get('body')?.toArray() ?? [];
+    return element('article', { className: 'cms-journal-preview', lang: 'id' },
+      element('header', null,
+        data.get('category') && element('p', { className: 'cms-preview-meta' }, data.get('category')),
+        element('h1', null, data.get('title') || 'Judul artikel'),
+        date && element('p', { className: 'cms-preview-meta' }, date),
+        data.get('short') && element('p', { className: 'cms-preview-summary' }, data.get('short')),
+      ),
+      cover && element('img', { src: String(getAsset(cover)), alt: data.get('cover_alt') || '' }),
+      element('div', { className: 'cms-preview-prose' },
+        data.get('article')?.trim()
+          ? widgetFor('article')
+          : legacy.map((paragraph, index) => element('p', { key: index }, paragraph)),
+      ),
+    );
+  });
   cmsStatus.hidden = true;
 }
