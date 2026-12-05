@@ -54,7 +54,17 @@ async function checkStudyFlow(page, width) {
   await page.goto(base);
   await checkWidth(page, 'Beranda', width);
   await page.getByRole('link', { name: 'Jadwal kuliah hari ini', exact: true }).click();
-  assert.match(page.url(), /\/ruang-belajar\/#ringkasan-jadwal$/);
+  assert.match(page.url(), /\/ruang-belajar\/#jadwal-kuliah$/);
+  const today = page.locator('#jadwal-kuliah').getByRole('heading', { name: 'Hari ini', exact: true });
+  await today.waitFor();
+  await page.waitForFunction(() => {
+    const heading = document.querySelector('#jadwal-kuliah .study-agenda-day h3');
+    const rect = heading?.getBoundingClientRect();
+    return rect && rect.top >= parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) &&
+      rect.bottom <= window.innerHeight;
+  });
+
+  await page.goto(base + '/ruang-belajar/#ringkasan-jadwal');
   const overview = page.locator('#ringkasan-jadwal');
   await overview.getByRole('link', { name: 'Buka materi' }).waitFor();
   await overview.getByRole('link', { name: 'Jadwal lengkap', exact: true }).click();

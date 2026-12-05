@@ -2,6 +2,7 @@
   "version": 1,
   "include": [
     "/api/study-comments",
+    "/api/journal-engagement",
     "/workroom",
     "/workroom/*"
   ],

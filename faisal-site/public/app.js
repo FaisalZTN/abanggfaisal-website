@@ -709,7 +709,7 @@ const journalStory = document.querySelector('[data-journal-story]');
 if (journalStory) {
   journalStory.hidden = false;
   journalStory.addEventListener('click', async () => {
-    const status = journalStory.parentElement.querySelector('[role="status"]');
+    const status = journalStory.closest('[data-journal-engagement]').querySelector('.journal-story-status');
     journalStory.disabled = true;
     status.textContent = 'Menyiapkan gambar Story…';
     try {
@@ -722,4 +722,91 @@ if (journalStory) {
       journalStory.disabled = false;
     }
   });
+}
+
+const journalMode = document.querySelector('[data-journal-mode]');
+if (journalMode) {
+  const root = document.documentElement;
+  const isManuscript = () => root.dataset.journalReading === 'manuscript';
+  const updateModeLabel = () => {
+    journalMode.textContent = isManuscript() ? 'Mode biasa' : 'Mode Naskah';
+  };
+  updateModeLabel();
+  journalMode.hidden = false;
+  journalMode.addEventListener('click', () => {
+    const enabled = !isManuscript();
+    if (enabled) root.dataset.journalReading = 'manuscript';
+    else delete root.dataset.journalReading;
+    updateModeLabel();
+    try { localStorage.setItem('journal-reading-mode', enabled ? 'manuscript' : 'standard'); } catch {}
+  });
+}
+
+const engagement = document.querySelector('[data-journal-engagement]');
+if (engagement) {
+  const status = engagement.querySelector(".journal-engagement-status");
+  const retry = engagement.querySelector('[data-engagement-retry]');
+  const reactions = [...engagement.querySelectorAll('[data-reaction]')];
+  const counts = [...engagement.querySelectorAll('[data-count]')];
+  const format = new Intl.NumberFormat('id-ID');
+  const readerKey = 'journal-reader';
+  let reader = globalThis.crypto.randomUUID();
+  try {
+    reader = localStorage.getItem(readerKey) || reader;
+    localStorage.setItem(readerKey, reader);
+  } catch {}
+  let pending = false;
+  let lastChange = {};
+
+  async function updateEngagement(change = {}) {
+    if (pending) return;
+    pending = true;
+    lastChange = change;
+    retry.disabled = true;
+    status.textContent = '';
+    try {
+      const response = await fetch('/api/journal-engagement', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: engagement.dataset.journalEngagement, reader, ...change }),
+      });
+      if (!response.ok) throw new Error('Engagement unavailable');
+      const data = await response.json();
+      for (const count of counts) count.textContent = format.format(data[count.dataset.count]);
+      for (const button of reactions) {
+        button.setAttribute('aria-pressed', String(Boolean(data[button.dataset.reaction])));
+        button.disabled = false;
+      }
+      retry.hidden = true;
+    } catch {
+      status.textContent = change.reaction ? 'Reaksi gagal disimpan.' : 'Jumlah interaksi belum bisa dimuat.';
+      retry.hidden = false;
+    } finally {
+      pending = false;
+      retry.disabled = false;
+    }
+  }
+
+  for (const button of reactions) {
+    button.addEventListener('click', () => updateEngagement({
+      reaction: button.dataset.reaction,
+      enabled: button.getAttribute('aria-pressed') !== 'true',
+    }));
+  }
+  retry.addEventListener('click', () => updateEngagement(lastChange));
+  engagement.hidden = false;
+  if (document.visibilityState === 'visible') updateEngagement();
+  else document.addEventListener('visibilitychange', () => updateEngagement(), { once: true });
+}
+
+const journalSpotify = document.querySelector('[data-journal-spotify]');
+if (journalSpotify) {
+  const host = journalSpotify.querySelector('[data-spotify-player]');
+  const player = journalSpotify.querySelector('template');
+  const syncPlayer = () => {
+    if (!journalSpotify.open) host.replaceChildren();
+    else if (!host.firstElementChild) host.append(player.content.cloneNode(true));
+  };
+  journalSpotify.addEventListener('toggle', syncPlayer);
+  syncPlayer();
 }

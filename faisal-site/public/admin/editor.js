@@ -22,11 +22,43 @@ if (!window.CMS) {
     });
   })();
 
+  // Save only the canonical Spotify URL, even when the input is copied iframe HTML.
+  function spotifyEmbedUrl(value) {
+    const input = String(value || '').trim();
+    const source = /^<iframe\b[^>]*?\s+src=["']([^"']+)["']/i.exec(input)?.[1] ?? input;
+    const track = /^https:\/\/open\.spotify\.com\/(?:intl-[a-zA-Z-]+\/)?(?:embed\/)?track\/([a-zA-Z0-9]{22})\/?(?:\?([^\s#]*))?$/.exec(source);
+    if (!track) return '';
+    const theme = new URLSearchParams(track[2]?.replaceAll('&amp;', '&')).get('theme');
+    return `https://open.spotify.com/embed/track/${track[1]}${theme === '0' ? '?theme=0' : ''}`;
+  }
+
+  const spotifyBlock = /^\{\{spotify:([^\r\n]*)\}\}[ \t]*$/m;
+  CMS.registerEditorComponent({
+    id: 'spotify',
+    label: 'Spotify',
+    fields: [{ name: 'source', label: 'Kode Embed track atau tautan lagu', widget: 'text' }],
+    pattern: spotifyBlock,
+    fromBlock: ([, source]) => ({ source }),
+    toBlock: ({ source }) => '{{spotify:' + spotifyEmbedUrl(source) + '}}',
+    toPreview: ({ source }) => {
+      const url = spotifyEmbedUrl(source);
+      return url
+        ? `<p><a href="${url}" target="_blank" rel="noopener noreferrer">Pemutar Spotify · Buka pratinjau lagu</a></p>`
+        : '<p>Tempel kode Embed track atau tautan lagu Spotify.</p>';
+    },
+  });
+
   CMS.registerEventListener({
     name: 'preSave',
     handler: ({ entry }) => {
       const collection = entry.get('collection');
       const data = entry.get('data');
+      if (collection === 'journal') {
+        const article = data.get('article') || '';
+        for (const [, source] of article.matchAll(new RegExp(spotifyBlock, 'gm'))) {
+          if (!spotifyEmbedUrl(source)) throw new Error('Isi blok Spotify dengan kode Embed track atau tautan lagu yang valid.');
+        }
+      }
       const validDate = value => {
         if (typeof value !== 'string' || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value) || value.startsWith('0000')) {
           return false;
@@ -66,6 +98,28 @@ if (!window.CMS) {
         throw new Error(`${title}: Isi tanggal, sumber jadwal, dan jam mulai–selesai WITA yang valid.`);
       }
     }
+  });
+  CMS.registerPreviewStyle(document.getElementById('cms-editor-style').href);
+  CMS.registerPreviewTemplate('journal', ({ entry, widgetFor, getAsset }) => {
+    const data = entry.get('data');
+    const element = window.h;
+    const cover = data.get('cover');
+    const date = data.get('date');
+    const legacy = data.get('body')?.toArray() ?? [];
+    return element('article', { className: 'cms-journal-preview', lang: 'id' },
+      element('header', null,
+        data.get('category') && element('p', { className: 'cms-preview-meta' }, data.get('category')),
+        element('h1', null, data.get('title') || 'Judul artikel'),
+        date && element('p', { className: 'cms-preview-meta' }, date),
+        data.get('short') && element('p', { className: 'cms-preview-summary' }, data.get('short')),
+      ),
+      cover && element('img', { src: String(getAsset(cover)), alt: data.get('cover_alt') || '' }),
+      element('div', { className: 'cms-preview-prose' },
+        data.get('article')?.trim()
+          ? widgetFor('article')
+          : legacy.map((paragraph, index) => element('p', { key: index }, paragraph)),
+      ),
+    );
   });
   cmsStatus.hidden = true;
 }
