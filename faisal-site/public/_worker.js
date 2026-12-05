@@ -2921,6 +2921,53 @@ async function comments(request, env) {
   return json({ published: false, pending: true }, 202);
 }
 
+const journalSlugs = new Set(/* BUILD_JOURNAL_SLUGS */ []);
+const journalEngagementPath = '/api/journal-engagement';
+
+async function journalEngagement(request, db, url) {
+  if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+  if (request.headers.get('Origin') !== url.origin) return json({ error: 'Invalid origin' }, 403);
+  if (!db) return json({ error: 'Database unavailable' }, 503);
+
+  const payload = await request.json().catch(() => null);
+  const { slug, reader, reaction, enabled } = payload || {};
+  if (!journalSlugs.has(slug) || typeof reader !== 'string' ||
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(reader) ||
+      (reaction !== undefined && (!['liked', 'upvoted'].includes(reaction) || typeof enabled !== 'boolean'))) {
+    return json({ error: 'Invalid interaction' }, 400);
+  }
+
+  const statements = [
+    db.prepare('INSERT OR IGNORE INTO journal_engagement (slug, reader) VALUES (?, ?)').bind(slug, reader),
+  ];
+  if (reaction) {
+    const update = reaction === 'liked'
+      ? 'UPDATE journal_engagement SET liked = ? WHERE slug = ? AND reader = ?'
+      : 'UPDATE journal_engagement SET upvoted = ? WHERE slug = ? AND reader = ?';
+    statements.push(db.prepare(update).bind(Number(enabled), slug, reader));
+  }
+  statements.push(db.prepare(`SELECT COUNT(*) AS views, SUM(liked) AS likes, SUM(upvoted) AS upvotes,
+    MAX(CASE WHEN reader = ? THEN liked ELSE 0 END) AS liked,
+    MAX(CASE WHEN reader = ? THEN upvoted ELSE 0 END) AS upvoted
+    FROM journal_engagement WHERE slug = ?`).bind(reader, reader, slug));
+
+  let results;
+  try {
+    results = await db.batch(statements);
+  } catch (error) {
+    if (!String(error).includes('no such table: journal_engagement')) throw error;
+    await db.prepare(`CREATE TABLE IF NOT EXISTS journal_engagement (
+      slug TEXT NOT NULL,
+      reader TEXT NOT NULL,
+      liked INTEGER NOT NULL DEFAULT 0,
+      upvoted INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (slug, reader)
+    ) WITHOUT ROWID`).run();
+    results = await db.batch(statements);
+  }
+  return json(results.at(-1).results[0]);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -2929,6 +2976,13 @@ export default {
         return await handleWorkroom(request, env, url);
       } catch {
         return workroomPage('<h1>Workroom</h1><p>Workroom sedang tidak tersedia.</p>', 503);
+      }
+    }
+    if (url.pathname === journalEngagementPath) {
+      try {
+        return await journalEngagement(request, env.COMMENTS_DB, url);
+      } catch {
+        return json({ error: 'Could not access article engagement' }, 503);
       }
     }
     if (url.pathname !== COMMENTS_PATH) return env.ASSETS.fetch(request);

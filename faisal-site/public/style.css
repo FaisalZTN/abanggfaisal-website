@@ -1440,3 +1440,62 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
   position: absolute;
   clip-path: inset(50%);
 }
+
+.journal-engagement {
+  max-inline-size: var(--journal-measure);
+  margin-inline: auto;
+}
+.journal-engagement-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .125rem;
+  border-block-end: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+.journal-engagement-row button,
+.journal-views {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding-inline: .45rem;
+}
+.journal-engagement-row button {
+  color: inherit;
+  border: 1px solid transparent;
+  border-radius: .375rem;
+}
+.journal-engagement-row button:enabled:hover,
+.journal-engagement-row button[aria-pressed="true"] {
+  background: var(--wash);
+  color: var(--accent);
+}
+.journal-engagement-row .ui-icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.journal-engagement-row button[aria-pressed="true"] .ui-icon {
+  fill: color-mix(in srgb, currentColor 22%, transparent);
+}
+.journal-views { margin-inline-start: auto; }
+.journal-engagement-status {
+  margin: .35rem 0 0;
+  font-size: .875rem;
+}
+.journal-engagement-status:empty { margin: 0; }
+.journal-engagement > button {
+  border-radius: .375rem;
+  padding-inline: .75rem;
+  font-size: .875rem;
+}
