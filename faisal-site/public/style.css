@@ -1333,7 +1333,7 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
   shape-margin: .45rem;
 }
 .dark[data-journal-reading="manuscript"] .journal-prose > p:nth-of-type(2)::before {
-  background-image: url("/manuscript-birds-cream.webp");
+  background-image: url("/manuscript-birds-dark.webp");
   shape-outside: margin-box;
 }
 [data-journal-reading="manuscript"] .journal-prose > p:last-of-type:nth-of-type(n+3)::before {
