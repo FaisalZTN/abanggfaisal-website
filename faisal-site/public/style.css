@@ -1244,11 +1244,11 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
 [data-journal-reading="manuscript"] .manuscript-ornament {
   display: block;
   width: min(100%, 22rem);
-  height: auto;
+  aspect-ratio: 3.6;
   margin: .25rem auto .5rem;
-  color: var(--accent);
+  background-color: var(--ink);
+  mask: url("/manuscript-book.webp") center / contain no-repeat;
 }
-.manuscript-feather-paper { fill: var(--paper); }
 [data-journal-reading="manuscript"] .journal-category {
   display: inline-flex;
   align-items: center;
@@ -1298,6 +1298,15 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
 [data-journal-reading="manuscript"] .journal-end {
   border-block-start: 3px double var(--line);
 }
+[data-journal-reading="manuscript"] .journal-end::before {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  aspect-ratio: 1.15;
+  margin: 0 auto .5rem;
+  background-color: var(--accent);
+  mask: url("/manuscript-quill.webp") center / contain no-repeat;
+}
 
 @font-face {
   font-family: "Manuscript Initial";
@@ -1323,13 +1332,18 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
   float: right;
   width: min(24%, 6rem);
   aspect-ratio: 120 / 144;
-  background: url("/manuscript-birds.svg") center / contain no-repeat;
-  shape-outside: polygon(0 0,100% 0,100% 100%,68% 100%,44% 63%,0 37%);
+  background: url("/manuscript-birds-peach.webp") center / contain no-repeat;
+  shape-outside: polygon(0 0, 100% 0, 100% 100%, 68% 100%, 50% 55%, 0 37%);
   shape-margin: .45rem;
 }
+.dark[data-journal-reading="manuscript"] .journal-prose > p:nth-of-type(2)::before {
+  background-image: url("/manuscript-birds-cream.webp");
+  shape-outside: margin-box;
+}
 [data-journal-reading="manuscript"] .journal-prose > p:last-of-type:nth-of-type(n+3)::before {
-  aspect-ratio: 1.1;
-  background-image: url("/manuscript-scroll.svg");
+  aspect-ratio: 1.17;
+  background: var(--ink);
+  mask: url("/manuscript-scroll.webp") center / contain no-repeat;
   shape-outside: margin-box;
 }
 
