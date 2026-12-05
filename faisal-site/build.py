@@ -207,9 +207,27 @@ for kind,items,title,desc in [('journal',articles,'A collection of thoughts.','R
     cats=sorted({x['category'] for x in items})
     toolbar='<div class="toolbar catalog-toolbar"><label for="search">Cari '+('tulisan' if kind=='journal' else 'produk')+'</label><input id="search" type="search" placeholder="Ketik kata kunci…"><label for="category">Kategori</label><select id="category"><option value="">Semua kategori</option>'+''.join(f'<option>{e(c)}</option>' for c in cats)+'</select></div><p id="count" role="status"></p>' if items else ''
     write('/'+kind+'/',kind.title(),desc,head('THE '+kind.upper(),title,desc,extra_class='catalog-intro')+toolbar+'<div id="results">'+grid(items,kind,2,first_cover_eager=kind=='journal')+'</div>'+'<p id="empty" hidden>Tidak ditemukan. Coba kata kunci atau kategori lain.</p>',kind)
+def manuscript_initial(prose):
+    # Preserve inline Markdown markup and any punctuation before the first letter.
+    paragraph = re.search(r'<p(?:\s[^>]*)?>(.*?)</p>', prose, re.S)
+    if paragraph is None:
+        return prose
+    initial = re.match(r'(?:<[^>]+>|&(?:quot|apos|ldquo|lsquo|laquo|nbsp);|[\s"“‘«(\[]) *([A-Za-z])', paragraph[1], re.X)
+    if initial is None:
+        return prose
+    start = paragraph.start(1) + initial.start(1)
+    letter = initial[1]
+    return (
+        prose[:start] + '<span class="manuscript-initial">'
+        f'<span class="manuscript-initial-letter">{letter}</span>'
+        f'<img src="/manuscript-alphabet/{letter.upper()}.webp" width="192" height="192" alt="" loading="lazy">'
+        '</span>' + prose[start + 1:]
+    )
+
+
 for a in articles:
     outline = []
-    prose = render_article(a, outline=outline)
+    prose = manuscript_initial(render_article(a, outline=outline))
     cover = media(a, '', True)
     contents = ''
     if outline:
