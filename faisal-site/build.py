@@ -252,6 +252,15 @@ for a in articles:
         f'<li><a href="/journal/{e(item["id"])}/">{e(item["title"])}</a></li>'
         for item in related
     )
+    spotify = ''
+    if track := a.get('spotify_track'):
+        spotify = f'''<details class="journal-spotify" data-journal-spotify>
+          <summary>Musik pengiring · Spotify</summary>
+          <div data-spotify-player></div>
+          <template><iframe src="https://open.spotify.com/embed/track/{track}" title="Pemutar Spotify"
+            width="100%" height="152" allow="encrypted-media; fullscreen; picture-in-picture"></iframe></template>
+          <a href="https://open.spotify.com/track/{track}" target="_blank" rel="noopener noreferrer">Buka di Spotify</a>
+        </details>'''
     body = f'''<div class="journal-spread">
     <aside class="manuscript-rail manuscript-navigation" aria-label="Navigasi artikel">
       <a class="link-action" href="/journal/">@@arrow-left@@ Kembali ke Journal</a>
@@ -283,6 +292,7 @@ for a in articles:
         <p class="journal-engagement-status" role="status"></p>
         <button type="button" data-engagement-retry hidden>Coba lagi</button>
       </div>
+      {spotify}
       {contents}
       <div id="isi-artikel" class="prose journal-prose" tabindex="-1">{prose}</div>
       <div class="journal-end"><a class="link-action" href="/journal/">Jelajahi tulisan lainnya @@arrow-right@@</a></div>
@@ -332,7 +342,7 @@ with (D/'_headers').open('a') as headers:
         headers.write(f'\n{url}\n  Cache-Control: public, max-age=31536000, immutable\n')
     headers.write(f"""
 /*
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'sha256-{theme_hash}' https://static.cloudflareinsights.com/beacon.min.js https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; base-uri 'self'; frame-ancestors 'none'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'sha256-{theme_hash}' https://static.cloudflareinsights.com/beacon.min.js https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com https://open.spotify.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; base-uri 'self'; frame-ancestors 'none'
 /admin/*
   ! Content-Security-Policy-Report-Only
 """)

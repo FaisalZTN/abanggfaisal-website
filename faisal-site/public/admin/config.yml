@@ -29,6 +29,12 @@ collections:
         editor_components: [image, code-block, table]
         hint: "Untuk artikel lama, kosongkan editor ini jika ingin tetap memakai Paragraf lama di Pengaturan lanjutan."
       - {label: Ringkasan, name: short, widget: text}
+      - label: Lagu Spotify
+        name: spotify_url
+        widget: string
+        required: false
+        hint: 'Tempel tautan lagu dari Spotify. Kosongkan jika artikel tidak memakai musik.'
+        pattern: ['^https://open\.spotify\.com/(?:intl-[a-zA-Z-]+/)?track/[a-zA-Z0-9]{22}/?(?:\?[^\s#]*)?$', 'Gunakan tautan lagu dari open.spotify.com.']
       - {label: Kategori, name: category, widget: select, options: [Reflections, Opinion, Life, Learning]}
       - {label: Cover tulisan, name: cover, widget: image, required: false, choose_url: false, hint: "JPG/PNG/WebP/AVIF/GIF; nama file tanpa spasi. Kompresi WebP otomatis saat build; gunakan nama tanpa spasi dan unggahan di bawah 10 MB. Disarankan rasio 3:2."}
       - {label: Tanggal, name: date, widget: datetime, format: YYYY-MM-DD, time_format: false}

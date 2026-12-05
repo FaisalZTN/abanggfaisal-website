@@ -43,6 +43,16 @@ def normalize(x,kind):
         value=x.get(key) or ''
         if value and not image_url(value):raise ValueError(f'{key}: gunakan gambar lokal /uploads/ tanpa spasi')
     if kind=='journal':
+        spotify_url = x.get('spotify_url') or ''
+        x['spotify_track'] = ''
+        if spotify_url:
+            track = re.fullmatch(
+                r'https://open\.spotify\.com/(?:intl-[a-zA-Z-]+/)?track/([a-zA-Z0-9]{22})/?(?:\?[^\s#]*)?',
+                spotify_url.strip() if isinstance(spotify_url, str) else '',
+            )
+            if not track:
+                raise ValueError('Spotify: gunakan tautan lagu dari open.spotify.com.')
+            x['spotify_track'] = track[1]
         body=x.get('body',[])
         if not isinstance(body,list) or not all(isinstance(p,str) for p in body):raise ValueError('body harus daftar paragraf teks')
         if not isinstance(x.get('article',''),str):raise ValueError('article harus teks')

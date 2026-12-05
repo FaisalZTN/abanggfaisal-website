@@ -798,3 +798,15 @@ if (engagement) {
   if (document.visibilityState === 'visible') updateEngagement();
   else document.addEventListener('visibilitychange', () => updateEngagement(), { once: true });
 }
+
+const journalSpotify = document.querySelector('[data-journal-spotify]');
+if (journalSpotify) {
+  const host = journalSpotify.querySelector('[data-spotify-player]');
+  const player = journalSpotify.querySelector('template');
+  const syncPlayer = () => {
+    if (!journalSpotify.open) host.replaceChildren();
+    else if (!host.firstElementChild) host.append(player.content.cloneNode(true));
+  };
+  journalSpotify.addEventListener('toggle', syncPlayer);
+  syncPlayer();
+}
