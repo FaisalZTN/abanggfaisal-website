@@ -723,3 +723,18 @@ if (journalStory) {
     }
   });
 }
+
+const journalMode = document.querySelector('[data-journal-mode]');
+if (journalMode) {
+  const root = document.documentElement;
+  const isManuscript = () => root.dataset.journalReading === 'manuscript';
+  journalMode.setAttribute('aria-pressed', String(isManuscript()));
+  journalMode.hidden = false;
+  journalMode.addEventListener('click', () => {
+    const enabled = !isManuscript();
+    if (enabled) root.dataset.journalReading = 'manuscript';
+    else delete root.dataset.journalReading;
+    journalMode.setAttribute('aria-pressed', String(enabled));
+    try { localStorage.setItem('journal-reading-mode', enabled ? 'manuscript' : 'standard'); } catch {}
+  });
+}

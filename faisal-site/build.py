@@ -102,6 +102,9 @@ theme_bootstrap = '''<script>
   try {
     const saved = localStorage.getItem('theme');
     if (saved === 'dark' || saved === 'light') dark = saved === 'dark';
+    if (localStorage.getItem('journal-reading-mode') === 'manuscript') {
+      document.documentElement.dataset.journalReading = 'manuscript';
+    }
   } catch {}
   document.documentElement.classList.toggle('dark', dark);
   document.querySelector('meta[name=theme-color]').content = dark ? '#18261f' : '#f6f4ed';
@@ -204,6 +207,23 @@ for kind,items,title,desc in [('journal',articles,'A collection of thoughts.','R
     cats=sorted({x['category'] for x in items})
     toolbar='<div class="toolbar catalog-toolbar"><label for="search">Cari '+('tulisan' if kind=='journal' else 'produk')+'</label><input id="search" type="search" placeholder="Ketik kata kunci…"><label for="category">Kategori</label><select id="category"><option value="">Semua kategori</option>'+''.join(f'<option>{e(c)}</option>' for c in cats)+'</select></div><p id="count" role="status"></p>' if items else ''
     write('/'+kind+'/',kind.title(),desc,head('THE '+kind.upper(),title,desc,extra_class='catalog-intro')+toolbar+'<div id="results">'+grid(items,kind,2,first_cover_eager=kind=='journal')+'</div>'+'<p id="empty" hidden>Tidak ditemukan. Coba kata kunci atau kategori lain.</p>',kind)
+manuscript_ornament = """<svg class="manuscript-ornament" viewBox="0 0 360 94" fill="none"
+  stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"
+  aria-hidden="true" focusable="false">
+  <defs>
+    <g id="manuscript-flourish">
+      <path d="M142 61C116 46 116 28 96 28c-8 0-15 7-11 14 3 7 12 6 14 0 1-4-2-7-5-6M132 59C110 57 101 49 89 44 62 33 42 55 13 48 8 47 4 44 4 40M132 63C105 72 93 54 71 50 48 46 27 55 13 53M116 51C104 56 96 68 85 70c4-10 10-13 21-15M105 47C97 35 79 24 66 29c11 7 16 13 31 16M86 46c-15 6-23 16-37 12 8-6 15-10 25-11M66 46c-16-6-26-6-40-4 10 2 18 6 30 6"/>
+      <path d="M111 34q12 5 16 17m-9 15q-9 6-21 5m-25-5q-9 4-17 1M34 48q-9 3-18 2" opacity=".65"/>
+    </g>
+  </defs>
+  <use href="#manuscript-flourish"/>
+  <use href="#manuscript-flourish" transform="translate(360) scale(-1 1)"/>
+  <path d="M180 24c-14-9-34-13-50-9v46c17-2 37 0 50 10 13-10 33-12 50-10V15c-16-4-36 0-50 9Zm0 0v47m-50-52-6 3v45c19-4 42-1 56 8 14-9 37-12 56-8V22l-6-3"/>
+  <path d="M136 23c12-2 26 2 36 7m-36 0c12-1 25 3 36 8m-36 0c9 0 22 2 33 7m-33 1c10 0 22 2 29 6m-29 2c8 0 18 1 24 4m28-28c11-5 24-9 36-7m-36 15c11-5 24-9 36-8m-36 16c11-6 24-9 36-8m-36 16c11-5 24-8 36-8m-36 16c12-5 25-7 36-7" opacity=".48"/>
+  <path class="manuscript-feather-paper" d="M149 69c18-22 37-42 63-53l-5 7 13-10-5 9 24-16c-5 12-14 24-30 31l-3-2-5 5c-14 4-30 8-42 19Z"/>
+  <path d="M143 77c26-26 58-47 88-65m-46 38 1-16m11 9 2-16m10 10 3-15m-19 31 13-4m-27 11 12-3M165 80l15 8 15-8m-15 3v7"/>
+</svg>"""
+
 for a in articles:
     outline = []
     prose = render_article(a, outline=outline)
@@ -213,9 +233,13 @@ for a in articles:
         links = ''.join(f'<li><a href="#{anchor}">{e(title)}</a></li>' for anchor, title in outline)
         contents = f'<nav class="journal-contents" aria-labelledby="journal-contents-title"><h2 id="journal-contents-title">Daftar isi</h2><ol>{links}</ol></nav>'
     body = f'''<article class="journal-reading">
-      <a class="link-action journal-back" href="/journal/">@@arrow-left@@ Kembali ke Journal</a>
+      <div class="journal-reading-tools">
+        <a class="link-action journal-back" href="/journal/">@@arrow-left@@ Kembali ke Journal</a>
+        <button type="button" class="journal-mode-toggle" data-journal-mode aria-pressed="false" hidden>Mode Naskah</button>
+      </div>
       <header class="journal-intro{' journal-intro-with-cover' if cover else ''}">
         <div class="journal-intro-copy">
+          {manuscript_ornament}
           <p class="journal-category">{e(a['category'])}</p>
           <h1>{e(a['title'])}</h1>
           <p class="journal-byline">Faisal <span aria-hidden="true">·</span> <time datetime="{e(a['iso_date'])}">{e(a['date'])}</time> <span aria-hidden="true">·</span> {a['minutes']} menit baca</p>
