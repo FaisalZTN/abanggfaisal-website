@@ -1206,7 +1206,7 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
   border-radius: var(--radius);
   font-size: .875rem;
 }
-.journal-mode-toggle[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+[data-journal-reading="manuscript"] .journal-mode-toggle { background: var(--ink); color: var(--paper); }
 .manuscript-ornament { display: none; }
 
 :root[data-journal-reading="manuscript"]:has(.journal-reading) {
