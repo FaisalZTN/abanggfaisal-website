@@ -1423,11 +1423,15 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
 }
 
 .manuscript-initial img { display: none; }
+[data-journal-reading="manuscript"] .journal-prose p:has(.manuscript-initial) {
+  text-align: start;
+}
 [data-journal-reading="manuscript"] .manuscript-initial {
   float: left;
   position: relative;
-  inline-size: clamp(3rem, 3.5em, 4.75rem);
-  margin: .12em .45em .1em 0;
+  /* Fit the float and its margins within two lines, including subpixel rounding. */
+  inline-size: calc(2lh - .26em);
+  margin: .12em .4em .12em 0;
 }
 [data-journal-reading="manuscript"] .manuscript-initial img {
   display: block;
