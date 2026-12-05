@@ -1298,3 +1298,37 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
 [data-journal-reading="manuscript"] .journal-end {
   border-block-start: 3px double var(--line);
 }
+
+@font-face {
+  font-family: "Manuscript Initial";
+  src: url("/fonts/manuscript-initial.ttf") format("truetype");
+  font-display: swap;
+}
+[data-journal-reading="manuscript"] .journal-prose > p {
+  display: flow-root;
+  text-align: justify;
+  hyphens: auto;
+}
+[data-journal-reading="manuscript"] .journal-prose > p:first-of-type::first-letter {
+  float: left;
+  font: 3.4em/.95 "Manuscript Initial", Georgia, serif;
+  padding: .04em .12em;
+  margin: .06em .14em 0 0;
+  border: 3px double var(--accent);
+  background: repeating-linear-gradient(45deg, transparent 0 5px, color-mix(in srgb, var(--accent) 12%, transparent) 5px 6px);
+}
+[data-journal-reading="manuscript"] .journal-prose > p:nth-of-type(2)::before,
+[data-journal-reading="manuscript"] .journal-prose > p:last-of-type:nth-of-type(n+3)::before {
+  content: "";
+  float: right;
+  width: min(24%, 6rem);
+  aspect-ratio: 120 / 144;
+  background: url("/manuscript-birds.svg") center / contain no-repeat;
+  shape-outside: polygon(0 0,100% 0,100% 100%,68% 100%,44% 63%,0 37%);
+  shape-margin: .45rem;
+}
+[data-journal-reading="manuscript"] .journal-prose > p:last-of-type:nth-of-type(n+3)::before {
+  aspect-ratio: 1.1;
+  background-image: url("/manuscript-scroll.svg");
+  shape-outside: margin-box;
+}
