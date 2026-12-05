@@ -26,7 +26,7 @@ collections:
         widget: markdown
         required: false
         buttons: [bold, italic, strikethrough, code, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
-        editor_components: [image, code-block, table]
+        editor_components: [image, code-block, table, spotify]
         hint: "Untuk artikel lama, kosongkan editor ini jika ingin tetap memakai Paragraf lama di Pengaturan lanjutan."
       - {label: Ringkasan, name: short, widget: text}
       - label: Lagu Spotify

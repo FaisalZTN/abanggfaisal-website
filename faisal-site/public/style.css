@@ -1533,3 +1533,11 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
   min-block-size: 44px;
   font-size: .875rem;
 }
+
+.journal-spotify-inline {
+  display: block;
+  inline-size: 100%;
+  margin-block: 1.25rem;
+  border: 0;
+  border-radius: .75rem;
+}
