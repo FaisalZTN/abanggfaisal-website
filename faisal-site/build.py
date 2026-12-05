@@ -225,10 +225,11 @@ def manuscript_initial(prose):
         return prose
     start = paragraph.start(1) + initial.start(1)
     letter = initial[1]
+    image_url = asset(f'manuscript-alphabet/{letter.upper()}.webp')
     return (
         prose[:start] + '<span class="manuscript-initial">'
         f'<span class="manuscript-initial-letter">{letter}</span>'
-        f'<img src="/manuscript-alphabet/{letter.upper()}.webp" width="192" height="192" alt="" loading="lazy">'
+        f'<img src="{image_url}" width="192" height="192" alt="" loading="lazy">'
         '</span>' + prose[start + 1:]
     )
 
