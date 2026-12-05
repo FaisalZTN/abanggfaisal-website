@@ -237,7 +237,7 @@ def manuscript_initial(prose):
 
 for a in articles:
     outline = []
-    prose = manuscript_initial(render_article(a, outline=outline))
+    prose = manuscript_initial(render_article(a, outline=outline, allow_spotify=True))
     cover = media(a, '', True)
     contents = ''
     if outline:

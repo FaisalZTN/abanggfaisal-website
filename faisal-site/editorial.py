@@ -76,16 +76,33 @@ def normalize(x,kind):
     return x
 
 class ArticleRenderer(mistune.HTMLRenderer):
-    def __init__(self, outline=None):
+    def __init__(self, outline=None, allow_spotify=False):
         super().__init__(escape=True)
         self.outline = outline
         self.heading_count = 0
+        self.allow_spotify = allow_spotify
     def link(self, text, url, title=None):
         if not https_url(url):return text
         return '<a href="'+esc(url)+'" rel="noopener noreferrer">'+text+'</a>'
     def image(self, text, url, title=None):
         if not image_url(url):raise ValueError('Gambar artikel harus lokal /uploads/: '+url)
         return tag(url,html.unescape(re.sub('<[^>]*>','',text)),css='inline-media')
+    def paragraph(self, text):
+        if self.allow_spotify:
+            track = re.fullmatch(
+                r'\{\{spotify:https://open\.spotify\.com/embed/track/([a-zA-Z0-9]{22})(\?theme=0)?\}\}',
+                text.strip(),
+            )
+            if track:
+                track_id, theme = track.groups()
+                src = f'https://open.spotify.com/embed/track/{track_id}{theme or ""}'
+                return (
+                    f'<iframe class="journal-spotify-inline" src="{src}" title="Pemutar Spotify" '
+                    'width="100%" height="152" loading="lazy" '
+                    'allow="encrypted-media; fullscreen; picture-in-picture"></iframe>\n'
+                )
+        return super().paragraph(text)
+
     def heading(self, text, level, **attrs):
         level=max(2,min(level,4))
         if self.outline is None:
@@ -101,10 +118,10 @@ class ArticleRenderer(mistune.HTMLRenderer):
 def table(renderer,text):
     return '<div class="table-scroll" role="region" aria-label="Tabel artikel" tabindex="0"><table>'+text+'</table></div>\n'
 
-def render_article(x, *, outline=None):
+def render_article(x, *, outline=None, allow_spotify=False):
     if not x.get('article', '').strip():
         return ''.join('<p>'+esc(p)+'</p>' for p in x['body'])
-    renderer = ArticleRenderer(outline)
+    renderer = ArticleRenderer(outline, allow_spotify)
     markdown = mistune.create_markdown(renderer=renderer, plugins=['table', 'strikethrough'])
     renderer.register('table', table)
     return markdown(x['article'])
