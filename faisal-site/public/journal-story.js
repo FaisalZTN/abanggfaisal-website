@@ -30,8 +30,8 @@ function writeLines(context, text, x, y, width, lineHeight, limit) {
 }
 
 const storyPalettes = {
-  black: { paper: '#000000', ink: '#ffffff', muted: '#bdbdbd', line: '#484848', cover: '#222222' },
-  white: { paper: '#ffffff', ink: '#121212', muted: '#565656', line: '#d4d4d4', cover: '#ededed' },
+  black: { paper: '#000000', ink: '#ffffff', muted: '#bdbdbd', cover: '#222222' },
+  white: { paper: '#ffffff', ink: '#121212', muted: '#565656', cover: '#ededed' },
 };
 
 const coverFrame = { x: 84, y: 322, width: 912, height: 540 };
@@ -61,7 +61,7 @@ function drawBlur(context, cover, artwork, palette) {
   effect.fillStyle = fade;
   effect.fillRect(0, 0, strip.width, strip.height);
 
-  context.drawImage(strip, coverFrame.x, coverFrame.y + coverFrame.height);
+  context.drawImage(strip, coverFrame.x, artwork.y + artwork.height);
 }
 
 function drawBirds(context) {
@@ -105,7 +105,7 @@ function drawBirds(context) {
   }
 }
 
-async function makeStory(article, theme, backdrop) {
+async function makeStory(article, theme, backdrop, stickerGuide) {
   const palette = storyPalettes[theme];
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
@@ -147,7 +147,8 @@ async function makeStory(article, theme, backdrop) {
 
   context.save();
   context.beginPath();
-  context.roundRect(frame.x, frame.y, frame.width, frame.height, 30);
+  const crop = artwork || frame;
+  context.roundRect(crop.x, crop.y, crop.width, crop.height, 30);
   context.clip();
   context.fillStyle = palette.cover;
   context.fillRect(frame.x, frame.y, frame.width, frame.height);
@@ -176,13 +177,31 @@ async function makeStory(article, theme, backdrop) {
   const summaryTop = writeLines(context, title, 84, 978, 912, 87, 4) + 22;
   context.fillStyle = palette.muted;
   context.font = '400 43px Inter, system-ui, sans-serif';
-  const lines = Math.floor((1640 - summaryTop) / 60);
-  writeLines(context, summary, 84, summaryTop, 912, 60, lines);
-  context.fillStyle = palette.line;
-  context.fillRect(84, 1660, 912, 2);
-  context.font = '500 34px Inter, system-ui, sans-serif';
+  const lines = Math.floor((1500 - summaryTop) / 60);
+  const summaryBottom = writeLines(context, summary, 84, summaryTop, 912, 60, lines);
+
+  if (stickerGuide) {
+    const stickerTop = Math.max(1370, summaryBottom + 32);
+    context.save();
+    context.beginPath();
+    context.roundRect(280, stickerTop, 520, 108, 54);
+    context.fillStyle = palette.paper;
+    context.fill();
+    context.strokeStyle = palette.muted;
+    context.lineWidth = 2;
+    context.setLineDash([8, 8]);
+    context.stroke();
+    context.fillStyle = palette.muted;
+    context.font = '500 32px Inter, system-ui, sans-serif';
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.fillText('Stiker Link', 540, stickerTop + 54);
+    context.restore();
+  }
+  context.font = '500 32px Inter, system-ui, sans-serif';
   context.fillStyle = palette.muted;
-  context.fillText('abanggfaisal.my.id', 84, 1692);
+  context.textAlign = 'center';
+  context.fillText('abanggfaisal.my.id', 540, 1692);
 
   return new Promise((resolve, reject) => {
     canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('PNG unavailable')), 'image/png');
@@ -212,8 +231,9 @@ export async function openJournalStory(trigger) {
         <option value="blur">Blur sampul</option><option value="birds">Burung</option><option value="plain">Polos</option>
       </select></label>
     </div>
+    <label class="journal-story-guide"><input type="checkbox" name="sticker-guide" checked> Tampilkan panduan stiker Link</label>
     <img width="1080" height="1920" alt="Pratinjau kartu Story artikel">
-    <p>Tambahkan stiker <strong>Link</strong> di Instagram agar pembaca bisa membuka artikel.</p>
+    <p>Salin tautan artikel. Di editor Story, tambahkan stiker <strong>Link</strong>, tempel tautannya, lalu geser stiker ke ruang di bawah ringkasan.</p>
     <div class="journal-story-actions">
       <button type="button" class="btn" data-story-share hidden>Bagikan gambar</button>
       <a class="btn journal-story-trigger" download>Unduh PNG</a>
@@ -224,10 +244,11 @@ export async function openJournalStory(trigger) {
   const preview = dialog.querySelector('img');
   const download = dialog.querySelector('a[download]');
   const status = dialog.querySelector('[role="status"]');
-  const linkField = dialog.querySelector('input');
+  const linkField = dialog.querySelector('.journal-story-url');
   const theme = dialog.querySelector('[name="story-theme"]');
   const backdrop = dialog.querySelector('[name="story-backdrop"]');
   const share = dialog.querySelector('[data-story-share]');
+  const stickerGuide = dialog.querySelector('[name="sticker-guide"]');
   theme.value = defaultTheme;
 
   async function updateStory() {
@@ -236,7 +257,7 @@ export async function openJournalStory(trigger) {
     share.disabled = true;
     download.removeAttribute('href');
     download.setAttribute('aria-disabled', 'true');
-    const image = await makeStory(article, theme.value, backdrop.value);
+    const image = await makeStory(article, theme.value, backdrop.value, stickerGuide.checked);
     if (request !== revision) return;
     const filename = trigger.dataset.articleSlug + '-story-' + theme.value + '-' + backdrop.value + '.png';
     payload = { files: [new File([image], filename, { type: 'image/png' })] };
@@ -251,7 +272,7 @@ export async function openJournalStory(trigger) {
   }
 
   await updateStory();
-  for (const control of [theme, backdrop]) {
+  for (const control of [theme, backdrop, stickerGuide]) {
     control.addEventListener('change', () => {
       const pending = updateStory();
       const request = revision;

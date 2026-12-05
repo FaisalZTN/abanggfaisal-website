@@ -709,7 +709,7 @@ const journalStory = document.querySelector('[data-journal-story]');
 if (journalStory) {
   journalStory.hidden = false;
   journalStory.addEventListener('click', async () => {
-    const status = journalStory.parentElement.querySelector('[role="status"]');
+    const status = journalStory.closest('[data-journal-engagement]').querySelector('.journal-story-status');
     journalStory.disabled = true;
     status.textContent = 'Menyiapkan gambar Story…';
     try {
@@ -741,7 +741,7 @@ if (journalMode) {
 
 const engagement = document.querySelector('[data-journal-engagement]');
 if (engagement) {
-  const status = engagement.querySelector('[role="status"]');
+  const status = engagement.querySelector(".journal-engagement-status");
   const retry = engagement.querySelector('[data-engagement-retry]');
   const reactions = [...engagement.querySelectorAll('[data-reaction]')];
   const counts = [...engagement.querySelectorAll('[data-count]')];
@@ -791,24 +791,6 @@ if (engagement) {
     }));
   }
   retry.addEventListener('click', () => updateEngagement(lastChange));
-  engagement.querySelector('[data-journal-share]').addEventListener('click', async () => {
-    const url = document.querySelector('link[rel="canonical"]').href;
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: document.querySelector('.journal-intro h1').textContent, url });
-        return;
-      }
-    } catch (error) {
-      if (error.name === 'AbortError') return;
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      status.textContent = 'Tautan artikel disalin.';
-    } catch {
-      window.prompt('Salin tautan artikel', url);
-    }
-  });
-
   engagement.hidden = false;
   if (document.visibilityState === 'visible') updateEngagement();
   else document.addEventListener('visibilitychange', () => updateEngagement(), { once: true });

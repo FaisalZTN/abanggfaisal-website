@@ -250,7 +250,7 @@ for a in articles:
     body = f'''<div class="journal-spread">
     <aside class="manuscript-rail manuscript-navigation" aria-label="Navigasi artikel">
       <a class="link-action" href="/journal/">@@arrow-left@@ Kembali ke Journal</a>
-      {side_contents or '<a class="link-action" href="#isi-artikel">Mulai baca @@arrow-right@@</a>'}
+      {side_contents}
     </aside>
     <article class="journal-reading">
       <div class="journal-reading-tools">
@@ -264,12 +264,6 @@ for a in articles:
           <h1>{e(a['title'])}</h1>
           <p class="journal-byline">Faisal <span aria-hidden="true">·</span> <time datetime="{e(a['iso_date'])}">{e(a['date'])}</time> <span aria-hidden="true">·</span> {a['minutes']} menit baca</p>
           <p class="journal-summary">{e(a['short'])}</p>
-          <div class="journal-actions">
-            <a class="btn journal-start" href="#isi-artikel">Mulai baca @@arrow-right@@</a>
-            <button type="button" class="btn journal-story-trigger" data-journal-story="{journal_story_url}"
-              data-article-slug="{a['id']}" hidden>{site_icon("brand-instagram")} Bagikan ke Story</button>
-            <p class="journal-story-status" role="status"></p>
-          </div>
         </div>
         {cover}
       </header>
@@ -277,9 +271,10 @@ for a in articles:
         <div class="journal-engagement-row" role="group" aria-label="Interaksi artikel">
           <button type="button" data-reaction="liked" aria-label="Suka" aria-describedby="journal-likes-count" aria-pressed="false" disabled>{site_icon('journal-heart')} <span id="journal-likes-count" data-count="likes">—</span></button>
           <button type="button" data-reaction="upvoted" aria-label="Upvote" aria-describedby="journal-upvotes-count" aria-pressed="false" disabled>{site_icon('journal-up')} <span id="journal-upvotes-count" data-count="upvotes">—</span></button>
-          <button type="button" data-journal-share aria-label="Bagikan artikel">{site_icon('journal-share')}</button>
+          <button type="button" data-journal-story="{journal_story_url}" data-article-slug="{e(a['id'])}">{site_icon('journal-share')} Bagikan ke Story</button>
           <span class="journal-views" title="Jumlah pembaca berdasarkan browser">{site_icon('journal-eye')} <span data-count="views">—</span><span class="visually-hidden"> pembaca</span></span>
         </div>
+        <p class="journal-story-status" role="status"></p>
         <p class="journal-engagement-status" role="status"></p>
         <button type="button" data-engagement-retry hidden>Coba lagi</button>
       </div>
