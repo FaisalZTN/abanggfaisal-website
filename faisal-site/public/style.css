@@ -1508,3 +1508,28 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
   font-size: .875rem;
 }
 .journal-story-guide input { accent-color: var(--accent); }
+
+.journal-spotify {
+  max-inline-size: var(--journal-measure);
+  margin: 1rem auto 0;
+  padding-inline: .875rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+}
+.journal-spotify > summary {
+  min-block-size: 44px;
+  padding-block: .65rem;
+  font-size: .875rem;
+}
+.journal-spotify iframe {
+  display: block;
+  inline-size: 100%;
+  border: 0;
+  border-radius: .5rem;
+}
+.journal-spotify > a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-size: .875rem;
+}
