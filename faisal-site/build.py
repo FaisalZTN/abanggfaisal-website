@@ -105,8 +105,8 @@ theme_bootstrap = '''<script>
   try {
     const saved = localStorage.getItem('theme');
     if (saved === 'dark' || saved === 'light') dark = saved === 'dark';
-    if (localStorage.getItem('journal-reading-mode') === 'manuscript') {
-      document.documentElement.dataset.journalReading = 'manuscript';
+    if (document.documentElement.dataset.journalReading && localStorage.getItem('journal-reading-mode') === 'standard') {
+      delete document.documentElement.dataset.journalReading;
     }
   } catch {}
   document.documentElement.classList.toggle('dark', dark);
@@ -166,7 +166,8 @@ def write(path,title,desc,body,section='home',item=None):
     extra+='<meta name="twitter:card" content="summary_large_image">'
     canonical='https://abanggfaisal.my.id'+path
     nav=''.join(f'<a href="{url}"'+(' aria-current="page"' if section==key else '')+f'>{name}</a>' for key,url,name in [('home','/','Home'),('journal','/journal/','Journal'),('study','/ruang-belajar/','Ruang Belajar'),('shop','/shop/','Shop'),('about','/about/','About')])
-    page=f'''<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)} — {brand}.</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="{'article' if section=='journal' and item else 'website'}">{extra}<meta name="theme-color" content="#f6f4ed">{theme_bootstrap}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{style_url}"><script src="{script_url}" defer></script>{'<meta name="robots" content="noindex,nofollow">' if noindex or path=='/404.html' else ''}</head><body><a class="skip" href="#main">Lewati ke konten</a><header><div class="container header-inner"><a class="brand" href="/">{brand}<span>.</span></a><button id="menu" aria-controls="nav" aria-expanded="false">Menu {site_icon("menu")}</button><nav id="nav" aria-label="Navigasi utama">{nav}<a href="/workroom/">Workroom</a></nav><button id="theme" aria-label="Mode gelap" aria-pressed="false">{theme_icon}</button></div></header><div class="visually-hidden" id="site-route-status" role="status"></div><main id="main" class="container">{'<p class="notice">PRATINJAU · Termasuk konten draft untuk pemeriksaan.</p>' if preview else ''}{body}</main><footer class="container site-footer">
+    reading_mode = ' data-journal-reading="manuscript"' if section == 'journal' and item else ''
+    page=f'''<!doctype html><html lang="id"{reading_mode}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)} — {brand}.</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="{'article' if section=='journal' and item else 'website'}">{extra}<meta name="theme-color" content="#f6f4ed">{theme_bootstrap}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{style_url}"><script src="{script_url}" defer></script>{'<meta name="robots" content="noindex,nofollow">' if noindex or path=='/404.html' else ''}</head><body><a class="skip" href="#main">Lewati ke konten</a><header><div class="container header-inner"><a class="brand" href="/">{brand}<span>.</span></a><button id="menu" aria-controls="nav" aria-expanded="false">Menu {site_icon("menu")}</button><nav id="nav" aria-label="Navigasi utama">{nav}<a href="/workroom/">Workroom</a></nav><button id="theme" aria-label="Mode gelap" aria-pressed="false">{theme_icon}</button></div></header><div class="visually-hidden" id="site-route-status" role="status"></div><main id="main" class="container">{'<p class="notice">PRATINJAU · Termasuk konten draft untuk pemeriksaan.</p>' if preview else ''}{body}</main><footer class="container site-footer">
       <div class="site-footer-main">
         <div class="site-footer-brand">
           <a class="brand" href="/">{brand}<span>.</span></a>
@@ -259,7 +260,7 @@ for a in articles:
     <article class="journal-reading">
       <div class="journal-reading-tools">
         <a class="link-action journal-back" href="/journal/">@@arrow-left@@ Kembali ke Journal</a>
-        <button type="button" class="journal-mode-toggle" data-journal-mode aria-pressed="false" hidden>Mode Naskah</button>
+        <button type="button" class="journal-mode-toggle" data-journal-mode hidden>Mode biasa</button>
       </div>
       <header class="journal-intro{' journal-intro-with-cover' if cover else ''}">
         <div class="journal-intro-copy">

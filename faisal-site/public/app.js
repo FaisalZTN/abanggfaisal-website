@@ -728,13 +728,16 @@ const journalMode = document.querySelector('[data-journal-mode]');
 if (journalMode) {
   const root = document.documentElement;
   const isManuscript = () => root.dataset.journalReading === 'manuscript';
-  journalMode.setAttribute('aria-pressed', String(isManuscript()));
+  const updateModeLabel = () => {
+    journalMode.textContent = isManuscript() ? 'Mode biasa' : 'Mode Naskah';
+  };
+  updateModeLabel();
   journalMode.hidden = false;
   journalMode.addEventListener('click', () => {
     const enabled = !isManuscript();
     if (enabled) root.dataset.journalReading = 'manuscript';
     else delete root.dataset.journalReading;
-    journalMode.setAttribute('aria-pressed', String(enabled));
+    updateModeLabel();
     try { localStorage.setItem('journal-reading-mode', enabled ? 'manuscript' : 'standard'); } catch {}
   });
 }
