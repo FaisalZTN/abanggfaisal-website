@@ -232,7 +232,21 @@ for a in articles:
     if outline:
         links = ''.join(f'<li><a href="#{anchor}">{e(title)}</a></li>' for anchor, title in outline)
         contents = f'<nav class="journal-contents" aria-labelledby="journal-contents-title"><h2 id="journal-contents-title">Daftar isi</h2><ol>{links}</ol></nav>'
-    body = f'''<article class="journal-reading">
+    related = sorted(
+        (item for item in articles if item['id'] != a['id']),
+        key=lambda item: item['category'] != a['category'],
+    )[:3]
+    side_contents = contents.replace('journal-contents-title', 'manuscript-contents-title')
+    related_links = ''.join(
+        f'<li><a href="/journal/{e(item["id"])}/">{e(item["title"])}</a></li>'
+        for item in related
+    )
+    body = f'''<div class="journal-spread">
+    <aside class="manuscript-rail manuscript-navigation" aria-label="Navigasi artikel">
+      <a class="link-action" href="/journal/">@@arrow-left@@ Kembali ke Journal</a>
+      {side_contents or '<a class="link-action" href="#isi-artikel">Mulai baca @@arrow-right@@</a>'}
+    </aside>
+    <article class="journal-reading">
       <div class="journal-reading-tools">
         <a class="link-action journal-back" href="/journal/">@@arrow-left@@ Kembali ke Journal</a>
         <button type="button" class="journal-mode-toggle" data-journal-mode aria-pressed="false" hidden>Mode Naskah</button>
@@ -256,8 +270,13 @@ for a in articles:
       {contents}
       <div id="isi-artikel" class="prose journal-prose" tabindex="-1">{prose}</div>
       <div class="journal-end"><a class="link-action" href="/journal/">Jelajahi tulisan lainnya @@arrow-right@@</a></div>
-    </article>'''
-    related=sorted([x for x in articles if x['id']!=a['id']],key=lambda x:x['category']!=a['category'])[:3]
+    </article>
+    <aside class="manuscript-rail manuscript-related" aria-labelledby="manuscript-related-title">
+      <h2 id="manuscript-related-title">Lanjutkan membaca</h2>
+      {'<ul>' + related_links + '</ul>' if related_links else ''}
+      <a class="link-action" href="/journal/">Semua tulisan @@arrow-right@@</a>
+    </aside>
+    </div>'''
     if related:body+='<section class="section"><h2>Lanjutkan membaca.</h2>'+grid(related,'journal')+'</section>'
     write('/journal/'+a['id']+'/',a['title'],a['short'],body,'journal',a)
 for p in products:
