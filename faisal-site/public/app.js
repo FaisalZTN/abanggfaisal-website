@@ -738,3 +738,78 @@ if (journalMode) {
     try { localStorage.setItem('journal-reading-mode', enabled ? 'manuscript' : 'standard'); } catch {}
   });
 }
+
+const engagement = document.querySelector('[data-journal-engagement]');
+if (engagement) {
+  const status = engagement.querySelector('[role="status"]');
+  const retry = engagement.querySelector('[data-engagement-retry]');
+  const reactions = [...engagement.querySelectorAll('[data-reaction]')];
+  const counts = [...engagement.querySelectorAll('[data-count]')];
+  const format = new Intl.NumberFormat('id-ID');
+  const readerKey = 'journal-reader';
+  let reader = globalThis.crypto.randomUUID();
+  try {
+    reader = localStorage.getItem(readerKey) || reader;
+    localStorage.setItem(readerKey, reader);
+  } catch {}
+  let pending = false;
+  let lastChange = {};
+
+  async function updateEngagement(change = {}) {
+    if (pending) return;
+    pending = true;
+    lastChange = change;
+    retry.disabled = true;
+    status.textContent = '';
+    try {
+      const response = await fetch('/api/journal-engagement', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: engagement.dataset.journalEngagement, reader, ...change }),
+      });
+      if (!response.ok) throw new Error('Engagement unavailable');
+      const data = await response.json();
+      for (const count of counts) count.textContent = format.format(data[count.dataset.count]);
+      for (const button of reactions) {
+        button.setAttribute('aria-pressed', String(Boolean(data[button.dataset.reaction])));
+        button.disabled = false;
+      }
+      retry.hidden = true;
+    } catch {
+      status.textContent = change.reaction ? 'Reaksi gagal disimpan.' : 'Jumlah interaksi belum bisa dimuat.';
+      retry.hidden = false;
+    } finally {
+      pending = false;
+      retry.disabled = false;
+    }
+  }
+
+  for (const button of reactions) {
+    button.addEventListener('click', () => updateEngagement({
+      reaction: button.dataset.reaction,
+      enabled: button.getAttribute('aria-pressed') !== 'true',
+    }));
+  }
+  retry.addEventListener('click', () => updateEngagement(lastChange));
+  engagement.querySelector('[data-journal-share]').addEventListener('click', async () => {
+    const url = document.querySelector('link[rel="canonical"]').href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: document.querySelector('.journal-intro h1').textContent, url });
+        return;
+      }
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'Tautan artikel disalin.';
+    } catch {
+      window.prompt('Salin tautan artikel', url);
+    }
+  });
+
+  engagement.hidden = false;
+  if (document.visibilityState === 'visible') updateEngagement();
+  else document.addEventListener('visibilitychange', () => updateEngagement(), { once: true });
+}

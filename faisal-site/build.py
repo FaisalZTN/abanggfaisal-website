@@ -28,6 +28,10 @@ selected_symbols = ''.join(re.findall(
     r'<symbol id="(?:' + '|'.join(sorted(public_icons)) + r')"[^>]*>.*?</symbol>', icon_source, flags=re.S,
 ))
 public_icon_url = asset('site-icons.svg', ('<svg xmlns="http://www.w3.org/2000/svg">' + selected_symbols + '''
+    <symbol id="journal-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 1 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="journal-up" viewBox="0 0 24 24"><path d="M12 3 3 12h5v8h8v-8h5Z"/></symbol>
+    <symbol id="journal-share" viewBox="0 0 24 24"><path d="m13 4 8 7-8 7v-4c-4.4 0-7.3 1.1-10 5 0-6.3 3.8-10 10-11Z"/></symbol>
+    <symbol id="journal-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     </svg>''').encode())
 
@@ -90,7 +94,6 @@ comment_migration = (P/'migrations/comments/0001_moderation_and_limits.sql').rea
 workroom_source = workroom_source.replace('/* BUILD_COMMENT_SCHEMA */ []', json.dumps(
     [sql.strip() for sql in comment_migration.split(';') if sql.strip()]
 ))
-workroom_worker.write_text(workroom_source, encoding='utf-8')
 style_url=asset('style.css')
 social_cover_url=asset('social-cover.jpg')
 (D/'social-cover.jpg').write_bytes((P/'public/social-cover.jpg').read_bytes())
@@ -136,6 +139,8 @@ def load(folder):
     assert len({x['id'] for x in items})==len(items),'Duplicate slug'
     return [x for x in items if preview or x['status']=='published']
 articles=load('journal');products=load('products'); paths=[]
+workroom_source = workroom_source.replace('/* BUILD_JOURNAL_SLUGS */ []', json.dumps([a['id'] for a in articles]))
+workroom_worker.write_text(workroom_source, encoding='utf-8')
 def art(n,label): return f'<div class="art tone-{int(n)%3}" aria-hidden="true"><span>{e(label)}</span><i></i></div>'
 def card(x,kind,heading=3,eager=False):
     url=f'/{kind}/{x["id"]}/'
@@ -268,6 +273,16 @@ for a in articles:
         </div>
         {cover}
       </header>
+      <div class="journal-engagement" data-journal-engagement="{e(a['id'])}" hidden>
+        <div class="journal-engagement-row" role="group" aria-label="Interaksi artikel">
+          <button type="button" data-reaction="liked" aria-label="Suka" aria-describedby="journal-likes-count" aria-pressed="false" disabled>{site_icon('journal-heart')} <span id="journal-likes-count" data-count="likes">—</span></button>
+          <button type="button" data-reaction="upvoted" aria-label="Upvote" aria-describedby="journal-upvotes-count" aria-pressed="false" disabled>{site_icon('journal-up')} <span id="journal-upvotes-count" data-count="upvotes">—</span></button>
+          <button type="button" data-journal-share aria-label="Bagikan artikel">{site_icon('journal-share')}</button>
+          <span class="journal-views" title="Jumlah pembaca berdasarkan browser">{site_icon('journal-eye')} <span data-count="views">—</span><span class="visually-hidden"> pembaca</span></span>
+        </div>
+        <p class="journal-engagement-status" role="status"></p>
+        <button type="button" data-engagement-retry hidden>Coba lagi</button>
+      </div>
       {contents}
       <div id="isi-artikel" class="prose journal-prose" tabindex="-1">{prose}</div>
       <div class="journal-end"><a class="link-action" href="/journal/">Jelajahi tulisan lainnya @@arrow-right@@</a></div>
