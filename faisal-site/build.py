@@ -189,21 +189,27 @@ def write(path,title,desc,body,section='home',item=None):
         if not (D/html.unescape(src).lstrip('/')).is_file():raise ValueError('Missing rendered image: '+src)
     out=D/('404.html' if path=='/404.html' else path.strip('/')+'/index.html' if path!='/' else 'index.html');out.parent.mkdir(parents=True,exist_ok=True);out.write_text(page)
     if path!='/404.html':paths.append(path)
+def ringkaspaham_logo():
+    return '<img class="ringkaspaham-logo" src="/uploads/ringkaspaham-logo.webp" alt="" width="213" height="56">'
+
 def voucher_actions(product):
     code = e(product['coupon_code'])
+    official_link = ('<a class="text-link" href="https://ringkaspaham.id/">Lihat situs resmi @@external-link@@</a>'
+                     if product['id'] == 'ringkaspaham' else '')
     return (
         f'<div class="voucher-actions" data-voucher>'
         f'<div class="voucher-code"><code>{code}</code>'
         '<button type="button" class="voucher-copy" data-copy-voucher hidden>Salin kode</button></div>'
         f'<a class="btn" href="{e(product["checkout"])}" rel="sponsored noopener noreferrer">'
-        'Buka RingkasPaham @@external-link@@</a>'
+        'Buka dengan voucher @@external-link@@</a>'
+        f'{official_link}'
         '<p data-voucher-status role="status"></p></div>'
     )
 
 def home_voucher(product):
     return (
         '<section class="home-voucher" aria-labelledby="home-voucher-title">'
-        '<div><h2 id="home-voucher-title">Voucher RingkasPaham</h2>'
+        f'<div>{ringkaspaham_logo()}<h2 id="home-voucher-title">Voucher RingkasPaham</h2>'
         f'<p>{e(product["description"])}</p>'
         f'<a class="text-link" href="/shop/{e(product["id"])}/">Lihat cara pakai</a></div>'
         f'<div>{voucher_actions(product)}<small>{e(product["fulfillment_note"])}</small></div></section>'
@@ -352,7 +358,7 @@ for p in products:
     if purchasable and p.get('coupon_code'):
         body = (
             f'<article class="voucher-detail"><a class="link-action" href="/shop/">@@arrow-left@@ Kembali ke Shop</a>'
-            f'<h1>{e(p["title"])}</h1><p class="intro">{e(p["description"])}</p>'
+            f'<h1>{e(p["title"])}</h1>{ringkaspaham_logo() if p['id'] == 'ringkaspaham' else ""}<p class="intro">{e(p["description"])}</p>'
             f'{voucher_actions(p)}'
             '<p>Kalau diskon belum muncul, masukkan kode di kolom kupon saat checkout.</p>'
             f'<p>{e(p["license"])}</p><small>{e(p["fulfillment_note"])}</small></article>'

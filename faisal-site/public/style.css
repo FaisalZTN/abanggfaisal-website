@@ -1588,3 +1588,9 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
 @media (max-width: 760px) {
   .home-voucher { grid-template-columns: minmax(0, 1fr); }
 }
+.ringkaspaham-logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-block-end: .75rem;
+}
