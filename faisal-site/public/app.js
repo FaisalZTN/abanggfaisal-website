@@ -180,7 +180,7 @@ function initializeStudyAgenda(agenda, schedule, signal) {
     date.dateTime = key;
     panel.querySelector('[data-agenda-count]').textContent = `${sessions.length} kuliah`;
     panel.querySelector('[data-agenda-empty]').hidden = sessions.length > 0;
-    panel.querySelector('[data-agenda-list]').replaceChildren(...sessions.map(cloneSlot));
+    panel.querySelector('[data-agenda-list]').replaceChildren(...sessions.map(slot => cloneSlot(slot)));
   }
 
   let shownRemainingCount = -1;
@@ -241,7 +241,7 @@ function initializeStudyAgenda(agenda, schedule, signal) {
       heading.append(date);
       const list = document.createElement('ul');
       list.className = 'study-agenda-list';
-      list.append(...finished.map(cloneSlot));
+      list.append(...finished.map(slot => cloneSlot(slot)));
       group.append(heading, list);
       return group;
     });
