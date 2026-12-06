@@ -562,7 +562,7 @@ async function checkRemainingClasses(browser) {
     const upcoming = panel.locator('[data-remaining-details]');
     await upcoming.locator('summary').click();
     const neuritis = upcoming.getByRole('link', { name: 'Neuritis retrobulbar', exact: true });
-    assert.ok(await neuritis.isVisible());
+    await neuritis.waitFor({ state: 'visible' });
     assert.ok(await upcoming.getByRole('link', { name: /Perawatan dan monitoring.*PACU/ }).isVisible());
     assert.equal(await upcoming.getByRole('link', { name: 'Radang telinga dalam' }).count(), 0);
 
