@@ -359,6 +359,8 @@ module.exports = async function checkWorkroom(browser, origin) {
     await page.getByRole('option', { name: 'Tabel' }).waitFor();
     await page.keyboard.press('Enter');
     await editor.locator('table').waitFor();
+    // Finish creating the draft before exercising later edits and viewport changes.
+    await page.getByText('Tersimpan otomatis.', { exact: true }).waitFor();
     await page.setViewportSize({ width: 360, height: 720 });
     await editor.locator('h1').click();
     await page.getByRole('button', { name: 'Tambah blok', exact: true }).click();
@@ -401,6 +403,8 @@ module.exports = async function checkWorkroom(browser, origin) {
     assert.equal(await imageFrame.getByRole('button', { name: 'Potong dari kanan bawah' }).evaluate(element => getComputedStyle(element).cursor), 'nwse-resize');
     await dragImageControl(leftHandle, -Math.ceil((await imageFrame.boundingBox()).width / 3), 0);
     await page.waitForFunction(() => document.querySelector('#edit-body img[data-image-layout="right"]')?.naturalWidth === 80);
+    // The image may finish rendering before the debounced save has settled.
+    await page.getByText('Tersimpan otomatis.', { exact: true }).waitFor();
     await page.setViewportSize({ width: 1280, height: 720 });
     const draftTitle = 'Draf tersimpan otomatis';
     const draftSaved = page.waitForResponse(response => {
