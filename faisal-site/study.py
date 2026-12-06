@@ -171,6 +171,50 @@ def build_study(root, output, write, head, escape, render_article, preview=False
                      combined_schedule=[(item, blocks[entry_block(item)]) for item in published]
                      if block_id == DEFAULT_BLOCK else None)
 
+    write(BASE + 'skdi/', 'Database Penyakit SKDI 2024',
+          'Daftar penyakit dan topik klinis berdasarkan kompetensi dokter.', """
+    <div class="study-block skdi-tracker" data-skdi-tracker>
+      <div class="study-heading"><p class="eyebrow">RUANG BELAJAR · REFERENSI KLINIS</p>
+        <h1>Database SKDI 2024</h1>
+        <p>Pelajari penyakit dan topik klinis berdasarkan tingkat kompetensi.</p>
+        <a class="text-link" href="/ruang-belajar/">@@arrow-left@@ Kembali ke Ruang Belajar</a>
+      </div>
+      <div class="skdi-summary">
+        <div><small>Total entri</small><strong data-skdi-total>—</strong></div>
+        <div><small>Sudah dikuasai</small><strong data-skdi-done>—</strong></div>
+        <div><small>Progres belajar</small><strong data-skdi-percent>—</strong></div>
+        <progress data-skdi-progress max="100" value="0" aria-label="Progres penguasaan seluruh entri"></progress>
+      </div>
+      <div class="skdi-filters">
+        <label>Cari penyakit<input data-skdi-query type="search" placeholder="Contoh: otitis, anemia, gastritis"></label>
+        <label>Kompetensi<select data-skdi-level><option value="">Semua kompetensi</option>
+          <option value="4">4 · Mandiri dan tuntas</option><option value="3B">3B · Gawat darurat</option>
+          <option value="3A">3A · Bukan gawat darurat</option><option value="2">2 · Diagnosis dan rujuk</option>
+          <option value="1">1 · Mengenali</option><option value="3">3 · Tanpa A/B di sumber</option></select></label>
+        <label>Sistem organ<select data-skdi-system><option value="">Semua sistem</option></select></label>
+        <label>Status belajar<select data-skdi-status><option value="">Semua status</option>
+          <option value="new">Belum dipelajari</option><option value="learning">Sedang dipelajari</option>
+          <option value="done">Sudah dikuasai</option></select></label>
+      </div>
+      <p class="meta" data-skdi-count role="status">Memuat database…</p>
+      <p data-skdi-storage role="status" hidden></p>
+      <div data-skdi-list class="skdi-list"></div>
+      <div class="skdi-pager" data-skdi-pager hidden>
+        <button type="button" data-skdi-prev>Sebelumnya</button><span data-skdi-page></span>
+        <button type="button" data-skdi-next>Berikutnya</button>
+      </div>
+      <details class="skdi-source"><summary>Tentang sumber dan tingkat kompetensi</summary>
+        <p>Keputusan KKI Nomor 193/KKI/KEP/VIII/2024, Lampiran 3, halaman cetak 90–113.
+        Transkripsi dari PDF pindaian; verifikasi ke dokumen asli bila diperlukan. Entri berulang
+        dan kompetensi 3 tanpa A/B dipertahankan. Jumlah entri bukan jumlah penyakit unik.</p>
+        <p>4: mandiri dan tuntas; 3B: diagnosis, terapi awal gawat darurat, rujuk;
+        3A: diagnosis, terapi awal bukan gawat darurat, rujuk; 2: diagnosis dan rujuk;
+        1: mengenali dan menjelaskan. Status belajar hanya disimpan pada browser ini,
+        bukan penilaian kompetensi formal.</p>
+      </details>
+      <noscript><p>Aktifkan JavaScript untuk mencari dan mencatat progres. <a href="/skdi-2024.json">Unduh data JSON</a>.</p></noscript>
+    </div>""", 'study')
+
 
 def entry_block(item):
     return item.get('block') or DEFAULT_BLOCK
@@ -227,6 +271,7 @@ def render_pending_block(block, selector, guidelines, write, e):
             f'<h2 id="block-pending">{title}</h2>'
             '<p>Dashboard, jadwal kuliah, daftar dosen, dan materi blok ini sedang disiapkan.</p>'
             '<a class="text-link" href="#guideline">Lihat kumpulan guideline</a></section>'
+            + '<p><a class="text-link" href="/ruang-belajar/skdi/">Database SKDI 2024</a></p>'
             + guidelines + '</div>')
     write(block_path(block['id']), block['title'] + ' · Ruang Belajar',
           'Jadwal, dosen, dan materi blok ini sedang disiapkan.', body, 'study')
@@ -705,6 +750,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
     shortcuts = ('<nav class="study-shortcuts" aria-label="Pintasan Ruang Belajar">'
                  '<div class="study-shortcuts-primary">'
                  + ''.join(link(path, label) for path, label in primary_shortcuts)
+                 + '<a href="/ruang-belajar/skdi/">Database SKDI</a>'
                  + '</div><details class="study-shortcuts-more"><summary>Lainnya</summary><div>'
                  + ''.join(link(path, label) for path, label in secondary_shortcuts)
                  + '</div></details></nav>')

@@ -326,7 +326,102 @@ function loadStudyChallenge() {
   return studyChallengeScript;
 }
 
+async function initializeSkdiTracker(signal) {
+  const root = document.querySelector('[data-skdi-tracker]');
+  if (!root) return;
+  const get = name => root.querySelector('[data-skdi-' + name + ']');
+  const query = get('query'), level = get('level'), system = get('system'), status = get('status');
+  const list = get('list'), count = get('count'), pager = get('pager');
+  const storageKey = 'af-skdi-2024-study-v1';
+  const states = {new:'Belum dipelajari',learning:'Sedang dipelajari',done:'Sudah dikuasai'};
+  let progress = Object.create(null), page = 1, data;
+  function storageWarning() {
+    get('storage').hidden = false;
+    get('storage').textContent = 'Penyimpanan browser tidak tersedia; progres hanya berlaku pada sesi ini.';
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    if (saved && typeof saved === 'object') {
+      for (const [id, value] of Object.entries(saved)) {
+        if (/^skdi24-\d+$/.test(id) && (value === 'learning' || value === 'done')) progress[id] = value;
+      }
+    }
+  } catch { storageWarning(); }
+  try {
+    const response = await fetch('/skdi-2024.json', {signal});
+    if (!response.ok) throw new Error('Database tidak tersedia');
+    data = await response.json();
+    if (!Array.isArray(data)) throw new Error('Format database tidak valid');
+  } catch (error) {
+    if (!signal.aborted) count.textContent = 'Database gagal dimuat. Muat ulang halaman untuk mencoba kembali.';
+    return;
+  }
+  if (signal.aborted) return;
+  const make = (tag, text, cls) => {
+    const el = document.createElement(tag);
+    if (text !== undefined) el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  };
+  const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('id').trim();
+  const search = data.map(row => ({...row, search: normalize(row.name + ' ' + row.system)}));
+  for (const name of [...new Set(data.map(row => row.system))].sort((a,b)=>a.localeCompare(b,'id'))) {
+    const option = make('option', name); option.value = name; system.append(option);
+  }
+  const stateOf = row => progress[row.id] || 'new';
+  const pageSize = 30;
+  function updateSummary() {
+    const done = data.filter(row => stateOf(row) === 'done').length;
+    const percent = data.length ? done/data.length*100 : 0;
+    get('total').textContent = data.length.toLocaleString('id');
+    get('done').textContent = done.toLocaleString('id');
+    get('percent').textContent = percent.toLocaleString('id',{maximumFractionDigits:1}) + '%';
+    get('progress').value = percent;
+  }
+  function render() {
+    const terms = normalize(query.value).split(/\s+/).filter(Boolean);
+    const matches = search.filter(row => (!level.value || row.level === level.value) &&
+      (!system.value || row.system === system.value) && (!status.value || stateOf(row) === status.value) &&
+      terms.every(term => row.search.includes(term)));
+    const pages = Math.max(1, Math.ceil(matches.length/pageSize));
+    page = Math.min(Math.max(1,page), pages);
+    count.textContent = matches.length.toLocaleString('id') + ' entri ditemukan';
+    list.replaceChildren();
+    const fragment = document.createDocumentFragment();
+    for (const row of matches.slice((page-1)*pageSize,page*pageSize)) {
+      const article = make('article',undefined,'skdi-row');
+      const info = make('div',undefined,'skdi-row-info');
+      info.append(make('strong',row.name),make('small',row.system+' · Hlm. '+row.page+' · No. '+row.number));
+      const badge = make('span',row.level,'skdi-level'); badge.setAttribute('aria-label','Kompetensi '+row.level);
+      const select = make('select'); select.setAttribute('aria-label','Status belajar '+row.name);
+      for (const [key,label] of Object.entries(states)) {
+        const option = make('option',label); option.value = key; select.append(option);
+      }
+      select.value = stateOf(row);
+      select.addEventListener('change',()=>{
+        if (select.value === 'new') delete progress[row.id]; else progress[row.id] = select.value;
+        try {localStorage.setItem(storageKey,JSON.stringify(progress));} catch {storageWarning();}
+        updateSummary();
+        if (status.value) render();
+      });
+      article.append(info,badge,select); fragment.append(article);
+    }
+    if (!matches.length) fragment.append(make('p','Tidak ada entri yang cocok. Ubah kata kunci atau filter.','notice'));
+    list.append(fragment);
+    pager.hidden = pages <= 1;
+    get('page').textContent = page+' / '+pages;
+    get('prev').disabled = page <= 1;
+    get('next').disabled = page >= pages;
+    updateSummary();
+  }
+  for (const el of [query,level,system,status]) el.addEventListener(el===query?'input':'change',()=>{page=1;render();},{signal});
+  get('prev').addEventListener('click',()=>{page--;render();count.scrollIntoView({block:'nearest'});},{signal});
+  get('next').addEventListener('click',()=>{page++;render();count.scrollIntoView({block:'nearest'});},{signal});
+  render();
+}
+
 function initializePage(signal) {
+  initializeSkdiTracker(signal);
   for (const voucher of document.querySelectorAll('[data-voucher]')) {
     if (!navigator.clipboard?.writeText) break;
     const button = voucher.querySelector('[data-copy-voucher]');
