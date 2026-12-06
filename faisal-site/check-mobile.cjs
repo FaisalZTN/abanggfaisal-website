@@ -546,6 +546,52 @@ async function checkAuditRepairs(browser) {
   }
 }
 
+async function checkRemainingClasses(browser) {
+  const page = await browser.newPage({
+    viewport: { width: 400, height: 867 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce',
+  });
+  try {
+    await page.clock.setFixedTime(new Date('2026-12-06T23:00:00Z'));
+    await page.goto(base + '/ruang-belajar/');
+    await page.locator('#ringkasan-jadwal').getByRole('link', { name: 'Sisa Kelas' }).click();
+    assert.match(page.url(), /#sisa-kelas$/);
+    const panel = page.locator('#sisa-kelas');
+    const pending = panel.locator('.study-remaining-pending li')
+      .filter({ hasText: 'Radang telinga dalam' });
+    assert.match(await pending.textContent(), /dr\. Mahfuzah.*Belum terlaksana · Belum ada jadwal/);
+    const upcoming = panel.locator('[data-remaining-details]');
+    await upcoming.locator('summary').click();
+    const neuritis = upcoming.getByRole('link', { name: 'Neuritis retrobulbar', exact: true });
+    assert.ok(await neuritis.isVisible());
+    assert.ok(await upcoming.getByRole('link', { name: /Perawatan dan monitoring.*PACU/ }).isVisible());
+    assert.equal(await upcoming.getByRole('link', { name: 'Radang telinga dalam' }).count(), 0);
+
+    // At 08.00 WITA the class has started, but the unscheduled status is unchanged.
+    await page.clock.setFixedTime(new Date('2026-12-07T00:00:00Z'));
+    await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
+    assert.ok(await neuritis.isHidden());
+    assert.ok(await pending.isVisible());
+    await page.locator('#arsip-kelas summary').click();
+    assert.equal(await page.locator('#arsip-kelas').getByRole('link', { name: 'Radang telinga dalam' }).count(), 0);
+    await pending.getByRole('link', { name: 'Radang telinga dalam' }).click();
+    await page.waitForFunction(() => document.activeElement.matches('#radang-telinga-dalam h3'));
+    assert.match(await page.locator('#radang-telinga-dalam').textContent(), /Belum terlaksana · Belum ada jadwal/);
+    assert.equal(await page.locator('#radang-telinga-dalam a[href$=".ics"]').count(), 0);
+    assert.equal((await page.request.get(base + '/ruang-belajar/kalender/kuliah-radang-telinga-dalam.ics')).status(), 404);
+    const schedule = await (await page.request.get(base + '/study-schedule.json')).text();
+    assert.doesNotMatch(schedule, /radang-telinga-dalam/);
+
+    await page.clock.setFixedTime(new Date('2027-12-01T00:00:00Z'));
+    await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
+    await upcoming.getByText('Tidak ada kelas mendatang di jadwal blok ini.').waitFor();
+    assert.ok(await pending.isVisible());
+    await checkWidth(page, 'Sisa Kelas', 400);
+    console.log('PASS 400 x 867: Sisa Kelas, waktu WITA, status Otitis Dalam, dan ekspor kalender');
+  } finally {
+    await page.close();
+  }
+}
+
 async function main() {
   const chromiumPath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
   const browser = await chromium.launch(chromiumPath ? { executablePath: chromiumPath } : { channel: 'chrome' });
@@ -553,6 +599,7 @@ async function main() {
     await checkPageTransition(browser);
     await checkResponsivePages(browser);
     await checkAuditRepairs(browser);
+    await checkRemainingClasses(browser);
     for (const width of [320, 360, 412]) {
       const page = await browser.newPage({ viewport: { width, height: 800 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
       try {
