@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="450" viewBox="0 0 720 450">
+  <rect width="720" height="450" fill="#dce1d4"/>
+  <rect x="240" y="40" width="252" height="370" rx="3" fill="#23392e" opacity=".15"/>
+  <rect x="234" y="34" width="252" height="370" rx="3" fill="#f8f4e9"/>
+  <g fill="#24392f" font-family="Georgia, serif">
+    <text x="256" y="71" font-size="13" letter-spacing="2">STUDIO NOTES / 01</text>
+    <text x="256" y="121" font-size="37">Quiet</text>
+    <text x="256" y="160" font-size="37" font-style="italic">Forms.</text>
+    <text x="256" y="377" font-size="13" letter-spacing="1">STUDI KOMPOSISI VISUAL</text>
+  </g>
+  <rect x="256" y="185" width="208" height="164" fill="#dce1d4"/>
+  <path d="M275 329V266a55 55 0 0 1 110 0v63z" fill="#416253"/>
+  <circle cx="391" cy="272" r="50" fill="#c7a273"/>
+  <path d="M275 329h170" fill="none" stroke="#24392f"/>
+</svg>

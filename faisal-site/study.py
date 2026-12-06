@@ -390,7 +390,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         schedule_days = []
         for key, slots in entries.items():
             day = date.fromisoformat(key)
-            schedule_days.append(f'<h2><time datetime="{key}">{date_label(day)}</time></h2>'
+            schedule_days.append(f'<h2 id="jadwal-{key}" tabindex="-1"><time datetime="{key}">{date_label(day)}</time></h2>'
                                  f'<ul class="study-agenda-list">{"".join(slots)}</ul>')
         schedule_link = ''
         if schedule_days:
@@ -403,7 +403,9 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
                  'Daftar semua sesi terverifikasi dalam WITA.',
                  f'<section class="study-section" data-full-schedule><h1>Jadwal lengkap</h1>'
                  f'<p>{e(block_name)} · WITA · {e(schedule_source)}</p>'
-                 f'<p><a class="link-action" href="{base}#jadwal-kuliah">Kembali ke ringkasan jadwal</a></p>'
+                 f'<div class="study-agenda-links study-schedule-nav">'
+                 '<a class="btn" data-schedule-jump hidden>Lompat ke jadwal berikutnya @@arrow-right@@</a>'
+                 f'<a class="link-action" href="{base}#jadwal-kuliah">Kembali ke ringkasan jadwal</a></div>'
                  + schedule_markup
                  + '</section>')
             schedule_link = (f'<a class="link-action" href="{base}jadwal-lengkap/" data-schedule-source="/generated/{filename}">'
