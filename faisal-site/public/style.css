@@ -1549,3 +1549,17 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
 @media (max-width: 600px) {
   .shop-featured { grid-template-columns: 1fr; }
 }
+
+.study-remaining {
+  margin-block: 1.5rem 1rem;
+  padding: clamp(.9rem, 3vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.study-remaining > h3 { margin-block: 0 .4rem; font-size: 1.35rem; }
+.study-remaining h4, .study-remaining h5 { margin-block: .5rem .3rem; font-size: 1rem; }
+.study-remaining h5 { font-weight: 650; }
+.study-remaining-pending { padding: 0; list-style: none; }
+.study-remaining-pending li { padding-block: .65rem; border-block-start: 1px solid var(--line); }
+.study-remaining-pending p { margin: 0; }
+.study-remaining-pending a { display: inline-flex; align-items: center; min-block-size: 44px; }

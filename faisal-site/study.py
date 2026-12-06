@@ -43,6 +43,9 @@ def validate_lecture_schedule(item):
     has_day = day not in (None, '')
     has_page = page not in (None, '')
     has_week = week not in (None, '')
+    not_held = item.get('class_not_held', False)
+    if type(not_held) is not bool or (not_held and has_day):
+        raise ValueError(f'{title}: status belum terlaksana hanya untuk kuliah tanpa jadwal aktif.')
     if has_day and not valid_date(day):
         raise ValueError(f'{title}: tanggal kuliah harus tanggal kalender yang valid (YYYY-MM-DD).')
     if has_page and (type(page) is not int or page < 1):
@@ -337,7 +340,8 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
     def schedule(item):
         location = f' · {e(item["lecture_location"])}' if item.get('lecture_location') else ''
         if not item.get('lecture_date'):
-            note = item.get('schedule_note') or 'Jadwal belum terverifikasi'
+            note = ('Belum terlaksana · Belum ada jadwal' if item.get('class_not_held')
+                    else item.get('schedule_note') or 'Jadwal belum terverifikasi')
             return f'<span class="study-date">{e(note)}{location}</span>'
         day = date.fromisoformat(item['lecture_date'])
         label = date_label(day)
@@ -352,6 +356,28 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
     def lecture_hours(item):
         start = item.get('lecture_start')
         return f'{start}–{item["lecture_end"]}' if start else ''
+
+    def remaining_classes():
+        pending = []
+        for item in active:
+            if item.get('lecture_date') or item['department'] == 'Ujian':
+                continue
+            name = ', '.join(teachers[key]['title'] for key in item.get('teachers') or [])
+            pending.append(f'<li><h5>{link("#" + item["id"], item["title"])}</h5>'
+                           f'<p>{e(name or "Dosen belum tercantum")}</p>{schedule(item)}</li>')
+        pending_html = ('<h4>Tanpa jadwal terverifikasi</h4><ul class="study-remaining-pending">'
+                        + ''.join(pending) + '</ul>') if pending else ''
+        return f'''
+        <section id="sisa-kelas" class="study-remaining" aria-labelledby="study-remaining-heading">
+          <h3 id="study-remaining-heading">Sisa Kelas</h3>
+          <p class="meta">Kuliah blok ini yang belum mulai menurut jadwal WITA, serta topik yang belum punya jadwal terverifikasi.</p>
+          {pending_html}
+          <details class="study-full-schedule" data-remaining-details hidden>
+            <summary>Jadwal mendatang <span data-remaining-count></span></summary>
+            <p data-remaining-empty hidden>Tidak ada kelas mendatang di jadwal blok ini.</p>
+            <div data-remaining-list></div>
+          </details>
+        </section>'''
 
     def schedule_dashboard():
         entries = defaultdict(list)
@@ -369,8 +395,9 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             people = ', '.join(teachers[key]['title'] for key in (item.get('teachers') or []))
             location = item.get('lecture_location') or ''
             location_html = f'<p class="study-slot-location">{e(location)}</p>' if location else ''
+            remaining = 'data-remaining-class ' if source_block['id'] == block_id and item['department'] != 'Ujian' else ''
             entries[item['lecture_date']].append(
-                f'<li class="study-slot" data-day="{e(item["lecture_date"])}" '
+                f'<li class="study-slot" {remaining}data-day="{e(item["lecture_date"])}" '
                 f'data-start="{e(item.get("lecture_start") or "")}" data-end="{e(item.get("lecture_end") or "")}" '
                 f'data-people="{e(people)}" data-location="{e(location)}" data-hours="{e(hours)}">'
                 f'<p class="study-slot-time">{e(hours)}<span data-session-state hidden></span></p>'
@@ -438,6 +465,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             <p>{e(note)}</p>
             <div class="study-agenda-links">{schedule_link}{calendar_link}{link('#kuliah', 'Lihat katalog ' + session_name)}</div>
           </div>
+          {remaining_classes()}
           {past_classes}
         </section>'''
 
@@ -671,6 +699,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
       <div class="study-next-actions">
         <a class="btn" data-next-material hidden>Buka materi</a>
         <a class="text-link study-next-agenda" href="#jadwal-kuliah">Jadwal lengkap</a>
+        <a class="text-link study-next-agenda" href="#sisa-kelas">Sisa Kelas</a>
       </div>
     </section>""" if block['status'] == 'active' else ''
     shortcuts = ('<nav class="study-shortcuts" aria-label="Pintasan Ruang Belajar">'
