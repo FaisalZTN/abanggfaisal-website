@@ -444,7 +444,8 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             entries[item['lecture_date']].append(
                 f'<li class="study-slot" {remaining}data-day="{e(item["lecture_date"])}" '
                 f'data-start="{e(item.get("lecture_start") or "")}" data-end="{e(item.get("lecture_end") or "")}" '
-                f'data-people="{e(people)}" data-location="{e(location)}" data-hours="{e(hours)}">'
+                f'data-people="{e(people)}" data-location="{e(location)}" data-hours="{e(hours)}" '
+                f'data-schedule-note="{e(item.get("schedule_note") or "")}">'
                 f'<p class="study-slot-time">{e(hours)}<span data-session-state hidden></span></p>'
                 f'<div><h3 class="study-slot-title"><a href="{e(session_url)}">{e(item["title"])}</a></h3>'
                 f'<p>{e(people or "Dosen belum tercantum")}</p>{location_html}<small>{e(reference)}</small></div></li>'

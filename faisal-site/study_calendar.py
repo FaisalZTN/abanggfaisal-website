@@ -35,8 +35,10 @@ def calendar_datetime(day, clock):
 def schedule_reference(item, source):
     source = item.get('schedule_source') or source
     if item.get('schedule_week'):
-        return f'{source}, minggu {item["schedule_week"]}'
-    return f'{source}, hlm. {item["schedule_page"]}'
+        reference = f'{source}, minggu {item["schedule_week"]}'
+    else:
+        reference = f'{source}, hlm. {item["schedule_page"]}'
+    return reference + (f' · {item["schedule_note"]}' if item.get('schedule_note') else '')
 
 
 def write_calendar(output, lectures, teachers, base, block_id, block_name, schedule_source):

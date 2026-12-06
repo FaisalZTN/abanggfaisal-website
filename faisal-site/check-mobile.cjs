@@ -508,6 +508,15 @@ async function checkAuditRepairs(browser) {
     await jump.press('Enter');
     await page.waitForFunction(() => document.activeElement.id === 'jadwal-2026-12-07');
     assert.match(page.url(), /#jadwal-2026-12-07$/);
+    const monday = page.locator('#jadwal-2026-12-07 + ul');
+    const eye = monday.locator('.study-slot').filter({ hasText: 'Neuritis retrobulbar' });
+    const skin = monday.locator('.study-slot').filter({ hasText: 'Kegawatdaruratan kulit (SJS dan TEN)' });
+    const pacu = monday.locator('.study-slot').filter({ hasText: 'perioperatif serta PACU' });
+    assert.match(await eye.textContent(), /08:00–10:00.*RKB 4.*Dikonfirmasi dalam pengumuman/s);
+    assert.match(await skin.textContent(), /11:00–12:00.*RKB 4.*Dikonfirmasi dalam pengumuman/s);
+    assert.match(await pacu.textContent(), /13:00–15:00.*belum dikonfirmasi/s);
+    const eyeCalendar = await (await page.request.get(base + '/ruang-belajar/kalender/kuliah-neuritis-retrobulbar.ics')).text();
+    assert.match(eyeCalendar, /LOCATION:RKB 4/);
     assert.equal(await page.getByRole('heading', { name: '19 Agustus 2026' }).count(), 1);
     await page.clock.setFixedTime(new Date('2026-12-07T07:01:00Z'));
     await page.goto(schedule);

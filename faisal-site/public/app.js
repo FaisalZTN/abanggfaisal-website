@@ -147,11 +147,11 @@ function initializeStudyAgenda(agenda, schedule, signal) {
     title.hidden = details.hidden = people.hidden = !slot;
     material.hidden = true;
     if (slot) {
-      const { day, start, hours, location: room, people: teachers } = slot.dataset;
+      const { day, start, hours, location: room, people: teachers, scheduleNote } = slot.dataset;
       const session = slot.querySelector('.study-slot-title a');
       title.textContent = session.textContent;
       details.textContent = [day === today ? '' : dateLabel.format(new Date(day)),
-        start ? hours + ' WITA' : hours, room || 'Lokasi belum tercantum'].filter(Boolean).join(' · ');
+        start ? hours + ' WITA' : hours, room || 'Lokasi belum tercantum', scheduleNote].filter(Boolean).join(' · ');
       people.textContent = teachers || 'Dosen belum tercantum';
       const url = new URL(session.getAttribute('href'), location.href);
       material.href = url.href;
