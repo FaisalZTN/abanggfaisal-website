@@ -1617,3 +1617,11 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
 .shop-catalog-card p { margin: .5rem 0 1rem; }
 .shop-catalog-card .ringkaspaham-logo { width: 10rem; }
 .shop-card-action { min-height: 44px; display: inline-flex; align-items: center; gap: .35rem; margin-top: auto; }
+.shop-chatgpt-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .5rem;
+  margin-block-end: .75rem;
+  font-weight: 650;
+}
