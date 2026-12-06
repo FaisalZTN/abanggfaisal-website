@@ -627,6 +627,35 @@ function initializePage(signal) {
   const agenda = document.querySelector('#jadwal-kuliah');
   const scheduleSource = agenda?.querySelector('[data-schedule-source]');
   if (scheduleSource && agenda.querySelector('[data-agenda-clock]')) {
+    const remainingAnchor = agenda.querySelector('#sisa-kelas');
+    const navigation = performance.getEntriesByType('navigation')[0];
+    let alignRemaining = remainingAnchor && location.hash === '#sisa-kelas'
+      && navigation?.type !== 'back_forward';
+    const anchorListeners = new AbortController();
+    function cancelAlignment() {
+      alignRemaining = false;
+      anchorListeners.abort();
+    }
+    if (alignRemaining) {
+      const options = { passive: true, signal: anchorListeners.signal };
+      for (const event of ['wheel', 'touchmove', 'pointerdown', 'hashchange']) {
+        window.addEventListener(event, cancelAlignment, options);
+      }
+      window.addEventListener('keydown', event => {
+        if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Tab'].includes(event.key)) {
+          cancelAlignment();
+        }
+      }, options);
+      signal.addEventListener('abort', cancelAlignment, { once: true });
+    }
+    function finishAlignment() {
+      // The agenda above the fragment expands after the browser's native anchor jump.
+      if (alignRemaining && location.hash === '#sisa-kelas') {
+        remainingAnchor.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      cancelAlignment();
+      signal.removeEventListener('abort', cancelAlignment);
+    }
     fetch(scheduleSource.dataset.scheduleSource, { signal })
       .then(response => {
         if (!response.ok) throw new Error('Schedule unavailable');
@@ -640,7 +669,8 @@ function initializePage(signal) {
       })
       .catch(() => {
         if (!signal.aborted) agenda.querySelector('[data-schedule-error]').hidden = false;
-      });
+      })
+      .finally(finishAlignment);
   }
   const unifiedSearch = document.querySelector('#study-search');
   if (unifiedSearch) {
