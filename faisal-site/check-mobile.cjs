@@ -493,12 +493,66 @@ async function checkInteractiveAccessibility(browser) {
   console.log('PASS axe: interactive navigation, search, and feedback at 360, 1024 and 1440 px');
 }
 
+async function checkAuditRepairs(browser) {
+  const page = await browser.newPage({
+    viewport: { width: 400, height: 867 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce',
+  });
+  try {
+    const schedule = base + '/ruang-belajar/jadwal-lengkap/';
+    // UTC is still December 6; WITA is already early on December 7.
+    await page.clock.setFixedTime(new Date('2026-12-06T16:15:00Z'));
+    await page.goto(schedule);
+    const jump = page.getByRole('link', { name: 'Lompat ke jadwal berikutnya' });
+    assert.equal(await jump.getAttribute('href'), '#jadwal-2026-12-07');
+    await jump.press('Enter');
+    await page.waitForFunction(() => document.activeElement.id === 'jadwal-2026-12-07');
+    assert.match(page.url(), /#jadwal-2026-12-07$/);
+    assert.equal(await page.getByRole('heading', { name: '19 Agustus 2026' }).count(), 1);
+    await page.clock.setFixedTime(new Date('2026-12-07T07:01:00Z'));
+    await page.goto(schedule);
+    assert.equal(await jump.getAttribute('href'), '#jadwal-2026-12-08');
+    await page.clock.setFixedTime(new Date('2027-12-01T00:00:00Z'));
+    await page.reload();
+    assert.ok(await page.locator('[data-schedule-jump]').isHidden());
+    assert.ok(await page.getByRole('link', { name: 'Kembali ke ringkasan jadwal' }).isVisible());
+
+    await page.goto(base + '/about/');
+    await page.getByRole('link', { name: 'Buka materi belajar', exact: true }).click();
+    await page.waitForURL('**/ruang-belajar/');
+    await page.getByRole('heading', { name: /Modul Skill Lab 4/ }).waitFor();
+    await page.goto(base + '/about/');
+    await page.getByRole('link', { name: 'Jelajahi karya digital', exact: true }).click();
+    await page.waitForURL('**/shop/');
+    const featured = page.locator('.shop-featured');
+    await featured.getByRole('heading', { name: 'Creative Design Kit' }).waitFor();
+    await page.waitForFunction(() => document.querySelector('.shop-featured img')?.naturalWidth > 0);
+    assert.ok(await featured.getByText('Segera hadir', { exact: true }).isVisible());
+    assert.equal(await page.getByRole('searchbox').count(), 0);
+    await featured.getByRole('link', { name: 'Lihat detail produk' }).click();
+    await page.getByRole('heading', { name: 'Creative Design Kit', level: 1 }).waitFor();
+
+    await page.goto(base + '/journal/awal-dari-segalanya/');
+    const first = page.locator('.journal-prose > p').first();
+    const normalText = await first.textContent();
+    assert.match(normalText, /^Manusia\b/);
+    assert.match(await first.ariaSnapshot(), /Manusia terlahir/);
+    await page.getByRole('button', { name: 'Mode biasa', exact: true }).click();
+    assert.equal(await first.textContent(), normalText);
+    assert.match(await first.ariaSnapshot(), /Manusia terlahir/);
+    await checkWidth(page, 'Journal', 400);
+    console.log('PASS 400 x 867: jadwal WITA, About, Shop, dan aksesibilitas Journal');
+  } finally {
+    await page.close();
+  }
+}
+
 async function main() {
   const chromiumPath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
   const browser = await chromium.launch(chromiumPath ? { executablePath: chromiumPath } : { channel: 'chrome' });
   try {
     await checkPageTransition(browser);
     await checkResponsivePages(browser);
+    await checkAuditRepairs(browser);
     for (const width of [320, 360, 412]) {
       const page = await browser.newPage({ viewport: { width, height: 800 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
       try {
