@@ -526,7 +526,9 @@ async function checkAuditRepairs(browser) {
     await page.waitForURL('**/shop/');
     const voucher = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Voucher RingkasPaham' }) });
     const plus = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'ChatGPT Plus 1 Bulan' }) });
-    assert.ok(await voucher.getByText('Gratis', { exact: true }).isVisible());
+    assert.ok(await voucher.getByText('Kode voucher gratis', { exact: true }).isVisible());
+    assert.ok(await voucher.getByText('Diskon 15% untuk membership RingkasPaham.', { exact: true }).isVisible());
+    await checkWidth(page, 'Shop', 400);
     assert.ok(await plus.getByText('Rp100.000', { exact: true }).isVisible());
     assert.equal(await plus.locator('del').textContent(), 'Rp349.000');
     const telegram = new URL(await plus.getByRole('link', { name: 'Pesan via Telegram' }).getAttribute('href'));
@@ -537,6 +539,12 @@ async function checkAuditRepairs(browser) {
     await page.getByRole('heading', { name: 'Voucher RingkasPaham', level: 1 }).waitFor();
 
     await page.goto(base + '/journal/awal-dari-segalanya/');
+    const shareTitle = await page.locator('meta[property="og:title"]').getAttribute('content');
+    const shareDescription = await page.locator('meta[property="og:description"]').getAttribute('content');
+    assert.equal(shareTitle, 'Awal dari Segalanya');
+    assert.equal(await page.title(), 'Awal dari Segalanya — abanggfaisal.');
+    assert.match(shareDescription, /gen menuntun sel membentuk tubuh/);
+    assert.equal(await page.locator('meta[name="description"]').getAttribute('content'), shareDescription);
     const first = page.locator('.journal-prose > p').first();
     const normalText = await first.textContent();
     assert.match(normalText, /^Manusia\b/);
@@ -548,6 +556,55 @@ async function checkAuditRepairs(browser) {
     console.log('PASS 400 x 867: jadwal WITA, About, Shop, dan aksesibilitas Journal');
   } finally {
     await page.close();
+  }
+}
+
+async function checkRemainingDeepLink(browser) {
+  for (const width of [320, 400]) {
+    const page = await browser.newPage({
+      viewport: { width, height: 867 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce',
+    });
+    let release;
+    try {
+      await page.clock.setFixedTime(new Date('2026-12-06T23:00:00Z'));
+      const path = base + '/ruang-belajar/#sisa-kelas';
+      const target = page.locator('#sisa-kelas');
+      const waitForAnchor = () => page.waitForFunction(() => {
+        const top = document.querySelector('#sisa-kelas').getBoundingClientRect().top;
+        const headerBottom = document.querySelector('body > header').getBoundingClientRect().bottom;
+        return top >= headerBottom && top - headerBottom < 30;
+      });
+      const holdAgenda = () => new Promise(ready => {
+        void page.route(/study-agenda-[a-f0-9]+[.]json$/, async route => {
+          await new Promise(resolve => { release = resolve; ready(); });
+          await route.continue();
+        }, { times: 1 });
+      });
+      let requested = holdAgenda();
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      await requested;
+      await target.waitFor();
+      await waitForAnchor(); // Native jump before the agenda grows.
+      release();
+      await page.locator('[data-agenda-days]').waitFor({ state: 'visible' });
+      await waitForAnchor();
+
+      // A reader who scrolls while the agenda loads must stay where they chose.
+      await page.goto('about:blank');
+      requested = holdAgenda();
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      await requested;
+      await waitForAnchor();
+      await page.keyboard.press('Home');
+      await page.waitForFunction(() => window.scrollY < 5);
+      release();
+      await page.locator('[data-agenda-days]').waitFor({ state: 'visible' });
+      assert.ok(await page.evaluate(() => window.scrollY < 5));
+      console.log('PASS ' + width + ' px: tautan langsung Sisa Kelas dan scroll pengguna');
+    } finally {
+      release?.();
+      await page.close();
+    }
   }
 }
 
@@ -629,6 +686,7 @@ async function main() {
     await checkPageTransition(browser);
     await checkResponsivePages(browser);
     await checkAuditRepairs(browser);
+    await checkRemainingDeepLink(browser);
     await checkRemainingClasses(browser);
     for (const width of [320, 360, 412]) {
       const page = await browser.newPage({ viewport: { width, height: 800 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
