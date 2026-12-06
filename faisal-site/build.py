@@ -212,27 +212,45 @@ home_links = f"""
 </section>
 """
 write('/','Ruang untuk berpikir, menulis, dan berkarya','Journal personal dan karya digital Faisal.',f'''<section class="hero"><div><div class="eyebrow">A PERSONAL SPACE · EST. 2026</div><h1>Thoughts to keep.<br><em>Stories to share.</em></h1><p class="intro">Ruang kecil untuk merawat rasa ingin tahu, menuliskan pengalaman, dan membagikan karya yang berguna.</p><div class="actions"><a class="btn" href="/journal/">Jelajahi Journal @@arrow-right@@</a><a class="text-link" href="/shop/">Temukan karya saya @@arrow-right@@</a></div></div>{art(1,'a quiet place to begin')}</section>{home_links}<section class="section"><div class="section-head"><div><div class="eyebrow">01 / WORDS & REFLECTIONS</div><h2>From the journal.</h2></div><a href="/journal/">Semua tulisan @@arrow-right@@</a></div>{grid(articles[:3],'journal')}</section><section class="section"><div class="section-head"><div><div class="eyebrow">02 / DIGITAL CREATIONS</div><h2>Made with intention.</h2></div><a href="/shop/">Kunjungi Shop @@arrow-right@@</a></div>{grid(products[:3],'shop')}</section><section class="section split"><div><div class="eyebrow">03 / THE PERSON BEHIND IT</div><h2>Belajar. Mencatat.<br><em>Berbagi.</em></h2></div><div><p class="intro">Saya Faisal, mahasiswa kedokteran yang tertarik pada proses belajar, tulisan reflektif, dan desain. Website ini menjadi ruang untuk mempertemukan ketiganya.</p><a class="link-action" href="/about/">Kenali saya lebih dekat @@arrow-right@@</a></div></section>''')
+def featured_product(product):
+    previews = product.get('previews') or []
+    if previews:
+        sample = previews[0]
+        visual = (tag(sample['image'], sample['alt'], css='shop-featured-image')
+                  + (f'<figcaption>{e(sample["caption"])}</figcaption>' if sample.get('caption') else ''))
+    elif product['id'] == 'creative-kit':
+        sample_url = asset('creative-kit-preview.svg')
+        visual = (f'<img class="shop-featured-image" src="{sample_url}" width="720" height="450" '
+                  'alt="Contoh desain poster editorial dengan judul besar dan area gambar">'
+                  '<figcaption>Ilustrasi konsep poster editorial. Isi kit final masih disiapkan.</figcaption>')
+    else:
+        visual = media(product, art(product['art'], product['title']), decorative=True)
+    return (f'<article class="shop-featured"><div><p class="meta">{e(product["category"])} · Digital</p>'
+            f'<h2>{e(product["title"])}</h2><p>{e(product["short"])}</p>'
+            f'<p class="shop-featured-status">{e(label(product))}</p>'
+            f'<a class="link-action" href="/shop/{e(product["id"])}/">Lihat detail produk @@arrow-right@@</a></div>'
+            f'<figure>{visual}</figure></article>')
+
+
 for kind,items,title,desc in [('journal',articles,'A collection of thoughts.','Refleksi, opini, dan catatan personal. Satu tulisan, satu cara baru melihat pengalaman.'),('shop',products,'Useful things, thoughtfully made.','E-book, template, desain, dan materi pembelajaran untuk menemani proses Anda.')]:
     cats=sorted({x['category'] for x in items})
-    toolbar='<div class="toolbar catalog-toolbar"><label for="search">Cari '+('tulisan' if kind=='journal' else 'produk')+'</label><input id="search" type="search" placeholder="Ketik kata kunci…"><label for="category">Kategori</label><select id="category"><option value="">Semua kategori</option>'+''.join(f'<option>{e(c)}</option>' for c in cats)+'</select></div><p id="count" role="status"></p>' if items else ''
-    write('/'+kind+'/',kind.title(),desc,head('THE '+kind.upper(),title,desc,extra_class='catalog-intro')+toolbar+'<div id="results">'+grid(items,kind,2,first_cover_eager=kind=='journal')+'</div>'+'<p id="empty" hidden>Tidak ditemukan. Coba kata kunci atau kategori lain.</p>',kind)
+    if kind == 'shop' and len(items) == 1:
+        catalog = featured_product(items[0])
+    else:
+        toolbar='<div class="toolbar catalog-toolbar"><label for="search">Cari '+('tulisan' if kind=='journal' else 'produk')+'</label><input id="search" type="search" placeholder="Ketik kata kunci…"><label for="category">Kategori</label><select id="category"><option value="">Semua kategori</option>'+''.join(f'<option>{e(c)}</option>' for c in cats)+'</select></div><p id="count" role="status"></p>' if items else ''
+        catalog = toolbar+'<div id="results">'+grid(items,kind,2,first_cover_eager=kind=='journal')+'</div><p id="empty" hidden>Tidak ditemukan. Coba kata kunci atau kategori lain.</p>'
+    write('/'+kind+'/',kind.title(),desc,head('THE '+kind.upper(),title,desc,extra_class='catalog-intro')+catalog,kind)
+
+
 def manuscript_initial(prose):
-    # Preserve inline Markdown markup and any punctuation before the first letter.
-    paragraph = re.search(r'<p(?:\s[^>]*)?>(.*?)</p>', prose, re.S)
-    if paragraph is None:
+    # Style the original letter instead of splitting a word into separate DOM nodes.
+    initial = re.search(r'<p>([A-Za-z])', prose)
+    first_paragraph = prose.find('<p')
+    if initial is None or initial.start() != first_paragraph:
         return prose
-    initial = re.match(r'(?:<[^>]+>|&(?:quot|apos|ldquo|lsquo|laquo|nbsp);|[\s"“‘«(\[]) *([A-Za-z])', paragraph[1], re.X)
-    if initial is None:
-        return prose
-    start = paragraph.start(1) + initial.start(1)
-    letter = initial[1]
-    image_url = asset(f'manuscript-alphabet/{letter.upper()}.webp')
-    return (
-        prose[:start] + '<span class="manuscript-initial">'
-        f'<span class="manuscript-initial-letter">{letter}</span>'
-        f'<img src="{image_url}" width="192" height="192" alt="" loading="lazy">'
-        '</span>' + prose[start + 1:]
-    )
+    image_url = asset(f'manuscript-alphabet/{initial[1].upper()}.webp')
+    return (prose[:first_paragraph] + f'<p class="manuscript-art-initial" style="--initial-art:url({image_url})">'
+            + prose[first_paragraph + len('<p>'):])
 
 
 for a in articles:
@@ -328,7 +346,7 @@ for p in products:
 profile=json.loads((P/'content/profile.json').read_text())
 contact=profile.get('contact_url','')
 if contact and not https_url(contact):raise ValueError('Kontak harus URL HTTPS lengkap')
-about=head('BEHIND THE WORDS','Hello, I’m Faisal.',e(profile['intro']))+'<section class="section split"><div class="monogram" aria-hidden="true">f.</div><div class="about"><h2>Rasa ingin tahu<br>sebagai titik berangkat.</h2>'+''.join('<p>'+e(t)+'</p>' for t in profile['story'])+'<a class="btn" href="/journal/">Baca catatan saya @@arrow-right@@</a></div></section><section class="section"><div class="eyebrow">WHAT I KEEP COMING BACK TO</div><h2>Bidang yang saya jelajahi.</h2><ul class="interests">'+''.join('<li>'+e(t)+'</li>' for t in profile['interests'])+'</ul></section><section class="section split"><div><h2>Dari pemikiran<br>menjadi karya.</h2></div><div><p class="intro">Tulisan personal saya tersimpan di Journal. Karya digital dan materi pembelajaran dapat dijelajahi melalui Shop.</p><a class="link-action" href="/shop/">Jelajahi karya digital @@arrow-right@@</a></div></section>'
+about=head('BEHIND THE WORDS','Hello, I’m Faisal.',e(profile['intro']))+'<section class="section split"><div class="monogram" aria-hidden="true">f.</div><div class="about"><h2>Rasa ingin tahu<br>sebagai titik berangkat.</h2>'+''.join('<p>'+e(t)+'</p>' for t in profile['story'])+'<a class="btn" href="/journal/">Baca catatan saya @@arrow-right@@</a></div></section><section class="section"><div class="eyebrow">WHAT I KEEP COMING BACK TO</div><h2>Bidang yang saya jelajahi.</h2><ul class="interests">'+''.join('<li>'+e(t)+'</li>' for t in profile['interests'])+'</ul></section><section class="section split"><div><h2>Dari pemikiran<br>menjadi karya.</h2></div><div><p class="intro">Temukan modul kuliah dan bahan belajar di Ruang Belajar. Karya digital ada di Shop.</p><div class="about-work-links"><a class="btn" href="/ruang-belajar/">Buka materi belajar @@arrow-right@@</a><a class="link-action" href="/shop/">Jelajahi karya digital @@arrow-right@@</a></div></div></section>'
 if contact and profile.get('contact_approved') is True:about+='<section class="section"><h2>Mari terhubung.</h2><a class="btn" href="'+e(contact)+'" rel="noopener noreferrer">Hubungi saya @@external-link@@</a></section>'
 write('/about/','Tentang Faisal','Mengenal Faisal, pembelajar di antara kedokteran, tulisan, dan desain.',about,'about')
 build_study(P, D, write, head, e, render_article, preview)
