@@ -1563,3 +1563,28 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
 .study-remaining-pending li { padding-block: .65rem; border-block-start: 1px solid var(--line); }
 .study-remaining-pending p { margin: 0; }
 .study-remaining-pending a { display: inline-flex; align-items: center; min-block-size: 44px; }
+
+.home-voucher {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  align-items: center;
+  gap: 1.25rem 2rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-inline-start: 3px solid var(--accent);
+  background: var(--wash);
+}
+.home-voucher h2 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.2rem); }
+.home-voucher p { margin: .5rem 0; }
+.home-voucher small, .voucher-detail small { display: block; max-width: 44ch; color: var(--muted); }
+.voucher-detail { max-width: 44rem; padding-block: clamp(2rem, 7vw, 5rem); }
+.voucher-detail h1 { font-size: clamp(2rem, 7vw, 3.5rem); }
+.voucher-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .75rem; }
+.voucher-code { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.voucher-code code { padding: .45rem .65rem; border: 1px dashed var(--accent); user-select: all; }
+.voucher-copy { border-radius: 3px; padding-inline: .65rem; font-size: .875rem; }
+.voucher-copy:hover { background: var(--paper); }
+.voucher-actions [role="status"] { flex-basis: 100%; margin: 0; font-size: .875rem; }
+.voucher-actions [role="status"]:empty { margin-block-start: -.5rem; }
+@media (max-width: 760px) {
+  .home-voucher { grid-template-columns: minmax(0, 1fr); }
+}

@@ -80,6 +80,7 @@ collections:
       - {label: Halaman informasi Mayar HTTPS, name: catalog_url, widget: string, required: false, pattern: ['^https://.+$', 'Gunakan URL HTTPS']}
       - {label: Instruksi pembayaran dan aktivasi, name: fulfillment_note, widget: text, required: false, hint: "Jelaskan status pembayaran, pengiriman file atau aktivasi manual dan kontak layanan."}
       - {label: Tautan checkout HTTPS, name: checkout, widget: string, required: false, pattern: ['^https://.+$', 'Gunakan URL HTTPS']}
+      - {label: Kode voucher, name: coupon_code, widget: string, required: false}
       - {label: Palet visual, name: art, widget: number, value_type: int, default: 2, min: 0, max: 6}
       - {label: Judul SEO, name: seo_title, widget: string, required: false, hint: "Kosong = judul konten; usahakan sekitar 60 karakter."}
       - {label: Deskripsi SEO, name: seo_description, widget: text, required: false, hint: "Kosong = ringkasan; usahakan sekitar 150–160 karakter."}

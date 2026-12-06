@@ -327,6 +327,21 @@ function loadStudyChallenge() {
 }
 
 function initializePage(signal) {
+  for (const voucher of document.querySelectorAll('[data-voucher]')) {
+    if (!navigator.clipboard?.writeText) break;
+    const button = voucher.querySelector('[data-copy-voucher]');
+    const status = voucher.querySelector('[data-voucher-status]');
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(voucher.querySelector('code').textContent);
+        status.textContent = 'Kode disalin.';
+      } catch {
+        status.textContent = 'Kode belum tersalin. Kamu bisa memilih dan menyalinnya secara manual.';
+      }
+    }, { signal });
+  }
+
   const feedback = document.querySelector('[data-study-feedback]');
   const commentsEndpoint = '/api/study-comments';
   const comments = document.querySelector('[data-study-comments]');

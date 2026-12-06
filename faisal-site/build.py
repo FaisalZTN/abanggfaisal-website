@@ -189,6 +189,27 @@ def write(path,title,desc,body,section='home',item=None):
         if not (D/html.unescape(src).lstrip('/')).is_file():raise ValueError('Missing rendered image: '+src)
     out=D/('404.html' if path=='/404.html' else path.strip('/')+'/index.html' if path!='/' else 'index.html');out.parent.mkdir(parents=True,exist_ok=True);out.write_text(page)
     if path!='/404.html':paths.append(path)
+def voucher_actions(product):
+    code = e(product['coupon_code'])
+    return (
+        f'<div class="voucher-actions" data-voucher>'
+        f'<div class="voucher-code"><code>{code}</code>'
+        '<button type="button" class="voucher-copy" data-copy-voucher hidden>Salin kode</button></div>'
+        f'<a class="btn" href="{e(product["checkout"])}" rel="sponsored noopener noreferrer">'
+        'Buka RingkasPaham @@external-link@@</a>'
+        '<p data-voucher-status role="status"></p></div>'
+    )
+
+def home_voucher(product):
+    return (
+        '<section class="home-voucher" aria-labelledby="home-voucher-title">'
+        '<div><h2 id="home-voucher-title">Voucher RingkasPaham</h2>'
+        f'<p>{e(product["description"])}</p>'
+        f'<a class="text-link" href="/shop/{e(product["id"])}/">Lihat cara pakai</a></div>'
+        f'<div>{voucher_actions(product)}<small>{e(product["fulfillment_note"])}</small></div></section>'
+    )
+
+ringkaspaham = next((p for p in products if p['id'] == 'ringkaspaham' and available(p) and p.get('coupon_code')), None)
 journal_cover = next((item['cover'] for item in articles if item.get('cover')), '')
 shop_cover = next((item['thumbnail'] for item in products if item.get('thumbnail')), '')
 home_destinations = (
@@ -211,7 +232,7 @@ home_links = f"""
   <ul>{''.join(destination_cards)}</ul>
 </section>
 """
-write('/','Ruang untuk berpikir, menulis, dan berkarya','Journal personal dan karya digital Faisal.',f'''<section class="hero"><div><div class="eyebrow">A PERSONAL SPACE · EST. 2026</div><h1>Thoughts to keep.<br><em>Stories to share.</em></h1><p class="intro">Ruang kecil untuk merawat rasa ingin tahu, menuliskan pengalaman, dan membagikan karya yang berguna.</p><div class="actions"><a class="btn" href="/journal/">Jelajahi Journal @@arrow-right@@</a><a class="text-link" href="/shop/">Temukan karya saya @@arrow-right@@</a></div></div>{art(1,'a quiet place to begin')}</section>{home_links}<section class="section"><div class="section-head"><div><div class="eyebrow">01 / WORDS & REFLECTIONS</div><h2>From the journal.</h2></div><a href="/journal/">Semua tulisan @@arrow-right@@</a></div>{grid(articles[:3],'journal')}</section><section class="section"><div class="section-head"><div><div class="eyebrow">02 / DIGITAL CREATIONS</div><h2>Made with intention.</h2></div><a href="/shop/">Kunjungi Shop @@arrow-right@@</a></div>{grid(products[:3],'shop')}</section><section class="section split"><div><div class="eyebrow">03 / THE PERSON BEHIND IT</div><h2>Belajar. Mencatat.<br><em>Berbagi.</em></h2></div><div><p class="intro">Saya Faisal, mahasiswa kedokteran yang tertarik pada proses belajar, tulisan reflektif, dan desain. Website ini menjadi ruang untuk mempertemukan ketiganya.</p><a class="link-action" href="/about/">Kenali saya lebih dekat @@arrow-right@@</a></div></section>''')
+write('/','Ruang untuk berpikir, menulis, dan berkarya','Journal personal dan karya digital Faisal.',f'''<section class="hero"><div><div class="eyebrow">A PERSONAL SPACE · EST. 2026</div><h1>Thoughts to keep.<br><em>Stories to share.</em></h1><p class="intro">Ruang kecil untuk merawat rasa ingin tahu, menuliskan pengalaman, dan membagikan karya yang berguna.</p><div class="actions"><a class="btn" href="/journal/">Jelajahi Journal @@arrow-right@@</a><a class="text-link" href="/shop/">Temukan karya saya @@arrow-right@@</a></div></div>{art(1,'a quiet place to begin')}</section>{home_voucher(ringkaspaham) if ringkaspaham else ""}{home_links}<section class="section"><div class="section-head"><div><div class="eyebrow">01 / WORDS & REFLECTIONS</div><h2>From the journal.</h2></div><a href="/journal/">Semua tulisan @@arrow-right@@</a></div>{grid(articles[:3],'journal')}</section><section class="section"><div class="section-head"><div><div class="eyebrow">02 / DIGITAL CREATIONS</div><h2>Made with intention.</h2></div><a href="/shop/">Kunjungi Shop @@arrow-right@@</a></div>{grid(products[:3],'shop')}</section><section class="section split"><div><div class="eyebrow">03 / THE PERSON BEHIND IT</div><h2>Belajar. Mencatat.<br><em>Berbagi.</em></h2></div><div><p class="intro">Saya Faisal, mahasiswa kedokteran yang tertarik pada proses belajar, tulisan reflektif, dan desain. Website ini menjadi ruang untuk mempertemukan ketiganya.</p><a class="link-action" href="/about/">Kenali saya lebih dekat @@arrow-right@@</a></div></section>''')
 def featured_product(product):
     previews = product.get('previews') or []
     if previews:
@@ -328,6 +349,16 @@ for p in products:
     purchasable = available(p)
     cta = (f'<a class="btn" href="{e(checkout)}" rel="noopener noreferrer">Beli melalui penyedia checkout @@external-link@@</a>'
            if purchasable else '')
+    if purchasable and p.get('coupon_code'):
+        body = (
+            f'<article class="voucher-detail"><a class="link-action" href="/shop/">@@arrow-left@@ Kembali ke Shop</a>'
+            f'<h1>{e(p["title"])}</h1><p class="intro">{e(p["description"])}</p>'
+            f'{voucher_actions(p)}'
+            '<p>Kalau diskon belum muncul, masukkan kode di kolom kupon saat checkout.</p>'
+            f'<p>{e(p["license"])}</p><small>{e(p["fulfillment_note"])}</small></article>'
+        )
+        write('/shop/'+p['id']+'/',p['title'],p['short'],body,'shop',p)
+        continue
     status = '' if purchasable else f'<p class="notice">{e(label(p))}. Produk ini belum bisa dibeli.</p>'
     provider_link=('<p><a href="'+e(p['catalog_url'])+'" rel="noopener noreferrer">Lihat informasi produk di Mayar @@external-link@@</a></p>') if p.get('catalog_url') else ''
     fulfillment = p.get('fulfillment_note') or ('Pembayaran dan pengiriman file ditangani penyedia checkout. '

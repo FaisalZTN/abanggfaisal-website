@@ -1,0 +1,17 @@
+{
+  "id": "ringkaspaham",
+  "title": "Voucher RingkasPaham",
+  "category": "Voucher",
+  "price": 0,
+  "art": 0,
+  "short": "Voucher gratis untuk diskon 15% membership RingkasPaham.",
+  "description": "RingkasPaham punya 1.500+ ringkasan buku nasional dan internasional dari berbagai genre. Pakai voucher gratis ini untuk mendapat diskon 15% saat membeli membership.",
+  "status": "published",
+  "availability": "available",
+  "featured": true,
+  "checkout": "https://ringkaspaham.id/?ref=RP-2JT3MUHA",
+  "coupon_code": "RP-2JT3MUHA",
+  "format": "Kode voucher digital",
+  "license": "Harga akhir mengikuti nominal yang ditampilkan di checkout RingkasPaham.",
+  "fulfillment_note": "Tautan ini adalah tautan afiliasi. Saya bisa menerima komisi jika kamu membeli lewat tautan atau kode ini."
+}
