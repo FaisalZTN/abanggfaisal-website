@@ -25,6 +25,14 @@ class LectureScheduleTests(unittest.TestCase):
             'title': 'Contoh kuliah', 'lecture_date': '2028-02-29', 'schedule_page': 2,
         })
 
+    def test_class_not_held_cannot_have_a_live_schedule(self):
+        validate_lecture_schedule({'title': 'Batal terlaksana', 'class_not_held': True})
+        with self.assertRaisesRegex(ValueError, 'tanpa jadwal aktif'):
+            validate_lecture_schedule({
+                'title': 'Batal terlaksana', 'class_not_held': True,
+                'lecture_date': '2026-11-27', 'schedule_page': 3,
+            })
+
     def test_schedule_page_is_positive_integer(self):
         for page in (0, -1, '2', True):
             with self.subTest(page=page), self.assertRaisesRegex(ValueError, 'bilangan bulat'):
