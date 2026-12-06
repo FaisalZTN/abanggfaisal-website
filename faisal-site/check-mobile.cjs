@@ -266,7 +266,8 @@ async function checkDashboardOverview(page, width) {
   assert.match(await today.textContent(), /Belum ada jadwal berikutnya/);
 
   const shortcuts = page.getByRole('navigation', { name: 'Pintasan Ruang Belajar' });
-  assert.equal(await shortcuts.getByRole('link').count(), 4);
+  assert.equal(await shortcuts.getByRole('link').count(), 5);
+  assert.equal(await shortcuts.getByRole('link', { name: 'Database SKDI' }).getAttribute('href'), '/ruang-belajar/skdi/');
   await shortcuts.getByText('Lainnya', { exact: true }).press('Enter');
   assert.ok(await shortcuts.getByRole('link', { name: 'Direktori dosen' }).isVisible());
   await shortcuts.getByText('Lainnya', { exact: true }).press('Enter');
@@ -596,6 +597,31 @@ async function checkRemainingClasses(browser) {
   }
 }
 
+async function checkSkdiTracker(browser) {
+  const page = await browser.newPage({ viewport: { width: 360, height: 800 }, isMobile: true, hasTouch: true });
+  try {
+    await page.goto(base + '/ruang-belajar/');
+    await page.getByRole('link', { name: 'Database SKDI', exact: true }).click();
+    await page.waitForURL('**/ruang-belajar/skdi/');
+    await page.waitForFunction(() => document.querySelector('[data-skdi-total]')?.textContent === '987');
+    assert.equal(await page.locator('.skdi-row').count(), 30);
+    await page.locator('[data-skdi-level]').selectOption('4');
+    assert.match(await page.locator('[data-skdi-count]').textContent(), /175/);
+    await page.locator('[data-skdi-query]').fill('Kejang demam sederhana');
+    assert.equal(await page.locator('.skdi-row').count(), 1);
+    await page.locator('.skdi-row select').selectOption('done');
+    assert.equal(await page.locator('[data-skdi-done]').textContent(), '1');
+    await page.reload();
+    await page.waitForFunction(() => document.querySelector('[data-skdi-done]')?.textContent === '1');
+    await page.locator('[data-skdi-status]').selectOption('done');
+    assert.equal(await page.locator('.skdi-row').count(), 1);
+    await page.locator('.skdi-row select').selectOption('new');
+    assert.equal(await page.locator('[data-skdi-done]').textContent(), '0');
+    await checkWidth(page, 'Database SKDI 2024', 360);
+    console.log('PASS SKDI: SPA, filters, pagination, persistent progress, mobile width');
+  } finally { await page.close(); }
+}
+
 async function main() {
   const chromiumPath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
   const browser = await chromium.launch(chromiumPath ? { executablePath: chromiumPath } : { channel: 'chrome' });
@@ -627,6 +653,7 @@ async function main() {
     } finally {
       await page.close();
     }
+    await checkSkdiTracker(browser);
     await checkInteractiveAccessibility(browser);
     await checkWorkroom(browser, base);
   } finally {
