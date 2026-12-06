@@ -78,12 +78,35 @@ function studyMatchScore(terms, words, context = []) {
   return score;
 }
 
+const studyWita = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Makassar', calendar: 'gregory', numberingSystem: 'latn',
+  year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+});
+
+function studyWitaParts(now = new Date()) {
+  return Object.fromEntries(studyWita.formatToParts(now).map(({ type, value }) => [type, value]));
+}
+
+function initializeFullSchedule(schedule, signal) {
+  const jump = schedule.querySelector('[data-schedule-jump]');
+  const slots = [...schedule.querySelectorAll('.study-slot')];
+  const updateJump = () => {
+    const { year, month, day, hour, minute } = studyWitaParts();
+    const today = `${year}-${month}-${day}`;
+    const time = `${hour}:${minute}`;
+    const next = slots.find(({ dataset }) => dataset.day > today ||
+      (dataset.day === today && (!dataset.end || dataset.end > time)));
+    jump.hidden = !next;
+    if (next) jump.href = '#jadwal-' + next.dataset.day;
+    else jump.removeAttribute('href');
+  };
+  updateJump();
+  window.addEventListener('pageshow', updateJump, { signal });
+  jump.addEventListener('focus', updateJump, { signal });
+}
+
 function initializeStudyAgenda(agenda, schedule, signal) {
-  const wita = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Makassar', calendar: 'gregory', numberingSystem: 'latn',
-    year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-  });
   const dateLabel = new Intl.DateTimeFormat('id-ID', { dateStyle: 'full', timeZone: 'UTC' });
   const clock = agenda.querySelector('[data-agenda-clock]');
   const clockTime = clock.querySelector('time');
@@ -197,9 +220,7 @@ function initializeStudyAgenda(agenda, schedule, signal) {
 
   let shownDay;
   function refreshAgenda(now = new Date()) {
-    const { year, month, day, hour, minute } = Object.fromEntries(
-      wita.formatToParts(now).map(({ type, value }) => [type, value]),
-    );
+    const { year, month, day, hour, minute } = studyWitaParts(now);
     const key = `${year}-${month}-${day}`;
     const localTime = `${hour}:${minute}`;
     clockTime.dateTime = `${key}T${localTime}:00+08:00`;
@@ -455,6 +476,8 @@ function initializePage(signal) {
       }
     }
   }
+  const fullSchedule = document.querySelector('[data-full-schedule]');
+  if (fullSchedule) initializeFullSchedule(fullSchedule, signal);
   const agenda = document.querySelector('#jadwal-kuliah');
   const scheduleSource = agenda?.querySelector('[data-schedule-source]');
   if (scheduleSource && agenda.querySelector('[data-agenda-clock]')) {
