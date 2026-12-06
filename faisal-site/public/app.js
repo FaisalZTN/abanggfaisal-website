@@ -113,6 +113,7 @@ function initializeStudyAgenda(agenda, schedule, signal) {
   const grid = agenda.querySelector('[data-agenda-days]');
   const panels = [...grid.children];
   const pastClasses = agenda.querySelector('#arsip-kelas');
+  const remaining = agenda.querySelector('[data-remaining-details]');
   const nextClass = document.querySelector('[data-study-next]');
   const slots = new Map();
   for (const slot of schedule.querySelectorAll('.study-slot')) {
@@ -161,10 +162,10 @@ function initializeStudyAgenda(agenda, schedule, signal) {
     }
   }
 
-  function cloneSlot(slot) {
+  function cloneSlot(slot, level = 'h4') {
     const copy = slot.cloneNode(true);
     const title = copy.querySelector('.study-slot-title');
-    const heading = document.createElement('h4');
+    const heading = document.createElement(level);
     heading.className = title.className;
     heading.append(...title.childNodes);
     title.replaceWith(heading);
@@ -180,6 +181,39 @@ function initializeStudyAgenda(agenda, schedule, signal) {
     panel.querySelector('[data-agenda-count]').textContent = `${sessions.length} kuliah`;
     panel.querySelector('[data-agenda-empty]').hidden = sessions.length > 0;
     panel.querySelector('[data-agenda-list]').replaceChildren(...sessions.map(cloneSlot));
+  }
+
+  let shownRemainingCount = -1;
+  function showRemainingClasses(today, time) {
+    const groups = [];
+    let count = 0;
+    for (const [day, sessions] of slots) {
+      if (day < today) continue;
+      const upcoming = sessions.filter(slot => slot.hasAttribute('data-remaining-class') &&
+        (day > today || !slot.dataset.start || slot.dataset.start > time));
+      if (upcoming.length) {
+        groups.push([day, upcoming]);
+        count += upcoming.length;
+      }
+    }
+    remaining.querySelector('[data-remaining-count]').textContent = `· ${count} kelas`;
+    remaining.hidden = false;
+    if (!remaining.open || count === shownRemainingCount) return;
+    remaining.querySelector('[data-remaining-list]').replaceChildren(...groups.map(([day, upcoming]) => {
+      const group = document.createElement('div');
+      const heading = document.createElement('h4');
+      const date = document.createElement('time');
+      date.dateTime = day;
+      date.textContent = dateLabel.format(new Date(day));
+      heading.append(date);
+      const list = document.createElement('ul');
+      list.className = 'study-agenda-list';
+      list.append(...upcoming.map(slot => cloneSlot(slot, 'h5')));
+      group.append(heading, list);
+      return group;
+    }));
+    remaining.querySelector('[data-remaining-empty]').hidden = count > 0;
+    shownRemainingCount = count;
   }
 
   let shownPastCount = -1;
@@ -217,6 +251,7 @@ function initializeStudyAgenda(agenda, schedule, signal) {
   }
 
   pastClasses?.addEventListener('toggle', () => { if (pastClasses.open) refreshAgenda(); }, { signal });
+  remaining?.addEventListener('toggle', () => { if (remaining.open) refreshAgenda(); }, { signal });
 
   let shownDay;
   function refreshAgenda(now = new Date()) {
@@ -239,6 +274,7 @@ function initializeStudyAgenda(agenda, schedule, signal) {
     }
 
     if (pastClasses) showPastClasses(key, localTime);
+    if (remaining) showRemainingClasses(key, localTime);
 
     for (const slot of panels[0].querySelectorAll('.study-slot[data-start]:not([data-start=""])')) {
       const status = slot.querySelector('[data-session-state]');
