@@ -190,7 +190,20 @@ def write(path,title,desc,body,section='home',item=None):
     out=D/('404.html' if path=='/404.html' else path.strip('/')+'/index.html' if path!='/' else 'index.html');out.parent.mkdir(parents=True,exist_ok=True);out.write_text(page)
     if path!='/404.html':paths.append(path)
 def ringkaspaham_logo():
-    return '<img class="ringkaspaham-logo" src="/uploads/ringkaspaham-logo.webp" alt="" width="213" height="56">'
+    return """
+    <a class="ringkaspaham-logo" href="https://ringkaspaham.id/" aria-label="RingkasPaham, situs resmi">
+      <svg viewBox="23 32 642 104" width="213" height="35" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="ringkaspaham-wordmark" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .24 .78 .08 0 -.10" result="logo-mask"/>
+            <feFlood flood-color="currentColor"/>
+            <feComposite in2="logo-mask" operator="in"/>
+          </filter>
+        </defs>
+        <image href="/uploads/ringkaspaham-logo.webp" width="688" height="164" filter="url(#ringkaspaham-wordmark)"/>
+      </svg>
+    </a>
+    """
 
 def voucher_actions(product):
     code = e(product['coupon_code'])

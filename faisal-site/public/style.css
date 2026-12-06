@@ -1590,7 +1590,10 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
 }
 .ringkaspaham-logo {
   display: block;
+  width: fit-content;
   max-width: 100%;
-  height: auto;
+  min-height: 44px;
+  align-content: center;
   margin-block-end: .75rem;
 }
+.ringkaspaham-logo svg { display: block; max-width: 100%; height: auto; }
