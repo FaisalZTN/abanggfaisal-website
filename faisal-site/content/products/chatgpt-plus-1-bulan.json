@@ -3,14 +3,15 @@
   "title": "ChatGPT Plus 1 Bulan",
   "category": "Layanan",
   "short": "Langganan ChatGPT Plus dengan durasi satu bulan.",
-  "description": "ChatGPT Plus berdurasi satu bulan. Pemesanan melalui Shop belum tersedia.",
+  "description": "Langganan ChatGPT Plus selama satu bulan. Untuk memesan, hubungi @faysaruu lewat Telegram.",
   "price": 100000,
   "status": "published",
-  "availability": "unavailable",
+  "availability": "available",
   "featured": false,
   "format": "Langganan digital · 1 bulan",
   "license": "Informasi paket dan harga resmi tersedia di situs ChatGPT.",
-  "checkout": "",
-  "fulfillment_note": "",
-  "art": 2
+  "checkout": "https://t.me/faysaruu?text=Halo%2C+Kak.+Mau+order+ChatGPT+Plus.",
+  "fulfillment_note": "Konfirmasi pesanan dan pembayaran lewat Telegram. Jangan kirim kata sandi atau kode OTP.",
+  "art": 2,
+  "previous_price": 349000
 }

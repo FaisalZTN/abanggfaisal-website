@@ -526,7 +526,11 @@ async function checkAuditRepairs(browser) {
     const voucher = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Voucher RingkasPaham' }) });
     const plus = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'ChatGPT Plus 1 Bulan' }) });
     assert.ok(await voucher.getByText('Gratis', { exact: true }).isVisible());
-    assert.ok(await plus.getByText('Belum tersedia', { exact: true }).isVisible());
+    assert.ok(await plus.getByText('Rp100.000', { exact: true }).isVisible());
+    assert.equal(await plus.locator('del').textContent(), 'Rp349.000');
+    const telegram = new URL(await plus.getByRole('link', { name: 'Pesan via Telegram' }).getAttribute('href'));
+    assert.equal(telegram.origin + telegram.pathname, 'https://t.me/faysaruu');
+    assert.equal(telegram.searchParams.get('text'), 'Halo, Kak. Mau order ChatGPT Plus.');
     assert.equal(await page.getByRole('searchbox').count(), 0);
     await voucher.getByRole('link', { name: 'Lihat voucher' }).click();
     await page.getByRole('heading', { name: 'Voucher RingkasPaham', level: 1 }).waitFor();

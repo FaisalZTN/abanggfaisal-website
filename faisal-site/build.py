@@ -255,6 +255,13 @@ write('/','Ruang untuk berpikir, menulis, dan berkarya','Journal personal dan ka
 shop_order = ('ringkaspaham', 'chatgpt-plus-1-bulan')
 shop_items = sorted((p for p in products if p['id'] in shop_order), key=lambda p: shop_order.index(p['id']))
 
+def shop_price(product):
+    previous = product.get('previous_price')
+    if available(product) and type(previous) is int and previous > product['price']:
+        old_price = 'Rp' + format(previous, ',').replace(',', '.')
+        return f'<del class="shop-previous-price" aria-label="Harga sebelumnya {old_price}">{old_price}</del> <strong>{e(label(product))}</strong>'
+    return e(label(product))
+
 def shop_listing(product):
     is_voucher = bool(product.get('coupon_code'))
     is_available = available(product)
@@ -262,6 +269,10 @@ def shop_listing(product):
     action = 'Lihat voucher' if is_voucher and is_available else 'Lihat detail'
     link_class = 'btn' if is_available else 'text-link'
     status_class = 'shop-card-status is-available' if is_available else 'shop-card-status'
+    telegram = is_available and product['checkout'].startswith('https://t.me/')
+    href = e(product['checkout']) if telegram else details
+    if telegram:
+        action = 'Pesan via Telegram'
     logo = ''
     if product['id'] == 'ringkaspaham':
         logo = ringkaspaham_logo()
@@ -273,9 +284,9 @@ def shop_listing(product):
         )
     return (
         f'<li class="shop-catalog-card"><div class="shop-card-meta">'
-        f'<span>{e(product["category"])}</span><span class="{status_class}">{e(label(product))}</span></div>'
+        f'<span>{e(product["category"])}</span><span class="{status_class}">{shop_price(product)}</span></div>'
         f'<h2>{e(product["title"])}</h2><p>{e(product["short"])}</p>{logo}'
-        f'<a class="{link_class} shop-card-action" href="{details}">{action} @@arrow-right@@</a></li>'
+        f'<a class="{link_class} shop-card-action" href="{href}">{action} @@arrow-right@@</a></li>'
     )
 
 shop_description = 'Langganan aplikasi dan voucher digital.'
@@ -381,9 +392,10 @@ for a in articles:
     if related:body+='<section class="section"><h2>Lanjutkan membaca.</h2>'+grid(related,'journal')+'</section>'
     write('/journal/'+a['id']+'/',a['title'],a['short'],body,'journal',a)
 for p in products:
-    checkout=p.get('checkout','');price='Rp'+format(p['price'],',').replace(',','.') if p['price'] else 'Gratis'
+    checkout = p.get('checkout', '')
     purchasable = available(p)
-    cta = (f'<a class="btn" href="{e(checkout)}" rel="noopener noreferrer">Beli melalui penyedia checkout @@external-link@@</a>'
+    action = 'Pesan via Telegram' if checkout.startswith('https://t.me/') else 'Beli melalui penyedia checkout'
+    cta = (f'<a class="btn" href="{e(checkout)}" rel="noopener noreferrer">{action} @@external-link@@</a>'
            if purchasable else '')
     if purchasable and p.get('coupon_code'):
         body = (
@@ -400,7 +412,7 @@ for p in products:
     fulfillment = p.get('fulfillment_note') or ('Pembayaran dan pengiriman file ditangani penyedia checkout. '
                   'Periksa ketentuan produk di halaman checkout.' if purchasable else '')
     fulfillment_html = f'<p class="meta">{e(fulfillment)}</p>' if fulfillment else ''
-    price_html = f'<p>{price}</p>' if purchasable else ''
+    price_html = f'<p>{shop_price(p)}</p>' if purchasable else ''
     info = (f'<div class="product-info"><a class="link-action" href="/shop/">@@arrow-left@@ Kembali ke Shop</a>'
             f'<section class="page-hero"><div class="eyebrow">{e(p["category"])}</div>'
             f'<h1>{e(p["title"])}</h1>{status}<p class="intro">{e(p["description"])}</p></section>'

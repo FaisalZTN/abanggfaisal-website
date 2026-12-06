@@ -1625,3 +1625,5 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
   margin-block-end: .75rem;
   font-weight: 650;
 }
+
+.shop-previous-price { color: var(--muted); font-weight: 400; margin-inline-end: .3rem; }
