@@ -1,6 +1,6 @@
 {
   "id": "kegawatdaruratan-kulit-vesikobulosa-sjs-dan-ten",
-  "title": "Kegawatdaruratan kulit (vesikobulosa), SJS dan TEN",
+  "title": "Kegawatdaruratan kulit (SJS dan TEN)",
   "department": "Ilmu Penyakit Kulit dan Kelamin",
   "teachers": [
     "dr-nanda-shaskia-larasaty"
@@ -12,5 +12,6 @@
   "schedule_page": 4,
   "lecture_start": "11:00",
   "lecture_end": "12:00",
-  "lecture_location": "RKB 4"
+  "lecture_location": "RKB 4",
+  "schedule_note": "Dikonfirmasi dalam pengumuman perkuliahan Vorticosa untuk 7 Desember 2026"
 }
