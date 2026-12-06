@@ -523,13 +523,13 @@ async function checkAuditRepairs(browser) {
     await page.goto(base + '/about/');
     await page.getByRole('link', { name: 'Jelajahi karya digital', exact: true }).click();
     await page.waitForURL('**/shop/');
-    const featured = page.locator('.shop-featured');
-    await featured.getByRole('heading', { name: 'Creative Design Kit' }).waitFor();
-    await page.waitForFunction(() => document.querySelector('.shop-featured img')?.naturalWidth > 0);
-    assert.ok(await featured.getByText('Segera hadir', { exact: true }).isVisible());
+    const voucher = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Voucher RingkasPaham' }) });
+    const plus = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'ChatGPT Plus 1 Bulan' }) });
+    assert.ok(await voucher.getByText('Gratis', { exact: true }).isVisible());
+    assert.ok(await plus.getByText('Belum tersedia', { exact: true }).isVisible());
     assert.equal(await page.getByRole('searchbox').count(), 0);
-    await featured.getByRole('link', { name: 'Lihat detail produk' }).click();
-    await page.getByRole('heading', { name: 'Creative Design Kit', level: 1 }).waitFor();
+    await voucher.getByRole('link', { name: 'Lihat voucher' }).click();
+    await page.getByRole('heading', { name: 'Voucher RingkasPaham', level: 1 }).waitFor();
 
     await page.goto(base + '/journal/awal-dari-segalanya/');
     const first = page.locator('.journal-prose > p').first();

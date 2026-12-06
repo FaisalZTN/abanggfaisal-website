@@ -1528,26 +1528,10 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
 }
 
 
-/* Featured catalog entry and direct paths from About. */
-.shop-featured {
-  display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  align-items: center;
-  gap: clamp(1rem, 5vw, 3rem);
-  padding: clamp(1rem, 4vw, 2.5rem);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--wash);
-}
-.shop-featured h2 { font-size: clamp(1.65rem, 5vw, 2.6rem); margin: .3rem 0; }
-.shop-featured p { margin: .5rem 0; }
-.shop-featured .shop-featured-status { color: var(--ink); font-weight: 650; }
-.shop-featured-image { display: block; width: 100%; height: auto; border-radius: var(--radius); }
 .about-work-links { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
 .study-schedule-nav { margin-block: 1rem 1.5rem; }
 [data-full-schedule] h2:focus { outline: 2px solid var(--accent); outline-offset: .25rem; }
 @media (max-width: 600px) {
-  .shop-featured { grid-template-columns: 1fr; }
 }
 
 .study-remaining {
@@ -1597,3 +1581,39 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
   margin-block-end: .75rem;
 }
 .ringkaspaham-logo svg { display: block; max-width: 100%; height: auto; }
+
+.shop-intro { padding-block: clamp(1.75rem, 6vw, 4rem) 1.5rem; }
+.shop-intro h1 { margin: 0; }
+.shop-intro .intro { margin-block: .5rem 0; }
+.shop-catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: clamp(.85rem, 3vw, 1.5rem);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.shop-catalog-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.shop-card-meta {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .35rem .75rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.shop-card-status { font-weight: 650; }
+.shop-card-status.is-available { color: var(--accent); }
+.shop-catalog-card h2 { font-size: clamp(1.5rem, 4vw, 2.15rem); margin: .75rem 0 0; }
+.shop-catalog-card p { margin: .5rem 0 1rem; }
+.shop-catalog-card .ringkaspaham-logo { width: 10rem; }
+.shop-card-action { min-height: 44px; display: inline-flex; align-items: center; gap: .35rem; margin-top: auto; }

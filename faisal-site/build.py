@@ -252,34 +252,43 @@ home_links = f"""
 </section>
 """
 write('/','Ruang untuk berpikir, menulis, dan berkarya','Journal personal dan karya digital Faisal.',f'''<section class="hero"><div><div class="eyebrow">A PERSONAL SPACE · EST. 2026</div><h1>Thoughts to keep.<br><em>Stories to share.</em></h1><p class="intro">Ruang kecil untuk merawat rasa ingin tahu, menuliskan pengalaman, dan membagikan karya yang berguna.</p><div class="actions"><a class="btn" href="/journal/">Jelajahi Journal @@arrow-right@@</a><a class="text-link" href="/shop/">Temukan karya saya @@arrow-right@@</a></div></div>{art(1,'a quiet place to begin')}</section>{home_voucher(ringkaspaham) if ringkaspaham else ""}{home_links}<section class="section"><div class="section-head"><div><div class="eyebrow">01 / WORDS & REFLECTIONS</div><h2>From the journal.</h2></div><a href="/journal/">Semua tulisan @@arrow-right@@</a></div>{grid(articles[:3],'journal')}</section><section class="section"><div class="section-head"><div><div class="eyebrow">02 / DIGITAL CREATIONS</div><h2>Made with intention.</h2></div><a href="/shop/">Kunjungi Shop @@arrow-right@@</a></div>{grid(products[:3],'shop')}</section><section class="section split"><div><div class="eyebrow">03 / THE PERSON BEHIND IT</div><h2>Belajar. Mencatat.<br><em>Berbagi.</em></h2></div><div><p class="intro">Saya Faisal, mahasiswa kedokteran yang tertarik pada proses belajar, tulisan reflektif, dan desain. Website ini menjadi ruang untuk mempertemukan ketiganya.</p><a class="link-action" href="/about/">Kenali saya lebih dekat @@arrow-right@@</a></div></section>''')
-def featured_product(product):
-    previews = product.get('previews') or []
-    if previews:
-        sample = previews[0]
-        visual = (tag(sample['image'], sample['alt'], css='shop-featured-image')
-                  + (f'<figcaption>{e(sample["caption"])}</figcaption>' if sample.get('caption') else ''))
-    elif product['id'] == 'creative-kit':
-        sample_url = asset('creative-kit-preview.svg')
-        visual = (f'<img class="shop-featured-image" src="{sample_url}" width="720" height="450" '
-                  'alt="Contoh desain poster editorial dengan judul besar dan area gambar">'
-                  '<figcaption>Ilustrasi konsep poster editorial. Isi kit final masih disiapkan.</figcaption>')
-    else:
-        visual = media(product, art(product['art'], product['title']), decorative=True)
-    return (f'<article class="shop-featured"><div><p class="meta">{e(product["category"])} · Digital</p>'
-            f'<h2>{e(product["title"])}</h2><p>{e(product["short"])}</p>'
-            f'<p class="shop-featured-status">{e(label(product))}</p>'
-            f'<a class="link-action" href="/shop/{e(product["id"])}/">Lihat detail produk @@arrow-right@@</a></div>'
-            f'<figure>{visual}</figure></article>')
+shop_order = ('ringkaspaham', 'chatgpt-plus-1-bulan')
+shop_items = sorted((p for p in products if p['id'] in shop_order), key=lambda p: shop_order.index(p['id']))
 
+def shop_listing(product):
+    is_voucher = bool(product.get('coupon_code'))
+    is_available = available(product)
+    details = f'/shop/{e(product["id"])}/'
+    action = 'Lihat voucher' if is_voucher and is_available else 'Lihat detail'
+    link_class = 'btn' if is_available else 'text-link'
+    status_class = 'shop-card-status is-available' if is_available else 'shop-card-status'
+    logo = ringkaspaham_logo() if product['id'] == 'ringkaspaham' else ''
+    return (
+        f'<li class="shop-catalog-card"><div class="shop-card-meta">'
+        f'<span>{e(product["category"])}</span><span class="{status_class}">{e(label(product))}</span></div>'
+        f'<h2>{e(product["title"])}</h2><p>{e(product["short"])}</p>{logo}'
+        f'<a class="{link_class} shop-card-action" href="{details}">{action} @@arrow-right@@</a></li>'
+    )
 
-for kind,items,title,desc in [('journal',articles,'A collection of thoughts.','Refleksi, opini, dan catatan personal. Satu tulisan, satu cara baru melihat pengalaman.'),('shop',products,'Useful things, thoughtfully made.','E-book, template, desain, dan materi pembelajaran untuk menemani proses Anda.')]:
-    cats=sorted({x['category'] for x in items})
-    if kind == 'shop' and len(items) == 1:
-        catalog = featured_product(items[0])
-    else:
-        toolbar='<div class="toolbar catalog-toolbar"><label for="search">Cari '+('tulisan' if kind=='journal' else 'produk')+'</label><input id="search" type="search" placeholder="Ketik kata kunci…"><label for="category">Kategori</label><select id="category"><option value="">Semua kategori</option>'+''.join(f'<option>{e(c)}</option>' for c in cats)+'</select></div><p id="count" role="status"></p>' if items else ''
-        catalog = toolbar+'<div id="results">'+grid(items,kind,2,first_cover_eager=kind=='journal')+'</div><p id="empty" hidden>Tidak ditemukan. Coba kata kunci atau kategori lain.</p>'
-    write('/'+kind+'/',kind.title(),desc,head('THE '+kind.upper(),title,desc,extra_class='catalog-intro')+catalog,kind)
+shop_description = 'Langganan aplikasi dan voucher digital.'
+shop_catalog = '<ul class="shop-catalog" aria-label="Produk Shop">' + ''.join(map(shop_listing, shop_items)) + '</ul>'
+write('/shop/', 'Shop', shop_description,
+      f'<section class="page-hero shop-intro"><h1>Shop</h1><p class="intro">{shop_description}</p></section>{shop_catalog}',
+      'shop')
+
+journal_description = 'Refleksi, opini, dan catatan personal. Satu tulisan, satu cara baru melihat pengalaman.'
+journal_categories = sorted({item['category'] for item in articles})
+journal_toolbar = (
+    '<div class="toolbar catalog-toolbar"><label for="search">Cari tulisan</label>'
+    '<input id="search" type="search" placeholder="Ketik kata kunci…">'
+    '<label for="category">Kategori</label><select id="category"><option value="">Semua kategori</option>'
+    + ''.join(f'<option>{e(category)}</option>' for category in journal_categories)
+    + '</select></div><p id="count" role="status"></p>'
+) if articles else ''
+write('/journal/', 'Journal', journal_description,
+      head('THE JOURNAL', 'A collection of thoughts.', journal_description, extra_class='catalog-intro')
+      + journal_toolbar + '<div id="results">' + grid(articles, 'journal', 2, first_cover_eager=True)
+      + '</div><p id="empty" hidden>Tidak ditemukan. Coba kata kunci atau kategori lain.</p>', 'journal')
 
 
 def manuscript_initial(prose):
