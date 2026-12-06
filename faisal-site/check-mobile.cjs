@@ -617,6 +617,14 @@ async function checkSkdiTracker(browser) {
     assert.equal(await page.locator('.skdi-row').count(), 1);
     await page.locator('.skdi-row select').selectOption('new');
     assert.equal(await page.locator('[data-skdi-done]').textContent(), '0');
+    const legend = page.locator('.skdi-competency-grid');
+    assert.equal(await legend.locator('.skdi-competency-card').count(), 6);
+    for (const level of ['4','3B','3A','2','1','3']) {
+      assert.ok(await legend.locator('[data-level="' + level + '"]').isVisible());
+    }
+    assert.equal(await page.locator('.skdi-source-note').evaluate(el => el.open), false);
+    await page.locator('.skdi-source-note summary').click();
+    assert.equal(await page.locator('.skdi-source-note').evaluate(el => el.open), true);
     await checkWidth(page, 'Database SKDI 2024', 360);
     console.log('PASS SKDI: SPA, filters, pagination, persistent progress, mobile width');
   } finally { await page.close(); }

@@ -203,15 +203,41 @@ def build_study(root, output, write, head, escape, render_article, preview=False
         <button type="button" data-skdi-prev>Sebelumnya</button><span data-skdi-page></span>
         <button type="button" data-skdi-next>Berikutnya</button>
       </div>
-      <details class="skdi-source"><summary>Tentang sumber dan tingkat kompetensi</summary>
-        <p>Keputusan KKI Nomor 193/KKI/KEP/VIII/2024, Lampiran 3, halaman cetak 90–113.
-        Transkripsi dari PDF pindaian; verifikasi ke dokumen asli bila diperlukan. Entri berulang
-        dan kompetensi 3 tanpa A/B dipertahankan. Jumlah entri bukan jumlah penyakit unik.</p>
-        <p>4: mandiri dan tuntas; 3B: diagnosis, terapi awal gawat darurat, rujuk;
-        3A: diagnosis, terapi awal bukan gawat darurat, rujuk; 2: diagnosis dan rujuk;
-        1: mengenali dan menjelaskan. Status belajar hanya disimpan pada browser ini,
-        bukan penilaian kompetensi formal.</p>
-      </details>
+      <section class="skdi-source" aria-labelledby="skdi-competency-title">
+        <h2 id="skdi-competency-title">Tingkat Kompetensi</h2>
+        <div class="skdi-competency-grid">
+          <article class="skdi-competency-card" data-level="4">
+            <span class="skdi-competency-number" aria-label="Kompetensi 4">4</span>
+            <div><h3>Mandiri dan tuntas</h3><p>Diagnosis dan penatalaksanaan secara mandiri hingga tuntas.</p></div>
+          </article>
+          <article class="skdi-competency-card" data-level="3B">
+            <span class="skdi-competency-number" aria-label="Kompetensi 3B">3B</span>
+            <div><h3>Gawat darurat</h3><p>Diagnosis, penatalaksanaan awal kegawatdaruratan, dan rujuk.</p></div>
+          </article>
+          <article class="skdi-competency-card" data-level="3A">
+            <span class="skdi-competency-number" aria-label="Kompetensi 3A">3A</span>
+            <div><h3>Bukan gawat darurat</h3><p>Diagnosis, penatalaksanaan awal kasus non-gawat darurat, dan rujuk.</p></div>
+          </article>
+          <article class="skdi-competency-card" data-level="2">
+            <span class="skdi-competency-number" aria-label="Kompetensi 2">2</span>
+            <div><h3>Diagnosis dan rujuk</h3><p>Menegakkan diagnosis dan menentukan rujukan yang tepat.</p></div>
+          </article>
+          <article class="skdi-competency-card" data-level="1">
+            <span class="skdi-competency-number" aria-label="Kompetensi 1">1</span>
+            <div><h3>Mengenali dan menjelaskan</h3><p>Mengenali serta menjelaskan gambaran klinis penyakit.</p></div>
+          </article>
+          <article class="skdi-competency-card" data-level="3">
+            <span class="skdi-competency-number" aria-label="Kompetensi 3 tanpa A atau B">3</span>
+            <div><h3>Tanpa subkategori A/B</h3><p>Dua entri tertulis 3 pada sumber; tidak diklasifikasikan ulang.</p></div>
+          </article>
+        </div>
+        <details class="skdi-source-note"><summary>Sumber dan catatan database</summary>
+          <p>Keputusan KKI Nomor 193/KKI/KEP/VIII/2024, Lampiran 3, halaman cetak 90–113.
+          Transkripsi dari PDF pindaian; verifikasi ke dokumen asli bila diperlukan. Entri berulang
+          dipertahankan. Jumlah entri bukan jumlah penyakit unik.</p>
+          <p>Status belajar disimpan pada browser ini, bukan penilaian kompetensi formal.</p>
+        </details>
+      </section>
       <noscript><p>Aktifkan JavaScript untuk mencari dan mencatat progres. <a href="/skdi-2024.json">Unduh data JSON</a>.</p></noscript>
     </div>""", 'study')
 
