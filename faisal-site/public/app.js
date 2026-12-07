@@ -385,7 +385,9 @@ async function initializeSkdiTracker(signal) {
       terms.every(term => row.search.includes(term)));
     const pages = Math.max(1, Math.ceil(matches.length/pageSize));
     page = Math.min(Math.max(1,page), pages);
-    count.textContent = matches.length.toLocaleString('id') + ' entri ditemukan';
+    const resultCount = matches.length.toLocaleString('id') + ' entri ditemukan';
+    const resultStatus = pages > 1 ? resultCount + ' · Halaman ' + page + ' dari ' + pages : resultCount;
+    if (count.textContent !== resultStatus) count.textContent = resultStatus;
     list.replaceChildren();
     const fragment = document.createDocumentFragment();
     for (const row of matches.slice((page-1)*pageSize,page*pageSize)) {
@@ -415,8 +417,15 @@ async function initializeSkdiTracker(signal) {
     updateSummary();
   }
   for (const el of [query,level,system,status]) el.addEventListener(el===query?'input':'change',()=>{page=1;render();},{signal});
-  get('prev').addEventListener('click',()=>{page--;render();count.scrollIntoView({block:'nearest'});},{signal});
-  get('next').addEventListener('click',()=>{page++;render();count.scrollIntoView({block:'nearest'});},{signal});
+  const resultsHeading = get('results-heading');
+  function changePage(delta) {
+    page += delta;
+    render();
+    resultsHeading.focus({ preventScroll: true });
+    resultsHeading.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  get('prev').addEventListener('click', () => changePage(-1), { signal });
+  get('next').addEventListener('click', () => changePage(1), { signal });
   render();
 }
 
