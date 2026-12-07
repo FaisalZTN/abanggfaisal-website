@@ -423,12 +423,64 @@ for p in products:
     previews=p.get('previews') or []
     if previews:body+='<section class="section"><h2>Lebih dekat dengan produk.</h2><div class="grid">'+''.join('<figure>'+tag(x['image'],x['alt'])+'<figcaption>'+e(x.get('caption',''))+'</figcaption></figure>' for x in previews)+'</div></section>'
     write('/shop/'+p['id']+'/',p['title'],p['short'],body,'shop',p)
-profile=json.loads((P/'content/profile.json').read_text())
-contact=profile.get('contact_url','')
-if contact and not https_url(contact):raise ValueError('Kontak harus URL HTTPS lengkap')
-about=head('BEHIND THE WORDS','Hello, I’m Faisal.',e(profile['intro']))+'<section class="section split"><div class="monogram" aria-hidden="true">f.</div><div class="about"><h2>Rasa ingin tahu<br>sebagai titik berangkat.</h2>'+''.join('<p>'+e(t)+'</p>' for t in profile['story'])+'<a class="btn" href="/journal/">Baca catatan saya @@arrow-right@@</a></div></section><section class="section"><div class="eyebrow">WHAT I KEEP COMING BACK TO</div><h2>Bidang yang saya jelajahi.</h2><ul class="interests">'+''.join('<li>'+e(t)+'</li>' for t in profile['interests'])+'</ul></section><section class="section split"><div><h2>Dari pemikiran<br>menjadi karya.</h2></div><div><p class="intro">Temukan modul kuliah dan bahan belajar di Ruang Belajar. Karya digital ada di Shop.</p><div class="about-work-links"><a class="btn" href="/ruang-belajar/">Buka materi belajar @@arrow-right@@</a><a class="link-action" href="/shop/">Jelajahi karya digital @@arrow-right@@</a></div></div></section>'
-if contact and profile.get('contact_approved') is True:about+='<section class="section"><h2>Mari terhubung.</h2><a class="btn" href="'+e(contact)+'" rel="noopener noreferrer">Hubungi saya @@external-link@@</a></section>'
-write('/about/','Tentang Faisal','Mengenal Faisal, pembelajar di antara kedokteran, tulisan, dan desain.',about,'about')
+profile = json.loads((P / 'content/profile.json').read_text())
+contact = profile.get('contact_url') or ''
+contact_email = profile.get('contact_email') or ''
+if contact and not https_url(contact):
+    raise ValueError('Kontak harus URL HTTPS lengkap')
+if contact_email and not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._+-]*@abanggfaisal\.my\.id', contact_email):
+    raise ValueError('Email kontak harus memakai domain abanggfaisal.my.id')
+education = profile['education']
+experience = ''.join(
+    f'<li><article><p class="about-kicker">{e(item["role"])}</p>'
+    f'<h3>{e(item["organization"])}</h3><p>{e(item["description"])}</p></article></li>'
+    for item in profile.get('experience', [])
+)
+contact_section = ''
+if contact_email or (contact and profile.get('contact_approved') is True):
+    contact_action = (f'<a class="btn" href="mailto:{e(contact_email)}">{e(contact_email)} @@arrow-right@@</a>'
+                      if contact_email else
+                      f'<a class="btn" href="{e(contact)}" rel="noopener noreferrer">Hubungi saya @@external-link@@</a>')
+    contact_section = f'''<section class="section about-section about-contact" id="kontak" aria-labelledby="about-contact-title">
+      <h2 id="about-contact-title">Mari terhubung.</h2>
+      <p>Untuk kolaborasi, pertanyaan tentang karya, atau sekadar menyapa.</p>{contact_action}
+    </section>'''
+about = f'''<div class="about-portfolio">
+  <section class="about-profile-hero" aria-labelledby="about-title">
+    <div>
+      <p class="about-kicker">PROFIL & PORTOFOLIO</p>
+      <h1 id="about-title">Halo, saya {e(profile['display_name'])}.</h1>
+      <p class="intro">{e(profile['intro'])}</p>
+      <nav class="about-jump" aria-label="Bagian portofolio">
+        <a class="btn" href="#pengalaman">Lihat pengalaman @@arrow-right@@</a>
+        <a class="link-action" href="#karya">Jelajahi proyek @@arrow-right@@</a>
+      </nav>
+    </div>
+    <div class="about-profile-mark" aria-hidden="true"><span>f.</span></div>
+  </section>
+  <section class="section about-section about-education" id="pendidikan" aria-labelledby="about-education-title">
+    <div><p class="about-kicker">01 / PENDIDIKAN</p><h2 id="about-education-title">Tempat saya belajar.</h2></div>
+    <article><h3>{e(education['program'])}</h3><p>{e(education['campus'])}</p>
+    <p class="about-education-detail">{e(education['detail'])}</p></article>
+  </section>
+  <section class="section about-section" id="pengalaman" aria-labelledby="about-experience-title">
+    <p class="about-kicker">02 / PENGALAMAN</p><h2 id="about-experience-title">Organisasi & kegiatan.</h2>
+    <ul class="about-experience">{experience}</ul>
+  </section>
+  <section class="section about-section" id="karya" aria-labelledby="about-work-title">
+    <p class="about-kicker">03 / PILIHAN KARYA</p><h2 id="about-work-title">Dari pemikiran menjadi karya.</h2>
+    <ul class="about-projects">
+      <li><article><h3>Ruang Belajar</h3><p>Jadwal kuliah, modul, dan referensi klinis yang saya susun agar lebih mudah ditemukan dan digunakan.</p>
+        <a class="link-action" href="/ruang-belajar/">Buka materi belajar @@arrow-right@@</a></article></li>
+      <li><article><h3>Journal</h3><p>Tulisan reflektif tentang kehidupan sehari-hari, pengalaman belajar, dan hal yang sedang saya pikirkan.</p>
+        <a class="link-action" href="/journal/">Baca catatan saya @@arrow-right@@</a></article></li>
+      <li><article><h3>Shop</h3><p>Ruang untuk karya dan layanan digital.</p>
+        <a class="link-action" href="/shop/">Jelajahi karya digital @@arrow-right@@</a></article></li>
+    </ul>
+  </section>
+  {contact_section}
+</div>'''
+write('/about/', 'Tentang Faisal', 'Portofolio Faisal, mahasiswa kedokteran FKIK Universitas Lambung Mangkurat: pendidikan, pengalaman organisasi, dan proyek digital.', about, 'about')
 build_study(P, D, write, head, e, render_article, preview)
 write('/404.html','Halaman tidak ditemukan','Halaman tidak tersedia.',head('404','A little off the page.','Halaman yang Anda cari tidak tersedia.')+'<a class="btn" href="/">Kembali ke Home</a>')
 (D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>https://abanggfaisal.my.id'+x+'</loc></url>' for x in paths)+'</urlset>')

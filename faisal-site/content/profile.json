@@ -1,15 +1,23 @@
 {
-  "intro": "Pembelajar di antara kedokteran, tulisan, dan desain.",
-  "story": [
-    "Seorang mahasiswa kedokteran di FKIK Universitas Lambung Mangkurat. Aku menyukai cara anatomi dan fisiologi membantu menjelaskan hubungan sebab dan akibat dalam tubuh manusia.",
-    "Di luar proses belajar, saya tertarik pada desain dan media pendidikan. Menulis menjadi cara untuk merapikan pemikiran dan memahami pengalaman."
-  ],
-  "interests": [
-    "Anatomi & fisiologi",
-    "Pendidikan kedokteran",
-    "Tulisan reflektif",
-    "Desain & media digital"
-  ],
+  "intro": "Saya mahasiswa kedokteran yang tertarik pada anatomi, pendidikan kedokteran, dan desain digital. Di sini saya mengumpulkan tulisan, bahan belajar, dan proyek yang saya bangun.",
   "contact_url": "https://instagram.com/abanggfaisal",
-  "contact_approved": false
+  "contact_approved": false,
+  "display_name": "Faisal",
+  "education": {
+    "program": "Pendidikan Dokter",
+    "campus": "Fakultas Kedokteran dan Ilmu Kesehatan, Universitas Lambung Mangkurat",
+    "detail": "Angkatan 2024 · Tahap preklinik"
+  },
+  "experience": [
+    {
+      "organization": "Laboratorium Anatomi FKIK ULM",
+      "role": "Asisten Laboratorium Anatomi",
+      "description": "Terlibat dalam persiapan seleksi ASTERION 2026, termasuk menyiapkan pengarahan sesi microteaching untuk asisten."
+    },
+    {
+      "organization": "Tim Bantuan Medis Calamus scriptorius",
+      "role": "Anggota",
+      "description": "Terlibat dalam kegiatan pendidikan organisasi, termasuk penyiapan materi dan kebutuhan acara Pendidikan Dasar."
+    }
+  ]
 }
