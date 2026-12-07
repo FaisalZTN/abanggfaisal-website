@@ -561,6 +561,13 @@ async function checkAuditRepairs(browser) {
     await checkWidth(page, 'Ringkasan Jadwal PACU', 400);
 
     await page.goto(base + '/about/');
+    await page.getByRole('heading', { name: 'Halo, saya Faisal.' }).waitFor();
+    assert.ok(await page.getByText(/Universitas Lambung Mangkurat/).isVisible());
+    assert.ok(await page.getByRole('heading', { name: 'Laboratorium Anatomi FKIK ULM' }).isVisible());
+    assert.ok(await page.getByRole('heading', { name: 'Tim Bantuan Medis Calamus scriptorius' }).isVisible());
+    await page.getByRole('link', { name: 'Lihat pengalaman' }).click();
+    assert.match(page.url(), /#pengalaman$/);
+    await checkWidth(page, 'Portofolio About', 400);
     await page.getByRole('link', { name: 'Buka materi belajar', exact: true }).click();
     await page.waitForURL('**/ruang-belajar/');
     await page.getByRole('heading', { name: /Modul Skill Lab 4/ }).waitFor();

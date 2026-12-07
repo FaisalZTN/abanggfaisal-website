@@ -1678,3 +1678,25 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
 .skdi-source-note p{margin:.5rem 0}
 @media(max-width:900px){.skdi-competency-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.skdi-competency-grid{grid-template-columns:minmax(0,1fr);gap:.5rem}.skdi-competency-card{padding:.75rem;gap:.65rem}}
+
+/* About portfolio: a compact editorial introduction, then scannable sections. */
+.about-profile-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,.42fr);gap:clamp(1.5rem,5vw,5rem);align-items:center;padding:clamp(2rem,7vw,6rem) 0 clamp(2.5rem,6vw,5rem)}
+.about-profile-hero h1{font-size:clamp(2.5rem,7vw,5.4rem);margin:.5rem 0 1rem;text-wrap:balance}
+.about-profile-hero .intro{margin:0;max-width:36rem}
+.about-kicker{letter-spacing:.12em;font-size:.73rem;font-weight:700;margin:0 0 .45rem}
+.about-jump{margin:1.5rem 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem}
+.about-profile-mark{min-height:12rem;aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--line);border-radius:48% 48% 1rem 1rem;background:var(--wash);color:var(--accent);font-size:clamp(5rem,14vw,11rem);font-style:italic;line-height:1}
+.about-section{padding:clamp(2rem,5vw,4rem) 0;scroll-margin-top:.4rem}
+.about-section h2{font-size:clamp(1.85rem,4.5vw,3.5rem);margin:.35rem 0 1.25rem;text-wrap:balance}
+.about-section h3{font-size:clamp(1.15rem,2.5vw,1.55rem);font-weight:650;margin:0 0 .5rem;line-height:1.28}
+.about-section article p{margin:.25rem 0}
+.about-education{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.about-education .about-education-detail{font-size:.84rem;font-weight:650;color:var(--accent)}
+.about-experience,.about-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;list-style:none;padding:0;margin:0}
+.about-projects{grid-template-columns:repeat(3,minmax(0,1fr))}
+.about-experience article,.about-projects article{height:100%;padding:clamp(1rem,3vw,1.5rem);border:1px solid var(--line);border-radius:.85rem}
+.about-experience .about-kicker{letter-spacing:.055em;color:var(--accent);margin:0 0 .5rem}
+.about-projects article{display:flex;flex-direction:column}
+.about-projects article a{margin-top:auto;padding-block:.55rem;min-height:44px}
+.about-contact a{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:700px){.about-profile-hero,.about-education,.about-experience,.about-projects{grid-template-columns:minmax(0,1fr)}.about-profile-mark{display:none}.about-education{gap:.25rem}}

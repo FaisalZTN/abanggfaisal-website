@@ -92,9 +92,23 @@ collections:
         label: About & kontak
         file: faisal-site/content/profile.json
         fields:
+          - {label: Nama tampilan, name: display_name, widget: string}
           - {label: Pengantar, name: intro, widget: text}
-          - {label: Cerita personal, name: story, widget: list, field: {label: Paragraf, name: paragraph, widget: text}}
-          - {label: Bidang minat, name: interests, widget: list, field: {label: Bidang, name: interest, widget: string}}
+          - label: Pendidikan
+            name: education
+            widget: object
+            fields:
+              - {label: Program, name: program, widget: string}
+              - {label: Kampus, name: campus, widget: string}
+              - {label: Angkatan atau tahap, name: detail, widget: string}
+          - label: Organisasi dan pengalaman
+            name: experience
+            widget: list
+            fields:
+              - {label: Organisasi, name: organization, widget: string}
+              - {label: Peran, name: role, widget: string}
+              - {label: Kontribusi, name: description, widget: text}
+          - {label: Email kontak aktif, name: contact_email, widget: string, required: false, hint: 'Isi alamat yang sudah aktif dan boleh dipublikasikan.'}
           - {label: URL kontak publik HTTPS, name: contact_url, widget: string, required: false}
           - {label: Saya menyetujui publikasi tautan kontak ini, name: contact_approved, widget: boolean, default: false}
 
