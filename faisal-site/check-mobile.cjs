@@ -663,6 +663,43 @@ async function checkRemainingClasses(browser) {
   }
 }
 
+async function checkSkdiPaginationFocus(browser) {
+  for (const width of [320, 400]) {
+    const page = await browser.newPage({
+      viewport: { width, height: 867 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce',
+    });
+    try {
+      await page.goto(base + '/ruang-belajar/skdi/');
+      const heading = page.getByRole('heading', { name: 'Hasil pencarian', exact: true });
+      const count = page.locator('[data-skdi-count]');
+      const first = page.locator('.skdi-row strong').first();
+      await first.waitFor();
+      const initial = await first.textContent();
+      await page.getByRole('button', { name: 'Berikutnya', exact: true }).press('Enter');
+      assert.ok(await heading.evaluate(el => el === document.activeElement));
+      assert.notEqual(await first.textContent(), initial);
+      assert.match(await count.textContent(), /Halaman 2 dari 33/);
+      assert.equal(await count.getAttribute('role'), 'status');
+      await page.waitForFunction(() => {
+        const heading = document.querySelector('[data-skdi-results-heading]').getBoundingClientRect();
+        return heading.top >= document.querySelector('body > header').getBoundingClientRect().bottom
+          && heading.bottom < innerHeight;
+      });
+      await page.keyboard.press('Tab');
+      assert.ok(await page.locator('.skdi-row select').first().evaluate(el => el === document.activeElement));
+      await page.getByRole('button', { name: 'Sebelumnya', exact: true }).press('Enter');
+      assert.ok(await heading.evaluate(el => el === document.activeElement));
+      assert.equal(await first.textContent(), initial);
+      assert.match(await count.textContent(), /Halaman 1 dari 33/);
+      const query = page.getByRole('searchbox');
+      await query.fill('otitis');
+      assert.ok(await query.evaluate(el => el === document.activeElement));
+      assert.equal(await count.textContent(), '5 entri ditemukan');
+      console.log('PASS ' + width + ' px: SKDI pagination focuses heading, announces page and preserves search focus');
+    } finally { await page.close(); }
+  }
+}
+
 async function checkSkdiTracker(browser) {
   const page = await browser.newPage({ viewport: { width: 360, height: 800 }, isMobile: true, hasTouch: true });
   try {
@@ -720,6 +757,7 @@ async function main() {
     } finally {
       await page.close();
     }
+    await checkSkdiPaginationFocus(browser);
     await checkSkdiTracker(browser);
     await checkInteractiveAccessibility(browser);
     await checkWorkroom(browser, base);

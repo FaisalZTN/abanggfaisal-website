@@ -196,7 +196,8 @@ def build_study(root, output, write, head, escape, render_article, preview=False
           <option value="new">Belum dipelajari</option><option value="learning">Sedang dipelajari</option>
           <option value="done">Sudah dikuasai</option></select></label>
       </div>
-      <p class="meta" data-skdi-count role="status">Memuat database…</p>
+      <h2 class="skdi-results-heading" data-skdi-results-heading tabindex="-1">Hasil pencarian</h2>
+      <p class="meta" data-skdi-count role="status" aria-atomic="true">Memuat database…</p>
       <p data-skdi-storage role="status" hidden></p>
       <div data-skdi-list class="skdi-list"></div>
       <div class="skdi-pager" data-skdi-pager hidden>
