@@ -35,8 +35,10 @@ def calendar_datetime(day, clock):
 def schedule_reference(item, source):
     source = item.get('schedule_source') or source
     if item.get('schedule_week'):
-        return f'{source}, minggu {item["schedule_week"]}'
-    return f'{source}, hlm. {item["schedule_page"]}'
+        reference = f'{source}, minggu {item["schedule_week"]}'
+    else:
+        reference = f'{source}, hlm. {item["schedule_page"]}'
+    return reference + (f' · {item["schedule_note"]}' if item.get('schedule_note') else '')
 
 
 def write_calendar(output, lectures, teachers, base, block_id, block_name, schedule_source):
@@ -56,6 +58,9 @@ def write_calendar(output, lectures, teachers, base, block_id, block_name, sched
     for item in scheduled:
         slug = item['id']
         day = item['lecture_date']
+        confirmation = item.get('schedule_confirmation')
+        tentative = confirmation == 'tentative'
+        title = ('Belum terkonfirmasi: ' if tentative else '') + item['title']
         names = ', '.join(teachers[key]['title'] for key in (item.get('teachers') or [])) or 'Dosen belum tercantum'
         source = f'Pengajar: {names}\n{schedule_reference(item, schedule_source)}. Waktu sumber: WITA.'
         if item.get('lecture_start'):
@@ -63,7 +68,7 @@ def write_calendar(output, lectures, teachers, base, block_id, block_name, sched
                 'DTSTART:' + calendar_datetime(day, item['lecture_start']),
                 'DTEND:' + calendar_datetime(day, item['lecture_end']),
             ]
-            reminder = ['BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-PT30M',
+            reminder = [] if tentative else ['BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-PT30M',
                         'DESCRIPTION:' + calendar_text(item['title']), 'END:VALARM']
         else:
             # An exam date without a specified hour stays an all-day entry.
@@ -75,7 +80,8 @@ def write_calendar(output, lectures, teachers, base, block_id, block_name, sched
             f'UID:{block_id}-{slug}@abanggfaisal.my.id',
             f'DTSTAMP:{stamp}',
             *timing,
-            'SUMMARY:' + calendar_text(item['title']),
+            'SUMMARY:' + calendar_text(title),
+            *(['STATUS:TENTATIVE'] if tentative else ['STATUS:CONFIRMED'] if confirmation == 'confirmed' else []),
             'DESCRIPTION:' + calendar_text(source),
             f'URL:{SITE}{base}#{slug}',
             *([f'LOCATION:{calendar_text(item["lecture_location"])}'] if item.get('lecture_location') else []),

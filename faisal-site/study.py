@@ -43,6 +43,9 @@ def validate_lecture_schedule(item):
     has_day = day not in (None, '')
     has_page = page not in (None, '')
     has_week = week not in (None, '')
+    confirmation = item.get('schedule_confirmation')
+    if confirmation not in (None, '', 'confirmed', 'tentative') or (confirmation and not has_day):
+        raise ValueError(f'{title}: konfirmasi jadwal hanya untuk sesi bertanggal dengan status yang valid.')
     not_held = item.get('class_not_held', False)
     if type(not_held) is not bool or (not_held and has_day):
         raise ValueError(f'{title}: status belum terlaksana hanya untuk kuliah tanpa jadwal aktif.')
@@ -196,7 +199,8 @@ def build_study(root, output, write, head, escape, render_article, preview=False
           <option value="new">Belum dipelajari</option><option value="learning">Sedang dipelajari</option>
           <option value="done">Sudah dikuasai</option></select></label>
       </div>
-      <p class="meta" data-skdi-count role="status">Memuat database…</p>
+      <h2 class="skdi-results-heading" data-skdi-results-heading tabindex="-1">Hasil pencarian</h2>
+      <p class="meta" data-skdi-count role="status" aria-atomic="true">Memuat database…</p>
       <p data-skdi-storage role="status" hidden></p>
       <div data-skdi-list class="skdi-list"></div>
       <div class="skdi-pager" data-skdi-pager hidden>
@@ -408,6 +412,13 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
     def date_label(day):
         return f'{day.day} {MONTHS[day.month - 1]} {day.year}'
 
+    def confirmation_badge(item):
+        confirmation = item.get('schedule_confirmation')
+        if confirmation not in ('confirmed', 'tentative'):
+            return ''
+        label = 'TERKONFIRMASI' if confirmation == 'confirmed' else 'BELUM TERKONFIRMASI'
+        return f'<span class="study-confirmation" data-schedule-confirmation="{confirmation}">{label}</span>'
+
     def schedule(item):
         location = f' · {e(item["lecture_location"])}' if item.get('lecture_location') else ''
         if not item.get('lecture_date'):
@@ -422,7 +433,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         elif item['department'] == 'Ujian':
             hours = ' · Jam ujian belum tercantum'
         return (f'<span class="study-date"><time datetime="{day.isoformat()}">{label}</time>{hours}'
-                f'{location}<small class="study-schedule-source"> · {e(schedule_reference(item, schedule_source))}</small></span>')
+                f'{location}{confirmation_badge(item)}<small class="study-schedule-source"> · {e(schedule_reference(item, schedule_source))}</small></span>')
 
     def lecture_hours(item):
         start = item.get('lecture_start')
@@ -470,9 +481,10 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             entries[item['lecture_date']].append(
                 f'<li class="study-slot" {remaining}data-day="{e(item["lecture_date"])}" '
                 f'data-start="{e(item.get("lecture_start") or "")}" data-end="{e(item.get("lecture_end") or "")}" '
-                f'data-people="{e(people)}" data-location="{e(location)}" data-hours="{e(hours)}">'
+                f'data-people="{e(people)}" data-location="{e(location)}" data-hours="{e(hours)}" '
+                f'data-schedule-note="{e(item.get("schedule_note") or "")}">'
                 f'<p class="study-slot-time">{e(hours)}<span data-session-state hidden></span></p>'
-                f'<div><h3 class="study-slot-title"><a href="{e(session_url)}">{e(item["title"])}</a></h3>'
+                f'<div><h3 class="study-slot-title"><a href="{e(session_url)}">{e(item["title"])}</a></h3>{confirmation_badge(item)}'
                 f'<p>{e(people or "Dosen belum tercantum")}</p>{location_html}<small>{e(reference)}</small></div></li>'
             )
         days = ''.join(
@@ -498,7 +510,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             (output / 'generated').mkdir(exist_ok=True)
             (output / 'generated' / filename).write_bytes(serialized)
             page('jadwal-lengkap/', 'Jadwal lengkap · ' + block_name,
-                 'Daftar semua sesi terverifikasi dalam WITA.',
+                 'Daftar sesi dalam WITA beserta status konfirmasi yang diketahui.',
                  f'<section class="study-section" data-full-schedule><h1>Jadwal lengkap</h1>'
                  f'<p>{e(block_name)} · WITA · {e(schedule_source)}</p>'
                  f'<div class="study-agenda-links study-schedule-nav">'
@@ -764,6 +776,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         <h2 id="study-next-heading">Ringkasan Jadwal</h2>
         <p data-next-status></p>
         <h3 data-next-title hidden></h3>
+        <div data-next-confirmation hidden></div>
         <p data-next-details hidden></p>
         <p data-next-people hidden></p>
       </div>

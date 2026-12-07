@@ -146,12 +146,16 @@ function initializeStudyAgenda(agenda, schedule, signal) {
     const material = nextClass.querySelector('[data-next-material]');
     title.hidden = details.hidden = people.hidden = !slot;
     material.hidden = true;
+    const confirmation = slot?.querySelector('[data-schedule-confirmation]');
+    const confirmationHost = nextClass.querySelector('[data-next-confirmation]');
+    confirmationHost?.replaceChildren(...(confirmation ? [confirmation.cloneNode(true)] : []));
+    if (confirmationHost) confirmationHost.hidden = !confirmation;
     if (slot) {
-      const { day, start, hours, location: room, people: teachers } = slot.dataset;
+      const { day, start, hours, location: room, people: teachers, scheduleNote } = slot.dataset;
       const session = slot.querySelector('.study-slot-title a');
       title.textContent = session.textContent;
       details.textContent = [day === today ? '' : dateLabel.format(new Date(day)),
-        start ? hours + ' WITA' : hours, room || 'Lokasi belum tercantum'].filter(Boolean).join(' · ');
+        start ? hours + ' WITA' : hours, room || 'Lokasi belum tercantum', scheduleNote].filter(Boolean).join(' · ');
       people.textContent = teachers || 'Dosen belum tercantum';
       const url = new URL(session.getAttribute('href'), location.href);
       material.href = url.href;
@@ -385,7 +389,9 @@ async function initializeSkdiTracker(signal) {
       terms.every(term => row.search.includes(term)));
     const pages = Math.max(1, Math.ceil(matches.length/pageSize));
     page = Math.min(Math.max(1,page), pages);
-    count.textContent = matches.length.toLocaleString('id') + ' entri ditemukan';
+    const resultCount = matches.length.toLocaleString('id') + ' entri ditemukan';
+    const resultStatus = pages > 1 ? resultCount + ' · Halaman ' + page + ' dari ' + pages : resultCount;
+    if (count.textContent !== resultStatus) count.textContent = resultStatus;
     list.replaceChildren();
     const fragment = document.createDocumentFragment();
     for (const row of matches.slice((page-1)*pageSize,page*pageSize)) {
@@ -415,8 +421,15 @@ async function initializeSkdiTracker(signal) {
     updateSummary();
   }
   for (const el of [query,level,system,status]) el.addEventListener(el===query?'input':'change',()=>{page=1;render();},{signal});
-  get('prev').addEventListener('click',()=>{page--;render();count.scrollIntoView({block:'nearest'});},{signal});
-  get('next').addEventListener('click',()=>{page++;render();count.scrollIntoView({block:'nearest'});},{signal});
+  const resultsHeading = get('results-heading');
+  function changePage(delta) {
+    page += delta;
+    render();
+    resultsHeading.focus({ preventScroll: true });
+    resultsHeading.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  get('prev').addEventListener('click', () => changePage(-1), { signal });
+  get('next').addEventListener('click', () => changePage(1), { signal });
   render();
 }
 
@@ -627,6 +640,35 @@ function initializePage(signal) {
   const agenda = document.querySelector('#jadwal-kuliah');
   const scheduleSource = agenda?.querySelector('[data-schedule-source]');
   if (scheduleSource && agenda.querySelector('[data-agenda-clock]')) {
+    const remainingAnchor = agenda.querySelector('#sisa-kelas');
+    const navigation = performance.getEntriesByType('navigation')[0];
+    let alignRemaining = remainingAnchor && location.hash === '#sisa-kelas'
+      && navigation?.type !== 'back_forward';
+    const anchorListeners = new AbortController();
+    function cancelAlignment() {
+      alignRemaining = false;
+      anchorListeners.abort();
+    }
+    if (alignRemaining) {
+      const options = { passive: true, signal: anchorListeners.signal };
+      for (const event of ['wheel', 'touchmove', 'pointerdown', 'hashchange']) {
+        window.addEventListener(event, cancelAlignment, options);
+      }
+      window.addEventListener('keydown', event => {
+        if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Tab'].includes(event.key)) {
+          cancelAlignment();
+        }
+      }, options);
+      signal.addEventListener('abort', cancelAlignment, { once: true });
+    }
+    function finishAlignment() {
+      // The agenda above the fragment expands after the browser's native anchor jump.
+      if (alignRemaining && location.hash === '#sisa-kelas') {
+        remainingAnchor.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      cancelAlignment();
+      signal.removeEventListener('abort', cancelAlignment);
+    }
     fetch(scheduleSource.dataset.scheduleSource, { signal })
       .then(response => {
         if (!response.ok) throw new Error('Schedule unavailable');
@@ -640,7 +682,8 @@ function initializePage(signal) {
       })
       .catch(() => {
         if (!signal.aborted) agenda.querySelector('[data-schedule-error]').hidden = false;
-      });
+      })
+      .finally(finishAlignment);
   }
   const unifiedSearch = document.querySelector('#study-search');
   if (unifiedSearch) {

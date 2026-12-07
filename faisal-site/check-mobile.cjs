@@ -508,6 +508,34 @@ async function checkAuditRepairs(browser) {
     await jump.press('Enter');
     await page.waitForFunction(() => document.activeElement.id === 'jadwal-2026-12-07');
     assert.match(page.url(), /#jadwal-2026-12-07$/);
+    const monday = page.locator('#jadwal-2026-12-07 + ul');
+    const eye = monday.locator('.study-slot').filter({ hasText: 'Neuritis retrobulbar' });
+    const skin = monday.locator('.study-slot').filter({ hasText: 'Kegawatdaruratan kulit (SJS dan TEN)' });
+    const pacu = monday.locator('.study-slot').filter({ hasText: 'perioperatif serta PACU' });
+    assert.match(await eye.textContent(), /08:00–10:00.*RKB 4.*Dikonfirmasi dalam pengumuman/s);
+    assert.match(await skin.textContent(), /11:00–12:00.*RKB 4.*Dikonfirmasi dalam pengumuman/s);
+    assert.match(await pacu.textContent(), /13:00–15:00.*belum dikonfirmasi/s);
+    for (const [row, label, color] of [[eye, 'TERKONFIRMASI', 'rgb(35, 116, 71)'],
+      [skin, 'TERKONFIRMASI', 'rgb(35, 116, 71)'], [pacu, 'BELUM TERKONFIRMASI', 'rgb(162, 51, 58)']]) {
+      const badge = row.getByText(label, { exact: true });
+      assert.ok(await badge.isVisible());
+      assert.equal(await badge.evaluate(el => getComputedStyle(el).backgroundColor), color);
+    }
+    const calendar = base + '/ruang-belajar/kalender/';
+    const eyeCalendar = await (await page.request.get(calendar + 'kuliah-neuritis-retrobulbar.ics')).text();
+    assert.match(eyeCalendar, /LOCATION:RKB 4/);
+    assert.match(eyeCalendar, /STATUS:CONFIRMED/);
+    assert.match(eyeCalendar, /TRIGGER:-PT30M/);
+    const pacuSlug = 'perawatan-dan-monitoring-perioperatif-serta-pacu';
+    const pacuCalendar = await (await page.request.get(calendar + 'kuliah-' + pacuSlug + '.ics')).text();
+    assert.match(pacuCalendar, /STATUS:TENTATIVE/);
+    assert.match(pacuCalendar, /SUMMARY:Belum terkonfirmasi: Perawatan/);
+    assert.doesNotMatch(pacuCalendar, /BEGIN:VALARM/);
+    assert.match(pacuCalendar, /DTSTART:20261207T050000Z\r?\nDTEND:20261207T070000Z/);
+    const fullCalendar = await (await page.request.get(calendar + 'ksi.ics')).text();
+    const pacuEvent = fullCalendar.split('BEGIN:VEVENT').find(event => event.includes('UID:ksi-' + pacuSlug + '@'));
+    assert.match(pacuEvent, /STATUS:TENTATIVE/);
+    assert.doesNotMatch(pacuEvent, /BEGIN:VALARM/);
     assert.equal(await page.getByRole('heading', { name: '19 Agustus 2026' }).count(), 1);
     await page.clock.setFixedTime(new Date('2026-12-07T07:01:00Z'));
     await page.goto(schedule);
@@ -516,6 +544,11 @@ async function checkAuditRepairs(browser) {
     await page.reload();
     assert.ok(await page.locator('[data-schedule-jump]').isHidden());
     assert.ok(await page.getByRole('link', { name: 'Kembali ke ringkasan jadwal' }).isVisible());
+
+    await page.clock.setFixedTime(new Date('2026-12-07T04:15:00Z'));
+    await page.goto(base + '/ruang-belajar/');
+    await page.locator('[data-next-confirmation]').getByText('BELUM TERKONFIRMASI', { exact: true }).waitFor();
+    await checkWidth(page, 'Ringkasan Jadwal PACU', 400);
 
     await page.goto(base + '/about/');
     await page.getByRole('link', { name: 'Buka materi belajar', exact: true }).click();
@@ -526,7 +559,9 @@ async function checkAuditRepairs(browser) {
     await page.waitForURL('**/shop/');
     const voucher = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Voucher RingkasPaham' }) });
     const plus = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'ChatGPT Plus 1 Bulan' }) });
-    assert.ok(await voucher.getByText('Gratis', { exact: true }).isVisible());
+    assert.ok(await voucher.getByText('Kode voucher gratis', { exact: true }).isVisible());
+    assert.ok(await voucher.getByText('Diskon 15% untuk membership RingkasPaham.', { exact: true }).isVisible());
+    await checkWidth(page, 'Shop', 400);
     assert.ok(await plus.getByText('Rp100.000', { exact: true }).isVisible());
     assert.equal(await plus.locator('del').textContent(), 'Rp349.000');
     const telegram = new URL(await plus.getByRole('link', { name: 'Pesan via Telegram' }).getAttribute('href'));
@@ -537,6 +572,12 @@ async function checkAuditRepairs(browser) {
     await page.getByRole('heading', { name: 'Voucher RingkasPaham', level: 1 }).waitFor();
 
     await page.goto(base + '/journal/awal-dari-segalanya/');
+    const shareTitle = await page.locator('meta[property="og:title"]').getAttribute('content');
+    const shareDescription = await page.locator('meta[property="og:description"]').getAttribute('content');
+    assert.equal(shareTitle, 'Awal dari Segalanya');
+    assert.equal(await page.title(), 'Awal dari Segalanya — abanggfaisal.');
+    assert.match(shareDescription, /gen menuntun sel membentuk tubuh/);
+    assert.equal(await page.locator('meta[name="description"]').getAttribute('content'), shareDescription);
     const first = page.locator('.journal-prose > p').first();
     const normalText = await first.textContent();
     assert.match(normalText, /^Manusia\b/);
@@ -548,6 +589,55 @@ async function checkAuditRepairs(browser) {
     console.log('PASS 400 x 867: jadwal WITA, About, Shop, dan aksesibilitas Journal');
   } finally {
     await page.close();
+  }
+}
+
+async function checkRemainingDeepLink(browser) {
+  for (const width of [320, 400]) {
+    const page = await browser.newPage({
+      viewport: { width, height: 867 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce',
+    });
+    let release;
+    try {
+      await page.clock.setFixedTime(new Date('2026-12-06T23:00:00Z'));
+      const path = base + '/ruang-belajar/#sisa-kelas';
+      const target = page.locator('#sisa-kelas');
+      const waitForAnchor = () => page.waitForFunction(() => {
+        const top = document.querySelector('#sisa-kelas').getBoundingClientRect().top;
+        const headerBottom = document.querySelector('body > header').getBoundingClientRect().bottom;
+        return top >= headerBottom && top - headerBottom < 30;
+      });
+      const holdAgenda = () => new Promise(ready => {
+        void page.route(/study-agenda-[a-f0-9]+[.]json$/, async route => {
+          await new Promise(resolve => { release = resolve; ready(); });
+          await route.continue();
+        }, { times: 1 });
+      });
+      let requested = holdAgenda();
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      await requested;
+      await target.waitFor();
+      await waitForAnchor(); // Native jump before the agenda grows.
+      release();
+      await page.locator('[data-agenda-days]').waitFor({ state: 'visible' });
+      await waitForAnchor();
+
+      // A reader who scrolls while the agenda loads must stay where they chose.
+      await page.goto('about:blank');
+      requested = holdAgenda();
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      await requested;
+      await waitForAnchor();
+      await page.keyboard.press('Home');
+      await page.waitForFunction(() => window.scrollY < 5);
+      release();
+      await page.locator('[data-agenda-days]').waitFor({ state: 'visible' });
+      assert.ok(await page.evaluate(() => window.scrollY < 5));
+      console.log('PASS ' + width + ' px: tautan langsung Sisa Kelas dan scroll pengguna');
+    } finally {
+      release?.();
+      await page.close();
+    }
   }
 }
 
@@ -597,6 +687,43 @@ async function checkRemainingClasses(browser) {
   }
 }
 
+async function checkSkdiPaginationFocus(browser) {
+  for (const width of [320, 400]) {
+    const page = await browser.newPage({
+      viewport: { width, height: 867 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce',
+    });
+    try {
+      await page.goto(base + '/ruang-belajar/skdi/');
+      const heading = page.getByRole('heading', { name: 'Hasil pencarian', exact: true });
+      const count = page.locator('[data-skdi-count]');
+      const first = page.locator('.skdi-row strong').first();
+      await first.waitFor();
+      const initial = await first.textContent();
+      await page.getByRole('button', { name: 'Berikutnya', exact: true }).press('Enter');
+      assert.ok(await heading.evaluate(el => el === document.activeElement));
+      assert.notEqual(await first.textContent(), initial);
+      assert.match(await count.textContent(), /Halaman 2 dari 33/);
+      assert.equal(await count.getAttribute('role'), 'status');
+      await page.waitForFunction(() => {
+        const heading = document.querySelector('[data-skdi-results-heading]').getBoundingClientRect();
+        return heading.top >= document.querySelector('body > header').getBoundingClientRect().bottom
+          && heading.bottom < innerHeight;
+      });
+      await page.keyboard.press('Tab');
+      assert.ok(await page.locator('.skdi-row select').first().evaluate(el => el === document.activeElement));
+      await page.getByRole('button', { name: 'Sebelumnya', exact: true }).press('Enter');
+      assert.ok(await heading.evaluate(el => el === document.activeElement));
+      assert.equal(await first.textContent(), initial);
+      assert.match(await count.textContent(), /Halaman 1 dari 33/);
+      const query = page.getByRole('searchbox');
+      await query.fill('otitis');
+      assert.ok(await query.evaluate(el => el === document.activeElement));
+      assert.equal(await count.textContent(), '5 entri ditemukan');
+      console.log('PASS ' + width + ' px: SKDI pagination focuses heading, announces page and preserves search focus');
+    } finally { await page.close(); }
+  }
+}
+
 async function checkSkdiTracker(browser) {
   const page = await browser.newPage({ viewport: { width: 360, height: 800 }, isMobile: true, hasTouch: true });
   try {
@@ -637,6 +764,7 @@ async function main() {
     await checkPageTransition(browser);
     await checkResponsivePages(browser);
     await checkAuditRepairs(browser);
+    await checkRemainingDeepLink(browser);
     await checkRemainingClasses(browser);
     for (const width of [320, 360, 412]) {
       const page = await browser.newPage({ viewport: { width, height: 800 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
@@ -661,6 +789,7 @@ async function main() {
     } finally {
       await page.close();
     }
+    await checkSkdiPaginationFocus(browser);
     await checkSkdiTracker(browser);
     await checkInteractiveAccessibility(browser);
     await checkWorkroom(browser, base);
