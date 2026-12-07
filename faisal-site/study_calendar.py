@@ -36,8 +36,10 @@ def schedule_reference(item, source):
     source = item.get('schedule_source') or source
     if item.get('schedule_week'):
         reference = f'{source}, minggu {item["schedule_week"]}'
-    else:
+    elif item.get('schedule_page'):
         reference = f'{source}, hlm. {item["schedule_page"]}'
+    else:
+        reference = source
     return reference + (f' · {item["schedule_note"]}' if item.get('schedule_note') else '')
 
 
@@ -61,7 +63,8 @@ def write_calendar(output, lectures, teachers, base, block_id, block_name, sched
         confirmation = item.get('schedule_confirmation')
         tentative = confirmation == 'tentative'
         title = ('Belum terkonfirmasi: ' if tentative else '') + item['title']
-        names = ', '.join(teachers[key]['title'] for key in (item.get('teachers') or [])) or 'Dosen belum tercantum'
+        names = (', '.join(teachers[key]['title'] for key in item.get('teachers') or [])
+                 or item.get('schedule_instructor') or 'Dosen belum tercantum')
         source = f'Pengajar: {names}\n{schedule_reference(item, schedule_source)}. Waktu sumber: WITA.'
         if item.get('lecture_start'):
             timing = [

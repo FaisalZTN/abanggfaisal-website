@@ -55,8 +55,11 @@ def validate_lecture_schedule(item):
         raise ValueError(f'{title}: halaman PDF jadwal harus bilangan bulat minimal 1.')
     if has_week and (type(week) is not int or week < 1):
         raise ValueError(f'{title}: minggu jadwal harus bilangan bulat minimal 1.')
-    if has_day != (has_page or has_week) or (has_page and has_week):
-        raise ValueError(f'{title}: isi tanggal kuliah dan salah satu sumber (halaman atau minggu) bersama-sama.')
+    source = item.get('schedule_source')
+    has_named_source = isinstance(source, str) and bool(source.strip())
+    if ((has_day and not (has_page or has_week or has_named_source))
+            or (not has_day and (has_page or has_week)) or (has_page and has_week)):
+        raise ValueError(f'{title}: isi tanggal kuliah dan sumber jadwal (halaman, minggu, atau nama pengumuman) bersama-sama.')
     start, end = item.get('lecture_start') or '', item.get('lecture_end') or ''
     if (start or end) and not (has_day and isinstance(start, str) and isinstance(end, str)
                               and TIME_PATTERN.fullmatch(start) and TIME_PATTERN.fullmatch(end) and start < end):
@@ -474,7 +477,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             if combined_schedule is not None:
                 reference = source_block['title'] + ' · ' + reference
             hours = lecture_hours(item) or ('Jam ujian belum tercantum' if item['department'] == 'Ujian' else 'Jam belum tercatat')
-            people = ', '.join(teachers[key]['title'] for key in (item.get('teachers') or []))
+            people = ', '.join(teachers[key]['title'] for key in (item.get('teachers') or [])) or item.get('schedule_instructor') or ''
             location = item.get('lecture_location') or ''
             location_html = f'<p class="study-slot-location">{e(location)}</p>' if location else ''
             remaining = 'data-remaining-class ' if source_block['id'] == block_id and item['department'] != 'Ujian' else ''
@@ -667,8 +670,9 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
     cards = []
     for item in active:
         people = [teachers[key] for key in (item.get('teachers') or [])]
-        names = ', '.join(person['title'] for person in people)
-        links = ', '.join(link('pengajar/' + person['id'] + '/', person['title']) for person in people)
+        instructor = item.get('schedule_instructor') or ''
+        names = ', '.join(person['title'] for person in people) or instructor
+        links = ', '.join(link('pengajar/' + person['id'] + '/', person['title']) for person in people) or e(instructor)
         calendar_link = (f'<a class="study-calendar-link" href="{base}kalender/kuliah-{e(item["id"])}.ics" download>'
                          f'Unduh .ics<span class="visually-hidden"> untuk {e(item["title"])}</span></a>'
                          if item['id'] in calendar_ids else '')

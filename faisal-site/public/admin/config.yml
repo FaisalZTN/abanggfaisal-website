@@ -182,7 +182,8 @@ collections:
           - {label: Terkonfirmasi, value: confirmed}
           - {label: Belum terkonfirmasi, value: tentative}
       - {label: Catatan jadwal, name: schedule_note, widget: string, required: false}
-      - {label: Sumber jadwal khusus sesi, name: schedule_source, widget: string, required: false}
+      - {label: Sumber jadwal khusus sesi, name: schedule_source, widget: string, required: false, hint: 'Isi nama pengumuman bila tidak ada halaman PDF atau minggu jadwal.'}
+      - {label: Pengajar tanpa entri direktori, name: schedule_instructor, widget: string, required: false, hint: 'Opsional, misalnya Instruktur Skill Lab. Dipakai jika daftar dosen kosong.'}
       - {label: Halaman PDF jadwal, name: schedule_page, widget: number, value_type: int, min: 1, required: false}
       - {label: Minggu dalam jadwal modul, name: schedule_week, widget: number, value_type: int, min: 1, required: false}
       - {label: Jam mulai kuliah (WITA), name: lecture_start, widget: string, required: false, pattern: ['^(?:[01][0-9]|2[0-3]):[0-5][0-9]$', 'Gunakan HH:MM, misalnya 08:00']}

@@ -1,6 +1,6 @@
 {
   "id": "farmakoterapi-penyakit-infeksi-jamur",
-  "title": "Farmakoterapi penyakit infeksi jamur",
+  "title": "Farmakoterapi penyakit infeksi jamur (anti jamur dan sistemik)",
   "department": "Farmakologi",
   "teachers": [
     "dr-agung-biworo"
@@ -9,8 +9,10 @@
   "source_page": "9",
   "status": "published",
   "lecture_date": "2026-12-08",
-  "schedule_page": 4,
   "lecture_start": "10:00",
   "lecture_end": "12:00",
-  "lecture_location": "RKB 4"
+  "lecture_location": "RKB 4",
+  "schedule_source": "Pengumuman perkuliahan Vorticosa, 8 Desember 2026",
+  "schedule_confirmation": "confirmed",
+  "schedule_note": "Jadwal bisa berubah."
 }
