@@ -436,17 +436,32 @@ async function initializeSkdiTracker(signal) {
 function initializePage(signal) {
   initializeSkdiTracker(signal);
   for (const voucher of document.querySelectorAll('[data-voucher]')) {
-    if (!navigator.clipboard?.writeText) break;
     const button = voucher.querySelector('[data-copy-voucher]');
+    const code = voucher.querySelector('code');
     const status = voucher.querySelector('[data-voucher-status]');
     button.hidden = false;
     button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(voucher.querySelector('code').textContent);
-        status.textContent = 'Kode disalin.';
-      } catch {
-        status.textContent = 'Kode belum tersalin. Kamu bisa memilih dan menyalinnya secara manual.';
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          if (!signal.aborted) status.textContent = 'Kode disalin.';
+          return;
+        } catch {
+          // Clipboard access can be denied even when the API is available.
+        }
       }
+      if (signal.aborted) return;
+      const selection = window.getSelection();
+      if (selection) {
+        code.focus({ preventScroll: true });
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      status.textContent = selection?.toString() === code.textContent
+        ? 'Kode sudah dipilih. Gunakan menu Salin atau Ctrl+C (⌘C di Mac).'
+        : 'Kode belum tersalin. Tekan lama atau blok kode untuk menyalinnya.';
     }, { signal });
   }
 

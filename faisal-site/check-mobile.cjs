@@ -704,6 +704,49 @@ async function checkRemainingClasses(browser) {
   }
 }
 
+async function checkVoucherCopy(browser) {
+  for (const width of [320, 400]) {
+    const page = await browser.newPage({
+      viewport: { width, height: 867 }, isMobile: true, hasTouch: true,
+    });
+    try {
+      await page.addInitScript(() => {
+        Object.defineProperty(navigator, 'clipboard', {
+          configurable: true,
+          value: { async writeText(value) {
+            if (window.denyVoucherClipboard) throw new DOMException('Denied', 'NotAllowedError');
+            window.copiedVoucher = value;
+          } },
+        });
+      });
+      await page.goto(base + '/shop/ringkaspaham/');
+      const voucher = page.locator('[data-voucher]');
+      const code = voucher.locator('code');
+      const rawCode = await code.textContent();
+      const copy = voucher.getByRole('button', { name: 'Salin kode' });
+      const status = voucher.getByRole('status');
+      const checkout = new URL(await voucher.getByRole('link', { name: 'Buka dengan voucher' }).getAttribute('href'));
+      assert.equal(checkout.origin, 'https://ringkaspaham.id');
+      assert.equal(checkout.searchParams.get('ref'), rawCode);
+      await copy.tap();
+      await page.waitForFunction(() => window.copiedVoucher);
+      assert.equal(await page.evaluate(() => window.copiedVoucher), rawCode);
+      assert.equal(await status.textContent(), 'Kode disalin.');
+      await page.evaluate(() => { window.denyVoucherClipboard = true; });
+      if (width === 320) await copy.press('Enter'); else await copy.tap();
+      await status.getByText(/Kode sudah dipilih/).waitFor();
+      assert.equal(await page.evaluate(() => window.getSelection().toString()), rawCode);
+      assert.ok(await code.evaluate(el => el === document.activeElement));
+      await checkWidth(page, 'Voucher RingkasPaham', width);
+      await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+      await copy.tap();
+      await status.getByText(/Kode sudah dipilih/).waitFor();
+      assert.equal(await page.evaluate(() => window.getSelection().toString()), rawCode);
+      console.log('PASS ' + width + ' px: voucher copy success, denied and unavailable clipboard');
+    } finally { await page.close(); }
+  }
+}
+
 async function checkSkdiPaginationFocus(browser) {
   for (const width of [320, 400]) {
     const page = await browser.newPage({
@@ -781,6 +824,7 @@ async function main() {
     await checkPageTransition(browser);
     await checkResponsivePages(browser);
     await checkAuditRepairs(browser);
+    await checkVoucherCopy(browser);
     await checkRemainingDeepLink(browser);
     await checkRemainingClasses(browser);
     for (const width of [320, 360, 412]) {
