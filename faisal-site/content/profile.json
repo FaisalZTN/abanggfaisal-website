@@ -1,7 +1,7 @@
 {
   "intro": "Saya mahasiswa kedokteran yang tertarik pada anatomi, pendidikan kedokteran, dan desain digital. Di sini saya mengumpulkan tulisan, bahan belajar, dan proyek yang saya bangun.",
   "contact_url": "https://instagram.com/abanggfaisal",
-  "contact_approved": false,
+  "contact_approved": true,
   "display_name": "Faisal",
   "education": {
     "program": "Pendidikan Dokter",
@@ -19,6 +19,5 @@
       "role": "Anggota",
       "description": "Berpartisipasi dalam kegiatan pendidikan dan pengembangan anggota."
     }
-  ],
-  "contact_email": "halo@abanggfaisal.my.id"
+  ]
 }
