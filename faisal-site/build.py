@@ -211,12 +211,12 @@ def voucher_actions(product):
                      if product['id'] == 'ringkaspaham' else '')
     return (
         f'<div class="voucher-actions" data-voucher>'
-        f'<div class="voucher-code"><code>{code}</code>'
+        f'<div class="voucher-code"><code tabindex="-1">{code}</code>'
         '<button type="button" class="voucher-copy" data-copy-voucher hidden>Salin kode</button></div>'
+        '<p data-voucher-status role="status"></p>'
         f'<a class="btn" href="{e(product["checkout"])}" rel="sponsored noopener noreferrer">'
         'Buka dengan voucher @@external-link@@</a>'
-        f'{official_link}'
-        '<p data-voucher-status role="status"></p></div>'
+        f'{official_link}</div>'
     )
 
 def home_voucher(product):

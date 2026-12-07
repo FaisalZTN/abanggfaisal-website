@@ -1588,7 +1588,7 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
 .voucher-copy { border-radius: 3px; padding-inline: .65rem; font-size: .875rem; }
 .voucher-copy:hover { background: var(--paper); }
 .voucher-actions [role="status"] { flex-basis: 100%; margin: 0; font-size: .875rem; }
-.voucher-actions [role="status"]:empty { margin-block-start: -.5rem; }
+.voucher-actions [role="status"]:empty { position: absolute; }
 @media (max-width: 760px) {
   .home-voucher { grid-template-columns: minmax(0, 1fr); }
 }
