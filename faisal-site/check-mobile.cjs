@@ -82,7 +82,7 @@ async function checkStudyFlow(page, width) {
     const calendar = await result.text();
     assert.match(calendar, /^DTSTART:20261208T003000Z\r?$/m);
     assert.match(calendar, /^DTEND:20261208T020000Z\r?$/m);
-    assert.match(calendar, /^LOCATION:Zoom\r?$/m);
+    assert.match(calendar, /^LOCATION:Zoom Meeting\r?$/m);
     const antivirus = page.locator('#antivirus');
     assert.equal(await antivirus.locator('a[href$="kuliah-antivirus.ics"]').count(), 1);
   }
@@ -540,6 +540,16 @@ async function checkAuditRepairs(browser) {
     await page.clock.setFixedTime(new Date('2026-12-07T07:01:00Z'));
     await page.goto(schedule);
     assert.equal(await jump.getAttribute('href'), '#jadwal-2026-12-08');
+    const tuesday = page.locator('#jadwal-2026-12-08 + ul .study-slot');
+    assert.equal(await tuesday.count(), 3);
+    assert.match(await tuesday.nth(0).textContent(), /08:30–10:00.*Antivirus.*TERKONFIRMASI.*Zoom Meeting/s);
+    assert.match(await tuesday.nth(1).textContent(), /10:00–12:00.*Farmakoterapi penyakit infeksi jamur.*TERKONFIRMASI.*RKB 4/s);
+    assert.match(await tuesday.nth(2).textContent(), /12:00–16:00.*Skill Lab.*TERKONFIRMASI.*Instruktur Skill Lab.*Ruangan Skill Lab.*Jadwal bisa berubah/s);
+    const skillLab = await (await page.request.get(calendar + 'kuliah-skill-lab-2026-12-08.ics')).text();
+    assert.match(skillLab, /DTSTART:20261208T040000Z/);
+    assert.match(skillLab, /DTEND:20261208T080000Z/);
+    assert.match(skillLab, /STATUS:CONFIRMED/);
+    assert.match(skillLab, /LOCATION:Ruangan Skill Lab/);
     await page.clock.setFixedTime(new Date('2027-12-01T00:00:00Z'));
     await page.reload();
     assert.ok(await page.locator('[data-schedule-jump]').isHidden());

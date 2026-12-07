@@ -1,0 +1,15 @@
+{
+  "id": "skill-lab-2026-12-08",
+  "title": "Skill Lab",
+  "department": "Skill Lab",
+  "number": 48,
+  "status": "published",
+  "lecture_date": "2026-12-08",
+  "lecture_start": "12:00",
+  "lecture_end": "16:00",
+  "lecture_location": "Ruangan Skill Lab",
+  "schedule_instructor": "Instruktur Skill Lab",
+  "schedule_source": "Pengumuman perkuliahan Vorticosa, 8 Desember 2026",
+  "schedule_confirmation": "confirmed",
+  "schedule_note": "Jadwal bisa berubah."
+}
