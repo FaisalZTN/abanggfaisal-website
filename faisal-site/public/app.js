@@ -146,6 +146,10 @@ function initializeStudyAgenda(agenda, schedule, signal) {
     const material = nextClass.querySelector('[data-next-material]');
     title.hidden = details.hidden = people.hidden = !slot;
     material.hidden = true;
+    const confirmation = slot?.querySelector('[data-schedule-confirmation]');
+    const confirmationHost = nextClass.querySelector('[data-next-confirmation]');
+    confirmationHost?.replaceChildren(...(confirmation ? [confirmation.cloneNode(true)] : []));
+    if (confirmationHost) confirmationHost.hidden = !confirmation;
     if (slot) {
       const { day, start, hours, location: room, people: teachers, scheduleNote } = slot.dataset;
       const session = slot.querySelector('.study-slot-title a');

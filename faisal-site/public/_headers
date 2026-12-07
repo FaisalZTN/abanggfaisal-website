@@ -7,8 +7,10 @@
   X-Robots-Tag: noindex, nofollow
 /ruang-belajar/kalender/*
   Content-Type: text/calendar; charset=utf-8
+  Cache-Control: public, max-age=0, must-revalidate
 /ruang-belajar/blok/:block/kalender/*
   Content-Type: text/calendar; charset=utf-8
+  Cache-Control: public, max-age=0, must-revalidate
 /fonts/*
   Cache-Control: public, max-age=604800
 /generated/*

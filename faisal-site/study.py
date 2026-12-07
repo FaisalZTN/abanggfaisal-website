@@ -43,6 +43,9 @@ def validate_lecture_schedule(item):
     has_day = day not in (None, '')
     has_page = page not in (None, '')
     has_week = week not in (None, '')
+    confirmation = item.get('schedule_confirmation')
+    if confirmation not in (None, '', 'confirmed', 'tentative') or (confirmation and not has_day):
+        raise ValueError(f'{title}: konfirmasi jadwal hanya untuk sesi bertanggal dengan status yang valid.')
     not_held = item.get('class_not_held', False)
     if type(not_held) is not bool or (not_held and has_day):
         raise ValueError(f'{title}: status belum terlaksana hanya untuk kuliah tanpa jadwal aktif.')
@@ -204,15 +207,41 @@ def build_study(root, output, write, head, escape, render_article, preview=False
         <button type="button" data-skdi-prev>Sebelumnya</button><span data-skdi-page></span>
         <button type="button" data-skdi-next>Berikutnya</button>
       </div>
-      <details class="skdi-source"><summary>Tentang sumber dan tingkat kompetensi</summary>
-        <p>Keputusan KKI Nomor 193/KKI/KEP/VIII/2024, Lampiran 3, halaman cetak 90–113.
-        Transkripsi dari PDF pindaian; verifikasi ke dokumen asli bila diperlukan. Entri berulang
-        dan kompetensi 3 tanpa A/B dipertahankan. Jumlah entri bukan jumlah penyakit unik.</p>
-        <p>4: mandiri dan tuntas; 3B: diagnosis, terapi awal gawat darurat, rujuk;
-        3A: diagnosis, terapi awal bukan gawat darurat, rujuk; 2: diagnosis dan rujuk;
-        1: mengenali dan menjelaskan. Status belajar hanya disimpan pada browser ini,
-        bukan penilaian kompetensi formal.</p>
-      </details>
+      <section class="skdi-source" aria-labelledby="skdi-competency-title">
+        <h2 id="skdi-competency-title">Tingkat Kompetensi</h2>
+        <div class="skdi-competency-grid">
+          <article class="skdi-competency-card" data-level="4">
+            <span class="skdi-competency-number" aria-label="Kompetensi 4">4</span>
+            <div><h3>Mandiri dan tuntas</h3><p>Diagnosis dan penatalaksanaan secara mandiri hingga tuntas.</p></div>
+          </article>
+          <article class="skdi-competency-card" data-level="3B">
+            <span class="skdi-competency-number" aria-label="Kompetensi 3B">3B</span>
+            <div><h3>Gawat darurat</h3><p>Diagnosis, penatalaksanaan awal kegawatdaruratan, dan rujuk.</p></div>
+          </article>
+          <article class="skdi-competency-card" data-level="3A">
+            <span class="skdi-competency-number" aria-label="Kompetensi 3A">3A</span>
+            <div><h3>Bukan gawat darurat</h3><p>Diagnosis, penatalaksanaan awal kasus non-gawat darurat, dan rujuk.</p></div>
+          </article>
+          <article class="skdi-competency-card" data-level="2">
+            <span class="skdi-competency-number" aria-label="Kompetensi 2">2</span>
+            <div><h3>Diagnosis dan rujuk</h3><p>Menegakkan diagnosis dan menentukan rujukan yang tepat.</p></div>
+          </article>
+          <article class="skdi-competency-card" data-level="1">
+            <span class="skdi-competency-number" aria-label="Kompetensi 1">1</span>
+            <div><h3>Mengenali dan menjelaskan</h3><p>Mengenali serta menjelaskan gambaran klinis penyakit.</p></div>
+          </article>
+          <article class="skdi-competency-card" data-level="3">
+            <span class="skdi-competency-number" aria-label="Kompetensi 3 tanpa A atau B">3</span>
+            <div><h3>Tanpa subkategori A/B</h3><p>Dua entri tertulis 3 pada sumber; tidak diklasifikasikan ulang.</p></div>
+          </article>
+        </div>
+        <details class="skdi-source-note"><summary>Sumber dan catatan database</summary>
+          <p>Keputusan KKI Nomor 193/KKI/KEP/VIII/2024, Lampiran 3, halaman cetak 90–113.
+          Transkripsi dari PDF pindaian; verifikasi ke dokumen asli bila diperlukan. Entri berulang
+          dipertahankan. Jumlah entri bukan jumlah penyakit unik.</p>
+          <p>Status belajar disimpan pada browser ini, bukan penilaian kompetensi formal.</p>
+        </details>
+      </section>
       <noscript><p>Aktifkan JavaScript untuk mencari dan mencatat progres. <a href="/skdi-2024.json">Unduh data JSON</a>.</p></noscript>
     </div>""", 'study')
 
@@ -383,6 +412,13 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
     def date_label(day):
         return f'{day.day} {MONTHS[day.month - 1]} {day.year}'
 
+    def confirmation_badge(item):
+        confirmation = item.get('schedule_confirmation')
+        if confirmation not in ('confirmed', 'tentative'):
+            return ''
+        label = 'TERKONFIRMASI' if confirmation == 'confirmed' else 'BELUM TERKONFIRMASI'
+        return f'<span class="study-confirmation" data-schedule-confirmation="{confirmation}">{label}</span>'
+
     def schedule(item):
         location = f' · {e(item["lecture_location"])}' if item.get('lecture_location') else ''
         if not item.get('lecture_date'):
@@ -397,7 +433,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         elif item['department'] == 'Ujian':
             hours = ' · Jam ujian belum tercantum'
         return (f'<span class="study-date"><time datetime="{day.isoformat()}">{label}</time>{hours}'
-                f'{location}<small class="study-schedule-source"> · {e(schedule_reference(item, schedule_source))}</small></span>')
+                f'{location}{confirmation_badge(item)}<small class="study-schedule-source"> · {e(schedule_reference(item, schedule_source))}</small></span>')
 
     def lecture_hours(item):
         start = item.get('lecture_start')
@@ -448,7 +484,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
                 f'data-people="{e(people)}" data-location="{e(location)}" data-hours="{e(hours)}" '
                 f'data-schedule-note="{e(item.get("schedule_note") or "")}">'
                 f'<p class="study-slot-time">{e(hours)}<span data-session-state hidden></span></p>'
-                f'<div><h3 class="study-slot-title"><a href="{e(session_url)}">{e(item["title"])}</a></h3>'
+                f'<div><h3 class="study-slot-title"><a href="{e(session_url)}">{e(item["title"])}</a></h3>{confirmation_badge(item)}'
                 f'<p>{e(people or "Dosen belum tercantum")}</p>{location_html}<small>{e(reference)}</small></div></li>'
             )
         days = ''.join(
@@ -474,7 +510,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             (output / 'generated').mkdir(exist_ok=True)
             (output / 'generated' / filename).write_bytes(serialized)
             page('jadwal-lengkap/', 'Jadwal lengkap · ' + block_name,
-                 'Daftar semua sesi terverifikasi dalam WITA.',
+                 'Daftar sesi dalam WITA beserta status konfirmasi yang diketahui.',
                  f'<section class="study-section" data-full-schedule><h1>Jadwal lengkap</h1>'
                  f'<p>{e(block_name)} · WITA · {e(schedule_source)}</p>'
                  f'<div class="study-agenda-links study-schedule-nav">'
@@ -740,6 +776,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         <h2 id="study-next-heading">Ringkasan Jadwal</h2>
         <p data-next-status></p>
         <h3 data-next-title hidden></h3>
+        <div data-next-confirmation hidden></div>
         <p data-next-details hidden></p>
         <p data-next-people hidden></p>
       </div>

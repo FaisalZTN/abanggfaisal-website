@@ -515,8 +515,27 @@ async function checkAuditRepairs(browser) {
     assert.match(await eye.textContent(), /08:00–10:00.*RKB 4.*Dikonfirmasi dalam pengumuman/s);
     assert.match(await skin.textContent(), /11:00–12:00.*RKB 4.*Dikonfirmasi dalam pengumuman/s);
     assert.match(await pacu.textContent(), /13:00–15:00.*belum dikonfirmasi/s);
-    const eyeCalendar = await (await page.request.get(base + '/ruang-belajar/kalender/kuliah-neuritis-retrobulbar.ics')).text();
+    for (const [row, label, color] of [[eye, 'TERKONFIRMASI', 'rgb(35, 116, 71)'],
+      [skin, 'TERKONFIRMASI', 'rgb(35, 116, 71)'], [pacu, 'BELUM TERKONFIRMASI', 'rgb(162, 51, 58)']]) {
+      const badge = row.getByText(label, { exact: true });
+      assert.ok(await badge.isVisible());
+      assert.equal(await badge.evaluate(el => getComputedStyle(el).backgroundColor), color);
+    }
+    const calendar = base + '/ruang-belajar/kalender/';
+    const eyeCalendar = await (await page.request.get(calendar + 'kuliah-neuritis-retrobulbar.ics')).text();
     assert.match(eyeCalendar, /LOCATION:RKB 4/);
+    assert.match(eyeCalendar, /STATUS:CONFIRMED/);
+    assert.match(eyeCalendar, /TRIGGER:-PT30M/);
+    const pacuSlug = 'perawatan-dan-monitoring-perioperatif-serta-pacu';
+    const pacuCalendar = await (await page.request.get(calendar + 'kuliah-' + pacuSlug + '.ics')).text();
+    assert.match(pacuCalendar, /STATUS:TENTATIVE/);
+    assert.match(pacuCalendar, /SUMMARY:Belum terkonfirmasi: Perawatan/);
+    assert.doesNotMatch(pacuCalendar, /BEGIN:VALARM/);
+    assert.match(pacuCalendar, /DTSTART:20261207T050000Z\r?\nDTEND:20261207T070000Z/);
+    const fullCalendar = await (await page.request.get(calendar + 'ksi.ics')).text();
+    const pacuEvent = fullCalendar.split('BEGIN:VEVENT').find(event => event.includes('UID:ksi-' + pacuSlug + '@'));
+    assert.match(pacuEvent, /STATUS:TENTATIVE/);
+    assert.doesNotMatch(pacuEvent, /BEGIN:VALARM/);
     assert.equal(await page.getByRole('heading', { name: '19 Agustus 2026' }).count(), 1);
     await page.clock.setFixedTime(new Date('2026-12-07T07:01:00Z'));
     await page.goto(schedule);
@@ -525,6 +544,11 @@ async function checkAuditRepairs(browser) {
     await page.reload();
     assert.ok(await page.locator('[data-schedule-jump]').isHidden());
     assert.ok(await page.getByRole('link', { name: 'Kembali ke ringkasan jadwal' }).isVisible());
+
+    await page.clock.setFixedTime(new Date('2026-12-07T04:15:00Z'));
+    await page.goto(base + '/ruang-belajar/');
+    await page.locator('[data-next-confirmation]').getByText('BELUM TERKONFIRMASI', { exact: true }).waitFor();
+    await checkWidth(page, 'Ringkasan Jadwal PACU', 400);
 
     await page.goto(base + '/about/');
     await page.getByRole('link', { name: 'Buka materi belajar', exact: true }).click();
@@ -720,6 +744,14 @@ async function checkSkdiTracker(browser) {
     assert.equal(await page.locator('.skdi-row').count(), 1);
     await page.locator('.skdi-row select').selectOption('new');
     assert.equal(await page.locator('[data-skdi-done]').textContent(), '0');
+    const legend = page.locator('.skdi-competency-grid');
+    assert.equal(await legend.locator('.skdi-competency-card').count(), 6);
+    for (const level of ['4','3B','3A','2','1','3']) {
+      assert.ok(await legend.locator('[data-level="' + level + '"]').isVisible());
+    }
+    assert.equal(await page.locator('.skdi-source-note').evaluate(el => el.open), false);
+    await page.locator('.skdi-source-note summary').click();
+    assert.equal(await page.locator('.skdi-source-note').evaluate(el => el.open), true);
     await checkWidth(page, 'Database SKDI 2024', 360);
     console.log('PASS SKDI: SPA, filters, pagination, persistent progress, mobile width');
   } finally { await page.close(); }

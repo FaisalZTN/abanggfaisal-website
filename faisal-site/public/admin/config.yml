@@ -173,6 +173,15 @@ collections:
       - {label: Halaman cetak di modul, name: source_page, widget: string, required: false}
       - {label: Tanggal kuliah terverifikasi, name: lecture_date, widget: string, required: false, hint: 'Isi YYYY-MM-DD dan halaman PDF atau minggu jadwal jika topik dan dosen cocok dengan jadwal.', pattern: ['^[0-9]{4}-[0-9]{2}-[0-9]{2}$', 'Gunakan YYYY-MM-DD']}
       - {label: Kuliah belum terlaksana, name: class_not_held, widget: boolean, default: false, required: false, hint: 'Aktifkan bila kelas terkonfirmasi belum terlaksana dan belum ada tanggal aktif. Matikan jika jadwal pengganti sudah ditetapkan.'}
+      - label: Status konfirmasi jadwal
+        name: schedule_confirmation
+        widget: select
+        required: false
+        hint: 'Kosongkan jika belum dinilai. Pilih status hanya untuk kelas yang memiliki tanggal.'
+        options:
+          - {label: Terkonfirmasi, value: confirmed}
+          - {label: Belum terkonfirmasi, value: tentative}
+      - {label: Catatan jadwal, name: schedule_note, widget: string, required: false}
       - {label: Sumber jadwal khusus sesi, name: schedule_source, widget: string, required: false}
       - {label: Halaman PDF jadwal, name: schedule_page, widget: number, value_type: int, min: 1, required: false}
       - {label: Minggu dalam jadwal modul, name: schedule_week, widget: number, value_type: int, min: 1, required: false}
