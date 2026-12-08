@@ -228,15 +228,19 @@ async function checkKmsAndResearch(page, width) {
   await chooseBlock(page, 'Metodologi Penelitian II');
   assert.equal(await page.locator('#ujian time[datetime="2026-10-07"]').count(), 1);
   assert.equal(await page.locator('#ujian time[datetime="2026-12-09"]').count(), 1);
-  assert.match(await page.locator('#ujian').textContent(), /Jam ujian belum tercantum.*Labkom/);
+  const exams = page.locator('#ujian');
+  const midterm = exams.locator('li').filter({ hasText: 'UTS · CBT' });
+  const finalExam = exams.locator('li').filter({ hasText: /UAS Metodologi Riset/ });
+  assert.match(await midterm.textContent(), /Jam ujian belum tercantum.*Labkom/);
+  assert.match(await finalExam.textContent(), /09:00–11:00.*Laboratorium Komputer/s);
   assert.ok(await page.locator('#riset-uas').isHidden());
-  await page.locator('#ujian').getByRole('link', { name: 'UAS · CBT' }).press('Enter');
+  await finalExam.getByRole('link', { name: /UAS Metodologi Riset.*CBT/ }).press('Enter');
   await page.waitForFunction(() => document.activeElement.matches('#riset-uas h3'));
   const download = await page.request.get(base + '/ruang-belajar/blok/metodologi-riset-ii/kalender/metodologi-riset-ii.ics');
   assert.ok(download.ok());
   const calendar = await download.text();
   assert.match(calendar, /DTSTART;VALUE=DATE:20261007/);
-  assert.match(calendar, /DTSTART:20261209T000000Z/);
+  assert.match(calendar, /DTSTART:20261209T010000Z\r?\nDTEND:20261209T030000Z/);
   assert.match(calendar, /DTSTART:20261124T233000Z/);
   assert.match(calendar, /LOCATION:Zoom/);
   assert.equal((calendar.match(/BEGIN:VEVENT/g) || []).length, 18);
@@ -250,7 +254,10 @@ async function checkDashboardOverview(page, width) {
   const today = page.locator('[data-study-next]');
   await page.locator('[data-agenda-days]').waitFor();
   assert.equal(await today.getByRole('heading', { level: 2 }).textContent(), 'Hari Ini');
-  assert.match(await today.textContent(), /Sedang berlangsung.*Radang telinga luar.*08:00–10:00 WITA · RKB 4/s);
+  assert.equal(await today.locator('[data-next-status]').textContent(), 'Sedang berlangsung');
+  assert.equal(await today.locator('[data-next-title]').textContent(), 'Radang telinga luar');
+  assert.equal(await today.locator('[data-next-hours]').textContent(), '08:00–10:00 WITA');
+  assert.equal(await today.locator('[data-next-room]').textContent(), 'RKB 4');
   await today.getByRole('link', { name: 'Buka materi' }).click();
   await page.waitForFunction(() => document.activeElement.matches('#radang-telinga-luar h3'));
   assert.ok(await page.locator('#radang-telinga-luar .study-material').evaluate(element => element.open));
@@ -511,15 +518,16 @@ async function checkAuditRepairs(browser) {
     const monday = page.locator('#jadwal-2026-12-07 + ul');
     const eye = monday.locator('.study-slot').filter({ hasText: 'Neuritis retrobulbar' });
     const skin = monday.locator('.study-slot').filter({ hasText: 'Kegawatdaruratan kulit (SJS dan TEN)' });
-    const pacu = monday.locator('.study-slot').filter({ hasText: 'perioperatif serta PACU' });
+    const wednesday = page.locator('#jadwal-2026-12-09 + ul');
+    const pacu = wednesday.locator('.study-slot').filter({ hasText: 'perioperatif serta PACU' });
     assert.match(await eye.textContent(), /08:00–10:00.*RKB 4.*Dikonfirmasi dalam pengumuman/s);
     assert.match(await skin.textContent(), /11:00–12:00.*RKB 4.*Dikonfirmasi dalam pengumuman/s);
-    assert.match(await pacu.textContent(), /13:00–15:00.*belum dikonfirmasi/s);
-    for (const [row, label, color] of [[eye, 'TERKONFIRMASI', 'rgb(35, 116, 71)'],
-      [skin, 'TERKONFIRMASI', 'rgb(35, 116, 71)'], [pacu, 'BELUM TERKONFIRMASI', 'rgb(162, 51, 58)']]) {
-      const badge = row.getByText(label, { exact: true });
+    assert.match(await pacu.textContent(), /13:00–15:00.*RKB 4/s);
+    assert.equal(await monday.getByText(/perioperatif serta PACU/).count(), 0);
+    for (const row of [eye, skin, pacu]) {
+      const badge = row.getByText('TERKONFIRMASI', { exact: true });
       assert.ok(await badge.isVisible());
-      assert.equal(await badge.evaluate(el => getComputedStyle(el).backgroundColor), color);
+      assert.equal(await badge.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(35, 116, 71)');
     }
     const calendar = base + '/ruang-belajar/kalender/';
     const eyeCalendar = await (await page.request.get(calendar + 'kuliah-neuritis-retrobulbar.ics')).text();
@@ -528,14 +536,14 @@ async function checkAuditRepairs(browser) {
     assert.match(eyeCalendar, /TRIGGER:-PT30M/);
     const pacuSlug = 'perawatan-dan-monitoring-perioperatif-serta-pacu';
     const pacuCalendar = await (await page.request.get(calendar + 'kuliah-' + pacuSlug + '.ics')).text();
-    assert.match(pacuCalendar, /STATUS:TENTATIVE/);
-    assert.match(pacuCalendar, /SUMMARY:Belum terkonfirmasi: Perawatan/);
-    assert.doesNotMatch(pacuCalendar, /BEGIN:VALARM/);
-    assert.match(pacuCalendar, /DTSTART:20261207T050000Z\r?\nDTEND:20261207T070000Z/);
+    assert.match(pacuCalendar, /STATUS:CONFIRMED/);
+    assert.match(pacuCalendar, /SUMMARY:Perawatan/);
+    assert.match(pacuCalendar, /TRIGGER:-PT30M/);
+    assert.match(pacuCalendar, /DTSTART:20261209T050000Z\r?\nDTEND:20261209T070000Z/);
     const fullCalendar = await (await page.request.get(calendar + 'ksi.ics')).text();
     const pacuEvent = fullCalendar.split('BEGIN:VEVENT').find(event => event.includes('UID:ksi-' + pacuSlug + '@'));
-    assert.match(pacuEvent, /STATUS:TENTATIVE/);
-    assert.doesNotMatch(pacuEvent, /BEGIN:VALARM/);
+    assert.match(pacuEvent, /STATUS:CONFIRMED/);
+    assert.match(pacuEvent, /TRIGGER:-PT30M/);
     assert.equal(await page.getByRole('heading', { name: '19 Agustus 2026' }).count(), 1);
     await page.clock.setFixedTime(new Date('2026-12-07T07:01:00Z'));
     await page.goto(schedule);
@@ -555,9 +563,10 @@ async function checkAuditRepairs(browser) {
     assert.ok(await page.locator('[data-schedule-jump]').isHidden());
     assert.ok(await page.getByRole('link', { name: 'Kembali ke ringkasan jadwal' }).isVisible());
 
-    await page.clock.setFixedTime(new Date('2026-12-07T04:15:00Z'));
+    await page.clock.setFixedTime(new Date('2026-12-09T04:15:00Z'));
     await page.goto(base + '/ruang-belajar/');
-    await page.locator('[data-next-confirmation]').getByText('BELUM TERKONFIRMASI', { exact: true }).waitFor();
+    await page.locator('[data-next-title]').getByText(/perioperatif serta PACU/).waitFor();
+    await page.locator('[data-next-confirmation]').getByText('TERKONFIRMASI', { exact: true }).waitFor();
     await checkWidth(page, 'Ringkasan Jadwal PACU', 400);
 
     await page.goto(base + '/about/');

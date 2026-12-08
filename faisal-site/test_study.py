@@ -58,7 +58,8 @@ class StudyBlockTests(unittest.TestCase):
                     {'id': 'blok-berikutnya', 'title': 'Blok berikutnya', 'status': 'coming-soon'},
                 ],
                 'lectures': [
-                    {'id': 'lama', 'title': 'Kuliah lama', 'teachers': ['pengajar-ksi']},
+                    {'id': 'lama', 'title': 'Kuliah lama', 'teachers': ['pengajar-ksi'],
+                     'schedule_confirmation': 'tentative'},
                     {'id': 'baru', 'title': 'Kuliah baru', 'block': 'aktif-baru', 'teachers': ['pengajar-baru']},
                     {'id': 'belum-aktif', 'title': 'Jadwal khusus pratinjau', 'block': 'blok-berikutnya',
                      'teachers': ['pengajar-ksi']},
@@ -111,6 +112,10 @@ class StudyBlockTests(unittest.TestCase):
             old_calendar = (output / 'ruang-belajar/kalender/ksi.ics').read_text()
             new_calendar = (output / 'ruang-belajar/blok/aktif-baru/kalender/aktif-baru.ics').read_text()
             self.assertIn('UID:ksi-lama@', old_calendar)
+            self.assertIn('STATUS:TENTATIVE', old_calendar)
+            self.assertIn('SUMMARY:Belum terkonfirmasi: Kuliah lama', old_calendar)
+            self.assertNotIn('BEGIN:VALARM', old_calendar)
+            self.assertIn('BELUM TERKONFIRMASI', pages[legacy + 'jadwal-lengkap/'])
             self.assertIn('UID:aktif-baru-baru@', new_calendar)
             self.assertNotIn('SUMMARY:Kuliah lama', new_calendar)
             self.assertFalse((output / 'ruang-belajar/blok/blok-berikutnya/kalender').exists())
