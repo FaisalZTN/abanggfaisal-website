@@ -35,10 +35,12 @@
       <div class="metpen-actions"><button class="btn">Mulai latihan</button><button type="button" id="metpen-resume" hidden>Lanjutkan sesi</button></div>
     </form>
     <aside class="metpen-mode-guide" aria-label="Cara kerja mode">
+      <h2>Bedanya Latihan dan Simulasi CBT</h2>
       <dl>
-        <dt>Latihan</dt><dd>Cek jawaban dan baca pembahasan setelah setiap soal.</dd>
-        <dt>Simulasi CBT</dt><dd>Kerjakan semua soal dulu. Kunci dan pembahasan tampil setelah sesi selesai.</dd>
+        <dt>Latihan</dt><dd>Pilih jawaban, lalu tekan <strong>Cek jawaban</strong> untuk melihat kunci dan pembahasannya.</dd>
+        <dt>Simulasi CBT</dt><dd>Kunci dan pembahasan tampil setelah kamu menekan <strong>Selesai &amp; lihat hasil</strong> atau waktu habis.</dd>
       </dl>
+      <p class="meta">Waktu: 1 menit × jumlah soal. Sesi selesai otomatis saat waktu habis.</p>
     </aside>
   </div>
   <section id="metpen-quiz" class="metpen-layout" hidden>
@@ -60,8 +62,12 @@
           <p class="meta metpen-position" id="metpen-position"></p>
           <p class="meta" id="metpen-topic"></p>
         </div>
-        <button id="metpen-flag" type="button" aria-pressed="false">Tandai ragu</button>
+        <div class="metpen-clock-controls">
+          <button id="metpen-flag" type="button" aria-pressed="false">Tandai ragu</button>
+          <div class="metpen-clock"><span>Sisa waktu</span><strong id="metpen-timer" role="timer"></strong></div>
+        </div>
       </div>
+      <p class="metpen-mode-note" id="metpen-mode-note"></p>
       <h2 id="metpen-question" tabindex="-1"></h2>
       <fieldset id="metpen-options" aria-labelledby="metpen-question"></fieldset>
       <div id="metpen-explanation" class="notice" role="status" hidden></div>
@@ -78,7 +84,7 @@
   </section>
   <section id="metpen-result" class="metpen-result-layout" hidden>
     <div class="metpen-card">
-      <h2 id="metpen-score" tabindex="-1"></h2><p id="metpen-summary"></p>
+      <h2 id="metpen-score" tabindex="-1"></h2><p id="metpen-summary"></p><p id="metpen-expired" hidden>Waktu habis. Jawabanmu sudah dinilai.</p>
       <h3>Hasil per topik</h3><ul id="metpen-topics"></ul>
       <div class="metpen-actions">
         <button id="metpen-retry" class="btn" type="button">Ulangi soal salah dan kosong</button>

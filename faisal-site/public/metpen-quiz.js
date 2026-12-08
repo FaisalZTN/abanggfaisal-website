@@ -13,6 +13,8 @@
   let bank, quota, state;
   let questionsById;
   let storageFailed = false;
+  let timerInterval;
+  const minute = 60_000;
   const wideQuiz = matchMedia('(min-width: 960px)');
 
   function item(tag, text) {
@@ -71,6 +73,9 @@
       || ![attempt.flags, attempt.checked].every(rows => Array.isArray(rows)
         && rows.length === attempt.ids.length && rows.every(value => typeof value === 'boolean'))
       || typeof attempt.finished !== 'boolean') return null;
+    if (!attempt.finished && !Number.isFinite(attempt.deadline)) {
+      attempt.deadline = Date.now() + attempt.ids.length * minute;
+    }
     return attempt;
   }
 
@@ -83,15 +88,44 @@
     el(name).scrollIntoView({ block: 'nearest' });
   }
 
+  function finish(expired = false) {
+    if (state.finished) return;
+    clearInterval(timerInterval);
+    state.finished = true;
+    state.expired = expired;
+    save();
+    renderResults();
+  }
+
+  function updateTimer() {
+    if (!state || state.finished) return false;
+    const remaining = Math.max(0, Math.ceil((state.deadline - Date.now()) / 1000));
+    if (!remaining) {
+      finish(true);
+      return false;
+    }
+    const mm = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const ss = String(remaining % 60).padStart(2, '0');
+    const timer = el('timer');
+    timer.textContent = mm + ':' + ss;
+    timer.closest('.metpen-clock').classList.toggle('is-low', remaining <= 60);
+    return true;
+  }
+
+  function startTimer() {
+    clearInterval(timerInterval);
+    if (updateTimer()) timerInterval = setInterval(updateTimer, 250);
+  }
+
   function start(rows, deck, mode) {
     state = {
       ids: rows.map(q => q.id), deck, mode, position: 0, finished: false,
+      deadline: Date.now() + rows.length * minute,
       answers: rows.map(() => null), flags: rows.map(() => false), checked: rows.map(() => false),
     };
     el('jump').open = wideQuiz.matches;
     save();
-    renderQuestion();
-    focus('question');
+    resume();
   }
 
   function showSetup() {
@@ -136,6 +170,9 @@
     const chosen = state.answers[index];
     const checked = state.mode === 'practice' && state.checked[index];
     screen('quiz');
+    el('mode-note').textContent = state.mode === 'practice'
+      ? 'Latihan · Tekan Cek jawaban untuk melihat pembahasan soal ini.'
+      : 'Simulasi CBT · Pembahasan tampil setelah sesi selesai.';
     el('position').textContent = `Soal ${index + 1} / ${state.ids.length}`;
     el('topic').textContent = `${q.topic} · ${q.source}`;
     el('question').textContent = q.question;
@@ -214,6 +251,7 @@
       topics.set(topic, result);
     });
     screen('result');
+    el('expired').hidden = !state.expired;
     el('score').textContent = 'Nilai ' + Math.round(correct / total * 100) + ' / 100';
     el('summary').textContent = `${correct} benar · ${answered() - correct} salah · ${total - answered()} kosong`;
     el('topics').replaceChildren(...[...topics].map(([topic, x]) => item('li', `${topic} · ${x.right}/${x.total} benar`)));
@@ -225,9 +263,10 @@
 
   function resume() {
     if (state.finished) renderResults();
-    else {
+    else if (updateTimer()) {
       renderQuestion();
       focus('question');
+      startTimer();
     }
   }
 
@@ -269,13 +308,14 @@
       renderQuestion();
     });
     el('options').addEventListener('change', event => {
-      if (!event.target.matches('input[name="metpen-answer"]')) return;
+      if (!event.target.matches('input[name="metpen-answer"]') || !updateTimer()) return;
       state.answers[state.position] = Number(event.target.value);
       save();
       el('check').disabled = false;
       renderProgress();
     });
     el('check').addEventListener('click', () => {
+      if (!updateTimer()) return;
       state.checked[state.position] = true;
       save();
       renderQuestion();
@@ -285,9 +325,7 @@
     el('finish').addEventListener('click', () => {
       const blanks = state.ids.length - answered();
       if (blanks && !confirm(`${blanks} soal masih kosong. Selesaikan sesi dan lihat hasil?`)) return;
-      state.finished = true;
-      save();
-      renderResults();
+      if (updateTimer()) finish();
     });
     for (const deck of ['blueprint', 'new', '2023', '2022', 'all']) {
       const label = packageLabels[deck];
@@ -302,7 +340,10 @@
     el('jump').open = wideQuiz.matches;
     wideQuiz.addEventListener('change', event => { el('jump').open = event.matches; });
     state = restore();
-    if (state) resume();
+    if (state) {
+      save();
+      resume();
+    }
     else screen('setup');
   }
 

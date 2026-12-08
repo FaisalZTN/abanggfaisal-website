@@ -1790,3 +1790,11 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
   .metpen-session-actions { gap: .25rem; }
   .metpen-session-actions button { padding-inline: .45rem; }
 }
+.metpen-clock-controls { display: flex; align-items: center; gap: .4rem; margin-inline-start: auto; }
+.metpen-clock { min-width: 5rem; min-height: 44px; display: grid; align-content: center; padding: .2rem .5rem; background: var(--wash); border: 1px solid var(--line); border-radius: .4rem; line-height: 1.2; text-align: center; }
+.metpen-clock span { font-size: .66rem; }
+.metpen-clock strong { font-size: .95rem; font-variant-numeric: tabular-nums; }
+.metpen-clock.is-low { border-color: #b94b4e; }
+.metpen-mode-note { margin: .55rem 0; padding: .3rem .55rem; background: var(--wash); border-inline-start: 3px solid var(--accent); color: var(--ink); font-size: .81rem; line-height: 1.45; }
+.metpen-mode-guide h2 { margin-top: 0; }
+.metpen-mode-guide dl { border-inline-start: 3px solid var(--accent); padding-inline-start: .65rem; margin-bottom: .65rem; }
