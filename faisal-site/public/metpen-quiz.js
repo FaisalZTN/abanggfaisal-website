@@ -1,0 +1,286 @@
+(() => {
+  const root = document.querySelector('[data-metpen]');
+  if (!root) return;
+
+  const el = name => root.querySelector('#metpen-' + name);
+  const key = 'metpen-uas-ii-2026';
+  const version = root.dataset.bank;
+  const letters = 'ABCDE';
+  let bank, quota, state;
+  let questionsById;
+  let storageFailed = false;
+
+  function item(tag, text) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    return node;
+  }
+
+  function shuffle(rows) {
+    const shuffled = [...rows];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  }
+
+  function packageQuestions(deck) {
+    if (deck === 'all') return bank;
+    if (deck === 'new') return bank.filter(q => q.isNew);
+    return Object.entries(quota).flatMap(([topic, count]) => {
+      const pool = bank.filter(q => q.topic === topic);
+      const recent = pool.filter(q => q.isNew).slice(0, count);
+      return recent.concat(shuffle(pool.filter(q => !q.isNew)).slice(0, count - recent.length));
+    });
+  }
+
+  function save() {
+    if (!storageFailed) {
+      try {
+        localStorage.setItem(key, JSON.stringify({ version, state }));
+      } catch {
+        storageFailed = true;
+      }
+    }
+    if (storageFailed) el('save').textContent = 'Penyimpanan browser nonaktif. Progres tersedia selama halaman ini terbuka.';
+  }
+
+  function restore() {
+    let saved;
+    try {
+      saved = JSON.parse(localStorage.getItem(key));
+    } catch {
+      return null;
+    }
+    const attempt = saved?.state;
+    if (saved?.version !== version || !attempt || !['practice', 'exam'].includes(attempt.mode)
+      || !['blueprint', 'new', 'all'].includes(attempt.deck) || !Array.isArray(attempt.ids)
+      || !attempt.ids.length || new Set(attempt.ids).size !== attempt.ids.length
+      || !attempt.ids.every(id => questionsById.has(id))
+      || !Number.isInteger(attempt.position) || attempt.position < 0 || attempt.position >= attempt.ids.length
+      || !Array.isArray(attempt.answers) || attempt.answers.length !== attempt.ids.length
+      || !attempt.answers.every(a => a === null || Number.isInteger(a) && a >= 0 && a < letters.length)
+      || ![attempt.flags, attempt.checked].every(rows => Array.isArray(rows)
+        && rows.length === attempt.ids.length && rows.every(value => typeof value === 'boolean'))
+      || typeof attempt.finished !== 'boolean') return null;
+    return attempt;
+  }
+
+  function screen(name) {
+    for (const view of ['setup', 'quiz', 'result']) el(view).hidden = view !== name;
+  }
+
+  function focus(name) {
+    el(name).focus();
+    el(name).scrollIntoView({ block: 'nearest' });
+  }
+
+  function start(rows, deck, mode) {
+    state = {
+      ids: rows.map(q => q.id), deck, mode, position: 0, finished: false,
+      answers: rows.map(() => null), flags: rows.map(() => false), checked: rows.map(() => false),
+    };
+    el('jump').open = false;
+    save();
+    renderQuestion();
+    focus('question');
+  }
+
+  function showSetup() {
+    if (state) {
+      el('deck').value = state.deck;
+      el('mode').value = state.mode;
+    }
+    el('resume').hidden = !state;
+    screen('setup');
+    el('deck').focus();
+  }
+
+  function answered() {
+    return state.answers.filter(x => x !== null).length;
+  }
+
+  function renderProgress() {
+    const total = state.ids.length;
+    const ragu = state.flags.filter(Boolean).length;
+    el('count').textContent = `${answered()} dari ${total} terjawab${ragu ? ' · ' + ragu + ' ragu' : ''}`;
+    el('numbers').replaceChildren(...state.ids.map((_, index) => {
+      const hasAnswer = state.answers[index] !== null;
+      const flag = state.flags[index];
+      const b = item('button', (index + 1) + (hasAnswer ? ' ✓' : '') + (flag ? ' ?' : ''));
+      b.type = 'button';
+      b.dataset.index = index;
+      b.setAttribute('aria-label', 'Soal ' + (index + 1) + (hasAnswer ? ', terjawab' : ', kosong') + (flag ? ', ragu' : ''));
+      if (index === state.position) b.setAttribute('aria-current', 'step');
+      return b;
+    }));
+  }
+
+  function renderQuestion() {
+    const index = state.position;
+    const q = questionsById.get(state.ids[index]);
+    const chosen = state.answers[index];
+    const checked = state.mode === 'practice' && state.checked[index];
+    screen('quiz');
+    el('topic').textContent = `Soal ${index + 1} dari ${state.ids.length} · ${q.topic} · ${q.source}`;
+    el('question').textContent = q.question;
+    el('flag').setAttribute('aria-pressed', String(state.flags[index]));
+    el('flag').textContent = state.flags[index] ? 'Ragu ✓' : 'Tandai ragu';
+    el('options').disabled = checked;
+    el('options').replaceChildren(...q.options.map((opt, optionIndex) => {
+      const label = item('label', '');
+      const radio = item('input', '');
+      radio.type = 'radio';
+      radio.name = 'metpen-answer';
+      radio.value = optionIndex;
+      radio.checked = optionIndex === chosen;
+      label.className = 'metpen-option';
+      label.append(radio, item('span', letters[optionIndex] + '. ' + opt));
+      return label;
+    }));
+    el('check').hidden = state.mode === 'exam';
+    el('check').disabled = checked || chosen === null;
+    el('explanation').hidden = !checked;
+    el('explanation').replaceChildren();
+    if (checked) {
+      el('explanation').append(item('strong', chosen === q.correct ? 'Jawaban benar' : 'Jawaban belum tepat'),
+        item('p', 'Kunci ' + letters[q.correct] + ' · ' + q.options[q.correct]), item('p', q.explanation));
+    }
+    el('prev').disabled = index === 0;
+    el('next').disabled = index + 1 === state.ids.length;
+    renderProgress();
+  }
+
+  function move(index) {
+    state.position = index;
+    el('jump').open = false;
+    save();
+    renderQuestion();
+    focus('question');
+  }
+
+  function review() {
+    const wrongOnly = el('filter').value === 'wrong';
+    const breakdown = state.ids.flatMap((id, index) => {
+      const q = questionsById.get(id);
+      const answer = state.answers[index];
+      const correct = answer === q.correct;
+      if (wrongOnly && correct) return [];
+      const detail = item('details', '');
+      const summary = item('summary', `Soal ${index + 1} · ${q.topic} · ${correct ? 'Benar' : answer === null ? 'Kosong' : 'Salah'}`);
+      detail.append(summary, item('p', q.question),
+        item('p', answer === null ? 'Belum dijawab' : 'Jawabanmu ' + letters[answer] + ' · ' + q.options[answer]),
+        item('p', 'Kunci ' + letters[q.correct] + ' · ' + q.options[q.correct]), item('p', q.explanation));
+      return [detail];
+    });
+    el('review').replaceChildren(...(breakdown.length ? breakdown : [item('p', 'Semua jawaban benar.')]));
+  }
+
+  function wrongQuestions() {
+    return state.ids.filter((id, i) => state.answers[i] !== questionsById.get(id).correct)
+      .map(id => questionsById.get(id));
+  }
+
+  function renderResults() {
+    const total = state.ids.length;
+    const topics = new Map();
+    let correct = 0;
+    state.ids.forEach((id, index) => {
+      const { topic, correct: key } = questionsById.get(id);
+      const result = topics.get(topic) ?? { total: 0, right: 0 };
+      result.total++;
+      if (state.answers[index] === key) {
+        correct++;
+        result.right++;
+      }
+      topics.set(topic, result);
+    });
+    screen('result');
+    el('score').textContent = 'Nilai ' + Math.round(correct / total * 100) + ' / 100';
+    el('summary').textContent = `${correct} benar · ${answered() - correct} salah · ${total - answered()} kosong`;
+    el('topics').replaceChildren(...[...topics].map(([topic, x]) => item('li', `${topic} · ${x.right}/${x.total} benar`)));
+    el('retry').hidden = correct === total;
+    el('filter').value = correct === total ? 'all' : 'wrong';
+    review();
+    focus('score');
+  }
+
+  function resume() {
+    if (state.finished) renderResults();
+    else {
+      renderQuestion();
+      focus('question');
+    }
+  }
+
+  async function init() {
+    try {
+      const response = await fetch(version);
+      if (!response.ok) throw new Error('Bank soal gagal dimuat');
+      ({ questions: bank, quota } = await response.json());
+      questionsById = new Map(bank.map(q => [q.id, q]));
+    } catch {
+      const retry = item('button', 'Coba lagi');
+      retry.type = 'button';
+      retry.addEventListener('click', () => location.reload());
+      el('load').replaceChildren(document.createTextNode('Bank soal belum termuat. '), retry);
+      return;
+    }
+
+    el('setup').addEventListener('submit', event => {
+      event.preventDefault();
+      if (state && (state.finished || answered() || state.flags.some(Boolean))
+        && !confirm('Mulai sesi baru? Progres sesi sebelumnya akan diganti.')) return;
+      const deck = el('deck').value;
+      start(packageQuestions(deck), deck, el('mode').value);
+    });
+    el('resume').addEventListener('click', resume);
+    el('setup-open').addEventListener('click', showSetup);
+    el('new').addEventListener('click', showSetup);
+    el('retry').addEventListener('click', () => start(wrongQuestions(), state.deck, state.mode));
+    el('filter').addEventListener('change', review);
+    el('numbers').addEventListener('click', event => {
+      const button = event.target.closest('button[data-index]');
+      if (button) move(Number(button.dataset.index));
+    });
+    el('prev').addEventListener('click', () => move(state.position - 1));
+    el('next').addEventListener('click', () => move(state.position + 1));
+    el('flag').addEventListener('click', () => {
+      state.flags[state.position] = !state.flags[state.position];
+      save();
+      renderQuestion();
+    });
+    el('options').addEventListener('change', event => {
+      if (!event.target.matches('input[name="metpen-answer"]')) return;
+      state.answers[state.position] = Number(event.target.value);
+      save();
+      el('check').disabled = false;
+      renderProgress();
+    });
+    el('check').addEventListener('click', () => {
+      state.checked[state.position] = true;
+      save();
+      renderQuestion();
+      el('explanation').tabIndex = -1;
+      focus('explanation');
+    });
+    el('finish').addEventListener('click', () => {
+      const blanks = state.ids.length - answered();
+      if (blanks && !confirm(`${blanks} soal masih kosong. Selesaikan sesi dan lihat hasil?`)) return;
+      state.finished = true;
+      save();
+      renderResults();
+    });
+    const labels = { blueprint: 'Simulasi Blueprint', new: 'Materi Baru 2026', all: 'Semua Bank Soal' };
+    for (const [deck, label] of Object.entries(labels)) {
+      el('deck').append(new Option(label + ' · ' + packageQuestions(deck).length + ' soal', deck));
+    }
+    el('load').hidden = true;
+    state = restore();
+    if (state) resume();
+    else screen('setup');
+  }
+
+  init();
+})();

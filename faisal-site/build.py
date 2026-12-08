@@ -482,6 +482,14 @@ about = f'''<div class="about-portfolio">
 </div>'''
 write('/about/', 'Tentang Faisal', 'Portofolio Faisal, mahasiswa kedokteran FKIK Universitas Lambung Mangkurat: pendidikan, pengalaman organisasi, dan proyek digital.', about, 'about')
 build_study(P, D, write, head, e, render_article, preview)
+metpen_bank = asset('metpen-questions.json')
+metpen_script = asset('metpen-quiz.js')
+metpen_page = (P / 'templates/metpen-quiz.html').read_text(encoding='utf-8').format(
+    bank_url=metpen_bank, script_url=metpen_script,
+)
+write('/ruang-belajar/latihan-uas-metodologi-penelitian-ii/',
+      'Latihan Soal UAS Metodologi Penelitian II', 'Latihan dan simulasi CBT Blueprint 2026.', metpen_page, 'study')
+
 write('/404.html','Halaman tidak ditemukan','Halaman tidak tersedia.',head('404','A little off the page.','Halaman yang Anda cari tidak tersedia.')+'<a class="btn" href="/">Kembali ke Home</a>')
 (D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>https://abanggfaisal.my.id'+x+'</loc></url>' for x in paths)+'</urlset>')
 (D/'robots.txt').write_text('User-agent: *\n'+('Disallow: /' if noindex else 'Allow: /\nSitemap: https://abanggfaisal.my.id/sitemap.xml')+'\n')

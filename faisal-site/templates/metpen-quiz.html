@@ -1,0 +1,50 @@
+<section class="metpen" data-metpen data-bank="{bank_url}">
+  <a class="text-link metpen-back" href="/ruang-belajar/">@@arrow-left@@ Ruang Belajar</a>
+  <h1>Latihan Soal UAS Metodologi Penelitian II</h1>
+  <p id="metpen-load" role="status">Memuat bank soal…</p>
+  <noscript><p>Aktifkan JavaScript untuk menggunakan latihan interaktif.</p></noscript>
+  <form id="metpen-setup" class="metpen-card" hidden>
+    <label for="metpen-deck">Paket soal</label>
+    <select id="metpen-deck" name="deck"></select>
+    <label for="metpen-mode">Mode</label>
+    <select id="metpen-mode" name="mode">
+      <option value="practice">Latihan · pembahasan setelah cek jawaban</option>
+      <option value="exam">Simulasi CBT · pembahasan setelah selesai</option>
+    </select>
+    <div class="metpen-actions"><button class="btn">Mulai latihan</button><button type="button" id="metpen-resume" hidden>Lanjutkan sesi</button></div>
+  </form>
+  <section id="metpen-quiz" hidden>
+    <div class="metpen-progress">
+      <span id="metpen-count" role="status"></span>
+      <button id="metpen-setup-open" type="button">Ganti paket atau mode</button>
+    </div>
+    <details id="metpen-jump"><summary>Daftar nomor soal</summary><div id="metpen-numbers" class="metpen-numbers"></div></details>
+    <div class="metpen-card">
+      <div class="metpen-progress"><p class="meta" id="metpen-topic"></p><button id="metpen-flag" type="button" aria-pressed="false">Tandai ragu</button></div>
+      <h2 id="metpen-question" tabindex="-1"></h2>
+      <fieldset id="metpen-options" aria-labelledby="metpen-question"></fieldset>
+      <button id="metpen-check" class="btn" type="button">Cek jawaban</button>
+      <div id="metpen-explanation" class="notice" role="status" hidden></div>
+      <div class="metpen-actions">
+        <button id="metpen-prev" type="button">Sebelumnya</button>
+        <button id="metpen-next" type="button">Berikutnya</button>
+        <button id="metpen-finish" class="btn" type="button">Selesai &amp; lihat hasil</button>
+      </div>
+    </div>
+  </section>
+  <section id="metpen-result" hidden>
+    <div class="metpen-card">
+      <h2 id="metpen-score" tabindex="-1"></h2><p id="metpen-summary"></p>
+      <h3>Hasil per topik</h3><ul id="metpen-topics"></ul>
+      <div class="metpen-actions">
+        <button id="metpen-retry" class="btn" type="button">Ulangi soal salah dan kosong</button>
+        <button id="metpen-new" type="button">Latihan baru</button>
+      </div>
+    </div>
+    <label class="metpen-filter" for="metpen-filter">Pembahasan</label>
+    <select id="metpen-filter"><option value="wrong">Salah dan kosong</option><option value="all">Semua soal</option></select>
+    <div id="metpen-review"></div>
+  </section>
+  <p id="metpen-save" class="meta" role="status"></p>
+</section>
+<script src="{script_url}" defer></script>

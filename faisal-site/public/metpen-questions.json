@@ -1,0 +1,1022 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "topic": "Metode Pencarian Literatur",
+      "source": "Materi Baru 2026",
+      "isNew": true,
+      "question": "Seorang mahasiswa ingin mencari artikel tentang pengaruh ekstrak daun karamunting terhadap Mycobacterium tuberculosis, tetapi ingin mengecualikan penelitian pada hewan sapi (bovine). Susunan search string Boolean yang paling tepat adalah...",
+      "options": [
+        "\"karamunting\" OR \"Mycobacterium tuberculosis\" AND \"bovine\"",
+        "\"karamunting\" AND \"Mycobacterium tuberculosis\" NOT \"bovine\"",
+        "\"karamunting\" NOT \"Mycobacterium tuberculosis\" OR \"bovine\"",
+        "\"karamunting\" AND \"bovine\" NOT \"Mycobacterium tuberculosis\"",
+        "\"karamunting\" OR \"bovine\" NOT \"Mycobacterium tuberculosis\""
+      ],
+      "correct": 1,
+      "explanation": "Slide Metode Pencarian Literatur (hal. 8): Operator AND menggabungkan dua konsep wajib (\"karamunting\" dan \"Mycobacterium tuberculosis\"), sedangkan NOT mengecualikan istilah yang tidak relevan (\"bovine\")."
+    },
+    {
+      "id": 2,
+      "topic": "Metode Pencarian Literatur",
+      "source": "Materi Baru 2026",
+      "isNew": true,
+      "question": "Dalam strategi pencarian literatur, fungsi penggunaan tanda bintang (*) atau truncation seperti pada kata student* adalah untuk...",
+      "options": [
+        "Mengecualikan kata student dari hasil pencarian",
+        "Mencari frasa persis tanpa mengubah urutan kata",
+        "Mencari variasi akhiran kata dari kata dasar yang sama (misal student, students)",
+        "Membatasi pencarian hanya pada artikel berbahasa Inggris",
+        "Mengurutkan hasil pencarian berdasarkan jumlah sitasi terbanyak"
+      ],
+      "correct": 2,
+      "explanation": "Slide Literatur Review 2026 (hal. 8) & Metode Pencarian Literatur (hal. 9): Truncation (*) mencari berbagai akhiran dari satu akar kata, sedangkan tanda kutip (\"...\") mencari frasa persis."
+    },
+    {
+      "id": 3,
+      "topic": "Metode Pencarian Literatur",
+      "source": "Materi Baru 2026",
+      "isNew": true,
+      "question": "Seorang peneliti merumuskan pertanyaan klinis menggunakan kerangka PICO sebelum mencari artikel di PubMed. Pada pertanyaan mengenai efektivitas ekstrak karamunting dibandingkan INH terhadap inhibisi pertumbuhan M. tuberculosis pada pasien TB, bagian 'INH' berperan sebagai...",
+      "options": [
+        "Population",
+        "Intervention",
+        "Comparison",
+        "Outcome",
+        "Publication type"
+      ],
+      "correct": 2,
+      "explanation": "Slide Metode Pencarian Literatur (hal. 10): P = pasien TB, I = ekstrak karamunting, C (Comparison) = obat standar/INH, dan O = inhibisi pertumbuhan M. tuberculosis."
+    },
+    {
+      "id": 4,
+      "topic": "Metode Pencarian Literatur",
+      "source": "Materi Baru 2026",
+      "isNew": true,
+      "question": "Buku ajar (textbook), pedoman klinis (guideline), dan ensiklopedia yang berisi kompilasi pengetahuan yang sudah mapan dalam pengelompokan jenis literatur termasuk ke dalam...",
+      "options": [
+        "Literatur primer",
+        "Literatur sekunder",
+        "Literatur tersier",
+        "Grey literature",
+        "Preprint"
+      ],
+      "correct": 2,
+      "explanation": "Slide Metode Pencarian Literatur (hal. 2 & 5): Literatur primer = penelitian asli; Sekunder = sintesis (review/meta-analisis); Tersier = buku ajar, guideline, ensiklopedia."
+    },
+    {
+      "id": 5,
+      "topic": "Metode Pencarian Literatur",
+      "source": "Materi Baru 2026",
+      "isNew": true,
+      "question": "Berdasarkan piramida hirarki bukti ilmiah (Evidence-Based Medicine), desain penelitian atau publikasi yang menempati posisi puncak dengan validitas tertinggi dan risiko bias paling rendah adalah...",
+      "options": [
+        "Randomized Controlled Trial (RCT)",
+        "Cohort Study",
+        "Case-Control Study",
+        "Systematic Review & Meta-Analysis",
+        "Cross-Sectional Study"
+      ],
+      "correct": 3,
+      "explanation": "Slide Metode Pencarian Literatur (hal. 6): Urutan piramida EBM dari puncak (tertinggi) ke bawah: Systematic Review & Meta-Analysis → RCT → Cohort → Case-Control → Cross-Sectional."
+    },
+    {
+      "id": 6,
+      "topic": "Metode Pencarian Literatur",
+      "source": "Materi Baru 2026",
+      "isNew": true,
+      "question": "Portal pencarian literatur nasional yang dikelola Kemdiktisaintek untuk menelusuri artikel jurnal ilmiah Indonesia disebut...",
+      "options": [
+        "PubMed",
+        "GARUDA",
+        "Scopus",
+        "Cochrane Library",
+        "CINAHL"
+      ],
+      "correct": 1,
+      "explanation": "Slide Metode Pencarian Literatur (hal. 18): GARUDA (Garba Rujukan Digital) dan Neliti merupakan portal literatur ilmiah Indonesia, sedangkan PubMed/Scopus adalah database internasional."
+    },
+    {
+      "id": 7,
+      "topic": "Metode Pencarian Literatur",
+      "source": "Materi Baru 2026",
+      "isNew": true,
+      "question": "Dalam workflow pencarian literatur menggunakan alat AI, platform yang berfungsi khusus untuk menilai konteks sitasi sebuah artikel (apakah sitasi tersebut mendukung atau menyanggah temuan penelitian) adalah...",
+      "options": [
+        "Elicit",
+        "Connected Papers",
+        "Scite",
+        "ResearchRabbit",
+        "Litmaps"
+      ],
+      "correct": 2,
+      "explanation": "Slide Metode Pencarian Literatur (hal. 20): Scite masuk kategori Appraisal untuk menilai konteks sitasi (mendukung atau menyanggah). Elicit untuk discovery/ekstraksi, sedangkan Connected Papers, ResearchRabbit, dan Litmaps untuk literature mapping."
+    },
+    {
+      "id": 8,
+      "topic": "Software Referensi (Mendeley)",
+      "source": "Hypothalamus 2023",
+      "isNew": false,
+      "question": "Apakah fungsi utama DOI (Digital Object Identifier) dalam sebuah artikel ilmiah?",
+      "options": [
+        "Membedakan kualitas dan peringkat kuartil jurnal",
+        "Sebagai kode unik identifikasi (sidik jari digital) suatu artikel ilmiah",
+        "Menentukan jumlah halaman maksimal naskah yang boleh diterbitkan",
+        "Menggantikan peran abstrak dalam pengindeksan jurnal",
+        "Menunjukkan biaya publikasi yang harus dibayar penulis"
+      ],
+      "correct": 1,
+      "explanation": "Slide Mendeley_HZN (hal. 30): DOI (Digital Object Identifier) adalah sidik jari digital atau kode unik untuk mengidentifikasi suatu artikel ilmiah secara permanen (Hypo No. 2)."
+    },
+    {
+      "id": 9,
+      "topic": "Software Referensi (Mendeley)",
+      "source": "Hypothalamus 2023",
+      "isNew": false,
+      "question": "Agar format sitasi Mendeley yang digunakan tetap sama (misalnya sama-sama APA atau Vancouver) walaupun dipakai di beberapa dokumen Word yang berbeda, hal tersebut berhubungan dengan fungsi fitur...",
+      "options": [
+        "PDF Annotation",
+        "Groups",
+        "Sync",
+        "Citation style",
+        "Watch Folder"
+      ],
+      "correct": 3,
+      "explanation": "Slide Mendeley_HZN (hal. 26 & 28): Citation style mengatur format kutipan dan daftar pustaka agar seragam di tiap dokumen, sedangkan Sync menyinkronkan pustaka ke cloud antar perangkat (Hypo No. 3)."
+    },
+    {
+      "id": 10,
+      "topic": "Software Referensi (Mendeley)",
+      "source": "Hypothalamus 2023",
+      "isNew": false,
+      "question": "Terdapat kesalahan penomoran berulang pada daftar pustaka seperti \"Udin dkk, 2023*13\" dan \"Saipul, 2023*13\". Kesalahan yang paling mungkin terjadi adalah...",
+      "options": [
+        "Duplikasi file PDF di folder Watch Folder",
+        "Input manual sitasi tanpa menggunakan reference manager",
+        "Kesalahan pengaturan bahasa pada MS Word",
+        "Akun Mendeley belum disinkronkan ke cloud",
+        "Mengimpor referensi dalam format BibTeX"
+      ],
+      "correct": 1,
+      "explanation": "Slide Mendeley_HZN (hal. 2) menampilkan contoh persis sama ('Tilgo, dkk13... dan Wagnor...13') sebagai masalah akibat mengetik sitasi secara manual tanpa reference manager (Hypo No. 4)."
+    },
+    {
+      "id": 11,
+      "topic": "Software Referensi (Mendeley)",
+      "source": "Hypothalamus 2023",
+      "isNew": false,
+      "question": "Seorang mahasiswa ingin mengutip referensi melalui Insert Citation di MS Word, tetapi sitasinya tidak bisa muncul. Langkah yang paling tepat dilakukan adalah...",
+      "options": [
+        "Menghapus seluruh file PDF di perpustakaan Mendeley",
+        "Mengubah format file naskah menjadi PDF terlebih dahulu",
+        "Mengecek error pada Citation Plugin di Word dan me-restart Word serta Mendeley",
+        "Mengganti seluruh sitasi menjadi pengetikan manual",
+        "Membuat akun Mendeley baru dengan email yang berbeda"
+      ],
+      "correct": 2,
+      "explanation": "Slide Mendeley_HZN (hal. 30): Cara mengatasi kendala sitasi tidak muncul adalah mengecek error pada Citation Plugin di Word serta melakukan restart Word dan Mendeley (Hypo No. 12)."
+    },
+    {
+      "id": 12,
+      "topic": "Software Referensi (Mendeley)",
+      "source": "Hypothalamus 2023",
+      "isNew": false,
+      "question": "Cara menambahkan referensi ke Mendeley yang paling efisien langsung dari halaman hasil pencarian Google Scholar adalah...",
+      "options": [
+        "Mengetik ulang judul, penulis, dan tahun secara manual satu per satu",
+        "Menggunakan fitur \"Cite\" pada Google Scholar lalu memilih ekspor ke Mendeley",
+        "Mengambil tangkapan layar (screenshot) artikel lalu mengunggahnya",
+        "Menyalin seluruh teks artikel ke MS Word terlebih dahulu",
+        "Mengubah format halaman web menjadi file gambar"
+      ],
+      "correct": 1,
+      "explanation": "Slide Mendeley_HZN (hal. 21): Dari Google Scholar, gunakan fitur \"Cite\" lalu pilih Mendeley (atau ekspor BibTeX/RIS) (Hypo No. 14)."
+    },
+    {
+      "id": 13,
+      "topic": "Software Referensi (Mendeley)",
+      "source": "Hypothalamus 2023",
+      "isNew": false,
+      "question": "Seorang mahasiswa mengimpor file jurnal PDF ke dalam Mendeley Desktop, tetapi judul dan nama penulis tidak terisi secara otomatis. Tindakan yang paling tepat adalah...",
+      "options": [
+        "Menghapus file PDF jurnal tersebut dari komputer",
+        "Mengisi identitas/pangkalan data jurnal secara manual (Add Entry Manually) atau lewat klik DOI/PMID",
+        "Mengubah format PDF menjadi dokumen Word terlebih dahulu",
+        "Mengganti citation style dari APA ke Vancouver",
+        "Mengunduh ulang file PDF yang sama berkali-kali"
+      ],
+      "correct": 1,
+      "explanation": "Slide Mendeley_HZN (hal. 22 & 30): Jika metadata PDF tidak terbaca otomatis, gunakan Add Entry Manually atau klik pencarian DOI/PMID (Hypo No. 16 & 26)."
+    },
+    {
+      "id": 14,
+      "topic": "Software Referensi (Mendeley)",
+      "source": "Amygdala 2022 & Hypo 2023",
+      "isNew": false,
+      "question": "Dalam Mendeley, jika terjadi duplikasi referensi (misalnya karena mengunggah file RIS dan PDF dari artikel yang sama), bagaimana cara menanganinya?",
+      "options": [
+        "Menambahkan tag khusus pada setiap referensi yang ganda",
+        "Mengunggah salah satu saja saat awal atau menggunakan fitur 'Check for Duplicates' di menu Tools",
+        "Membuat folder baru khusus untuk referensi yang terduplikasi",
+        "Mengganti nama file PDF di Windows Explorer",
+        "Menghapus plugin MS Word lalu menginstalnya kembali"
+      ],
+      "correct": 1,
+      "explanation": "Untuk mencegah duplikasi, unggah salah satu saja (Hypo No. 25); jika sudah terlanjur ganda di Mendeley, gunakan fitur 'Check for Duplicates' di menu Tools (Amygdala Q28)."
+    },
+    {
+      "id": 15,
+      "topic": "Software Referensi (Mendeley)",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Dalam skenario penelitian multidisiplin, bagaimana Anda dapat memastikan manajemen referensi tetap terorganisir dalam Mendeley?",
+      "options": [
+        "Mengandalkan fitur pencarian saja tanpa mengelompokkan referensi",
+        "Menggunakan warna berbeda untuk setiap referensi",
+        "Membuat folder terpisah untuk setiap bidang/topik penelitian dan menambahkan tag yang relevan",
+        "Menggunakan satu folder besar untuk semua referensi",
+        "Membuat akun Mendeley terpisah untuk setiap bidang penelitian"
+      ],
+      "correct": 2,
+      "explanation": "Slide Mendeley_HZN (hal. 20) & Amygdala Q6: Organisasi referensi dilakukan dengan membuat folder berdasarkan bab/topik serta menambahkan tags untuk pencarian cepat."
+    },
+    {
+      "id": 16,
+      "topic": "Software Referensi (Mendeley)",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Apa yang terjadi jika Anda mencoba menyinkronkan perpustakaan Mendeley Anda di perangkat yang berbeda tanpa koneksi internet?",
+      "options": [
+        "File referensi otomatis terhapus dari perangkat lokal",
+        "Perangkat Anda tidak akan mendukung akses ke pustaka lokal sama sekali",
+        "Mendeley akan memblokir akun secara permanen",
+        "Anda akan diminta membuat akun baru",
+        "Mendeley akan menyinkronkan data secara otomatis setelah ada koneksi internet"
+      ],
+      "correct": 4,
+      "explanation": "Terkonfirmasi benar di kuis Amygdala Q7: Mendeley tetap bisa diakses lokal dan akan menyinkronkan data ke cloud secara otomatis begitu koneksi internet tersedia."
+    },
+    {
+      "id": 17,
+      "topic": "Software Referensi (Mendeley)",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Apa langkah yang benar untuk mengimpor file referensi dalam format BibTeX ke Mendeley Desktop?",
+      "options": [
+        "Mengonversi file BibTeX ke format PDF sebelum mengunggahnya",
+        "Menggunakan Mendeley Web Clipper pada file lokal",
+        "Gunakan fitur 'Import' di menu File dan pilih format BibTeX",
+        "Mengubah isi file BibTeX menjadi tabel Excel",
+        "Menyalin isi teks BibTeX langsung ke MS Word"
+      ],
+      "correct": 2,
+      "explanation": "Slide Mendeley_HZN (hal. 24) & Amygdala Q14: Di Mendeley Desktop, klik File → 'Import' dan pilih file berformat XML RIS, BibTeX, atau EndNote."
+    },
+    {
+      "id": 18,
+      "topic": "Software Referensi (Mendeley)",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Ketika Anda ingin berkolaborasi dalam grup penelitian menggunakan Mendeley, bagaimana cara terbaik untuk mengelola akses anggota?",
+      "options": [
+        "Menjadikan grup sebagai 'private group' dan mengundang anggota tertentu",
+        "Menjadikan grup sebagai 'public group' sehingga semua orang bebas bergabung",
+        "Menggunakan fitur berbagi melalui email di luar Mendeley",
+        "Membagikan kata sandi akun Mendeley pribadi Anda",
+        "Membuat grup terpisah untuk setiap satu anggota"
+      ],
+      "correct": 0,
+      "explanation": "Terkonfirmasi benar di kuis Amygdala Q31: Gunakan 'private group' dan undang anggota tim riset tertentu agar akses dan koleksi referensi terkendali."
+    },
+    {
+      "id": 19,
+      "topic": "Literatur Review",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Manakah kriteria pemilihan sumber pustaka berikut yang menunjukkan bahwa sumber pustaka yang dipilih paling mutakhir?",
+      "options": [
+        "Convincingness",
+        "Clarity",
+        "Adequacy",
+        "Recency",
+        "Empiricalness"
+      ],
+      "correct": 3,
+      "explanation": "Terkonfirmasi benar di kuis Amygdala Q9: Recency berarti kemutakhiran/kebaruan sumber pustaka (umumnya 5–10 tahun terakhir)."
+    },
+    {
+      "id": 20,
+      "topic": "Literatur Review",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Penyusunan Kerangka Konsep: (1) Gambarkan mengenai logika berpikir; (2) Menjelaskan masalah atau fenomena yang akan diteliti; (3) Kembangkan pernyataan hubungan setiap variabel; (4) Menunjukkan kaitan dari setiap variabel yang akan diukur. Manakah poin yang tepat untuk suatu kerangka konsep yang baik?",
+      "options": [
+        "2, 4 saja",
+        "1, 2, 3 saja",
+        "1, 3 saja",
+        "4 saja",
+        "1, 2, 3, 4"
+      ],
+      "correct": 4,
+      "explanation": "Terkonfirmasi benar di kuis Amygdala Q22: Keempat poin (1, 2, 3, 4) merupakan unsur kerangka konsep yang baik."
+    },
+    {
+      "id": 21,
+      "topic": "Literatur Review",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Kegiatan Literature Review tidak meng-copy-paste teori begitu saja, melainkan melakukan prosedur yang tepat. Istilah yang merujuk pada argumen utama atau poin sentral yang ingin didukung melalui literature review adalah...",
+      "options": [
+        "Anti-tesis",
+        "Criticize",
+        "Compare",
+        "Tesis",
+        "Analisis"
+      ],
+      "correct": 3,
+      "explanation": "Validasi dari Amygdala Q24 ('Criticize' salah): Compare, Contrast, Criticize adalah teknik meninjau, sedangkan argumen utama/poin sentral yang didukung adalah Tesis."
+    },
+    {
+      "id": 22,
+      "topic": "Literatur Review",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Perhatikan pernyataan berikut: (1) Menjadi contoh penelitian yang akan dilakukan; (2) Memberikan pemahaman agar peneliti dapat menempatkan topik riset dalam kerangka berpikir yang logis; (3) Membantu menemukan data baru yang memperkuat hasil penelitian yang telah dilakukan; (4) Sebagai dasar bagi perumusan hipotesis secara tepat. Manakah poin yang sesuai untuk tujuan penulisan literature review?",
+      "options": [
+        "1, 2, 3, 4",
+        "1, 3 saja",
+        "4 saja",
+        "2, 4 saja",
+        "1, 2, 3 saja"
+      ],
+      "correct": 3,
+      "explanation": "Validasi dari Amygdala Q27 ('1,2,3,4' salah): Literature review tidak menghasilkan 'data baru' (poin 3 adalah tugas penelitian empiris). Tujuan utamanya adalah kerangka berpikir logis (2) dan dasar perumusan hipotesis (4)."
+    },
+    {
+      "id": 23,
+      "topic": "Literatur Review",
+      "source": "Amygdala 2022 & Slide 2026",
+      "isNew": false,
+      "question": "Tinjauan literatur yang bertujuan memetakan konsep-konsep kunci, bukti-bukti utama, dan kesenjangan penelitian secara sistematis dan komprehensif, terutama ketika topik masih baru atau belum banyak dieksplorasi disebut...",
+      "options": [
+        "Systematic Review",
+        "Traditional Review",
+        "Narrative Review",
+        "Meta-analisis",
+        "Scoping Study"
+      ],
+      "correct": 4,
+      "explanation": "Terkonfirmasi di Amygdala Q32 & Slide Literatur Review 2026 (hal. 4): Scoping Study / Scoping Review memetakan luasnya bukti dan area yang belum diteliti saat topik masih baru/luas."
+    },
+    {
+      "id": 24,
+      "topic": "Literatur Review",
+      "source": "Materi Baru 2026",
+      "isNew": true,
+      "question": "Seorang mahasiswa menemukan bahwa beberapa studi sebelumnya melaporkan hasil yang saling bertentangan mengenai efektivitas intervensi X terhadap kadar glukosa darah. Dalam klasifikasi research gap, kondisi ini termasuk...",
+      "options": [
+        "Temporal gap",
+        "Contextual gap",
+        "Methodological gap",
+        "Empirical gap",
+        "Conceptual gap"
+      ],
+      "correct": 3,
+      "explanation": "Slide Literatur Review 2026 (hal. 13): Empirical gap muncul saat bukti empiris kurang atau hasil antar studi saling bertentangan."
+    },
+    {
+      "id": 25,
+      "topic": "Systematic Review & Meta-Analisis",
+      "source": "Hypothalamus 2023",
+      "isNew": false,
+      "question": "Manakah langkah penting dalam penyusunan systematic review untuk memilih studi primer yang relevan sesuai kriteria inklusi dan eksklusi?",
+      "options": [
+        "Meminta hasil tes laboratorium pasien secara langsung",
+        "Mengumpulkan data mentah sebanyak mungkin tanpa filter",
+        "Meminta data pasien baru dari rumah sakit",
+        "Menyaring penelitian (screening)",
+        "Menghapus seluruh penelitian yang hasilnya negatif"
+      ],
+      "correct": 3,
+      "explanation": "Slide Systematic Review & Meta Analysis (hal. 4–5) & Hypo No. 5: Screening (penyaringan) adalah langkah krusial untuk memilih atau mengeluarkan studi berdasarkan kriteria inklusi-eksklusi."
+    },
+    {
+      "id": 26,
+      "topic": "Systematic Review & Meta-Analisis",
+      "source": "Hypothalamus 2023 & Slide 2026",
+      "isNew": false,
+      "question": "Bagaimana cara mengurangi bias dalam penyusunan systematic review?",
+      "options": [
+        "Hanya mencari artikel dari satu database agar seragam",
+        "Memilih artikel berdasarkan selera peneliti setelah membaca kesimpulan",
+        "Menetapkan protokol dan kriteria inklusi-eksklusi jelas di awal, pencarian komprehensif, serta menilai risiko bias tiap studi",
+        "Memasukkan artikel opini dan editorial agar jumlah studi bertambah",
+        "Mengabaikan studi dengan hasil yang tidak signifikan secara statistik"
+      ],
+      "correct": 2,
+      "explanation": "Slide Systematic Review (hal. 7–10, 15) & Literatur Review 2026 (hal. 4): Bias dikurangi dengan protokol yang ditetapkan di awal, kriteria inklusi-eksklusi objektif, pencarian komprehensif, dan risk of bias assessment (Hypo No. 6)."
+    },
+    {
+      "id": 27,
+      "topic": "Systematic Review & Meta-Analisis",
+      "source": "Hypothalamus 2023",
+      "isNew": false,
+      "question": "Salah satu fungsi Systematic Literature Review dalam menemukan area penelitian baru adalah dengan cara...",
+      "options": [
+        "Menilai konsistensi seluruh hasil tanpa melihat metode",
+        "Mengidentifikasi keterbatasan penelitian yang telah dilakukan",
+        "Mengumpulkan data primer melalui wawancara pasien",
+        "Mengolah data rekam medis pasien secara retrospektif",
+        "Menentukan prevalensi penyakit pada populasi tertentu secara langsung"
+      ],
+      "correct": 1,
+      "explanation": "Terkonfirmasi di Hypo No. 15 & Slide Systematic Review (hal. 10): Mengidentifikasi keterbatasan dan research gap dari studi yang sudah ada membuka area penelitian baru."
+    },
+    {
+      "id": 28,
+      "topic": "Systematic Review & Meta-Analisis",
+      "source": "Materi Baru 2026",
+      "isNew": true,
+      "question": "Pada bagan alur PRISMA, tahap ketika peneliti memeriksa teks lengkap (full text) artikel untuk memastikan kelayakan sebelum masuk ke sintesis akhir disebut tahap...",
+      "options": [
+        "Identification",
+        "Screening",
+        "Eligibility",
+        "Inclusion",
+        "Appraisal"
+      ],
+      "correct": 2,
+      "explanation": "Slide Systematic Review (hal. 4–5 & 30): 4 tahap PRISMA secara berurutan adalah Identification → Screening (judul/abstrak) → Eligibility (uji kelayakan full text) → Inclusion."
+    },
+    {
+      "id": 29,
+      "topic": "Systematic Review & Meta-Analisis",
+      "source": "Materi Baru 2026",
+      "isNew": true,
+      "question": "Pada gambar forest plot hasil meta-analisis, komponen yang menunjukkan efek gabungan keseluruhan (overall effect size) dari semua studi beserta CI-nya adalah...",
+      "options": [
+        "Ukuran kotak (bujur sangkar) pada tiap baris studi",
+        "Garis horizontal yang memotong tiap kotak studi",
+        "Garis vertikal di tengah plot (line of no effect)",
+        "Bentuk berlian (diamond) di bagian bawah plot",
+        "Angka persentase bobot di sisi kanan"
+      ],
+      "correct": 3,
+      "explanation": "Slide Systematic Review & Meta Analysis (hal. 26): Kotak = hasil & bobot tiap studi; garis horizontal = Confidence Interval 95%; Diamond = efek gabungan dari semua studi."
+    },
+    {
+      "id": 30,
+      "topic": "Systematic Review & Meta-Analisis",
+      "source": "Materi Baru 2026",
+      "isNew": true,
+      "question": "Kapan sebuah tinjauan literatur TIDAK boleh disebut sebagai 'Systematic Review'?",
+      "options": [
+        "Jika jumlah studi yang ditemukan kurang dari 50 artikel",
+        "Jika menggunakan lebih dari dua database internasional",
+        "Jika langkah pencarian, seleksi, dan sintesisnya tidak mengikuti protokol dan tidak terdokumentasi dengan jelas",
+        "Jika melibatkan penelitian kualitatif di dalamnya",
+        "Jika tidak menggunakan software statistik untuk meta-analisis"
+      ],
+      "correct": 2,
+      "explanation": "Slide Literatur Review 2026 (hal. 4): 'Jangan menyebut review sistematis jika langkahnya tidak terdokumentasi.' Systematic review boleh tanpa meta-analisis, asalkan protokol dan seleksinya terdokumentasi."
+    },
+    {
+      "id": 31,
+      "topic": "Penelitian Kualitatif",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Seorang mahasiswa kedokteran tertarik mempelajari budaya, perilaku, dan interaksi masyarakat Suku Dayak di Pegunungan Meratus. Teknik pengumpulan data langsung yang sesuai dengan instrumen kualitatif adalah...",
+      "options": [
+        "Eksperimental laboratorium",
+        "Pencarian literatur sekunder",
+        "Wawancara mendalam",
+        "Survei kuesioner tertutup skala besar",
+        "Uji klinis acak tersamar ganda"
+      ],
+      "correct": 2,
+      "explanation": "Slide Dasar-Dasar Penelitian Kualitatif (hal. 10) mencantumkan 5 instrumen pengumpulan data: Wawancara Mendalam, FGD, Observasi Klinis, Studi Dokumen, dan Catatan Harian (validasi Amygdala Q1)."
+    },
+    {
+      "id": 32,
+      "topic": "Penelitian Kualitatif",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Untuk mempelajari budaya, perilaku, dan interaksi masyarakat Suku Dayak di Pegunungan Meratus, desain penelitian kualitatif yang paling sesuai adalah...",
+      "options": [
+        "Fenomenologi",
+        "Penelitian Grounded",
+        "Etnografi",
+        "Studi kasus",
+        "Biografi"
+      ],
+      "correct": 2,
+      "explanation": "Terkonfirmasi benar di Amygdala Q17: Etnografi adalah desain penelitian kualitatif yang meneliti kebudayaan, perilaku, dan interaksi sosial suatu kelompok masyarakat."
+    },
+    {
+      "id": 33,
+      "topic": "Penelitian Kualitatif",
+      "source": "Hypothalamus 2023",
+      "isNew": false,
+      "question": "Pendekatan penulisan kualitatif yang berfokus pada pengalaman hidup subjektif seseorang disebut...",
+      "options": [
+        "Biografi",
+        "Etnografi",
+        "Studi kasus",
+        "Grounded theory",
+        "Survei deskriptif"
+      ],
+      "correct": 0,
+      "explanation": "Terkonfirmasi di Hypo No. 18: Biografi meneliti pengalaman subjektif individu, Etnografi menganalisis budaya/kebiasaan sosial, dan Studi kasus mendalami suatu kasus spesifik."
+    },
+    {
+      "id": 34,
+      "topic": "Penelitian Kualitatif",
+      "source": "Hypothalamus 2023",
+      "isNew": false,
+      "question": "Penggunaan teknik probing dalam wawancara kualitatif bertujuan untuk...",
+      "options": [
+        "Mengubah data kualitatif menjadi angka kuantitatif",
+        "Mempercepat wawancara dengan pertanyaan tertutup ya/tidak",
+        "Menggali informasi mendalam dengan menanyakan kejelasan jawaban responden yang masih dangkal atau ambigu",
+        "Membatasi jawaban narasumber agar tidak keluar dari kuesioner",
+        "Menguji reliabilitas statistik instrumen survei"
+      ],
+      "correct": 2,
+      "explanation": "Terkonfirmasi di Hypo No. 9 & 23: Teknik probing menggali informasi lebih mendalam ketika jawaban responden masih dangkal atau ambigu."
+    },
+    {
+      "id": 35,
+      "topic": "Penelitian Kualitatif",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Manakah pernyataan berikut yang TIDAK menggambarkan teknik probing dalam wawancara mendalam?",
+      "options": [
+        "Menggunakan pertanyaan pancingan netral seperti \"Bagaimana maksudnya?\"",
+        "Menahan diri untuk istirahat bertanya, lalu dilanjutkan di waktu lain",
+        "Memohon penjelasan dari responden tentang jawaban yang diucapkan sebelumnya",
+        "Mengulangi jawaban responden untuk merangsang daya ingat responden",
+        "Mengulangi pertanyaan yang pernah dilontarkan oleh pewawancara"
+      ],
+      "correct": 1,
+      "explanation": "Terkonfirmasi benar di Amygdala Q15: Menahan diri untuk istirahat bertanya dan menunda ke waktu lain bukanlah teknik probing."
+    },
+    {
+      "id": 36,
+      "topic": "Penelitian Kualitatif",
+      "source": "Hypothalamus 2023",
+      "isNew": false,
+      "question": "Teknik pengambilan sampel non-probabilitas yang didasarkan atas tujuan dan ciri-ciri tertentu yang mempunyai sangkut paut erat dengan ciri populasi yang sudah diketahui sebelumnya adalah...",
+      "options": [
+        "Sampling sistematis",
+        "Snowball sampling",
+        "Sampling jenuh",
+        "Sampling purposive",
+        "Sampling kuota"
+      ],
+      "correct": 3,
+      "explanation": "Slide Dasar-Dasar Penelitian Kualitatif (hal. 9) & Hypo No. 1, 10: Purposive sampling memilih partisipan berdasarkan kriteria/pertimbangan khusus yang relevan dengan tujuan studi."
+    },
+    {
+      "id": 37,
+      "topic": "Penelitian Kualitatif",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Kondisi manakah yang TIDAK dapat menggunakan pendekatan penelitian kualitatif?",
+      "options": [
+        "Untuk mempelajari hal-hal yang sifatnya spesifik seperti studi kasus",
+        "Jika ingin meneliti tentang perilaku dan kaitannya dengan kultur secara mendalam",
+        "Ketika konsep dan variabel relevan belum dapat didefinisikan dengan jelas",
+        "Ketika subjek penelitian belum banyak dipahami",
+        "Jika diperlukan konsistensi standar prosedur penelitian yang ketat dan generalisasi numerik"
+      ],
+      "correct": 4,
+      "explanation": "Terkonfirmasi benar di Amygdala Q18 & Slide Kualitatif (hal. 5 & 7): Konsistensi standar prosedur ketat, pengukuran prevalensi, dan generalisasi luas adalah ranah penelitian kuantitatif."
+    },
+    {
+      "id": 38,
+      "topic": "Penelitian Kualitatif",
+      "source": "Amygdala 2022 & Hypo 2023",
+      "isNew": false,
+      "question": "Apakah manfaat utama penelitian kualitatif bagi dunia kesehatan?",
+      "options": [
+        "Mendalami masalah kesehatan atau isu yang belum banyak diangkat dan tidak familiar",
+        "Meminimalkan seluruh data kuantitatif di rumah sakit",
+        "Menguji validitas instrumen survei statistik agar lebih tepat",
+        "Mengukur prevalensi penyakit di suatu provinsi",
+        "Menggantikan seluruh uji klinis acak pada pengembangan obat"
+      ],
+      "correct": 0,
+      "explanation": "Terkonfirmasi benar di Amygdala Q13, Hypo No. 29, dan Slide Kualitatif (hal. 2 & 7): Kualitatif menggali 'mengapa' dan 'bagaimana' pada fenomena baru yang belum banyak diteliti."
+    },
+    {
+      "id": 39,
+      "topic": "Penelitian Kualitatif",
+      "source": "Materi Baru 2026",
+      "isNew": true,
+      "question": "Dalam penelitian kualitatif, peneliti menghentikan wawancara bukan karena kuota jumlah responden terpenuhi, melainkan karena tidak ada lagi tema atau informasi baru yang muncul. Prinsip ini disebut...",
+      "options": [
+        "Triangulasi sumber",
+        "Thick description",
+        "Data saturation",
+        "Maximum variation",
+        "Audit trail"
+      ],
+      "correct": 2,
+      "explanation": "Slide Dasar-Dasar Penelitian Kualitatif (hal. 9): Data saturation (kejenuhan data) tercapai ketika tidak ada lagi informasi atau tema baru yang muncul dari partisipan."
+    },
+    {
+      "id": 40,
+      "topic": "Penelitian Kualitatif",
+      "source": "Materi Baru 2026",
+      "isNew": true,
+      "question": "Untuk memenuhi uji keabsahan data Credibility (validitas internal), peneliti membandingkan hasil wawancara mendalam dengan catatan observasi klinis dan studi dokumen. Langkah ini disebut...",
+      "options": [
+        "Triangulasi sumber",
+        "Triangulasi waktu",
+        "Triangulasi teori",
+        "Triangulasi teknik",
+        "Uji transferability (thick description)"
+      ],
+      "correct": 3,
+      "explanation": "Slide Dasar-Dasar Penelitian Kualitatif (hal. 14): Membandingkan teknik pengumpulan data yang berbeda (wawancara, observasi, dokumentasi) disebut Triangulasi teknik."
+    },
+    {
+      "id": 41,
+      "topic": "Etika & Plagiarisme",
+      "source": "Amygdala 2022 & Hypo 2023",
+      "isNew": false,
+      "question": "Apakah yang dimaksud dengan 'publikasi salami' dalam etika publikasi ilmiah?",
+      "options": [
+        "Menggabungkan beberapa penelitian berbeda menjadi satu artikel besar",
+        "Mempublikasikan penelitian hanya satu kali di jurnal bereputasi",
+        "Teknik mempublikasikan banyak artikel dengan subtopik sedikit berbeda, padahal data/hasilnya berasal dari penelitian yang sama",
+        "Menyalin seluruh teks karya orang lain tanpa mencantumkan sumber",
+        "Mengarang data penelitian yang tidak pernah dilakukan"
+      ],
+      "correct": 2,
+      "explanation": "Terkonfirmasi di Amygdala Q10, Hypo No. 21, dan Slide Etika & Plagiarisme (hal. 13): Publikasi salami memecah satu penelitian menjadi banyak artikel kecil untuk memperbanyak jumlah publikasi/sitasi."
+    },
+    {
+      "id": 42,
+      "topic": "Etika & Plagiarisme",
+      "source": "Amygdala 2022 & Hypo 2023",
+      "isNew": false,
+      "question": "Mengapa plagiarisme dalam penelitian dianggap sebagai pelanggaran etika yang serius?",
+      "options": [
+        "Karena membuat proses penelitian menjadi terlalu cepat",
+        "Karena akan merusak reputasi peneliti maupun institusi akibat tindakan mencuri hasil karya orang lain",
+        "Karena tidak akan merusak reputasi selama tidak ada yang melaporkan",
+        "Karena plagiarisme hanya berlaku untuk penulis buku fiksi",
+        "Karena mengurangi jumlah biaya publikasi jurnal"
+      ],
+      "correct": 1,
+      "explanation": "Terkonfirmasi di Amygdala Q25, Hypo No. 22, dan Slide Etika & Plagiarisme (hal. 14): Pelanggaran integritas menghancurkan reputasi peneliti dan institusi, berujung sanksi akademik hingga retraksi artikel."
+    },
+    {
+      "id": 43,
+      "topic": "Etika & Plagiarisme",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Apakah yang dimaksud dengan plagiarisme dalam konteks penelitian?",
+      "options": [
+        "Menggunakan kata atau ide dari sumber lain dengan menyebutkan sumbernya secara lengkap",
+        "Menulis artikel asli sendiri tanpa mengutip sumber lain",
+        "Menggunakan atau menyalin kata-kata, ide, data, atau teks dari sumber lain tanpa memberikan kredit/kutipan yang sesuai",
+        "Mengumpulkan data sekunder dari berbagai jurnal yang sah",
+        "Meminta rekan sejawat mengoreksi tata bahasa naskah"
+      ],
+      "correct": 2,
+      "explanation": "Terkonfirmasi di Amygdala Q33 & Slide Etika & Plagiarisme (hal. 10): Plagiarisme adalah mengambil kata, data, ide, atau gambar orang lain seolah milik sendiri tanpa pengakuan yang semestinya."
+    },
+    {
+      "id": 44,
+      "topic": "Etika & Plagiarisme",
+      "source": "Amygdala 2022 & Hypo 2023",
+      "isNew": false,
+      "question": "Manakah di bawah ini yang TIDAK termasuk ke dalam plagiarisme?",
+      "options": [
+        "Menyadari mengambil karya orang lain dan tidak mencantumkan kutipan",
+        "Tidak menyadari mengambil karya orang lain dan tidak mencantumkan kutipan",
+        "Menyadari mengambil karya orang lain dan mencantumkan sumber kutipan secara lengkap",
+        "Menerjemahkan karya tulis orang lain ke bahasa lain tanpa kutipan",
+        "Mengubah beberapa kata dari paragraf orang lain lalu menyajikannya tanpa sumber"
+      ],
+      "correct": 2,
+      "explanation": "Terkonfirmasi di Hypo No. 27 & Amygdala Q34: Merujuk atau mengutip karya orang lain dengan mencantumkan sumber kutipan secara lengkap dan benar bukanlah plagiarisme."
+    },
+    {
+      "id": 45,
+      "topic": "Etika & Plagiarisme",
+      "source": "Materi Baru 2026",
+      "isNew": true,
+      "question": "Seorang peneliti membuang data pasien yang 'tidak cocok' agar hasil uji statistik menjadi bermakna, sementara peneliti lain melaporkan 100 responden padahal kuesioner tidak pernah disebar. Secara berurutan, kedua pelanggaran berat ini disebut...",
+      "options": [
+        "Fabrikasi dan Falsifikasi",
+        "Falsifikasi dan Fabrikasi",
+        "Plagiarisme diri dan Mozaik",
+        "Gift author dan Ghost author",
+        "Falsifikasi dan Publikasi salami"
+      ],
+      "correct": 1,
+      "explanation": "Slide Etika & Plagiarisme (hal. 10): Membuang/mengubah data yang ada = Falsifikasi; mengarang data yang tidak pernah ada = Fabrikasi."
+    },
+    {
+      "id": 46,
+      "topic": "Etika & Plagiarisme",
+      "source": "Materi Baru 2026",
+      "isNew": true,
+      "question": "Mencantumkan nama seseorang sebagai penulis pada artikel tanpa adanya kontribusi substansial (sesuai 4 kriteria ICMJE) disebut..., sedangkan penggunaan AI generatif dalam naskah diperbolehkan sebatas untuk...",
+      "options": [
+        "Ghost author; menghasilkan data dan gambar penelitian",
+        "Gift author; memperbaiki tata bahasa/kerangka secara transparan (diungkapkan)",
+        "Gift author; dicantumkan sebagai co-author resmi",
+        "Salami slicing; membuat daftar pustaka otomatis tanpa cek sumber",
+        "Ghost author; menggantikan tugas analisis statistik peneliti"
+      ],
+      "correct": 1,
+      "explanation": "Slide Etika & Plagiarisme (hal. 14 & 16): Gift author = nama tanpa kontribusi; Ghost author = kontributor nyata dihilangkan. AI boleh untuk memperbaiki bahasa/curah gagasan asal diungkapkan."
+    },
+    {
+      "id": 47,
+      "topic": "Bahasa dalam Karya Ilmiah",
+      "source": "Amygdala 2022 & Hypo 2023",
+      "isNew": false,
+      "question": "Dalam penulisan karya ilmiah digunakan ragam bahasa ilmiah yang ide atau pesannya dapat diterima secara akal. Hal ini menunjukkan bahwa ragam bahasa ilmiah tersebut memiliki ciri...",
+      "options": [
+        "Logis",
+        "Baku",
+        "Tepat",
+        "Denotatif",
+        "Kuantitatif"
+      ],
+      "correct": 0,
+      "explanation": "Terkonfirmasi di Amygdala Q35, Hypo No. 19, dan Slide Penggunaan Bahasa (hal. 4): Logis berarti ide atau pesan dapat diterima akal; Baku sesuai EYD; Kuantitatif dapat diukur pasti."
+    },
+    {
+      "id": 48,
+      "topic": "Bahasa dalam Karya Ilmiah",
+      "source": "Amygdala 2022 & Hypo 2023",
+      "isNew": false,
+      "question": "Manakah yang merupakan gaya bahasa yang benar dalam penulisan laporan ilmiah?",
+      "options": [
+        "Menggunakan kalimat yang sangat kompleks dan panjang agar terlihat ilmiah",
+        "Menggunakan satu paragraf yang berisi beberapa pikiran utama sekaligus",
+        "Menggunakan tata bahasa yang sering dipakai sehari-hari secara lisan",
+        "Memberikan definisi terhadap terminologi ilmiah supaya pengertiannya tidak meragukan",
+        "Memulai setiap paragraf dengan kalimat tanya retoris"
+      ],
+      "correct": 3,
+      "explanation": "Terkonfirmasi di Amygdala Q26, Hypo No. 7 & 13, dan Slide Penggunaan Bahasa (hal. 9): 'Berikan definisi terhadap terminologi ilmiah supaya pengertiannya tidak meragukan.'"
+    },
+    {
+      "id": 49,
+      "topic": "Bahasa dalam Karya Ilmiah",
+      "source": "Amygdala 2022 & Hypo 2023",
+      "isNew": false,
+      "question": "Mengapa penulisan abstrak dalam laporan ilmiah sangat dibutuhkan?",
+      "options": [
+        "Untuk menggantikan seluruh bab hasil dan pembahasan",
+        "Untuk memperbanyak jumlah halaman naskah",
+        "Memudahkan pencarian dan pengindeksan cepat",
+        "Agar penulis tidak perlu mencantumkan daftar pustaka",
+        "Untuk menampilkan seluruh data mentah tabel penelitian"
+      ],
+      "correct": 2,
+      "explanation": "Terkonfirmasi di Amygdala Q5, Hypo No. 20, dan Slide Penggunaan Bahasa (hal. 13): Keunggulan abstrak antara lain memudahkan dan mempercepat pengindeksan serta menghemat waktu pembaca."
+    },
+    {
+      "id": 50,
+      "topic": "Bahasa dalam Karya Ilmiah",
+      "source": "Amygdala 2022 & Hypo 2023",
+      "isNew": false,
+      "question": "Perhatikan paragraf berikut: \"Hasil penelitian Dian (2018) pengaruh Teh Daun Kalakai (Stenochlaena palustri) terhadap kadar hemoglobin... Kelompok intervensi lebih tinggi dengan selisih kenaikan 2,11 gr/dL...\" Penulisan yang tidak sesuai kaidah EYD/ilmiah pada nama spesies dan satuan tersebut diperbaiki menjadi...",
+      "options": [
+        "Menulis Stenochlaena palustri dengan huruf kapital semua",
+        "Mencetak miring nama ilmiah Stenochlaena palustris dan menulis satuan gram baku g/dL",
+        "Mengubah seluruh angka desimal koma menjadi titik sesuai bahasa Inggris",
+        "Mencetak miring kata hemoglobin dan anemia",
+        "Menghapus tanda kurung pada nama spesies"
+      ],
+      "correct": 1,
+      "explanation": "Slide Penggunaan Bahasa (hal. 8): Nama ilmiah tingkat marga & jenis wajib dicetak miring (Stenochlaena palustris), dan satuan gram baku SI adalah g/dL bukan gr/dL. Ini menjelaskan mengapa opsi 'p value 0,034' disalahkan pada Amygdala Q20."
+    },
+    {
+      "id": 51,
+      "topic": "Bahasa dalam Karya Ilmiah",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Dalam paragraf ilmiah yang membahas hubungan kebiasaan minum teh, kepatuhan TTD, gangguan menstruasi, dan senyawa tanin terhadap kejadian anemia pada remaja, kalimat manakah yang TIDAK relevan dengan gagasan pokok paragraf?",
+      "options": [
+        "Hal ini dikarenakan adanya faktor lain yaitu kebiasaan minum teh dan konsumsi TTD yang tidak patuh.",
+        "Remaja memiliki kebiasaan hedonisme yaitu pandangan yang menganggap kesenangan materi sebagai tujuan utama hidup.",
+        "Kebiasaan minum teh dapat menyebabkan anemia karena kandungan fitrat dan tanin mengikat zat besi.",
+        "Penelitian Handayani (2023) menunjukkan konsumsi teh satu jam sesudah makan menurunkan penyerapan zat besi.",
+        "Hal ini membuat zat besi tidak dapat diserap oleh tubuh."
+      ],
+      "correct": 1,
+      "explanation": "Terkonfirmasi benar di Amygdala Q12: Kalimat tentang 'kebiasaan hedonisme' menyimpang dari gagasan pokok paragraf mengenai mekanisme anemia dan konsumsi teh."
+    },
+    {
+      "id": 63,
+      "topic": "Bahasa dalam Karya Ilmiah",
+      "source": "Materi Baru 2026",
+      "isNew": true,
+      "question": "Dalam ragam bahasa karya tulis ilmiah, kata yang digunakan harus dipilih sesuai dengan arti sesungguhnya dan tidak melibatkan perasaan karena sifat ilmu bersifat objektif. Ciri ragam bahasa ilmiah tersebut adalah...",
+      "options": [
+        "Baku",
+        "Logis",
+        "Kuantitatif",
+        "Tepat",
+        "Denotatif"
+      ],
+      "correct": 4,
+      "explanation": "Slide Penggunaan Bahasa dalam Karya Ilmiah (hal. 5): Denotatif berarti kata dipilih sesuai arti sesungguhnya dan tidak melibatkan perasaan karena sifat ilmu objektif. Tepat berarti tidak bermakna ganda."
+    },
+    {
+      "id": 52,
+      "topic": "Teknik Publikasi (dr. Iskandar)",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Apakah faktor utama yang harus dipertimbangkan saat memilih jurnal untuk publikasi ilmiah?",
+      "options": [
+        "Biaya publikasi yang paling murah",
+        "Kecepatan proses review tanpa peer-review",
+        "Kualitas dan reputasi jurnal (serta kesesuaian Aim & Scope)",
+        "Kemudahan penerimaan artikel tanpa revisi",
+        "Jumlah halaman minimal yang diminta"
+      ],
+      "correct": 2,
+      "explanation": "Terkonfirmasi benar di Amygdala Q3 & Slide dr. Iskandar (hal. 8 & 15): Kualitas, reputasi (Quartile/H-Index/IF), dan kesesuaian Aim & Scope adalah pertimbangan utama."
+    },
+    {
+      "id": 53,
+      "topic": "Teknik Publikasi (dr. Iskandar)",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Apakah yang dimaksud dengan jurnal predatory?",
+      "options": [
+        "Jurnal dengan kualitas rendah yang tidak melakukan proses peer-review yang dapat dipertanggungjawabkan",
+        "Jurnal bereputasi yang terindeks dalam Scopus Q1 dan Web of Science",
+        "Jurnal yang hanya menerima artikel dari satu negara tertentu",
+        "Jurnal yang fokus pada satu bidang kedokteran spesifik",
+        "Jurnal resmi perguruan tinggi yang gratis biaya publikasi"
+      ],
+      "correct": 0,
+      "explanation": "Terkonfirmasi di Amygdala Q8 & Slide dr. Iskandar (hal. 19 & 21): Jurnal predator tidak memiliki proses peninjauan ilmiah (peer-review) yang dapat dipertanggungjawabkan dan dapat dicek di Beall's List."
+    },
+    {
+      "id": 54,
+      "topic": "Teknik Publikasi (dr. Iskandar)",
+      "source": "Materi Baru 2026",
+      "isNew": true,
+      "question": "Bagaimana cara mengecek apakah sebuah jurnal termasuk 'Jurnal Discontinued' (sudah dihapus dari indeksasi Scopus)?",
+      "options": [
+        "Melihat warna sampul situs web jurnal tersebut",
+        "Mengirimkan cover letter terlebih dahulu ke editor jurnal",
+        "Mengecek melalui Scopus Source List (file Excel) atau submenu Sources di laman Scopus",
+        "Menanyakan langsung kepada reviewer setelah artikel terbit",
+        "Mencari apakah jurnal tersebut menggunakan format APA"
+      ],
+      "correct": 2,
+      "explanation": "Slide dr. Iskandar (hal. 22 & 25): Jurnal discontinued dicek lewat Scopus Source List yang diunduh dalam format Excel atau lewat submenu Sources di Scopus."
+    },
+    {
+      "id": 55,
+      "topic": "Teknik Publikasi (dr. Iskandar)",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Apakah yang dimaksud dengan Impact Factor (IF) pada jurnal ilmiah?",
+      "options": [
+        "Waktu rata-rata yang dibutuhkan untuk mempublikasikan artikel",
+        "Biaya APC yang harus dibayar oleh penulis",
+        "Rata-rata jumlah sitasi per artikel dalam jurnal tersebut",
+        "Jumlah total artikel yang diterbitkan setiap bulan",
+        "Persentase tingkat penerimaan artikel oleh editor"
+      ],
+      "correct": 2,
+      "explanation": "Slide dr. Iskandar (hal. 15) & validasi Amygdala Q30: Impact Factor adalah jumlah rata-rata tahunan dari kutipan/sitasi artikel terbaru yang dipublikasikan dalam jurnal tersebut."
+    },
+    {
+      "id": 56,
+      "topic": "Teknik Publikasi (dr. Iskandar)",
+      "source": "Amygdala 2022 & Hypo 2023",
+      "isNew": false,
+      "question": "Apakah fungsi utama Author Guideline, sekaligus menjadi langkah terakhir yang wajib dilakukan sebelum mengirimkan naskah ke jurnal?",
+      "options": [
+        "Menentukan topik riset dan mencari biaya sponsor",
+        "Menyamakan format dan penulisan artikel sesuai gaya selingkung jurnal yang dituju",
+        "Menentukan nama reviewer yang akan menilai naskah",
+        "Menghapus semua tabel dan gambar sebelum diunggah",
+        "Membayar biaya publikasi sebelum naskah diperiksa editor"
+      ],
+      "correct": 1,
+      "explanation": "Terkonfirmasi di Hypo No. 11, Amygdala Q29, dan Slide dr. Iskandar (hal. 29): Author Guideline berisi aturan isi, struktur, bahasa, etika, dan referensi (gaya selingkung) untuk menyamakan format naskah."
+    },
+    {
+      "id": 57,
+      "topic": "Teknik Publikasi (dr. Iskandar)",
+      "source": "Hypothalamus 2023",
+      "isNew": false,
+      "question": "Jurnal yang dikirim tanpa mengikuti guideline penulisan akan gugur pada tahap awal oleh editor, sementara fungsi utama Cover Letter adalah untuk...",
+      "options": [
+        "Gugur di tahap cetak; menggantikan peran abstrak",
+        "Gugur di tahap desk evaluation (desk rejection); meyakinkan editor bahwa naskah layak dipertimbangkan",
+        "Gugur di tahap indeksasi Scopus; menyajikan seluruh data mentah",
+        "Gugur di tahap layout; menyampaikan daftar pustaka",
+        "Gugur di tahap uji statistik; menjelaskan metode secara rinci"
+      ],
+      "correct": 1,
+      "explanation": "Terkonfirmasi di Hypo No. 8, 17, 24 & Slide dr. Iskandar (hal. 32): Naskah yang melanggar pedoman gugur di desk evaluation, dan Cover Letter berfungsi meyakinkan editor agar naskah lolos desk evaluation."
+    },
+    {
+      "id": 58,
+      "topic": "Teknik Publikasi (dr. Iskandar)",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Apakah tujuan utama dari proses peer-review dalam publikasi ilmiah?",
+      "options": [
+        "Menerima artikel sebanyak-banyaknya demi pemasukan jurnal",
+        "Menambah jumlah sitasi artikel secara otomatis",
+        "Mempersingkat waktu penerbitan menjadi satu hari",
+        "Menilai kualitas, validitas, dan keaslian penelitian",
+        "Mengubah judul artikel agar lebih sensasional"
+      ],
+      "correct": 3,
+      "explanation": "Terkonfirmasi benar di Amygdala Q11: Proses peer-review bertujuan menilai kualitas, validitas ilmiah, dan keaslian penelitian sebelum diterbitkan."
+    },
+    {
+      "id": 59,
+      "topic": "Teknik Publikasi (dr. Iskandar)",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Apakah yang harus diperhatikan dalam memilih kata-kata kunci (keywords) untuk pengindeksan naskah?",
+      "options": [
+        "Gunakan istilah-istilah daerah yang hanya dipahami lokal",
+        "Hindari kata-kata yang sudah termasuk dalam judul artikel",
+        "Gunakan kata-kata yang merupakan nama jurnal tujuan",
+        "Gunakan kata-kata yang mempunyai arti sangat luas dan kabur",
+        "Hindari seluruh istilah teknis medis atau bahasa Inggris"
+      ],
+      "correct": 1,
+      "explanation": "Validasi dari Amygdala Q2 ('nama jurnal' salah): Kata kunci sebaiknya tidak mengulang kata yang sudah ada pada judul karena kata di judul sudah otomatis terindeks, sehingga jangkauan pencarian lebih luas."
+    },
+    {
+      "id": 60,
+      "topic": "Teknik Publikasi (dr. Iskandar)",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Apakah yang harus diperhatikan pada persiapan tabel dan gambar yang akan dimasukkan ke dalam artikel ilmiah?",
+      "options": [
+        "Selalu menyajikan gambar dan tabel secara ganda untuk data yang sama",
+        "Hindari tabel yang terlalu panjang dan hindari menggambar garis vertikal pada tabel",
+        "Judul tabel selalu diletakkan di bawah tabel dan keterangan gambar di atas gambar",
+        "Menggunakan simbol sebanyak mungkin tanpa keterangan",
+        "Mendplikasi seluruh isi tabel secara persis ke dalam paragraf narasi"
+      ],
+      "correct": 1,
+      "explanation": "Terkonfirmasi benar di Amygdala Q4 & Slide dr. Iskandar (hal. 31): Hindari tabel terlalu panjang dan garis vertikal; judul tabel di atas dan keterangan gambar di bawah."
+    },
+    {
+      "id": 61,
+      "topic": "Teknik Publikasi (dr. Iskandar)",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Dalam penulisan naskah artikel mengikuti format 'IMRAD', bagian yang paling mudah disusun lebih dulu adalah..., sedangkan bagian yang membahas arti temuan-temuan penelitian adalah...",
+      "options": [
+        "Abstract (A) dan Results (R)",
+        "Introduction (I) dan Methods (M)",
+        "Methods (M) dan Discussion (D)",
+        "Results (R) dan Introduction (I)",
+        "Discussion (D) dan Abstract (A)"
+      ],
+      "correct": 2,
+      "explanation": "Validasi dari Amygdala Q19 ('A' salah) & Q23 ('R' salah): Bagian Methods (M) paling mudah disusun lebih dulu karena prosedurnya sudah dijalankan, sedangkan Discussion (D) membahas arti dan interpretasi temuan."
+    },
+    {
+      "id": 62,
+      "topic": "Teknik Publikasi (dr. Iskandar)",
+      "source": "Amygdala 2022",
+      "isNew": false,
+      "question": "Dalam mengatur naskah publikasi yang baik dan efektif, kapan sebaiknya membuat judul yang ringkas dan deskriptif?",
+      "options": [
+        "Setelah membuat pendahuluan yang menarik",
+        "Sebelum menentukan masalah penelitian",
+        "Hanya saat artikel sudah diterima oleh editor",
+        "Setelah membayar biaya publikasi",
+        "Sebelum membaca satu pun literatur"
+      ],
+      "correct": 0,
+      "explanation": "Terkonfirmasi benar di kuis Amygdala Q21: Kunci jawaban kuis e-learning memilih 'Setelah membuat pendahuluan yang menarik'."
+    }
+  ],
+  "quota": {
+    "Metode Pencarian Literatur": 7,
+    "Software Referensi (Mendeley)": 7,
+    "Literatur Review": 6,
+    "Systematic Review & Meta-Analisis": 6,
+    "Penelitian Kualitatif": 6,
+    "Etika & Plagiarisme": 6,
+    "Bahasa dalam Karya Ilmiah": 6,
+    "Teknik Publikasi (dr. Iskandar)": 6
+  }
+}

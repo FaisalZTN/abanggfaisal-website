@@ -793,6 +793,8 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
     shortcuts = ('<nav class="study-shortcuts" aria-label="Pintasan Ruang Belajar">'
                  '<div class="study-shortcuts-primary">'
                  + ''.join(link(path, label) for path, label in primary_shortcuts)
+                 + ('<a class="study-metpen-link" href="/ruang-belajar/latihan-uas-metodologi-penelitian-ii/">'
+                    'Latihan Soal UAS Metodologi Penelitian II</a>' if block_id == DEFAULT_BLOCK else '')
                  + '<a href="/ruang-belajar/skdi/">Database SKDI</a>'
                  + '</div><details class="study-shortcuts-more"><summary>Lainnya</summary><div>'
                  + ''.join(link(path, label) for path, label in secondary_shortcuts)
