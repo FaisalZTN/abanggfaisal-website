@@ -1785,6 +1785,7 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
   .metpen-navigation { grid-column: 2; grid-row: 1; position: sticky; top: 1rem; max-height: calc(100dvh - 2rem); overflow: auto; }
   .metpen-question-card { grid-column: 1; grid-row: 1; }
   .metpen-setup, .metpen-result-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .metpen .metpen-review-jump { display: none; }
 }
 @media (max-width: 599px) {
   .metpen { padding-top: .25rem; }
