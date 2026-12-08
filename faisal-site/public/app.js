@@ -142,21 +142,23 @@ function initializeStudyAgenda(agenda, schedule, signal) {
     nextClass.querySelector('[data-next-status]').textContent = status;
     const title = nextClass.querySelector('[data-next-title]');
     const details = nextClass.querySelector('[data-next-details]');
-    const people = nextClass.querySelector('[data-next-people]');
     const material = nextClass.querySelector('[data-next-material]');
-    title.hidden = details.hidden = people.hidden = !slot;
+    title.hidden = details.hidden = !slot;
     material.hidden = true;
     const confirmation = slot?.querySelector('[data-schedule-confirmation]');
     const confirmationHost = nextClass.querySelector('[data-next-confirmation]');
     confirmationHost?.replaceChildren(...(confirmation ? [confirmation.cloneNode(true)] : []));
     if (confirmationHost) confirmationHost.hidden = !confirmation;
     if (slot) {
-      const { day, start, hours, location: room, people: teachers, scheduleNote } = slot.dataset;
+      const { day, start, hours, location: room, people: teachers } = slot.dataset;
       const session = slot.querySelector('.study-slot-title a');
       title.textContent = session.textContent;
-      details.textContent = [day === today ? '' : dateLabel.format(new Date(day)),
-        start ? hours + ' WITA' : hours, room || 'Lokasi belum tercantum', scheduleNote].filter(Boolean).join(' · ');
-      people.textContent = teachers || 'Dosen belum tercantum';
+      const date = details.querySelector('[data-next-date]');
+      date.dateTime = day;
+      date.textContent = dateLabel.format(new Date(day));
+      details.querySelector('[data-next-hours]').textContent = start ? hours + ' WITA' : hours;
+      details.querySelector('[data-next-room]').textContent = room || 'Lokasi belum tercantum';
+      details.querySelector('[data-next-people]').textContent = teachers || 'Dosen belum tercantum';
       const url = new URL(session.getAttribute('href'), location.href);
       material.href = url.href;
       const otherPage = url.pathname !== location.pathname;
