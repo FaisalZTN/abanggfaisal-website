@@ -6,6 +6,10 @@
   const key = 'metpen-uas-ii-2026';
   const version = root.dataset.bank;
   const letters = 'ABCDE';
+  const packageLabels = {
+    blueprint: 'Simulasi Blueprint', new: 'Materi Baru 2026',
+    '2023': 'Hypothalamus 2023', '2022': 'Amygdala 2022', all: 'Semua Bank Soal',
+  };
   let bank, quota, state;
   let questionsById;
   let storageFailed = false;
@@ -29,6 +33,8 @@
   function packageQuestions(deck) {
     if (deck === 'all') return bank;
     if (deck === 'new') return bank.filter(q => q.isNew);
+    if (deck === '2023') return bank.filter(q => /2023|Hypo/.test(q.source));
+    if (deck === '2022') return bank.filter(q => /2022|Amygdala/.test(q.source));
     return Object.entries(quota).flatMap(([topic, count]) => {
       const pool = bank.filter(q => q.topic === topic);
       const recent = pool.filter(q => q.isNew).slice(0, count);
@@ -56,7 +62,7 @@
     }
     const attempt = saved?.state;
     if (saved?.version !== version || !attempt || !['practice', 'exam'].includes(attempt.mode)
-      || !['blueprint', 'new', 'all'].includes(attempt.deck) || !Array.isArray(attempt.ids)
+      || !Object.hasOwn(packageLabels, attempt.deck) || !Array.isArray(attempt.ids)
       || !attempt.ids.length || new Set(attempt.ids).size !== attempt.ids.length
       || !attempt.ids.every(id => questionsById.has(id))
       || !Number.isInteger(attempt.position) || attempt.position < 0 || attempt.position >= attempt.ids.length
@@ -283,10 +289,15 @@
       save();
       renderResults();
     });
-    const labels = { blueprint: 'Simulasi Blueprint', new: 'Materi Baru 2026', all: 'Semua Bank Soal' };
-    for (const [deck, label] of Object.entries(labels)) {
+    for (const deck of ['blueprint', 'new', '2023', '2022', 'all']) {
+      const label = packageLabels[deck];
       el('deck').append(new Option(label + ' · ' + packageQuestions(deck).length + ' soal', deck));
     }
+    el('quota').replaceChildren(...Object.entries(quota).map(([topic, count]) => {
+      const row = item('li', '');
+      row.append(item('span', topic), item('strong', count + ' soal'));
+      return row;
+    }));
     el('load').hidden = true;
     el('jump').open = wideQuiz.matches;
     wideQuiz.addEventListener('change', event => { el('jump').open = event.matches; });

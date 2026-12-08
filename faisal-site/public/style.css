@@ -1745,9 +1745,26 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
 .metpen summary { align-content: center; cursor: pointer; font-size: .85rem; font-weight: 650; }
 .metpen-numbers { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: .28rem; margin: .4rem 0 .6rem; }
 .metpen-numbers button { padding-inline: .1rem; font-variant-numeric: tabular-nums; background: var(--paper); }
-.metpen-numbers .is-answered { border-color: var(--accent); }
-.metpen-numbers .is-flagged { border-style: dashed; }
-.metpen button[aria-current="step"], .metpen button[aria-pressed="true"] { background: var(--paper); outline: 2px solid var(--accent); outline-offset: -2px; }
+.metpen-numbers .is-answered { color: #184b32; background: #d5eddb; border-color: #398054; }
+.metpen-numbers .is-flagged { color: #7b292c; background: #f8d9d8; border-color: #b94b4e; border-style: dashed; }
+.dark .metpen-numbers .is-answered { color: #c9f3d5; background: #244b36; border-color: #7bc08b; }
+.dark .metpen-numbers .is-flagged { color: #ffd8d7; background: #582a2c; border-color: #e28e8e; }
+.metpen button[aria-current="step"], .metpen button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -3px; }
+.metpen button[aria-current="step"]:focus-visible { outline-offset: 2px; }
+.metpen-info { margin-bottom: .75rem; padding: 0 .75rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.metpen-info-body { border-top: 1px solid var(--line); padding: .7rem 0; font-size: .9rem; }
+.metpen-info-body h2 { font-size: 1rem; margin: .4rem 0; }
+.metpen-info-body p { margin: .35rem 0 .9rem; }
+.metpen-info-body ul { padding-inline-start: 1.2rem; }
+.metpen-info-body .metpen-quota {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .35rem;
+  padding: 0;
+  list-style: none;
+}
+.metpen-quota li { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; padding: .35rem .5rem; background: var(--wash); }
+.metpen-quota strong { flex-shrink: 0; }
 .metpen-session-actions { justify-content: flex-end; margin-top: .45rem; }
 .metpen-session-actions button { background: var(--paper); }
 .metpen fieldset { padding: 0; margin: 0 0 .65rem; border: 0; min-width: 0; }
