@@ -1808,6 +1808,8 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
   .metpen { padding-top: .25rem; }
   .metpen-layout { gap: .6rem; }
   .metpen-navigation { padding-block: .45rem; }
+  .metpen-question-actions .metpen-step { min-inline-size: 44px; justify-content: center; }
+  .metpen-step > span { display: none; }
   .metpen-session-actions { gap: .25rem; }
   .metpen-session-actions button { padding-inline: .45rem; }
 }
