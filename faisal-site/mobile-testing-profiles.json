@@ -1,0 +1,19 @@
+{
+  "public": {
+    "homepage": "/",
+    "journal": "/journal/",
+    "shop": "/shop/",
+    "about": "/about/"
+  },
+  "workroom": {
+    "ringkasan": "/workroom/?view=overview",
+    "hari-ini": "/workroom/today/",
+    "catatan": "/workroom/notes/",
+    "tugas": "/workroom/tasks/",
+    "review": "/workroom/review/",
+    "goals": "/workroom/goals/",
+    "kalender": "/workroom/?view=overview&calendar=full#agenda",
+    "pengaturan": "/workroom/settings/",
+    "pintasan-drive": "/workroom/drive/"
+  }
+}
