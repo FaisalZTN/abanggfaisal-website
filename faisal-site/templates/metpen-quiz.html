@@ -87,13 +87,17 @@
       <h2 id="metpen-score" tabindex="-1"></h2><p id="metpen-summary"></p><p id="metpen-expired" hidden>Waktu habis. Jawabanmu sudah dinilai.</p>
       <h3>Hasil per topik</h3><ul id="metpen-topics"></ul>
       <div class="metpen-actions">
+        <a class="btn" href="#metpen-review-title">Lihat pembahasan</a>
         <button id="metpen-retry" class="btn" type="button">Ulangi soal salah dan kosong</button>
         <button id="metpen-new" type="button">Latihan baru</button>
       </div>
     </div>
-    <section class="metpen-review-panel" aria-label="Pembahasan jawaban">
-      <label class="metpen-filter" for="metpen-filter">Pembahasan</label>
-      <select id="metpen-filter"><option value="wrong">Salah dan kosong</option><option value="all">Semua soal</option></select>
+    <section class="metpen-review-panel" aria-labelledby="metpen-review-title">
+      <h3 id="metpen-review-title" tabindex="-1">Pembahasan per soal</h3>
+      <div id="metpen-filter" class="metpen-filter" role="group" aria-label="Tampilkan pembahasan">
+        <button type="button" data-review-filter="wrong" aria-pressed="true">Salah dan kosong</button>
+        <button type="button" data-review-filter="all" aria-pressed="false">Semua soal</button>
+      </div>
       <div id="metpen-review"></div>
     </section>
   </section>

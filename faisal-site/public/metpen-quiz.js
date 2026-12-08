@@ -209,6 +209,7 @@
   }
 
   function move(index) {
+    if (!updateTimer()) return;
     state.position = index;
     if (!wideQuiz.matches) el('jump').open = false;
     save();
@@ -216,8 +217,11 @@
     focus('question');
   }
 
-  function review() {
-    const wrongOnly = el('filter').value === 'wrong';
+  function review(filter) {
+    for (const button of el('filter').querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button.dataset.reviewFilter === filter));
+    }
+    const wrongOnly = filter === 'wrong';
     const breakdown = state.ids.flatMap((id, index) => {
       const q = questionsById.get(id);
       const answer = state.answers[index];
@@ -258,8 +262,7 @@
     el('summary').textContent = `${correct} benar · ${answered() - correct} salah · ${total - answered()} kosong`;
     el('topics').replaceChildren(...[...topics].map(([topic, x]) => item('li', `${topic} · ${x.right}/${x.total} benar`)));
     el('retry').hidden = correct === total;
-    el('filter').value = correct === total ? 'all' : 'wrong';
-    review();
+    review(correct === total ? 'all' : 'wrong');
     focus('score');
   }
 
@@ -297,7 +300,10 @@
     el('setup-open').addEventListener('click', showSetup);
     el('new').addEventListener('click', showSetup);
     el('retry').addEventListener('click', () => start(wrongQuestions(), state.deck, state.mode));
-    el('filter').addEventListener('change', review);
+    el('filter').addEventListener('click', event => {
+      const button = event.target.closest('button[data-review-filter]');
+      if (button) review(button.dataset.reviewFilter);
+    });
     el('numbers').addEventListener('click', event => {
       const button = event.target.closest('button[data-index]');
       if (button) move(Number(button.dataset.index));
@@ -305,6 +311,7 @@
     el('prev').addEventListener('click', () => move(state.position - 1));
     el('next').addEventListener('click', () => move(state.position + 1));
     el('flag').addEventListener('click', () => {
+      if (!updateTimer()) return;
       state.flags[state.position] = !state.flags[state.position];
       save();
       renderQuestion();
@@ -341,6 +348,9 @@
     el('load').hidden = true;
     el('jump').open = wideQuiz.matches;
     wideQuiz.addEventListener('change', event => { el('jump').open = event.matches; });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !el('quiz').hidden) updateTimer();
+    });
     state = restore();
     if (state) save();
     showSetup({ focusDeck: false });
