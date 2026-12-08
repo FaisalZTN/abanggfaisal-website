@@ -3,6 +3,7 @@ from urllib.parse import urlparse
 from build_deps import ensure
 ensure()
 from study import build_study
+from social import social_card
 from images import optimize, tag, ASSETS
 from editorial import normalize, media, render_article, available, label, https_url
 P=pathlib.Path(__file__).parent
@@ -153,13 +154,36 @@ def grid(items,kind,heading=3,first_cover_eager=False):return '<div class="grid"
 def head(eyebrow,title,desc,extra_class=""):
     classes = "page-hero" + (" " + extra_class if extra_class else "")
     return f'<section class="{classes}"><div class="eyebrow">{eyebrow}</div><h1>{title}</h1><p class="intro">{desc}</p></section>'
+section_covers = {
+    'home': ('Home', 'Belajar, mencatat, berbagi', '#202e29', '#c4dbbd'),
+    'study': ('Ruang Belajar', 'Materi kuliah dan latihan soal', '#142f30', '#a8ddd4'),
+    'shop': ('Shop', 'Karya dan produk digital', '#38271f', '#ebcaab'),
+    'journal': ('Journal', 'Catatan dan tulisan reflektif', '#302538', '#dfc9ea'),
+    'about': ('Tentang Faisal', 'Pendidikan, pengalaman, dan proyek', '#222d40', '#c0d3f4'),
+}
+section_cover_urls = {
+    section: asset(f'social-{section}.jpg', social_card(*design))
+    for section, design in section_covers.items()
+}
+
+
+def write_quiz(path, title, desc, body, cover=None):
+    """Render an exam page with a title-specific share image unless one is supplied."""
+    if cover is None:
+        slug = path.rstrip('/').rsplit('/', 1)[-1]
+        cover = asset(f'social-quiz-{slug}.jpg', social_card(
+            title, 'Latihan soal & simulasi CBT', '#132b25', '#d5ecd6',
+        ))
+    write(path, title, desc, body, 'study', item={'cover': cover})
+
+
 def write(path,title,desc,body,section='home',item=None):
     item=item or {}
     brand = 'abanggfaisal'
     title=item.get('seo_title') or title
     desc=item.get('seo_description') or desc
     extra=''
-    image = item.get('cover') or item.get('thumbnail') or social_cover_url
+    image = item.get('cover') or item.get('thumbnail') or section_cover_urls.get(section, social_cover_url)
     extra = f'<meta property="og:image" content="https://abanggfaisal.my.id{e(image)}">'
     if section=='journal' and item:
         extra+='<meta property="article:published_time" content="'+e(item['iso_date'])+'">'
@@ -487,8 +511,9 @@ metpen_script = asset('metpen-quiz.js')
 metpen_page = (P / 'templates/metpen-quiz.html').read_text(encoding='utf-8').format(
     bank_url=metpen_bank, script_url=metpen_script,
 )
-write('/ruang-belajar/latihan-uas-metodologi-penelitian-ii/',
-      'Latihan Soal UAS Metodologi Penelitian II', 'Latihan dan simulasi CBT Blueprint 2026.', metpen_page, 'study')
+write_quiz('/ruang-belajar/latihan-uas-metodologi-penelitian-ii/',
+      'Latihan Soal UAS Metodologi Penelitian II', 'Latihan dan simulasi CBT Blueprint 2026.', metpen_page,
+      cover=asset('metpen-social.jpg'))
 
 write('/404.html','Halaman tidak ditemukan','Halaman tidak tersedia.',head('404','A little off the page.','Halaman yang Anda cari tidak tersedia.')+'<a class="btn" href="/">Kembali ke Home</a>')
 (D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>https://abanggfaisal.my.id'+x+'</loc></url>' for x in paths)+'</urlset>')
