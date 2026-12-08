@@ -6,3 +6,5 @@ faisal-site/.openai/
 **/.build-deps/
 
 faisal-site/node_modules/
+
+/qa/
