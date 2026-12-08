@@ -273,7 +273,10 @@ async function checkDashboardOverview(page, width) {
   assert.match(await today.textContent(), /Belum ada jadwal berikutnya/);
 
   const shortcuts = page.getByRole('navigation', { name: 'Pintasan Ruang Belajar' });
-  assert.equal(await shortcuts.getByRole('link').count(), 5);
+  assert.equal(
+    await shortcuts.getByRole('link', { name: 'Latihan Soal UAS Metodologi Penelitian II' }).getAttribute('href'),
+    '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/',
+  );
   assert.equal(await shortcuts.getByRole('link', { name: 'Database SKDI' }).getAttribute('href'), '/ruang-belajar/skdi/');
   await shortcuts.getByText('Lainnya', { exact: true }).press('Enter');
   assert.ok(await shortcuts.getByRole('link', { name: 'Direktori dosen' }).isVisible());
