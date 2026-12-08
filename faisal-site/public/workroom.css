@@ -563,14 +563,23 @@ main:has(.notes-desk) { padding-top:1.5rem; }
 }
 
 @media (max-width: 600px) {
+  html:has(> .workroom-layout) {
+    --workroom-dock-bottom: max(.65rem, env(safe-area-inset-bottom));
+    --workroom-dock-space: calc(4rem + var(--workroom-dock-bottom));
+    scroll-padding-block-end: var(--workroom-dock-space);
+  }
   .workroom-layout {
     padding-inline-start: 0;
-    --workroom-dock-bottom: max(.65rem, env(safe-area-inset-bottom));
-    padding-block-end: calc(4rem + var(--workroom-dock-bottom));
+    padding-block-end: var(--workroom-dock-space);
   }
   .workroom-layout > :is(header, main, footer) { width: calc(100% - 1.5rem); }
   .workroom-layout > main { padding-block: .85rem 1.5rem; }
   .workroom-header { gap: .125rem .75rem; min-height: auto; }
+  .workroom-header .workroom-wordmark, .workspace-tools a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
   .workroom-header nav { gap: .15rem .75rem; font-size: .8rem; }
   .workroom-header nav a { display: grid; align-items: center; min-height: 44px; padding-block: 0; }
 
@@ -2021,15 +2030,16 @@ img[data-image-selected] { opacity: 0; }
   min-block-size: 44px;
 }
 
-.calendar-week, [data-toggle-month], .overview-mobile-tasks, .overview-mobile-tasks[hidden] { display: none; }
+.calendar-week, .calendar-month-switch, .overview-mobile-tasks { display: none; }
 @media (max-width: 959px) {
   .calendar-switchable:not(.calendar-show-month) #overview-month { display: none; }
-  .calendar-switchable .calendar-week:not([hidden]) {
+  .calendar-switchable .calendar-week {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 0;
   }
-  .calendar-switchable [data-toggle-month]:not([hidden]) {
+  .calendar-switchable .calendar-month-switch { display: block; margin: 0; padding: 0; }
+  .calendar-month-switch button {
     display: inline-flex;
     align-items: center;
     background: transparent;
@@ -2037,7 +2047,7 @@ img[data-image-selected] { opacity: 0; }
     padding-inline: .5rem;
     font-size: .85rem;
   }
-  .calendar-switchable .overview-mobile-tasks:not([hidden]) {
+  .calendar-switchable .overview-mobile-tasks {
     display: flex;
     justify-content: space-between;
     padding-inline: .75rem;
@@ -2058,7 +2068,7 @@ img[data-image-selected] { opacity: 0; }
   .calendar-week .marked strong { text-decoration: underline; text-underline-offset: .2em; }
   .calendar-week a.selected { color: var(--paper); background: var(--ink); }
   .overview-calendar.collection { padding-inline: clamp(.4rem, 2vw, .85rem); }
-  .overview-calendar:has(.calendar-week:not([hidden])) .overview-card-heading { padding-inline: .35rem; }
+  .calendar-switchable .overview-card-heading { padding-inline: .35rem; }
   .calendar-switchable .overview-calendar .agenda:has(#calendar-google:empty):not(:has(p)) { display: none; }
   .calendar-switchable .overview-mobile-tasks .ui-icon { color: var(--accent); }
 }

@@ -601,7 +601,20 @@ function workroomCalendar(day, tasks, today, google, fullCalendar) {
     const value = day.slice(0, 8) + String(i + 1).padStart(2, '0');
     return `<a data-calendar-date="${value}" href="${href(value)}" class="${value === day ? 'selected ' : ''}${dated.has(value) || google.has(value) ? 'marked' : ''}" aria-label="${value}${dated.has(value) ? ', ada tugas' : ''}${google.has(value) ? ', ada acara Google Calendar' : ''}"${value === today ? ' aria-current="date"' : ''}>${i + 1}</a>`;
   });
-  return `<div class="calendar-week" hidden role="group" aria-label="Kalender mingguan"></div>
+  const weekStart = new Date(date);
+  weekStart.setUTCDate(date.getUTCDate() - date.getUTCDay());
+  const weekday = new Intl.DateTimeFormat('id-ID', { weekday: 'short', timeZone: 'UTC' });
+  const dayLabel = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeZone: 'UTC' });
+  const week = fullCalendar ? '' : Array.from({length: 7}, (_, i) => {
+    const weekdayDate = new Date(weekStart);
+    weekdayDate.setUTCDate(weekStart.getUTCDate() + i);
+    const value = iso(weekdayDate);
+    const selected = value === day;
+    const hasTask = dated.has(value);
+    const label = dayLabel.format(weekdayDate) + (selected ? ', dipilih' : '') + (hasTask ? ', ada tugas' : '');
+    return `<a data-calendar-date="${value}" href="${href(value)}" class="${selected ? 'selected ' : ''}${hasTask ? 'marked' : ''}" aria-label="${label}"${value === today ? ' aria-current="date"' : ''}><small>${weekday.format(weekdayDate)}</small><strong>${weekdayDate.getUTCDate()}</strong></a>`;
+  }).join('');
+  return `${fullCalendar ? '' : `<div class="calendar-week" role="group" aria-label="Kalender mingguan">${week}</div>`}
   <section class="calendar" id="overview-month" aria-label="Kalender bulanan"><div class="calendar-heading">
     ${monthLink(-1, 'Bulan sebelumnya', workroomIcon('arrow-left'))}
     <h2>${date.toLocaleDateString('id-ID', {month:'long', year:'numeric', timeZone:'UTC'})}</h2>
@@ -1916,6 +1929,7 @@ async function renderWorkroom(db, page, url, env, renderPage, driveShortcuts = [
     .sort((a, b) => a.due.localeCompare(b.due));
   const isDue = entry => day === today ? entry.due <= today : entry.due === day;
   const due = tasks.filter(entry => isDue(entry) && (day !== today || entry.status !== 'done' || entry.due === today || entry.completed_today));
+  const openDue = due.filter(entry => entry.status !== 'done').length;
   const dueIds = new Set(due.map(task => task.id));
   const taskContext = { return_to: 'home', day, calendar: fullCalendar ? 'full' : '' };
   const now = new Date();
@@ -1943,10 +1957,13 @@ async function renderWorkroom(db, page, url, env, renderPage, driveShortcuts = [
         <h2 id="overview-greeting-title" data-workroom-greeting data-morning="${greetings.morning}" data-afternoon="${greetings.afternoon}" data-night="${greetings.night}">${greetings[period]}</h2>
       </section>
       <script type="application/workroom-module" data-src="/workroom-greeting.js"></script>
-      <div class="overview calendar-agenda" id="agenda" data-day="${day}" data-today="${today}" data-google="${showGoogle}"${fullCalendar ? ' data-calendar-full' : ''}>
+      <div class="overview calendar-agenda${fullCalendar ? '' : ' calendar-switchable'}" id="agenda" data-day="${day}" data-today="${today}" data-google="${showGoogle}"${fullCalendar ? ' data-calendar-full' : ''}>
         <section class="collection overview-calendar" aria-labelledby="overview-calendar-title">
           <div class="overview-card-heading"><h2 id="overview-calendar-title">Kalender</h2>
-            <button type="button" data-toggle-month aria-expanded="false" aria-controls="overview-month" hidden>Lihat bulan</button></div>
+            ${fullCalendar ? '' : `<form class="calendar-month-switch" method="get" action="${WORKROOM}#agenda">
+              <input type="hidden" name="day" value="${day}"><input type="hidden" name="calendar" value="full">
+              <button type="submit" data-toggle-month aria-expanded="false" aria-controls="overview-month">Lihat bulan</button>
+            </form>`}</div>
           ${workroomCalendar(day, tasks.filter(task => task.status !== 'done'), today, google.entries, fullCalendar)}
           <template id="calendar-tasks">${tasks.filter(entry => !dueIds.has(entry.id)).map(entry => workroomDueTask(entry, today, taskContext)).join('')}</template>
           <script type="application/workroom-module" data-src="/workroom-calendar.js"></script>
@@ -1957,7 +1974,7 @@ async function renderWorkroom(db, page, url, env, renderPage, driveShortcuts = [
             ${showGoogle && !fullCalendar ? `<noscript><p><a href="${WORKROOM}?day=${day}&amp;calendar=full#agenda">Muat Google Calendar</a></p></noscript>` : ''}
           </section>
         </section>
-        <a class="overview-text-action overview-mobile-tasks" href="#overview-tasks" hidden><span data-mobile-due-count></span> ${workroomIcon('chevron-right')}</a>
+        ${fullCalendar ? '' : `<a class="overview-text-action overview-mobile-tasks" href="#overview-tasks"><span data-mobile-due-count>${openDue ? openDue + ' tugas terbuka' : 'Tidak ada tugas terbuka'}</span> ${workroomIcon('chevron-right')}</a>`}
         <div class="overview-agenda-list">
           ${studySchedule}
           <section class="collection overview-exams" id="ujian-terdekat" aria-labelledby="workroom-exams-title"

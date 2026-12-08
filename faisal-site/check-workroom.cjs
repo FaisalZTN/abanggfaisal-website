@@ -566,6 +566,59 @@ module.exports = async function checkWorkroom(browser, origin) {
       await page.locator(`main[data-workroom-panel="${panel}"]`).waitFor();
       assert.equal(await page.evaluate(() => window.testDocument), true);
     }
+    async function initialCalendar(day, full = false) {
+      const params = new URLSearchParams({ view: 'overview', day });
+      if (full) params.set('calendar', 'full');
+      const response = await worker.fetch(new Request(origin + '/workroom/?' + params, { headers: attachmentHeaders }), env);
+      assert.equal(response.status, 200);
+      return page.evaluate(html => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const dates = [...doc.querySelectorAll('.calendar-week [data-calendar-date]')];
+        return {
+          week: dates.map(link => link.dataset.calendarDate),
+          marked: dates.filter(link => link.classList.contains('marked')).map(link => link.dataset.calendarDate),
+          selected: dates.find(link => link.classList.contains('selected'))?.dataset.calendarDate,
+          current: dates.find(link => link.getAttribute('aria-current') === 'date')?.dataset.calendarDate,
+          count: doc.querySelector('[data-mobile-due-count]')?.textContent,
+          fallbackDay: doc.querySelector('.calendar-month-switch [name="day"]')?.value,
+          full: doc.querySelector('#agenda').hasAttribute('data-calendar-full'),
+        };
+      }, await response.text());
+    }
+
+    db.exec('SAVEPOINT initial_calendar_fixture');
+    try {
+      db.exec("DELETE FROM workroom_entries WHERE kind = 'task'");
+      const empty = await initialCalendar(today);
+      assert.equal(empty.week.length, 7);
+      assert.equal(empty.current, today);
+      assert.equal(empty.selected, today);
+      assert.equal(empty.count, 'Tidak ada tugas terbuka');
+      assert.deepEqual(empty.marked, []);
+      const insert = db.prepare("INSERT INTO workroom_entries (kind, title, body, status, due, priority) VALUES ('task', ?, '', ?, ?, 'normal')");
+      const yesterday = new Date(Date.parse(today + 'T12:00:00Z') - 86400000).toISOString().slice(0, 10);
+      insert.run('Tugas selesai dummy', 'done', today);
+      assert.equal((await initialCalendar(today)).count, 'Tidak ada tugas terbuka');
+      insert.run('Tugas lewat tenggat dummy', 'doing', yesterday);
+      insert.run('Tugas hari ini dummy', 'doing', today);
+      insert.run('Tugas besok dummy', 'doing', tomorrow);
+      assert.equal((await initialCalendar(today)).count, '2 tugas terbuka');
+      const next = await initialCalendar(tomorrow);
+      assert.equal(next.selected, tomorrow);
+      assert.equal(next.count, '1 tugas terbuka');
+      assert.ok(next.marked.includes(tomorrow));
+      assert.equal(next.fallbackDay, tomorrow);
+      const yearBoundary = await initialCalendar('2026-01-01');
+      assert.deepEqual(yearBoundary.week, ['2025-12-28', '2025-12-29', '2025-12-30', '2025-12-31',
+        '2026-01-01', '2026-01-02', '2026-01-03']);
+      const full = await initialCalendar(tomorrow, true);
+      assert.equal(full.full, true);
+      assert.equal(full.week.length, 0);
+    } finally {
+      db.exec('ROLLBACK TO initial_calendar_fixture; RELEASE initial_calendar_fixture');
+    }
+    console.log('PASS server-rendered Workroom calendar and task count with empty and seeded fixtures');
+
     await page.setViewportSize({ width: 360, height: 800 });
     db.prepare("INSERT INTO workroom_entries (kind, title, body, status, due, priority) VALUES ('task', 'Tugas Ringkasan', '', 'doing', ?, 'high')").run(today);
     db.prepare("INSERT INTO workroom_entries (kind, title, body, status, due, priority, note_updated) VALUES ('note', 'Catatan disunting terakhir', '', 'active', '', 'normal', ?)").run(Date.now() + 1000);

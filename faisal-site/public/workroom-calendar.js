@@ -8,9 +8,8 @@ export function mount(panel, signal) {
   const week = root.querySelector('.calendar-week');
   const toggleMonth = root.querySelector('[data-toggle-month]');
   const mobileTasks = root.querySelector('.overview-mobile-tasks');
-  root.classList.add('calendar-switchable');
-  week.hidden = toggleMonth.hidden = mobileTasks.hidden = false;
-  toggleMonth.addEventListener('click', () => {
+  toggleMonth.form.addEventListener('submit', event => {
+    event.preventDefault();
     const expanded = root.classList.toggle('calendar-show-month');
     toggleMonth.setAttribute('aria-expanded', String(expanded));
     toggleMonth.textContent = expanded ? 'Lihat minggu' : 'Lihat bulan';

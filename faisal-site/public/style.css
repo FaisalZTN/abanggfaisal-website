@@ -640,6 +640,12 @@ body:has(:is(.study-block--ksi, .study-block--neuropsikiatri, .study-block--kms)
 @media (max-width: 740px) {
   .header-inner { flex-wrap: wrap; gap: .5rem; padding-block: .75rem; min-height: 78px; }
   .header-inner .brand { margin-right: auto; }
+  .header-inner .brand, .site-footer-brand .brand {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+  .toolbar select { min-block-size: 44px; }
   #menu { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; padding-inline: .75rem; font-size: .85rem; }
   #nav { display: none; order: 4; width: 100%; margin: 0; padding: .35rem; border-radius: 1.15rem; }
   #nav.open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
