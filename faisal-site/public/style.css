@@ -77,6 +77,21 @@ main{min-height:60vh;min-height:60dvh}h1,h2,h3,p,a{overflow-wrap:anywhere}.hero{
 .study-next h3 { margin: .25rem 0; font-size: clamp(1.15rem, 3vw, 1.5rem); }
 .study-next p { margin: 0; font-size: .9rem; line-height: 1.45; }
 .study-next [data-next-status] { margin-top: .25rem; font-weight: 650; }
+.study-next-body { flex: 1 1 100%; min-width: 0; }
+.study-next-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .65rem 1.25rem;
+  border-top: 1px solid var(--line);
+  margin: .6rem 0 0;
+  padding-top: .7rem;
+  font-size: .9rem;
+}
+.study-next-facts[hidden] { display: none; }
+.study-next-facts dt { color: var(--muted); font-size: .78rem; }
+.study-next-facts dd { margin: .15rem 0 0; color: var(--ink); overflow-wrap: anywhere; }
+.study-next-facts time, .study-next-facts strong { display: block; }
+
 .study-confirmation {
   display: inline-block;
   margin: .2rem .3rem .2rem 0;

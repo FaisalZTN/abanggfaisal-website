@@ -776,13 +776,16 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
     )
     upcoming = """
     <section class="study-next" id="ringkasan-jadwal" data-study-next aria-labelledby="study-next-heading">
-      <div>
+      <div class="study-next-body">
         <h2 id="study-next-heading">Ringkasan Jadwal</h2>
         <p data-next-status></p>
         <h3 data-next-title hidden></h3>
         <div data-next-confirmation hidden></div>
-        <p data-next-details hidden></p>
-        <p data-next-people hidden></p>
+        <dl class="study-next-facts" data-next-details hidden>
+          <div><dt>Waktu</dt><dd><time data-next-date></time><strong data-next-hours></strong></dd></div>
+          <div><dt>Lokasi</dt><dd data-next-room></dd></div>
+          <div><dt>Pengajar</dt><dd data-next-people></dd></div>
+        </dl>
       </div>
       <div class="study-next-actions">
         <a class="btn" data-next-material hidden>Buka materi</a>
