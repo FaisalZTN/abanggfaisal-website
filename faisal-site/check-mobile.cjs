@@ -339,12 +339,14 @@ async function checkHeader(page, width) {
     assert.ok(offset <= 0.25, 'The theme icon is off-center by ' + offset + ' px');
   }
   await checkThemeCenter();
-  const light = await home.evaluate(element => getComputedStyle(element).backgroundColor);
+  const highlight = isMobile ? home : header.locator('.site-nav-capsule');
+  const getBackground = locator => locator.evaluate(element => getComputedStyle(element).backgroundColor);
+  const light = await getBackground(page.locator('#main'));
+  assert.notEqual(await getBackground(highlight), 'rgba(0, 0, 0, 0)');
   await theme.click();
   await checkThemeCenter();
-  const dark = await home.evaluate(element => getComputedStyle(element).backgroundColor);
-  assert.notEqual(light, 'rgba(0, 0, 0, 0)');
-  assert.notEqual(dark, light);
+  assert.notEqual(await getBackground(page.locator('#main')), light);
+  assert.notEqual(await getBackground(highlight), 'rgba(0, 0, 0, 0)');
   await header.getByRole('link', { name: 'About', exact: true }).click();
   await page.waitForURL(base + '/about/');
   if (isMobile) await menu.click();
@@ -364,12 +366,11 @@ async function checkHeader(page, width) {
   assert.ok(await bar.locator('.brand').evaluate(element => element === document.activeElement));
   await backToTop.waitFor({ state: 'hidden' });
 
-  const footer = await page.locator('.site-footer').evaluate(element => {
-    const { borderRadius, backdropFilter } = getComputedStyle(element);
-    return { borderRadius, backdropFilter };
-  });
-  assert.equal(footer.borderRadius, '24px');
-  assert.match(footer.backdropFilter, /blur/);
+  const footer = page.locator('.site-footer');
+  const footerBounds = await footer.boundingBox();
+  assert.equal(footerBounds.x, 0);
+  assert.equal(footerBounds.width, width);
+  assert.ok(await footer.getByRole('link', { name: /Instagram/ }).isVisible());
 
   await page.goto(base + '/ruang-belajar/#jadwal-kuliah');
   await page.waitForFunction(() => window.scrollY > 0);
@@ -422,6 +423,46 @@ async function checkPageTransition(browser) {
     assert.match(await page.locator('#study-search-results').textContent(), /Agung Biworo/i);
     assert.ok(await page.evaluate(() => window.originalHeader === document.querySelector('header')));
     console.log('PASS mobile navigation: document retained, overlap, history, and study search');
+  } finally {
+    await page.close();
+  }
+}
+
+async function checkDesktopNavCapsule(browser) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
+  try {
+    await page.goto(base);
+    const nav = page.locator('#nav');
+    const capsule = nav.locator('.site-nav-capsule');
+    const before = await capsule.boundingBox();
+    await page.evaluate(() => {
+      const start = document.startViewTransition.bind(document);
+      document.startViewTransition = update => {
+        const transition = start(update);
+        transition.ready.then(() => {
+          document.documentElement.dataset.capsuleAnimated = String(document.getAnimations().some(
+            animation => animation.effect?.pseudoElement === '::view-transition-group(active-destination)'
+          ));
+        });
+        return transition;
+      };
+    });
+    await nav.getByRole('link', { name: 'Ruang Belajar', exact: true }).click();
+    await page.waitForURL('**/ruang-belajar/');
+    await page.waitForFunction(() => document.documentElement.dataset.capsuleAnimated === 'true');
+    const after = await capsule.boundingBox();
+    const current = await nav.locator('a[aria-current="page"]').boundingBox();
+    assert.ok(after.x > before.x);
+    assert.ok(after.width > before.width);
+    assert.ok(Math.abs(after.x - current.x) < 1 && Math.abs(after.width - current.width) < 1);
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.evaluate(() => delete document.documentElement.dataset.capsuleAnimated);
+    await page.goBack();
+    await page.waitForURL(base + '/');
+    await nav.locator('a[href="/"][aria-current="page"]').waitFor();
+    assert.equal(await page.locator('html').getAttribute('data-capsule-animated'), null);
+    console.log('PASS desktop navigation capsule: travels and resizes, reduced motion preserves the active route');
   } finally {
     await page.close();
   }
@@ -834,6 +875,7 @@ async function main() {
   const browser = await chromium.launch(chromiumPath ? { executablePath: chromiumPath } : { channel: 'chrome' });
   try {
     await checkPageTransition(browser);
+    await checkDesktopNavCapsule(browser);
     await checkResponsivePages(browser);
     await checkAuditRepairs(browser);
     await checkVoucherCopy(browser);

@@ -13,10 +13,30 @@ theme.addEventListener('click', () => {
 });
 const menu = document.querySelector('#menu');
 const nav = document.querySelector('#nav');
+const capsule = nav.querySelector('.site-nav-capsule');
+
+function positionNavCapsule() {
+  const active = nav.querySelector('[aria-current="page"]');
+  const visible = active?.getClientRects().length && capsule.getClientRects().length;
+  nav.toggleAttribute('data-capsule-positioned', Boolean(visible));
+  if (!visible) return;
+  const rail = nav.getBoundingClientRect();
+  const target = active.getBoundingClientRect();
+  capsule.style.insetInlineStart = `${target.left - rail.left - nav.clientLeft}px`;
+  capsule.style.insetBlockStart = `${target.top - rail.top - nav.clientTop}px`;
+  capsule.style.inlineSize = `${target.width}px`;
+  capsule.style.blockSize = `${target.height}px`;
+}
+
+positionNavCapsule();
+const navResize = new ResizeObserver(positionNavCapsule);
+navResize.observe(nav);
+for (const link of nav.querySelectorAll('a')) navResize.observe(link);
 
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   nav.classList.toggle('open', open);
+  positionNavCapsule();
 }
 
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
@@ -659,16 +679,17 @@ function initializePage(signal) {
   const agenda = document.querySelector('#jadwal-kuliah');
   const scheduleSource = agenda?.querySelector('[data-schedule-source]');
   if (scheduleSource && agenda.querySelector('[data-agenda-clock]')) {
-    const remainingAnchor = agenda.querySelector('#sisa-kelas');
+    const agendaHash = location.hash;
+    const agendaAnchor = agendaHash === '#jadwal-kuliah' ? agenda
+      : agendaHash === '#sisa-kelas' || agendaHash === '#arsip-kelas' ? agenda.querySelector(agendaHash) : null;
     const navigation = performance.getEntriesByType('navigation')[0];
-    let alignRemaining = remainingAnchor && location.hash === '#sisa-kelas'
-      && navigation?.type !== 'back_forward';
+    let alignAgenda = Boolean(agendaAnchor) && navigation?.type !== 'back_forward';
     const anchorListeners = new AbortController();
     function cancelAlignment() {
-      alignRemaining = false;
+      alignAgenda = false;
       anchorListeners.abort();
     }
-    if (alignRemaining) {
+    if (alignAgenda) {
       const options = { passive: true, signal: anchorListeners.signal };
       for (const event of ['wheel', 'touchmove', 'pointerdown', 'hashchange']) {
         window.addEventListener(event, cancelAlignment, options);
@@ -681,9 +702,9 @@ function initializePage(signal) {
       signal.addEventListener('abort', cancelAlignment, { once: true });
     }
     function finishAlignment() {
-      // The agenda above the fragment expands after the browser's native anchor jump.
-      if (alignRemaining && location.hash === '#sisa-kelas') {
-        remainingAnchor.scrollIntoView({ block: 'start', behavior: 'instant' });
+      // The schedule and next-class card can grow after the browser's native anchor jump.
+      if (alignAgenda && location.hash === agendaHash && !agendaAnchor.hidden) {
+        agendaAnchor.scrollIntoView({ block: 'start', behavior: 'instant' });
       }
       cancelAlignment();
       signal.removeEventListener('abort', cancelAlignment);
