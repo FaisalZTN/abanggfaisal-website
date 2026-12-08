@@ -488,7 +488,9 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
                 f'data-schedule-note="{e(item.get("schedule_note") or "")}">'
                 f'<p class="study-slot-time">{e(hours)}<span data-session-state hidden></span></p>'
                 f'<div><h3 class="study-slot-title"><a href="{e(session_url)}">{e(item["title"])}</a></h3>{confirmation_badge(item)}'
-                f'<p>{e(people or "Dosen belum tercantum")}</p>{location_html}<small>{e(reference)}</small></div></li>'
+                f'<p>{e(people or "Dosen belum tercantum")}</p>{location_html}'
+                f'<details class="study-slot-reference"><summary>Catatan dan sumber</summary>'
+                f'<p>{e(reference)}</p></details></div></li>'
             )
         days = ''.join(
             f'<section class="study-agenda-day"><div class="study-agenda-day-head">'

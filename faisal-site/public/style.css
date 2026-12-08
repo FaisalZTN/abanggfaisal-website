@@ -376,7 +376,9 @@ body:has(:is(.study-block--ksi, .study-block--neuropsikiatri, .study-block--kms)
 .study-slot .study-slot-title { margin: 0; font-size: .95rem; line-height: 1.4; overflow-wrap: anywhere; }
 .study-slot p { margin: 0; font-size: .82rem; line-height: 1.6; }
 .study-slot .study-slot-location { color: var(--ink); font-weight: 650; }
-.study-slot small { color: var(--muted); font-size: .78rem; }
+.study-slot-reference { margin-top: .25rem; color: var(--muted); }
+.study-slot-reference summary { width: fit-content; max-width: 100%; padding: .3rem 2.35rem .3rem 0; align-content: center; cursor: pointer; font-size: .78rem; }
+.study-slot-reference[open] p { padding: .2rem 0 .35rem; font-size: .78rem; overflow-wrap: anywhere; }
 .study-slot .study-slot-time { color: var(--ink); font-size: .92rem; font-variant-numeric: tabular-nums; font-weight: 650; }
 .study-slot [data-session-state] {
   display: block;
