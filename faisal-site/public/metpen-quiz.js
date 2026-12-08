@@ -9,6 +9,7 @@
   let bank, quota, state;
   let questionsById;
   let storageFailed = false;
+  const wideQuiz = matchMedia('(min-width: 960px)');
 
   function item(tag, text) {
     const node = document.createElement(tag);
@@ -81,7 +82,7 @@
       ids: rows.map(q => q.id), deck, mode, position: 0, finished: false,
       answers: rows.map(() => null), flags: rows.map(() => false), checked: rows.map(() => false),
     };
-    el('jump').open = false;
+    el('jump').open = wideQuiz.matches;
     save();
     renderQuestion();
     focus('question');
@@ -104,13 +105,19 @@
   function renderProgress() {
     const total = state.ids.length;
     const ragu = state.flags.filter(Boolean).length;
-    el('count').textContent = `${answered()} dari ${total} terjawab${ragu ? ' · ' + ragu + ' ragu' : ''}`;
+    const count = answered();
+    el('count').textContent = `${count} dari ${total} terjawab${ragu ? ' · ' + ragu + ' ragu' : ''}`;
+    el('meter').max = total;
+    el('meter').value = count;
+    el('current-mode').textContent = state.mode === 'practice' ? 'Latihan' : 'Simulasi CBT';
     el('numbers').replaceChildren(...state.ids.map((_, index) => {
       const hasAnswer = state.answers[index] !== null;
       const flag = state.flags[index];
       const b = item('button', (index + 1) + (hasAnswer ? ' ✓' : '') + (flag ? ' ?' : ''));
       b.type = 'button';
       b.dataset.index = index;
+      b.classList.toggle('is-answered', hasAnswer);
+      b.classList.toggle('is-flagged', flag);
       b.setAttribute('aria-label', 'Soal ' + (index + 1) + (hasAnswer ? ', terjawab' : ', kosong') + (flag ? ', ragu' : ''));
       if (index === state.position) b.setAttribute('aria-current', 'step');
       return b;
@@ -123,7 +130,8 @@
     const chosen = state.answers[index];
     const checked = state.mode === 'practice' && state.checked[index];
     screen('quiz');
-    el('topic').textContent = `Soal ${index + 1} dari ${state.ids.length} · ${q.topic} · ${q.source}`;
+    el('position').textContent = `Soal ${index + 1} / ${state.ids.length}`;
+    el('topic').textContent = `${q.topic} · ${q.source}`;
     el('question').textContent = q.question;
     el('flag').setAttribute('aria-pressed', String(state.flags[index]));
     el('flag').textContent = state.flags[index] ? 'Ragu ✓' : 'Tandai ragu';
@@ -136,7 +144,10 @@
       radio.value = optionIndex;
       radio.checked = optionIndex === chosen;
       label.className = 'metpen-option';
-      label.append(radio, item('span', letters[optionIndex] + '. ' + opt));
+      const letter = item('span', letters[optionIndex]);
+      letter.className = 'metpen-option-letter';
+      letter.setAttribute('aria-hidden', 'true');
+      label.append(radio, letter, item('span', opt));
       return label;
     }));
     el('check').hidden = state.mode === 'exam';
@@ -154,7 +165,7 @@
 
   function move(index) {
     state.position = index;
-    el('jump').open = false;
+    if (!wideQuiz.matches) el('jump').open = false;
     save();
     renderQuestion();
     focus('question');
@@ -228,7 +239,7 @@
       return;
     }
 
-    el('setup').addEventListener('submit', event => {
+    el('setup').querySelector('form').addEventListener('submit', event => {
       event.preventDefault();
       if (state && (state.finished || answered() || state.flags.some(Boolean))
         && !confirm('Mulai sesi baru? Progres sesi sebelumnya akan diganti.')) return;
@@ -277,6 +288,8 @@
       el('deck').append(new Option(label + ' · ' + packageQuestions(deck).length + ' soal', deck));
     }
     el('load').hidden = true;
+    el('jump').open = wideQuiz.matches;
+    wideQuiz.addEventListener('change', event => { el('jump').open = event.matches; });
     state = restore();
     if (state) resume();
     else screen('setup');
