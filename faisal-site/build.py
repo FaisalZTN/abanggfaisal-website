@@ -191,7 +191,7 @@ def write(path,title,desc,body,section='home',item=None):
     canonical='https://abanggfaisal.my.id'+path
     nav=''.join(f'<a href="{url}"'+(' aria-current="page"' if section==key else '')+f'>{name}</a>' for key,url,name in [('home','/','Home'),('journal','/journal/','Journal'),('study','/ruang-belajar/','Ruang Belajar'),('shop','/shop/','Shop'),('about','/about/','About')])
     reading_mode = ' data-journal-reading="manuscript"' if section == 'journal' and item else ''
-    page=f'''<!doctype html><html lang="id"{reading_mode}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)} — {brand}.</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="{'article' if section=='journal' and item else 'website'}">{extra}<meta name="theme-color" content="#f6f4ed">{theme_bootstrap}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{style_url}"><script src="{script_url}" defer></script>{'<meta name="robots" content="noindex,nofollow">' if noindex or path=='/404.html' else ''}</head><body><a class="skip" href="#main">Lewati ke konten</a><header><div class="container header-inner"><a class="brand" href="/">{brand}<span>.</span></a><button id="menu" aria-controls="nav" aria-expanded="false">Menu {site_icon("menu")}</button><nav id="nav" aria-label="Navigasi utama">{nav}<a href="/workroom/">Workroom</a></nav><button id="theme" aria-label="Mode gelap" aria-pressed="false">{theme_icon}</button></div></header><div class="visually-hidden" id="site-route-status" role="status"></div><main id="main" class="container">{'<p class="notice">PRATINJAU · Termasuk konten draft untuk pemeriksaan.</p>' if preview else ''}{body}</main><footer class="container site-footer">
+    page=f'''<!doctype html><html lang="id"{reading_mode}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)} — {brand}.</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="{'article' if section=='journal' and item else 'website'}">{extra}<meta name="theme-color" content="#f6f4ed">{theme_bootstrap}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{style_url}"><script src="{script_url}" defer></script>{'<meta name="robots" content="noindex,nofollow">' if noindex or path=='/404.html' else ''}</head><body><a class="skip" href="#main">Lewati ke konten</a><header><div class="container header-inner"><a class="brand" href="/">{brand}<span>.</span></a><button id="menu" aria-controls="nav" aria-expanded="false"><span class="site-menu-open">Menu</span><span class="site-menu-close">Tutup</span> {site_icon("menu")}</button><nav id="nav" aria-label="Navigasi utama">{nav}<a href="/workroom/">Workroom</a></nav><button id="theme" aria-label="Mode gelap" aria-pressed="false">{theme_icon}</button></div></header><div class="visually-hidden" id="site-route-status" role="status"></div><main id="main" class="container">{'<p class="notice">PRATINJAU · Termasuk konten draft untuk pemeriksaan.</p>' if preview else ''}{body}</main><footer class="container site-footer">
       <div class="site-footer-main">
         <div class="site-footer-brand">
           <a class="brand" href="/">{brand}<span>.</span></a>
@@ -322,17 +322,62 @@ write('/shop/', 'Shop', shop_description,
 
 journal_description = 'Refleksi, opini, dan catatan personal. Satu tulisan, satu cara baru melihat pengalaman.'
 journal_categories = sorted({item['category'] for item in articles})
-journal_toolbar = (
-    '<div class="toolbar catalog-toolbar"><label for="search">Cari tulisan</label>'
-    '<input id="search" type="search" placeholder="Ketik kata kunci…">'
-    '<label for="category">Kategori</label><select id="category"><option value="">Semua kategori</option>'
-    + ''.join(f'<option>{e(category)}</option>' for category in journal_categories)
-    + '</select></div><p id="count" role="status"></p>'
-) if articles else ''
-write('/journal/', 'Journal', journal_description,
-      head('THE JOURNAL', 'A collection of thoughts.', journal_description, extra_class='catalog-intro')
-      + journal_toolbar + '<div id="results">' + grid(articles, 'journal', 2, first_cover_eager=True)
-      + '</div><p id="empty" hidden>Tidak ditemukan. Coba kata kunci atau kategori lain.</p>', 'journal')
+
+def journal_index_card(item, featured=False):
+    href = f'/journal/{item["id"]}/'
+    cover = media(item, art(item['art'], 'a thought to keep'), featured, decorative=True)
+    year, month, day = item['iso_date'].split('-')
+    months = 'Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des'.split()
+    date = f'{int(day)} {months[int(month) - 1]} {year}'
+    meta = f'{item["category"]} · {date}'
+    content = (f'<p class="journal-index-meta">{e(meta)}'
+               f'<span class="journal-index-duration"> · {e(str(item["minutes"]))} menit baca</span></p>'
+               f'<h{2 if featured else 3}>{e(item["title"])}</h{2 if featured else 3}>'
+               f'<p class="journal-index-summary">{e(item["short"])}</p>')
+    if featured:
+        return (f'<a class="journal-feature" href="{href}"><div class="journal-index-cover">{cover}</div>'
+                '<div class="journal-feature-copy"><p class="journal-feature-label">Artikel pilihan</p>'
+                f'{content}<span class="journal-index-action">Baca tulisan @@arrow-right@@</span></div></a>')
+    search = e(item['title'] + ' ' + item['short'])
+    return (f'<a class="card journal-index-row" data-category="{e(item["category"])}" data-search="{search}" href="{href}">'
+            f'<div class="journal-index-cover">{cover}</div><div>{content}</div>'
+            '<span class="journal-index-action" aria-hidden="true">@@arrow-right@@</span></a>')
+
+journal_filters = ''.join(
+    f'<label><input type="radio" name="journal-category" value="{e(category)}"'
+    f'{" checked" if not category else ""}><span>{e(category or "Semua")}</span></label>'
+    for category in ['', *journal_categories]
+)
+write('/journal/', 'Journal', journal_description, f"""
+    <section class="journal-index-hero">
+      <div class="journal-index-inner">
+        <div class="journal-index-heading"><h1>Journal</h1><div>
+          <p>{e(journal_description)}</p>
+          <a href="#arsip">Lihat arsip <span aria-hidden="true">↓</span></a>
+        </div></div>
+        {journal_index_card(articles[0], featured=True) if articles else ''}
+      </div>
+    </section>
+    <section class="journal-index-archive journal-index-inner" id="arsip" aria-labelledby="journal-archive-title">
+      <div class="journal-archive-heading">
+        <h2 id="journal-archive-title">Arsip tulisan</h2>
+        <p id="count" role="status">{len(articles)} tulisan</p>
+      </div>
+      <div class="journal-index-toolbar">
+        <fieldset id="journal-categories"><legend class="visually-hidden">Kategori tulisan</legend>{journal_filters}</fieldset>
+        <label class="journal-index-search">
+          <span class="visually-hidden">Cari tulisan</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input id="search" type="search" placeholder="Cari tulisan">
+        </label>
+      </div>
+      <div id="results">{''.join(map(journal_index_card, articles))}</div>
+      <div id="empty"{' hidden' if articles else ''}>
+        <h3>Tulisan tidak ditemukan</h3>
+        <p>Coba kata kunci atau kategori lain.</p>
+      </div>
+    </section>
+""", 'journal')
 
 
 def manuscript_initial(prose):

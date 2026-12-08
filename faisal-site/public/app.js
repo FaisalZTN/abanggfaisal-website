@@ -566,6 +566,7 @@ function initializePage(signal) {
     const sort = document.querySelector('#study-sort');
     const catalogue = document.querySelector('#study-catalogue');
     const more = document.querySelector('#study-more');
+    const journalCategories = document.querySelector('#journal-categories');
     const studyWords = sort || more
       ? new Map(cards.map(card => [card, studySearchWords(card.dataset.search + ' ' + card.dataset.category)]))
       : null;
@@ -574,9 +575,10 @@ function initializePage(signal) {
     function filter() {
       const query = search.value.trim().toLocaleLowerCase('id');
       const terms = studyWords ? studySearchWords(query) : [];
+      const selectedCategory = journalCategories?.querySelector(':checked')?.value ?? category?.value;
       let count = 0;
       for (const card of cards) {
-        const matches = (!category.value || card.dataset.category === category.value)
+        const matches = (!selectedCategory || card.dataset.category === selectedCategory)
           && (studyWords
             ? Number.isFinite(studyMatchScore(terms, studyWords.get(card)))
             : (card.dataset.search + ' ' + card.dataset.category).toLocaleLowerCase('id').includes(query));
@@ -584,7 +586,7 @@ function initializePage(signal) {
       }
       document.querySelector('#empty').hidden = count > 0;
       document.querySelector('#count').textContent = count > limit
-        ? limit + ' dari ' + count + ' hasil' : count + ' hasil';
+        ? limit + ' dari ' + count + ' hasil' : count + (journalCategories ? ' tulisan' : ' hasil');
       if (more) more.hidden = count <= limit;
     }
     function reset() { limit = step; filter(); }
@@ -606,7 +608,7 @@ function initializePage(signal) {
       target.scrollIntoView({ block: 'start' });
     }
     search.addEventListener('input', reset);
-    category.addEventListener('change', reset);
+    (journalCategories ?? category).addEventListener('change', reset);
     if (sort) {
       sort.addEventListener('change', () => {
         const ordered = sort.value === 'date'
