@@ -1,18 +1,20 @@
 {
   "id": "riset-uas",
   "block": "metodologi-riset-ii",
-  "title": "UAS · CBT",
+  "title": "UAS Metodologi Riset & Biostatistik II · CBT",
   "department": "Ujian",
   "teachers": [
-    "riset-tim"
+    "riset-herzan"
   ],
   "status": "published",
   "number": 18,
   "source_page": "1",
   "lecture_date": "2026-12-09",
-  "schedule_page": 5,
-  "lecture_location": "Labkom",
-  "lecture_start": "08:00",
-  "lecture_end": "10:00",
-  "schedule_source": "Jadwal Vorticosa KSI"
+  "lecture_location": "Laboratorium Komputer",
+  "lecture_start": "09:00",
+  "lecture_end": "11:00",
+  "schedule_source": "Pengumuman Perkuliahan Vorticosa · 9 Desember 2026",
+  "schedule_note": "Jadwal bisa berubah. Sesi 1: lapor 08.30–08.45, ujian 09.00–09.50. Sesi 2: lapor 09.20–09.40, ujian 10.00–10.50. Lapor di Lab Fisiologi/Farmakologi.",
+  "notes": "### Rundown UAS · Rabu, 9 Desember 2026\n\nSeluruh waktu dalam WITA. Presensi dan penyimpanan barang di Lab Fisiologi/Farmakologi. Ujian berlangsung di Laboratorium Komputer.\n\n**Sesi 1**\n- **08.30–08.45** Hadir, isi presensi, dan simpan barang.\n- **08.45–08.55** Menuju Laboratorium Komputer.\n- **09.00–09.50** UAS Sesi 1.\n- **09.50** Kembali ke Lab Fisiologi/Farmakologi melalui tangga teater. Tunggu sampai peserta Sesi 2 masuk ke Laboratorium Komputer.\n- **10.00** Ambil barang dan boleh pulang.\n\n**Sesi 2**\n- **09.20–09.40** Hadir, isi presensi, dan simpan barang.\n- **09.40–09.50** Menuju Laboratorium Komputer.\n- **10.00–10.50** UAS Sesi 2.\n- **10.50** Kembali ke Lab Fisiologi/Farmakologi, ambil barang, dan boleh langsung pulang.\n\nJadwal bisa berubah.",
+  "schedule_confirmation": "confirmed"
 }
