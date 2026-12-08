@@ -464,7 +464,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
           </details>
         </section>'''
 
-    def schedule_dashboard():
+    def schedule_dashboard(controls=''):
         entries = defaultdict(list)
         scheduled = combined_schedule
         if scheduled is None:
@@ -546,6 +546,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             <h2 id="study-agenda-heading">Jadwal Kuliah</h2>
             <p class="study-agenda-clock" data-agenda-clock hidden><time></time> WITA</p>
           </div>
+          {controls}
           <div class="study-agenda-grid" data-agenda-days hidden>{days}</div>
           <p data-schedule-error role="status" hidden>Ringkasan jadwal belum bisa dimuat. Coba buka jadwal lengkap.</p>
           <noscript><p>Aktifkan JavaScript untuk melihat jadwal hari ini dan besok dalam WITA. Jadwal lengkap tetap bisa dibuka lewat tautan di bawah.</p></noscript>
@@ -880,10 +881,35 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         </form>
       </div>
     """ + comment_history + "</section>"
-    page('', 'Ruang Belajar' if block_id == DEFAULT_BLOCK else block_name + ' · Ruang Belajar', intro,
-         f'<div class="study-heading"><p class="eyebrow">{e(subtitle)}</p>'
-         '<h1>Ruang Belajar</h1></div>' + selector + upcoming + unified_search + shortcuts
-         + schedule_dashboard()
+    heading = (f'<div class="study-heading"><p class="eyebrow">{e(subtitle)}</p>'
+               '<h1>Ruang Belajar</h1></div>')
+    editorial = block_id == DEFAULT_BLOCK
+    if editorial:
+        agenda = schedule_dashboard(unified_search + shortcuts)
+        materials = (
+            ('#kuliah', 'Katalog Kuliah', 'Kuliah, modul, dan tutorial.'),
+            *([('#prioritas-ujian', 'Prioritas Ujian CBT KSI', 'Topik dan distribusi soal.')] if blueprint else []),
+            ('#sisa-kelas', 'Sisa Kelas', 'Jadwal mendatang.'),
+            ('#arsip-kelas', 'Arsip Kelas', 'Jadwal yang sudah lewat.'),
+        )
+        material_cards = ''.join(
+            f'<li>{link(target, label)}<p>{e(description)}</p></li>'
+            for target, label, description in materials
+        )
+        heading = ('<section class="editorial-forest study-editorial-hero"><div class="editorial-inner">'
+                   f'<div class="editorial-title-pair"><h1>Ruang Belajar</h1>'
+                   f'<div class="study-editorial-context"><p class="intro">{e(subtitle)}</p>{selector}</div>'
+                   f'</div>{upcoming}</div></section>'
+                   '<div class="editorial-inner study-editorial-schedule">'
+                   + agenda + '</div>'
+                   '<section class="editorial-wash" aria-labelledby="study-material-title">'
+                   '<div class="editorial-inner editorial-band"><h2 id="study-material-title">Materi dan ujian</h2>'
+                   f'<ul class="editorial-material-links">{material_cards}</ul>'
+                   '</div></section><div class="editorial-inner">')
+    else:
+        heading += selector + upcoming + unified_search + shortcuts + schedule_dashboard()
+    page('', 'Ruang Belajar' if editorial else block_name + ' · Ruang Belajar', intro,
+         ('<div class="public-editorial public-study">' if editorial else '') + heading
          + (exam_section() if course else '')
          + (render_exam_priorities(blueprint, active, teachers, base, e) if blueprint else '')
          + f'<section class="study-section" id="kuliah"><h2>{study_title}</h2>'
@@ -894,7 +920,8 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
          + listing(''.join(cards), {x['department'] for x in active}, 'Cari materi atau dosen', catalogue=True)
          + '</details></section>'
          + ('' if course else tutorial_section)
-         + skill_lab + guidelines + resources + feedback + STUDY_QUOTE)
+         + skill_lab + guidelines + resources + feedback + STUDY_QUOTE
+         + ('</div></div>' if editorial else ''))
 
     directory = []
     for person in sorted(roster.values(), key=lambda x: x['title'].casefold()):
