@@ -128,14 +128,16 @@
     resume();
   }
 
-  function showSetup() {
+  function showSetup({ focusDeck = true } = {}) {
+    clearInterval(timerInterval);
     if (state) {
       el('deck').value = state.deck;
       el('mode').value = state.mode;
     }
     el('resume').hidden = !state;
+    el('resume').textContent = state?.finished ? 'Lihat hasil sebelumnya' : 'Lanjutkan sesi';
     screen('setup');
-    el('deck').focus();
+    if (focusDeck) el('deck').focus();
   }
 
   function answered() {
@@ -340,11 +342,8 @@
     el('jump').open = wideQuiz.matches;
     wideQuiz.addEventListener('change', event => { el('jump').open = event.matches; });
     state = restore();
-    if (state) {
-      save();
-      resume();
-    }
-    else screen('setup');
+    if (state) save();
+    showSetup({ focusDeck: false });
   }
 
   init();
