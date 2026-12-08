@@ -563,14 +563,23 @@ main:has(.notes-desk) { padding-top:1.5rem; }
 }
 
 @media (max-width: 600px) {
+  html:has(> .workroom-layout) {
+    --workroom-dock-bottom: max(.65rem, env(safe-area-inset-bottom));
+    --workroom-dock-space: calc(4rem + var(--workroom-dock-bottom));
+    scroll-padding-block-end: var(--workroom-dock-space);
+  }
   .workroom-layout {
     padding-inline-start: 0;
-    --workroom-dock-bottom: max(.65rem, env(safe-area-inset-bottom));
-    padding-block-end: calc(4rem + var(--workroom-dock-bottom));
+    padding-block-end: var(--workroom-dock-space);
   }
   .workroom-layout > :is(header, main, footer) { width: calc(100% - 1.5rem); }
   .workroom-layout > main { padding-block: .85rem 1.5rem; }
   .workroom-header { gap: .125rem .75rem; min-height: auto; }
+  .workroom-header .workroom-wordmark, .workspace-tools a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
   .workroom-header nav { gap: .15rem .75rem; font-size: .8rem; }
   .workroom-header nav a { display: grid; align-items: center; min-height: 44px; padding-block: 0; }
 
