@@ -80,6 +80,7 @@
   }
 
   function screen(name) {
+    root.dataset.screen = name;
     for (const view of ['setup', 'quiz', 'result']) el(view).hidden = view !== name;
   }
 
@@ -132,12 +133,22 @@
     clearInterval(timerInterval);
     if (state) {
       el('deck').value = state.deck;
-      el('mode').value = state.mode;
+      el('setup').querySelector('form').elements.mode.value = state.mode;
     }
     el('resume').hidden = !state;
     el('resume').textContent = state?.finished ? 'Lihat hasil sebelumnya' : 'Lanjutkan sesi';
     screen('setup');
+    updateSetupSummary();
     if (focusDeck) el('deck').focus();
+  }
+
+  function updateSetupSummary() {
+    const count = Number(el('deck').selectedOptions[0].dataset.count);
+    const exam = el('setup').querySelector('form').elements.mode.value === 'exam';
+    el('session-count').textContent = count + ' soal';
+    el('session-time').textContent = count + ' menit';
+    el('session-review').textContent = exam ? 'Setelah sesi' : 'Saat latihan';
+    el('start').textContent = exam ? 'Mulai simulasi' : 'Mulai latihan';
   }
 
   function answered() {
@@ -289,12 +300,14 @@
       return;
     }
 
-    el('setup').querySelector('form').addEventListener('submit', event => {
+    const setupForm = el('setup').querySelector('form');
+    setupForm.addEventListener('change', updateSetupSummary);
+    setupForm.addEventListener('submit', event => {
       event.preventDefault();
       if (state && (state.finished || answered() || state.flags.some(Boolean))
         && !confirm('Mulai sesi baru? Progres sesi sebelumnya akan diganti.')) return;
       const deck = el('deck').value;
-      start(packageQuestions(deck), deck, el('mode').value);
+      start(packageQuestions(deck), deck, setupForm.elements.mode.value);
     });
     el('resume').addEventListener('click', resume);
     el('setup-open').addEventListener('click', showSetup);
@@ -338,7 +351,10 @@
     });
     for (const deck of ['blueprint', 'new', '2023', '2022', 'all']) {
       const label = packageLabels[deck];
-      el('deck').append(new Option(label + ' · ' + packageQuestions(deck).length + ' soal', deck));
+      const count = packageQuestions(deck).length;
+      const option = new Option(label + ' · ' + count + ' soal', deck);
+      option.dataset.count = count;
+      el('deck').append(option);
     }
     el('quota').replaceChildren(...Object.entries(quota).map(([topic, count]) => {
       const row = item('li', '');
