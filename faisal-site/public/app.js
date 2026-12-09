@@ -456,6 +456,77 @@ async function initializeSkdiTracker(signal) {
 }
 
 function initializePage(signal) {
+  const osce = document.querySelector('[data-study-osce]');
+  if (osce) {
+    function selectPanel(buttons, selectedId) {
+      for (const button of buttons) {
+        const id = button.getAttribute('aria-controls');
+        const selected = id === selectedId;
+        button.setAttribute('aria-pressed', selected);
+        document.getElementById(id).hidden = !selected;
+      }
+    }
+    const semesters = osce.querySelectorAll('.osce-semester-buttons button');
+    osce.addEventListener('click', event => {
+      const button = event.target.closest('.osce-picker button');
+      if (!button || button.getAttribute('aria-pressed') === 'true') return;
+      const id = button.getAttribute('aria-controls');
+      if (button.closest('.osce-semester-buttons')) {
+        selectPanel(semesters, id);
+        const semester = document.getElementById(id);
+        selectPanel(semester.querySelectorAll('.osce-block-buttons button'), semester.dataset.defaultBlock);
+      } else {
+        selectPanel(button.parentElement.querySelectorAll('button'), id);
+      }
+    }, { signal });
+  }
+  const picker = document.querySelector('.study-block-picker');
+  if (picker) {
+    const trigger = picker.querySelector('summary');
+    const panel = picker.querySelector('.study-picker-panel');
+    const close = picker.querySelector('[data-close-block-picker]');
+    const bottomSheet = matchMedia('(max-width: 700px)');
+    function updateDialog() {
+      if (bottomSheet.matches) {
+        panel.setAttribute('role', 'dialog');
+        panel.setAttribute('aria-modal', 'true');
+        panel.setAttribute('aria-labelledby', 'study-picker-title');
+      } else {
+        panel.removeAttribute('role');
+        panel.removeAttribute('aria-modal');
+        panel.removeAttribute('aria-labelledby');
+      }
+    }
+    updateDialog();
+    bottomSheet.addEventListener('change', updateDialog, { signal });
+    function dismiss() {
+      picker.open = false;
+      trigger.focus({ preventScroll: true });
+    }
+    picker.addEventListener('toggle', () => {
+      if (picker.open) close.focus({ preventScroll: true });
+    }, { signal });
+    close.addEventListener('click', dismiss, { signal });
+    document.addEventListener('click', event => {
+      if (picker.open && (!picker.contains(event.target) || event.target.matches('.study-picker-backdrop'))) {
+        dismiss();
+      }
+    }, { signal });
+    document.addEventListener('keydown', event => {
+      if (!picker.open) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        dismiss();
+      } else if (event.key === 'Tab' && bottomSheet.matches) {
+        const items = [...panel.querySelectorAll('button, a[href]')];
+        const edge = event.shiftKey ? items[0] : items.at(-1);
+        if (!panel.contains(document.activeElement) || document.activeElement === edge) {
+          event.preventDefault();
+          (event.shiftKey ? items.at(-1) : items[0]).focus();
+        }
+      }
+    }, { signal });
+  }
   initializeSkdiTracker(signal);
   for (const voucher of document.querySelectorAll('[data-voucher]')) {
     const button = voucher.querySelector('[data-copy-voucher]');

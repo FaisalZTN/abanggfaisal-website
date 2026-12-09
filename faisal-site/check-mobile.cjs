@@ -9,7 +9,7 @@ const widths = [320, 360, 375, 390, 400, 412, 768, 867, 1024, 1440];
 async function checkResponsivePages(browser) {
   const routes = ['/', '/about/', '/journal/', '/journal/awal-dari-segalanya/',
     '/shop/', '/shop/creative-kit/', '/ruang-belajar/', '/ruang-belajar/jadwal-lengkap/',
-    '/ruang-belajar/pengajar/', '/ruang-belajar/tutorial/kusta/'];
+    '/ruang-belajar/pengajar/', '/ruang-belajar/tutorial/kusta/', '/ruang-belajar/belajar-osce/'];
   for (const width of widths) {
     const galaxy = width === 400 || width === 867;
     const page = await browser.newPage({
@@ -124,12 +124,16 @@ async function checkStudyFlow(page, width) {
   await search.fill('bukan-sesi');
   assert.ok(await page.locator('#empty').isVisible());
 
-  await chooseBlock(page, 'Blok berikutnya Segera hadir');
+  await page.locator('.study-block-picker > summary').click();
+  const pendingBlock = page.locator('.study-block-selector').getByText('Blok berikutnya Segera hadir', { exact: true });
+  assert.equal(await pendingBlock.getAttribute('aria-disabled'), 'true');
+  assert.equal(await pendingBlock.evaluate(element => element.closest('a')), null);
+  await page.goto(base + '/ruang-belajar/blok/blok-berikutnya/');
   assert.match(page.url(), /\/ruang-belajar\/blok\/blok-berikutnya\/$/);
   await checkWidth(page, 'Blok segera hadir', width);
   assert.equal(await page.locator('#jadwal-kuliah').count(), 0);
   assert.ok(await page.getByRole('link', { name: /Pedoman IAUI/ }).isVisible());
-  await chooseBlock(page, 'Keluhan Sensoris dan Integumentum');
+  await chooseBlock(page, 'Keluhan Sensoris dan Integumentum Aktif');
   assert.ok(await page.locator('#jadwal-kuliah').isVisible());
   await checkWidth(page, 'Kembali ke blok KSI', width);
 
@@ -279,7 +283,7 @@ async function checkDashboardOverview(page, width) {
   const practiceUrl = '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/';
   for (const [name, destination] of [
     ['Jadwal Kuliah Lengkap', '/ruang-belajar/jadwal-lengkap/'],
-    ['Skill Lab', '/ruang-belajar/#skill-lab'],
+    ['Skill Lab', '/ruang-belajar/belajar-osce/'],
     ['Prioritas Ujian', '/ruang-belajar/#prioritas-ujian'],
     ['Latihan Soal / CBT', practiceUrl],
     ['Database SKDI', '/ruang-belajar/skdi/'],
@@ -1021,10 +1025,155 @@ async function checkSkdiTracker(browser) {
   } finally { await page.close(); }
 }
 
+async function checkStudyDesign(browser, width) {
+  const mobile = width < 700;
+  const height = mobile ? 360 : 900;
+  const page = await browser.newPage({ viewport: { width, height }, isMobile: mobile, hasTouch: mobile, reducedMotion: 'reduce' });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  try {
+    await page.goto(base + '/ruang-belajar/');
+    await page.evaluate(() => document.fonts.ready);
+    const picker = page.locator('.study-block-picker');
+    const trigger = picker.locator('summary');
+    const panel = picker.locator('.study-picker-panel');
+    const close = page.getByRole('button', { name: 'Tutup pemilih blok' });
+    const layout = () => page.locator('.study-editorial-hero h1, [aria-labelledby="study-features-title"], [data-study-next]')
+      .evaluateAll(elements => elements.map(element => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+        return [x, y + window.scrollY, width, height];
+      }));
+    const closed = await layout();
+    await trigger.press('Enter');
+    await close.waitFor();
+    await page.waitForFunction(() => document.activeElement.matches('[data-close-block-picker]'));
+    assert.deepEqual(await layout(), closed, 'opening the block picker shifted the page');
+    const bounds = await panel.boundingBox();
+    if (mobile) {
+      assert.equal(bounds.y + bounds.height, height);
+      assert.ok(await panel.evaluate(element => element.scrollHeight > element.clientHeight));
+      await page.keyboard.press('Shift+Tab');
+      assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), 'Metodologi Penelitian II');
+    } else {
+      const button = await trigger.boundingBox();
+      assert.ok(Math.abs(bounds.x + bounds.width - button.x - button.width) < 1);
+      assert.ok(bounds.y >= button.y + button.height);
+    }
+    await page.keyboard.press('Escape');
+    assert.ok(await panel.isHidden());
+    assert.ok(await trigger.evaluate(element => document.activeElement === element));
+    await trigger.press('Enter');
+    await close.click();
+    assert.ok(await panel.isHidden());
+    assert.ok(await trigger.evaluate(element => document.activeElement === element));
+    await trigger.press('Enter');
+    await panel.waitFor();
+    await page.mouse.click(2, 2);
+    assert.ok(await panel.isHidden());
+    assert.deepEqual(await layout(), closed);
+    assert.ok(await trigger.evaluate(element => document.activeElement === element));
+
+    await page.getByRole('link', { name: 'Skill Lab', exact: true }).click();
+    await page.getByRole('heading', { name: 'Belajar OSCE' }).waitFor();
+    await checkWidth(page, 'Belajar OSCE', width);
+    const semesterButton = number => page.getByRole('button', { name: 'Semester ' + number });
+    const blockButton = id => page.locator('.osce-block-buttons [aria-controls="osce-block-' + id + '"]:visible');
+    const topics = page.locator('[data-osce-block]:visible ol li');
+    assert.equal(await semesterButton(5).getAttribute('aria-pressed'), 'true');
+    assert.equal(await blockButton('ksi').getAttribute('aria-pressed'), 'true');
+    assert.equal(await topics.first().getByRole('link').getAttribute('href'), '/dokumen/modul-skill-lab-4-ksi-2026.pdf#page=12');
+    assert.match(await topics.first().textContent(), /Hal\. 7/);
+    const semesters = [
+      [3, 'fnru', { fnru: 6, 'fn-neurosensoris': 5, endokrin: 3 }, 14],
+      [4, 'respirasi', { respirasi: 3, kardiovaskuler: 4, digestif: 3 }, 10],
+      [5, 'ksi', { kms: 3, knp: 3, ksi: 4 }, 10],
+    ];
+    for (const [semester, initial, counts, expectedTotal] of semesters) {
+      await semesterButton(semester).press('Enter');
+      assert.equal(await blockButton(initial).getAttribute('aria-pressed'), 'true');
+      let total = 0;
+      for (const [id, expected] of Object.entries(counts)) {
+        await blockButton(id).press('Space');
+        const pages = await topics.locator('p').allTextContents();
+        assert.equal(pages.length, expected, id);
+        assert.ok(pages.every(label => /Hal\. [1-9]\d*$/.test(label)));
+        total += pages.length;
+        await checkWidth(page, id, width);
+      }
+      assert.equal(total, expectedTotal);
+    }
+    for (const semester of [2, 6, 7]) {
+      await semesterButton(semester).click();
+      assert.ok(await page.locator('.osce-unavailable:visible').getByText('Modul belum tersedia', { exact: true }).isVisible());
+      assert.equal(await topics.count(), 0);
+    }
+
+    await page.goto(base + '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/');
+    await page.getByRole('heading', { name: 'Latihan Soal', exact: true }).waitFor();
+    const packageOption = page.locator('#metpen-package option:checked');
+    assert.equal(await packageOption.textContent(), 'UAS Metodologi Penelitian II');
+    const url = await packageOption.getAttribute('data-bank');
+    const bank = await (await page.request.get(new URL(url, base).href)).json();
+    const options = page.locator('#metpen-options label');
+    const feedback = page.locator('#metpen-explanation');
+    const score = page.getByRole('button', { name: 'Cek jawaban' });
+    const currentQuestion = async () => {
+      const text = await page.locator('#metpen-question').textContent();
+      const optionsText = await options.locator('span:nth-child(3)').allTextContents();
+      const question = bank.questions.find(row => row.question === text &&
+        JSON.stringify(row.options) === JSON.stringify(optionsText));
+      assert.ok(question, 'question is present in selected package');
+      return question;
+    };
+    await page.getByRole('button', { name: 'Mulai latihan' }).click();
+    const question = await currentQuestion();
+    const incorrect = (question.correct + 1) % question.options.length;
+    await options.nth(incorrect).click();
+    assert.equal(await page.locator('#metpen-options [data-answer]').count(), 0);
+    assert.ok(await feedback.isHidden());
+    await score.click();
+    assert.equal(await options.nth(incorrect).getAttribute('data-answer'), 'wrong');
+    assert.equal(await options.nth(question.correct).getAttribute('data-answer'), 'correct');
+    const background = locator => locator.evaluate(element => getComputedStyle(element).backgroundColor);
+    assert.equal(await background(options.nth(incorrect)), await background(feedback));
+    assert.equal(await background(options.nth(question.correct)), await background(feedback.locator('.metpen-correct-key')));
+    assert.ok(await feedback.getByText(/Jawaban kamu salah/).isVisible());
+    assert.equal(await feedback.locator('.metpen-correct-key').textContent(), '✓ Jawaban benar ' + 'ABCDE'[question.correct] + ' · ' + question.options[question.correct]);
+    assert.ok(await feedback.getByText(question.explanation, { exact: true }).isVisible());
+    await checkWidth(page, 'Pembahasan jawaban salah', width);
+    await page.getByRole('button', { name: 'Soal berikutnya' }).click();
+    const next = await currentQuestion();
+    await options.nth(next.correct).click();
+    await score.click();
+    assert.ok(await feedback.isVisible());
+    assert.ok(await feedback.getByText(/Jawaban kamu salah/).isHidden());
+    assert.equal(await options.nth(next.correct).getAttribute('data-answer'), 'correct');
+
+    await page.getByRole('button', { name: 'Ganti paket atau mode' }).click();
+    await page.getByRole('radio', { name: /Simulasi CBT/ }).check();
+    page.once('dialog', dialog => dialog.accept());
+    await page.getByRole('button', { name: 'Mulai simulasi' }).click();
+    await options.first().click();
+    assert.ok(await score.isHidden());
+    assert.ok(await feedback.isHidden());
+    assert.equal(await page.locator('#metpen-options [data-answer]').count(), 0);
+    page.once('dialog', dialog => dialog.accept());
+    await page.getByRole('button', { name: 'Selesai & lihat hasil' }).click();
+    await page.getByRole('button', { name: 'Semua soal', exact: true }).click();
+    await page.locator('#metpen-review summary').first().click();
+    assert.ok(await page.locator('#metpen-review').getByText(/^Kunci /).first().isVisible());
+    assert.deepEqual(errors, []);
+    console.log('PASS ' + width + ' px: block picker, 34 OSCE topics, practice feedback and CBT reveal');
+  } finally {
+    await page.close();
+  }
+}
+
 async function main() {
   const chromiumPath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
   const browser = await chromium.launch(chromiumPath ? { executablePath: chromiumPath } : { channel: 'chrome' });
   try {
+    for (const width of [400, 1440]) await checkStudyDesign(browser, width);
     await checkPageTransition(browser);
     await checkDesktopNavCapsule(browser);
     await checkResponsivePages(browser);

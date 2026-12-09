@@ -177,6 +177,10 @@ def build_study(root, output, write, head, escape, render_article, preview=False
                      combined_schedule=[(item, blocks[entry_block(item)]) for item in published]
                      if block_id == DEFAULT_BLOCK else None)
 
+    catalogue = json.loads((root / 'content/study-osce.json').read_text(encoding='utf-8'))
+    write(BASE + 'belajar-osce/', 'Belajar OSCE', 'Katalog topik dan halaman awal Modul Skill Lab.',
+          render_osce(catalogue, escape), 'study')
+
     write(BASE + 'skdi/', 'Database Penyakit SKDI 2024',
           'Daftar penyakit dan topik klinis berdasarkan kompetensi dokter.', """
     <div class="study-block skdi-tracker" data-skdi-tracker>
@@ -257,22 +261,95 @@ def block_path(block_id):
     return BASE if block_id == DEFAULT_BLOCK else f'{BASE}blok/{block_id}/'
 
 
+def render_osce(catalogue, e):
+    def picker_button(label, panel, selected):
+        return (f'<button type="button" aria-controls="{panel}" '
+                f'aria-pressed="{str(selected).lower()}">{e(label)}</button>')
+
+    def render_topics(block, selected):
+        block_id = block['id']
+        title = e(block['title'])
+        topics = block['topics']
+        hidden = '' if selected else ' hidden'
+        cards = []
+        for index, topic in enumerate(topics, 1):
+            page = topic['page']
+            if type(page) is not int or page < 1:
+                raise ValueError(f'Halaman cetak Skill Lab tidak valid: {topic["title"]}')
+            label = e(topic['title'])
+            if block.get('pdf_url'):
+                url = e(block['pdf_url'])
+                pdf_page = topic['pdf_page']
+                label = f'<a href="{url}#page={pdf_page}">{label}</a>'
+            cards.append(f'<li><p>Topik {index} · Hal. {page}</p><h3>{label}</h3></li>')
+        content = (f'<p>Topik Skill Lab · {len(topics)} topik</p><ol>{"".join(cards)}</ol>'
+                   if cards else '<p>Topik belum tersedia. PDF modul belum terverifikasi.</p>')
+        if block.get('material_url'):
+            content += f'<p><a class="link-action" href="{e(block["material_url"])}">Lihat materi Skill Lab @@arrow-right@@</a></p>'
+        return (f'<section id="osce-block-{block_id}" data-osce-block{hidden}>'
+                f'<h2>{title}</h2>{content}</section>')
+
+    semesters = []
+    panels = []
+    for entry in catalogue:
+        semester = entry['semester']
+        active = semester == 5
+        panel = f'osce-semester-{semester}'
+        semesters.append(picker_button(f'Semester {semester}', panel, active))
+        blocks = entry['blocks']
+        default_block = entry.get('default_block')
+        if blocks and default_block not in {block['id'] for block in blocks}:
+            raise ValueError(f'Blok awal Skill Lab tidak ditemukan: Semester {semester}')
+        buttons = ''.join(picker_button(block['title'], 'osce-block-' + block['id'], block['id'] == default_block)
+                          for block in blocks)
+        topics = ''.join(render_topics(block, block['id'] == default_block) for block in blocks)
+        hidden = '' if active else ' hidden'
+        default = f' data-default-block="osce-block-{default_block}"' if blocks else ''
+        content = (f'<div class="osce-picker" role="group" aria-label="Blok">'
+                   f'<p>Blok</p><div class="osce-block-buttons">{buttons}</div></div>{topics}'
+                   if blocks else '<p class="osce-unavailable">Modul belum tersedia</p>')
+        panels.append(f'<div id="{panel}" data-osce-semester{default}{hidden}>'
+                      f'<p class="osce-module">Modul Skill Lab {semester - 1}</p>{content}</div>')
+
+    return f'''
+    <div class="public-editorial study-osce" data-study-osce>
+      <div class="editorial-forest">
+        <div class="editorial-inner">
+          <a class="link-action" href="{BASE}">@@arrow-left@@ Ruang Belajar</a>
+          <h1>Belajar OSCE</h1>
+          <div class="osce-picker" role="group" aria-label="Semester">
+            <p>Semester</p><div class="osce-semester-buttons">{"".join(semesters)}</div>
+          </div>
+          {"".join(panels)}
+        </div>
+      </div>
+    </div>'''
+
+
 def block_selector(blocks, current, e):
     links = []
     courses = []
     current_title = next(block['title'] for block in blocks if block['id'] == current)
     for block in blocks:
         selected = ' aria-current="page"' if current == block['id'] else ''
-        status = {'archived': 'Arsip', 'coming-soon': 'Segera hadir'}.get(block['status'])
+        course = block.get('kind') == 'course'
+        status = None if course else {'active': 'Aktif', 'archived': 'Arsip', 'coming-soon': 'Segera hadir'}[block['status']]
         badge = f' <span>{status}</span>' if status else ''
-        group = courses if block.get('kind') == 'course' else links
-        group.append(f'<a href="{block_path(block["id"])}"{selected}>{e(block["title"])}{badge}</a>')
-    groups = [('Blok belajar', links), ('Jadwal mata kuliah', courses)]
-    content = ''.join(f'<div class="study-selector-group"><p>{label}</p><div>{"".join(items)}</div></div>'
-                      for label, items in groups if items)
+        if block['status'] == 'coming-soon':
+            links.append(f'<span class="study-selector-disabled" aria-disabled="true">{e(block["title"])}{badge}</span>')
+        else:
+            group = courses if course else links
+            group.append(f'<a href="{block_path(block["id"])}"{selected}>{e(block["title"])}{badge}</a>')
+    content = f'<div class="study-selector-group"><div>{"".join(links)}</div></div>'
+    if courses:
+        content += ('<div class="study-selector-group"><p>Jadwal mata kuliah</p>'
+                    f'<div>{"".join(courses)}</div></div>')
     return ('<details class="study-block-picker"><summary>'
             f'<span>Ganti blok</span><strong>{e(current_title)}</strong></summary>'
-            '<nav class="study-block-selector" aria-label="Pilih blok belajar">' + content + '</nav></details>')
+            '<span class="study-picker-backdrop" aria-hidden="true"></span>'
+            '<div class="study-picker-panel"><div class="study-picker-heading"><h2 id="study-picker-title">Pilih blok</h2>'
+            '<button type="button" data-close-block-picker aria-label="Tutup pemilih blok">×</button></div>'
+            '<nav class="study-block-selector" aria-label="Pilih blok belajar">' + content + '</nav></div></details>')
 
 
 def render_unified_search(groups, e):
@@ -889,7 +966,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         practice_path = 'latihan-uas-metodologi-penelitian-ii/'
         features = (
             (schedule_path, 'Jadwal Kuliah Lengkap', 'Cek waktu, lokasi, dan pengajar dalam WITA.'),
-            *([('#skill-lab', 'Skill Lab', 'Buka modul dan materi keterampilan klinis.')] if skill_lab else []),
+            ('belajar-osce/', 'Skill Lab', 'Buka modul dan materi keterampilan klinis.'),
             *([('#prioritas-ujian', 'Prioritas Ujian', 'Lihat topik dan distribusi soal dari blueprint ujian.')] if blueprint else []),
             (practice_path, 'Latihan Soal / CBT', 'Latihan dan simulasi CBT Metodologi Penelitian II.'),
             ('skdi/', 'Database SKDI', 'Cari kompetensi dokter dan tandai progres belajar.'),
