@@ -1028,6 +1028,18 @@ if (siteVisitors) {
   });
 }
 
+const manuscriptInitial = document.querySelector('[data-initial-art]');
+if (manuscriptInitial) {
+  const image = new Image();
+  image.src = manuscriptInitial.dataset.initialArt;
+  image.decode().then(() => {
+    manuscriptInitial.style.setProperty('--initial-art', `url("${image.src}")`);
+    manuscriptInitial.classList.add('initial-art-loaded');
+  }, () => {
+    // Keep the text initial visible when the decorative image fails.
+  });
+}
+
 const journalMode = document.querySelector('.journal-mode-group');
 if (journalMode) {
   const root = document.documentElement;
@@ -1068,7 +1080,7 @@ if (engagement) {
     if (pending) return;
     pending = true;
     lastChange = change;
-    retry.disabled = true;
+    retry.setAttribute('aria-disabled', 'true');
     status.textContent = '';
     try {
       const response = await fetch('/api/journal-engagement', {
@@ -1083,13 +1095,20 @@ if (engagement) {
         button.setAttribute('aria-pressed', String(Boolean(data[button.dataset.reaction])));
         button.disabled = false;
       }
+      if (!retry.hidden) {
+        status.textContent = change.reaction ? 'Reaksi tersimpan.' : 'Jumlah interaksi sudah dimuat.';
+        if (document.activeElement === retry) {
+          const target = reactions.find(button => button.dataset.reaction === change.reaction) ?? reactions[0];
+          target.focus();
+        }
+      }
       retry.hidden = true;
     } catch {
       status.textContent = change.reaction ? 'Reaksi gagal disimpan.' : 'Jumlah interaksi belum bisa dimuat.';
       retry.hidden = false;
     } finally {
       pending = false;
-      retry.disabled = false;
+      retry.removeAttribute('aria-disabled');
     }
   }
 
