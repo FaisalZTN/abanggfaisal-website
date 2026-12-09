@@ -207,6 +207,7 @@ def write(path,title,desc,body,section='home',item=None):
           <span><span class="site-footer-platform">Instagram</span> @abanggfaisal</span>
         </a>
       </div>
+      <a class="site-footer-support" href="/ruang-belajar/#dukungan">terbantu? traktir kopi :D</a>
       {'''<section class="site-visitors" aria-label="Pengunjung unik per browser">
         <h2>Pengunjung website</h2>
         <dl>

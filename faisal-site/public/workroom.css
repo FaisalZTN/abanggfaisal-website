@@ -67,10 +67,12 @@ header { display: flex; justify-content: space-between; align-items: center; min
   border-top: 1px solid var(--line);
   padding-block: 1.1rem;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 1.25rem;
 }
+.workroom-footer-support { color: var(--ink); font-size: .85rem; text-decoration: underline; }
 .workroom-logo { display: grid; place-items: center; color: var(--ink); }
 .workroom-logo svg { width: 1.35rem; height: 1.35rem; }
 .workroom-logo.googlecalendar { color: #70a8ff; }
