@@ -86,6 +86,7 @@
         "id": "kms",
         "title": "Keluhan Muskuloskeletal",
         "source": "Modul Skill Lab 4- Blok KMS - 2026.pdf",
+        "interactive_url": "/modul/osce-kms.html",
         "material_url": "/ruang-belajar/blok/kms/#skill-lab",
         "topics": [
           {"id": "kms-1", "title": "Anamnesis pada gangguan sistem muskuloskeletal", "page": 7},
