@@ -700,6 +700,12 @@ async function checkJournalFooter(page, width) {
   } else {
     assert.ok(brand.y + brand.height <= instagram.y + 1);
     assert.ok(instagram.y + instagram.height <= copyright.y + 1);
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const backToTop = page.getByRole('button', { name: 'Kembali ke atas' });
+    await backToTop.waitFor();
+    const button = await backToTop.boundingBox();
+    const visibleStats = await footer.getByRole('region', { name: 'Pengunjung unik per browser' }).boundingBox();
+    assert.ok(visibleStats.y + visibleStats.height <= button.y + 1, 'Back-to-top must clear the visitor statistics');
   }
 }
 

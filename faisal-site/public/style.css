@@ -2204,6 +2204,11 @@ body:has(.public-editorial, .journal-index-hero, .journal-reader) .site-footer-s
 @media (max-width: 700px) {
   body:has(.public-editorial, .journal-index-hero, .journal-reader) .site-footer-bottom { align-items: flex-start; flex-direction: column-reverse; gap: 0; }
   body:has(.public-editorial, .journal-index-hero, .journal-reader) .site-footer-social { padding: 0; }
+  body:has(.journal-index-hero, .journal-reader) .site-footer-bottom { gap: .5rem; }
+  body:has(.journal-index-hero, .journal-reader) > .site-footer {
+    /* Leave room for the fixed 48px back-to-top button at the end of the page. */
+    padding-block-end: calc(48px + max(1rem, env(safe-area-inset-bottom)));
+  }
 }
 
 /* Journal detail and Metpen session screens */
