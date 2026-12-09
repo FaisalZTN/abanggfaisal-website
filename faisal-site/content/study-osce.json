@@ -96,6 +96,7 @@
       },
       {
         "id": "knp",
+        "interactive_url": "/modul/osce-knp.html",
         "title": "Keluhan Neuropsikiatri",
         "source": "Modul Skill Lab 4 - Blok KNP - 2026.pdf",
         "topics": [
@@ -106,6 +107,7 @@
       },
       {
         "id": "ksi",
+        "interactive_url": "/modul/osce-ksi.html",
         "title": "Keluhan Sensoris dan Integumentum",
         "source": "modul-skill-lab-4-ksi-2026.pdf",
         "pdf_url": "/dokumen/modul-skill-lab-4-ksi-2026.pdf",

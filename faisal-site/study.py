@@ -349,7 +349,7 @@ def render_osce(catalogue, e):
         if block.get('interactive_url'):
             url = e(block['interactive_url'])
             content = (f'<p><a class="link-action" href="{url}">Buka ringkasan di halaman penuh @@arrow-right@@</a></p>'
-                       f'<iframe class="osce-interactive" data-osce-kms-src="{url}" sandbox="allow-scripts" '
+                       f'<iframe class="osce-interactive" data-osce-src="{url}" sandbox="allow-scripts" '
                        f'title="Ringkasan OSCE {title}"></iframe>' + content)
         return (f'<section id="osce-block-{block_id}" data-osce-block{hidden}>'
                 f'<h2>{title}</h2>{content}</section>')
