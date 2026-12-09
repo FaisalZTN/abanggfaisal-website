@@ -1,0 +1,515 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "topic": "Hemiptera & Kepik",
+      "source": "Foto slide",
+      "question": "Apakah nama preparat pada foto slide nomor 20 di atas?",
+      "options": [
+        "Diagram Famili Reduviidae (Triatoma)",
+        "Diagram Lalat Rumah (Musca domestica)",
+        "Diagram Cimex hemipterus",
+        "Diagram Culicoides sp.",
+        "Diagram Pediculus humanus var. corporis"
+      ],
+      "correct": 0,
+      "explanation": "Preparat #1 (Slide #20): Diagram Famili Reduviidae (Triatoma / kissing bug). Tampak beberapa stadium nimfa dan dewasa dengan kepala memanjang berbentuk kerucut serta probosis yang khas.",
+      "image": "/quiz-images/ksi/parasitologi-2cf6741d274e.jpg",
+      "imageCaption": "Foto slide preparat 1"
+    },
+    {
+      "id": 2,
+      "topic": "Hemiptera & Kepik",
+      "source": "Foto mikroskopis",
+      "question": "Apakah nama preparat mikroskopis pada gambar di atas?",
+      "options": [
+        "Phtirus pubis",
+        "Cimex hemipterus",
+        "Pediculus humanus var. capitis",
+        "Xenopsylla cheopis",
+        "Hard ticks (betina)"
+      ],
+      "correct": 1,
+      "explanation": "Preparat #2 (Mikroskop): Cimex hemipterus (kutu busuk). Ciri khasnya bertubuh oval pipih dorsoventral, tidak bersayap (hanya ada wing pads), antena 4 segmen, dan abdomen bersegmen lebar.",
+      "image": "/quiz-images/ksi/parasitologi-ab4300494cc6.jpg",
+      "imageCaption": "Foto mikroskopis preparat 2"
+    },
+    {
+      "id": 3,
+      "topic": "Kutu (Anoplura)",
+      "source": "Foto slide",
+      "question": "Apakah nama preparat pada foto slide nomor 27 di atas?",
+      "options": [
+        "Pediculus humanus var. corporis",
+        "Phtirus pubis",
+        "Lactrodectus mactans",
+        "Hard ticks (betina)",
+        "Cimex hemipterus"
+      ],
+      "correct": 1,
+      "explanation": "Preparat #3 (Slide #27): Phtirus pubis (kutu kemaluan / crab louse). Tampak tubuh pendek melebar menyerupai kepiting dengan pasangan kaki ke-2 dan ke-3 yang sangat besar bercakar kuat.",
+      "image": "/quiz-images/ksi/parasitologi-27d16975fb7f.jpg",
+      "imageCaption": "Foto slide preparat 3"
+    },
+    {
+      "id": 4,
+      "topic": "Kutu (Anoplura)",
+      "source": "Foto mikroskopis",
+      "question": "Apakah nama preparat mikroskopis beserta jenis kelaminnya pada gambar di atas?",
+      "options": [
+        "Phtirus pubis (jantan)",
+        "Phtirus pubis (betina)",
+        "Pediculus humanus var. capitis (jantan)",
+        "Larva Leptotrombidium sp.",
+        "Ctenocephalides canis"
+      ],
+      "correct": 0,
+      "explanation": "Preparat #4 (Mikroskop): Phtirus pubis jantan. Tubuh pendek melebar seperti kepiting dengan 3 pasang kaki (pasangan ke-2 & ke-3 besar dengan cakar kuat), dan ujung posterior abdomen runcing/membulat tidak berlekuk.",
+      "image": "/quiz-images/ksi/parasitologi-9e0cc4537bf9.jpg",
+      "imageCaption": "Foto mikroskopis preparat 4"
+    },
+    {
+      "id": 5,
+      "topic": "Lalat & Vektor",
+      "source": "Foto slide",
+      "question": "Apakah nama preparat pada foto slide nomor 5 di atas?",
+      "options": [
+        "Lalat Phlebotomus verrucarum",
+        "Lalat Glossina palpalis (lalat tse-tse)",
+        "Lalat Simulium damnosum",
+        "Lalat Chrysops dimidiata",
+        "Culicoides sp."
+      ],
+      "correct": 0,
+      "explanation": "Preparat #5 (Slide #5): Lalat Phlebotomus verrucarum (sandfly). Lalat kecil berbulu lebat dengan sayap tegak berbentuk huruf V saat istirahat dan kaki panjang ramping.",
+      "image": "/quiz-images/ksi/parasitologi-53ccfa23aa61.jpg",
+      "imageCaption": "Foto slide preparat 5"
+    },
+    {
+      "id": 6,
+      "topic": "Lalat & Vektor",
+      "source": "Foto slide",
+      "question": "Apakah nama preparat pada foto slide nomor 6 di atas?",
+      "options": [
+        "Lalat Simulium damnosum (betina)",
+        "Lalat Glossina palpalis (lalat tse-tse)",
+        "Lalat Phlebotomus verrucarum",
+        "Lalat Chrysops dimidiata (betina)",
+        "Diagram Lalat Rumah (Musca domestica)"
+      ],
+      "correct": 1,
+      "explanation": "Preparat #6 (Slide #6): Lalat Glossina palpalis (lalat tse-tse). Pada film tampak lalat dewasa dengan sayap terlipat menyilang seperti gunting di bagian bawah, serta sediaan apus darah berisi Trypanosoma di bagian atas.",
+      "image": "/quiz-images/ksi/parasitologi-89f1cc3db877.jpg",
+      "imageCaption": "Foto slide preparat 6"
+    },
+    {
+      "id": 7,
+      "topic": "Lalat & Vektor",
+      "source": "Foto slide",
+      "question": "Apakah nama preparat empat panel (larva, pupa, dewasa, sayap) pada foto slide nomor 8 di atas?",
+      "options": [
+        "Simulium sp.",
+        "Culicoides sp.",
+        "Phlebotomus verrucarum",
+        "Musca domestica",
+        "Chrysops dimidiata"
+      ],
+      "correct": 1,
+      "explanation": "Preparat #7 (Slide #8): Culicoides (biting midges). Tampak empat panel: larva memanjang, pupa, dewasa bersayap bercak-bercak khas (spotted wings), dan detail sayap.",
+      "image": "/quiz-images/ksi/parasitologi-c56155b13d68.jpg",
+      "imageCaption": "Foto slide preparat 7"
+    },
+    {
+      "id": 8,
+      "topic": "Lalat & Vektor",
+      "source": "Foto slide",
+      "question": "Apakah nama preparat pada foto slide nomor 17 di atas?",
+      "options": [
+        "Larva & pupa Simulium (aquatic stage)",
+        "Culicoides (larva, pupa, dewasa, sayap)",
+        "Larva Leptotrombidium sp.",
+        "Posterior spiracle Musca domestica",
+        "Lalat Simulium damnosum (jantan)"
+      ],
+      "correct": 0,
+      "explanation": "Preparat #8 (Slide #17): Larva & pupa Simulium (aquatic stage). Panel kiri menampilkan larva dengan kepala berkipas (cephalic fan) menempel pada substrat air mengalir, dan panel kanan pupa dalam kokon.",
+      "image": "/quiz-images/ksi/parasitologi-d90db6b35f6e.jpg",
+      "imageCaption": "Foto slide preparat 8"
+    },
+    {
+      "id": 9,
+      "topic": "Lalat & Vektor",
+      "source": "Foto slide",
+      "question": "Apakah nama preparat pada foto slide nomor 15 di atas?",
+      "options": [
+        "Lalat Simulium",
+        "Lalat Glossina palpalis",
+        "Lalat Phlebotomus verrucarum",
+        "Lalat Chrysops dimidiata",
+        "Pinjal (Tunga penetrans)"
+      ],
+      "correct": 0,
+      "explanation": "Preparat #9 (Slide #15): Lalat Simulium (blackfly). Tampak lalat bertubuh pendek kekar dengan toraks melengkung (punuk/humpback) dan sayap lebar jernih.",
+      "image": "/quiz-images/ksi/parasitologi-fa3036bc19f2.jpg",
+      "imageCaption": "Foto slide preparat 9"
+    },
+    {
+      "id": 10,
+      "topic": "Lalat & Vektor",
+      "source": "Foto slide",
+      "question": "Apakah nama preparat beserta peran vektornya pada foto slide nomor 10 di atas?",
+      "options": [
+        "Simulium sp. (vektor filariasis)",
+        "Chrysops dimidiata (vektor loiasis)",
+        "Glossina palpalis (vektor tripanosomiasis)",
+        "Xenopsylla cheopis (vektor pes)",
+        "Larva Leptotrombidium sp. (vektor scrub typhus)"
+      ],
+      "correct": 0,
+      "explanation": "Preparat #10 (Slide #10): Simulium sp. (vektor filariasis / onchocerciasis). Merupakan slide film lalat hitam (blackfly) bertubuh kekar dengan sayap lebar.",
+      "image": "/quiz-images/ksi/parasitologi-aa02a910a9f0.jpg",
+      "imageCaption": "Foto slide preparat 10"
+    },
+    {
+      "id": 11,
+      "topic": "Lalat & Vektor",
+      "source": "Foto slide",
+      "question": "Apakah nama preparat pada foto slide film nomor 72 (berlatar gelap) di atas?",
+      "options": [
+        "Larva Simulium",
+        "Larva Leptotrombidium sp.",
+        "Posterior spiracle Musca domestica",
+        "Cimex hemipterus",
+        "Pediculus humanus var. corporis"
+      ],
+      "correct": 0,
+      "explanation": "Preparat #11: Larva Simulium. Tampak larva berbentuk gada/silindris dengan bagian posterior melebar dan bagian kepala di ujung memiliki sepasang kipas mulut (cephalic fans).",
+      "image": "/quiz-images/ksi/parasitologi-ef805f903d86.jpg",
+      "imageCaption": "Foto slide preparat 11"
+    },
+    {
+      "id": 12,
+      "topic": "Lalat & Vektor",
+      "source": "Foto slide",
+      "question": "Apakah nama preparat pada foto slide nomor 7 di atas?",
+      "options": [
+        "Lalat Simulium damnosum (betina)",
+        "Lalat Simulium damnosum (jantan)",
+        "Lalat Chrysops dimidiata (betina)",
+        "Lalat Glossina palpalis",
+        "Diagram Lalat Rumah"
+      ],
+      "correct": 0,
+      "explanation": "Preparat #12 (Slide #7): Lalat Simulium damnosum (betina). Pada betina, kedua mata majemuk terpisah jelas oleh dahi (dichoptic), berbeda dari jantan yang matanya sangat besar dan berdempetan (holoptic).",
+      "image": "/quiz-images/ksi/parasitologi-a4dda0ac3e0b.jpg",
+      "imageCaption": "Foto slide preparat 12"
+    },
+    {
+      "id": 13,
+      "topic": "Lalat & Vektor",
+      "source": "Foto slide",
+      "question": "Apakah nama preparat pada foto slide nomor 9 di atas?",
+      "options": [
+        "Lalat Simulium damnosum (betina)",
+        "Lalat Simulium damnosum (jantan) / lalat kerbau",
+        "Lalat Phlebotomus verrucarum",
+        "Lalat Glossina palpalis",
+        "Lalat Chrysops dimidiata"
+      ],
+      "correct": 1,
+      "explanation": "Preparat #13 (Slide #9): Lalat Simulium damnosum (jantan) / lalat kerbau. Perhatikan mata majemuknya yang sangat besar dan saling bertemu di bagian atas kepala (holoptic).",
+      "image": "/quiz-images/ksi/parasitologi-1ca72c87bfef.jpg",
+      "imageCaption": "Foto slide preparat 13"
+    },
+    {
+      "id": 14,
+      "topic": "Lalat & Vektor",
+      "source": "Foto mikroskopis",
+      "question": "Apakah nama preparat mikroskopis pada gambar di atas?",
+      "options": [
+        "Larva Simulium",
+        "Larva Leptotrombidium sp.",
+        "Posterior spiracle Musca domestica",
+        "Pediculus humanus var. capitis (jantan)",
+        "Phtirus pubis (jantan)"
+      ],
+      "correct": 0,
+      "explanation": "Preparat #14 (Mikroskop): Larva Simulium. Tampak tubuh memanjang bersegmen dengan bagian posterior sedikit menggembung dan struktur cephalic fan di ujung anterior.",
+      "image": "/quiz-images/ksi/parasitologi-13916d5f8002.jpg",
+      "imageCaption": "Foto mikroskopis preparat 14"
+    },
+    {
+      "id": 15,
+      "topic": "Pinjal (Siphonaptera)",
+      "source": "Foto mikroskopis",
+      "question": "Apakah nama preparat mikroskopis beserta jenis kelaminnya pada gambar di atas?",
+      "options": [
+        "Xenopsylla cheopis (betina)",
+        "Xenopsylla cheopis (jantan)",
+        "Ctenocephalides felis",
+        "Ctenocephalides canis",
+        "Cimex hemipterus"
+      ],
+      "correct": 0,
+      "explanation": "Preparat #15 (Mikroskop): Xenopsylla cheopis betina (pinjal tikus). Tidak memiliki genal comb maupun pronotal comb (ctenidia negatif), kepala membulat, dan pada abdomen betina terdapat spermateka tanpa struktur aedeagus melingkar.",
+      "image": "/quiz-images/ksi/parasitologi-f47e3a6a38ba.jpg",
+      "imageCaption": "Foto mikroskopis preparat 15"
+    },
+    {
+      "id": 16,
+      "topic": "Pinjal (Siphonaptera)",
+      "source": "Foto mikroskopis",
+      "question": "Apakah nama preparat mikroskopis beserta jenis kelaminnya pada gambar di atas?",
+      "options": [
+        "Xenopsylla cheopis (betina)",
+        "Xenopsylla cheopis (jantan)",
+        "Ctenocephalides felis",
+        "Ctenocephalides canis",
+        "Phtirus pubis (jantan)"
+      ],
+      "correct": 1,
+      "explanation": "Preparat #16 (Mikroskop): Xenopsylla cheopis jantan. Ciri khasnya tidak memiliki genal/pronotal comb serta tampak organ kopulasi jantan (aedeagus/penis rod melingkar) di dalam abdomen.",
+      "image": "/quiz-images/ksi/parasitologi-55fc0450ae52.jpg",
+      "imageCaption": "Foto mikroskopis preparat 16"
+    },
+    {
+      "id": 17,
+      "topic": "Lalat & Vektor",
+      "source": "Foto slide",
+      "question": "Apakah nama preparat pada foto slide nomor 18 di atas?",
+      "options": [
+        "Diagram Lalat Rumah (Musca domestica)",
+        "Diagram Famili Reduviidae (Triatoma)",
+        "Lalat Glossina palpalis",
+        "Culicoides sp.",
+        "Ticks : Rickettsia"
+      ],
+      "correct": 0,
+      "explanation": "Preparat #17 (Slide #18): Diagram lalat rumah (Musca domestica dan perbandingan beberapa spesies lalat).",
+      "image": "/quiz-images/ksi/parasitologi-7a71befd763c.jpg",
+      "imageCaption": "Foto slide preparat 17"
+    },
+    {
+      "id": 18,
+      "topic": "Lalat & Vektor",
+      "source": "Foto mikroskopis",
+      "question": "Apakah nama preparat mikroskopis yang ditunjuk pada gambar di atas?",
+      "options": [
+        "Posterior spiracle Musca domestica",
+        "Larva Simulium",
+        "Larva Leptotrombidium sp.",
+        "Spermateka Xenopsylla cheopis",
+        "Hard ticks (betina)"
+      ],
+      "correct": 0,
+      "explanation": "Preparat #18 (Mikroskop): Posterior spiracle larva Musca domestica. Tampak sepasang lempeng spirakel posterior berbentuk huruf D dengan tiga celah pernapasan yang berkelok-kelok khas (sinuous slits).",
+      "image": "/quiz-images/ksi/parasitologi-5bcf4a1383b9.jpg",
+      "imageCaption": "Foto mikroskopis preparat 18"
+    },
+    {
+      "id": 19,
+      "topic": "Pinjal (Siphonaptera)",
+      "source": "Foto mikroskopis",
+      "question": "Apakah nama preparat pinjal mikroskopis pada gambar di atas?",
+      "options": [
+        "Ctenocephalides felis",
+        "Ctenocephalides canis",
+        "Xenopsylla cheopis (betina)",
+        "Xenopsylla cheopis (jantan)",
+        "Pediculus humanus var. capitis"
+      ],
+      "correct": 0,
+      "explanation": "Preparat #19 (Mikroskop): Ctenocephalides felis (pinjal kucing). Memiliki genal comb dan pronotal comb, dengan bentuk dahi lebih memanjang/landai serta spina pertama genal comb hampir sama panjang dengan spina kedua.",
+      "image": "/quiz-images/ksi/parasitologi-e0f84e33a270.jpg",
+      "imageCaption": "Foto mikroskopis preparat 19"
+    },
+    {
+      "id": 20,
+      "topic": "Pinjal (Siphonaptera)",
+      "source": "Foto mikroskopis",
+      "question": "Apakah nama preparat pinjal mikroskopis pada gambar di atas?",
+      "options": [
+        "Ctenocephalides felis",
+        "Ctenocephalides canis",
+        "Xenopsylla cheopis (betina)",
+        "Phtirus pubis",
+        "Cimex hemipterus"
+      ],
+      "correct": 1,
+      "explanation": "Preparat #20 (Mikroskop): Ctenocephalides canis (pinjal anjing). Memiliki genal comb dan pronotal comb, namun kepala tampak lebih membulat (tumpul) di anterior dan spina pertama genal comb lebih pendek (±setengah) dari spina kedua.",
+      "image": "/quiz-images/ksi/parasitologi-80617eb2d040.jpg",
+      "imageCaption": "Foto mikroskopis preparat 20"
+    },
+    {
+      "id": 21,
+      "topic": "Lalat & Vektor",
+      "source": "Foto slide",
+      "question": "Apakah nama preparat pada foto slide nomor 14 di atas?",
+      "options": [
+        "Lalat Chrysops dimidiata (betina) / vektor Loiasis",
+        "Lalat Glossina palpalis (lalat tse-tse)",
+        "Lalat Simulium damnosum (betina)",
+        "Lalat Phlebotomus verrucarum",
+        "Culicoides sp."
+      ],
+      "correct": 0,
+      "explanation": "Preparat #21 (Slide #14): Lalat Chrysops dimidiata (betina) / vektor Loiasis (Loa loa). Tampak lalat rusa (deerfly) berukuran sedang dengan pita gelap melintang yang khas pada sayapnya.",
+      "image": "/quiz-images/ksi/parasitologi-cc831524b702.jpg",
+      "imageCaption": "Foto slide preparat 21"
+    },
+    {
+      "id": 22,
+      "topic": "Pinjal (Siphonaptera)",
+      "source": "Foto slide",
+      "question": "Apakah nama preparat pada foto slide nomor 21 (menampilkan lesi kaki di panel bawah) di atas?",
+      "options": [
+        "Pinjal (Tunga penetrans / tungiasis)",
+        "Lactrodectus mactans",
+        "Pediculus humanus var. corporis",
+        "Cimex hemipterus",
+        "Ticks : Rickettsia"
+      ],
+      "correct": 0,
+      "explanation": "Preparat #22 (Slide #21): Pinjal (menampilkan Tunga penetrans dan manifestasi klinisnya pada kaki/tungiasis).",
+      "image": "/quiz-images/ksi/parasitologi-c955c4ca115f.jpg",
+      "imageCaption": "Foto slide preparat 22"
+    },
+    {
+      "id": 23,
+      "topic": "Kutu (Anoplura)",
+      "source": "Foto mikroskopis",
+      "question": "Apakah nama preparat mikroskopis beserta jenis kelaminnya pada gambar di atas?",
+      "options": [
+        "Pediculus humanus var. capitis (betina)",
+        "Pediculus humanus var. capitis (jantan)",
+        "Phtirus pubis (betina)",
+        "Phtirus pubis (jantan)",
+        "Cimex hemipterus"
+      ],
+      "correct": 0,
+      "explanation": "Preparat #23 (Mikroskop): Pediculus humanus var. capitis (betina). Tubuh memanjang dengan 3 pasang kaki berukuran hampir sama, dan ujung posterior abdomen berlekuk membentuk huruf V (bilobed) tanpa aedeagus.",
+      "image": "/quiz-images/ksi/parasitologi-fb18e22c42c5.jpg",
+      "imageCaption": "Foto mikroskopis preparat 23"
+    },
+    {
+      "id": 24,
+      "topic": "Kutu (Anoplura)",
+      "source": "Foto mikroskopis",
+      "question": "Apakah nama preparat mikroskopis beserta jenis kelaminnya pada gambar di atas?",
+      "options": [
+        "Pediculus humanus var. capitis (betina)",
+        "Pediculus humanus var. capitis (jantan)",
+        "Phtirus pubis (jantan)",
+        "Cimex hemipterus",
+        "Larva Simulium"
+      ],
+      "correct": 1,
+      "explanation": "Preparat #24 (Mikroskop): Pediculus humanus var. capitis (jantan). Tubuh memanjang, ujung posterior abdomen membulat (tidak berlekuk) dan tampak struktur aedeagus runcing di bagian tengah segmen akhir abdomen.",
+      "image": "/quiz-images/ksi/parasitologi-5ddb4f62d751.jpg",
+      "imageCaption": "Foto mikroskopis preparat 24"
+    },
+    {
+      "id": 25,
+      "topic": "Kutu (Anoplura)",
+      "source": "Foto slide",
+      "question": "Apakah nama preparat pada foto slide nomor 26 di atas?",
+      "options": [
+        "Pediculus humanus var. corporis",
+        "Phtirus pubis",
+        "Cimex hemipterus",
+        "Lactrodectus mactans",
+        "Hard ticks (betina)"
+      ],
+      "correct": 0,
+      "explanation": "Preparat #25 (Slide #26): Pediculus humanus var. corporis (kutu badan), beserta gambar detail ujung abdomen jantan dan telur (nit) yang menempel pada serat/rambut.",
+      "image": "/quiz-images/ksi/parasitologi-6814bb1e44b2.jpg",
+      "imageCaption": "Foto slide preparat 25"
+    },
+    {
+      "id": 26,
+      "topic": "Arachnida (Laba-laba, Sengkenit & Tungau)",
+      "source": "Foto slide",
+      "question": "Apakah nama preparat pada foto slide nomor 28 di atas?",
+      "options": [
+        "Lactrodectus mactans (Black widow spider)",
+        "Hard ticks (betina)",
+        "Phtirus pubis",
+        "Larva Leptotrombidium sp.",
+        "Diagram Famili Reduviidae"
+      ],
+      "correct": 0,
+      "explanation": "Preparat #26 (Slide #28): Lactrodectus mactans / Black widow spider (laba-laba janda hitam), dengan ciri 4 pasang kaki panjang dan abdomen membulat.",
+      "image": "/quiz-images/ksi/parasitologi-17dfed09ffa1.jpg",
+      "imageCaption": "Foto slide preparat 26"
+    },
+    {
+      "id": 27,
+      "topic": "Arachnida (Laba-laba, Sengkenit & Tungau)",
+      "source": "Foto slide",
+      "question": "Apakah nama preparat diagram penularan penyakit pada foto slide nomor 23 di atas?",
+      "options": [
+        "Ticks : Rickettsia",
+        "Hard ticks : Coxiella burnetti",
+        "Hard ticks (betina)",
+        "Diagram Lalat Rumah",
+        "Diagram Famili Reduviidae (Triatoma)"
+      ],
+      "correct": 0,
+      "explanation": "Preparat #27 (Slide #23): Ticks : Rickettsia (siklus transmisi penyakit rickettsiosis yang diperantarai sengkenit/ticks pada manusia dan hewan).",
+      "image": "/quiz-images/ksi/parasitologi-27c0f6e4df77.jpg",
+      "imageCaption": "Foto slide preparat 27"
+    },
+    {
+      "id": 28,
+      "topic": "Arachnida (Laba-laba, Sengkenit & Tungau)",
+      "source": "Foto slide",
+      "question": "Apakah nama preparat pada foto slide film (hard ticks & patogennya) di atas?",
+      "options": [
+        "Hard ticks : Coxiella burnetti",
+        "Ticks : Rickettsia",
+        "Hard ticks (betina)",
+        "Lactrodectus mactans",
+        "Larva Leptotrombidium sp."
+      ],
+      "correct": 0,
+      "explanation": "Preparat #28: Hard ticks : Coxiella burnetti (sengkenit keras sebagai vektor/reservoir Coxiella burnetti penyebab Q fever).",
+      "image": "/quiz-images/ksi/parasitologi-6c6358fb5408.jpg",
+      "imageCaption": "Foto slide preparat 28"
+    },
+    {
+      "id": 29,
+      "topic": "Arachnida (Laba-laba, Sengkenit & Tungau)",
+      "source": "Foto slide",
+      "question": "Apakah nama preparat pada foto slide nomor 22 di atas?",
+      "options": [
+        "Hard ticks (betina)",
+        "Hard ticks : Coxiella burnetti",
+        "Ticks : Rickettsia",
+        "Lactrodectus mactans",
+        "Phtirus pubis"
+      ],
+      "correct": 0,
+      "explanation": "Preparat #29 (Slide #22): Hard ticks (betina). Perhatikan perisai dorsal (scutum) pada sengkenit keras betina hanya menutupi sebagian kecil sisi anterior punggung sehingga abdomen dapat mengembang besar saat menghisap darah.",
+      "image": "/quiz-images/ksi/parasitologi-c61b7e89abb0.jpg",
+      "imageCaption": "Foto slide preparat 29"
+    },
+    {
+      "id": 30,
+      "topic": "Arachnida (Laba-laba, Sengkenit & Tungau)",
+      "source": "Foto mikroskopis",
+      "question": "Apakah nama preparat mikroskopis pada gambar di atas?",
+      "options": [
+        "Larva Leptotrombidium sp.",
+        "Phtirus pubis (jantan)",
+        "Larva Simulium",
+        "Posterior spiracle Musca domestica",
+        "Hard ticks (betina)"
+      ],
+      "correct": 0,
+      "explanation": "Preparat #30 (Mikroskop): Larva Leptotrombidium sp. (tungau/chigger). Ciri khas stadium larva tungau adalah hanya memiliki 3 pasang kaki (6 kaki/hexapod) dengan skutum dorsal kecil dan rambut tubuh halus, bertindak sebagai vektor scrub typhus (Orientia tsutsugamushi).",
+      "image": "/quiz-images/ksi/parasitologi-c4ce5acbdb76.jpg",
+      "imageCaption": "Foto mikroskopis preparat 30"
+    }
+  ],
+  "quota": {}
+}
