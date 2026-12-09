@@ -976,6 +976,58 @@ if (journalStory) {
   });
 }
 
+const siteVisitors = document.querySelector('.site-visitors');
+if (siteVisitors) {
+  const endpoint = '/api/site-visitors';
+  const counters = [...siteVisitors.querySelectorAll('[data-visit-count]')];
+  const status = siteVisitors.querySelector('.site-visitors-status');
+  const number = new Intl.NumberFormat('id-ID');
+  let busy = false;
+  let lastRefresh = 0;
+
+  async function registerVisit() {
+    if (navigator.globalPrivacyControl === true) return;
+    try {
+      const day = String(Math.floor((Date.now() + 8 * 3_600_000) / 86_400_000));
+      if (localStorage.getItem('site-visitor-day') === day) return;
+      const visitor = localStorage.getItem('site-visitor') || crypto.randomUUID();
+      localStorage.setItem('site-visitor', visitor);
+      const result = await fetch(endpoint, {
+        method: 'POST', headers: { 'X-Site-Visitor': visitor }, signal: AbortSignal.timeout(8000),
+      });
+      if (result.ok) localStorage.setItem('site-visitor-day', day);
+    } catch {
+      // Statistics can still be read when storage or visit registration is unavailable.
+    }
+  }
+
+  async function refresh() {
+    if (document.hidden || busy) return;
+    busy = true;
+    try {
+      await registerVisit();
+      const response = await fetch(endpoint, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+      if (!response.ok) throw new Error('Visitor statistics unavailable');
+      const counts = await response.json();
+      if (!counters.every(el => Number.isSafeInteger(counts[el.dataset.visitCount]) && counts[el.dataset.visitCount] >= 0)) {
+        throw new Error('Invalid visitor counts');
+      }
+      for (const el of counters) el.textContent = number.format(counts[el.dataset.visitCount]);
+      status.hidden = true;
+    } catch {
+      status.hidden = false;
+    } finally {
+      busy = false;
+      lastRefresh = Date.now();
+    }
+  }
+  void refresh();
+  setInterval(refresh, 60_000);
+  document.addEventListener('visibilitychange', () => {
+    if (Date.now() - lastRefresh >= 60_000) void refresh();
+  });
+}
+
 const journalMode = document.querySelector('.journal-mode-group');
 if (journalMode) {
   const root = document.documentElement;

@@ -3,6 +3,7 @@
   "include": [
     "/api/study-comments",
     "/api/journal-engagement",
+    "/api/site-visitors",
     "/workroom",
     "/workroom/*"
   ],

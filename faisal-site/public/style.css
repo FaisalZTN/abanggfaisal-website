@@ -2303,3 +2303,26 @@ body:has(.public-editorial) .site-footer-social svg { display: none; }
   .metpen .metpen-step > span { display: inline; }
   .metpen-question-actions #metpen-check:not([hidden]) { order: 1; width: 100%; justify-content: center; }
 }
+
+.site-visitors {
+  width: 100%;
+  grid-column: 1 / -1;
+  align-self: stretch;
+  padding-block: .8rem;
+  border-block-start: 1px solid var(--line);
+}
+.site-visitors h2 {
+  margin: 0 0 .5rem;
+  color: inherit;
+  font: 650 .875rem/1.4 var(--font-ui);
+}
+.site-visitors dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .15rem 1rem;
+  max-width: 28rem;
+  margin: 0;
+}
+.site-visitors dl > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+.site-visitors dt, .site-visitors-status { color: var(--muted); font-size: .75rem; line-height: 1.4; }
+.site-visitors dd { margin: 0; font: 650 1rem/1.4 var(--font-ui); font-variant-numeric: tabular-nums; }

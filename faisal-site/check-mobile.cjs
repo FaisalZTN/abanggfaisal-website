@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const checkWorkroom = require('./check-workroom.cjs');
+const checkVisitors = require('./check-visitors.cjs');
 
 const base = 'http://localhost:8080';
 const widths = [320, 360, 375, 390, 400, 412, 768, 867, 1024, 1440];
@@ -928,6 +929,7 @@ async function main() {
     await checkSkdiTracker(browser);
     await checkInteractiveAccessibility(browser);
     await checkWorkroom(browser, base);
+    await checkVisitors(browser, base);
   } finally {
     await browser.close();
   }
