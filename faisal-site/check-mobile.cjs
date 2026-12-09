@@ -1153,7 +1153,8 @@ async function checkStudyDesign(browser, width) {
       { title: 'Ruang Belajar', url: base + '/ruang-belajar/' });
     await checkWidth(page, 'Dukungan Ruang Belajar', width);
 
-    await page.getByRole('link', { name: 'Skill Lab', exact: true }).click();
+    await page.getByRole('region', { name: 'Fitur Ruang Belajar' })
+      .getByRole('link', { name: 'Skill Lab', exact: true }).click();
     await page.getByRole('heading', { name: 'Belajar OSCE' }).waitFor();
     await checkWidth(page, 'Belajar OSCE', width);
     const semesterButton = number => page.getByRole('button', { name: 'Semester ' + number });
