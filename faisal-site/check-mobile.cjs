@@ -1138,6 +1138,32 @@ async function checkStudyDesign(browser, width) {
     assert.equal(await semesterButton(3).getAttribute('aria-pressed'), 'true');
     assert.equal(await blockButton('endokrin').getAttribute('aria-pressed'), 'true');
 
+    await semesterButton(5).click();
+    const kmsFrame = page.locator('.osce-interactive');
+    assert.equal(await kmsFrame.getAttribute('src'), null);
+    await blockButton('kms').click();
+    await kmsFrame.evaluate(element => element.scrollIntoView({ block: 'start' }));
+    const module = kmsFrame.contentFrame();
+    const fillScores = module.getByRole('button', { name: 'Tandai Semua 2' });
+    await fillScores.scrollIntoViewIfNeeded();
+    await fillScores.click();
+    await module.getByText(/^100% /).waitFor();
+    await page.goto(base + '/ruang-belajar/belajar-osce/?blok=kms');
+    await module.getByText(/^100% /).waitFor();
+    await module.getByRole('button', { name: 'Dasar-Dasar Bedah' }).click();
+    if (mobile) await module.getByRole('button', { name: /Ringkasan Materi Inti/ }).click();
+    const image = module.getByRole('button', { name: /Pinset Anatomis/ }).first();
+    await image.press('Enter');
+    await module.getByRole('dialog', { name: 'Perbesar Gambar' }).waitFor();
+    await page.keyboard.press('Escape');
+    assert.ok(await module.getByRole('dialog', { name: 'Perbesar Gambar' }).isHidden());
+    if (mobile) {
+      await module.getByRole('link', { name: 'Belajar OSCE' }).press('Enter');
+      await page.waitForFunction(() => document.activeElement?.getAttribute('aria-controls') === 'osce-block-kms');
+    }
+    await blockButton('knp').click();
+    assert.ok(await kmsFrame.isHidden());
+
     await page.goto(base + '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/');
     await page.getByRole('heading', { name: 'Latihan Soal', exact: true }).waitFor();
     const packageOption = page.locator('#metpen-package option:checked');

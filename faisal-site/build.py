@@ -617,8 +617,11 @@ with (D/'_headers').open('a') as headers:
         headers.write(f'\n{url}\n  Cache-Control: public, max-age=31536000, immutable\n')
     headers.write(f"""
 /*
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'sha256-{theme_hash}' https://static.cloudflareinsights.com/beacon.min.js https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com https://open.spotify.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; base-uri 'self'; frame-ancestors 'none'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'sha256-{theme_hash}' https://static.cloudflareinsights.com/beacon.min.js https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com https://open.spotify.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; base-uri 'self'; frame-ancestors 'none'
 /admin/*
   ! Content-Security-Policy-Report-Only
+/modul/osce-kms.html
+  ! Content-Security-Policy-Report-Only
+  Content-Security-Policy: frame-ancestors 'self'
 """)
 print(f'Built {len(paths)} pages; preview={preview}')

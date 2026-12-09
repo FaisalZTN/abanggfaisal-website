@@ -2228,6 +2228,27 @@ body > .site-footer {
 }
 .osce-picker button:hover { background: var(--osce-hover); }
 .osce-picker button[aria-pressed="true"] { background: var(--accent); color: #18261f; }
+.osce-interactive {
+  display: block;
+  width: 100%;
+  height: clamp(24rem, 78dvh, 56rem);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: #0d1f18;
+}
+@media (max-width: 600px) {
+  body:has([data-osce-semester]:not([hidden]) #osce-block-kms:not([hidden])) #back-to-top {
+    display: none;
+  }
+  .osce-interactive {
+    width: calc(100% + 40px);
+    height: max(24rem, calc(100dvh - 88px));
+    margin-inline: -20px;
+    border: 0;
+    border-radius: 0;
+    background: var(--journal-forest);
+  }
+}
 .osce-picker button:focus-visible, .study-osce a:focus-visible { outline-color: var(--accent); }
 .osce-module { margin: .55rem 0 1.1rem; color: var(--muted); }
 .osce-unavailable, [data-osce-block] { margin-block: 1.2rem 0; padding-top: 1.25rem; border-top: 1px solid var(--line); }
