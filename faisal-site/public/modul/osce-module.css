@@ -11,7 +11,20 @@
   font-display: swap;
 }
 
-    .osce-back, .topic-label, .topic-title { display: none; }
+    .topic-label, .topic-title { display: none; }
+    .osce-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      min-height: 44px;
+      color: var(--accent-sage);
+      font-size: 13px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .osce-header > .osce-back { display: flex; }
+    .osce-back:hover { text-decoration: underline; }
 
     @media (max-width: 600px) {
       body {

@@ -567,24 +567,7 @@ const TOPIC_DATA = {
       scores = {};
     }
 
-    if (window.parent !== window) {
-      document.querySelector(".osce-back").addEventListener("click", event => {
-        event.preventDefault();
-        window.parent.postMessage({ type: "osce-kms-back" }, location.origin);
-      });
-      window.addEventListener("message", event => {
-        if (event.source !== window.parent || event.origin !== location.origin || event.data?.type !== "osce-kms-scores") return;
-        scores = { ...event.data.scores, ...scores };
-        renderTopic(true);
-      }, { once: true });
-      window.parent.postMessage({ type: "osce-kms-read" }, location.origin);
-    }
-
     function saveScores() {
-      if (window.parent !== window) {
-        window.parent.postMessage({ type: "osce-kms-save", scores }, location.origin);
-        return;
-      }
       try {
         localStorage.setItem("osce_kms_scores_v1", JSON.stringify(scores));
       } catch (e) {}

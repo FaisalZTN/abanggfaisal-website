@@ -2,7 +2,6 @@
   {"semester": 2, "blocks": []},
   {
     "semester": 3,
-    "default_block": "fnru",
     "blocks": [
       {
         "id": "fnru",
@@ -43,7 +42,6 @@
   },
   {
     "semester": 4,
-    "default_block": "respirasi",
     "blocks": [
       {
         "id": "respirasi",
@@ -80,7 +78,6 @@
   },
   {
     "semester": 5,
-    "default_block": "ksi",
     "blocks": [
       {
         "id": "kms",

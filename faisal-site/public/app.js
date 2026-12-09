@@ -458,81 +458,28 @@ async function initializeSkdiTracker(signal) {
 function initializePage(signal) {
   const osce = document.querySelector('[data-study-osce]');
   if (osce) {
-    const frames = new Map([...osce.querySelectorAll('[data-osce-src]')].map(frame =>
-      [frame.closest('[data-osce-block]').id, frame]));
-    const storageKeys = {
-      'osce-block-kms': 'osce_kms_scores_v1',
-      'osce-block-knp': 'osce_knp_scores_v1',
-      'osce-block-ksi': 'ksi_osce_v2_scores',
-    };
-    window.addEventListener('message', event => {
-      if (event.origin !== 'null') return;
-      const frame = [...frames.values()].find(item => item.contentWindow === event.source);
-      if (!frame) return;
-      const id = frame.closest('[data-osce-block]').id;
-      const storageKey = storageKeys[id];
-      if (!storageKey) return;
-      const prefix = id === 'osce-block-kms' ? 'osce-kms' : 'osce-module';
-      if (event.data?.type === prefix + '-back') {
-        const trigger = osce.querySelector(`[aria-controls="${id}"]`);
-        trigger.focus({ preventScroll: true });
-        trigger.scrollIntoView({ block: 'center' });
-        return;
-      }
-      try {
-        const filterEntries = (entries, allowed) => Object.fromEntries(
-          Object.entries(entries ?? {}).slice(0, 512)
-            .filter(([key, value]) => /^[a-z0-9_-]{1,64}$/i.test(key) && allowed.includes(value)));
-        const cleanState = value => id === 'osce-block-ksi' ? {
-          scores: filterEntries(value?.scores, [0, 1, 2]),
-          checkedSteps: filterEntries(value?.checkedSteps, [true, false]),
-          theme: value?.theme === 'light' ? 'light' : 'dark',
-        } : filterEntries(value, [0, 1, 2]);
-        if (event.data?.type === prefix + '-read') {
-          const scores = cleanState(JSON.parse(localStorage.getItem(storageKey)));
-          event.source.postMessage({ type: prefix + '-scores', scores }, '*');
-        } else if (event.data?.type === prefix + '-save') {
-          localStorage.setItem(storageKey, JSON.stringify(cleanState(event.data.scores)));
-        }
-      } catch {
-        // The checklist stays usable when browser storage is unavailable.
-      }
-    }, { signal });
-    function loadVisibleModule() {
-      const frame = osce.querySelector('[data-osce-semester]:not([hidden]) [data-osce-block]:not([hidden]) > [data-osce-src]');
-      if (frame && !frame.hasAttribute('src')) frame.src = frame.dataset.osceSrc;
-    }
-    function selectPanel(buttons, selectedId) {
-      for (const button of buttons) {
-        const id = button.getAttribute('aria-controls');
-        const selected = id === selectedId;
-        button.setAttribute('aria-pressed', selected);
-        const panel = document.getElementById(id);
-        panel.hidden = !selected;
-
-      }
-    }
     const semesters = osce.querySelectorAll('.osce-semester-buttons button');
-    const blockId = 'osce-block-' + new URLSearchParams(location.search).get('blok');
-    const initialBlock = document.getElementById(blockId)?.closest('[data-osce-semester]');
-    if (initialBlock && osce.contains(initialBlock)) {
-      selectPanel(semesters, initialBlock.id);
-      selectPanel(initialBlock.querySelectorAll('.osce-block-buttons button'), blockId);
-    }
-    loadVisibleModule();
-    osce.addEventListener('click', event => {
-      const button = event.target.closest('.osce-picker button');
-      if (!button || button.getAttribute('aria-pressed') === 'true') return;
-      const id = button.getAttribute('aria-controls');
-      if (button.closest('.osce-semester-buttons')) {
-        selectPanel(semesters, id);
-        const semester = document.getElementById(id);
-        selectPanel(semester.querySelectorAll('.osce-block-buttons button'), semester.dataset.defaultBlock);
-      } else {
-        selectPanel(button.parentElement.querySelectorAll('button'), id);
+    function selectSemester(id) {
+      for (const button of semesters) {
+        const panelId = button.getAttribute('aria-controls');
+        button.setAttribute('aria-pressed', String(panelId === id));
+        document.getElementById(panelId).hidden = panelId !== id;
       }
-      loadVisibleModule();
-    }, { signal });
+    }
+    const query = new URLSearchParams(location.search);
+    const legacyBlock = [...osce.querySelectorAll('[data-osce-block]')]
+      .find(block => block.dataset.osceBlock === query.get('blok'));
+    const legacyModule = legacyBlock?.querySelector('a');
+    if (legacyModule) {
+      location.replace(legacyModule.href);
+    } else {
+      const requested = 'osce-semester-' + query.get('semester');
+      const panel = legacyBlock?.closest('[data-osce-semester]') ?? document.getElementById(requested);
+      if (panel && osce.contains(panel)) selectSemester(panel.id);
+    }
+    for (const button of semesters) {
+      button.addEventListener('click', () => selectSemester(button.getAttribute('aria-controls')), { signal });
+    }
   }
   const picker = document.querySelector('.study-block-picker');
   if (picker) {

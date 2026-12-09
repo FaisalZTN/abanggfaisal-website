@@ -599,12 +599,13 @@ about = f'''<div class="about-portfolio public-editorial public-about">
 write('/about/', 'Tentang Faisal', 'Portofolio Faisal, mahasiswa kedokteran FKIK Universitas Lambung Mangkurat: pendidikan, pengalaman organisasi, dan proyek digital.', about, 'about')
 build_study(P, D, write, head, e, render_article, preview)
 metpen_bank = asset('metpen-questions.json')
+ksi_farmakologi_bank = asset('ksi-farmakologi-questions.json')
 metpen_script = asset('metpen-quiz.js')
 metpen_page = (P / 'templates/metpen-quiz.html').read_text(encoding='utf-8').format(
-    bank_url=metpen_bank, script_url=metpen_script,
+    bank_url=metpen_bank, ksi_bank_url=ksi_farmakologi_bank, script_url=metpen_script,
 )
 write_quiz('/ruang-belajar/latihan-uas-metodologi-penelitian-ii/',
-      'Latihan Soal UAS Metodologi Penelitian II', 'Latihan dan simulasi CBT Blueprint 2026.', metpen_page,
+      'Latihan Soal dan Simulasi CBT', 'Latihan Metodologi Penelitian II dan Farmakologi Keluhan Sensoris dan Integumentum.', metpen_page,
       cover=asset('metpen-social.jpg'))
 
 write('/404.html','Halaman tidak ditemukan','Halaman tidak tersedia.',head('404','A little off the page.','Halaman yang Anda cari tidak tersedia.')+'<a class="btn" href="/">Kembali ke Home</a>')

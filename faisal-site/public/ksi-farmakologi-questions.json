@@ -1,0 +1,515 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "topic": "AH1 Antihistamin",
+      "source": "Rasional Terapi",
+      "question": "Seorang pria 45 tahun mengalami pusing, kemerahan kulit di kepala dan dada, takikardia, serta hipotensi ortostatik setelah menyantap hidangan ikan tumis (sautéed fish). Berdasarkan mekanisme toksisitas histamin pada materi kuliah, penyebab kondisi ini dan antagonis fisiologis (non-reseptor) untuk pelepasan histamin masif adalah...",
+      "options": [
+        "Keracunan ikan yang disimpan tidak baik (aksi bakteri); terapi epinephrine injeksi",
+        "Reaksi alergi selada hijau; terapi ranitidine oral",
+        "Defisiensi enzim timidin kinase; terapi diphenhydramine topikal",
+        "Infeksi dermatofit sistemik; terapi ketokonazol oral",
+        "Reaksi hipersensitivitas tipe IV; terapi cromolyn oral"
+      ],
+      "correct": 0,
+      "explanation": "Slide AH1 (hal. 3, 12, 13): Histamin toksik ditemukan pada spoiled fish / daging ikan yang disimpan tidak baik akibat aksi bakteri. Antagonis fisiologis (non-reseptor) untuk pelepasan histamin masif/anafilaksis adalah injeksi epinephrine."
+    },
+    {
+      "id": 2,
+      "topic": "AH1 Antihistamin",
+      "source": "Rasional Terapi",
+      "question": "Reseptor histamin H1 memperantarai kontraksi otot polos dan vasodilatasi melalui jalur sinyal intraseluler tertentu. Pasangan distribusi, mekanisme pascareseptor, dan contoh antagonis H1 yang tepat adalah...",
+      "options": [
+        "Mukosa gaster; Gs (↑ cAMP); cimetidine",
+        "Otot polos, endotel, otak; Gq (↑ IP3, DAG); cetirizine",
+        "Autoreseptor presinaptik otak; Gi (↓ cAMP); pitolisant",
+        "Eosinofil & sel T CD4; Gi (↓ cAMP); thioperamide",
+        "Otot jantung; Gs (↑ cAMP); famotidine"
+      ],
+      "correct": 1,
+      "explanation": "Slide AH1 (hal. 10): Reseptor H1 terdistribusi di otot polos, endotel, dan otak dengan mekanisme Gq (↑ IP3, DAG), dan antagonisnya antara lain mepyramine, triprolidine, dan cetirizine."
+    },
+    {
+      "id": 3,
+      "topic": "AH1 Antihistamin",
+      "source": "Obat & Sediaan",
+      "question": "Seorang mahasiswa kedokteran mengeluhkan urtikaria akut menjelang ujian dan membutuhkan antihistamin dengan efek sedasi minimal serta durasi kerja panjang (12–24 jam). Pilihan antihistamin generasi kedua yang merupakan metabolit aktif dari hydroxyzine dan loratadine secara berurutan adalah...",
+      "options": [
+        "Diphenhydramine dan promethazine",
+        "Cetirizine dan desloratadine",
+        "Chlorpheniramine dan brompheniramine",
+        "Cyproheptadine dan meclizine",
+        "Carbinoxamine dan dimenhydrinate"
+      ],
+      "correct": 1,
+      "explanation": "Slide AH1 (hal. 15–16): Antihistamin generasi ke-2 memiliki distribusi minimal ke SSP dan durasi 12–24 jam. Metabolit aktifnya meliputi cetirizine (dari hydroxyzine), fexofenadine (dari terfenadine), dan desloratadine (dari loratadine)."
+    },
+    {
+      "id": 4,
+      "topic": "AH1 Antihistamin",
+      "source": "Obat & Sediaan",
+      "question": "Seorang pasien skizofrenia yang mendapat terapi antipsikotik datang ke IGD dengan reaksi distonia akut (gejala ekstrapiramidal). Antihistamin generasi pertama yang paling sering digunakan karena memiliki efek antiparkinsonisme akut adalah...",
+      "options": [
+        "Cetirizine",
+        "Fexofenadine",
+        "Diphenhydramine",
+        "Loratadine",
+        "Desloratadine"
+      ],
+      "correct": 2,
+      "explanation": "Slide AH1 (hal. 19): Diphenhydramine memiliki efek supresan akut terhadap gejala ekstrapiramidal akibat obat antipsikotik, seperti reaksi distonia akut."
+    },
+    {
+      "id": 5,
+      "topic": "AH1 Antihistamin",
+      "source": "Rasional Terapi",
+      "question": "Seorang pasien mengeluhkan penglihatan kabur dan kesulitan buang air kecil (retensi urin) setelah mengonsumsi antihistamin golongan ethanolamine untuk rinorea non-alergi. Efek samping tersebut disebabkan oleh aktivitas...",
+      "options": [
+        "Antiserotonin (serotonin-blocking)",
+        "Antimuskarinik (atropine-like actions)",
+        "Blokade reseptor H3 presinaptik",
+        "Inhibisi kanal natrium lokal",
+        "Aktivasi reseptor H2 di mukosa gaster"
+      ],
+      "correct": 1,
+      "explanation": "Slide AH1 (hal. 19): Antihistamin subgrup ethanolamine & ethylenediamine memiliki aksi antimuskarinik (atropine-like) yang berguna untuk rinorea non-alergi namun dapat menyebabkan penglihatan kabur dan retensi urin."
+    },
+    {
+      "id": 6,
+      "topic": "AH1 Antihistamin",
+      "source": "Obat & Sediaan",
+      "question": "Seorang pasien mengalami hipotensi ortostatik setelah mengonsumsi obat golongan phenothiazine (promethazine). Sementara itu, obat antihistamin yang memiliki aksi kuat sebagai serotonin-blocking menyerupai phenothiazine adalah...",
+      "options": [
+        "Adrenoceptor-blocking oleh promethazine; serotonin-blocking oleh cyproheptadine",
+        "Serotonin-blocking oleh cetirizine; adrenoceptor-blocking oleh fexofenadine",
+        "Antimuskarinik oleh loratadine; alfa-blokade oleh hydroxyzine",
+        "Blokade kanal Ca oleh chlorpheniramine; H4-antagonis oleh meclizine",
+        "Inhibisi CYP3A4 oleh diphenhydramine; agonis H3 oleh dimenhydrinate"
+      ],
+      "correct": 0,
+      "explanation": "Slide AH1 (hal. 20): Subgrup phenothiazine (promethazine) memiliki efek adrenoceptor-blocking yang dapat menyebabkan hipotensi ortostatik, sedangkan cyproheptadine memiliki aksi serotonin-blocking."
+    },
+    {
+      "id": 7,
+      "topic": "AH1 Antihistamin",
+      "source": "Obat & Sediaan",
+      "question": "Seorang pasien memerlukan tindakan bedah minor namun memiliki riwayat alergi terhadap anestesi lokal konvensional (lidokain/prokain). Antihistamin yang memblok kanal Na lebih poten dan kadang digunakan sebagai pengganti anestesi lokal pada kondisi tersebut adalah...",
+      "options": [
+        "Cetirizine dan loratadine",
+        "Diphenhydramine dan promethazine",
+        "Fexofenadine dan desloratadine",
+        "Cimetidine dan ranitidine",
+        "Pitolisant dan thioperamide"
+      ],
+      "correct": 1,
+      "explanation": "Slide AH1 (hal. 21): Diphenhydramine dan promethazine dapat memblok kanal Na seperti prokain dan lidokain secara lebih poten, sehingga kadang dipakai pada pasien yang alergi terhadap anestesi lokal konvensional."
+    },
+    {
+      "id": 8,
+      "topic": "AH1 Antihistamin",
+      "source": "Rasional Terapi",
+      "question": "Manakah pernyataan yang paling tepat mengenai penggunaan klinis antagonis reseptor H1 (AH1) pada penyakit alergi?",
+      "options": [
+        "Merupakan terapi lini pertama yang sangat efektif untuk asma bronkial dan angioedema",
+        "Merupakan pilihan pertama untuk urtikaria (kuratif & preventif), namun lini kedua untuk rinitis alergi setelah glucocorticoid nasal spray",
+        "AH1 generasi kedua terbukti jauh lebih efektif dibanding chlorpheniramine dalam uji klinis acak tersamar ganda",
+        "AH1 generasi kedua menyebabkan sedasi lebih tinggi dibanding generasi pertama (50% vs 7%)",
+        "AH1 terbukti menekan sekresi asam lambung secara langsung di mukosa gaster"
+      ],
+      "correct": 1,
+      "explanation": "Slide AH1 (hal. 22 & 25): AH1 adalah pilihan ke-1 untuk urtikaria, lini ke-2 untuk rinitis alergi setelah semprot hidung glukokortikoid, tidak efektif untuk asma bronkial/angioedema, dan generasi 2 sama efektifnya dengan CTM dengan sedasi jauh lebih rendah (7% vs 50%)."
+    },
+    {
+      "id": 9,
+      "topic": "AH1 Antihistamin",
+      "source": "Obat & Sediaan",
+      "question": "Seorang ibu hamil trimester pertama mengalami mual dan muntah berat (morning sickness). Kombinasi obat yang diperkenalkan kembali (re-introduced) untuk kondisi ini setelah derivat piperazine ditarik karena efek teratogenik pada hewan coba adalah...",
+      "options": [
+        "Scopolamine + ephedrine",
+        "Doxylamine + pyridoxine (Bendectin)",
+        "Cyclizine + meclizine",
+        "Astemizole + ketokonazole",
+        "Promethazine + amphetamine"
+      ],
+      "correct": 1,
+      "explanation": "Slide AH1 (hal. 18 & 23): Derivat piperazine ditarik karena efek teratogenik pada rodensia, sedangkan kombinasi Doxylamine + pyridoxine (Bendectin) digunakan untuk mual muntah kehamilan."
+    },
+    {
+      "id": 10,
+      "topic": "AH1 Antihistamin",
+      "source": "Obat & Sediaan",
+      "question": "Pemberian antihistamin generasi kedua tertentu (seperti terfenadine atau astemizole) bersama ketokonazol, itrakonazol, eritromisin, atau grapefruit juice merupakan kontraindikasi karena dapat memicu...",
+      "options": [
+        "Toksisitas ginjal akut akibat kristalurik",
+        "Aritmia ventrikel fatal akibat inhibisi metabolisme CYP3A4",
+        "Reaksi hipersensitivitas tipe lambat HLA-B*5701",
+        "Mielosupresi berat dan neutropenia",
+        "Asidosis laktat dan neuropati perifer ireversibel"
+      ],
+      "correct": 1,
+      "explanation": "Slide AH1 (hal. 16 & 24): Kombinasi AH1 generasi 2 (terfenadine/astemizole) dengan inhibitor CYP3A4 (ketokonazol, itrakonazol, eritromisin, grapefruit juice) memicu aritmia ventrikel yang mematikan."
+    },
+    {
+      "id": 11,
+      "topic": "Antijamur",
+      "source": "Obat & Sediaan",
+      "question": "Seorang pasien didiagnosis infeksi dermatofit pada kuku kaki (tinea unguium) dan direncanakan terapi oral griseofulvin. Mekanisme kerja, cara meningkatkan absorpsi, dan perkiraan lama terapi untuk kuku kaki secara berurutan adalah...",
+      "options": [
+        "Menghambat 14-α-demetilase; diminum saat perut kosong; 4–6 minggu",
+        "Menghambat polimerisasi tubulin/mitosis jamur; diberikan bersama lemak; 1 tahun",
+        "Menghambat squalen epoksidase; diminum pada pH asam; 6 bulan",
+        "Mengikat ergosterol membentuk pori; diberikan IV lambat; 2 minggu",
+        "Menghambat sintesis DNA antimetabolit; diminum sebelum makan; 3 bulan"
+      ],
+      "correct": 1,
+      "explanation": "Slide Antijamur (hal. 4): Griseofulvin menghambat polimerisasi tubulin menjadi mikrotubulus (mitosis), absorpsinya meningkat bila diberikan bersama lemak, dengan durasi terapi kulit/rambut 4–6 minggu, kuku tangan s.d. 6 bulan, dan kuku kaki 1 tahun."
+    },
+    {
+      "id": 12,
+      "topic": "Antijamur",
+      "source": "Obat & Sediaan",
+      "question": "Dosis griseofulvin oral yang tepat untuk pasien dewasa dan anak-anak dengan infeksi dermatofitosis pada kulit, kuku, atau rambut adalah...",
+      "options": [
+        "Dewasa 100 mg/hari; anak 2 mg/kg BB/hari",
+        "Dewasa 200 mg/hari; anak 5 mg/kg BB/hari",
+        "Dewasa 500–1000 mg/hari; anak 10 mg/kg BB/hari",
+        "Dewasa 1500–2000 mg/hari; anak 25 mg/kg BB/hari",
+        "Dewasa 50 mg/hari; anak 1 mg/kg BB/hari"
+      ],
+      "correct": 2,
+      "explanation": "Slide Antijamur (hal. 5): Griseofulvin tersedia dalam tablet 125, 250, 500 mg dan suspensi 125 mg/ml. Dosis dewasa 500–1000 mg/hari (tunggal/terbagi) dan anak 10 mg/kg BB/hari."
+    },
+    {
+      "id": 13,
+      "topic": "Antijamur",
+      "source": "Rasional Terapi",
+      "question": "Obat antijamur golongan azol bekerja pada jamur yang tumbuh aktif dengan cara menghambat enzim...",
+      "options": [
+        "Squalen epoksidase",
+        "14-α-demetilase yang berperan dalam sintesis ergosterol",
+        "Timidin kinase virus",
+        "Polimerase tubulin mikrotubulus",
+        "RNA-dependent RNA polymerase"
+      ],
+      "correct": 1,
+      "explanation": "Slide Antijamur (hal. 6): Golongan azol menghambat enzim 14-α-demetilase yang bertanggung jawab untuk sintesis ergosterol (sterol utama membran sel jamur)."
+    },
+    {
+      "id": 14,
+      "topic": "Antijamur",
+      "source": "Rasional Terapi",
+      "question": "Seorang ibu hamil mengalami kandidiasis mukokutan. Mengapa ketokonazol oral harus dihindari pada pasien ini, serta mengapa ketokonazol tidak boleh dikombinasikan dengan amfoterisin B?",
+      "options": [
+        "Ketokonazol menyebabkan toksisitas hati dan dihindari pada kehamilan; mengganggu sintesis ergosterol target amfoterisin B",
+        "Ketokonazol hanya bekerja pada pH basa; menyebabkan nefrotoksisitas sinergis",
+        "Ketokonazol tidak diserap di saluran cerna; memicu hiperkalemia berat",
+        "Ketokonazol menyebabkan mielosupresi; menghambat ekskresi empedu",
+        "Ketokonazol hanya efektif topikal; memicu hipokalsemia"
+      ],
+      "correct": 0,
+      "explanation": "Slide Antijamur (hal. 7–8): Absorpsi oral ketokonazol meningkat pada pH asam, bahaya utamanya toksisitas hati, harus dihindari pada wanita hamil, dan jangan dikombinasikan dengan amfoterisin B karena mengganggu sintesis ergosterol."
+    },
+    {
+      "id": 15,
+      "topic": "Antijamur",
+      "source": "Obat & Sediaan",
+      "question": "Di antara pilihan antijamur golongan azol berikut, manakah yang tersedia dan digunakan HANYA untuk pemakaian topikal?",
+      "options": [
+        "Ketokonazol, itrakonazol, dan flukonazol",
+        "Klotrimazol, ekonazol, dan tiokonazol",
+        "Flukonazol, mikonazol, dan ketokonazol",
+        "Itrakonazol, flusitosin, dan nistatin",
+        "Terbinafin, griseofulvin, dan klotrimazol"
+      ],
+      "correct": 1,
+      "explanation": "Slide Antijamur (hal. 9–10): Klotrimazol (krim/solution 1%, tablet vagina 100 & 500 mg), ekonazol, dan tiokonazol (krim 1%) adalah obat azol yang digunakan hanya untuk penggunaan topikal."
+    },
+    {
+      "id": 16,
+      "topic": "Antijamur",
+      "source": "Obat & Sediaan",
+      "question": "Seorang pasien didiagnosis meningitis karena jamur (Cryptococcus) serta infeksi sistemik lainnya. Obat golongan azol yang mencapai konsentrasi tinggi di LCS (cairan serebrospinal), paru, dan humor aquosus serta menjadi pilihan pertama meningitis jamur adalah...",
+      "options": [
+        "Ketokonazol tablet 200 mg",
+        "Mikonazol krim 2%",
+        "Flukonazol (kapsul 50/150 mg atau infus 2 mg/ml)",
+        "Itrakonazol kapsul 100 mg",
+        "Nistatin suspensi oral"
+      ],
+      "correct": 2,
+      "explanation": "Slide Antijamur (hal. 11): Flukonazol larut air dengan bioavailabilitas oral 90%, mencapai konsentrasi tinggi dalam LCS, paru, dan humor aquosus, sehingga menjadi obat pilihan pertama untuk meningitis karena jamur."
+    },
+    {
+      "id": 17,
+      "topic": "Antijamur",
+      "source": "Obat & Sediaan",
+      "question": "Seorang pasien HIV mengalami kandidiasis oral (oral thrush) dan esofagitis Candida. Dokter memilih Nistatin karena obat ini tidak diserap dari membran mukosa maupun kulit dan terlalu toksik untuk parenteral. Sediaan dan golongan nistatin yang tepat adalah...",
+      "options": [
+        "Golongan allilamin; sediaan injeksi IV lambat",
+        "Antibiotik makrolida polyene dari Streptomyces noursei; sediaan obat tetes/suspensi, tablet oral, tablet vagina, suppositoria",
+        "Golongan antimetabolit; sediaan kapsul 100 mg",
+        "Golongan azol sintesis; sediaan scalp solution 20 mg/ml",
+        "Golongan asam organik; sediaan salep Whitfield"
+      ],
+      "correct": 1,
+      "explanation": "Slide Antijamur (hal. 12): Nistatin adalah antibiotik makrolida polyene dari Streptomyces noursei yang hanya digunakan untuk infeksi Candida lokal di kulit, mukosa (oral/vaginal), dan saluran cerna."
+    },
+    {
+      "id": 18,
+      "topic": "Antijamur",
+      "source": "Obat & Sediaan",
+      "question": "Seorang pasien mengalami onikomikosis (jamur kuku) akibat dermatofit. Dokter meresepkan Terbinafin yang memiliki aktivitas terhadap dermatofit lebih baik daripada itrakonazol. Mekanisme kerja dan sediaan yang tersedia adalah...",
+      "options": [
+        "Menghambat 14-α-demetilase; tablet 200 mg dan gel 2%",
+        "Menghambat squalen epoksidase; krim 1% dan tablet 250 mg",
+        "Menghambat sintesis DNA; kapsul 150 mg dan infus 2 mg/ml",
+        "Menghambat polimerisasi tubulin; tablet 500 mg dan suspensi 125 mg/ml",
+        "Kombinasi asam benzoat dan salisilat; salep 12%"
+      ],
+      "correct": 1,
+      "explanation": "Slide Antijamur (hal. 13): Terbinafin menghambat enzim squalen epoksidase (konversi squalen menjadi squalen epoksid), sangat aktif pada dermatofit, tersedia sebagai krim 1% dan tablet 250 mg."
+    },
+    {
+      "id": 19,
+      "topic": "Antijamur",
+      "source": "Obat & Sediaan",
+      "question": "Seorang pasien datang dengan Tinea pedis (kutu air). Pada sediaan topikal Salep Whitfield, perbandingan komposisi dan kadar yang umum digunakan adalah..., sedangkan sediaan topikal yang efektif untuk dermatofit tetapi TIDAK efektif untuk Candida adalah...",
+      "options": [
+        "Asam benzoat dan asam salisilat (2:1, 12% dan 6%); Tolnaflat krim 1%",
+        "Asam undesilinat dan ketokonazol (1:1); Haloprogin",
+        "Asam salisilat dan sulfur (1:2); Siklopiroksolamin",
+        "Klotrimazol dan betametason (2:1); Mikonazol",
+        "Nistatin dan asam benzoat (1:2); Ekonazol"
+      ],
+      "correct": 0,
+      "explanation": "Slide Antijamur (hal. 14): Salep Whitfield mengombinasikan asam benzoat dan asam salisilat 2:1 (biasanya 12% dan 6%) untuk Tinea pedis, sedangkan Tolnaflat krim 1% efektif untuk dermatofit tetapi tidak untuk Candida."
+    },
+    {
+      "id": 20,
+      "topic": "Antijamur",
+      "source": "Rasional Terapi",
+      "question": "Amfoterisin B merupakan drug of choice untuk sebagian besar infeksi jamur sistemik yang berat (dan secara topikal efektif untuk keratitis mikotik/mitotik). Efek samping tersering dan paling serius yang wajib dipantau adalah..., dan untuk meningitis Cryptococcus sering dikombinasikan dengan...",
+      "options": [
+        "Toksisitas hati; griseofulvin",
+        "Toksisitas ginjal; flusitosin (5-fluorositosin)",
+        "Mielosupresi; nistatin IV",
+        "Neuropati perifer; tolnaflat",
+        "Hipotensi ortostatik; terbinafin"
+      ],
+      "correct": 1,
+      "explanation": "Slide Antijamur (hal. 16–17): Efek samping paling sering dan serius dari Amfoterisin B adalah toksisitas ginjal. Meningitis Cryptococcus diterapi dengan amfoterisin saja atau kombinasi amfoterisin + flusitosin (kadar LCS flusitosin 70–85% kadar plasma)."
+    },
+    {
+      "id": 31,
+      "topic": "Antijamur",
+      "source": "Rasional Terapi",
+      "question": "Seorang pasien datang dengan lesi tinea berukuran kecil dan terlokalisir di kulit, sementara pasien lain datang dengan lesi dermatofitosis yang luas. Berdasarkan prinsip pemilihan rute golongan Azol pada kuliah dr. Agung, strategi terapi yang paling tepat adalah...",
+      "options": [
+        "Lesi kecil diberikan azol topikal (mis. klotrimazol 1% atau mikonazol 2%); lesi luas diberikan azol oral (mis. itrakonazol atau ketokonazol)",
+        "Lesi kecil diberikan amfoterisin B IV; lesi luas diberikan tolnaflat krim 1%",
+        "Lesi kecil maupun lesi luas cukup diberikan nistatin oral karena diserap baik di usus",
+        "Lesi kecil diberikan flukonazol infus 2 mg/ml; lesi luas diberikan tiokonazol krim 1%",
+        "Lesi kecil diberikan flusitosin oral; lesi luas diberikan klotrimazol topikal saja"
+      ],
+      "correct": 0,
+      "explanation": "Penekanan kuliah dr. Agung + PPT hal. 3, 6–11: Untuk golongan Azol, lesi kecil/superfisial terlokalisir diterapi dengan sediaan topikal (klotrimazol, ekonazol, tiokonazol, mikonazol 2%, ketokonazol krim 2%), sedangkan lesi luas diterapi secara oral (ketokonazol 200 mg, itrakonazol 100 mg, atau flukonazol 50/150 mg)."
+    },
+    {
+      "id": 32,
+      "topic": "Antijamur",
+      "source": "Obat & Sediaan",
+      "question": "Seorang wanita datang dengan keluhan keputihan kental disertai gatal dan didiagnosis kandidiasis vaginalis. Sesuai penekanan kuliah dr. Agung dan sediaan di PPT, pilihan terapi lokal serta bentuk sediaan yang tepat diberikan adalah...",
+      "options": [
+        "Griseofulvin tablet 500 mg oral bersama makanan berlemak",
+        "Nistatin dalam bentuk sediaan tablet vagina atau suppositoria",
+        "Tolnaflat krim 1% dioleskan topikal karena sangat aktif terhadap Candida",
+        "Amfoterisin B injeksi IV lambat 50 mg/10 ml selama 14 hari",
+        "Terbinafin tablet 250 mg oral karena hanya bekerja pada Candida"
+      ],
+      "correct": 1,
+      "explanation": "Penekanan kuliah dr. Agung + PPT hal. 12 & 14: Untuk kandidiasis vaginalis dipilih Nistatin (antibiotik makrolida polyene dari Streptomyces noursei) dalam sediaan tablet vagina atau suppositoria. Nistatin tidak diserap dari mukosa dan terlalu toksik untuk parenteral, sementara tolnaflat tidak efektif untuk Candida."
+    },
+    {
+      "id": 33,
+      "topic": "Antijamur",
+      "source": "Obat & Sediaan",
+      "question": "Seorang pasien datang dengan infeksi dermatofitosis (Microsporum/Trichophyton/Epidermophyton) dengan lesi luas di kulit dan kulit kepala. Jika dokter memilih Griseofulvin, rute pemberian, bentuk sediaan, dan cara optimalisasi absorpsinya adalah...",
+      "options": [
+        "Topikal krim 1%; dioleskan tipis pada lesi kecil selama 3 hari",
+        "Oral (tablet 125/250/500 mg atau suspensi 125 mg/ml) untuk lesi luas; diminum bersama makanan berlemak",
+        "Intravena lambat; dilarutkan dalam infus salin karena larut air sempurna",
+        "Tablet vagina 100 mg; diindikasikan khusus untuk kandidiasis mukokutan",
+        "Oral saat perut kosong; diekskresi utuh dalam bentuk aktif di empedu"
+      ],
+      "correct": 1,
+      "explanation": "Penekanan kuliah dr. Agung + PPT hal. 4–5: Griseofulvin digunakan secara ORAL untuk lesi dermatofit yang luas (kulit, rambut, kuku) dengan sediaan tablet 125/250/500 mg atau suspensi 125 mg/ml (dosis dewasa 500–1000 mg/hari, anak 10 mg/kgBB/hari). Obat ini tidak larut air sehingga absorpsinya meningkat bila diberikan bersama lemak."
+    },
+    {
+      "id": 34,
+      "topic": "Antijamur",
+      "source": "Rasional Terapi",
+      "question": "Seorang pasien imunokompromais mengalami infeksi jamur sistemik berat yang mengancam nyawa. Sesuai penekanan kuliah dr. Agung mengenai Amfoterisin B, rute pemberian sistemik utama dan efek samping paling serius yang wajib dipantau adalah...",
+      "options": [
+        "Diberikan oral tablet 200 mg karena absorpsi saluran cerna mencapai 90%; efek samping utama konstipasi",
+        "Diberikan secara IV lambat untuk infeksi sistemik (atau intrateka untuk meningitis); efek samping tersering dan paling serius adalah toksisitas ginjal",
+        "Diberikan hanya sebagai salep kulit 2% untuk lesi superfisial ringan; efek samping utama sedasi",
+        "Diberikan IM dosis tunggal; efek samping utama neuropati perifer ireversibel akibat toksisitas mitokondria",
+        "Diberikan bersama ketokonazol oral untuk efek sinergis ergosterol; efek samping utama aritmia ventrikel"
+      ],
+      "correct": 1,
+      "explanation": "Penekanan kuliah dr. Agung + PPT hal. 15–16: Amfoterisin B adalah drug of choice untuk infeksi jamur sistemik berat. Obat ini tidak diserap dari saluran cerna sehingga untuk infeksi sistemik diberikan secara IV lambat (serta intrateka untuk meningitis, irigasi vesika urinaria untuk sistitis), dengan efek samping paling sering dan serius berupa toksisitas ginjal."
+    },
+    {
+      "id": 21,
+      "topic": "Antivirus",
+      "source": "Rasional Terapi",
+      "question": "Pada 7 tahap siklus replikasi virus, obat golongan Integrase Strand Transfer Inhibitors (INSTI) seperti Dolutegravir bekerja pada tahap...",
+      "options": [
+        "Attachment (ikatan gp120 dengan reseptor CD4 & CCR5)",
+        "Uncoating (pelepasan mantel di kanal ion M2)",
+        "Integrasi genom (insersi DNA provirus ke kromosom DNA sel inang)",
+        "Assembly & Maturation (pemotongan poliprotein oleh protease)",
+        "Release (pelepasan virion melalui enzim neuraminidase)"
+      ],
+      "correct": 2,
+      "explanation": "Slide Antivirus (hal. 3–4): INSTI (Dolutegravir, Bictegravir) bekerja pada tahap 5 (Integrasi Genom khusus retrovirus) dengan menghambat enzim integrase virus."
+    },
+    {
+      "id": 22,
+      "topic": "Antivirus",
+      "source": "Rasional Terapi",
+      "question": "Manakah pasangan obat antivirus lama yang sudah ditinggalkan beserta alasan klinisnya yang benar menurut pedoman terbaru?",
+      "options": [
+        "Oseltamivir untuk COVID-19 → efektif menurunkan mortalitas karena SARS-CoV-2 memiliki neuraminidase",
+        "Stavudin (d4T) & Didanosin (ddI) → ditinggalkan karena toksisitas mitokondria berat (neuropati perifer ireversibel, asidosis laktat, lipoatrofi)",
+        "Amantadin & Rimantadin → masih menjadi lini pertama profilaksis Influenza A",
+        "Dolutegravir → ditinggalkan karena beban pil tinggi dan nefrolitiasis",
+        "Sofosbuvir/Velpatasvir → ditinggalkan karena angka kesembuhan hanya 40–50%"
+      ],
+      "correct": 1,
+      "explanation": "Slide Antivirus (hal. 9): Stavudin & Didanosin ditinggalkan karena toksisitas mitokondria berat; Amantadin ditinggalkan karena resistensi >99%; Oseltamivir tidak efektif untuk COVID-19 karena SARS-CoV-2 tidak punya neuraminidase."
+    },
+    {
+      "id": 23,
+      "topic": "Antivirus",
+      "source": "Obat & Sediaan",
+      "question": "Berdasarkan pedoman WHO & Kemenkes RI (Test and Treat), rejimen ARV lini pertama utama (TLD) untuk pasien HIV dewasa diberikan tanpa menunggu sel CD4 turun dengan komposisi dan aturan pakai...",
+      "options": [
+        "Tenofovir (TDF) 300 mg + Lamivudine (3TC) 300 mg + Dolutegravir (DTG) 50 mg (1 tablet sekali sehari)",
+        "Zidovudine 300 mg + Stavudine 40 mg + Nevirapine 200 mg (2x/hari)",
+        "Abacavir 600 mg + Indinavir 800 mg + Efavirenz 600 mg (sebelum makan)",
+        "Emtricitabine 200 mg + Lopinavir/r + Enfuvirtide subkutan",
+        "Tenofovir 300 mg monoterapi seumur hidup"
+      ],
+      "correct": 0,
+      "explanation": "Slide Antivirus (hal. 10): Rejimen lini pertama utama (TLD) adalah Kombinasi Dosis Tetap Tenofovir (TDF) 300 mg + Lamivudine (3TC) 300 mg + Dolutegravir (DTG) 50 mg, diminum 1 tablet sekali sehari."
+    },
+    {
+      "id": 24,
+      "topic": "Antivirus",
+      "source": "Rasional Terapi",
+      "question": "Seorang tenaga kesehatan tertusuk jarum pasien HIV positif 12 jam yang lalu dan membutuhkan Post-Exposure Prophylaxis (PEP). Sementara itu, untuk pasien HIV yang akan diberikan Abacavir (ABC) dan Dolutegravir (DTG), hal penting yang wajib diperhatikan secara berurutan adalah...",
+      "options": [
+        "PEP dimulai <72 jam selama 28 hari penuh; wajib skrining HLA-B*5701 sebelum Abacavir dan hindari antasida kation (Al, Mg, Ca, Fe) bersama DTG",
+        "PEP dimulai maksimal 14 hari selama 5 hari; wajib cek HBsAg sebelum Abacavir dan minum DTG bersama kalsium",
+        "PEP hanya diberikan jika CD4 <200; Abacavir aman tanpa skrining genetik",
+        "PEP diberikan dosis tunggal; DTG harus diminum dengan suplemen Fe",
+        "PEP diberikan 7 hari saja; skrining HLA-B*5701 hanya untuk Ritonavir"
+      ],
+      "correct": 0,
+      "explanation": "Slide Antivirus (hal. 10–11): PEP diberikan sesegera mungkin (<72 jam pasca pajanan) selama 28 hari penuh. Sebelum Abacavir wajib skrining HLA-B*5701, dan DTG tidak boleh diminum bersamaan antasida/suplemen kation polivalen (Al, Mg, Ca, Fe)."
+    },
+    {
+      "id": 25,
+      "topic": "Antivirus",
+      "source": "Obat & Sediaan",
+      "question": "Seorang pasien datang dengan vesikel berkelompok dermatomal nyeri di toraks (Herpes Zoster) dengan onset 24 jam (<72 jam). Perbandingan bioavailabilitas dan dosis oral Asiklovir vs Valasiklovir yang tepat untuk Herpes Zoster adalah...",
+      "options": [
+        "Asiklovir (bioavailabilitas 15–20%) 800 mg oral 5x/hari selama 7–10 hari; Valasiklovir (~55%) 1.000 mg oral 3x/hari selama 7 hari",
+        "Asiklovir 200 mg oral 1x/hari; Valasiklovir 500 mg 1x/hari selama 3 hari",
+        "Asiklovir 400 mg oral 2x/hari; Valasiklovir 2.000 mg dosis tunggal",
+        "Asiklovir 10 mg/kgBB oral tiap 8 jam; Valasiklovir hanya diberikan IV",
+        "Asiklovir 500 mg 2x/hari; Valasiklovir 800 mg 5x/hari"
+      ],
+      "correct": 0,
+      "explanation": "Slide Antivirus (hal. 12–13): Bioavailabilitas Asiklovir rendah (15–20%) sedangkan Valasiklovir ~55%. Dosis Herpes Zoster (<72 jam onset): Asiklovir 800 mg oral 5x/hari (7–10 hari) atau Valasiklovir 1.000 mg oral 3x/hari (7 hari)."
+    },
+    {
+      "id": 26,
+      "topic": "Antivirus",
+      "source": "Rasional Terapi",
+      "question": "Mengapa Asiklovir bersifat sangat selektif terhadap sel yang terinfeksi HSV/VZV, dan apa terapi lini pertama serta agen terbaru untuk infeksi Cytomegalovirus (CMV) yang resisten?",
+      "options": [
+        "Fosforilasi tahap 1 oleh Timidin Kinase virus; Lini 1 CMV Valgansiklovir/Gansiklovir (risiko mielosupresi); agen resisten Maribavir",
+        "Aktivasi oleh reverse transcriptase; Lini 1 CMV Foskarnet; agen baru Letermovir untuk herpes labialis",
+        "Inhibisi protease virus; Lini 1 CMV Asiklovir; agen baru Baloxavir",
+        "Menghambat kapsid virus; Lini 1 CMV Sofosbuvir; agen baru Molnupiravir",
+        "Aktivasi di mitokondria sel sehat; Lini 1 CMV Lamivudin; agen baru Lenacapavir"
+      ],
+      "correct": 0,
+      "explanation": "Slide Antivirus (hal. 12): Fosforilasi ke-1 Asiklovir dikatalisis Timidin Kinase virus di sel terinfeksi. Lini 1 CMV adalah Valgansiklovir/Gansiklovir (ES: mielosupresi); agen CMV terbaru: Letermovir (profilaksis pasca-transplantasi) dan Maribavir (CMV refrakter/resisten)."
+    },
+    {
+      "id": 27,
+      "topic": "Antivirus",
+      "source": "Obat & Sediaan",
+      "question": "Pasien Hepatitis B kronis (HBV) memiliki riwayat gangguan fungsi ginjal dan penurunan densitas tulang. Pilihan terapi oral lini pertama yang paling aman untuk ginjal dan tulang adalah..., sedangkan obat yang wajib diminum saat perut kosong adalah...",
+      "options": [
+        "Tenofovir Disoproxil (TDF) 300 mg; Lamivudin 100 mg",
+        "Tenofovir Alafenamide (TAF) 25 mg 1x/hari; Entecavir (ETV) 0,5 mg 1x/hari",
+        "Adefovir 10 mg; Telbivudin 600 mg",
+        "Peg-Interferon alfa-2a; Sofosbuvir 400 mg",
+        "Zidovudin 300 mg; Stavudin 40 mg"
+      ],
+      "correct": 1,
+      "explanation": "Slide Antivirus (hal. 14): TAF 25 mg 1x/hari lebih aman untuk ginjal dan tulang dibanding TDF 300 mg. Entecavir (0,5 mg 1x/hari, atau 1 mg bila resisten lamivudin) wajib diminum saat perut kosong."
+    },
+    {
+      "id": 28,
+      "topic": "Antivirus",
+      "source": "Rasional Terapi",
+      "question": "Sebelum memulai terapi kombinasi Direct-Acting Antivirals (DAA) pan-genotipe Sofosbuvir 400 mg + Velpatasvir 100 mg untuk pasien Hepatitis C kronis, skrining laboratorium yang WAJIB diperiksa untuk mencegah reaktivasi fulminan adalah...",
+      "options": [
+        "Alel HLA-B*5701 dan tes kehamilan",
+        "HBsAg dan anti-HBc (skrining Hepatitis B)",
+        "Kadar IgE total dan uji tusuk kulit",
+        "Titer antibodi CMV dan VZV",
+        "Kadar asam laktat dan amilase"
+      ],
+      "correct": 1,
+      "explanation": "Slide Antivirus (hal. 15): Wajib periksa HBsAg dan anti-HBc sebelum memulai DAA karena eliminasi cepat HCV dapat memicu reaktivasi virus Hepatitis B yang fulminan. (Catatan: DAA golongan -previr dikontraindikasikan pada sirosis dekompensata Child-Pugh B/C)."
+    },
+    {
+      "id": 29,
+      "topic": "Antivirus",
+      "source": "Obat & Sediaan",
+      "question": "Seorang mahasiswa dengan berat badan 65 kg mengalami influenza non-berat sejak 20 jam yang lalu dan berisiko tinggi komplikasi. Bila dokter memilih agen baru Cap-Dependent Endonuclease Inhibitor (Baloxavir marboxil), dosis dan anjuran konsumsinya adalah...",
+      "options": [
+        "75 mg oral 2x/hari selama 5 hari; diminum bersama susu",
+        "40 mg dosis tunggal oral (karena BB <80 kg); hindari konsumsi bersamaan dengan produk susu/kalsium",
+        "80 mg oral 2x/hari selama 5 hari; wajib diminum dengan antasida",
+        "300/100 mg 2x/hari selama 5 hari; diminum kapan saja",
+        "200 mg infus IV hari ke-1 lalu 100 mg/hari selama 3 hari"
+      ],
+      "correct": 1,
+      "explanation": "Slide Antivirus (hal. 16): Baloxavir marboxil diberikan sebagai dosis tunggal oral (<48 jam onset): 40 mg untuk BB <80 kg (80 mg untuk BB ≥80 kg), dan hindari konsumsi bersama produk susu/kalsium."
+    },
+    {
+      "id": 30,
+      "topic": "Antivirus",
+      "source": "Obat & Sediaan",
+      "question": "Pada tata laksana COVID-19 (SARS-CoV-2) pasien rawat jalan risiko tinggi (<5 hari onset), pilihan oral lini pertama adalah Nirmatrelvir/Ritonavir (300/100 mg 2x/hari, 5 hari). Namun bila harus menggunakan alternatif Molnupiravir, kelompok pasien yang memiliki KONTRAINDIKASI KETAT adalah...",
+      "options": [
+        "Pasien dewasa dengan hipertensi terkontrol",
+        "Kehamilan, menyusui, dan pasien anak/remaja <18 tahun (risiko teratogenik & toksisitas tulang rawan)",
+        "Pasien usia lanjut >65 tahun tanpa gangguan ginjal",
+        "Pasien yang sudah mendapat vaksinasi lengkap",
+        "Pasien dengan riwayat rinitis alergi"
+      ],
+      "correct": 1,
+      "explanation": "Slide Antivirus (hal. 17): Molnupiravir (bekerja lewat viral error catastrophe) dikontraindikasikan ketat pada kehamilan, menyusui, dan anak/remaja <18 tahun karena risiko teratogenik dan toksisitas tulang rawan."
+    }
+  ],
+  "quota": {}
+}
