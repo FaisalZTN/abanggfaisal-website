@@ -1139,7 +1139,7 @@ async function checkStudyDesign(browser, width) {
     assert.equal(await blockButton('endokrin').getAttribute('aria-pressed'), 'true');
 
     await semesterButton(5).click();
-    const kmsFrame = page.locator('.osce-interactive');
+    const kmsFrame = page.locator('#osce-block-kms .osce-interactive');
     assert.equal(await kmsFrame.getAttribute('src'), null);
     await blockButton('kms').click();
     await kmsFrame.evaluate(element => element.scrollIntoView({ block: 'start' }));
@@ -1163,6 +1163,29 @@ async function checkStudyDesign(browser, width) {
     }
     await blockButton('knp').click();
     assert.ok(await kmsFrame.isHidden());
+    for (const [id, topicCount] of [['knp', 3], ['ksi', 4]]) {
+      await blockButton(id).press('Enter');
+      const frame = page.locator('#osce-block-' + id + ' .osce-interactive');
+      await frame.evaluate(element => element.scrollIntoView({ block: 'start' }));
+      const lesson = frame.contentFrame();
+      const tabs = lesson.locator('.topic-tab');
+      await tabs.first().waitFor();
+      assert.equal(await tabs.count(), topicCount);
+      await tabs.last().press('Enter');
+      assert.equal(await tabs.last().getAttribute('aria-pressed'), 'true');
+      await tabs.first().press('Enter');
+      const fill = lesson.getByRole('button', { name: 'Tandai Semua 2' });
+      await fill.scrollIntoViewIfNeeded();
+      await fill.click();
+      await lesson.locator('#scorePercent').getByText('100%', { exact: true }).waitFor();
+      await page.goto(base + '/ruang-belajar/belajar-osce/?blok=' + id);
+      await frame.evaluate(element => element.scrollIntoView({ block: 'start' }));
+      await lesson.locator('#scorePercent').getByText('100%', { exact: true }).waitFor();
+      const reset = lesson.getByRole('button', { name: 'Reset Topik' });
+      await reset.scrollIntoViewIfNeeded();
+      await reset.click();
+      await lesson.locator('#scorePercent').getByText('0%', { exact: true }).waitFor();
+    }
 
     await page.goto(base + '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/');
     await page.getByRole('heading', { name: 'Latihan Soal', exact: true }).waitFor();

@@ -2237,7 +2237,7 @@ body > .site-footer {
   background: #0d1f18;
 }
 @media (max-width: 600px) {
-  body:has([data-osce-semester]:not([hidden]) #osce-block-kms:not([hidden])) #back-to-top {
+  body:has([data-osce-semester]:not([hidden]) [data-osce-block]:not([hidden]) > .osce-interactive) #back-to-top {
     display: none;
   }
   .osce-interactive {

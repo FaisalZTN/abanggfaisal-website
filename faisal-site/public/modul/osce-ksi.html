@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ringkasan Blok KSI &amp; Skill Lab 4 — Ruang Belajar</title>
+  <meta name="description" content="Ringkasan dan checklist latihan OSCE Keluhan Sensoris dan Integumentum." />
+  <link rel="canonical" href="https://abanggfaisal.my.id/ruang-belajar/belajar-osce/?blok=ksi" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; font-src 'self'; base-uri 'none'; form-action 'none'" />
+  <link rel="stylesheet" href="/modul/osce-ksi.css" />
+  <link rel="stylesheet" href="/modul/osce-module.css" />
+  <script src="/modul/osce-module.js" defer></script>
+  <script src="/modul/osce-ksi.js" defer></script>
+</head>
+<body class="module-ksi">
+  <div class="osce-container">
+    <header class="osce-header">
+      <a class="osce-back" href="/ruang-belajar/belajar-osce/"><span aria-hidden="true">←</span> Belajar OSCE</a>
+      <div class="osce-header-top">
+        <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>Semester 5 · Modul Skill Lab 4</span>
+      </div>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Ganti Mode Tema">Mode Terang</button>
+      </div>
+      <h1 class="osce-title">Keluhan Sensoris dan Integumentum</h1>
+      <p class="osce-subtitle">Ringkasan materi dan checklist latihan OSCE.</p>
+    </header>
+
+    <p class="topic-label" id="topicLabel">Pilih topik</p>
+    <nav class="topic-tabs" aria-labelledby="topicLabel">
+      <button class="topic-tab active" aria-pressed="true" data-topic="kulit">1. Kulit &amp; UKK</button>
+      <button class="topic-tab" aria-pressed="false" data-topic="mata">2. Mata (Visus &amp; Segmen)</button>
+      <button class="topic-tab" aria-pressed="false" data-topic="tht">3. THT &amp; Epistaksis</button>
+      <button class="topic-tab" aria-pressed="false" data-topic="koh">4. Pemeriksaan KOH</button>
+    </nav>
+
+    <section class="score-panel" aria-label="Skor Kesiapan Topik">
+      <div class="score-info">
+        <div class="score-top">
+          <span class="score-label">Skor simulasi topik</span>
+          <span class="score-value" id="scorePercent" role="status">0%</span>
+          <span class="nbl-badge" id="nblBadge">Belum Capai 70%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <div class="score-actions">
+        <button class="btn-ghost" id="btnAllTwo">Tandai Semua 2</button>
+        <button class="btn-ghost" id="btnReset">Reset Topik</button>
+      </div>
+    </section>
+
+    <main id="topicContent"></main>
+  </div>
+
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Perbesar Gambar">
+    <div class="lightbox-dialog">
+      <img alt="" class="lightbox-img" id="lightboxImg" />
+      <div class="lightbox-footer">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+        <button class="lightbox-close" id="lightboxClose">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -458,30 +458,49 @@ async function initializeSkdiTracker(signal) {
 function initializePage(signal) {
   const osce = document.querySelector('[data-study-osce]');
   if (osce) {
-    const kmsFrame = osce.querySelector('[data-osce-kms-src]');
-    if (kmsFrame) {
-      const storageKey = 'osce_kms_scores_v1';
-      window.addEventListener('message', event => {
-        if (event.source !== kmsFrame.contentWindow || event.origin !== 'null') return;
-        if (event.data?.type === 'osce-kms-back') {
-          const trigger = osce.querySelector('[aria-controls="osce-block-kms"]');
-          trigger.focus({ preventScroll: true });
-          trigger.scrollIntoView({ block: 'center' });
-          return;
+    const frames = new Map([...osce.querySelectorAll('[data-osce-src]')].map(frame =>
+      [frame.closest('[data-osce-block]').id, frame]));
+    const storageKeys = {
+      'osce-block-kms': 'osce_kms_scores_v1',
+      'osce-block-knp': 'osce_knp_scores_v1',
+      'osce-block-ksi': 'ksi_osce_v2_scores',
+    };
+    window.addEventListener('message', event => {
+      if (event.origin !== 'null') return;
+      const frame = [...frames.values()].find(item => item.contentWindow === event.source);
+      if (!frame) return;
+      const id = frame.closest('[data-osce-block]').id;
+      const storageKey = storageKeys[id];
+      if (!storageKey) return;
+      const prefix = id === 'osce-block-kms' ? 'osce-kms' : 'osce-module';
+      if (event.data?.type === prefix + '-back') {
+        const trigger = osce.querySelector(`[aria-controls="${id}"]`);
+        trigger.focus({ preventScroll: true });
+        trigger.scrollIntoView({ block: 'center' });
+        return;
+      }
+      try {
+        const filterEntries = (entries, allowed) => Object.fromEntries(
+          Object.entries(entries ?? {}).slice(0, 512)
+            .filter(([key, value]) => /^[a-z0-9_-]{1,64}$/i.test(key) && allowed.includes(value)));
+        const cleanState = value => id === 'osce-block-ksi' ? {
+          scores: filterEntries(value?.scores, [0, 1, 2]),
+          checkedSteps: filterEntries(value?.checkedSteps, [true, false]),
+          theme: value?.theme === 'light' ? 'light' : 'dark',
+        } : filterEntries(value, [0, 1, 2]);
+        if (event.data?.type === prefix + '-read') {
+          const scores = cleanState(JSON.parse(localStorage.getItem(storageKey)));
+          event.source.postMessage({ type: prefix + '-scores', scores }, '*');
+        } else if (event.data?.type === prefix + '-save') {
+          localStorage.setItem(storageKey, JSON.stringify(cleanState(event.data.scores)));
         }
-        try {
-          if (event.data?.type === 'osce-kms-read') {
-            const scores = JSON.parse(localStorage.getItem(storageKey)) || {};
-            event.source.postMessage({ type: 'osce-kms-scores', scores }, '*');
-          } else if (event.data?.type === 'osce-kms-save') {
-            const scores = Object.entries(event.data.scores ?? {}).slice(0, 256);
-            const validScores = scores.filter(([id, value]) => /^[a-z0-9_-]{1,32}$/i.test(id) && [0, 1, 2].includes(value));
-            localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(validScores)));
-          }
-        } catch {
-          // The checklist stays usable when browser storage is unavailable.
-        }
-      }, { signal });
+      } catch {
+        // The checklist stays usable when browser storage is unavailable.
+      }
+    }, { signal });
+    function loadVisibleModule() {
+      const frame = osce.querySelector('[data-osce-semester]:not([hidden]) [data-osce-block]:not([hidden]) > [data-osce-src]');
+      if (frame && !frame.hasAttribute('src')) frame.src = frame.dataset.osceSrc;
     }
     function selectPanel(buttons, selectedId) {
       for (const button of buttons) {
@@ -490,10 +509,7 @@ function initializePage(signal) {
         button.setAttribute('aria-pressed', selected);
         const panel = document.getElementById(id);
         panel.hidden = !selected;
-        if (selected && kmsFrame && panel.contains(kmsFrame) &&
-            !kmsFrame.closest('[data-osce-block]').hidden && !kmsFrame.hasAttribute('src')) {
-          kmsFrame.src = kmsFrame.dataset.osceKmsSrc;
-        }
+
       }
     }
     const semesters = osce.querySelectorAll('.osce-semester-buttons button');
@@ -503,6 +519,7 @@ function initializePage(signal) {
       selectPanel(semesters, initialBlock.id);
       selectPanel(initialBlock.querySelectorAll('.osce-block-buttons button'), blockId);
     }
+    loadVisibleModule();
     osce.addEventListener('click', event => {
       const button = event.target.closest('.osce-picker button');
       if (!button || button.getAttribute('aria-pressed') === 'true') return;
@@ -514,6 +531,7 @@ function initializePage(signal) {
       } else {
         selectPanel(button.parentElement.querySelectorAll('button'), id);
       }
+      loadVisibleModule();
     }, { signal });
   }
   const picker = document.querySelector('.study-block-picker');

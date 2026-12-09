@@ -623,5 +623,11 @@ with (D/'_headers').open('a') as headers:
 /modul/osce-kms.html
   ! Content-Security-Policy-Report-Only
   Content-Security-Policy: frame-ancestors 'self'
+/modul/osce-knp.html
+  ! Content-Security-Policy-Report-Only
+  Content-Security-Policy: frame-ancestors 'self'
+/modul/osce-ksi.html
+  ! Content-Security-Policy-Report-Only
+  Content-Security-Policy: frame-ancestors 'self'
 """)
 print(f'Built {len(paths)} pages; preview={preview}')
