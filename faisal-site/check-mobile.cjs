@@ -1207,7 +1207,8 @@ async function checkStudyDesign(browser, width) {
     await block.selectOption('ksi');
     await page.getByText('34 soal', { exact: true }).waitFor();
     assert.equal(await packageOption.textContent(), 'Farmakologi');
-    assert.equal(await page.locator('#metpen-package option').count(), 1);
+    assert.deepEqual(await page.locator('#metpen-package option').allTextContents(),
+      ['Farmakologi', 'Ilmu Penyakit Mata', 'Ilmu Bedah']);
     assert.equal(await page.locator('#metpen-session-time').textContent(), '34 menit');
     assert.ok(await page.locator('#metpen-deck').isHidden());
     bank = await (await page.request.get(new URL(await packageOption.getAttribute('data-bank'), base).href)).json();
@@ -1224,6 +1225,40 @@ async function checkStudyDesign(browser, width) {
     assert.ok(await feedback.isVisible());
     await checkWidth(page, 'Farmakologi', width);
     await page.getByRole('button', { name: 'Ganti paket atau mode' }).click();
+    for (const [id, label, count] of [['ksi-mata', 'Ilmu Penyakit Mata', 42], ['ksi-bedah', 'Ilmu Bedah', 48]]) {
+      await page.getByLabel('Paket ujian').selectOption(id);
+      await page.getByText(count + ' soal', { exact: true }).waitFor();
+      assert.equal(await packageOption.textContent(), label);
+      bank = await (await page.request.get(new URL(await packageOption.getAttribute('data-bank'), base).href)).json();
+      assert.equal(bank.questions.length, count);
+      const practice = id === 'ksi-mata';
+      await page.getByRole('radio', { name: practice ? /^Latihan/ : /Simulasi CBT/ }).check();
+      await page.getByRole('button', { name: practice ? 'Mulai latihan' : 'Mulai simulasi' }).click();
+      const questionWithImage = await currentQuestion();
+      const media = page.locator('#metpen-question-media');
+      await page.waitForFunction(() => document.querySelector('#metpen-question-media img')?.naturalWidth > 0);
+      assert.equal(await media.locator('img').getAttribute('src'), questionWithImage.image);
+      assert.equal(await media.locator('figcaption').count(), 0);
+      await options.nth(questionWithImage.correct).click();
+      if (practice) {
+        await score.click();
+        await media.getByText(questionWithImage.imageCaption, { exact: true }).waitFor();
+        assert.ok(await feedback.getByText(questionWithImage.explanation, { exact: true }).isVisible());
+        await checkWidth(page, label, width);
+        await page.getByRole('button', { name: 'Ganti paket atau mode' }).click();
+      } else {
+        assert.ok(await feedback.isHidden());
+        assert.ok(await score.isHidden());
+        assert.equal(await media.locator('figcaption').count(), 0);
+        page.once('dialog', dialog => dialog.accept());
+        await page.getByRole('button', { name: 'Selesai & lihat hasil' }).click();
+        await page.getByRole('button', { name: 'Semua soal', exact: true }).click();
+        assert.equal(await page.locator('#metpen-review summary').count(), count);
+        await page.locator('#metpen-review summary').first().click();
+        assert.ok(await page.locator('#metpen-review').getByText(questionWithImage.imageCaption, { exact: true }).first().isVisible());
+        await page.getByRole('button', { name: 'Latihan baru' }).click();
+      }
+    }
     await block.selectOption('metpen');
     await page.getByRole('button', { name: 'Lihat hasil sebelumnya' }).waitFor();
     assert.equal(await packageOption.textContent(), 'UAS Metodologi Penelitian II');

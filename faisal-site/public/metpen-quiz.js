@@ -23,6 +23,19 @@
     return node;
   }
 
+  function questionFigure(question, showCaption) {
+    const figure = item('figure', '');
+    figure.className = 'metpen-question-figure';
+    const image = item('img', '');
+    image.src = question.image;
+    image.alt = 'Ilustrasi soal';
+    image.loading = showCaption ? 'lazy' : 'eager';
+    image.decoding = 'async';
+    figure.append(image);
+    if (showCaption && question.imageCaption) figure.append(item('figcaption', question.imageCaption));
+    return figure;
+  }
+
   function answerBadge(text, correct) {
     const badge = item('span', '');
     badge.className = 'metpen-answer-badge';
@@ -200,6 +213,9 @@
     el('position').textContent = `Soal ${index + 1} / ${state.ids.length}`;
     el('topic').textContent = `${q.topic} · ${q.source}`;
     el('question').textContent = q.question;
+    const media = el('question-media');
+    media.hidden = !q.image;
+    media.replaceChildren(...(q.image ? [questionFigure(q, checked)] : []));
     el('flag').setAttribute('aria-pressed', String(state.flags[index]));
     el('flag').textContent = state.flags[index] ? 'Ragu ✓' : 'Tandai ragu';
     el('options').disabled = checked;
@@ -265,8 +281,9 @@
       if (wrongOnly && correct) return [];
       const detail = item('details', '');
       const summary = item('summary', `Soal ${index + 1} · ${q.topic} · ${correct ? 'Benar' : answer === null ? 'Kosong' : 'Salah'}`);
-      detail.append(summary, item('p', q.question),
-        item('p', answer === null ? 'Belum dijawab' : 'Jawabanmu ' + letters[answer] + ' · ' + q.options[answer]),
+      detail.append(summary, item('p', q.question));
+      if (q.image) detail.append(questionFigure(q, true));
+      detail.append(item('p', answer === null ? 'Belum dijawab' : 'Jawabanmu ' + letters[answer] + ' · ' + q.options[answer]),
         item('p', 'Kunci ' + letters[q.correct] + ' · ' + q.options[q.correct]), item('p', q.explanation));
       return [detail];
     });
