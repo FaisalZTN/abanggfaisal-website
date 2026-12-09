@@ -2412,6 +2412,14 @@ body > .site-footer {
   font-weight: 500;
 }
 .site-footer-social svg { display: none; }
+.site-footer-support {
+  grid-column: 1 / -1;
+  justify-self: start;
+  align-self: flex-start;
+  padding-block: .55rem;
+  color: inherit;
+  font-size: .85rem;
+}
 @media (min-width: 701px) {
   body > .site-footer {
     display: grid;
@@ -2512,7 +2520,10 @@ body > .site-footer {
 }
 .metpen .metpen-mode-guide h2 { font-size: 2rem; line-height: 1.1; margin-bottom: .75rem; }
 .metpen .metpen-mode-note { color: var(--muted); font-size: .875rem; }
-.metpen #metpen-question { font: 400 clamp(1.6rem, 3.25vw, 2.55rem)/1.18 var(--journal-heading); }
+.metpen #metpen-question {
+  font: 550 clamp(1rem, .9rem + .35vw, 1.125rem)/1.55 var(--font-ui);
+  letter-spacing: normal;
+}
 .metpen-question-figure { margin: 0 0 1rem; }
 .metpen-question-figure img { display: block; width: auto; max-width: 100%; height: auto; max-height: 26rem; object-fit: contain; }
 .metpen-question-figure figcaption { line-height: 1.45; }

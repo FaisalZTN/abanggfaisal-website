@@ -265,7 +265,7 @@ def block_path(block_id):
 
 OSCE_PATH = BASE + 'belajar-osce/'
 STUDY_SUPPORT = '''
-<section class="study-support editorial-inner" data-study-support aria-labelledby="study-support-title">
+<section id="dukungan" class="study-support editorial-inner" data-study-support aria-labelledby="study-support-title">
   <div>
     <h2 id="study-support-title">Terbantu dengan Ruang Belajar?</h2>
     <p>Dukunganmu membantu saya merawat jadwal kuliah, menambah paket latihan soal, dan menyiapkan materi Skill Lab untuk OSCE.</p>
