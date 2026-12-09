@@ -68,7 +68,7 @@ async function checkStudyFlow(page, width) {
   await page.goto(base + '/ruang-belajar/#ringkasan-jadwal');
   const overview = page.locator('#ringkasan-jadwal');
   await overview.getByRole('link', { name: 'Buka materi' }).waitFor();
-  await overview.getByRole('link', { name: 'Jadwal lengkap', exact: true }).click();
+  await overview.getByRole('link', { name: 'Lihat agenda', exact: true }).click();
   assert.match(page.url(), /\/ruang-belajar\/#jadwal-kuliah$/);
   await checkWidth(page, 'Agenda', width);
   const tomorrow = page.locator('[data-agenda-days] section').nth(1);
@@ -274,13 +274,25 @@ async function checkDashboardOverview(page, width) {
   assert.match(await today.textContent(), /Belum ada jadwal berikutnya/);
 
   const shortcuts = page.getByRole('navigation', { name: 'Pintasan Ruang Belajar' });
-  assert.equal(
-    await shortcuts.getByRole('link', { name: 'Latihan Soal UAS Metodologi Penelitian II' }).getAttribute('href'),
-    '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/',
-  );
-  assert.equal(await shortcuts.getByRole('link', { name: 'Database SKDI' }).getAttribute('href'), '/ruang-belajar/skdi/');
+  const features = page.getByRole('region', { name: 'Fitur Ruang Belajar' });
+  const practice = page.getByRole('link', { name: 'Buka latihan soal / CBT' });
+  const practiceUrl = '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/';
+  for (const [name, destination] of [
+    ['Jadwal Kuliah Lengkap', '/ruang-belajar/jadwal-lengkap/'],
+    ['Skill Lab', '/ruang-belajar/#skill-lab'],
+    ['Prioritas Ujian', '/ruang-belajar/#prioritas-ujian'],
+    ['Latihan Soal / CBT', practiceUrl],
+    ['Database SKDI', '/ruang-belajar/skdi/'],
+  ]) {
+    assert.equal(await features.getByRole('link', { name, exact: true }).getAttribute('href'), destination);
+  }
+  assert.equal(await practice.getAttribute('href'), practiceUrl);
+  assert.ok(await today.evaluate(element => element.nextElementSibling?.matches('.study-practice-link')));
+  assert.ok(await features.evaluate(element => element.nextElementSibling?.matches('[data-study-next]')));
+  assert.equal(await shortcuts.locator(`a[href="${practiceUrl}"]`).count(), 0);
   await shortcuts.getByText('Lainnya', { exact: true }).press('Enter');
   assert.ok(await shortcuts.getByRole('link', { name: 'Direktori dosen' }).isVisible());
+  assert.ok(await shortcuts.getByRole('link', { name: 'Arsip Kelas' }).isVisible());
   await shortcuts.getByText('Lainnya', { exact: true }).press('Enter');
 
   const search = page.getByRole('searchbox', { name: 'Cari di Ruang Belajar' });
@@ -661,7 +673,9 @@ async function checkAuditRepairs(browser) {
     assert.match(await first.ariaSnapshot(), /Manusia terlahir/);
     await checkWidth(page, 'Journal', 400);
 
-    await page.goto(base + '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/');
+    await page.goto(base + '/ruang-belajar/');
+    await page.getByRole('link', { name: 'Buka latihan soal / CBT' }).click();
+    await page.waitForURL('**/ruang-belajar/latihan-uas-metodologi-penelitian-ii/');
     await page.getByRole('heading', { name: 'Siapkan sesi' }).waitFor();
     assert.equal(await page.locator('#metpen-session-count').textContent(), '50 soal');
     await page.locator('#metpen-deck').selectOption('new');

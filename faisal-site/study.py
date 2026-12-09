@@ -387,6 +387,7 @@ def render_exam_priorities(blueprint, lectures, teachers, base, e):
 def render_block(block, selector, guidelines, lectures, tutorials, teachers, roster,
                  output, write, head, e, render_article, preview, *, comments=(), combined_schedule=None):
     block_id = block['id']
+    editorial = block_id == DEFAULT_BLOCK
     base = block_path(block_id)
     block_name = block['title']
     course = block.get('kind') == 'course'
@@ -397,6 +398,11 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
     schedule_source = block.get('schedule_source') or 'Sumber jadwal'
     active = sorted((x for x in lectures.values() if preview or x['status'] == 'published'),
                     key=lambda x: x['number'])
+    scheduled = combined_schedule
+    if scheduled is None:
+        scheduled = sorted(((item, block) for item in active if item.get('lecture_date')),
+                           key=lambda row: (row[0]['lecture_date'], row[0].get('lecture_start') or '99:99', row[0]['number']))
+    schedule_path = 'jadwal-lengkap/' if scheduled else '#jadwal-kuliah'
     published = {x['id'] for x in active}
     sessions = sorted((x for x in tutorials.values() if preview or x['status'] == 'published'),
                       key=lambda x: x['number'])
@@ -466,10 +472,6 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
 
     def schedule_dashboard(controls=''):
         entries = defaultdict(list)
-        scheduled = combined_schedule
-        if scheduled is None:
-            scheduled = [(item, block) for item in active if item.get('lecture_date')]
-            scheduled.sort(key=lambda row: (row[0]['lecture_date'], row[0].get('lecture_start') or '99:99', row[0]['number']))
         for item, source_block in scheduled:
             session_url = block_path(source_block['id']) + '#' + item['id']
             source = source_block.get('schedule_source') or 'Sumber jadwal'
@@ -763,7 +765,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
     skill_lab_chapters = block.get('skill_lab_chapters') or []
     skill_lab = (skill_lab_module(skill_lab_pdf, skill_lab_chapters) if skill_lab_pdf
                  else skill_lab_section(skill_labs) if skill_labs else '')
-    primary_shortcuts = (
+    primary_shortcuts = (('#kuliah', 'Katalog Kuliah'),) if editorial else (
         ('#jadwal-kuliah', 'Jadwal'),
         ('#kuliah', 'Katalog'),
         *([('#skill-lab', 'Skill Lab')] if skill_lab else []),
@@ -771,13 +773,14 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         *([('#ujian', 'Jadwal Ujian')] if course else []),
     )
     secondary_shortcuts = (
+        *([('#arsip-kelas', 'Arsip Kelas')] if editorial else []),
         ('pengajar/', 'Direktori dosen'),
         *([] if course else [('#tutorial', 'Tutorial')]),
         ('#guideline', 'Guideline'),
         ('#sumber-belajar', 'Sumber belajar'),
         ('#beri-masukan', 'Beri masukan'),
     )
-    upcoming = """
+    upcoming = f"""
     <section class="study-next" id="ringkasan-jadwal" data-study-next aria-labelledby="study-next-heading">
       <div class="study-next-body">
         <h2 id="study-next-heading">Ringkasan Jadwal</h2>
@@ -792,16 +795,14 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
       </div>
       <div class="study-next-actions">
         <a class="btn" data-next-material hidden>Buka materi</a>
-        <a class="text-link study-next-agenda" href="#jadwal-kuliah">Jadwal lengkap</a>
+        <a class="text-link study-next-agenda" href="#jadwal-kuliah">{'Lihat agenda' if editorial else 'Jadwal lengkap'}</a>
         <a class="text-link study-next-agenda" href="#sisa-kelas">Sisa Kelas</a>
       </div>
     </section>""" if block['status'] == 'active' else ''
     shortcuts = ('<nav class="study-shortcuts" aria-label="Pintasan Ruang Belajar">'
                  '<div class="study-shortcuts-primary">'
                  + ''.join(link(path, label) for path, label in primary_shortcuts)
-                 + ('<a class="study-metpen-link" href="/ruang-belajar/latihan-uas-metodologi-penelitian-ii/">'
-                    'Latihan Soal UAS Metodologi Penelitian II</a>' if block_id == DEFAULT_BLOCK else '')
-                 + '<a href="/ruang-belajar/skdi/">Database SKDI</a>'
+                 + ('' if editorial else '<a href="/ruang-belajar/skdi/">Database SKDI</a>')
                  + '</div><details class="study-shortcuts-more"><summary>Lainnya</summary><div>'
                  + ''.join(link(path, label) for path, label in secondary_shortcuts)
                  + '</div></details></nav>')
@@ -883,29 +884,31 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
     """ + comment_history + "</section>"
     heading = (f'<div class="study-heading"><p class="eyebrow">{e(subtitle)}</p>'
                '<h1>Ruang Belajar</h1></div>')
-    editorial = block_id == DEFAULT_BLOCK
     if editorial:
         agenda = schedule_dashboard(unified_search + shortcuts)
-        materials = (
-            ('#kuliah', 'Katalog Kuliah', 'Kuliah, modul, dan tutorial.'),
-            *([('#prioritas-ujian', 'Prioritas Ujian CBT KSI', 'Topik dan distribusi soal.')] if blueprint else []),
-            ('#sisa-kelas', 'Sisa Kelas', 'Jadwal mendatang.'),
-            ('#arsip-kelas', 'Arsip Kelas', 'Jadwal yang sudah lewat.'),
+        practice_path = 'latihan-uas-metodologi-penelitian-ii/'
+        features = (
+            (schedule_path, 'Jadwal Kuliah Lengkap', 'Cek waktu, lokasi, dan pengajar dalam WITA.'),
+            *([('#skill-lab', 'Skill Lab', 'Buka modul dan materi keterampilan klinis.')] if skill_lab else []),
+            *([('#prioritas-ujian', 'Prioritas Ujian', 'Lihat topik dan distribusi soal dari blueprint ujian.')] if blueprint else []),
+            (practice_path, 'Latihan Soal / CBT', 'Latihan dan simulasi CBT Metodologi Penelitian II.'),
+            ('skdi/', 'Database SKDI', 'Cari kompetensi dokter dan tandai progres belajar.'),
         )
-        material_cards = ''.join(
+        feature_rows = ''.join(
             f'<li>{link(target, label)}<p>{e(description)}</p></li>'
-            for target, label, description in materials
+            for target, label, description in features
         )
+        practice_link = link(practice_path, 'Buka latihan soal / CBT', css_class='btn study-practice-link')
         heading = ('<section class="editorial-forest study-editorial-hero"><div class="editorial-inner">'
                    f'<div class="editorial-title-pair"><h1>Ruang Belajar</h1>'
                    f'<div class="study-editorial-context"><p class="intro">{e(subtitle)}</p>{selector}</div>'
-                   f'</div>{upcoming}</div></section>'
+                   '</div><section class="study-features" aria-labelledby="study-features-title">'
+                   '<h2 id="study-features-title">Fitur Ruang Belajar</h2>'
+                   f'<ul class="study-feature-list">{feature_rows}</ul></section>'
+                   f'{upcoming}{practice_link}</div></section>'
                    '<div class="editorial-inner study-editorial-schedule">'
                    + agenda + '</div>'
-                   '<section class="editorial-wash" aria-labelledby="study-material-title">'
-                   '<div class="editorial-inner editorial-band"><h2 id="study-material-title">Materi dan ujian</h2>'
-                   f'<ul class="editorial-material-links">{material_cards}</ul>'
-                   '</div></section><div class="editorial-inner">')
+                   '<div class="editorial-inner">')
     else:
         heading += selector + upcoming + unified_search + shortcuts + schedule_dashboard()
     page('', 'Ruang Belajar' if editorial else block_name + ' · Ruang Belajar', intro,
