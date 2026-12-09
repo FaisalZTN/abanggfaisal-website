@@ -1,25 +1,9 @@
-<section class="metpen" data-metpen data-bank="{bank_url}">
-  <div class="metpen-heading">
+<section class="metpen" data-metpen data-bank="{bank_url}" data-screen="setup">
+  <div class="metpen-heading editorial-forest">
     <a class="text-link metpen-back" href="/ruang-belajar/">@@arrow-left@@ Ruang Belajar</a>
     <h1>Latihan Soal UAS Metodologi Penelitian II</h1>
+    <p class="metpen-intro">Pilih paket dan cara mengerjakan.</p>
   </div>
-  <details class="metpen-info">
-    <summary>Info Blueprint, Materi Baru, dan Soal Duplikat</summary>
-    <div class="metpen-info-body">
-      <h2>Materi Baru 2026</h2>
-      <p>Paket ini berisi 17 soal dari materi kuliah 2026 yang belum tercakup di bank soal 2022 dan 2023. Contohnya Boolean, PICO, AI untuk riset, PRISMA, <i>forest plot</i>, uji keabsahan kualitatif, etika AI, dan jurnal yang dikeluarkan dari indeks.</p>
-      <h2>Komposisi Blueprint · 50 soal</h2>
-      <p>Kuota mengacu pada slide <i>Kuliah Pengantar Metode Riset &amp; Biostatistik II 2026</i>, halaman 11. Materi baru diprioritaskan saat menyusun paket.</p>
-      <ul class="metpen-quota" id="metpen-quota" aria-label="Kuota soal per topik"></ul>
-      <h2>Mengapa jumlah soal berbeda dari PDF?</h2>
-      <p>Soal dengan isi yang sama atau sangat mirip digabung agar kamu tidak menjawab pertanyaan yang sama berulang kali.</p>
-      <ul>
-        <li><strong>Hypothalamus 2023 · 29 → 23 soal unik.</strong> Contohnya <i>purposive sampling</i>, definisi terminologi, <i>cover letter</i> dan <i>desk evaluation</i>, teknik <i>probing</i>, serta input metadata PDF di Mendeley.</li>
-        <li><strong>Amygdala 2022 · 35 → 33 soal unik.</strong> Dua pertanyaan IMRAD digabung. Soal tentang pengecekan pedoman sebelum pengiriman naskah digabung dengan soal <i>Author Guideline</i>.</li>
-      </ul>
-      <p>Beberapa soal muncul di kedua arsip. Paket <strong>Semua Bank Soal</strong> menghitung setiap soal satu kali, sehingga totalnya 63 soal.</p>
-    </div>
-  </details>
   <p id="metpen-load" role="status">Memuat bank soal…</p>
   <noscript><p>Aktifkan JavaScript untuk menggunakan latihan interaktif.</p></noscript>
   <div id="metpen-setup" class="metpen-setup" hidden>
@@ -27,18 +11,25 @@
       <h2>Siapkan sesi</h2>
       <label for="metpen-deck">Paket soal</label>
       <select id="metpen-deck" name="deck"></select>
-      <label for="metpen-mode">Mode</label>
-      <select id="metpen-mode" name="mode">
-        <option value="practice">Latihan</option>
-        <option value="exam">Simulasi CBT</option>
-      </select>
-      <div class="metpen-actions"><button class="btn">Mulai latihan</button><button type="button" id="metpen-resume" hidden>Lanjutkan sesi</button></div>
+      <fieldset id="metpen-mode">
+        <legend>Mode pengerjaan</legend>
+        <div class="metpen-mode-options">
+          <label><input type="radio" name="mode" value="practice" checked>
+            <span><strong>Latihan</strong><small>Cek jawaban dan baca pembahasan saat mengerjakan.</small></span>
+          </label>
+          <label><input type="radio" name="mode" value="exam">
+            <span><strong>Simulasi CBT</strong><small>Kunci dan pembahasan tampil setelah sesi selesai.</small></span>
+          </label>
+        </div>
+      </fieldset>
+      <div class="metpen-actions"><button class="btn" id="metpen-start">Mulai latihan</button><button type="button" id="metpen-resume" hidden>Lanjutkan sesi</button></div>
     </form>
-    <aside class="metpen-mode-guide" aria-label="Cara kerja mode">
-      <h2>Bedanya Latihan dan Simulasi CBT</h2>
+    <aside class="metpen-mode-guide" aria-labelledby="metpen-session-title">
+      <h2 id="metpen-session-title">Ringkasan sesi</h2>
       <dl>
-        <dt>Latihan</dt><dd>Pilih jawaban, lalu tekan <strong>Cek jawaban</strong> untuk melihat kunci dan pembahasannya.</dd>
-        <dt>Simulasi CBT</dt><dd>Kunci dan pembahasan tampil setelah kamu menekan <strong>Selesai &amp; lihat hasil</strong> atau waktu habis.</dd>
+        <div><dt>Jumlah soal</dt><dd id="metpen-session-count"></dd></div>
+        <div><dt>Durasi</dt><dd id="metpen-session-time"></dd></div>
+        <div><dt>Pembahasan</dt><dd id="metpen-session-review"></dd></div>
       </dl>
       <p class="meta">Waktu: 1 menit × jumlah soal. Sesi selesai otomatis saat waktu habis.</p>
     </aside>
@@ -67,9 +58,9 @@
           <div class="metpen-clock"><span>Sisa waktu</span><strong id="metpen-timer" role="timer"></strong></div>
         </div>
       </div>
-      <p class="metpen-mode-note" id="metpen-mode-note"></p>
       <h2 id="metpen-question" tabindex="-1"></h2>
       <fieldset id="metpen-options" aria-labelledby="metpen-question"></fieldset>
+      <p class="metpen-mode-note" id="metpen-mode-note"></p>
       <div id="metpen-explanation" class="notice" role="status" hidden></div>
       <div class="metpen-actions metpen-question-actions">
         <button id="metpen-prev" class="metpen-step" type="button" aria-label="Soal sebelumnya">@@arrow-left@@ <span>Sebelumnya</span></button>
@@ -101,6 +92,23 @@
       <div id="metpen-review"></div>
     </section>
   </section>
+  <details class="metpen-info">
+    <summary>Info Blueprint, Materi Baru, dan Soal Duplikat</summary>
+    <div class="metpen-info-body">
+      <h2>Materi Baru 2026</h2>
+      <p>Paket ini berisi 17 soal dari materi kuliah 2026 yang belum tercakup di bank soal 2022 dan 2023. Contohnya Boolean, PICO, AI untuk riset, PRISMA, <i>forest plot</i>, uji keabsahan kualitatif, etika AI, dan jurnal yang dikeluarkan dari indeks.</p>
+      <h2>Komposisi Blueprint · 50 soal</h2>
+      <p>Kuota mengacu pada slide <i>Kuliah Pengantar Metode Riset &amp; Biostatistik II 2026</i>, halaman 11. Materi baru diprioritaskan saat menyusun paket.</p>
+      <ul class="metpen-quota" id="metpen-quota" aria-label="Kuota soal per topik"></ul>
+      <h2>Mengapa jumlah soal berbeda dari PDF?</h2>
+      <p>Soal dengan isi yang sama atau sangat mirip digabung agar kamu tidak menjawab pertanyaan yang sama berulang kali.</p>
+      <ul>
+        <li><strong>Hypothalamus 2023 · 29 → 23 soal unik.</strong> Contohnya <i>purposive sampling</i>, definisi terminologi, <i>cover letter</i> dan <i>desk evaluation</i>, teknik <i>probing</i>, serta input metadata PDF di Mendeley.</li>
+        <li><strong>Amygdala 2022 · 35 → 33 soal unik.</strong> Dua pertanyaan IMRAD digabung. Soal tentang pengecekan pedoman sebelum pengiriman naskah digabung dengan soal <i>Author Guideline</i>.</li>
+      </ul>
+      <p>Beberapa soal muncul di kedua arsip. Paket <strong>Semua Bank Soal</strong> menghitung setiap soal satu kali, sehingga totalnya 63 soal.</p>
+    </div>
+  </details>
   <p id="metpen-save" class="meta" role="status"></p>
 </section>
 <script src="{script_url}" defer></script>

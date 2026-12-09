@@ -652,10 +652,30 @@ async function checkAuditRepairs(browser) {
     const normalText = await first.textContent();
     assert.match(normalText, /^Manusia\b/);
     assert.match(await first.ariaSnapshot(), /Manusia terlahir/);
-    await page.getByRole('button', { name: 'Mode biasa', exact: true }).click();
+    const standard = page.getByRole('button', { name: 'Mode Biasa', exact: true });
+    await standard.click();
+    assert.equal(await standard.getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.getByRole('button', { name: 'Mode Naskah', exact: true }).getAttribute('aria-pressed'), 'false');
     assert.equal(await first.textContent(), normalText);
     assert.match(await first.ariaSnapshot(), /Manusia terlahir/);
     await checkWidth(page, 'Journal', 400);
+
+    await page.goto(base + '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/');
+    await page.getByRole('heading', { name: 'Siapkan sesi' }).waitFor();
+    assert.equal(await page.locator('#metpen-session-count').textContent(), '50 soal');
+    await page.locator('#metpen-deck').selectOption('new');
+    assert.equal(await page.locator('#metpen-session-count').textContent(), '17 soal');
+    await page.getByRole('radio', { name: /Simulasi CBT/ }).check();
+    assert.equal(await page.locator('#metpen-session-review').textContent(), 'Setelah sesi');
+    await page.getByRole('button', { name: 'Mulai simulasi' }).click();
+    await page.locator('#metpen-question').waitFor();
+    assert.ok(await page.getByRole('button', { name: 'Cek jawaban' }).isHidden());
+    await page.locator('#metpen-options label').first().click();
+    await page.getByRole('button', { name: 'Soal berikutnya' }).click();
+    await page.reload();
+    await page.getByRole('button', { name: 'Lanjutkan sesi' }).click();
+    assert.match(await page.locator('#metpen-position').textContent(), /Soal 2 \/ 17/);
+    await checkWidth(page, 'Simulasi CBT', 400);
     console.log('PASS 400 x 867: jadwal WITA, About, Shop, dan aksesibilitas Journal');
   } finally {
     await page.close();

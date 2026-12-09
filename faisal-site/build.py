@@ -447,11 +447,6 @@ for a in articles:
         (item for item in articles if item['id'] != a['id']),
         key=lambda item: item['category'] != a['category'],
     )[:3]
-    side_contents = contents.replace('journal-contents-title', 'manuscript-contents-title')
-    related_links = ''.join(
-        f'<li><a href="/journal/{e(item["id"])}/">{e(item["title"])}</a></li>'
-        for item in related
-    )
     spotify = ''
     if track := a.get('spotify_track'):
         spotify = f'''<details class="journal-spotify" data-journal-spotify>
@@ -461,19 +456,17 @@ for a in articles:
             width="100%" height="152" allow="encrypted-media; fullscreen; picture-in-picture"></iframe></template>
           <a href="https://open.spotify.com/track/{track}" target="_blank" rel="noopener noreferrer">Buka di Spotify</a>
         </details>'''
-    body = f'''<div class="journal-spread">
-    <aside class="manuscript-rail manuscript-navigation" aria-label="Navigasi artikel">
-      <a class="link-action" href="/journal/">@@arrow-left@@ Kembali ke Journal</a>
-      {side_contents}
-    </aside>
-    <article class="journal-reading">
+    body = f'''<article class="journal-reading journal-reader">
+      <div class="journal-reader-hero">
       <div class="journal-reading-tools">
         <a class="link-action journal-back" href="/journal/">@@arrow-left@@ Kembali ke Journal</a>
-        <button type="button" class="journal-mode-toggle" data-journal-mode hidden>Mode biasa</button>
+        <div class="journal-mode-group" role="group" aria-label="Mode baca" hidden>
+          <button type="button" data-journal-mode="standard" aria-pressed="false">Mode Biasa</button>
+          <button type="button" data-journal-mode="manuscript" aria-pressed="true">Mode Naskah</button>
+        </div>
       </div>
       <header class="journal-intro{' journal-intro-with-cover' if cover else ''}">
         <div class="journal-intro-copy">
-          <span class="manuscript-ornament" aria-hidden="true"></span>
           <p class="journal-category">{e(a['category'])}</p>
           <h1>{e(a['title'])}</h1>
           <p class="journal-byline">Faisal <span aria-hidden="true">·</span> <time datetime="{e(a['iso_date'])}">{e(a['date'])}</time> <span aria-hidden="true">·</span> {a['minutes']} menit baca</p>
@@ -481,6 +474,8 @@ for a in articles:
         </div>
         {cover}
       </header>
+      </div>
+      <div class="journal-reader-body">
       <div class="journal-engagement" data-journal-engagement="{e(a['id'])}" hidden>
         <div class="journal-engagement-row" role="group" aria-label="Interaksi artikel">
           <button type="button" data-reaction="liked" aria-label="Suka" aria-describedby="journal-likes-count" aria-pressed="false" disabled>{site_icon('journal-heart')} <span id="journal-likes-count" data-count="likes">—</span></button>
@@ -496,14 +491,12 @@ for a in articles:
       {contents}
       <div id="isi-artikel" class="prose journal-prose" tabindex="-1">{prose}</div>
       <div class="journal-end"><a class="link-action" href="/journal/">Jelajahi tulisan lainnya @@arrow-right@@</a></div>
+      </div>
     </article>
-    <aside class="manuscript-rail manuscript-related" aria-labelledby="manuscript-related-title">
-      <h2 id="manuscript-related-title">Lanjutkan membaca</h2>
-      {'<ul>' + related_links + '</ul>' if related_links else ''}
-      <a class="link-action" href="/journal/">Semua tulisan @@arrow-right@@</a>
-    </aside>
-    </div>'''
-    if related:body+='<section class="section"><h2>Lanjutkan membaca.</h2>'+grid(related,'journal')+'</section>'
+    '''
+    if related:
+        body += ('<section class="section journal-reader-related"><h2>Lanjutkan membaca</h2>'
+                 + ''.join(journal_index_card(item) for item in related) + '</section>')
     write('/journal/'+a['id']+'/',a['title'],a['short'],body,'journal',a)
 for p in products:
     checkout = p.get('checkout', '')

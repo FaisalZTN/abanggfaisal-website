@@ -976,21 +976,23 @@ if (journalStory) {
   });
 }
 
-const journalMode = document.querySelector('[data-journal-mode]');
+const journalMode = document.querySelector('.journal-mode-group');
 if (journalMode) {
   const root = document.documentElement;
-  const isManuscript = () => root.dataset.journalReading === 'manuscript';
-  const updateModeLabel = () => {
-    journalMode.textContent = isManuscript() ? 'Mode biasa' : 'Mode Naskah';
+  const buttons = journalMode.querySelectorAll('[data-journal-mode]');
+  const syncMode = () => {
+    const current = root.dataset.journalReading || 'standard';
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.journalMode === current));
   };
-  updateModeLabel();
+  syncMode();
   journalMode.hidden = false;
-  journalMode.addEventListener('click', () => {
-    const enabled = !isManuscript();
-    if (enabled) root.dataset.journalReading = 'manuscript';
+  journalMode.addEventListener('click', event => {
+    const mode = event.target.closest('[data-journal-mode]')?.dataset.journalMode;
+    if (!mode) return;
+    if (mode === 'manuscript') root.dataset.journalReading = mode;
     else delete root.dataset.journalReading;
-    updateModeLabel();
-    try { localStorage.setItem('journal-reading-mode', enabled ? 'manuscript' : 'standard'); } catch {}
+    syncMode();
+    try { localStorage.setItem('journal-reading-mode', mode); } catch {}
   });
 }
 
