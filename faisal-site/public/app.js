@@ -593,9 +593,16 @@ function initializePage(signal) {
   }
 
   const feedback = document.querySelector('[data-study-feedback]');
+  const feedbackToggle = document.querySelector('[data-feedback-toggle]');
+  feedbackToggle?.addEventListener('click', () => {
+    const open = feedback.hidden;
+    feedback.hidden = !open;
+    feedbackToggle.setAttribute('aria-expanded', String(open));
+    feedbackToggle.textContent = open ? 'Tutup form' : 'Tulis masukan';
+  }, { signal });
   const commentsEndpoint = '/api/study-comments';
   const comments = document.querySelector('[data-study-comments]');
-  const commentList = comments?.querySelector('[data-new-comments]');
+  const commentList = comments?.querySelector('[data-comment-list]');
   function showComment(comment) {
     const item = document.createElement('li');
     const name = document.createElement('strong');
@@ -603,7 +610,7 @@ function initializePage(signal) {
     name.textContent = comment.name;
     message.textContent = comment.message;
     item.append(name, message);
-    commentList.append(item);
+    commentList.prepend(item);
     commentList.hidden = false;
     comments.querySelector('[data-no-comments]')?.remove();
   }
@@ -635,7 +642,7 @@ function initializePage(signal) {
       .then(data => {
         if (!Array.isArray(data?.comments) || signal.aborted) return;
         challengeSiteKey = data.siteKey;
-        for (const comment of data.comments) showComment(comment);
+        for (const comment of data.comments.slice().reverse()) showComment(comment);
         feedback.querySelector('[data-public-comment-option]').hidden = false;
       })
       .catch(() => {});
@@ -678,7 +685,7 @@ function initializePage(signal) {
         : 'Masukan berhasil dikirim. Terima kasih!';
     } catch {
       status.textContent = '';
-      failure.textContent = 'Masukan belum bisa dikirim. Coba lagi atau hubungi alamat email di bawah.';
+      failure.textContent = 'Masukan belum bisa dikirim. Coba lagi atau gunakan tautan Lewat email.';
     } finally {
       if (publish && !signal.aborted && challengeWidget !== undefined) challengeApi.reset(challengeWidget);
       button.disabled = false;
