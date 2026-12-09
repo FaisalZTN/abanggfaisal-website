@@ -1798,22 +1798,22 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
 
 #menu .site-menu-close { display: none; }
 
-/* Journal index. The shared navigation continues to handle its mobile menu. */
+/* Typography and shared public site header and footer */
 @font-face {
   font-family: "Instrument Serif";
   src: url("/fonts/instrument-serif.ttf") format("truetype");
   font-display: swap;
 }
-body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) {
+:root {
   --journal-forest: #18261f;
   --journal-cream: #f6f4ed;
   --journal-heading: "Instrument Serif", Georgia, serif;
   --nav-highlight: #c0d7a7;
 }
 body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) > main.container { width: 100%; max-width: none; }
-body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) > header,
+body > header,
 .journal-index-hero,
-body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) > .site-footer {
+body > .site-footer {
   background: var(--journal-forest);
   color: #f0f0df;
   --ink: #f0f0df;
@@ -1822,19 +1822,19 @@ body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) > .si
   --muted: #b6c3b6;
 }
 .journal-index-inner,
-body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) .header-inner {
+.header-inner {
   width: min(1152px, calc(100% - 48px));
   margin-inline: auto;
 }
-body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) .header-inner { min-height: 76px; gap: .35rem; }
-body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) :is(#nav, #menu, #theme) { box-shadow: none; background: transparent; }
-body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) #nav { border: 0; padding: 0; }
-body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) #nav a { font-size: .8125rem; padding-inline: .8rem; min-height: 40px; }
-body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) :is(#nav a, #menu, #theme) { border-radius: 4px; }
-body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) #nav a[aria-current="page"] { color: #18261f; }
-body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) #nav:not([data-capsule-positioned]) a[aria-current="page"] { background: var(--nav-highlight); }
-body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) #nav[data-capsule-positioned] a[aria-current="page"] { background: transparent; }
-body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) #theme { min-width: 40px; min-height: 40px; }
+.header-inner { min-height: 76px; gap: .35rem; }
+body > header :is(#nav, #menu, #theme) { box-shadow: none; background: transparent; }
+body > header #nav { border: 0; padding: 0; }
+body > header #nav a { font-size: .8125rem; padding-inline: .8rem; min-height: 40px; }
+body > header :is(#nav a, #menu, #theme) { border-radius: 4px; }
+body > header #nav a[aria-current="page"] { color: #18261f; }
+body > header #nav:not([data-capsule-positioned]) a[aria-current="page"] { background: var(--nav-highlight); }
+body > header #nav[data-capsule-positioned] a[aria-current="page"] { background: transparent; }
+body > header #theme { min-width: 40px; min-height: 40px; }
 
 .journal-index-hero { padding-block: 54px 56px; }
 .journal-index-heading {
@@ -1954,7 +1954,7 @@ main:has(.journal-index-hero, .public-editorial) { background-color: var(--journ
 .journal-index-archive #empty h3 { font-size: 1.875rem; }
 .journal-index-archive #empty p { margin: .6rem 0 0; font-size: .875rem; }
 .journal-index-archive #results:has(+ #empty:not([hidden])) { border: 0; }
-body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) > .site-footer {
+body > .site-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1966,12 +1966,12 @@ body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) > .si
   border: 0;
   border-radius: 0;
 }
-body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) .site-footer :is(nav, .site-footer-brand p) { display: none; }
-body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) .site-footer-bottom { margin: 0; padding: 0; border: 0; color: #b6c3b6; }
+.site-footer :is(nav, .site-footer-brand p) { display: none; }
+.site-footer-bottom { margin: 0; padding: 0; border: 0; color: #b6c3b6; }
 
 @media (max-width: 740px) {
-  body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) .header-inner { flex-wrap: wrap; padding-block: 0; min-height: 68px; }
-  body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) #menu {
+  .header-inner { flex-wrap: wrap; padding-block: 0; min-height: 68px; }
+  body > header #menu {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1981,16 +1981,15 @@ body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) .site
     border: 1px solid transparent;
     font-size: .8125rem;
   }
-  body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) #menu[aria-expanded="false"] { padding-inline-end: 0; }
-  body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) #menu[aria-expanded="true"] { border-color: var(--line); font-weight: 600; }
-  body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) #menu[aria-expanded="true"] :is(.site-menu-open, svg) { display: none; }
-  body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) #menu[aria-expanded="true"] .site-menu-close { display: inline; }
-  body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) #menu svg { width: 18px; height: 18px; }
-  body:has(.journal-index-hero) #theme { display: none; }
-  body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) #nav { display: none; order: 4; width: 100%; margin: 0; }
-  body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) .header-inner:has(#nav.open) { padding-block: 12px 29px; }
-  body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) #nav.open { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) #nav a {
+  body > header #menu[aria-expanded="false"] { padding-inline-end: 0; }
+  body > header #menu[aria-expanded="true"] { border-color: var(--line); font-weight: 600; }
+  body > header #menu[aria-expanded="true"] :is(.site-menu-open, svg) { display: none; }
+  body > header #menu[aria-expanded="true"] .site-menu-close { display: inline; }
+  body > header #menu svg { width: 18px; height: 18px; }
+  body > header #nav { display: none; order: 4; width: 100%; margin: 0; }
+  .header-inner:has(#nav.open) { padding-block: 12px 29px; }
+  body > header #nav.open { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  body > header #nav a {
     justify-content: start;
     min-height: 48px;
     padding-inline: 16px;
@@ -1998,8 +1997,8 @@ body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) .site
   }
 }
 @media (max-width: 700px) {
-  .journal-index-inner, body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) .header-inner { width: calc(100% - 48px); }
-  body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) header .brand { font-size: 1.375rem; }
+  .journal-index-inner, .header-inner { width: calc(100% - 48px); }
+  body > header .brand { font-size: 1.375rem; }
   .journal-index-hero { padding-block: 20px 25px; }
   .journal-index-heading, .journal-feature { grid-template-columns: minmax(0, 1fr); }
   .journal-index-heading { gap: 4px; margin-bottom: 24px; }
@@ -2036,14 +2035,14 @@ body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) .site
     margin-bottom: 12px;
   }
   .journal-index-archive:has(#empty:not([hidden]), #journal-categories input:checked:not([value=""])) #count { margin-bottom: 12px; }
-  body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) > .site-footer {
+  body > .site-footer {
     flex-direction: column;
     align-items: start;
     justify-content: center;
     gap: 2px;
     min-height: 120px;
   }
-  body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) .site-footer .brand { font-size: 1.375rem; min-block-size: 0; }
+  .site-footer .brand { font-size: 1.375rem; min-block-size: 0; }
 }
 
 /* Editorial landing pages */
@@ -2324,26 +2323,25 @@ body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) .site
   .study-editorial-hero .study-block-picker { margin-inline-start: 0; }
 }
 
-body:has(.public-editorial, .journal-index-hero, .journal-reader) .site-footer-social {
+.site-footer-social {
   color: #b6c3b6;
   font-size: .75rem;
   font-weight: 500;
 }
-body:has(.public-editorial, .journal-index-hero, .journal-reader) .site-footer-social svg { display: none; }
+.site-footer-social svg { display: none; }
 @media (min-width: 701px) {
-  body:has(.public-editorial, .journal-index-hero, .journal-reader) > .site-footer {
+  body > .site-footer {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   }
-  body:has(.public-editorial, .journal-index-hero, .journal-reader) .site-footer-bottom { display: contents; }
-  body:has(.public-editorial, .journal-index-hero, .journal-reader) .site-footer-social { grid-column: 2; grid-row: 1; }
-  body:has(.public-editorial, .journal-index-hero, .journal-reader) .site-footer-bottom small { grid-column: 3; grid-row: 1; justify-self: end; }
+  .site-footer-bottom { display: contents; }
+  .site-footer-social { grid-column: 2; grid-row: 1; }
+  .site-footer-bottom small { grid-column: 3; grid-row: 1; justify-self: end; }
 }
 @media (max-width: 700px) {
-  body:has(.public-editorial, .journal-index-hero, .journal-reader) .site-footer-bottom { align-items: flex-start; flex-direction: column-reverse; gap: 0; }
-  body:has(.public-editorial, .journal-index-hero, .journal-reader) .site-footer-social { padding: 0; }
-  body:has(.journal-index-hero, .journal-reader) .site-footer-bottom { gap: .5rem; }
-  body:has(.journal-index-hero, .journal-reader) > .site-footer {
+  .site-footer-bottom { align-items: flex-start; flex-direction: column-reverse; gap: 0; }
+  .site-footer-social { padding: 0; }
+  body > .site-footer {
     /* Leave room for the fixed 48px back-to-top button at the end of the page. */
     padding-block-end: calc(48px + max(1rem, env(safe-area-inset-bottom)));
   }

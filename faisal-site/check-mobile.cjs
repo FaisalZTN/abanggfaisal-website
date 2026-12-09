@@ -9,7 +9,9 @@ const widths = [320, 360, 375, 390, 400, 412, 768, 867, 1024, 1440];
 async function checkResponsivePages(browser) {
   const routes = ['/', '/about/', '/journal/', '/journal/awal-dari-segalanya/',
     '/shop/', '/shop/creative-kit/', '/ruang-belajar/', '/ruang-belajar/jadwal-lengkap/',
-    '/ruang-belajar/pengajar/', '/ruang-belajar/tutorial/kusta/', '/ruang-belajar/belajar-osce/'];
+    '/ruang-belajar/pengajar/', '/ruang-belajar/tutorial/kusta/', '/ruang-belajar/belajar-osce/',
+    '/ruang-belajar/belajar-osce/ksi-1/', '/ruang-belajar/skdi/', '/ruang-belajar/blok/kms/',
+    '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/', '/404.html'];
   for (const width of widths) {
     const galaxy = width === 400 || width === 867;
     const page = await browser.newPage({
@@ -18,16 +20,29 @@ async function checkResponsivePages(browser) {
       deviceScaleFactor: galaxy ? 2.7 : 1, reducedMotion: 'reduce',
     });
     try {
+      let homeLayout;
       for (const path of routes) {
-        assert.ok((await page.goto(base + path)).ok(), path);
+        const response = await page.goto(base + path);
+        assert.ok(response.ok() || (path === '/404.html' && response.status() === 404), path);
         await checkWidth(page, path, width);
+        await page.evaluate(() => document.fonts.ready);
+        const layout = await page.locator('body > header, .header-inner, #menu, #theme, body > .site-footer, .site-footer-social')
+          .evaluateAll(elements => elements.map(element => {
+            const css = getComputedStyle(element);
+            const { x, width, height } = element.getBoundingClientRect();
+            // Optional visitor counters and their status can change the footer's height.
+            return [css.display, css.backgroundColor, css.color, css.fontSize, css.padding, x, width,
+              element.matches('.site-footer') ? null : height];
+          }));
+        if (path === '/') homeLayout = layout;
+        else assert.deepEqual(layout, homeLayout, path + ' must share Home header and footer at ' + width + ' px');
       }
       await checkHeader(page, width);
     } finally {
       await page.close();
     }
   }
-  console.log('PASS responsive public pages at all target widths and Galaxy A16 landscape');
+  console.log('PASS responsive public pages and shared Home header/footer at all target widths');
 }
 
 async function checkWidth(page, name, width) {
