@@ -683,6 +683,32 @@ async function checkAuditRepairs(browser) {
   }
 }
 
+async function checkJournalFooter(page, width) {
+  const footer = page.locator('body > .site-footer');
+  const brand = await footer.locator('.site-footer-brand .brand').boundingBox();
+  const instagram = await footer.getByRole('link', { name: /Instagram/ }).boundingBox();
+  const copyright = await footer.locator('.site-footer-bottom small').boundingBox();
+  const visitors = await footer.getByRole('region', { name: 'Pengunjung unik per browser' }).boundingBox();
+  assert.ok(brand && instagram && copyright && visitors, 'Journal footer items must be visible');
+  assert.ok(Math.abs(brand.x - visitors.x) < 1, 'Visitor statistics must start beneath the brand');
+  for (const item of [brand, instagram, copyright]) {
+    assert.ok(item.y + item.height <= visitors.y + 1, 'Visitor statistics must have their own row');
+  }
+  if (width >= 701) {
+    assert.ok(brand.x + brand.width < instagram.x && instagram.x + instagram.width < copyright.x);
+    assert.ok(Math.abs(copyright.x + copyright.width - visitors.x - visitors.width) < 1);
+  } else {
+    assert.ok(brand.y + brand.height <= instagram.y + 1);
+    assert.ok(instagram.y + instagram.height <= copyright.y + 1);
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const backToTop = page.getByRole('button', { name: 'Kembali ke atas' });
+    await backToTop.waitFor();
+    const button = await backToTop.boundingBox();
+    const visibleStats = await footer.getByRole('region', { name: 'Pengunjung unik per browser' }).boundingBox();
+    assert.ok(visibleStats.y + visibleStats.height <= button.y + 1, 'Back-to-top must clear the visitor statistics');
+  }
+}
+
 async function checkJournalAccessibility(browser) {
   for (const width of [320, 400, 1440]) {
     const page = await browser.newPage({
@@ -717,6 +743,7 @@ async function checkJournalAccessibility(browser) {
       await page.keyboard.press('Shift+Tab');
       assert.ok(await category.evaluate(el => document.activeElement === el));
       await checkWidth(page, 'Journal archive', width);
+      await checkJournalFooter(page, width);
 
       let requests = 0;
       await page.route('**/api/journal-engagement', async route => {
@@ -763,6 +790,7 @@ async function checkJournalAccessibility(browser) {
       await page.locator('[data-initial-art].initial-art-loaded').waitFor();
       assert.ok(await initial.evaluate(el => getComputedStyle(el, '::first-letter').backgroundImage !== 'none'));
       await checkWidth(page, 'Journal article', width);
+      await checkJournalFooter(page, width);
     } finally {
       finishRetry();
       await page.close();

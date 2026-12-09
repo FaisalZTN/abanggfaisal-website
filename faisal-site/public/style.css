@@ -1925,8 +1925,7 @@ body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) > .si
   border: 0;
   border-radius: 0;
 }
-body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) .site-footer :is(nav, .site-footer-brand p),
-body:has(.journal-index-hero) .site-footer-social { display: none; }
+body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) .site-footer :is(nav, .site-footer-brand p) { display: none; }
 body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) .site-footer-bottom { margin: 0; padding: 0; border: 0; color: #b6c3b6; }
 
 @media (max-width: 740px) {
@@ -2187,25 +2186,29 @@ body:has(.journal-index-hero, .public-editorial, .journal-reader, .metpen) .site
   .study-editorial-context { justify-self: start; }
 }
 
-body:has(.public-editorial) .site-footer .site-footer-social {
-  display: inline-flex;
+body:has(.public-editorial, .journal-index-hero, .journal-reader) .site-footer-social {
   color: #b6c3b6;
   font-size: .75rem;
   font-weight: 500;
 }
-body:has(.public-editorial) .site-footer-social svg { display: none; }
+body:has(.public-editorial, .journal-index-hero, .journal-reader) .site-footer-social svg { display: none; }
 @media (min-width: 701px) {
-  body:has(.public-editorial) > .site-footer {
+  body:has(.public-editorial, .journal-index-hero, .journal-reader) > .site-footer {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   }
-  body:has(.public-editorial) .site-footer-bottom { display: contents; }
-  body:has(.public-editorial) .site-footer-social { grid-column: 2; grid-row: 1; }
-  body:has(.public-editorial) .site-footer-bottom small { grid-column: 3; grid-row: 1; justify-self: end; }
+  body:has(.public-editorial, .journal-index-hero, .journal-reader) .site-footer-bottom { display: contents; }
+  body:has(.public-editorial, .journal-index-hero, .journal-reader) .site-footer-social { grid-column: 2; grid-row: 1; }
+  body:has(.public-editorial, .journal-index-hero, .journal-reader) .site-footer-bottom small { grid-column: 3; grid-row: 1; justify-self: end; }
 }
 @media (max-width: 700px) {
-  body:has(.public-editorial) .site-footer-bottom { align-items: flex-start; flex-direction: column-reverse; gap: 0; }
-  body:has(.public-editorial) .site-footer-social { padding: 0; }
+  body:has(.public-editorial, .journal-index-hero, .journal-reader) .site-footer-bottom { align-items: flex-start; flex-direction: column-reverse; gap: 0; }
+  body:has(.public-editorial, .journal-index-hero, .journal-reader) .site-footer-social { padding: 0; }
+  body:has(.journal-index-hero, .journal-reader) .site-footer-bottom { gap: .5rem; }
+  body:has(.journal-index-hero, .journal-reader) > .site-footer {
+    /* Leave room for the fixed 48px back-to-top button at the end of the page. */
+    padding-block-end: calc(48px + max(1rem, env(safe-area-inset-bottom)));
+  }
 }
 
 /* Journal detail and Metpen session screens */
