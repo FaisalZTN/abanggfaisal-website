@@ -1208,7 +1208,7 @@ async function checkStudyDesign(browser, width) {
     await page.getByText('34 soal', { exact: true }).waitFor();
     assert.equal(await packageOption.textContent(), 'Farmakologi');
     assert.deepEqual(await page.locator('#metpen-package option').allTextContents(),
-      ['Farmakologi', 'Ilmu Penyakit Mata', 'Ilmu Bedah']);
+      ['Farmakologi', 'Ilmu Penyakit Mata', 'Ilmu Bedah', 'Praktikum Parasitologi']);
     assert.equal(await page.locator('#metpen-session-time').textContent(), '34 menit');
     assert.ok(await page.locator('#metpen-deck').isHidden());
     bank = await (await page.request.get(new URL(await packageOption.getAttribute('data-bank'), base).href)).json();
@@ -1225,12 +1225,21 @@ async function checkStudyDesign(browser, width) {
     assert.ok(await feedback.isVisible());
     await checkWidth(page, 'Farmakologi', width);
     await page.getByRole('button', { name: 'Ganti paket atau mode' }).click();
-    for (const [id, label, count] of [['ksi-mata', 'Ilmu Penyakit Mata', 42], ['ksi-bedah', 'Ilmu Bedah', 48]]) {
+    for (const [id, label, count] of [
+      ['ksi-mata', 'Ilmu Penyakit Mata', 42],
+      ['ksi-bedah', 'Ilmu Bedah', 48],
+      ['ksi-parasitologi', 'Praktikum Parasitologi', 30],
+    ]) {
       await page.getByLabel('Paket ujian').selectOption(id);
       await page.getByText(count + ' soal', { exact: true }).waitFor();
       assert.equal(await packageOption.textContent(), label);
       bank = await (await page.request.get(new URL(await packageOption.getAttribute('data-bank'), base).href)).json();
       assert.equal(bank.questions.length, count);
+      if (id === 'ksi-parasitologi') {
+        const images = new Set(bank.questions.map(question => question.image));
+        assert.equal(images.size, 30);
+        for (const image of images) assert.ok(image?.startsWith('/quiz-images/ksi/parasitologi-'));
+      }
       const practice = id === 'ksi-mata';
       await page.getByRole('radio', { name: practice ? /^Latihan/ : /Simulasi CBT/ }).check();
       await page.getByRole('button', { name: practice ? 'Mulai latihan' : 'Mulai simulasi' }).click();
