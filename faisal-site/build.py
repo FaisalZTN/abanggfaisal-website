@@ -37,7 +37,8 @@ public_icon_url = asset('site-icons.svg', ('<svg xmlns="http://www.w3.org/2000/s
     </svg>''').encode())
 
 def site_icon(name):
-    return f'<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="{public_icon_url}#{name}"/></svg>'
+    sprite = tabler_url if name in {'stethoscope', 'database', 'calendar-day', 'target', 'checklist'} else public_icon_url
+    return f'<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="{sprite}#{name}"/></svg>'
 
 theme_icon = """<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
     <mask id="header-theme-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
@@ -216,7 +217,7 @@ def write(path,title,desc,body,section='home',item=None):
         <p class="site-visitors-status" hidden>Statistik sementara tidak tersedia.</p>
       </section>''' if not noindex and path != '/404.html' else ''}
     </footer><button id="back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas" hidden>{site_icon("arrow-up")}</button>{analytics}</body></html>'''
-    page = re.sub(r'@@(arrow-left|arrow-right|external-link|chevron-left|chevron-right)@@',
+    page = re.sub(r'@@(arrow-left|arrow-right|external-link|chevron-left|chevron-right|stethoscope|database|calendar-day|target|checklist)@@',
                   lambda match: site_icon(match[1]), page)
     for src in re.findall(r'<img[^>]+src="([^"]+)"',body):
         if not (D/html.unescape(src).lstrip('/')).is_file():raise ValueError('Missing rendered image: '+src)

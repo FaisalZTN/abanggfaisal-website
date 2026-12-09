@@ -264,6 +264,32 @@ def block_path(block_id):
 
 
 OSCE_PATH = BASE + 'belajar-osce/'
+STUDY_SUPPORT = '''
+<section class="study-support editorial-inner" data-study-support aria-labelledby="study-support-title">
+  <div>
+    <h2 id="study-support-title">Terbantu dengan Ruang Belajar?</h2>
+    <p>Dukunganmu membantu saya merawat jadwal kuliah, menambah paket latihan soal, dan menyiapkan materi Skill Lab untuk OSCE.</p>
+    <div class="study-support-actions">
+      <a class="btn" href="/study-support/qris-poster.webp" data-qris-open>Traktir kopi via QRIS @@external-link@@</a>
+      <button type="button" data-study-share>Bagikan Ruang Belajar @@arrow-right@@</button>
+    </div>
+    <p class="study-support-note">Dukungan bersifat sukarela.</p>
+    <p data-study-share-status role="status" hidden></p>
+    <input data-study-share-url aria-label="URL Ruang Belajar" readonly hidden>
+  </div>
+  <a class="study-support-preview" href="/study-support/qris-poster.webp" data-qris-open aria-label="Buka poster QRIS">
+    <img src="/study-support/qris-code.webp" width="895" height="890" loading="lazy" alt="Kode QRIS">
+    <span>Pindai dari aplikasi pembayaran.</span>
+  </a>
+  <dialog class="study-qris-dialog" aria-labelledby="study-qris-title">
+    <div class="study-qris-heading">
+      <h3 id="study-qris-title">Traktir kopi via QRIS</h3>
+      <form method="dialog"><button type="submit" aria-label="Tutup poster QRIS" autofocus>×</button></form>
+    </div>
+    <img data-qris-poster width="1135" height="1600" alt="Poster QRIS Faisal dengan kode pembayaran utuh">
+    <p>Pindai dari aplikasi pembayaran.</p>
+  </dialog>
+</section>'''
 OSCE_SECTIONS = (
     ('goals', 'Tujuan belajar'),
     ('preparation', 'Persiapan'),
@@ -1008,24 +1034,27 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         agenda = schedule_dashboard(unified_search + shortcuts)
         practice_path = 'latihan-uas-metodologi-penelitian-ii/'
         features = (
-            (schedule_path, 'Jadwal Kuliah Lengkap', 'Cek waktu, lokasi, dan pengajar dalam WITA.'),
-            ('belajar-osce/', 'Skill Lab', 'Buka modul dan materi keterampilan klinis.'),
-            *([('#prioritas-ujian', 'Prioritas Ujian', 'Lihat topik dan distribusi soal dari blueprint ujian.')] if blueprint else []),
-            (practice_path, 'Latihan Soal / CBT', 'Latihan dan simulasi CBT Metodologi Penelitian II.'),
-            ('skdi/', 'Database SKDI', 'Cari kompetensi dokter dan tandai progres belajar.'),
+            (schedule_path, 'calendar-day', 'Jadwal Kuliah', 'Cek waktu, lokasi, dan pengajar dalam WITA.'),
+            ('belajar-osce/', 'stethoscope', 'Skill Lab', 'Pelajari materi keterampilan klinis dan persiapan OSCE.'),
+            *([('#prioritas-ujian', 'target', 'Prioritas Ujian', 'Lihat topik dan distribusi soal dari blueprint ujian.')] if blueprint else []),
+            (practice_path, 'checklist', 'Latihan Soal / CBT', 'Kerjakan latihan soal atau simulasi CBT.'),
+            ('skdi/', 'database', 'Database SKDI', 'Cari kompetensi dokter dan tandai progres belajar.'),
         )
         feature_rows = ''.join(
-            f'<li>{link(target, label)}<p>{e(description)}</p></li>'
-            for target, label, description in features
+            f'<li><a href="{base}{target}" aria-labelledby="study-feature-{icon}">'
+            f'<span class="study-feature-title" id="study-feature-{icon}">@@{icon}@@ {e(label)}</span>'
+            f'<span class="study-feature-description">{e(description)}</span>@@arrow-right@@</a></li>'
+            for target, icon, label, description in features
         )
-        practice_link = link(practice_path, 'Buka latihan soal / CBT', css_class='btn study-practice-link')
+        block_meta = ''.join(f'<p>{e(value)}</p>' for value in (
+            block.get('semester'), f'Tahun ajaran {block["period"]}' if block.get('period') else '') if value)
         heading = ('<section class="editorial-forest study-editorial-hero"><div class="editorial-inner">'
                    f'<div class="editorial-title-pair"><h1>Ruang Belajar</h1>'
-                   f'<div class="study-editorial-context"><p class="intro">{e(subtitle)}</p>{selector}</div>'
+                   f'<div class="study-editorial-context"><p>Blok aktif</p><strong>{e(block_name)}</strong>{block_meta}{selector}</div>'
                    '</div><section class="study-features" aria-labelledby="study-features-title">'
                    '<h2 id="study-features-title">Fitur Ruang Belajar</h2>'
                    f'<ul class="study-feature-list">{feature_rows}</ul></section>'
-                   f'{upcoming}{practice_link}</div></section>'
+                   f'{upcoming}</div></section>'
                    '<div class="editorial-inner study-editorial-schedule">'
                    + agenda + '</div>'
                    '<div class="editorial-inner">')
@@ -1044,7 +1073,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
          + '</details></section>'
          + ('' if course else tutorial_section)
          + skill_lab + guidelines + resources + feedback + STUDY_QUOTE
-         + ('</div></div>' if editorial else ''))
+         + ('</div>' + STUDY_SUPPORT + '</div>' if editorial else ''))
 
     directory = []
     for person in sorted(roster.values(), key=lambda x: x['title'].casefold()):
