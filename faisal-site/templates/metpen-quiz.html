@@ -1,7 +1,7 @@
-<section class="metpen" data-metpen data-bank="{bank_url}" data-screen="setup">
+<section class="metpen" data-metpen data-screen="setup">
   <div class="metpen-heading editorial-forest">
     <a class="text-link metpen-back" href="/ruang-belajar/">@@arrow-left@@ Ruang Belajar</a>
-    <h1>Latihan Soal UAS Metodologi Penelitian II</h1>
+    <h1>Latihan Soal</h1>
     <p class="metpen-intro">Pilih paket dan cara mengerjakan.</p>
   </div>
   <p id="metpen-load" role="status">Memuat bank soal…</p>
@@ -9,7 +9,11 @@
   <div id="metpen-setup" class="metpen-setup" hidden>
     <form class="metpen-card">
       <h2>Siapkan sesi</h2>
-      <label for="metpen-deck">Paket soal</label>
+      <label for="metpen-package">Paket ujian</label>
+      <select id="metpen-package" name="package">
+        <option value="metpen-uas-ii-2026" data-bank="{bank_url}">UAS Metodologi Penelitian II</option>
+      </select>
+      <label for="metpen-deck">Bank soal</label>
       <select id="metpen-deck" name="deck"></select>
       <fieldset id="metpen-mode">
         <legend>Mode pengerjaan</legend>
@@ -60,8 +64,8 @@
       </div>
       <h2 id="metpen-question" tabindex="-1"></h2>
       <fieldset id="metpen-options" aria-labelledby="metpen-question"></fieldset>
-      <p class="metpen-mode-note" id="metpen-mode-note"></p>
       <div id="metpen-explanation" class="notice" role="status" hidden></div>
+      <p class="metpen-mode-note" id="metpen-mode-note"></p>
       <div class="metpen-actions metpen-question-actions">
         <button id="metpen-prev" class="metpen-step" type="button" aria-label="Soal sebelumnya">@@arrow-left@@ <span>Sebelumnya</span></button>
         <button id="metpen-check" class="btn" type="button">Cek jawaban</button>

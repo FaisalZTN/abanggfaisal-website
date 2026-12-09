@@ -50,6 +50,7 @@ class StudyBlockTests(unittest.TestCase):
             (content / 'study-guidelines.json').write_text(json.dumps({'entries': [
                 {'title': 'Rujukan bersama', 'url': 'https://example.org/guidelines', 'kind': 'portal'},
             ]}))
+            (content / 'study-osce.json').write_text(json.dumps([{'semester': 5, 'blocks': []}]))
             fixtures = {
                 'blocks': [
                     {'id': 'ksi', 'title': 'KSI', 'status': 'active'},

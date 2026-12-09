@@ -3,14 +3,12 @@
   if (!root) return;
 
   const el = name => root.querySelector('#metpen-' + name);
-  const key = 'metpen-uas-ii-2026';
-  const version = root.dataset.bank;
   const letters = 'ABCDE';
   const packageLabels = {
     blueprint: 'Simulasi Blueprint', new: 'Materi Baru 2026',
     '2023': 'Hypothalamus 2023', '2022': 'Amygdala 2022', all: 'Semua Bank Soal',
   };
-  let bank, quota, state;
+  let key, version, bank, quota, state;
   let questionsById;
   let storageFailed = false;
   let timerInterval;
@@ -21,6 +19,15 @@
     const node = document.createElement(tag);
     node.textContent = text;
     return node;
+  }
+
+  function answerBadge(text, correct) {
+    const badge = item('span', '');
+    badge.className = 'metpen-answer-badge';
+    const icon = item('span', correct ? '✓' : '×');
+    icon.setAttribute('aria-hidden', 'true');
+    badge.append(icon, ' ' + text);
+    return badge;
   }
 
   function shuffle(rows) {
@@ -182,7 +189,9 @@
     const q = questionsById.get(state.ids[index]);
     const chosen = state.answers[index];
     const checked = state.mode === 'practice' && state.checked[index];
+    const wrong = checked && chosen !== q.correct;
     screen('quiz');
+    el('mode-note').hidden = checked;
     el('mode-note').textContent = state.mode === 'practice'
       ? 'Latihan · Tekan Cek jawaban untuk melihat pembahasan soal ini.'
       : 'Simulasi CBT · Pembahasan tampil setelah sesi selesai.';
@@ -204,14 +213,28 @@
       letter.className = 'metpen-option-letter';
       letter.setAttribute('aria-hidden', 'true');
       label.append(radio, letter, item('span', opt));
+      if (checked && optionIndex === q.correct) {
+        label.dataset.answer = 'correct';
+        label.append(answerBadge('Jawaban benar', true));
+      } else if (wrong && optionIndex === chosen) {
+        label.dataset.answer = 'wrong';
+        label.append(answerBadge('Jawaban kamu', false));
+      }
       return label;
     }));
     el('check').hidden = state.mode === 'exam';
     el('check').disabled = checked || chosen === null;
-    el('explanation').hidden = !checked;
-    el('explanation').replaceChildren();
-    if (checked) {
-      el('explanation').append(item('strong', chosen === q.correct ? 'Jawaban benar' : 'Jawaban belum tepat'),
+    const explanation = el('explanation');
+    explanation.hidden = !checked;
+    explanation.classList.toggle('metpen-explanation-wrong', wrong);
+    explanation.replaceChildren();
+    if (wrong) {
+      const key = item('p', '');
+      key.className = 'metpen-correct-key';
+      key.append(answerBadge('Jawaban benar', true), ' ', letters[q.correct] + ' · ' + q.options[q.correct]);
+      explanation.append(answerBadge('Jawaban kamu salah', false), item('p', q.explanation), key);
+    } else if (checked) {
+      explanation.append(item('strong', 'Jawaban benar'),
         item('p', 'Kunci ' + letters[q.correct] + ' · ' + q.options[q.correct]), item('p', q.explanation));
     }
     el('prev').disabled = index === 0;
@@ -286,7 +309,16 @@
     }
   }
 
-  async function init() {
+  async function loadPackage() {
+    const selector = el('package');
+    const selected = selector.selectedOptions[0];
+    const restoreFocus = document.activeElement === selector;
+    key = selected.value;
+    version = selected.dataset.bank;
+    const load = el('load');
+    el('setup').hidden = true;
+    load.hidden = false;
+    load.textContent = 'Memuat bank soal…';
     try {
       const response = await fetch(version);
       if (!response.ok) throw new Error('Bank soal gagal dimuat');
@@ -296,12 +328,37 @@
       const retry = item('button', 'Coba lagi');
       retry.type = 'button';
       retry.addEventListener('click', () => location.reload());
-      el('load').replaceChildren(document.createTextNode('Bank soal belum termuat. '), retry);
+      load.replaceChildren(document.createTextNode('Bank soal belum termuat. '), retry);
       return;
     }
 
+    el('deck').replaceChildren();
+    for (const deck of ['blueprint', 'new', '2023', '2022', 'all']) {
+      const label = packageLabels[deck];
+      const count = packageQuestions(deck).length;
+      if (!count) continue;
+      const option = new Option(label + ' · ' + count + ' soal', deck);
+      option.dataset.count = count;
+      el('deck').append(option);
+    }
+    el('quota').replaceChildren(...Object.entries(quota).map(([topic, count]) => {
+      const row = item('li', '');
+      row.append(item('span', topic), item('strong', count + ' soal'));
+      return row;
+    }));
+    state = restore();
+    if (state) save();
+    load.hidden = true;
+    showSetup({ focusDeck: false });
+    if (restoreFocus) selector.focus();
+  }
+
+  function init() {
     const setupForm = el('setup').querySelector('form');
-    setupForm.addEventListener('change', updateSetupSummary);
+    setupForm.addEventListener('change', event => {
+      if (event.target === el('package')) void loadPackage();
+      else updateSetupSummary();
+    });
     setupForm.addEventListener('submit', event => {
       event.preventDefault();
       if (state && (state.finished || answered() || state.flags.some(Boolean))
@@ -349,27 +406,12 @@
       if (blanks && !confirm(`${blanks} soal masih kosong. Selesaikan sesi dan lihat hasil?`)) return;
       if (updateTimer()) finish();
     });
-    for (const deck of ['blueprint', 'new', '2023', '2022', 'all']) {
-      const label = packageLabels[deck];
-      const count = packageQuestions(deck).length;
-      const option = new Option(label + ' · ' + count + ' soal', deck);
-      option.dataset.count = count;
-      el('deck').append(option);
-    }
-    el('quota').replaceChildren(...Object.entries(quota).map(([topic, count]) => {
-      const row = item('li', '');
-      row.append(item('span', topic), item('strong', count + ' soal'));
-      return row;
-    }));
-    el('load').hidden = true;
     el('jump').open = wideQuiz.matches;
     wideQuiz.addEventListener('change', event => { el('jump').open = event.matches; });
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && !el('quiz').hidden) updateTimer();
     });
-    state = restore();
-    if (state) save();
-    showSetup({ focusDeck: false });
+    void loadPackage();
   }
 
   init();

@@ -1,0 +1,122 @@
+[
+  {"semester": 2, "blocks": []},
+  {
+    "semester": 3,
+    "default_block": "fnru",
+    "blocks": [
+      {
+        "id": "fnru",
+        "title": "Fungsi Normal Reproduksi dan Uropoetik",
+        "source": "BUKU SKILL LAB 2 fungsi normal reproduksi dan uropoetik 2025.pdf",
+        "topics": [
+          {"title": "Keterampilan pemeriksaan ginekologis", "page": 8},
+          {"title": "Keterampilan pemeriksaan ukuran panggul (pelvimetri)", "page": 29},
+          {"title": "Keterampilan pemeriksaan kelenjar mammae", "page": 35},
+          {"title": "Keterampilan pemeriksaan payudara sendiri (SADARI)", "page": 42},
+          {"title": "Urinalisis", "page": 46},
+          {"title": "Uji kehamilan", "page": 52}
+        ]
+      },
+      {
+        "id": "fn-neurosensoris",
+        "title": "Fungsi Normal Neurosensoris dan Hemopoetik Limforetikuler",
+        "source": "SKILL LAB 2 FN NEUROSENSORIS DAN HEMOPOETIK LIMFORETIKULER 2025 revisi.pdf",
+        "topics": [
+          {"title": "Keterampilan pemeriksaan refleks, fungsi motoris dan fungsi sensoris", "page": 7},
+          {"title": "Keterampilan pemeriksaan saraf kranial (Nervus I–VI)", "page": 21},
+          {"title": "Keterampilan pemeriksaan saraf kranialis (N. VII–XII)", "page": 35},
+          {"title": "Keterampilan pengambilan darah untuk pemeriksaan laboratorium", "page": 45},
+          {"title": "Keterampilan menentukan golongan darah ABO dan Rh menggunakan darah kapiler atau darah EDTA", "page": 53}
+        ]
+      },
+      {
+        "id": "endokrin",
+        "title": "Keluhan Endokrin, Metabolisme, dan Patomekanisme Penyakit",
+        "source": "SKILL LAB 2_KELUHAN ENDOKRIN METABOLISME DAN PATOMEKANISME PENYAKIT.pdf",
+        "topics": [
+          {"title": "Keterampilan anamnesis pada gangguan sistem endokrin dan metabolisme", "page": 7},
+          {"title": "Keterampilan penyusunan diet diabetes melitus dan dislipidemia", "page": 20},
+          {"title": "Keterampilan penulisan resep rasional", "page": 38}
+        ]
+      }
+    ]
+  },
+  {
+    "semester": 4,
+    "default_block": "respirasi",
+    "blocks": [
+      {
+        "id": "respirasi",
+        "title": "Keluhan Respirasi",
+        "source": "1. Modul Skill Lab 3 - Bagian 1 Respirasi-2.pdf",
+        "topics": [
+          {"title": "Anamnesis gangguan sistem respirasi dan interpretasi suara nafas", "page": 1},
+          {"title": "Pemeriksaan uji fungsi paru dengan spirometer BTL-08 dan nebulisasi", "page": 14},
+          {"title": "Pemeriksaan radiologi sistem respirasi", "page": 28}
+        ]
+      },
+      {
+        "id": "kardiovaskuler",
+        "title": "Keluhan Kardiovaskuler",
+        "source": "2. Revisi_Modul Skill Lab 3 - Bagian 2 Kardiovaskuler-NAA-AY.pdf",
+        "topics": [
+          {"title": "Anamnesis gangguan sistem kardiovaskuler dan interpretasi bunyi jantung", "page": 1},
+          {"title": "Pemasangan elektrokardiografi (EKG)", "page": 23},
+          {"title": "Interpretasi EKG", "page": 39},
+          {"title": "Bantuan hidup dasar, penggunaan AED dan defibrilator", "page": 62}
+        ]
+      },
+      {
+        "id": "digestif",
+        "title": "Keluhan Digestif",
+        "source": "3. Modul Skill Lab Blok Keluhan Digestif.pdf",
+        "topics": [
+          {"title": "Anamnesis pada gangguan sistem digestif", "page": 1},
+          {"title": "Pemeriksaan fisik gangguan digestif", "page": 36},
+          {"title": "Teknik pemasangan nasogastrik tube (NGT)", "page": 51}
+        ]
+      }
+    ]
+  },
+  {
+    "semester": 5,
+    "default_block": "ksi",
+    "blocks": [
+      {
+        "id": "kms",
+        "title": "Keluhan Muskuloskeletal",
+        "source": "Modul Skill Lab 4- Blok KMS - 2026.pdf",
+        "material_url": "/ruang-belajar/blok/kms/#skill-lab",
+        "topics": [
+          {"title": "Anamnesis pada gangguan sistem muskuloskeletal", "page": 7},
+          {"title": "Dasar-dasar bedah", "page": 26},
+          {"title": "Pembalutan dan pembidaian", "page": 52}
+        ]
+      },
+      {
+        "id": "knp",
+        "title": "Keluhan Neuropsikiatri",
+        "source": "Modul Skill Lab 4 - Blok KNP - 2026.pdf",
+        "topics": [
+          {"title": "Anamnesis pada gangguan sistem neurologi", "page": 6},
+          {"title": "Pemeriksaan GCS, refleks patologi, rangsangan meningeal dan fungsi cerebellum", "page": 22},
+          {"title": "Pemeriksaan status mental", "page": 32}
+        ]
+      },
+      {
+        "id": "ksi",
+        "title": "Keluhan Sensoris dan Integumentum",
+        "source": "modul-skill-lab-4-ksi-2026.pdf",
+        "pdf_url": "/dokumen/modul-skill-lab-4-ksi-2026.pdf",
+        "topics": [
+          {"title": "Anamnesis keluhan dan penyakit kulit serta interpretasi UKK", "page": 7, "pdf_page": 12},
+          {"title": "Anamnesis pada penyakit mata", "page": 35, "pdf_page": 40},
+          {"title": "Anamnesis keluhan dan pemeriksaan THT", "page": 60, "pdf_page": 65},
+          {"title": "Pemeriksaan kalium hidroksida (KOH) kerokan kulit, kuku, dan rambut", "page": 95, "pdf_page": 100}
+        ]
+      }
+    ]
+  },
+  {"semester": 6, "blocks": []},
+  {"semester": 7, "blocks": []}
+]
