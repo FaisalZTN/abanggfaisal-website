@@ -8,6 +8,8 @@
     blueprint: 'Simulasi Blueprint', new: 'Materi Baru 2026',
     '2023': 'Hypothalamus 2023', '2022': 'Amygdala 2022', all: 'Semua Bank Soal',
   };
+  const packagePreference = 'study-quiz-package';
+  const packages = [...el('package').options];
   let key, version, bank, quota, state;
   let questionsById;
   let storageFailed = false;
@@ -146,7 +148,7 @@
     el('resume').textContent = state?.finished ? 'Lihat hasil sebelumnya' : 'Lanjutkan sesi';
     screen('setup');
     updateSetupSummary();
-    if (focusDeck) el('deck').focus();
+    if (focusDeck) (el('deck').hidden ? el('package') : el('deck')).focus();
   }
 
   function updateSetupSummary() {
@@ -309,10 +311,17 @@
     }
   }
 
-  async function loadPackage() {
+  function showPackages(preferred) {
+    const selector = el('package');
+    const available = packages.filter(option => option.dataset.block === el('block').value);
+    selector.replaceChildren(...available);
+    if (available.some(option => option.value === preferred)) selector.value = preferred;
+  }
+
+  async function loadPackage(focusTarget) {
     const selector = el('package');
     const selected = selector.selectedOptions[0];
-    const restoreFocus = document.activeElement === selector;
+    const restoreFocus = focusTarget instanceof HTMLElement && document.activeElement === focusTarget;
     key = selected.value;
     version = selected.dataset.bank;
     const load = el('load');
@@ -327,13 +336,26 @@
     } catch {
       const retry = item('button', 'Coba lagi');
       retry.type = 'button';
-      retry.addEventListener('click', () => location.reload());
+      retry.addEventListener('click', () => void loadPackage());
       load.replaceChildren(document.createTextNode('Bank soal belum termuat. '), retry);
+      el('setup').hidden = false;
+      el('start').disabled = true;
+      el('resume').hidden = true;
+      el('deck').replaceChildren();
+      el('deck').hidden = el('deck-label').hidden = true;
+      el('info').hidden = true;
+      for (const name of ['session-count', 'session-time', 'session-review']) el(name).textContent = '—';
+      if (restoreFocus) focusTarget.focus();
       return;
     }
 
+    const blueprint = selected.hasAttribute('data-blueprint');
+    const decks = blueprint ? ['blueprint', 'new', '2023', '2022', 'all'] : ['all'];
     el('deck').replaceChildren();
-    for (const deck of ['blueprint', 'new', '2023', '2022', 'all']) {
+    el('deck').hidden = decks.length < 2;
+    el('deck-label').hidden = el('deck').hidden;
+    el('info').hidden = !blueprint;
+    for (const deck of decks) {
       const label = packageLabels[deck];
       const count = packageQuestions(deck).length;
       if (!count) continue;
@@ -348,19 +370,30 @@
     }));
     state = restore();
     if (state) save();
+    try { localStorage.setItem(packagePreference, key); } catch {}
     load.hidden = true;
+    el('start').disabled = false;
     showSetup({ focusDeck: false });
-    if (restoreFocus) selector.focus();
+    if (restoreFocus) focusTarget.focus();
   }
 
   function init() {
     const setupForm = el('setup').querySelector('form');
+    let preferred;
+    try { preferred = localStorage.getItem(packagePreference); } catch {}
+    const savedPackage = packages.find(option => option.value === preferred);
+    if (savedPackage) el('block').value = savedPackage.dataset.block;
+    showPackages(preferred);
     setupForm.addEventListener('change', event => {
-      if (event.target === el('package')) void loadPackage();
-      else updateSetupSummary();
+      if (event.target === el('block')) {
+        showPackages();
+        void loadPackage(event.target);
+      } else if (event.target === el('package')) void loadPackage(event.target);
+      else if (!el('start').disabled) updateSetupSummary();
     });
     setupForm.addEventListener('submit', event => {
       event.preventDefault();
+      if (el('start').disabled) return;
       if (state && (state.finished || answered() || state.flags.some(Boolean))
         && !confirm('Mulai sesi baru? Progres sesi sebelumnya akan diganti.')) return;
       const deck = el('deck').value;

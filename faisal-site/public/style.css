@@ -2211,9 +2211,8 @@ body > .site-footer {
   font-size: clamp(3rem, 7vw, 5rem);
 }
 .osce-picker > p { margin: 0 0 .4rem; font-weight: 600; }
-.osce-semester-buttons, .osce-block-buttons { display: grid; gap: .6rem; }
+.osce-semester-buttons { display: grid; gap: .6rem; }
 .osce-semester-buttons { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 51rem; }
-.osce-block-buttons { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 61rem; }
 .osce-picker button {
   min-block-size: 44px;
   padding: .5rem .65rem;
@@ -2228,58 +2227,46 @@ body > .site-footer {
 }
 .osce-picker button:hover { background: var(--osce-hover); }
 .osce-picker button[aria-pressed="true"] { background: var(--accent); color: #18261f; }
-.osce-interactive {
-  display: block;
-  width: 100%;
-  height: clamp(24rem, 78dvh, 56rem);
-  border: 1px solid var(--line);
-  border-radius: .5rem;
-  background: #0d1f18;
-}
-@media (max-width: 600px) {
-  body:has([data-osce-semester]:not([hidden]) [data-osce-block]:not([hidden]) > .osce-interactive) #back-to-top {
-    display: none;
-  }
-  .osce-interactive {
-    width: calc(100% + 40px);
-    height: max(24rem, calc(100dvh - 88px));
-    margin-inline: -20px;
-    border: 0;
-    border-radius: 0;
-    background: var(--journal-forest);
-  }
-}
 .osce-picker button:focus-visible, .study-osce a:focus-visible { outline-color: var(--accent); }
-.osce-module { margin: .55rem 0 1.1rem; color: var(--muted); }
-.osce-unavailable, [data-osce-block] { margin-block: 1.2rem 0; padding-top: 1.25rem; border-top: 1px solid var(--line); }
-[data-osce-block] h2, [data-osce-block] h3 {
-  margin: 0;
-  color: var(--ink);
-  font-family: var(--journal-heading);
-  font-weight: 400;
-  line-height: 1.15;
-}
-[data-osce-block] h2 { font-size: clamp(2rem, 4.2vw, 3.25rem); }
-[data-osce-block] p { margin-block: .7rem; color: var(--muted); }
-[data-osce-block] ol {
+.osce-module { margin: 1.1rem 0 .65rem; color: var(--muted); }
+.osce-block-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: .8rem 1.2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .6rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-[data-osce-block] li { padding: .9rem 1rem 1rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--osce-card); }
-[data-osce-block] li p { margin: 0 0 .6rem; font-size: .85rem; }
-[data-osce-block] h3 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
-[data-osce-block] h3 a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: .13em; }
-[data-osce-block] h3 a:hover { color: var(--accent); }
+.osce-block-list li {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.45;
+}
+.osce-block-list li:not(:has(a)) { gap: .4rem; align-content: start; padding: .8rem; }
+.osce-block-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .65rem;
+  min-height: 52px;
+  padding: .8rem;
+  background: var(--osce-card);
+  color: var(--ink);
+  border-radius: inherit;
+  font-weight: 650;
+  text-decoration: none;
+}
+.osce-block-list a:hover { background: var(--osce-hover); }
+.osce-block-list a svg { flex: none; color: var(--accent); }
+.osce-block-list small, .osce-unavailable { color: #f3cf99; }
+.osce-unavailable { margin: 0; padding: .7rem .85rem; border-inline-start: 2px solid currentColor; background: var(--osce-card); }
 @media (max-width: 700px) {
   .study-osce .editorial-inner { width: calc(100% - 40px); }
   .osce-semester-buttons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .osce-block-buttons, [data-osce-block] ol { grid-template-columns: minmax(0, 1fr); }
-  .osce-block-buttons button { text-align: start; }
+  .osce-block-list { grid-template-columns: minmax(0, 1fr); }
 }
 .study-editorial-hero .study-next {
   --ink: #24392f;

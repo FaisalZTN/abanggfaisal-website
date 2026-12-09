@@ -1,40 +1,18 @@
 function osceModuleProgress(storageKey, restore) {
-  const embedded = window.parent !== window;
-  let changed = false;
-  function send(type, scores) {
-    window.parent.postMessage({ type: 'osce-module-' + type, scores }, location.origin);
-  }
-  if (embedded) {
-    window.addEventListener('message', event => {
-      if (event.source !== window.parent || event.origin !== location.origin ||
-          event.data?.type !== 'osce-module-scores') return;
-      if (!changed) restore(event.data.scores);
-    });
-    document.querySelector('.osce-back').addEventListener('click', event => {
-      event.preventDefault();
-      send('back');
-    });
-    send('read');
-  } else {
-    queueMicrotask(() => {
-      try {
-        const saved = JSON.parse(localStorage.getItem(storageKey));
-        if (saved) restore(saved);
-      } catch {
-        // Browser storage is optional.
-      }
-    });
-  }
+  queueMicrotask(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (saved) restore(saved);
+    } catch {
+      // Browser storage is optional.
+    }
+  });
   return {
     save(scores) {
-      changed = true;
-      if (embedded) send('save', scores);
-      else {
-        try {
-          localStorage.setItem(storageKey, JSON.stringify(scores));
-        } catch {
-          // Browser storage is optional.
-        }
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(scores));
+      } catch {
+        // Browser storage is optional.
       }
     },
   };

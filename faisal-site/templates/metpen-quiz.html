@@ -2,18 +2,24 @@
   <div class="metpen-heading editorial-forest">
     <a class="text-link metpen-back" href="/ruang-belajar/">@@arrow-left@@ Ruang Belajar</a>
     <h1>Latihan Soal</h1>
-    <p class="metpen-intro">Pilih paket dan cara mengerjakan.</p>
+    <p class="metpen-intro">Pilih blok, paket soal, dan cara mengerjakan.</p>
   </div>
   <p id="metpen-load" role="status">Memuat bank soal…</p>
   <noscript><p>Aktifkan JavaScript untuk menggunakan latihan interaktif.</p></noscript>
   <div id="metpen-setup" class="metpen-setup" hidden>
     <form class="metpen-card">
       <h2>Siapkan sesi</h2>
+      <label for="metpen-block">Blok atau mata kuliah</label>
+      <select id="metpen-block" name="block">
+        <option value="metpen">Metodologi Penelitian II</option>
+        <option value="ksi">Keluhan Sensoris dan Integumentum</option>
+      </select>
       <label for="metpen-package">Paket ujian</label>
       <select id="metpen-package" name="package">
-        <option value="metpen-uas-ii-2026" data-bank="{bank_url}">UAS Metodologi Penelitian II</option>
+        <option value="metpen-uas-ii-2026" data-block="metpen" data-bank="{bank_url}" data-blueprint>UAS Metodologi Penelitian II</option>
+        <option value="ksi-farmakologi" data-block="ksi" data-bank="{ksi_bank_url}">Farmakologi</option>
       </select>
-      <label for="metpen-deck">Bank soal</label>
+      <label for="metpen-deck" id="metpen-deck-label">Bank soal</label>
       <select id="metpen-deck" name="deck"></select>
       <fieldset id="metpen-mode">
         <legend>Mode pengerjaan</legend>
@@ -96,7 +102,7 @@
       <div id="metpen-review"></div>
     </section>
   </section>
-  <details class="metpen-info">
+  <details class="metpen-info" id="metpen-info" hidden>
     <summary>Info Blueprint, Materi Baru, dan Soal Duplikat</summary>
     <div class="metpen-info-body">
       <h2>Materi Baru 2026</h2>

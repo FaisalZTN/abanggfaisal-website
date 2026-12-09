@@ -180,7 +180,7 @@ def build_study(root, output, write, head, escape, render_article, preview=False
     catalogue = json.loads((root / 'content/study-osce.json').read_text(encoding='utf-8'))
     materials = records('study-osce-materials')
     render_osce_materials(catalogue, materials, write, escape, render_article, preview)
-    write(BASE + 'belajar-osce/', 'Belajar OSCE', 'Katalog topik dan halaman awal Modul Skill Lab.',
+    write(BASE + 'belajar-osce/', 'Belajar OSCE', 'Pilih semester dan blok untuk membuka Modul Skill Lab.',
           render_osce(catalogue, escape), 'study')
 
     write(BASE + 'skdi/', 'Database Penyakit SKDI 2024',
@@ -302,6 +302,8 @@ def render_osce_materials(catalogue, materials, write, e, render_article, previe
                 content = ''.join(sections) or '<p>Materi topik ini belum tersedia.</p>'
                 title = e(topic['title'])
                 page = topic['page']
+                if type(page) is not int or page < 1:
+                    raise ValueError(f'Halaman cetak Skill Lab tidak valid: {topic["title"]}')
                 source = f'{module} · Hal. {page}'
                 pdf = osce_pdf(block, topic)
                 if pdf:
@@ -311,7 +313,7 @@ def render_osce_materials(catalogue, materials, write, e, render_article, previe
                 write(f'{OSCE_PATH}{key}/', topic['title'], f'{module} · {block["title"]} · Hal. {page}', f'''
                 <div class="public-editorial study-osce osce-material">
                   <div class="editorial-forest"><div class="editorial-inner">
-                    <a class="link-action" href="{OSCE_PATH}?blok={e(block["id"])}">@@arrow-left@@ Belajar OSCE</a>
+                    <a class="link-action" href="{OSCE_PATH}?semester={semester}">@@arrow-left@@ Belajar OSCE</a>
                     <p class="osce-material-block">{e(block["title"])}</p>
                     <h1>{title}</h1>
                     <p>Semester {semester} · {module} · Hal. {page}</p>
@@ -330,30 +332,6 @@ def render_osce(catalogue, e):
         return (f'<button type="button" aria-controls="{panel}" '
                 f'aria-pressed="{str(selected).lower()}">{e(label)}</button>')
 
-    def render_topics(block, selected):
-        block_id = block['id']
-        title = e(block['title'])
-        topics = block['topics']
-        hidden = '' if selected else ' hidden'
-        cards = []
-        for index, topic in enumerate(topics, 1):
-            page = topic['page']
-            if type(page) is not int or page < 1:
-                raise ValueError(f'Halaman cetak Skill Lab tidak valid: {topic["title"]}')
-            label = f'<a href="{OSCE_PATH}{topic["id"]}/">{e(topic["title"])}</a>'
-            cards.append(f'<li><p>Topik {index} · Hal. {page}</p><h3>{label}</h3></li>')
-        content = (f'<p>Topik Skill Lab · {len(topics)} topik</p><ol>{"".join(cards)}</ol>'
-                   if cards else '<p>Topik belum tersedia. PDF modul belum terverifikasi.</p>')
-        if block.get('material_url'):
-            content += f'<p><a class="link-action" href="{e(block["material_url"])}">Lihat materi Skill Lab @@arrow-right@@</a></p>'
-        if block.get('interactive_url'):
-            url = e(block['interactive_url'])
-            content = (f'<p><a class="link-action" href="{url}">Buka ringkasan di halaman penuh @@arrow-right@@</a></p>'
-                       f'<iframe class="osce-interactive" data-osce-src="{url}" sandbox="allow-scripts" '
-                       f'title="Ringkasan OSCE {title}"></iframe>' + content)
-        return (f'<section id="osce-block-{block_id}" data-osce-block{hidden}>'
-                f'<h2>{title}</h2>{content}</section>')
-
     semesters = []
     panels = []
     for entry in catalogue:
@@ -361,19 +339,19 @@ def render_osce(catalogue, e):
         active = semester == 5
         panel = f'osce-semester-{semester}'
         semesters.append(picker_button(f'Semester {semester}', panel, active))
-        blocks = entry['blocks']
-        default_block = entry.get('default_block')
-        if blocks and default_block not in {block['id'] for block in blocks}:
-            raise ValueError(f'Blok awal Skill Lab tidak ditemukan: Semester {semester}')
-        buttons = ''.join(picker_button(block['title'], 'osce-block-' + block['id'], block['id'] == default_block)
-                          for block in blocks)
-        topics = ''.join(render_topics(block, block['id'] == default_block) for block in blocks)
         hidden = '' if active else ' hidden'
-        default = f' data-default-block="osce-block-{default_block}"' if blocks else ''
-        content = (f'<div class="osce-picker" role="group" aria-label="Blok">'
-                   f'<p>Blok</p><div class="osce-block-buttons">{buttons}</div></div>{topics}'
+        blocks = []
+        for block in entry['blocks']:
+            title = e(block['title'])
+            block_id = e(block['id'])
+            if url := block.get('interactive_url'):
+                blocks.append(f'<li data-osce-block="{block_id}"><a href="{e(url)}">{title} @@arrow-right@@</a></li>')
+            else:
+                blocks.append(f'<li data-osce-block="{block_id}"><span>{title}</span>'
+                              '<small>Modul belum tersedia</small></li>')
+        content = (f'<ul class="osce-block-list" aria-label="Blok">{"".join(blocks)}</ul>'
                    if blocks else '<p class="osce-unavailable">Modul belum tersedia</p>')
-        panels.append(f'<div id="{panel}" data-osce-semester{default}{hidden}>'
+        panels.append(f'<div id="{panel}" data-osce-semester{hidden}>'
                       f'<p class="osce-module">Modul Skill Lab {semester - 1}</p>{content}</div>')
 
     return f'''
