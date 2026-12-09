@@ -1,0 +1,4 @@
+interface:
+  display_name: "Faysaru UX Design Intelligence"
+  short_description: "Design and audit accessible, responsive web interfaces"
+  default_prompt: "Use $faysaru-ux-design to inspect the requested interface, apply relevant Laws of UX, preserve behavior, and verify changes with evidence."
