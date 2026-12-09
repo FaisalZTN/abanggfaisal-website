@@ -440,7 +440,7 @@ def manuscript_initial(prose):
     if initial is None or initial.start() != first_paragraph:
         return prose
     image_url = asset(f'manuscript-alphabet/{initial[1].upper()}.webp')
-    return (prose[:first_paragraph] + f'<p class="manuscript-art-initial" style="--initial-art:url({image_url})">'
+    return (prose[:first_paragraph] + f'<p class="manuscript-art-initial" data-initial-art="{e(image_url)}">'
             + prose[first_paragraph + len('<p>'):])
 
 

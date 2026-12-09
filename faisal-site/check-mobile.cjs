@@ -683,6 +683,94 @@ async function checkAuditRepairs(browser) {
   }
 }
 
+async function checkJournalAccessibility(browser) {
+  for (const width of [320, 400, 1440]) {
+    const page = await browser.newPage({
+      viewport: { width, height: 867 }, isMobile: width < 768, hasTouch: width < 768,
+      forcedColors: 'active', reducedMotion: 'reduce',
+    });
+    let finishRetry;
+    const retryResponse = new Promise(resolve => { finishRetry = resolve; });
+    const selectedMarker = locator => locator.evaluate(el => getComputedStyle(el).textDecorationLine);
+    try {
+      await page.goto(base + '/journal/');
+      const category = page.locator('#journal-categories input:checked');
+      const search = page.getByRole('searchbox', { name: 'Cari tulisan' });
+      const categoryLabel = page.locator('#journal-categories input:checked + span');
+      assert.equal(await selectedMarker(categoryLabel), 'underline');
+      await category.focus();
+      await page.keyboard.press('ArrowRight');
+      const selected = await category.inputValue();
+      assert.ok(selected);
+      const matches = await page.locator('#results .card:not([hidden])')
+        .evaluateAll(cards => cards.map(card => card.dataset.category));
+      assert.ok(matches.length && matches.every(value => value === selected));
+      assert.equal(await page.locator('#count').textContent(), `${matches.length} tulisan`);
+      assert.equal(await selectedMarker(categoryLabel), 'underline');
+      if (width < 768) {
+        const categoryBox = await category.boundingBox();
+        const searchBox = await search.boundingBox();
+        assert.ok(categoryBox.y + categoryBox.height <= searchBox.y);
+      }
+      await page.keyboard.press('Tab');
+      assert.ok(await search.evaluate(el => document.activeElement === el));
+      await page.keyboard.press('Shift+Tab');
+      assert.ok(await category.evaluate(el => document.activeElement === el));
+      await checkWidth(page, 'Journal archive', width);
+
+      let requests = 0;
+      await page.route('**/api/journal-engagement', async route => {
+        if (++requests === 1) return route.fulfill({ status: 503 });
+        await retryResponse;
+        return route.fulfill({ json: { likes: 2, upvotes: 3, views: 4, liked: false, upvoted: false } });
+      });
+      const initialImage = /\/[A-Z]\.[a-f0-9]+\.webp$/;
+      await page.route(initialImage, route => route.abort());
+      await page.goto(base + '/journal/awal-dari-segalanya/');
+      const manuscript = page.getByRole('button', { name: 'Mode Naskah', exact: true });
+      const standard = page.getByRole('button', { name: 'Mode Biasa', exact: true });
+      assert.equal(await selectedMarker(manuscript), 'underline');
+      assert.equal(await selectedMarker(standard), 'none');
+      await standard.focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await standard.getAttribute('aria-pressed'), 'true');
+      assert.equal(await selectedMarker(standard), 'underline');
+      assert.equal(await selectedMarker(manuscript), 'none');
+      await manuscript.click();
+
+      const retry = page.getByRole('button', { name: 'Coba lagi', exact: true });
+      const status = page.locator('.journal-engagement-status');
+      await retry.waitFor();
+      assert.equal(await status.textContent(), 'Jumlah interaksi belum bisa dimuat.');
+      await retry.focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await retry.getAttribute('aria-disabled'), 'true');
+      assert.ok(await retry.evaluate(el => document.activeElement === el));
+      await page.keyboard.press('Enter');
+      finishRetry();
+      await retry.waitFor({ state: 'hidden' });
+      assert.equal(requests, 2);
+      assert.equal(await status.textContent(), 'Jumlah interaksi sudah dimuat.');
+      assert.ok(await page.getByRole('button', { name: 'Suka', exact: true })
+        .evaluate(el => document.activeElement === el && !el.disabled));
+
+      await page.emulateMedia({ forcedColors: 'none' });
+      const initial = page.locator('[data-initial-art]');
+      assert.match(await initial.textContent(), /^Manusia\b/);
+      assert.ok(await initial.evaluate(el => getComputedStyle(el, '::first-letter').color !== 'rgba(0, 0, 0, 0)'));
+      await page.unroute(initialImage);
+      await page.reload();
+      await page.locator('[data-initial-art].initial-art-loaded').waitFor();
+      assert.ok(await initial.evaluate(el => getComputedStyle(el, '::first-letter').backgroundImage !== 'none'));
+      await checkWidth(page, 'Journal article', width);
+    } finally {
+      finishRetry();
+      await page.close();
+    }
+  }
+  console.log('PASS Journal: forced colors, keyboard order, retry focus and manuscript image fallback');
+}
+
 async function checkRemainingDeepLink(browser) {
   for (const width of [320, 400]) {
     const page = await browser.newPage({
@@ -899,6 +987,7 @@ async function main() {
     await checkDesktopNavCapsule(browser);
     await checkResponsivePages(browser);
     await checkAuditRepairs(browser);
+    await checkJournalAccessibility(browser);
     await checkVoucherCopy(browser);
     await checkRemainingDeepLink(browser);
     await checkRemainingClasses(browser);
