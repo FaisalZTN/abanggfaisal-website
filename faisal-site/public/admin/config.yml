@@ -9,6 +9,26 @@ public_folder: /uploads
 site_url: https://abanggfaisal.my.id
 locale: id
 collections:
+  - name: study-osce-materials
+    label: Materi OSCE
+    folder: faisal-site/content/study-osce-materials
+    create: true
+    extension: json
+    format: json
+    identifier_field: id
+    slug: '{{id}}'
+    summary: "{{id}} · {{status}}"
+    fields:
+      - label: ID topik
+        name: id
+        widget: string
+        hint: "Salin bagian terakhir URL detail topik. Contoh: ksi-1. Buat satu entri per topik."
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Gunakan ID topik dari URL detail.']
+      - {label: Tujuan belajar, name: goals, widget: markdown, required: false}
+      - {label: Persiapan, name: preparation, widget: markdown, required: false}
+      - {label: Langkah keterampilan, name: steps, widget: markdown, required: false}
+      - {label: Checklist latihan, name: checklist, widget: markdown, required: false}
+      - {label: Status, name: status, widget: select, options: [draft, published], default: draft}
   - name: journal
     label: Journal
     folder: faisal-site/content/journal

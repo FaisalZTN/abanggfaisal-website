@@ -178,6 +178,8 @@ def build_study(root, output, write, head, escape, render_article, preview=False
                      if block_id == DEFAULT_BLOCK else None)
 
     catalogue = json.loads((root / 'content/study-osce.json').read_text(encoding='utf-8'))
+    materials = records('study-osce-materials')
+    render_osce_materials(catalogue, materials, write, escape, render_article, preview)
     write(BASE + 'belajar-osce/', 'Belajar OSCE', 'Katalog topik dan halaman awal Modul Skill Lab.',
           render_osce(catalogue, escape), 'study')
 
@@ -261,6 +263,68 @@ def block_path(block_id):
     return BASE if block_id == DEFAULT_BLOCK else f'{BASE}blok/{block_id}/'
 
 
+OSCE_PATH = BASE + 'belajar-osce/'
+OSCE_SECTIONS = (
+    ('goals', 'Tujuan belajar'),
+    ('preparation', 'Persiapan'),
+    ('steps', 'Langkah keterampilan'),
+    ('checklist', 'Checklist latihan'),
+)
+
+
+def osce_pdf(block, topic):
+    return f'{block["pdf_url"]}#page={topic["pdf_page"]}' if block.get('pdf_url') else ''
+
+
+def render_osce_materials(catalogue, materials, write, e, render_article, preview):
+    known = set()
+    for entry in catalogue:
+        semester = entry['semester']
+        module = f'Modul Skill Lab {semester - 1}'
+        for block in entry['blocks']:
+            for topic in block['topics']:
+                key = topic['id']
+                if not SLUG_PATTERN.fullmatch(key) or key in known:
+                    raise ValueError(f'ID topik OSCE tidak valid atau ganda: {key}')
+                known.add(key)
+                material = materials.get(key, {})
+                status = material.get('status', 'draft')
+                if status not in ('draft', 'published'):
+                    raise ValueError(f'Status materi OSCE tidak valid: {key}')
+                sections = []
+                for field, label in OSCE_SECTIONS:
+                    body = material.get(field, '').strip()
+                    if body and (status == 'published' or preview):
+                        sections.append(f'<section><h3>{label}</h3><div class="prose">'
+                                        + render_article({'article': body}) + '</div></section>')
+                if status == 'published' and not sections:
+                    raise ValueError(f'Isi materi OSCE belum diisi: {key}')
+                content = ''.join(sections) or '<p>Materi topik ini belum tersedia.</p>'
+                title = e(topic['title'])
+                page = topic['page']
+                source = f'{module} · Hal. {page}'
+                pdf = osce_pdf(block, topic)
+                if pdf:
+                    source += f'<br><a href="{e(pdf)}">Buka halaman modul</a>'
+                elif block.get('material_url'):
+                    source += f'<br><a href="{e(block["material_url"])}">Lihat materi Skill Lab</a>'
+                write(f'{OSCE_PATH}{key}/', topic['title'], f'{module} · {block["title"]} · Hal. {page}', f'''
+                <div class="public-editorial study-osce osce-material">
+                  <div class="editorial-forest"><div class="editorial-inner">
+                    <a class="link-action" href="{OSCE_PATH}?blok={e(block["id"])}">@@arrow-left@@ Belajar OSCE</a>
+                    <p class="osce-material-block">{e(block["title"])}</p>
+                    <h1>{title}</h1>
+                    <p>Semester {semester} · {module} · Hal. {page}</p>
+                    <div class="osce-material-layout">
+                      <section class="osce-material-body"><h2>Materi</h2>{content}</section>
+                      <aside class="osce-material-source"><h2>Sumber belajar</h2><p>{source}</p></aside>
+                    </div>
+                  </div></div>
+                </div>''', 'study')
+    if unknown := materials.keys() - known:
+        raise ValueError(f'ID materi OSCE tidak ditemukan di katalog: {", ".join(sorted(unknown))}')
+
+
 def render_osce(catalogue, e):
     def picker_button(label, panel, selected):
         return (f'<button type="button" aria-controls="{panel}" '
@@ -276,11 +340,7 @@ def render_osce(catalogue, e):
             page = topic['page']
             if type(page) is not int or page < 1:
                 raise ValueError(f'Halaman cetak Skill Lab tidak valid: {topic["title"]}')
-            label = e(topic['title'])
-            if block.get('pdf_url'):
-                url = e(block['pdf_url'])
-                pdf_page = topic['pdf_page']
-                label = f'<a href="{url}#page={pdf_page}">{label}</a>'
+            label = f'<a href="{OSCE_PATH}{topic["id"]}/">{e(topic["title"])}</a>'
             cards.append(f'<li><p>Topik {index} · Hal. {page}</p><h3>{label}</h3></li>')
         content = (f'<p>Topik Skill Lab · {len(topics)} topik</p><ol>{"".join(cards)}</ol>'
                    if cards else '<p>Topik belum tersedia. PDF modul belum terverifikasi.</p>')
