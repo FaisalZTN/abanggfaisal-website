@@ -23,6 +23,10 @@ Semua konten hidup sebagai JSON di `faisal-site/content/`, dikelola lewat **Deca
 - Ruang Belajar: `study-blocks/`, `study-lectures/`, `study-teachers/`, `study-tutorials/`, `study-guidelines.json`, `study-comments.json`.
 - Skema CMS: `public/admin/config.yml`.
 
+Untuk menulis materi OSCE, buka `/admin/` → **Materi OSCE**. Salin ID dari bagian terakhir URL detail topik, misalnya `ksi-1`. Edit entri dengan ID tersebut atau buat entri baru. Isi bagian Tujuan belajar, Persiapan, Langkah keterampilan, dan Checklist latihan sesuai kebutuhan. Pilih `draft` untuk menyembunyikan isi dari situs publik dan `published` saat materi siap ditayangkan. Judul, blok, dan halaman cetak diambil dari katalog.
+
+Jika mengedit lewat repositori, simpan satu berkas JSON per topik di `faisal-site/content/study-osce-materials/`. Gunakan contoh draft `ksi-1.json` sebagai format. Aktifkan `PREVIEW_CONTENT=1` saat build lokal untuk melihat isi draft.
+
 Validasi ketat saat build (slug, URL HTTPS, status, jadwal, relasi antar-blok). Gagal validasi = build gagal — jangan publikasi data rusak.
 
 ### Workroom Faysaruworks

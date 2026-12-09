@@ -467,6 +467,12 @@ function initializePage(signal) {
       }
     }
     const semesters = osce.querySelectorAll('.osce-semester-buttons button');
+    const blockId = 'osce-block-' + new URLSearchParams(location.search).get('blok');
+    const initialBlock = document.getElementById(blockId)?.closest('[data-osce-semester]');
+    if (initialBlock && osce.contains(initialBlock)) {
+      selectPanel(semesters, initialBlock.id);
+      selectPanel(initialBlock.querySelectorAll('.osce-block-buttons button'), blockId);
+    }
     osce.addEventListener('click', event => {
       const button = event.target.closest('.osce-picker button');
       if (!button || button.getAttribute('aria-pressed') === 'true') return;

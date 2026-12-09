@@ -1081,8 +1081,15 @@ async function checkStudyDesign(browser, width) {
     const topics = page.locator('[data-osce-block]:visible ol li');
     assert.equal(await semesterButton(5).getAttribute('aria-pressed'), 'true');
     assert.equal(await blockButton('ksi').getAttribute('aria-pressed'), 'true');
-    assert.equal(await topics.first().getByRole('link').getAttribute('href'), '/dokumen/modul-skill-lab-4-ksi-2026.pdf#page=12');
+    assert.equal(await topics.first().getByRole('link').getAttribute('href'), '/ruang-belajar/belajar-osce/ksi-1/');
     assert.match(await topics.first().textContent(), /Hal\. 7/);
+    await topics.first().getByRole('link').click();
+    await page.getByRole('heading', { name: 'Sumber belajar' }).waitFor();
+    assert.equal(await page.getByRole('link', { name: 'Buka halaman modul' }).getAttribute('href'),
+      '/dokumen/modul-skill-lab-4-ksi-2026.pdf#page=12');
+    await checkWidth(page, 'Detail materi OSCE', width);
+    await page.getByRole('link', { name: 'Belajar OSCE', exact: true }).click();
+    await page.getByRole('heading', { name: 'Belajar OSCE' }).waitFor();
     const semesters = [
       [3, 'fnru', { fnru: 6, 'fn-neurosensoris': 5, endokrin: 3 }, 14],
       [4, 'respirasi', { respirasi: 3, kardiovaskuler: 4, digestif: 3 }, 10],
@@ -1107,6 +1114,14 @@ async function checkStudyDesign(browser, width) {
       assert.ok(await page.locator('.osce-unavailable:visible').getByText('Modul belum tersedia', { exact: true }).isVisible());
       assert.equal(await topics.count(), 0);
     }
+    await semesterButton(3).click();
+    await blockButton('endokrin').click();
+    await topics.first().getByRole('link').click();
+    await page.getByRole('heading', { name: 'Sumber belajar' }).waitFor();
+    await page.getByRole('link', { name: 'Belajar OSCE', exact: true }).click();
+    await page.getByRole('heading', { name: 'Belajar OSCE' }).waitFor();
+    assert.equal(await semesterButton(3).getAttribute('aria-pressed'), 'true');
+    assert.equal(await blockButton('endokrin').getAttribute('aria-pressed'), 'true');
 
     await page.goto(base + '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/');
     await page.getByRole('heading', { name: 'Latihan Soal', exact: true }).waitFor();
