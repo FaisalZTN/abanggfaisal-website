@@ -294,10 +294,9 @@ async function checkDashboardOverview(page, width) {
 
   const shortcuts = page.getByRole('navigation', { name: 'Pintasan Ruang Belajar' });
   const features = page.getByRole('region', { name: 'Fitur Ruang Belajar' });
-  const practice = page.getByRole('link', { name: 'Buka latihan soal / CBT' });
   const practiceUrl = '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/';
   for (const [name, destination] of [
-    ['Jadwal Kuliah Lengkap', '/ruang-belajar/jadwal-lengkap/'],
+    ['Jadwal Kuliah', '/ruang-belajar/jadwal-lengkap/'],
     ['Skill Lab', '/ruang-belajar/belajar-osce/'],
     ['Prioritas Ujian', '/ruang-belajar/#prioritas-ujian'],
     ['Latihan Soal / CBT', practiceUrl],
@@ -305,8 +304,7 @@ async function checkDashboardOverview(page, width) {
   ]) {
     assert.equal(await features.getByRole('link', { name, exact: true }).getAttribute('href'), destination);
   }
-  assert.equal(await practice.getAttribute('href'), practiceUrl);
-  assert.ok(await today.evaluate(element => element.nextElementSibling?.matches('.study-practice-link')));
+  assert.equal(await page.locator(`a[href="${practiceUrl}"]`).count(), 1);
   assert.ok(await features.evaluate(element => element.nextElementSibling?.matches('[data-study-next]')));
   assert.equal(await shortcuts.locator(`a[href="${practiceUrl}"]`).count(), 0);
   await shortcuts.getByText('Lainnya', { exact: true }).press('Enter');
@@ -693,7 +691,7 @@ async function checkAuditRepairs(browser) {
     await checkWidth(page, 'Journal', 400);
 
     await page.goto(base + '/ruang-belajar/');
-    await page.getByRole('link', { name: 'Buka latihan soal / CBT' }).click();
+    await page.getByRole('link', { name: 'Latihan Soal / CBT', exact: true }).click();
     await page.waitForURL('**/ruang-belajar/latihan-uas-metodologi-penelitian-ii/');
     await page.getByRole('heading', { name: 'Siapkan sesi' }).waitFor();
     assert.equal(await page.locator('#metpen-session-count').textContent(), '50 soal');
@@ -1071,7 +1069,8 @@ async function checkStudyDesign(browser, width) {
       assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), 'Metodologi Penelitian II');
     } else {
       const button = await trigger.boundingBox();
-      assert.ok(Math.abs(bounds.x + bounds.width - button.x - button.width) < 1);
+      assert.ok(Math.abs(bounds.x - button.x) < 1);
+      assert.ok(bounds.x + bounds.width <= width);
       assert.ok(bounds.y >= button.y + button.height);
     }
     await page.keyboard.press('Escape');
@@ -1087,6 +1086,44 @@ async function checkStudyDesign(browser, width) {
     assert.ok(await panel.isHidden());
     assert.deepEqual(await layout(), closed);
     assert.ok(await trigger.evaluate(element => document.activeElement === element));
+
+    const support = page.getByRole('region', { name: 'Terbantu dengan Ruang Belajar?' });
+    const posterDialog = page.getByRole('dialog', { name: 'Traktir kopi via QRIS' });
+    const posterLink = support.getByRole('link', { name: 'Traktir kopi via QRIS' });
+    const preview = support.getByRole('link', { name: 'Buka poster QRIS' });
+    assert.equal(await preview.isVisible(), !mobile);
+    await posterLink.press('Enter');
+    await posterDialog.waitFor();
+    await page.waitForFunction(() => document.querySelector('[data-qris-poster]').naturalWidth === 1135);
+    const poster = await posterDialog.locator('img').boundingBox();
+    assert.ok(Math.abs(poster.width / poster.height - 1135 / 1600) < 0.01);
+    await page.keyboard.press('Escape');
+    await posterDialog.waitFor({ state: 'hidden' });
+    assert.ok(await posterLink.evaluate(element => document.activeElement === element));
+    if (!mobile) {
+      await preview.click();
+      await posterDialog.getByRole('button', { name: 'Tutup poster QRIS' }).click();
+      await posterDialog.waitFor({ state: 'hidden' });
+      assert.ok(await preview.evaluate(element => document.activeElement === element));
+    }
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+        writeText: async url => { window.sharedStudyUrl = url; },
+      } });
+    });
+    const share = support.getByRole('button', { name: 'Bagikan Ruang Belajar' });
+    await share.click();
+    await support.getByText('Tautan Ruang Belajar disalin.').waitFor();
+    assert.equal(await page.evaluate(() => window.sharedStudyUrl), base + '/ruang-belajar/');
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, 'share', { configurable: true,
+        value: async data => { window.nativeStudyShare = data; } });
+    });
+    await share.click();
+    assert.deepEqual(await page.evaluate(() => window.nativeStudyShare),
+      { title: 'Ruang Belajar', url: base + '/ruang-belajar/' });
+    await checkWidth(page, 'Dukungan Ruang Belajar', width);
 
     await page.getByRole('link', { name: 'Skill Lab', exact: true }).click();
     await page.getByRole('heading', { name: 'Belajar OSCE' }).waitFor();
@@ -1282,7 +1319,7 @@ async function main() {
   const chromiumPath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
   const browser = await chromium.launch(chromiumPath ? { executablePath: chromiumPath } : { channel: 'chrome' });
   try {
-    for (const width of [400, 1440]) await checkStudyDesign(browser, width);
+    for (const width of [360, 1440]) await checkStudyDesign(browser, width);
     await checkPageTransition(browser);
     await checkDesktopNavCapsule(browser);
     await checkResponsivePages(browser);

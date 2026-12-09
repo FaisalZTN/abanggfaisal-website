@@ -456,6 +456,47 @@ async function initializeSkdiTracker(signal) {
 }
 
 function initializePage(signal) {
+  const support = document.querySelector('[data-study-support]');
+  if (support) {
+    const dialog = support.querySelector('dialog');
+    const poster = support.querySelector('[data-qris-poster]');
+    let opener;
+    for (const link of support.querySelectorAll('[data-qris-open]')) {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        opener = link;
+        if (!poster.hasAttribute('src')) poster.src = link.href;
+        dialog.showModal();
+      }, { signal });
+    }
+    dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }), { signal });
+    support.querySelector('[data-study-share]').addEventListener('click', async () => {
+      const url = new URL('/ruang-belajar/', location.origin).href;
+      const status = support.querySelector('[data-study-share-status]');
+      const field = support.querySelector('[data-study-share-url]');
+      status.hidden = field.hidden = true;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Ruang Belajar', url });
+          return;
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        status.textContent = 'Tautan Ruang Belajar disalin.';
+      } catch {
+        field.value = url;
+        field.hidden = false;
+        field.focus();
+        field.select();
+        status.textContent = 'Salin tautan Ruang Belajar dari kolom berikut.';
+      }
+      status.hidden = false;
+    }, { signal });
+  }
   const osce = document.querySelector('[data-study-osce]');
   if (osce) {
     const semesters = osce.querySelectorAll('.osce-semester-buttons button');
