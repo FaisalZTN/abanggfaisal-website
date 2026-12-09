@@ -2985,8 +2985,69 @@ async function journalEngagement(request, db, url) {
   return json(results.at(-1).results[0]);
 }
 
+const visitorPath = '/api/site-visitors';
+const visitorDayLength = 86_400_000;
+
+async function siteVisitors(request, db, url, ctx) {
+  const { method } = request;
+  if (method !== 'GET' && method !== 'POST') {
+    return new Response(null, { status: 405, headers: { Allow: 'GET, POST' } });
+  }
+  if (!db) return json({ error: 'Visitor statistics unavailable' }, 503);
+
+  const now = Date.now();
+  const day = Math.floor((now + 8 * 3_600_000) / visitorDayLength);
+  const oldest = day - 29;
+  const visitor = request.headers.get('X-Site-Visitor');
+  if (method === 'POST') {
+    if (request.headers.get('Origin') !== url.origin) return json({ error: 'Invalid origin' }, 403);
+    if (request.headers.get('Sec-GPC') === '1') return new Response(null, { status: 204 });
+    if (!visitor || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(visitor)) {
+      return json({ error: 'Invalid visitor identifier' }, 400);
+    }
+  }
+
+  // Cache only the aggregate, with a fresh key for each minute and WITA day.
+  const cache = method === 'GET' && ctx ? globalThis.caches?.default : undefined;
+  const cacheKey = new Request(url.origin + visitorPath + '?minute=' + Math.floor(now / 60_000));
+  const cached = await cache?.match(cacheKey).catch(() => undefined);
+  if (cached) return cached;
+
+  const run = async () => {
+    if (method === 'POST') {
+      await db.batch([
+        db.prepare('INSERT OR IGNORE INTO site_visitor_days (day, visitor) VALUES (?, ?)').bind(day, visitor),
+        db.prepare('DELETE FROM site_visitor_days WHERE day < ?').bind(oldest),
+      ]);
+      return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
+    }
+    const counts = await db.prepare(`SELECT
+      COUNT(DISTINCT CASE WHEN day = ? THEN visitor END) AS daily,
+      COUNT(DISTINCT CASE WHEN day >= ? THEN visitor END) AS weekly,
+      COUNT(DISTINCT visitor) AS monthly
+      FROM site_visitor_days WHERE day BETWEEN ? AND ?`).bind(day, day - 6, oldest, day).first();
+    const response = Response.json(counts, {
+      headers: { 'Cache-Control': cache ? 'public, max-age=60' : 'no-store' },
+    });
+    if (cache) ctx.waitUntil(cache.put(cacheKey, response.clone()).catch(() => {}));
+    return response;
+  };
+
+  try {
+    return await run();
+  } catch (error) {
+    if (!String(error).includes('no such table: site_visitor_days')) throw error;
+    await db.prepare(`CREATE TABLE IF NOT EXISTS site_visitor_days (
+      day INTEGER NOT NULL,
+      visitor TEXT NOT NULL,
+      PRIMARY KEY (day, visitor)
+    ) WITHOUT ROWID`).run();
+    return run();
+  }
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/workroom' || url.pathname.startsWith(WORKROOM)) {
       try {
@@ -3000,6 +3061,13 @@ export default {
         return await journalEngagement(request, env.COMMENTS_DB, url);
       } catch {
         return json({ error: 'Could not access article engagement' }, 503);
+      }
+    }
+    if (url.pathname === visitorPath) {
+      try {
+        return await siteVisitors(request, env.COMMENTS_DB, url, ctx);
+      } catch {
+        return json({ error: 'Visitor statistics unavailable' }, 503);
       }
     }
     if (url.pathname !== COMMENTS_PATH) return env.ASSETS.fetch(request);

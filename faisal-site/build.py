@@ -206,6 +206,15 @@ def write(path,title,desc,body,section='home',item=None):
           <span><span class="site-footer-platform">Instagram</span> @abanggfaisal</span>
         </a>
       </div>
+      {'''<section class="site-visitors" aria-label="Pengunjung unik per browser">
+        <h2>Pengunjung website</h2>
+        <dl>
+          <div><dt>Hari ini (WITA)</dt><dd data-visit-count="daily">—</dd></div>
+          <div><dt>7 hari terakhir</dt><dd data-visit-count="weekly">—</dd></div>
+          <div><dt>30 hari terakhir</dt><dd data-visit-count="monthly">—</dd></div>
+        </dl>
+        <p class="site-visitors-status" hidden>Statistik sementara tidak tersedia.</p>
+      </section>''' if not noindex and path != '/404.html' else ''}
     </footer><button id="back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas" hidden>{site_icon("arrow-up")}</button>{analytics}</body></html>'''
     page = re.sub(r'@@(arrow-left|arrow-right|external-link|chevron-left|chevron-right)@@',
                   lambda match: site_icon(match[1]), page)
