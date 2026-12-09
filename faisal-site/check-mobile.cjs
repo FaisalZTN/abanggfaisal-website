@@ -517,6 +517,9 @@ async function checkInteractiveAccessibility(browser) {
       assert.equal(await page.locator('#theme').getAttribute('aria-pressed'), 'true');
       await audit('.site-destinations', 'Dark destination grid');
 
+      await page.route('**/api/study-comments', route => route.fulfill({
+        json: { comments: [{ name: 'Pembaca', message: 'Materinya membantu.' }] },
+      }));
       await page.goto(base + '/ruang-belajar/');
       const search = page.getByRole('searchbox', { name: 'Cari di Ruang Belajar' });
       await search.fill('agung');
@@ -526,9 +529,42 @@ async function checkInteractiveAccessibility(browser) {
 
       await page.route('https://formspree.io/**', route => route.fulfill({ status: 503, json: {} }));
       const feedback = page.locator('[data-study-feedback]');
+      const toggle = page.locator('[data-feedback-toggle]');
+      const comments = page.getByRole('region', { name: 'Komentar publik' });
+      await comments.getByText('Materinya membantu.').waitFor();
+      assert.ok(await feedback.isHidden());
+      assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+      assert.equal(await page.getByRole('link', { name: 'Lewat email' }).getAttribute('href'), 'mailto:abanggfaisal@gmail.com');
+      const feedbackColumn = await page.locator('.study-feedback-panel').boundingBox();
+      const commentColumn = await comments.boundingBox();
+      assert.ok(width === 360 ? commentColumn.y >= feedbackColumn.y + feedbackColumn.height
+        : commentColumn.x >= feedbackColumn.x + feedbackColumn.width);
+      if (process.env.STUDY_FEEDBACK_QA_DIR) await page.locator('#beri-masukan').screenshot({
+        path: require('node:path').join(process.env.STUDY_FEEDBACK_QA_DIR, 'feedback-closed-' + width + '.png'),
+      });
+      await toggle.press('Enter');
+      assert.equal(await toggle.textContent(), 'Tutup form');
+      assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+      assert.equal(await feedback.getByRole('checkbox', { name: /Izinkan nama/ }).isChecked(), false);
       await feedback.getByLabel('Topik masukan').selectOption({ label: 'Materi belajar' });
       await feedback.getByLabel('Nama (wajib)', { exact: true }).fill('Penguji');
       await feedback.getByLabel('Pesan (wajib)', { exact: true }).fill('Uji pesan gagal.');
+      await feedback.getByLabel(/Email balasan/).fill('fixture@example.com');
+      await toggle.press('Space');
+      assert.ok(await feedback.isHidden());
+      assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+      await toggle.press('Enter');
+      assert.deepEqual(await feedback.evaluate(form => {
+        const data = new FormData(form);
+        return ['category', 'name', 'message', 'email'].map(key => data.get(key));
+      }), ['Materi belajar', 'Penguji', 'Uji pesan gagal.', 'fixture@example.com']);
+      if (width === 360) {
+        const submit = await feedback.getByRole('button', { name: 'Kirim masukan' }).boundingBox();
+        assert.ok(Math.abs(submit.width - (await feedback.boundingBox()).width) < 1);
+      }
+      if (process.env.STUDY_FEEDBACK_QA_DIR) await page.locator('#beri-masukan').screenshot({
+        path: require('node:path').join(process.env.STUDY_FEEDBACK_QA_DIR, 'feedback-open-' + width + '.png'),
+      });
       await feedback.getByRole('button', { name: 'Kirim masukan' }).click();
       await feedback.getByRole('alert').filter({ hasText: 'Masukan belum bisa dikirim' }).waitFor();
       assert.equal(await feedback.getByLabel('Pesan (wajib)', { exact: true }).inputValue(), 'Uji pesan gagal.');
@@ -557,6 +593,7 @@ async function checkInteractiveAccessibility(browser) {
             };
           ` }));
         await page.reload();
+        await toggle.click();
         await feedback.getByLabel('Topik masukan').selectOption({ label: 'Materi belajar' });
         await feedback.getByLabel('Nama (wajib)', { exact: true }).fill('Penguji');
         await feedback.getByLabel('Pesan (wajib)', { exact: true }).fill('Uji tantangan.');

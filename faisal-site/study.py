@@ -978,18 +978,25 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         for comment in reversed(comments)
     )
     comment_history = (
-        '<div class="study-comments" data-study-comments><h3>Komentar publik</h3><ul data-new-comments hidden></ul>'
-        + (f'<ul>{comment_items}</ul>' if comment_items else '<p data-no-comments>Belum ada komentar yang diterbitkan.</p>')
-        + '</div>'
+        '<section class="study-comments" data-study-comments aria-labelledby="study-comments-heading">'
+        '<h2 id="study-comments-heading">Komentar publik</h2>'
+        + (f'<ul data-comment-list>{comment_items}</ul>' if comment_items else
+           '<ul data-comment-list hidden></ul><p data-no-comments>Belum ada komentar yang diterbitkan.</p>')
+        + '</section>'
     )
     feedback = """
     <section class="study-section" id="beri-masukan" aria-labelledby="study-feedback-heading">
       <div class="study-feedback-panel">
         <div class="study-feedback-intro">
           <h2 id="study-feedback-heading">Beri masukan</h2>
-          <p>Bantu saya memperbaiki Ruang Belajar. Laporkan jadwal yang keliru, tautan yang rusak, atau usulkan materi yang kamu butuhkan.</p>
+          <p>Laporkan kendala atau usulkan materi baru.</p>
+          <div class="study-feedback-links">
+            <button class="btn" type="button" data-feedback-toggle aria-controls="study-feedback-form" aria-expanded="false">Tulis masukan</button>
+            <a href="mailto:abanggfaisal@gmail.com">Lewat email @@external-link@@</a>
+          </div>
         </div>
-        <form class="study-feedback-form" action="https://formspree.io/f/xrpqaorq" method="post" data-study-feedback>
+        <form id="study-feedback-form" class="study-feedback-form" action="https://formspree.io/f/xrpqaorq" method="post" data-study-feedback hidden>
+          <div class="study-feedback-pair">
           <div class="study-feedback-field">
             <label for="study-feedback-category">Topik masukan</label>
             <select id="study-feedback-category" name="category" required>
@@ -1002,15 +1009,16 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
           </div>
           <div class="study-feedback-field">
             <label for="study-feedback-name">Nama <span>(wajib)</span></label>
-            <input id="study-feedback-name" name="name" autocomplete="name" required maxlength="100">
+            <input id="study-feedback-name" name="name" autocomplete="name" required maxlength="100" placeholder="Nama kamu">
+          </div>
           </div>
           <div class="study-feedback-field">
             <label for="study-feedback-message">Pesan <span>(wajib)</span></label>
-            <textarea id="study-feedback-message" name="message" rows="5" required maxlength="1200" placeholder="Ceritakan bagian yang ingin diperbaiki atau ditambahkan."></textarea>
+            <textarea id="study-feedback-message" name="message" rows="3" required maxlength="1200" placeholder="Tulis masukan kamu"></textarea>
           </div>
           <div class="study-feedback-field">
-            <label for="study-feedback-email">Gmail atau email balasan <span>(opsional)</span></label>
-            <input id="study-feedback-email" name="email" type="email" autocomplete="email" maxlength="254">
+            <label for="study-feedback-email">Email balasan <span>(opsional)</span></label>
+            <input id="study-feedback-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="nama@contoh.com">
           </div>
           <label class="study-feedback-consent" data-public-comment-option hidden>
             <input type="checkbox" name="public_comment" value="yes">
@@ -1024,7 +1032,6 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             <p data-feedback-status role="status"></p>
             <p data-feedback-error role="alert"></p>
           </div>
-          <p class="study-feedback-contact">Atau kirim lewat <a href="mailto:abanggfaisal@gmail.com">email</a>.</p>
         </form>
       </div>
     """ + comment_history + "</section>"
