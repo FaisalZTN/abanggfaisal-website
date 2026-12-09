@@ -49,19 +49,11 @@ document.addEventListener('keydown', event => {
 
 const backToTop = document.querySelector('#back-to-top');
 
-function updateBackToTop() {
-  if (document.activeElement !== backToTop) backToTop.hidden = window.scrollY < 480;
-}
-
-window.addEventListener('scroll', updateBackToTop, { passive: true });
-window.addEventListener('pageshow', updateBackToTop);
-backToTop.addEventListener('blur', updateBackToTop);
 backToTop.addEventListener('click', () => {
   setMenu(false);
   document.querySelector('.header-inner .brand').focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 });
-updateBackToTop();
 
 function studySearchWords(value) {
   return value.toLocaleLowerCase('id').normalize('NFD')
@@ -983,7 +975,7 @@ function replacePage(destination, page, main, restoring) {
     if (current && next && !current.isEqualNode(next)) current.replaceWith(document.importNode(next, true));
   }
 
-  for (const link of document.querySelectorAll('header nav a, footer nav a')) {
+  for (const link of document.querySelectorAll('header nav a')) {
     if (link.pathname === renderedPath) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
@@ -994,7 +986,6 @@ function replacePage(destination, page, main, restoring) {
   heading.focus({ preventScroll: true });
   document.querySelector('#site-route-status').textContent = 'Halaman ' + (heading.textContent.trim() || document.title);
   window.scrollTo({ top: restoring ? scrollPositions.get(renderedPath) ?? 0 : 0, behavior: 'instant' });
-  updateBackToTop();
 }
 
 async function visitPage(destination, restoring = false) {
