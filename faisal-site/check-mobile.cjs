@@ -384,19 +384,16 @@ async function checkHeader(page, width) {
   await checkWidth(page, 'Navigasi halaman About', width);
 
   await page.goto(base + '/ruang-belajar/');
-  const backToTop = page.getByRole('button', { name: 'Kembali ke atas' });
-  assert.ok(!(await backToTop.isVisible()));
-  await page.evaluate(() => window.scrollTo(0, 900));
-  await backToTop.waitFor();
+  const footer = page.locator('.site-footer');
+  const backToTop = footer.getByRole('button', { name: 'Ke atas', exact: true });
+  assert.equal(await page.locator('#back-to-top').count(), 1);
+  await backToTop.scrollIntoViewIfNeeded();
   const bar = page.locator('body > header');
   assert.ok(Math.abs((await bar.boundingBox()).y) <= 1);
   await backToTop.focus();
   await backToTop.press('Enter');
   await page.waitForFunction(() => window.scrollY === 0);
   assert.ok(await bar.locator('.brand').evaluate(element => element === document.activeElement));
-  await backToTop.waitFor({ state: 'hidden' });
-
-  const footer = page.locator('.site-footer');
   const footerBounds = await footer.boundingBox();
   assert.equal(footerBounds.x, 0);
   assert.equal(footerBounds.width, width);
@@ -716,27 +713,21 @@ async function checkAuditRepairs(browser) {
 
 async function checkJournalFooter(page, width) {
   const footer = page.locator('body > .site-footer');
+  const quote = await footer.locator('blockquote').boundingBox();
   const brand = await footer.locator('.site-footer-brand .brand').boundingBox();
   const instagram = await footer.getByRole('link', { name: /Instagram/ }).boundingBox();
   const copyright = await footer.locator('.site-footer-bottom small').boundingBox();
   const visitors = await footer.getByRole('region', { name: 'Pengunjung unik per browser' }).boundingBox();
-  assert.ok(brand && instagram && copyright && visitors, 'Journal footer items must be visible');
-  assert.ok(Math.abs(brand.x - visitors.x) < 1, 'Visitor statistics must start beneath the brand');
-  for (const item of [brand, instagram, copyright]) {
-    assert.ok(item.y + item.height <= visitors.y + 1, 'Visitor statistics must have their own row');
-  }
+  const button = await footer.getByRole('button', { name: 'Ke atas', exact: true }).boundingBox();
+  assert.ok(quote && brand && instagram && copyright && visitors && button, 'Journal footer items must be visible');
+  assert.ok(quote.y + quote.height <= Math.min(brand.y, visitors.y));
+  assert.ok(visitors.y + visitors.height <= Math.min(copyright.y, button.y));
+  assert.ok(copyright.x + copyright.width <= button.x);
   if (width >= 701) {
-    assert.ok(brand.x + brand.width < instagram.x && instagram.x + instagram.width < copyright.x);
-    assert.ok(Math.abs(copyright.x + copyright.width - visitors.x - visitors.width) < 1);
+    assert.ok(brand.x + brand.width < visitors.x && visitors.y < instagram.y + instagram.height);
   } else {
-    assert.ok(brand.y + brand.height <= instagram.y + 1);
-    assert.ok(instagram.y + instagram.height <= copyright.y + 1);
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    const backToTop = page.getByRole('button', { name: 'Kembali ke atas' });
-    await backToTop.waitFor();
-    const button = await backToTop.boundingBox();
-    const visibleStats = await footer.getByRole('region', { name: 'Pengunjung unik per browser' }).boundingBox();
-    assert.ok(visibleStats.y + visibleStats.height <= button.y + 1, 'Back-to-top must clear the visitor statistics');
+    assert.ok(Math.abs(brand.x - visitors.x) < 1);
+    assert.ok(instagram.y + instagram.height <= visitors.y);
   }
 }
 
