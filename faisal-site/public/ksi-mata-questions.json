@@ -1,0 +1,693 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "topic": "Benda Asing Mata",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang pasien datang dengan keluhan mata terasa mengganjal hebat setiap kali berkedip setelah terpapar debu di jalan. Saat pemeriksaan konjungtiva bulbi tampak tenang, namun dokter mencurigai adanya benda asing tersembunyi. Lokasi anatomis yang paling sering menjadi tempat terperangkapnya benda asing konjungtiva adalah...",
+      "options": [
+        "Forniks konjungtiva inferior",
+        "Sulkus subtarsalis (±2 mm dari tepi kelopak mata atas)",
+        "Karunkula lakrimalis di kantus medial",
+        "Plika semilunaris",
+        "Konjungtiva bulbi kuadran temporal"
+      ],
+      "correct": 1,
+      "explanation": "PPT Benda Asing Konjungtiva & Kornea (Slide 6): Sulkus subtarsalis yang terletak ±2 mm dari tepi kelopak mata superior merupakan lokasi tersering benda asing tersembunyi, sehingga wajib dilakukan eversi kelopak mata atas.",
+      "image": "/quiz-images/ksi/mata-9a82e31225ac.jpg",
+      "imageCaption": "Ilustrasi lokasi tersering benda asing tersembunyi (PPT Benda Asing, Slide 6)"
+    },
+    {
+      "id": 2,
+      "topic": "Benda Asing Mata",
+      "source": "Etiologi & Klinis",
+      "question": "Pada trauma benda asing kornea, kedalaman penetrasi sangat menentukan apakah penyembuhan akan meninggalkan jaringan parut (sikatriks) atau tidak. Lapisan kornea yang menyumbang ±90% ketebalan kornea dan apabila mengalami cedera akan sembuh dengan meninggalkan sikatriks adalah...",
+      "options": [
+        "Epitel kornea (±50 µm)",
+        "Membran Bowman dan Stroma",
+        "Membran Descemet",
+        "Endotel kornea",
+        "Lapisan musin air mata"
+      ],
+      "correct": 1,
+      "explanation": "PPT Benda Asing (Slide 7): Epitel kornea (±50 µm) beregenerasi cepat dan sembuh tanpa sikatriks. Sebaliknya, Membran Bowman dan Stroma (±90% ketebalan kornea) jika rusak akan sembuh dengan meninggalkan jaringan parut (sikatriks/nebula/makula/leukoma).",
+      "image": "/quiz-images/ksi/mata-e32c03c4fa73.jpg",
+      "imageCaption": "Diagram lapisan histologi kornea (PPT Benda Asing, Slide 7)"
+    },
+    {
+      "id": 3,
+      "topic": "Benda Asing Mata",
+      "source": "Prosedur & Operasi",
+      "question": "Seorang pekerja bengkel las datang dengan keluhan mata kanan kelilipan serpihan besi sejak 12 jam lalu. Pada pemeriksaan tampak benda asing logam di kornea perifer disertai cincin karat (rust ring) kecokelatan di sekitarnya. Penatalaksanaan rust ring yang tepat menurut panduan materi adalah...",
+      "options": [
+        "Mengorek paksa dengan pinset bergigi hingga bersih pada kunjungan pertama",
+        "Menggunakan Alger brush, atau menunda 24–72 jam dengan salep kloramfenikol agar rust ring melunak sehingga lebih mudah diangkat",
+        "Memberikan tetes kortikosteroid topikal untuk melarutkan endapan besi",
+        "Melakukan irigasi NaCl 0,9% bertekanan tinggi selama 30 menit",
+        "Menutup mata dengan bebat tekan (eye patching) selama 3 hari"
+      ],
+      "correct": 1,
+      "explanation": "PPT Benda Asing (Slide 8, 24): Benda asing besi membentuk rust ring dalam beberapa jam. Pengangkatannya dilakukan dengan Alger brush atau ditunda 24–72 jam dengan pemberian salep antibiotik kloramfenikol karena jaringan sekitar akan melunak dan memudahkan pengangkatan.",
+      "image": "/quiz-images/ksi/mata-ec0478fd5c11.jpg",
+      "imageCaption": "Foto klinis benda asing logam kornea (PPT Benda Asing, Slide 9)"
+    },
+    {
+      "id": 4,
+      "topic": "Benda Asing Mata",
+      "source": "Pemeriksaan Penunjang",
+      "question": "Pada pemeriksaan lampu celah setelah penetesan zat warna fluorescein, tampak defek epitel berbentuk garis-garis vertikal paralel (vertical linear scratches) pada kornea bagian superior. Temuan khas ini mengarahkan dokter pada diagnosis...",
+      "options": [
+        "Keratitis jamur akibat benda asing organik",
+        "Benda asing yang masih tersangkut di sulkus subtarsalis kelopak atas",
+        "Perforasi kornea penuh (full-thickness laceration)",
+        "Ophthalmia nodosa akibat bulu ulat",
+        "Sindrom mata kering berat"
+      ],
+      "correct": 1,
+      "explanation": "PPT Benda Asing (Slide 15): Garis goresan fluorescein vertikal paralel pada kornea merupakan tanda patognomonik adanya benda asing yang tersangkut di konjungtiva tarsalis superior (sulkus subtarsalis) yang menggores kornea setiap pasien berkedip.",
+      "image": "/quiz-images/ksi/mata-3473024676d7.jpg",
+      "imageCaption": "Temuan tes fluorescein pada kornea (PPT Benda Asing, Slide 15)"
+    },
+    {
+      "id": 5,
+      "topic": "Benda Asing Mata",
+      "source": "Pemeriksaan Penunjang",
+      "question": "Seorang tukang batu datang setelah memahat beton tanpa pelindung mata. Saat dilakukan tes Seidel pada lokasi luka kornea, tampak aliran cairan jernih berwarna hijau terang mengalir turun mengencerkan fluorescein (Seidel test positif). Tindakan paling tepat yang harus segera dilakukan dokter umum adalah...",
+      "options": [
+        "Mencoba ekstraksi benda asing dengan jarum 27G di ruang UGD",
+        "Melakukan irigasi NaCl 0,9% untuk membersihkan sisa debu",
+        "Menghentikan manipulasi mata, memasang pelindung mata keras (hard eye shield), dan merujuk cito ke Sp.M",
+        "Melakukan pemeriksaan MRI orbita cito untuk mencari benda asing",
+        "Memberikan tetes anestesi topikal untuk dibawa pulang pasien"
+      ],
+      "correct": 2,
+      "explanation": "PPT Benda Asing (Slide 16–18): Seidel test (+) menandakan kebocoran humor akuos (perforasi kornea/trauma tembus). Wajib STOP manipulasi, pasang hard eye shield (bukan bebat tekan), dan rujuk segera ke Sp.M. Jika curiga IOFB logam, pemeriksaan penunjang pilihan adalah CT orbita non-kontras irisan tipis; MRI KONTRAINDIKASI.",
+      "image": "/quiz-images/ksi/mata-2b8bba305158.jpg",
+      "imageCaption": "Ilustrasi pemeriksaan Seidel test (PPT Benda Asing, Slide 16)"
+    },
+    {
+      "id": 6,
+      "topic": "Benda Asing Mata",
+      "source": "Farmakoterapi Mata",
+      "question": "Setelah berhasil mengekstraksi benda asing kornea dengan jarum 26G secara tangensial (bevel menghadap ke atas) di bawah anestesi topikal proparakain 0,5%, dokter memberikan edukasi dan terapi pasca-tindakan. Obat atau tindakan berikut yang DIKONTRAINDIKASIKAN pada fase akut pasca-ekstraksi benda asing kornea adalah...",
+      "options": [
+        "Tetes mata kloramfenikol 0,5% atau salep 1% 4x/hari selama 3–5 hari",
+        "Fluorokuinolon topikal (ofloksasin/siprofloksasin) bila pasien pengguna lensa kontak",
+        "Sikloplegik (siklopentolat 1% atau homatropin 5%) bila defek >10 mm² atau fotofobia berat",
+        "Memberikan anestesi topikal tetes mata untuk dibawa pulang serta kortikosteroid topikal fase akut",
+        "Kontrol ulang dalam 24–48 jam untuk evaluasi re-epitelisasi"
+      ],
+      "correct": 3,
+      "explanation": "PPT Benda Asing (Slide 26–27): Pasca-ekstraksi, anestesi topikal TIDAK boleh dibawa pulang (menghambat penyembuhan epitel & berisiko toksisitas kornea), kortikosteroid topikal dikontraindikasikan pada fase akut (risiko infeksi jamur/bakteri & menghambat epitelisasi), serta eye patching tidak direkomendasikan.",
+      "image": "/quiz-images/ksi/mata-9d3e9394a348.jpg",
+      "imageCaption": "Teknik ekstraksi benda asing kornea (PPT Benda Asing, Slide 23)"
+    },
+    {
+      "id": 7,
+      "topic": "Refraksi & Akomodasi",
+      "source": "Etiologi & Klinis",
+      "question": "Pada mata normal (emetropia), sinar sejajar dari jarak tak terhingga dibiaskan oleh media refrakta tepat pada makula lutea. Urutan media refrakta mata dari anterior ke posterior serta letak titik fokus posterior (F2) dari permukaan anterior kornea adalah...",
+      "options": [
+        "Kornea – Humor akuos – Lensa – Vitreous; F2 pada 23 mm di belakang kornea",
+        "Kornea – Iris – Lensa – Retina; F2 pada 14 mm di belakang kornea",
+        "Sklera – Kornea – Vitreous – Lensa; F2 pada 7 mm di belakang kornea",
+        "Humor akuos – Kornea – Lensa – Koroid; F2 pada 28 mm di belakang kornea",
+        "Konjungtiva – Kornea – Lensa – Vitreous; F2 pada 17 mm di belakang kornea"
+      ],
+      "correct": 0,
+      "explanation": "PDF Refraksi & Akomodasi (hal. 3 & 8): Media refrakta mata terdiri dari Kornea, Aqueous Humor, Lensa, dan Vitreous. Titik nodal terletak 7 mm di belakang kornea, F1 14 mm di depan kornea, dan F2 23 mm di belakang kornea (tepat di makula lutea)."
+    },
+    {
+      "id": 8,
+      "topic": "Refraksi & Akomodasi",
+      "source": "Pemeriksaan Penunjang",
+      "question": "Seorang mahasiswa usia 19 tahun menjalani pemeriksaan refraksi dengan hasil: tanpa sikloplegia, visus mencapai 6/6 dengan koreksi maksimal S+2,50 D; sedangkan koreksi minimal untuk mencapai 6/6 tanpa sikloplegia adalah S+1,00 D. Setelah diberikan tetes sikloplegik atropin, koreksi maksimalnya menjadi S+4,00 D. Berapakah nilai Hipermetropia Fakultatif dan Hipermetropia Laten pasien tersebut?",
+      "options": [
+        "Fakultatif +1,00 D; Laten +2,50 D",
+        "Fakultatif +1,50 D; Laten +1,50 D",
+        "Fakultatif +2,50 D; Laten +1,50 D",
+        "Fakultatif +1,50 D; Laten +3,00 D",
+        "Fakultatif +4,00 D; Laten +1,00 D"
+      ],
+      "correct": 1,
+      "explanation": "PDF Refraksi & Akomodasi (hal. 13–14): Absolut = S+1,00 D; Manifest = S+2,50 D; Total = S+4,00 D. Hipermetropia Fakultatif = Manifest − Absolut = (+2,50) − (+1,00) = +1,50 D. Hipermetropia Laten = Total − Manifest = (+4,00) − (+2,50) = +1,50 D."
+    },
+    {
+      "id": 9,
+      "topic": "Refraksi & Akomodasi",
+      "source": "Rasional Tata Laksana",
+      "question": "Seorang anak usia 8 tahun didiagnosis hipermetropia disertai keluhan mata sering lelah (astenopia akomodatif) dan risiko ambliopia. Prinsip pemberian koreksi kacamata pada hipermetropia secara umum dan modifikasi khusus pada anak dengan ambliopia adalah...",
+      "options": [
+        "Memberikan lensa S(+) terkecil yang memberi visus terbaik; pada anak hanya diberikan Absolut saja",
+        "Memberikan lensa S(+) terbesar yang memberi visus terbaik; pada anak dengan ambliopia diberikan Manifest + 1/4, 1/3, atau 1/2 Laten",
+        "Memberikan lensa S(−) terbesar yang memberi visus terbaik untuk merelaksasi akomodasi",
+        "Menunda kacamata hingga usia 20 tahun karena hipermetropia akan sembuh sendiri",
+        "Memberikan lensa silinder sebagai pengganti lensa sferis"
+      ],
+      "correct": 1,
+      "explanation": "PDF Refraksi & Akomodasi (hal. 12 & 15): Terapi hipermetropia adalah lensa S(+) terbesar yang memberi visus terbaik. Pada anak-anak dengan risiko/kondisi ambliopia, koreksi yang diberikan adalah Manifest + 1/4, 1/3, atau 1/2 dari Hipermetropia Laten (dengan pemeriksaan sikloplegik)."
+    },
+    {
+      "id": 10,
+      "topic": "Refraksi & Akomodasi",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang pasien miopia tinggi datang mengeluh melihat bayangan benang/lalat beterbangan (muscae volitantes). Pada pemeriksaan funduskopi didapatkan gambaran fundus tigroid dan myopic crescent. Jika pasien ini memiliki derajat miopia tinggi yang berbeda jauh antar kedua mata, komplikasi posisi bola mata yang khas terjadi adalah...",
+      "options": [
+        "Strabismus konvergen (esotropia)",
+        "Strabismus divergen (eksotropia)",
+        "Glaukoma sudut tertutup akibat COA dangkal",
+        "Ptosis paralitik",
+        "Nistagmus pendular"
+      ],
+      "correct": 1,
+      "explanation": "PDF Refraksi & Akomodasi (hal. 17–18): Miopia dengan selisih derajat tinggi menyebabkan mata yang lebih miopik jarang berakomodasi/konvergensi sehingga berisiko mengalami strabismus divergen (berbeda dengan hipermetropia yang berakomodasi berlebihan sehingga berisiko strabismus konvergen dan glaukoma akibat COA dangkal)."
+    },
+    {
+      "id": 11,
+      "topic": "Refraksi & Akomodasi",
+      "source": "Pemeriksaan Penunjang",
+      "question": "Pada astigmatisme reguler, terdapat dua meridian utama (vertikal dan horizontal) yang saling tegak lurus (90°) dan membentuk Conoid of Sturm. Apabila salah satu garis fokus jatuh tepat di retina sedangkan garis fokus lainnya jatuh di depan retina, kelainan ini diklasifikasikan sebagai...",
+      "options": [
+        "Astigmatisme Miopia Kompositus",
+        "Astigmatisme Miopia Simpleks",
+        "Astigmatisme Mikstus",
+        "Astigmatisme Hipermetropia Simpleks",
+        "Astigmatisme Ireguler"
+      ],
+      "correct": 1,
+      "explanation": "PDF Refraksi & Akomodasi (hal. 21–22): Astigmatisme Miopia Simpleks terjadi bila satu meridian fokus tepat di retina dan meridian lainnya jatuh di depan retina. Bila keduanya di depan retina = Miopia Kompositus; satu di depan & satu di belakang = Mikstus; satu di retina & satu di belakang = Hipermetropia Simpleks.",
+      "image": "/quiz-images/ksi/mata-773b410fba1e.jpg",
+      "imageCaption": "Diagram klasifikasi astigmatisme reguler (PDF Refraksi & Akomodasi, hal. 22)"
+    },
+    {
+      "id": 12,
+      "topic": "Refraksi & Akomodasi",
+      "source": "Prosedur & Operasi",
+      "question": "Seorang pasien memiliki resep kacamata dengan ukuran S -2,00 C +1,50 Axis 90°. Apabila dilakukan transposisi lensa untuk mengubah bentuk silinder menjadi minus, hasil resep transposisi yang benar adalah...",
+      "options": [
+        "S -0,50 C -1,50 Axis 180°",
+        "S -3,50 C -1,50 Axis 180°",
+        "S -0,50 C +1,50 Axis 180°",
+        "S +0,50 C -1,50 Axis 90°",
+        "S -2,00 C -1,50 Axis 180°"
+      ],
+      "correct": 0,
+      "explanation": "PDF Refraksi & Akomodasi (hal. 25–27): Tiga langkah transposisi: (1) Sferis baru = jumlah aljabar S lama + C lama = (-2,00) + (+1,50) = -0,50; (2) Balik tanda Silinder tanpa ubah angka = C -1,50; (3) Ubah Axis ± 90° = 90° + 90° = 180°. Jadi hasilnya S -0,50 C -1,50 Axis 180°.",
+      "image": "/quiz-images/ksi/mata-9f7248ab1210.jpg",
+      "imageCaption": "Contoh aturan transposisi resep lensa (PDF Refraksi & Akomodasi, hal. 25)"
+    },
+    {
+      "id": 13,
+      "topic": "Glaukoma & Lapang Pandang",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang wanita berusia 62 tahun datang ke UGD dengan keluhan nyeri kepala berdenyut hebat pada mata kiri, mual, muntah, dan penglihatan mendadak kabur. Sebelumnya ia sering mengeluhkan melihat halo (pelangi) di sekitar lampu pada sore hari. Pada pemeriksaan ditemukan mata merah injeksi campuran, edema kornea, COA sangat dangkal, pupil mid-dilatasi lonjong tidak bereaksi terhadap cahaya, dan TIO >60 mmHg. Diagnosis yang paling tepat adalah...",
+      "options": [
+        "Glaukoma Primer Sudut Terbuka (POAG)",
+        "Glaukoma Primer Sudut Tertutup Akut (PACG)",
+        "Glaukoma Kongenital",
+        "Neuritis Retrobulbar",
+        "Episkleritis difusa"
+      ],
+      "correct": 1,
+      "explanation": "PDF Glaukoma (hal. 8–10): Gambaran klasik PACG (Glaukoma Akut) meliputi wanita usia lanjut, fase prodromal berupa melihat halo (tanda awal), serangan akut TIO >60 mmHg dengan nyeri berdenyut, mual/muntah, edema palpebra/kornea, injeksi campuran, COA dangkal, serta pupil mid-dilatasi non-bulat dengan refleks cahaya lambat/negatif."
+    },
+    {
+      "id": 14,
+      "topic": "Glaukoma & Lapang Pandang",
+      "source": "Farmakoterapi Mata",
+      "question": "Pada pasien dengan serangan akut Glaukoma Primer Sudut Tertutup (TIO >60 mmHg), tujuan tata laksana darurat di UGD adalah menurunkan TIO secepatnya di bawah 40 mmHg sebelum tindakan bedah definitif. Kombinasi obat penurun TIO yang sesuai dalam materi kuliah adalah...",
+      "options": [
+        "Atropin sulfat 1% tetes + Kortikosteroid sistemik",
+        "Beta-blocker 0,5% tetes + Pilokarpin 2% tetes + Inhibitor karbonat anhidrase (asetazolamid)",
+        "Kloramfenikol 0,5% tetes + Siklopentolat 1% + Antihistamin oral",
+        "Midriatikum tropikamid + Vasokonstriktor topikal",
+        "Air mata buatan + Salep asiklovir 3%"
+      ],
+      "correct": 1,
+      "explanation": "PDF Glaukoma (hal. 11): Terapi darurat PACG mencakup Beta-blocker 0,5% tetes, Pilokarpin 2–4% (umumnya 2%) sebagai miotikum untuk menarik iris menjauhi sudut, Carbonic Anhydrase Inhibitor, ditambah analgesik dan antiemetik; operasi dilakukan setelah TIO turun <40 mmHg."
+    },
+    {
+      "id": 15,
+      "topic": "Glaukoma & Lapang Pandang",
+      "source": "Pemeriksaan Penunjang",
+      "question": "Seorang pria berusia 55 tahun datang untuk pemeriksaan rutin kacamata. Mata tampak tenang tanpa nyeri, visus sentral 5/5, namun TIO 26 mmHg dan pada funduskopi ditemukan ekskavasio papil saraf optik melebar (seperti gambar). Untuk memprovokasi kenaikan TIO pada kecurigaan Glaukoma Primer Sudut Terbuka (POAG) ini, uji provokasi yang digunakan adalah...",
+      "options": [
+        "Seidel test",
+        "Schirmer test",
+        "Water drinking test",
+        "Swinging flashlight test",
+        "Amsler grid test"
+      ],
+      "correct": 2,
+      "explanation": "PDF Glaukoma (hal. 12–16): POAG ('maling penglihatan') bersifat tenang, tanpa nyeri, bilateral asimetris, dengan pembesaran cup-to-disc ratio dan atrofi papil. Diagnosis dapat dibantu uji provokasi Water Drinking Test (selain tonometri >23–24 mmHg, gonioskopi, dan perimetri).",
+      "image": "/quiz-images/ksi/mata-1275889161f4.jpg",
+      "imageCaption": "Pembesaran ekskavasio diskus optik pada glaukoma (PDF Glaukoma, hal. 16)"
+    },
+    {
+      "id": 16,
+      "topic": "Glaukoma & Lapang Pandang",
+      "source": "Pemeriksaan Penunjang",
+      "question": "Pada pasien Glaukoma Primer Sudut Terbuka kronik, kerusakan serabut saraf retina di diskus optik menyebabkan defek lapang pandang yang progresif secara bertahap sebelum akhirnya penderita mengalami kebutaan sentral. Urutan progresivitas defek lapang pandang khas pada glaukoma yang benar adalah...",
+      "options": [
+        "Skotoma sentral → Hemianopsia bitemporal → Kuadrantanopsia",
+        "Pelebaran bintik buta → Skotoma arkuata (Bjerrum) → Skotoma arkuata ganda / Nasal step → Tunnel vision",
+        "Kehilangan lapang pandang seperti tirai tertutup dari perifer mendadak",
+        "Diskromatopsia merah-hijau → Skotoma sekosentral → Amaurosis fugax",
+        "Metamorfopsia → Mikropsia → Skotoma bulat sentral"
+      ],
+      "correct": 1,
+      "explanation": "PDF Glaukoma (hal. 18–19): Progresi defek lapang pandang glaukoma dimulai dari pelebaran bintik buta (blind spot), lalu skotoma Bjerrum/arkuata, skotoma arkuata ganda + nasal step, hingga menyisakan penglihatan sentral sempit seperti terowongan (tunnel vision) meski visus sentral masih 5/5.",
+      "image": "/quiz-images/ksi/mata-8ed916421a3e.jpg",
+      "imageCaption": "Progresivitas defek lapang pandang glaukoma (PDF Glaukoma, hal. 19)"
+    },
+    {
+      "id": 17,
+      "topic": "Glaukoma & Lapang Pandang",
+      "source": "Prosedur & Operasi",
+      "question": "Apabila terapi medikamentosa pada pasien Glaukoma Primer Sudut Terbuka berusia muda (misalnya usia 40 tahun) gagal mengontrol TIO dan dokter memutuskan tindakan bedah filtrasi (trabekulektomi atau prosedur Scheie), zat antifibroblast yang ditambahkan saat operasi untuk mencegah kegagalan bleb filtrasi akibat jaringan parut adalah...",
+      "options": [
+        "Mitomycin C atau 5-Fluorouracil (5-FU)",
+        "Proparakain 0,5%",
+        "Natrium Fluorescein 2%",
+        "Metilprednisolon intravena",
+        "Asetilkolin intrakameral"
+      ],
+      "correct": 0,
+      "explanation": "PDF Glaukoma (hal. 20–21): Pada pasien usia muda yang menjalani operasi filtrasi (trabekulektomi / Scheie), diberikan antifibroblast seperti Mitomycin C atau 5-FU untuk mencegah fibrosis/penutupan saluran filtrasi. Pilihan laser pada POAG adalah Argon Laser Trabeculoplasty (ATL).",
+      "image": "/quiz-images/ksi/mata-e2a3e9351023.jpg",
+      "imageCaption": "Perbandingan progresivitas gaung papil glaukoma (PDF Glaukoma, hal. 16)"
+    },
+    {
+      "id": 18,
+      "topic": "Glaukoma & Lapang Pandang",
+      "source": "Rasional Tata Laksana",
+      "question": "Seorang bayi usia 6 bulan dibawa orang tuanya karena mata tampak berair terus-menerus, silau saat terkena cahaya (fotofobia), dan bola mata tampak membesar seperti mata sapi (buftalmos). Pada pengukuran, diameter vertikal kornea mencapai 12,5 mm disertai ruptur membran Descemet dan sklera kebiruan. Tindakan bedah pilihan pertama jika kornea masih jernih dan perbedaannya dengan kasus lanjut (kornea keruh) adalah...",
+      "options": [
+        "Dini (kornea jernih): Goniotomi; Lanjut: Trabekulektomi",
+        "Dini: Enukleasi; Lanjut: Eviserasi",
+        "Dini: Argon Laser Trabeculoplasty; Lanjut: Goniotomi",
+        "Dini: Irigasi probing duktus nasolakrimalis; Lanjut: DCR",
+        "Dini: Fotokoagulasi laser retina; Lanjut: Plombage"
+      ],
+      "correct": 0,
+      "explanation": "PDF Glaukoma (hal. 23–26): Glaukoma kongenital ditandai trias epifora, fotofobia, blefarospasme, megalokornea (Ø vertikal >11,5 mm suspek; >12,0 mm definitif), ruptur Descemet (Haab striae), sklera biru, dan buftalmos. Terapi bedah dini saat kornea masih jernih adalah Goniotomi, sedangkan bila sudah terlambat/keruh dilakukan Trabekulektomi.",
+      "image": "/quiz-images/ksi/mata-28bbcefb4009.jpg",
+      "imageCaption": "Ilustrasi penglihatan tunnel vision pada glaukoma lanjut (PDF Glaukoma, hal. 19)"
+    },
+    {
+      "id": 19,
+      "topic": "Segmen Anterior & Lensa",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang wanita 38 tahun datang dengan keluhan mata kanan nyeri dalam yang menjalar ke dahi dan tampak penonjolan berwarna keunguan pada bagian anterior sklera. Dokter membedakannya dengan episkleritis. Perbedaan mendasar antara Episkleritis dan Skleritis yang tepat adalah...",
+      "options": [
+        "Episkleritis mengenai lapisan dalam dan butuh steroid sistemik; Skleritis sembuh sendiri dalam 1–2 minggu",
+        "Episkleritis mengenai jaringan episklera superfisial, umumnya sembuh sendiri 1–2 minggu (diberi steroid topikal); Skleritis mengenai sklera dalam, lebih sering pada wanita, berisiko stafiloma/ablasio retina dan butuh steroid topikal + sistemik",
+        "Episkleritis hanya terjadi di posterior orbita menyebabkan proptosis; Skleritis hanya di temporal",
+        "Episkleritis menyebabkan pupil mid-dilatasi; Skleritis menyebabkan hipopion",
+        "Keduanya merupakan penyakit infeksi bakteri yang wajib diterapi eviserasi"
+      ],
+      "correct": 1,
+      "explanation": "PDF Segmen Anterior (hal. 8–9): Episkleritis adalah radang jaringan episklera superfisial (merah keunguan di temporal, self-limiting 1–2 minggu, steroid topikal, sembuh meninggalkan sklera biru). Skleritis adalah radang sklera dalam, wanita > pria, menyebabkan stafiloma anterior atau skleritis posterior (proptosis, diplopia, ablasio retina), diterapi steroid topikal + sistemik, antibiotik, dan analgesik.",
+      "image": "/quiz-images/ksi/mata-23f2362545b0.jpg",
+      "imageCaption": "Anatomi sklera, kornea, dan segmen anterior (PDF Iris, Badan Siliar, Lensa & COA, hal. 5)"
+    },
+    {
+      "id": 20,
+      "topic": "Segmen Anterior & Lensa",
+      "source": "Etiologi & Klinis",
+      "question": "Lensa mata merupakan struktur bikonveks avaskular dan aneural dengan ketebalan ±5 mm dan diameter 9 mm yang digantung oleh Zonula Zinn ke badan siliar. Komposisi kimiawi normal lensa manusia adalah...",
+      "options": [
+        "65% air dan 35% protein kristalin (alfa, beta, gamma)",
+        "90% kolagen dan 10% asam hialuronat",
+        "50% lipid dan 50% musin",
+        "80% air dan 20% melanin",
+        "35% air dan 65% glikosaminoglikan"
+      ],
+      "correct": 0,
+      "explanation": "PDF Segmen Anterior (hal. 17): Lensa kristalina bersifat bikonveks, avaskular, aneural, dan tersusun atas 65% air serta 35% protein (kristalin alfa, beta, dan gamma).",
+      "image": "/quiz-images/ksi/mata-ab6ec785020a.jpg",
+      "imageCaption": "Anatomi lensa kristalina dan Zonula Zinn (PDF Segmen Anterior, hal. 16)"
+    },
+    {
+      "id": 21,
+      "topic": "Segmen Anterior & Lensa",
+      "source": "Prosedur & Operasi",
+      "question": "Seorang anak terkena bola tenis di mata kanan dan datang dengan perdarahan di bilik mata depan (hifema). Dokter menjelaskan risiko terjadinya perdarahan sekunder yang sering muncul pada hari ke-5 pasca-trauma. Kapan indikasi dan waktu terbaik dilakukannya tindakan pembedahan (evakuasi hifema)?",
+      "options": [
+        "Segera pada jam pertama meskipun hifema minimal (<1/3 COA)",
+        "Dilakukan sebelum terjadi glaukoma sekunder dan dalam waktu <5 hari",
+        "Menunggu minimal 14 hari agar darah membeku sempurna",
+        "Hanya dilakukan jika sudah terjadi ftisis bulbi",
+        "Langsung dilakukan enukleasi untuk mencegah oftalmia simpatika"
+      ],
+      "correct": 1,
+      "explanation": "PDF Segmen Anterior (hal. 24–25): Hifema berisiko mengalami perdarahan sekunder pada hari ke-5 dan menyebabkan peningkatan TIO (glaukoma sekunder) serta imbibisi kornea. Pembedahan diindikasikan sebelum timbul glaukoma dan dalam waktu <5 hari."
+    },
+    {
+      "id": 22,
+      "topic": "Segmen Anterior & Lensa",
+      "source": "Farmakoterapi Mata",
+      "question": "Seorang pasien datang dengan mata merah, nyeri, fotofobia, dan penurunan visus. Pada pemeriksaan slit-lamp tampak injeksi siliar, keratic precipitates (KP) di endotel kornea, efek Tyndall (+) disertai hipopion di COA, serta perlengketan tepi pupil ke kapsul lensa anterior (sinekia posterior). Terapi topikal utama untuk meredakan radang dan mencegah seklusio/oklusio pupil adalah...",
+      "options": [
+        "Pilokarpin 2% tetes + Kloramfenikol salep",
+        "Kortikosteroid topikal + Atropin (sikloplegik/midriatikum)",
+        "Beta-blocker 0,5% + Air mata buatan",
+        "Anestesi topikal proparakain 0,5% rutin tiap jam",
+        "Asiklovir salep mata 5x/hari"
+      ],
+      "correct": 1,
+      "explanation": "PDF Segmen Anterior (hal. 25–26): Gambaran klinis tersebut adalah Iridosiklitis (Uveitis Anterior). Terapi utamanya adalah Kortikosteroid topikal (menekan inflamasi) dan Atropin (melebarkan pupil untuk memutus/mencegah sinekia posterior agar tidak terjadi seklusio/oklusio pupil serta mengurangi nyeri spasme siliar). Prognosis buruknya adalah ftisis bulbi."
+    },
+    {
+      "id": 23,
+      "topic": "Segmen Anterior & Lensa",
+      "source": "Pemeriksaan Penunjang",
+      "question": "Saat memeriksa refleks cahaya pupil, dokter menyinari mata kanan pasien: pupil kanan TIDAK bereaksi (refleks langsung −), sedangkan pupil kiri ikut berkontriksi (refleks konsensual +). Ketika dokter menyinari mata kiri: pupil kiri berkontriksi normal (refleks langsung +), sedangkan pupil kanan tetap TIDAK berkontriksi (refleks konsensual −). Letak lesi jalur saraf pada kasus ini adalah...",
+      "options": [
+        "Lesi jalur aferen (N. II) mata kanan",
+        "Lesi jalur eferen (N. III) mata kanan",
+        "Lesi jalur aferen (N. II) mata kiri",
+        "Lesi jalur eferen (N. III) mata kiri",
+        "Lesi kiasma optikum"
+      ],
+      "correct": 1,
+      "explanation": "PDF Segmen Anterior (hal. 27–28): Ketika mata kanan disinari, impuls aferen N. II kanan tetap sampai ke otak sehingga mata kiri ikut miosis (konsensual +), namun pupil kanan tidak mampu berkontriksi (langsung −). Saat mata kiri disinari, mata kiri berkontriksi tetapi mata kanan tetap tidak bereaksi (konsensual −). Ini khas lesi jalur eferen (N. III) mata kanan.",
+      "image": "/quiz-images/ksi/mata-83bb4fc1d222.jpg",
+      "imageCaption": "Ilustrasi iris, pupil, dan sklera pada mata (PDF Segmen Anterior, hal. 23)"
+    },
+    {
+      "id": 24,
+      "topic": "Segmen Anterior & Lensa",
+      "source": "Prosedur & Operasi",
+      "question": "Pada infeksi berat bola mata akibat trauma tembus atau pasca-operasi yang sudah melibatkan seluruh lapisan bola mata hingga jaringan orbita (panoftalmitis), tindakan pembedahan yang dipilih untuk membuang isi bola mata dengan tetap menyisakan dinding sklera adalah..., sedangkan tindakan pengangkatan seluruh bola mata beserta sklera untuk mencegah oftalmia simpatika adalah...",
+      "options": [
+        "Panoftalmitis: Eviserasi (episerasi); Oftalmia simpatika: Enukleasi",
+        "Panoftalmitis: Enukleasi; Oftalmia simpatika: Trabekulektomi",
+        "Panoftalmitis: Eksenterasi; Oftalmia simpatika: Goniotomi",
+        "Panoftalmitis: Iridektomi; Oftalmia simpatika: Eviserasi",
+        "Panoftalmitis: Vitrektomi; Oftalmia simpatika: Kantoplasti"
+      ],
+      "correct": 0,
+      "explanation": "PDF Segmen Anterior (hal. 37): Pada panoftalmitis dilakukan eviserasi (membuang seluruh isi bola mata dengan meninggalkan sklera agar infeksi tidak menyebar ke rongga intrakranial via selubung saraf optik). Untuk mencegah/mengatasi oftalmia simpatika pada mata kontralateral akibat trauma uvea, dilakukan enukleasi (pengangkatan seluruh bola mata).",
+      "image": "/quiz-images/ksi/mata-bc8d5e29c73a.jpg",
+      "imageCaption": "Pemeriksaan bilik mata depan / segmen anterior (PDF Segmen Anterior, hal. 24)"
+    },
+    {
+      "id": 25,
+      "topic": "Palpebra & Lakrimal",
+      "source": "Etiologi & Klinis",
+      "question": "Pada struktur anatomi palpebra, terdapat lapisan jaringan ikat fibrosa yang berfungsi sebagai sawar (barrier) penting untuk mencegah penyebaran infeksi dari kelopak mata masuk ke dalam rongga orbita (selulitis orbita). Struktur tersebut adalah...",
+      "options": [
+        "Otot orbikularis okuli",
+        "Septum orbital",
+        "Garis abu-abu (gray line)",
+        "Otot Müller",
+        "Kelenjar Moll"
+      ],
+      "correct": 1,
+      "explanation": "PPT Kelopak Mata & Lakrimal (Slide 5–12): Septum orbital merupakan sawar anatomis yang membatasi infeksi kelopak mata (selulitis preseptal) agar tidak menembus ke rongga orbita. Orbikularis okuli (N. VII) menutup mata & memompa air mata; Levator palpebra superior (N. III) & otot Müller (simpatis) mengangkat kelopak; Gray line memisahkan tepi kelopak menjadi lamela anterior & posterior.",
+      "image": "/quiz-images/ksi/mata-0a784c39e892.jpg",
+      "imageCaption": "Anatomi lapisan kelopak mata (PPT Kelopak Mata & Lakrimal, Slide 4)"
+    },
+    {
+      "id": 26,
+      "topic": "Palpebra & Lakrimal",
+      "source": "Rasional Tata Laksana",
+      "question": "Seorang pria usia 45 tahun datang dengan benjolan tidak nyeri pada kelopak mata atas yang sudah berlangsung 2 bulan, teraba keras, kulit di atasnya tidak merah. Sebelumnya benjolan serupa pernah muncul di tempat yang sama dan sudah diinsisi-kuretase namun kambuh lagi. Mengingat kekambuhan pada usia dewasa, tindakan penting yang harus dilakukan pada benjolan ini adalah...",
+      "options": [
+        "Kompres hangat dan antibiotik topikal selama 6 bulan saja",
+        "Eksisi diikuti biopsi/pemeriksaan histopatologi untuk menyingkirkan keganasan (Basalioma / karsinoma sebasea)",
+        "Injeksi antibiotik intralesi dosis tinggi",
+        "Kauterisasi 4–5 mm di bawah garis abu-abu",
+        "Pemberian neostigmin untuk menyingkirkan miastenia gravis"
+      ],
+      "correct": 1,
+      "explanation": "PPT Kelopak Mata & Lakrimal (Slide 21–24): Gambaran benjolan kronik tidak nyeri di tarsus adalah Kalazion (radang granulomatosa steril kelenjar Meibom dengan sel raksasa Langhans). Apabila kalazion kambuh berulang, wajib dilakukan biopsi untuk menyingkirkan kemungkinan keganasan seperti Basalioma (BCC). Kalazion besar juga dapat menekan kornea menyebabkan astigmatisma atau pseudoptosis."
+    },
+    {
+      "id": 27,
+      "topic": "Palpebra & Lakrimal",
+      "source": "Rasional Tata Laksana",
+      "question": "Seorang anak perempuan usia 10 tahun datang dengan keluhan benjolan merah, nyeri, dan bengkak di tepi kelopak mata bagian luar sejak 2 hari lalu (Hordeolum Eksterna). Etiologi tersering serta perbedaan tata laksana antara fase infiltrat dan fase abses adalah...",
+      "options": [
+        "Streptococcus; fase infiltrat langsung insisi, fase abses kompres dingin",
+        "Staphylococcus (mengenai kelenjar Zeis/Moll); fase infiltrat diberi kompres hangat + antibiotik topikal, fase abses dilakukan insisi",
+        "Pityrosporum ovale; fase infiltrat diberi steroid oral, fase abses kauterisasi",
+        "Candida albicans; fase infiltrat & abses sama-sama diberi antijamur topikal",
+        "Actinomyces; fase infiltrat dilakukan probing, fase abses dilakukan DCR"
+      ],
+      "correct": 1,
+      "explanation": "PPT Kelopak Mata & Lakrimal (Slide 21–23): Hordeolum disebabkan oleh Staphylococcus (eksterna mengenai kelenjar Zeis/Moll; interna mengenai kelenjar Meibom). Pada fase infiltrat diterapi kompres hangat + antibiotik topikal, sedangkan bila sudah terbentuk abses/fluktuasi dilakukan insisi."
+    },
+    {
+      "id": 28,
+      "topic": "Palpebra & Lakrimal",
+      "source": "Prosedur & Operasi",
+      "question": "Seorang wanita usia 52 tahun mengeluh mata berair disertai bengkak kemerahan dan nyeri di sudut mata bagian dalam (kantus medial). Saat area sakus lakrimalis ditekan (palpasi), keluar cairan pus/mukopurulen dari pungtum lakrimalis. Jika kondisi dakriosistitis ini berlangsung kronis dan mengalami sumbatan permanen, tindakan bedah definitif yang dilakukan adalah...",
+      "options": [
+        "Dakriosistorinostomi (DCR)",
+        "Blefarorafi",
+        "Kauterisasi punktum",
+        "Trabekulektomi",
+        "Tarsorafi lateral"
+      ],
+      "correct": 0,
+      "explanation": "PPT Kelopak Mata & Lakrimal (Slide 27–33): Dakriosistitis (90% pada wanita menopause >40 tahun) ditandai nyeri/bengkak di sakus lakrimalis dan regurgitasi pus dari pungtum saat ditekan. Pada dakriosistitis kongenital dimulai dengan pijat sakus + antibiotik topikal lalu irigasi/probing; sedangkan pada dakriosistitis kronis orang dewasa dilakukan Dakriosistorinostomi (DCR).",
+      "image": "/quiz-images/ksi/mata-cc361c0b4dbe.jpg",
+      "imageCaption": "Anatomi sistem drainase lakrimal (PPT Kelopak Mata & Lakrimal, Slide 28)"
+    },
+    {
+      "id": 29,
+      "topic": "Palpebra & Lakrimal",
+      "source": "Pemeriksaan Penunjang",
+      "question": "Seorang pasien datang dengan keluhan mata terasa perih, panas, dan mengganjal terutama saat berada di ruangan ber-AC (Sindrom Mata Kering / Dry Eye). Dokter melakukan pemeriksaan produksi komponen akuos air mata menggunakan kertas saring di forniks inferior selama 5 menit (Schirmer test). Nilai normal hasil pemeriksaan Schirmer test adalah...",
+      "options": [
+        "≥ 15 mm dalam 5 menit",
+        "≤ 5 mm dalam 5 menit",
+        "1–3 mm dalam 5 menit",
+        "5–8 mm dalam 5 menit",
+        "Harus 0 mm agar tidak epifora"
+      ],
+      "correct": 0,
+      "explanation": "PPT Kelopak Mata & Lakrimal (Slide 39–41): Film air mata terdiri dari 3 lapisan: Lipid (kelenjar Meibom/Zeis), Akuos (kelenjar lakrimal utama + aksesori Krause & Wolfring), dan Musin (sel goblet konjungtiva). Tes Schirmer menilai lapisan akuos dengan nilai normal ≥15 mm dalam 5 menit; bila kurang, diterapi air mata buatan (artificial tears) atau serum autologus pada kasus berat.",
+      "image": "/quiz-images/ksi/mata-e57d8d1a8f1f.jpg",
+      "imageCaption": "Skema lapisan film air mata (PPT Kelopak Mata & Lakrimal, Slide 39)"
+    },
+    {
+      "id": 30,
+      "topic": "Palpebra & Lakrimal",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang pasien dengan riwayat Bell's palsy beberapa bulan lalu datang dengan keluhan unik: mata kirinya selalu meneteskan air mata secara berlebihan setiap kali ia mengunyah makanan (fenomena 'crocodile tears'). Patofisiologi yang mendasari keluhan ini adalah...",
+      "options": [
+        "Sumbatan duktus nasolakrimalis akibat dakriolit jamur",
+        "Regenerasi menyimpang (aberrant regeneration) serabut saraf fasialis (N. VII) menuju kelenjar lakrimalis",
+        "Menstruasi vikarius yang keluar melalui kelenjar lakrimal",
+        "Paralisis otot levator palpebra superior (N. III)",
+        "Infeksi kelenjar lakrimal akut akibat virus mumps"
+      ],
+      "correct": 1,
+      "explanation": "PPT Kelopak Mata & Lakrimal (Slide 42–43): Crocodile tears terjadi pasca-Bell's palsy akibat regenerasi menyimpang serabut saraf N. VII yang seharusnya menuju kelenjar ludah malah terhubung ke kelenjar lakrimal. (Sebagai pembanding: bloody tears dapat berkaitan dengan menstruasi vikarius; dakrioadenitis pada anak tersering akibat mumps dan pada dewasa N. gonorrhoeae)."
+    },
+    {
+      "id": 31,
+      "topic": "Neuritis Retrobulbar",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang wanita usia 30 tahun datang dengan penurunan tajam penglihatan mata kanan mendadak sejak 2 hari lalu, disertai nyeri saat menggerakkan bola mata dan warna merah tampak memudar (red desaturation). Pada funduskopi, diskus saraf optik tampak normal seperti pada gambar ('pasien tidak melihat apa-apa, dokter pun tidak melihat apa-apa'). Penyakit sistemik demielinasi autoimun yang paling erat kaitannya (13–85%) dengan kondisi ini adalah...",
+      "options": [
+        "Sklerosis Multipel (Multiple Sclerosis)",
+        "Diabetes Melitus tipe 2",
+        "Hipertensi Maligna",
+        "Miastenia Gravis",
+        "Artritis Reumatoid"
+      ],
+      "correct": 0,
+      "explanation": "PPT Neuritis Retrobulbar (Slide 2–8): Neuritis retrobulbar ditandai oleh trias klinis penurunan visus akut, nyeri gerak bola mata, dan diskromatopsia (red desaturation) dengan funduskopi papil normal di awal. Lebih dari 77% pasien adalah wanita (rerata usia 32 tahun), dan 13–85% berkaitan dengan Multiple Sclerosis (proses demielinasi autoimun yang dimediasi sel T CD4+).",
+      "image": "/quiz-images/ksi/mata-b02a921df590.jpg",
+      "imageCaption": "Tampilan papil saraf optik pada fase akut neuritis retrobulbar (PPT Neuritis Retrobulbar, Slide 15)"
+    },
+    {
+      "id": 32,
+      "topic": "Neuritis Retrobulbar",
+      "source": "Etiologi & Klinis",
+      "question": "Pasien neuritis retrobulbar tersebut bercerita bahwa setiap kali ia selesai berolahraga atau mandi air hangat, penglihatannya terasa semakin buram sementara waktu sebelum membaik lagi setelah beristirahat. Fenomena khas pada demielinasi saraf optik ini disebut...",
+      "options": [
+        "Fenomena Pulfrich",
+        "Tanda Uhthoff (Uhthoff sign)",
+        "Fenomena Tyndall",
+        "Tanda Seidel",
+        "Fenomena Bell"
+      ],
+      "correct": 1,
+      "explanation": "PPT Neuritis Retrobulbar (Slide 9–10): Uhthoff sign adalah perburukan visus sementara akibat peningkatan suhu tubuh (olahraga, mandi air panas). Fenomena Pulfrich adalah gangguan persepsi gerak benda berayun akibat perbedaan kecepatan konduksi antara kedua saraf optik.",
+      "image": "/quiz-images/ksi/mata-0589aca51ca5.jpg",
+      "imageCaption": "Papil edema/hiperemis pada papilitis sebagai pembanding (PPT Neuritis Retrobulbar, Slide 15)"
+    },
+    {
+      "id": 33,
+      "topic": "Neuritis Retrobulbar",
+      "source": "Pemeriksaan Penunjang",
+      "question": "Pada pemeriksaan refleks pupil dengan metode swinging flashlight test (seperti ilustrasi gambar), ketika cahaya senter digerakkan cepat dari mata kiri yang sehat ke mata kanan yang sakit, kedua pupil justru berdilatasi. Temuan objektif yang sangat penting pada neuritis retrobulbar unilateral ini adalah...",
+      "options": [
+        "Pupil Argyll Robertson",
+        "Relative Afferent Pupillary Defect (RAPD) / Pupil Marcus Gunn (+)",
+        "Pupil Adie tonik",
+        "Sindrom Horner",
+        "Anisokoria fisiologis"
+      ],
+      "correct": 1,
+      "explanation": "PPT Neuritis Retrobulbar (Slide 11): Swinging flashlight test mendeteksi RAPD (Marcus Gunn pupil) positif akibat gangguan hantaran impuls aferen pada saraf optik mata yang terkena neuritis retrobulbar.",
+      "image": "/quiz-images/ksi/mata-d0dbb91fd913.jpg",
+      "imageCaption": "Pemeriksaan swinging flashlight test pada mata (PPT Neuritis Retrobulbar, Slide 11)"
+    },
+    {
+      "id": 34,
+      "topic": "Neuritis Retrobulbar",
+      "source": "Pemeriksaan Penunjang",
+      "question": "Pemeriksaan penunjang terpenting untuk mengonfirmasi inflamasi saraf optik retrobulbar sekaligus memprediksi risiko berkembangnya Multiple Sclerosis di masa depan (melalui ada tidaknya lesi substansia alba periventrikular ≥3 mm) adalah...",
+      "options": [
+        "Foto polos kepala AP/Lateral",
+        "MRI otak dan orbita dengan kontras gadolinium (fat-suppressed)",
+        "USG mata B-scan",
+        "Gonioskopi empat cermin",
+        "Electroretinography (ERG)"
+      ],
+      "correct": 1,
+      "explanation": "PPT Neuritis Retrobulbar (Slide 12–14): MRI otak dan orbita dengan kontras gadolinium (fat-suppressed) adalah pemeriksaan paling penting. Pemeriksaan tambahan lain meliputi VEP (pemanjangan latensi gelombang P100), OCT, serta skrining laboratorium (anti-AQP4/MOG atau riwayat etambutol di daerah endemis TB).",
+      "image": "/quiz-images/ksi/mata-55ac07e43ccb.jpg",
+      "imageCaption": "Hasil MRI orbita & otak dengan kontras gadolinium (PPT Neuritis Retrobulbar, Slide 12)"
+    },
+    {
+      "id": 35,
+      "topic": "Neuritis Retrobulbar",
+      "source": "Farmakoterapi Mata",
+      "question": "Berdasarkan protokol Optic Neuritis Treatment Trial (ONTT) dalam materi kuliah, regimen kortikosteroid jangka pendek yang tepat untuk mempercepat pemulihan penglihatan pada neuritis retrobulbar akut adalah...",
+      "options": [
+        "Prednison oral dosis tunggal 1 mg/kgBB/hari saja tanpa terapi intravena",
+        "Metilprednisolon IV 4 × 250 mg/hari selama 3 hari, dilanjutkan Prednison oral 1 mg/kgBB/hari selama 11 hari",
+        "Tetes mata deksametason 0,1% tiap jam selama 2 minggu",
+        "Hidrokortison IM dosis rendah selama 5 hari",
+        "Tidak perlu kortikosteroid, cukup observasi vitamin B12 oral"
+      ],
+      "correct": 1,
+      "explanation": "PPT Neuritis Retrobulbar (Slide 18): Regimen jangka pendek ONTT adalah Metilprednisolon IV 4 × 250 mg/hari selama 3 hari diikuti Prednison oral 1 mg/kgBB/hari selama 11 hari. (Catatan penting ONTT: prednison oral saja tanpa IV tidak dianjurkan karena meningkatkan risiko rekurensi)."
+    },
+    {
+      "id": 36,
+      "topic": "Neuritis Retrobulbar",
+      "source": "Rasional Tata Laksana",
+      "question": "Setelah terapi fase akut selesai, strategi pencegahan jangka panjang pada pasien neuritis retrobulbar ditentukan oleh temuan jumlah lesi substansia alba pada MRI otak. Apabila pada MRI ditemukan <2 lesi substansia alba, terapi imunomodulator jangka panjang yang dipilih adalah...",
+      "options": [
+        "Interferon beta-1a intramuskular",
+        "Metilprednisolon IV 1 g/hari ulang tiap bulan",
+        "Siklofosfamid dosis tinggi seumur hidup",
+        "Pilokarpin tetes mata jangka panjang",
+        "Laser fotokoagulasi panretinal"
+      ],
+      "correct": 0,
+      "explanation": "PPT Neuritis Retrobulbar (Slide 18–19): Jika MRI menunjukkan ≥2 lesi substansia alba diberikan Metilprednisolon IV 1 g/hari selama 3 hari + Prednisolon oral 1 mg/kgBB/hari; sedangkan jika <2 lesi diberikan Interferon beta-1a IM. Prognosis ONTT: 95% visus pulih ≥6/12 dalam 1 tahun, namun risiko kumulatif MS dalam 15 tahun mencapai 50% (25% bila MRI normal vs 72% bila ≥1 lesi)."
+    },
+    {
+      "id": 37,
+      "topic": "Vitreoretina & Ablasio",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang pasien hipertensi kronik menjalani pemeriksaan funduskopi dan ditemukan penyempitan arteriol, pembuluh darah tampak seperti kawat tembaga/perak (copper/silver wiring), fenomena persilangan arteriovenosa (crossing phenomena), cotton wool spots, perdarahan retina, serta bintang makula (macular star), NAMUN belum disertai papiledema. Menurut klasifikasi Keith-Wagener-Barker (KW), derajat retinopati hipertensi pasien ini adalah...",
+      "options": [
+        "Derajat I",
+        "Derajat II",
+        "Derajat III",
+        "Derajat IV",
+        "Proliferative Diabetic Retinopathy"
+      ],
+      "correct": 2,
+      "explanation": "PDF Vitreoretina (hal. 3–9): Klasifikasi Keith-Wagener-Barker: KW I (penyempitan arteriol); KW II (+ copper/silver wire, crossing, eksudat tajam kecil, perdarahan); KW III (+ angiospasme, cotton wool spots, macular star); KW IV (+ papiledema / 'neuropati hipertensi').",
+      "image": "/quiz-images/ksi/mata-749981ac3094.jpg",
+      "imageCaption": "Gambaran klinis fundus pada retinopati hipertensi (PDF Vitreoretina, hal. 9)"
+    },
+    {
+      "id": 38,
+      "topic": "Vitreoretina & Ablasio",
+      "source": "Rasional Tata Laksana",
+      "question": "Seorang penderita diabetes melitus tipe 2 selama 15 tahun datang dengan keluhan penglihatan tiba-tiba gelap mendadak. Pada funduskopi didapatkan neovaskularisasi pada diskus optik (NVD) dan di tempat lain pada retina (NVE) disertai perdarahan vitreus (Proliferative Diabetic Retinopathy / PDR). Selain kontrol gula darah ketat, tata laksana utama untuk regresi neovaskularisasi retina adalah...",
+      "options": [
+        "Fotokoagulasi laser retina (dan vitrektomi bila perdarahan vitreus/ablasio traksional)",
+        "Pemberian tetes mata pilokarpin 2%",
+        "Injeksi antibiotik intravitreal rutin",
+        "Goniotomi segera",
+        "Kompres hangat dan observasi 3 bulan"
+      ],
+      "correct": 0,
+      "explanation": "PDF Vitreoretina (hal. 10–19): Pada Retinopati Diabetik, hilangnya sel perisit dan penebalan membran basalis memicu mikroaneurisma hingga iskemia & PDR (NVD/NVE, perdarahan vitreus/subhialoid, ablasio traksional). Terapinya meliputi kontrol gula darah, pemeriksaan penunjang FFA, fotokoagulasi laser, dan vitrektomi.",
+      "image": "/quiz-images/ksi/mata-85bf21e815a5.jpg",
+      "imageCaption": "Temuan fundus retinopati diabetik proliferatif (PDF Vitreoretina, hal. 17)"
+    },
+    {
+      "id": 39,
+      "topic": "Vitreoretina & Ablasio",
+      "source": "Prosedur & Operasi",
+      "question": "Seorang pasien miopia tinggi mengeluh melihat kilatan cahaya (fotopsia), bintik melayang (floaters), diikuti penglihatan turun tanpa nyeri seperti tertutup tirai gelap. Pada funduskopi (seperti gambar) tampak retina terangkat pucat dengan pembuluh darah berkelok serta robekan retina (ablasio retina rhegmatogenosa). Lokasi robekan tersering (75%) dan pilihan tindakan bedah untuk menempelkan kembali retina adalah...",
+      "options": [
+        "Kuadran inferonasal; terapi goniotomi",
+        "Kuadran superotemporal; terapi plombage (silicone sponge) + krio/diatermi, cerclage, dan drainase cairan subretina",
+        "Kuadran inferotemporal; terapi trabekulektomi",
+        "Sentral makula; terapi tetes mata steroid",
+        "Kuadran superonasal; terapi eviserasi"
+      ],
+      "correct": 1,
+      "explanation": "PDF Vitreoretina (hal. 20–26): Ablasio retina rhegmatogenosa terjadi akibat robekan/lubang retina (75% di kuadran superotemporal). Tata laksana meliputi tirah baring (bed rest), fotokoagulasi bila baru ada robekan tanpa ablasio, atau operasi plombage (silicone sponge) + krio/diatermi, cerclage, dan drainase cairan subretina.",
+      "image": "/quiz-images/ksi/mata-183b433a2c77.jpg",
+      "imageCaption": "Foto fundus ablasio retina dengan robekan retina (PDF Vitreoretina, hal. 23)"
+    },
+    {
+      "id": 40,
+      "topic": "Vitreoretina & Ablasio",
+      "source": "Rasional Tata Laksana",
+      "question": "Seorang eksekutif pria usia 35 tahun dengan tingkat stres tinggi mengeluhkan penglihatan mata kanan tampak mengecil (mikropsia), bergelombang (metamorfopsia), disertai bayangan bulat di tengah (skotoma sentral) dan membaik sementara jika memakai lensa S(+) (hyperopic shift). Setelah didiagnosis Central Serous Chorioretinopathy (CSCR), kapan indikasi dilakukannya fotokoagulasi laser?",
+      "options": [
+        "Segera pada hari pertama keluhan muncul",
+        "Bila cairan subretina tidak membaik spontan dalam 8–12 minggu atau terjadi rekurensi",
+        "Hanya jika TIO meningkat di atas 40 mmHg",
+        "Tidak pernah dilakukan laser karena pasti buta total",
+        "Setelah pasien mengalami katarak matur"
+      ],
+      "correct": 1,
+      "explanation": "PDF Vitreoretina (hal. 27–31): CSCR disebabkan kebocoran RPE sehingga cairan menumpuk di bawah makula (terlihat pada Amsler grid & FFA). Sekitar 70% kasus sembuh spontan; fotokoagulasi laser diindikasikan jika tidak membaik dalam 8–12 minggu atau kambuh berulang.",
+      "image": "/quiz-images/ksi/mata-f30d73aaa6f4.jpg",
+      "imageCaption": "Ilustrasi gambaran fundus pada kelainan retina (PDF Vitreoretina, hal. 15)"
+    },
+    {
+      "id": 41,
+      "topic": "Vitreoretina & Ablasio",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang lansia usia 68 tahun mengeluh penglihatan sentral menurun perlahan. Pada pemeriksaan makula tampak endapan kekuningan di bawah RPE yang disebut drusen (seperti gambar), tanpa adanya neovaskularisasi atau perdarahan subretina. Diagnosis yang paling tepat adalah...",
+      "options": [
+        "Age-Related Macular Degeneration (AMD) tipe Dry (non-eksudatif)",
+        "Age-Related Macular Degeneration (AMD) tipe Wet (eksudatif)",
+        "Retinopati Hipertensi Derajat IV",
+        "Retinitis Pigmentosa",
+        "Ablasio Retina Eksudatif"
+      ],
+      "correct": 0,
+      "explanation": "PDF Vitreoretina (hal. 32–39): AMD terjadi pada usia lanjut (55–67+ tahun). Tipe Dry ditandai oleh drusen di makula tanpa neovaskularisasi/cairan; sedangkan tipe Wet ditandai neovaskularisasi koroid subretina, cairan, dan perdarahan (diterapi fotokoagulasi / Photodynamic Therapy / PDT).",
+      "image": "/quiz-images/ksi/mata-202fdf76c6eb.jpg",
+      "imageCaption": "Gambaran drusen pada makula (PDF Vitreoretina, hal. 33)"
+    },
+    {
+      "id": 42,
+      "topic": "Vitreoretina & Ablasio",
+      "source": "Pemeriksaan Penunjang",
+      "question": "Seorang remaja laki-laki mengeluh sulit melihat saat senja atau tempat gelap (niktalopia) sejak masa kanak-kanak dan kini lapang pandangnya semakin menyempit (tubular vision 3–6°). Pada funduskopi tampak pigmen menyerupai spikula tulang (bone spicule pigmentation), penyempitan arteriol retina, dan papil pucat seperti lilin (seperti gambar). Pemeriksaan penunjang objektif yang khas menunjukkan hasil sangat menurun atau padam (extinguished) adalah...",
+      "options": [
+        "Electroretinography (ERG)",
+        "Water drinking test",
+        "Schirmer test",
+        "Seidel test",
+        "Tonometri Schiotz"
+      ],
+      "correct": 0,
+      "explanation": "PDF Vitreoretina (hal. 40–50): Retinitis Pigmentosa adalah penyakit herediter (AD/AR/X-linked, 5/1000) yang khas dengan niktalopia sejak kecil, tubular vision progresif, bone spicule pigmentation, atenuasi arteriol, papil pucat lilin/tembaga, gambaran makula mouth-eaten appearance, dan hasil ERG yang padam (extinguished ERG).",
+      "image": "/quiz-images/ksi/mata-d9244e8a24f6.jpg",
+      "imageCaption": "Perbandingan fundus normal dan Retinitis Pigmentosa (PDF Vitreoretina, hal. 45)"
+    }
+  ],
+  "quota": {}
+}

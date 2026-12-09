@@ -600,12 +600,15 @@ write('/about/', 'Tentang Faisal', 'Portofolio Faisal, mahasiswa kedokteran FKIK
 build_study(P, D, write, head, e, render_article, preview)
 metpen_bank = asset('metpen-questions.json')
 ksi_farmakologi_bank = asset('ksi-farmakologi-questions.json')
+ksi_mata_bank = asset('ksi-mata-questions.json')
+ksi_bedah_bank = asset('ksi-bedah-questions.json')
 metpen_script = asset('metpen-quiz.js')
 metpen_page = (P / 'templates/metpen-quiz.html').read_text(encoding='utf-8').format(
-    bank_url=metpen_bank, ksi_bank_url=ksi_farmakologi_bank, script_url=metpen_script,
+    bank_url=metpen_bank, ksi_bank_url=ksi_farmakologi_bank,
+    ksi_mata_bank_url=ksi_mata_bank, ksi_bedah_bank_url=ksi_bedah_bank, script_url=metpen_script,
 )
 write_quiz('/ruang-belajar/latihan-uas-metodologi-penelitian-ii/',
-      'Latihan Soal dan Simulasi CBT', 'Latihan Metodologi Penelitian II dan Farmakologi Keluhan Sensoris dan Integumentum.', metpen_page,
+      'Latihan Soal dan Simulasi CBT', 'Latihan Metodologi Penelitian II dan paket Keluhan Sensoris dan Integumentum.', metpen_page,
       cover=asset('metpen-social.jpg'))
 
 write('/404.html','Halaman tidak ditemukan','Halaman tidak tersedia.',head('404','A little off the page.','Halaman yang Anda cari tidak tersedia.')+'<a class="btn" href="/">Kembali ke Home</a>')

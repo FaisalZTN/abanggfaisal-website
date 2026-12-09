@@ -1,0 +1,795 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "topic": "Neoplasma Kulit",
+      "source": "Etiologi & Klinis",
+      "question": "Pada struktur anatomi dan histologi kulit, lapisan dermis retikularis dibentuk oleh jalinan berkas serat kolagen yang bertanggung jawab terhadap tekanan mekanis sehingga insisi kulit tidak menimbulkan lubang bulat melainkan berupa celah. Sementara itu, komponen adneksa kulit yang menghasilkan asam laktat dan asam amino (pH 4–6) untuk menghambat pertumbuhan bakteri adalah...",
+      "options": [
+        "Kelenjar sebasea",
+        "Kelenjar sudorifera",
+        "Kelenjar apokrin",
+        "Sel Merkel",
+        "Sel Langerhans"
+      ],
+      "correct": 1,
+      "explanation": "PPT Neoplasma Kulit (hal. 5–8): Dermis retikularis memberi tahanan mekanis sehingga insisi berbentuk celah. Adneksa kelenjar sudorifera tersebar di seluruh tubuh, menghasilkan asam laktat & asam amino (pH 4–6) yang menghambat pertumbuhan bakteri; kelenjar sebasea banyak di muka/kepala dan tidak ada di telapak tangan/kaki.",
+      "image": "/quiz-images/ksi/bedah-99a48eee9b73.jpg",
+      "imageCaption": "Diagram anatomi & histologi kulit dari PPT Neoplasma Kulit (hal. 5)"
+    },
+    {
+      "id": 2,
+      "topic": "Neoplasma Kulit",
+      "source": "Rasional Tata Laksana",
+      "question": "Seorang pria datang dengan benjolan bulat berbatas tegas di punggung yang kenyal, bebas dari dasar, namun melekat ke kulit di bagian sentral dengan tampak puncta (+) berisi sebum dan mudah mengalami infeksi menjadi abses. Diagnosis dan tindakan operatif yang tepat adalah...",
+      "options": [
+        "Kista Dermoid; terapi eksisi",
+        "Kista Atheroma (epidermal cyst); terapi ekstirpasi",
+        "Keratosis seboroik; terapi 5-FU topikal",
+        "Lipoma; terapi aspirasi jarum",
+        "Verruca vulgaris; terapi kuretase"
+      ],
+      "correct": 1,
+      "explanation": "PPT Neoplasma Kulit (hal. 11–12): Kista Atheroma (epidermal inclusion cyst) terjadi akibat sumbatan duktus kelenjar sebasea, khas memiliki puncta (+), melekat di bagian puncta, berisi sebum, mudah infeksi menjadi abses, dan diterapi dengan ekstirpasi. Kista dermoid merupakan kelainan kongenital di garis tengah (dahi, periorbital, pangkal hidung) dengan terapi eksisi.",
+      "image": "/quiz-images/ksi/bedah-abaeca099277.jpg",
+      "imageCaption": "Foto klinis dari PPT Neoplasma Kulit (hal. 12)"
+    },
+    {
+      "id": 3,
+      "topic": "Neoplasma Kulit",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang petani berkulit terang memiliki papula bersisik kasar kuning kecoklatan multipel di dahi dan punggung tangan (Actinic Keratosis). Di lain pihak, terdapat pasien dengan lesi serupa akibat riwayat radioterapi (Keratosis Radiasi). Risiko transformasi ganas masing-masing lesi tersebut adalah...",
+      "options": [
+        "Actinic keratosis 10% menjadi SCC; Keratosis radiasi 20% menjadi ganas (2/3 BCC, 1/3 SCC)",
+        "Actinic keratosis 50% menjadi MM; Keratosis radiasi 5% menjadi SCC",
+        "Actinic keratosis 3–5% menjadi BCC; Keratosis radiasi 10% menjadi MM",
+        "Actinic keratosis 20% menjadi BCC; Keratosis radiasi 70% menjadi SCC",
+        "Keduanya tidak memiliki potensi berubah menjadi keganasan kulit"
+      ],
+      "correct": 0,
+      "explanation": "PPT Neoplasma Kulit (hal. 14–16): Actinic keratosis dipicu paparan UVB (mutasi spesifik p53) dan 10% progresif menjadi SCC (terapi: cryosurgery, kuretase, laser, imiquimod, chemical exfoliation, 5-FU topikal). Keratosis radiasi memiliki kerusakan vaskular hebat dan 20% menjadi ganas (2/3 BCC, 1/3 SCC).",
+      "image": "/quiz-images/ksi/bedah-901eec2cef16.jpg",
+      "imageCaption": "Foto klinis dari PPT Neoplasma Kulit (hal. 14)"
+    },
+    {
+      "id": 4,
+      "topic": "Neoplasma Kulit",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang anak berusia 7 tahun datang dengan kulit kering, hiperpigmentasi, freckles berat di area terpapar matahari sejak usia 1 tahun, disertai borok yang membesar di hidung. Kelainan herediter yang mendasari kondisi ini beserta mekanisme patogenesis dan risiko keganasannya adalah...",
+      "options": [
+        "Bowen's Disease; diturunkan autosomal dominan akibat infeksi HPV; hanya berisiko menjadi SCC in situ",
+        "Xeroderma Pigmentosum; diturunkan autosomal resesif akibat kelainan DNA repair enzymes; berisiko tinggi terkena BCC, SCC, dan Melanoma Maligna",
+        "Gorlin's Syndrome; akibat paparan arsenik kronis; hanya menjadi keratosis palmaris",
+        "Von Recklinghausen's Disease; mutasi gen APC; berisiko menjadi liposarkoma",
+        "Keratosis Arsenik; kelainan kromosom X; hanya terjadi di telapak kaki"
+      ],
+      "correct": 1,
+      "explanation": "PPT Neoplasma Kulit (hal. 18–19, 82–83): Xeroderma Pigmentosum diturunkan autosomal resesif akibat kelainan DNA repair enzymes dengan prognosis buruk, menimbulkan kulit kering, hiperpigmentasi, freckles pada area terpapar matahari, dan risiko tinggi BCC/SCC/MM. Bowen's disease adalah intraepidermal SCC in situ pada usia >60 tahun (3–5% menjadi SCC).",
+      "image": "/quiz-images/ksi/bedah-cf45a21f5706.jpg",
+      "imageCaption": "Foto klinis dari PPT Neoplasma Kulit (hal. 19)"
+    },
+    {
+      "id": 5,
+      "topic": "Neoplasma Kulit",
+      "source": "Prosedur & Operasi",
+      "question": "Sekitar 70% kasus Melanoma Maligna memiliki riwayat nevus sebelumnya, dan nevus kongenital besar memiliki risiko keganasan sebesar 20%. Berdasarkan PPT dr. Sasongko, tindakan profilaksis eksisi dianjurkan pada lesi nevus dengan ukuran...",
+      "options": [
+        "Diameter > 0,5 cm",
+        "Diameter > 2 cm",
+        "Diameter > 5 cm",
+        "Diameter > 10 cm",
+        "Semua ukuran harus langsung dilakukan eksisi luas margin 3 cm"
+      ],
+      "correct": 1,
+      "explanation": "PPT Neoplasma Kulit (hal. 21): Pada Nevus (dysplastic nevi), 70% MM memiliki riwayat nevus sebelumnya, nevus kongenital besar berisiko keganasan 20%, dan tindakan profilaksis berupa eksisi dilakukan pada lesi dengan ukuran > 2 cm.",
+      "image": "/quiz-images/ksi/bedah-ac50e6a1af1f.jpg",
+      "imageCaption": "Foto klinis dari PPT Neoplasma Kulit (hal. 21)"
+    },
+    {
+      "id": 6,
+      "topic": "Neoplasma Kulit",
+      "source": "Etiologi & Klinis",
+      "question": "Sinar matahari (UVB 290–320 nm) merupakan faktor karsinogenesis utama kanker kulit (90%). Perbedaan karakteristik biologi molekuler, lokasi predileksi tersering, dan sifat metastasis antara Basal Cell Carcinoma (BCC) dan Squamous Cell Carcinoma (SCC) yang tepat adalah...",
+      "options": [
+        "BCC: 90% mutasi PTCH & 50% p53, 85% di wajah, tidak metastasis; SCC: >90% mutasi p53, 80% di kepala-leher, metastasis 20%",
+        "BCC: >90% mutasi p53, 80% di tangan, metastasis 20%; SCC: 90% mutasi PTCH, 85% di wajah, tidak metastasis",
+        "BCC: mutasi BRAF, predileksi telapak kaki; SCC: mutasi Rb-1, tidak pernah infiltratif",
+        "BCC: berasal dari sel melanosit; SCC: berasal dari nonkeratinizing cell lapisan basal",
+        "BCC dan SCC sama-sama tidak bermetastasis dan hanya tumbuh di mukosa"
+      ],
+      "correct": 0,
+      "explanation": "PPT Neoplasma Kulit (hal. 24–29): BCC mengalami 90% mutasi gen PTCH dan 50% mutasi p53, predileksi 85% di wajah, bersifat infiltratif dan destruktif ke dasar namun tidak bermetastasis (<0,05%). SCC mengalami >90% mutasi gen p53, predileksi 80% di kepala-leher (tangan 10%), infiltratif ke tepi dan dasar, serta berpotensi metastasis (20% pada slide biologi molekuler)."
+    },
+    {
+      "id": 7,
+      "topic": "Neoplasma Kulit",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang wanita 57 tahun bekerja sebagai petani datang dengan bintik di hidung (daerah 'T' wajah) yang perlahan membesar selama 2 tahun menjadi ulkus dengan tepi perifer tidak rata, hiperplasia, berwarna kehitaman, dan bagian sentral menggaung ('ulkus rodent'). Varian BCC yang ditandai oleh lesi kronik mudah berdarah, pearly border, dan surface telangiectasias adalah...",
+      "options": [
+        "Superficial BCC",
+        "Morpheaform BCC",
+        "Nodular BCC",
+        "Fibroepithelioma of Pinkus",
+        "Keratoacanthoma"
+      ],
+      "correct": 2,
+      "explanation": "PPT Neoplasma Kulit (hal. 31–36, 87): 'Ulkus rodent' adalah temuan fisik khas BCC (kanker kulit non-melanoma terbanyak dari nonkeratinizing cell lapisan basal). Nodular BCC khas berupa lesi kronik mudah berdarah dengan pearly border dan surface telangiectasias; Superficial BCC berupa plak eritematosa bersisik; Morpheaform menyerupai jaringan parut dengan batas tidak tegas.",
+      "image": "/quiz-images/ksi/bedah-ca4a61618e6c.jpg",
+      "imageCaption": "Foto klinis dari PPT Neoplasma Kulit (hal. 34)"
+    },
+    {
+      "id": 8,
+      "topic": "Neoplasma Kulit",
+      "source": "Pemeriksaan Penunjang",
+      "question": "Seorang pasien datang dengan massa kulit eksopitik di dahi berdiameter 4 cm yang mudah berdarah dan permukaannya menyerupai gambaran bunga kol serta berbau khas jaringan nekrotik (suspek SCC). Pemilihan pemeriksaan penunjang dan jenis biopsi histopatologi yang paling tepat adalah...",
+      "options": [
+        "Biopsi eksisional karena lesi < 5 cm; tanpa pemeriksaan radiologi",
+        "Biopsi insisional karena lesi > 2 cm; disertai X-foto toraks, X-foto tulang daerah lesi, atau CT-Scan/MRI atas indikasi",
+        "Hanya dilakukan kerokan kulit (KOH) tanpa biopsi",
+        "FNAB saja sebagai gold standard tunggal tanpa perlu menilai infiltrasi tulang",
+        "Langsung dilakukan amputasi tanpa biopsi prabedah"
+      ],
+      "correct": 1,
+      "explanation": "PPT Neoplasma Kulit (hal. 54): Pada diagnosis SCC (anamnesis khas gambaran bunga kol, ulkus berbau jaringan nekrotik), penunjang radiologi meliputi X-foto toraks, X-foto tulang daerah lesi, serta CT-Scan/MRI atas indikasi. Untuk biopsi histopatologi: lesi < 2 cm dilakukan biopsi eksisional, sedangkan lesi > 2 cm dilakukan biopsi insisional.",
+      "image": "/quiz-images/ksi/bedah-c11fe1211c5a.jpg",
+      "imageCaption": "Foto klinis dari PPT Neoplasma Kulit (hal. 54)"
+    },
+    {
+      "id": 9,
+      "topic": "Neoplasma Kulit",
+      "source": "Prosedur & Operasi",
+      "question": "Seorang pasien didiagnosis lesi primer Basal Cell Carcinoma (BCC) di area periorbital/nasolabial fold. Berdasarkan algoritma penatalaksanaan BCC, terapi terbaik yang mengangkat jaringan kanker lapis demi lapis sambil diperiksa di bawah mikroskop agar menyisakan jaringan normal sebanyak mungkin adalah...",
+      "options": [
+        "Eksisi luas dengan safety margin 3 cm lalu dibiarkan terbuka",
+        "Mohs Micrographic Surgery (MMS), dan bila tidak radikal dilanjutkan radioterapi",
+        "Kemoterapi sistemik neoadjuvan sebagai modalitas utama",
+        "Kuretase sederhana tanpa pemeriksaan batas sayatan",
+        "Eksisi marginal dengan penutupan flap sebelum radikalitas tercapai"
+      ],
+      "correct": 1,
+      "explanation": "PPT Neoplasma Kulit (hal. 38–40): Pada area wajah berisiko/kosmetik kritis (cantus, nasolabial fold, periorbital, periauricular), algoritma BCC menganjurkan Mohs Micrographic Surgery (MMS)—mengangkat lapisan tipis bertahap dan langsung mengecek sel kanker di mikroskop—dan bila radikalitas tidak tercapai diberikan adjuvant radioterapi. Pada tubuh & ekstremitas dilakukan eksisi luas safety margin 0,5–1 cm.",
+      "image": "/quiz-images/ksi/bedah-94f2e1434c07.jpg",
+      "imageCaption": "Diagram Mohs Micrographic Surgery dari PPT Neoplasma Kulit (hal. 39)"
+    },
+    {
+      "id": 10,
+      "topic": "Neoplasma Kulit",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang laki-laki 50 tahun dengan riwayat luka bakar 5 tahun lalu datang dengan luka di bekas jaringan parut luka bakar yang tidak sembuh-sembuh, makin melebar, dan mudah berdarah. Keganasan kulit yang paling sering muncul pada kondisi skar luka bakar kronik (Marjolin ulcer) ini beserta subtipe low-grade-nya yang tumbuh cepat dalam hitungan minggu adalah...",
+      "options": [
+        "Basal Cell Carcinoma; subtipe Fibroepithelioma of Pinkus",
+        "Squamous Cell Carcinoma (SCC); subtipe Keratoacanthoma",
+        "Malignant Melanoma; subtipe Acral lentiginous",
+        "Kista Dermoid; subtipe kista epidermoid",
+        "Kaposi's Sarcoma; subtipe nodular"
+      ],
+      "correct": 1,
+      "explanation": "PPT Neoplasma Kulit (hal. 48–50, 90): SCC berasal dari keratinizing cell dengan faktor risiko parut/skar luka bakar (Marjolin ulcer), paparan UV, arsen, jelaga, dan imunosupresi. Subtipe SCC meliputi in-situ (Bowen's disease, Erythroplasia of Queyrat), Invasive SCC, dan Keratoacanthoma (low-grade SCC dengan pertumbuhan cepat dalam beberapa minggu terkait trauma, sinar matahari, HPV 11 & 16).",
+      "image": "/quiz-images/ksi/bedah-1ebd95816161.jpg",
+      "imageCaption": "Foto klinis kasus klinis dari PPT Neoplasma Kulit (hal. 90)"
+    },
+    {
+      "id": 11,
+      "topic": "Neoplasma Kulit",
+      "source": "Rasional Tata Laksana",
+      "question": "Pada penatalaksanaan Squamous Cell Carcinoma (SCC) operabel di daerah tubuh dan ekstremitas, perbedaan batas aman (safety margin) eksisi luas dibanding BCC serta tata laksana bila ditemukan metastasis ke KGB regional adalah...",
+      "options": [
+        "Safety margin SCC 1–2 cm (BCC 0,5–1 cm); bila ada metastasis KGB regional dilakukan diseksi KGB regional",
+        "Safety margin SCC 0,2 cm; bila ada metastasis KGB cukup observasi",
+        "Safety margin SCC 5 cm; bila ada metastasis KGB langsung diberikan 5-FU topikal",
+        "Safety margin SCC sama dengan melanoma (>3 cm); tidak pernah dilakukan diseksi KGB",
+        "SCC selalu diterapi radioterapi tunggal tanpa pembedahan"
+      ],
+      "correct": 0,
+      "explanation": "PPT Neoplasma Kulit (hal. 38, 55–56): Pada SCC di tubuh & ekstremitas dilakukan eksisi luas dengan safety margin 1–2 cm (lebih lebar dibanding BCC yang 0,5–1 cm). Bila radikalitas tidak tercapai dilakukan radioterapi, dan bila terdapat metastasis ke KGB regional dilakukan diseksi KGB regional."
+    },
+    {
+      "id": 12,
+      "topic": "Neoplasma Kulit",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang pasien datang dengan tahi lalat di telapak kaki yang cepat membesar, gatal, mudah berdarah, dengan tepi ireguler, warna bervariasi (coklat, hitam, kebiruan), dan diameter 10 mm. Berdasarkan klasifikasi subtipe Malignant Melanoma (MM) dan sistem deteksi ABCDE, manakah pernyataan yang PALING tepat?",
+      "options": [
+        "Subtipe tersering MM adalah Acral lentiginous melanoma (70%); kriteria D berarti diameter > 2 mm",
+        "Subtipe di telapak kaki/tumit/dasar kuku adalah Acral lentiginous melanoma (2–8%), sedangkan subtipe tersering (70%) adalah Superficial spreading melanoma; kriteria D berarti diameter umumnya > 6 mm",
+        "Subtipe Nodular melanoma selalu datar selevel kulit normal tanpa risiko ulserasi",
+        "Lentigo maligna melanoma adalah subtipe tersering pada tungkai bawah wanita (70%)",
+        "Semua melanoma selalu berpigmen gelap sehingga amelanotik melanoma tidak ada"
+      ],
+      "correct": 1,
+      "explanation": "PPT Neoplasma Kulit (hal. 63–65, 69–70): Superficial spreading melanoma adalah yang tersering (70%; wanita di tungkai bawah, pria di badan/leher), Nodular melanoma 15–30% (nodul dome-shaped), Lentigo maligna melanoma 4–10%, dan Acral lentiginous melanoma 2–8% di telapak kaki, tumit, telapak tangan, dan dasar kuku. Kriteria ABCDE: Asymmetry, Border ireguler, Color bervariasi, Diameter > 6 mm, Elevation/Evolution.",
+      "image": "/quiz-images/ksi/bedah-9060739e86e1.jpg",
+      "imageCaption": "Foto klinis dari PPT Neoplasma Kulit (hal. 64)"
+    },
+    {
+      "id": 13,
+      "topic": "Neoplasma Kulit",
+      "source": "Pemeriksaan Penunjang",
+      "question": "Pada pasien dengan kecurigaan Malignant Melanoma (MM), selain pemeriksaan X-foto paru dan USG abdomen (hati serta KGB para-aorta dan para-iliaka), pemeriksaan khusus yang bertujuan mendeteksi metastasis KGB regional secara akurat dan pilihan biopsi bila ukuran lesi > 2 cm adalah...",
+      "options": [
+        "Lymphoscintigraphy & sentinel lymph node biopsy; biopsi untuk lesi > 2 cm berupa punch biopsy atau biopsi insisi",
+        "Endoskopi saluran cerna; biopsi lesi > 2 cm wajib eksisi dengan margin 3 cm langsung",
+        "Angiografi koroner; cukup dilakukan kerokan epitel tanpa jaringan dermis",
+        "Foto polos kepala; dilarang melakukan biopsi apa pun",
+        "Tes tusuk kulit; biopsi hanya bila tumor mengecil"
+      ],
+      "correct": 0,
+      "explanation": "PPT Neoplasma Kulit (hal. 72): Pemeriksaan penunjang MM untuk mendeteksi metastasis KGB regional menggunakan Lymphoscintigraphy & sentinel lymph node biopsy. Untuk pemeriksaan PA, lesi > 2 cm dilakukan punch biopsy atau biopsi insisi (sedangkan lesi < 2 cm dilakukan biopsi eksisi dengan margin safety 1–2 cm)."
+    },
+    {
+      "id": 14,
+      "topic": "Neoplasma Kulit",
+      "source": "Rasional Tata Laksana",
+      "question": "Berdasarkan kedalaman invasi tumor pada Malignant Melanoma (Klasifikasi Breslow dan Clark), apabila hasil histopatologi menunjukkan invasi sel melanoma sampai lapisan retikularis dermis dengan ketebalan tumor 1,2 mm (kelompok risiko sedang), maka tingkat Clark dan jarak aman eksisi luas yang tepat adalah...",
+      "options": [
+        "Clark Tingkat I; jarak aman eksisi > 1 cm",
+        "Clark Tingkat IV (invasi sampai retikularis dermis); jarak aman eksisi untuk ketebalan 0,76–1,5 mm adalah 2–3 cm",
+        "Clark Tingkat II; jarak aman eksisi 0,5 cm",
+        "Clark Tingkat V; jarak aman eksisi > 5 cm",
+        "Clark Tingkat III; tidak perlu eksisi luas"
+      ],
+      "correct": 1,
+      "explanation": "PPT Neoplasma Kulit (hal. 67–68, 73): Klasifikasi Clark: I (in situ di atas membran basalis), II (papilaris dermis), III (perbatasan papilaris-retikularis), IV (retikularis dermis), V (jaringan subkutan). Panduan jarak aman eksisi berdasar Breslow: risiko rendah (<0,7 mm) > 1 cm; risiko sedang (0,76–1,5 mm) 2–3 cm; risiko tinggi (>1,5 mm) > 3 cm.",
+      "image": "/quiz-images/ksi/bedah-eee34c547bb4.jpg",
+      "imageCaption": "Diagram klasifikasi Clark & Breslow dari PPT Neoplasma Kulit (hal. 68)"
+    },
+    {
+      "id": 15,
+      "topic": "Neoplasma Kulit",
+      "source": "Prosedur & Operasi",
+      "question": "Pada kasus anak 7 tahun dengan Xeroderma Pigmentosum dan tumor ganas nasal susp. BCC (hal. 82–86), tindakan bedah dan rekonstruksi yang dilakukan serta faktor yang membuat BCC lebih sering mengalami rekurensi pasca eksisi adalah...",
+      "options": [
+        "Eksisi luas dengan VC (potong beku) batas sayatan dan penutupan defek menggunakan full thickness skin graft (FTSG) dari kulit perut; rekurensi BCC lebih tinggi pada tipe sclerosing/morpheaform serta lokasi telinga, perinasal, dan periorbital",
+        "Eksisi marginal tanpa VC dan dibiarkan menutup sekunder; rekurensi BCC hanya terjadi di punggung",
+        "Amputasi hidung total dan kemoterapi; rekurensi BCC selalu 90%",
+        "Insisi drainase sederhana; tipe superficial adalah yang paling sering rekuren",
+        "Radioterapi tunggal dosis rendah; lokasi telapak tangan paling sering rekuren"
+      ],
+      "correct": 0,
+      "explanation": "PPT Neoplasma Kulit (hal. 76, 86): Kasus nasal susp. BCC pada anak XP diterapi dengan eksisi luas disertai VC (vries coupe/potong beku) batas sayatan dan rekonstruksi FTSG dari kulit perut. Rekurensi BCC pasca eksisi adalah 0–25%, lebih sering pada tipe sclerosing/morpheaform dan infiltrating nodul, serta lokasi telinga, perinasal, dan periorbital.",
+      "image": "/quiz-images/ksi/bedah-baa70268c795.jpg",
+      "imageCaption": "Foto klinis kasus dari PPT Neoplasma Kulit (hal. 82)"
+    },
+    {
+      "id": 16,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Etiologi & Klinis",
+      "question": "Jaringan lunak berasal dari mesoderm/sel mesenkhim yang terletak antara epidermis dan tulang serta organ viseral, dan tumor ganasnya disebut Sarkoma. Perbandingan proporsi kejadian serta lokasi anatomis tersering Soft Tissue Sarcoma (STS) adalah...",
+      "options": [
+        "1% dari keganasan dewasa dan 7–15% dari keganasan anak (penyebab kematian urutan ke-5 pada anak); 60% berlokasi di ekstremitas",
+        "25% dari keganasan dewasa dan <1% pada anak; 70% berlokasi di kepala-leher",
+        "10% dari keganasan dewasa; 80% berlokasi di kulit wajah",
+        "Hanya ditemukan pada usia lanjut >70 tahun; 60% di rongga toraks",
+        "50% dari seluruh tumor jinak dewasa; tersering di retroperitoneum (80%)"
+      ],
+      "correct": 0,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 2–3, 48): Sarcoma hanya 1% dari keganasan dewasa namun mencapai 7–15% keganasan anak (penyebab kematian urutan ke-5 pada anak). Secara lokasi klinis, 60% STS terdapat di ekstremitas (1/3 kasus disertai nyeri), 15% retroperitoneum, 15% visera, dan 10% kepala-leher."
+    },
+    {
+      "id": 17,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Rasional Tata Laksana",
+      "question": "Seorang pasien datang dengan benjolan kistik bulat di pergelangan tangan dorsal (tidak melekat ke kulit, berisi cairan seperti lendir) akibat trauma minor berulang. Sementara pasien lain memiliki massa subkutan lunak, mobile, multilobulated di punggung. Diagnosis, nama khusus bila lesi kistik tersebut muncul di fossa poplitea, dan terapinya adalah...",
+      "options": [
+        "Kista Atheroma; di fossa poplitea disebut Higroma; terapi radioterapi",
+        "Ganglion (degenerasi mukoid sinovial/tendon) — di fossa poplitea disebut Kista Baker (terapi ekstirpasi/aspirasi, residif hampir 30%); massa subkutan lemak adalah Lipoma (terapi ekstirpasi)",
+        "Fibroma durum; di fossa poplitea disebut Marjolin ulcer; terapi kemoterapi",
+        "Neurofibroma; di fossa poplitea disebut Tumor Triton; terapi amputasi",
+        "Nodular fasciitis; di fossa poplitea disebut Desmoid; terapi observasi saja"
+      ],
+      "correct": 1,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 12–13): Ganglion berasal dari degenerasi mukoid selaput sinovial sendi/sarung tendon (etiologi minor trauma), bila di fossa poplitea disebut Kista Baker, diterapi ekstirpasi/aspirasi dengan angka residif hampir 30%. Lipoma berasal dari jaringan lemak, lunak, mobile, multilobulated, dengan terapi ekstirpasi.",
+      "image": "/quiz-images/ksi/bedah-5a78d0c4c81c.jpg",
+      "imageCaption": "Foto klinis dari PPT Tumor Jaringan Lunak (hal. 13)"
+    },
+    {
+      "id": 18,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Rasional Tata Laksana",
+      "question": "Manakah pasangan tumor jinak jaringan lunak beserta gambaran klinis dan penatalaksanaannya yang paling tepat menurut PPT dr. Sasongko?",
+      "options": [
+        "Hemangioma superfisial → wajib eksisi luas margin 2 cm; Cavernous hemangioma → tidak diterapi",
+        "Hemangioma superfisial → tidak diterapi; Cavernous hemangioma → injeksi steroid / eksisi; Lymphangioma besar kistik → disebut Higroma (eksisi); NF tipe 1 → bercak café au lait",
+        "Lymphangioma → sering berubah menjadi ganas; Leiomyoma → berasal dari otot lurik",
+        "Rhabdomyoma → paling sering di uterus dan GI tract; Neurofibroma → tidak pernah nyeri",
+        "Nodular fasciitis → selalu berukuran > 10 cm dan tidak pernah berhenti tumbuh"
+      ],
+      "correct": 1,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 10–16): Hemangioma superfisial tidak diterapi, sedangkan cavernous hemangioma diterapi injeksi steroid atau eksisi. Lymphangioma (pembuluh limfatik, tersering leher/kepala, tidak berubah ganas) bila besar berbentuk kistik disebut Higroma. NF tipe 1 (von Recklinghausen) khas memiliki bercak café au lait.",
+      "image": "/quiz-images/ksi/bedah-0ff46e475647.jpg",
+      "imageCaption": "Foto klinis dari PPT Tumor Jaringan Lunak (hal. 16)"
+    },
+    {
+      "id": 19,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Etiologi & Klinis",
+      "question": "Secara umum, metastasis Soft Tissue Sarcoma (STS) paling sering terjadi melalui jalur hematogen ke organ tertentu, sedangkan penyebaran limfogen hanya terjadi pada sekitar 5% kasus. Organ target metastasis tersering dan kelompok sarkoma yang diketahui dapat bermetastasis limfogen adalah...",
+      "options": [
+        "Hematogen tersering ke paru-paru (34%), hepar (25%), tulang (23%), SSP (3%); metastasis limfogen: Rhabdomyosarcoma, Synovial Sarcoma, Angiosarcoma, MFH, Epithelioid Sarcoma, Clear Cell Sarcoma",
+        "Limfogen 80% ke KGB inguinal; hematogen hanya 5% ke limpa",
+        "Hematogen tersering ke otak (60%); Liposarcoma well-differentiated paling sering bermetastasis limfogen",
+        "Sarkoma tidak pernah bermetastasis jauh dan hanya menyebar lokal",
+        "Metastasis limfogen terjadi pada 90% kasus Fibroma dan Lipoma"
+      ],
+      "correct": 0,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 19): Metastasis STS umumnya hematogen (paru-paru 34%, hepar 25%, tulang 23%, SSP 3%), sedangkan limfogen hanya 5% (4–11% kasus), terutama pada: Rhabdomyosarcoma, Synovial Sarcoma, Angiosarcoma, MFH, Epithelioid Sarcoma, dan Clear Cell Sarcoma."
+    },
+    {
+      "id": 20,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Etiologi & Klinis",
+      "question": "Etiologi Soft Tissue Sarcoma bersifat multifaktorial. Pasangan faktor risiko paparan kimia, edema kronis, atau sindrom genetik beserta jenis sarkoma yang dipicunya yang TEPAT adalah...",
+      "options": [
+        "Polyvinyl klorida / thorium dioxide → angiosarkoma hepar; Edema kronis (filariasis/pasca operasi radikal payudara) → lymphangiosarcoma/angiosarkoma; Gardner's syndrome (gen APC) → fibrosarkoma/tumor desmoid",
+        "Asbes → liposarkoma; Edema kronis → rhabdomyosarcoma; Neurofibromatosis tipe 1 → mesothelioma",
+        "Paparan radiasi langsung menimbulkan sarkoma dalam waktu < 6 bulan; Li-Fraumeni syndrome disebabkan mutasi gen Rb-1",
+        "Polyvinyl klorida → tumor Triton; Retinoblastoma → angiosarkoma kulit",
+        "Herbisida/dioxin → kista Baker; Gardner's syndrome → dermatofibrosarcoma"
+      ],
+      "correct": 0,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 20, 28–30): Polyvinyl klorida & thorium dioxide memicu angiosarkoma hepar; asbes memicu mesothelioma; edema kronis (filariasis/pasca operasi radikal payudara) memicu lymphangiosarcoma/angiosarkoma; Gardner's syndrome (gen APC, 5q21) memicu fibrosarkoma/desmoid; Li-Fraumeni (TP53); NF-1 (17q11.2) menjadi MPNST (5%); radiasi butuh masa laten minimal 10 tahun."
+    },
+    {
+      "id": 21,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Etiologi & Klinis",
+      "question": "Manakah pernyataan yang BENAR mengenai karakteristik subtipe Soft Tissue Sarcoma (MFH, Liposarkoma, Dermatofibrosarcoma Protuberans, dan Tumor Desmoid)?",
+      "options": [
+        "MFH adalah STS tersering kedua; Liposarkoma well-differentiated sangat agresif bermetastasis ke otak",
+        "MFH adalah STS paling sering pada dewasa (painless, sel storiform); Liposarkoma tersering kedua (well-diff tidak metastasis); DFSP bersifat agresif lokal dengan rekurensi 50% bila hanya simple excision; Tumor desmoid dominan pada wanita (L:P = 1:6)",
+        "DFSP adalah high-grade sarcoma yang paling sering pada bayi usia < 1 tahun",
+        "Tumor desmoid paling sering pada laki-laki (6:1) dan 80% di rongga kepala",
+        "Liposarkoma selalu berukuran < 2 cm dan berwarna kebiruan"
+      ],
+      "correct": 1,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 31–34): MFH adalah STS paling sering pada dewasa (painless, elemen fibroblastik/histiositik, giant cell, storiform cell); Liposarkoma tersering kedua (40–60 thn, lobulated kekuningan, well-diff tidak metastasis); DFSP adalah low-grade sarcoma agresif lokal dengan rekurensi 50% pasca simple excision; Tumor desmoid usia 20–50 thn dengan rasio L:P = 1:6 (50% di ekstremitas)."
+    },
+    {
+      "id": 22,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang dewasa muda berusia 26 tahun mengeluhkan massa yang terasa nyeri (painful/tenderness) di daerah lutut dengan gambaran kalsifikasi (+). Sementara itu, pasien lain dengan Neurofibromatosis mengalami transformasi menjadi MPNST yang juga mengandung elemen Rhabdomyosarcoma. Kedua entitas tersebut secara berurutan adalah...",
+      "options": [
+        "Leiomyosarcoma dan Kaposi's Sarcoma",
+        "Synovial Sarcoma (>60% usia <40 thn, >60% di lutut/ekstremitas inferior, painful, kalsifikasi +) dan Tumor TRITON",
+        "Liposarcoma dan Hemangioendothelioma",
+        "Fibrosarcoma dan Nodular fasciitis",
+        "Clear cell sarcoma dan Kista Baker"
+      ],
+      "correct": 1,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 37, 39–40): Synovial sarcoma sering pada anak/dewasa muda (>60% <40 thn, >60% di ekstremitas inferior/lutut), khas menimbulkan nyeri/tenderness dan kalsifikasi (+). MPNST (Malignant Schwannoma, high-grade, 5% dari NF plexiform) yang memiliki elemen Rhabdomyosarcoma disebut Tumor TRITON. Kaposi's sarcoma berhubungan dengan HIV dan imunosupresan."
+    },
+    {
+      "id": 23,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Pemeriksaan Penunjang",
+      "question": "Setiap pasien yang datang dengan keluhan massa jaringan lunak harus dipertimbangkan sebagai suatu keganasan (STS) sampai terbukti sebaliknya apabila ditemukan kriteria klinis berikut:",
+      "options": [
+        "Bertambah besar, ukuran diameter > 5 cm, dan terletak di bawah fascia profunda (dengan nyeri negatif maupun positif)",
+        "Ukuran < 2 cm, sangat lunak, mobile, dan tidak membesar selama 10 tahun",
+        "Terletak di epidermis superfisial, memiliki puncta (+), dan berisi sebum",
+        "Muncul mendadak setelah olahraga lalu menghilang dalam 1 minggu",
+        "Hanya jika pasien mengeluhkan nyeri hebat yang membaik dengan istirahat"
+      ],
+      "correct": 0,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 47): Setiap massa jaringan lunak yang bertambah besar, berdiameter > 5 cm, dan terletak di bawah fascia profunda (nyeri -/+) harus dicurigai sebagai keganasan sampai terbukti sebaliknya."
+    },
+    {
+      "id": 24,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Pemeriksaan Penunjang",
+      "question": "Berbeda dengan karsinoma kulit, sistem staging Soft Tissue Sarcoma menggunakan TNMG. Arti huruf 'G' beserta parameter mikroskopik yang dinilai untuk menentukannya adalah...",
+      "options": [
+        "Genetic mutation; ditentukan dari tes darah BRCA1/BRCA2",
+        "Grading histopatologi (AJCC G1–G3); ditentukan berdasarkan sellularitas, stroma, vaskularisasi, nekrosis, dan jumlah mitosis per 10 HPF (< 5 atau > 5)",
+        "Growth speed; ditentukan dari anamnesis pasien saja",
+        "Ganglion involvement; ditentukan dari adanya kista sinovial",
+        "Gross margin; ditentukan dari ukuran sayatan kulit luar"
+      ],
+      "correct": 1,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 41–44): Staging STS menggunakan T (ukuran: T1 ≤5 cm, T2 >5 cm; a superfisial vs b profunda), N (KGB regional), M (metastasis jauh), dan G (Grading histopatologi: AJCC G1 well, G2 moderately, G3 poorly differentiated). Sistem grading menilai sellularitas, stroma, vaskularisasi, nekrosis, dan jumlah mitosis per 10 HPF (<5 atau >5)."
+    },
+    {
+      "id": 25,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Pemeriksaan Penunjang",
+      "question": "Pada alur pemeriksaan penunjang pasien suspek Soft Tissue Sarcoma (STS), metode biopsi yang TIDAK dianjurkan, pilihan biopsi yang tepat menurut ukuran tumor, serta modalitas pencitraan gold standard untuk menilai ekstensi STS adalah...",
+      "options": [
+        "Tidak dianjurkan FNAB; pilih Core biopsy, biopsi insisi (> 3 cm), atau biopsi eksisi (≤ 3 cm); gold standard staging lokal adalah MRI (plus Foto Thorax untuk metastasis paru)",
+        "Gold standard biopsi adalah FNAB; pencitraan utama cukup foto polos ekstremitas saja",
+        "Biopsi eksisi dilakukan untuk semua massa > 10 cm; MRI tidak diperlukan bila sudah USG",
+        "Tidak perlu biopsi sebelum operasi; CT scan kepala adalah gold standard STS ekstremitas",
+        "Biopsi insisi hanya untuk tumor ≤ 1 cm; Foto Thorax tidak perlu dilakukan"
+      ],
+      "correct": 0,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 49): Untuk tujuan diagnostik STS, FNAB TIDAK dianjurkan karena spesimen harus cukup banyak untuk menentukan histologis, varian tumor, dan grading—gunakan Core biopsy, biopsi insisi (> 3 cm), atau biopsi eksisi (≤ 3 cm). Untuk tujuan stadium, MRI adalah gold standard STS dan Foto Thorax untuk melihat metastasis paru."
+    },
+    {
+      "id": 26,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Prosedur & Operasi",
+      "question": "Dalam melakukan prosedur biopsi terbuka pada kecurigaan Soft Tissue Sarcoma di ekstremitas, terdapat 6 prinsip teknik biopsi agar tidak menyebarkan sel tumor atau merusak rencana operasi definitif. Manakah pernyataan yang sesuai dengan prinsip tersebut?",
+      "options": [
+        "Menggunakan insisi transversal yang lebar dan memasang drain jauh dari rencana sayatan definitif",
+        "Menggunakan jalur biopsi terpendek pada lokasi representatif dengan insisi longitudinal, hemostasis cermat, lokasi insisi tidak mengganggu terapi definitif, dan jalur drain harus terambil saat terapi definitif",
+        "Melakukan eksplorasi luas menembus beberapa kompartemen otot agar bebas tumor",
+        "Menjahit kulit tanpa hemostasis agar darah mengalir keluar",
+        "Insisi harus selalu dibuat tegak lurus terhadap sumbu panjang ekstremitas"
+      ],
+      "correct": 1,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 51): 6 teknik biopsi STS: (1) lokasi representatif, (2) jalur biopsi terpendek, (3) lokasi insisi tidak mengganggu terapi definitif, (4) insisi longitudinal, (5) hemostasis cermat, dan (6) jalur drain harus terambil saat operasi definitif.",
+      "image": "/quiz-images/ksi/bedah-91a9d4c14c88.jpg",
+      "imageCaption": "Diagram teknik biopsi STS dari PPT Tumor Jaringan Lunak (hal. 51)"
+    },
+    {
+      "id": 27,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Prosedur & Operasi",
+      "question": "Modalitas utama terapi STS ekstremitas yang resektabel adalah limb sparing operation (amputasi sebagai pilihan terakhir) dengan minimal surgical safety margin 2 cm (2–3 cm dari tepi tumor). Istilah jenis reseksi onkologi yang mengangkat massa tumor beserta pseudokapsul dan jaringan sehat di sekitarnya (namun tidak seluruh kompartemen anatomis) adalah...",
+      "options": [
+        "Intralesional resection (debulking)",
+        "Marginal resection",
+        "Wide resection (eksisi luas)",
+        "Radical resection",
+        "Simple enucleation"
+      ],
+      "correct": 2,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 52–53, 57): Intralesional (debulking) menyisakan massa tumor dan pseudokapsul; Marginal mengangkat tumor komplit namun pseudokapsul masih tertinggal; Wide resection mengangkat massa tumor beserta pseudokapsul dan jaringan sehat sekitarnya; Radical resection mengekisi seluruh massa tumor beserta satu kompartemen anatomisnya.",
+      "image": "/quiz-images/ksi/bedah-304529451362.jpg",
+      "imageCaption": "Diagram jenis reseksi onkologi dari PPT Tumor Jaringan Lunak (hal. 53)"
+    },
+    {
+      "id": 28,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Rasional Tata Laksana",
+      "question": "Berdasarkan panduan radioterapi dan kemoterapi pada Soft Tissue Sarcoma (PERABOI / PPT dr. Sasongko), kelompok pasien manakah yang TIDAK dianjurkan mendapat adjuvant radiotherapy pasca-operasi, serta apa indikasi pemberian adjuvant chemotherapy?",
+      "options": [
+        "Low grade sarcoma dengan diameter < 5 cm tidak dianjurkan radioterapi; Adjuvant chemotherapy diberikan pada high grade sarcoma dengan diameter > 10 cm",
+        "High grade sarcoma semua ukuran tidak dianjurkan radioterapi; Adjuvant chemotherapy diberikan pada low grade < 5 cm",
+        "Semua ukuran STS wajib mendapat radioterapi pasca-op dan kemoterapi adjuvan tanpa kecuali",
+        "Radioterapi pre-operatif memiliki risiko komplikasi luka operasi lebih rendah dibanding pasca-op",
+        "Neoadjuvant chemotherapy hanya diberikan pada lipoma jinak berukuran kecil"
+      ],
+      "correct": 0,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 64–65): Adjuvant radiotherapy pasca-op diindikasikan pada grading intermediate-tinggi (tanpa melihat ukuran) atau low grade > 5 cm; untuk low grade < 5 cm tidak dianjurkan radioterapi. Adjuvant chemotherapy diberikan pada high grade sarcoma diameter > 10 cm. Neoadjuvant chemotherapy diindikasikan untuk sarkoma rekuren atau ukuran besar agar memungkinkan limb sparing surgery."
+    },
+    {
+      "id": 29,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Prosedur & Operasi",
+      "question": "Setelah terapi optimal Sarkoma ekstremitas, angka rekurensi adalah 5–10% dan 75% rekurensi terjadi dalam 2 tahun pertama. Jadwal follow-up intensif yang dianjurkan dalam 2 tahun pertama pasca terapi adalah...",
+      "options": [
+        "Kontrol setiap 1 tahun sekali tanpa foto thorax",
+        "Kontrol setiap 3 bulan dan Foto Thorax setiap 6 bulan",
+        "Kontrol setiap 6 bulan dan Foto Thorax setiap 2 tahun",
+        "Hanya kontrol bila muncul benjolan baru yang terasa nyeri",
+        "Kontrol setiap minggu dengan MRI seluruh tubuh"
+      ],
+      "correct": 1,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 66): Jadwal follow-up STS ekstremitas: Dalam 2 tahun pertama → kontrol setiap 3 bulan & foto thorax setiap 6 bulan; Dalam 2–5 tahun → kontrol setiap 6 bulan; Setelah 5 tahun → kontrol dan foto thorax setiap tahun."
+    },
+    {
+      "id": 30,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang laki-laki 54 tahun datang dengan benjolan di paha kanan sejak 15 tahun yang makin membesar (10x14x9 cm), padat kenyal, mobile, batas tegas, berlobus-lobus, tanpa luka. MRI menunjukkan massa densitas lemak, berkapsul, tanpa infiltrasi otot. Sementara itu, pada STS ekstremitas Stage I Low Grade, angka 5-Year Survival Rate (5 YSR) adalah...",
+      "options": [
+        "Diagnosis kasus adalah Liposarkoma high-grade; 5 YSR Stage I Low Grade adalah 20–30%",
+        "Diagnosis kasus mengarah ke Lipoma (densitas lemak, berkapsul, tanpa infiltrasi otot); 5 YSR STS Stage I Low Grade adalah 85–90%",
+        "Diagnosis kasus adalah Synovial Sarcoma; 5 YSR Stage I Low Grade adalah 45–55%",
+        "Diagnosis kasus adalah Below-knee Amputation; 5 YSR Stage I Low Grade adalah 0–20%",
+        "Diagnosis kasus adalah Ganglion; 5 YSR Stage I Low Grade adalah 100%"
+      ],
+      "correct": 1,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 67, 77): Kasus klinis hal. 77 adalah pria 54 thn dengan massa 15 tahun, berlobus, mobile, batas tegas, MRI densitas lemak berkapsul tanpa infiltrasi otot (gambaran khas Lipoma). Untuk prognosis STS (hal. 67): 5 YSR Stage I Low Grade 85–90%, Stage II High Grade 70–80%, Stage III High Grade 45–55%, dan Stage IV Any Grade 0–20%.",
+      "image": "/quiz-images/ksi/bedah-e2f13a795f5d.jpg",
+      "imageCaption": "Foto klinis & MRI dari PPT Tumor Jaringan Lunak (hal. 77)"
+    },
+    {
+      "id": 31,
+      "topic": "Neoplasma Kulit",
+      "source": "Rasional Tata Laksana",
+      "question": "Seorang anak datang dengan benjolan bulat lunak berkapsul di daerah periorbital/alis (garis tengah atau gangguan fusi embrional kulit) sejak lahir. Bila dieksisi, isinya berupa kelenjar sebasea, kelenjar keringat, rambut, atau jaringan lain. Diagnosis dan terapi yang tepat adalah...",
+      "options": [
+        "Kista Atheroma; terapi ekstirpasi",
+        "Kista Dermoid (kongenital akibat gangguan fusi embrional); terapi eksisi",
+        "Keratosis seboroik; terapi 5-FU topikal",
+        "Basal Cell Carcinoma; terapi radioterapi",
+        "Ganglion; terapi aspirasi"
+      ],
+      "correct": 1,
+      "explanation": "PPT Neoplasma Kulit (hal. 11): Kista Dermoid bersifat kongenital (gangguan fusi embrional kulit), sering di garis tengah/muka (dahi, periorbital/alis, pangkal hidung), lunak, bulat, berkapsul berisi kelenjar sebasea/keringat/rambut/gigi, dengan terapi eksisi.",
+      "image": "/quiz-images/ksi/bedah-775121561e7b.jpg",
+      "imageCaption": "Foto klinis dari PPT Neoplasma Kulit (hal. 11)"
+    },
+    {
+      "id": 32,
+      "topic": "Neoplasma Kulit",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang pasien datang dengan lesi keras kekuningan berupa plak hiperkeratosis multipel terutama pada kedua telapak tangan dan telapak kaki seperti pada gambar. Riwayat paparan kronis yang memicu lesi prakanker ini beserta potensi keganasannya adalah...",
+      "options": [
+        "Paparan radiasi ionisasi; hanya menjadi melanoma",
+        "Paparan kronis arsenik dalam jumlah banyak (Keratosis Arsenik); berpotensi menjadi BCC atau SCC",
+        "Infeksi HPV tipe 11; selalu sembuh spontan tanpa terapi",
+        "Luka bakar termal; khusus berubah menjadi liposarkoma",
+        "Defisiensi vitamin C; tidak pernah menjadi ganas"
+      ],
+      "correct": 1,
+      "explanation": "PPT Neoplasma Kulit (hal. 17): Keratosis Arsenik terjadi akibat paparan kronis arsenik dalam jumlah banyak, menimbulkan lesi keras kekuningan berupa plak hiperkeratosis terutama di telapak tangan & telapak kaki, berpotensi menjadi BCC/SCC (terapi: kuretase, cryotherapy, laser destruction, 5-FU topikal).",
+      "image": "/quiz-images/ksi/bedah-fa815a329929.jpg",
+      "imageCaption": "Foto klinis dari PPT Neoplasma Kulit (hal. 17)"
+    },
+    {
+      "id": 33,
+      "topic": "Neoplasma Kulit",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang pasien berusia > 60 tahun memiliki plak papulosquamosa bulat hingga ireguler berbatas tegas di ekstremitas/wajah yang membesar lambat dengan permukaan kasar bersisik, hiperkeratosis, dan eritematosa seperti pada gambar. Kondisi ini dikenal sebagai...",
+      "options": [
+        "Bowen's Disease (intraepidermal SCC in situ); 3–5% dapat berkembang menjadi SCC invasif",
+        "Nodular Basal Cell Carcinoma; metastasis mencapai 50%",
+        "Acral lentiginous melanoma; selalu berada di subungual",
+        "Kista epidermoid; khas memiliki puncta sentral",
+        "Hemangioma kapiler; membaik dengan injeksi steroid"
+      ],
+      "correct": 0,
+      "explanation": "PPT Neoplasma Kulit (hal. 18): Bowen's Disease merupakan intraepidermal SCC in situ, sering pada usia >60 tahun di wajah/leher/ekstremitas, berupa plak papulosquamosa berbatas tegas yang membesar lambat dengan permukaan kasar bersisik eritematosa; 3–5% menjadi SCC.",
+      "image": "/quiz-images/ksi/bedah-26377912d257.jpg",
+      "imageCaption": "Foto klinis dari PPT Neoplasma Kulit (hal. 18)"
+    },
+    {
+      "id": 34,
+      "topic": "Neoplasma Kulit",
+      "source": "Etiologi & Klinis",
+      "question": "Tampak lesi kronik pada kulit wajah yang asimptomatik, tumbuh lambat, menyerupai jaringan parut (scar) dengan batas tidak tegas (ill-defined margins) dan perluasan subklinis yang nyata (marked subclinical extension) seperti pada gambar. Subtipe BCC yang sesuai adalah...",
+      "options": [
+        "Superficial BCC",
+        "Nodular BCC",
+        "Morpheaform (infiltrative) BCC",
+        "Pigmented BCC",
+        "Cystic BCC"
+      ],
+      "correct": 2,
+      "explanation": "PPT Neoplasma Kulit (hal. 33 & 76): Morpheaform BCC menyerupai jaringan parut (resembles scar), asimptomatik, tumbuh lambat, batas tidak tegas (ill-defined margins), dan perluasan subklinis luas—sehingga tipe sclerosing/morpheaform lebih sering mengalami rekurensi.",
+      "image": "/quiz-images/ksi/bedah-4969d990ed90.jpg",
+      "imageCaption": "Foto klinis dari PPT Neoplasma Kulit (hal. 33)"
+    },
+    {
+      "id": 35,
+      "topic": "Neoplasma Kulit",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang pasien berkulit gelap/berpigmen datang dengan lesi kronik di wajah berdekatan dengan telinga yang tampak memiliki tepi meninggi dan diskolorasi kehitaman (deposit melanin) menyerupai melanoma seperti pada gambar. Diagnosis yang paling sesuai dengan gambaran PPT adalah...",
+      "options": [
+        "Pigmented BCC (menyerupai nodular BCC dengan deposit melanin)",
+        "Superficial BCC",
+        "Keratosis radiasi",
+        "Bowen's Disease",
+        "Kista Dermoid"
+      ],
+      "correct": 0,
+      "explanation": "PPT Neoplasma Kulit (hal. 34): Pigmented BCC memiliki gambaran serupa Nodular BCC namun disertai diskolorasi hitam akibat deposit melanin, sering ditemukan pada ras berpigmen di area wajah, badan, dan kulit kepala.",
+      "image": "/quiz-images/ksi/bedah-8b8e41509005.jpg",
+      "imageCaption": "Foto klinis dari PPT Neoplasma Kulit (hal. 34)"
+    },
+    {
+      "id": 36,
+      "topic": "Neoplasma Kulit",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang pasien datang dengan nodul kulit berbatas tegas dengan sumbatan keratin di bagian tengah yang tumbuh sangat cepat hanya dalam beberapa minggu di area terpapar matahari seperti pada gambar. Kondisi ini berkaitan dengan trauma, paparan matahari, serta HPV 11 & 16, dan diklasifikasikan sebagai...",
+      "options": [
+        "Low-grade SCC (Keratoacanthoma) yang dapat berprogresi menjadi SCC invasif",
+        "Basal cell carcinoma tipe kistik jinak",
+        "Lentigo maligna melanoma",
+        "Kista atheroma terinfeksi",
+        "Neurofibroma kutaneus"
+      ],
+      "correct": 0,
+      "explanation": "PPT Neoplasma Kulit (hal. 50): Keratoacanthoma adalah low-grade SCC yang tumbuh cepat dalam hitungan minggu (berbeda dengan invasive SCC yang tumbuh lebih lambat), berkaitan dengan trauma, paparan sinar matahari, dan HPV 11 & 16, serta dapat berprogresi menjadi invasive SCC.",
+      "image": "/quiz-images/ksi/bedah-0f461362fa7c.jpg",
+      "imageCaption": "Foto klinis dari PPT Neoplasma Kulit (hal. 50)"
+    },
+    {
+      "id": 37,
+      "topic": "Neoplasma Kulit",
+      "source": "Etiologi & Klinis",
+      "question": "Gambar berikut memperlihatkan lesi plak archiformis berukuran 0,5–3 cm dengan tepi meninggi ireguler dan campuran berbagai warna (coklat, abu-abu, biru, hitam, kemerahan). Subtipe Malignant Melanoma yang paling banyak ditemukan (70% kasus) ini paling sering berlokasi di...",
+      "options": [
+        "Telapak kaki dan dasar kuku saja",
+        "Tungkai bawah pada wanita; badan dan leher pada laki-laki (Superficial Spreading Melanoma)",
+        "Hanya di mukosa mulut",
+        "Hanya di wajah akibat paparan arsenik",
+        "Selalu di punggung sebagai nodul dome-shaped"
+      ],
+      "correct": 1,
+      "explanation": "PPT Neoplasma Kulit (hal. 63): Superficial Spreading Melanoma merupakan 70% dari kasus MM, tersering di tungkai bawah (wanita) serta badan dan leher (laki-laki), berupa plak archiformis 0,5–3 cm bertepi meninggi ireguler dengan campuran beragam warna.",
+      "image": "/quiz-images/ksi/bedah-f17cea356aee.jpg",
+      "imageCaption": "Foto klinis dari PPT Neoplasma Kulit (hal. 63)"
+    },
+    {
+      "id": 38,
+      "topic": "Neoplasma Kulit",
+      "source": "Etiologi & Klinis",
+      "question": "Tampak lesi berbentuk nodul setengah bola (dome-shaped) / polipoid dan eksofitik berwarna biru kehitaman seperti pada gambar, yang dapat mengalami ulserasi perdarahan serta menimbulkan lesi satelit. Subtipe melanoma dan proporsinya adalah...",
+      "options": [
+        "Nodular melanoma (15–30% kasus MM, lokasi tersering di punggung namun dapat di setiap lokasi)",
+        "Lentigo maligna melanoma (4–10% kasus MM)",
+        "Acral lentiginous melanoma (2–8% kasus MM)",
+        "Superficial spreading melanoma (70% kasus MM)",
+        "Amelanotik melanoma jinak"
+      ],
+      "correct": 0,
+      "explanation": "PPT Neoplasma Kulit (hal. 64): Nodular melanoma (15–30% kasus MM) paling sering di punggung (dapat di setiap lokasi), khas berupa nodul bentuk setengah bola (dome-shaped) atau polipoid eksofitik berwarna coklat kemerahan hingga biru kehitaman yang mudah ulserasi dan membentuk lesi satelit.",
+      "image": "/quiz-images/ksi/bedah-864055f1ffee.jpg",
+      "imageCaption": "Foto klinis dari PPT Neoplasma Kulit (hal. 64)"
+    },
+    {
+      "id": 39,
+      "topic": "Neoplasma Kulit",
+      "source": "Prosedur & Operasi",
+      "question": "Seorang wanita 37 tahun datang dengan benjolan besar di atas kepala (awalnya borok kecil ditempel daun-daunan yang tidak sembuh) dan sejak 3 bulan lalu muncul benjolan di belakang telinga sampai leher yang membesar dan mudah berdarah seperti pada gambar. Rencana tata laksana bedah yang sesuai bila hasil PA menunjukkan SCC dengan metastasis KGB regional adalah...",
+      "options": [
+        "Cukup oleskan 5-FU topikal pada kedua massa",
+        "Eksisi luas lesi primer (safety margin 1–2 cm) disertai diseksi kelenjar getah bening (KGB) regional",
+        "Eksisi marginal margin 0,2 cm tanpa menyentuh benjolan leher",
+        "Kuretase sederhana dan observasi",
+        "Ekstirpasi kista tanpa pemeriksaan PA"
+      ],
+      "correct": 1,
+      "explanation": "PPT Neoplasma Kulit (hal. 55, 89): Kasus wanita 37 tahun dengan borok kepala kronis + benjolan belakang telinga sampai leher mengarah pada SCC kulit kepala dengan metastasis KGB regional. Penunjang meliputi radiologi dan biopsi insisional (>2 cm), dan terapinya eksisi luas (margin 1–2 cm) disertai diseksi KGB regional (atau radioterapi bila inoperabel).",
+      "image": "/quiz-images/ksi/bedah-cf4db405ef74.jpg",
+      "imageCaption": "Foto kasus klinis dari PPT Neoplasma Kulit (hal. 89)"
+    },
+    {
+      "id": 40,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Rasional Tata Laksana",
+      "question": "Seorang pasien datang dengan nodul jinak berkapsul bertangkai di jaringan subkutan wajah berukuran beberapa cm yang terdiri dari jaringan ikat dan lemak ditutupi epidermis seperti pada gambar. Diagnosis jenis tumor ini, bandingannya di mukosa mulut akibat oklusi gigi yang kurang baik, dan terapinya adalah...",
+      "options": [
+        "Fibroma mole (subkutan bertangkai); di mukosa mulut disebut Fibroma durum; terapi eksisi",
+        "Lipoma; di mukosa mulut disebut Ranula; terapi radiasi",
+        "Ganglion; di mukosa mulut disebut Kista Baker; terapi aspirasi",
+        "Nodular fasciitis; di mukosa mulut disebut Epulis ganas; terapi amputasi",
+        "Neurofibroma; di mukosa mulut disebut Higroma; terapi kemoterapi"
+      ],
+      "correct": 0,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 8): Fibroma merupakan tumor jinak berkapsul ukuran beberapa cm terdiri dari 2 jenis: Fibroma mole (di jaringan subkutan, bertangkai, jar. ikat & lemak ditutupi epidermis) dan Fibroma durum (bertangkai di mukosa mulut akibat oklusi gigi kurang baik), dengan terapi eksisi.",
+      "image": "/quiz-images/ksi/bedah-f82f85c15059.jpg",
+      "imageCaption": "Foto klinis dari PPT Tumor Jaringan Lunak (hal. 8)"
+    },
+    {
+      "id": 41,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang wanita 25 tahun datang dengan benjolan di lengan bawah yang awalnya tumbuh cepat dalam beberapa minggu namun kemudian berhenti membesar, berukuran tidak melebihi 5 cm seperti pada gambar. Secara histomorfologi lesi jinak ini mirip fibrosarkoma dan dikenal juga sebagai pseudosarcomatous fasciitis. Angka rekurensinya adalah...",
+      "options": [
+        "0% (tidak pernah rekuren)",
+        "10% (Nodular fasciitis)",
+        "50% seperti DFSP",
+        "75% dalam 2 tahun pertama",
+        "90% berubah menjadi fibrosarkoma"
+      ],
+      "correct": 1,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 9): Nodular fasciitis (pseudosarcomatous / proliferative fasciitis) bermorfologi mirip fibrosarkoma, awalnya tumbuh cepat dalam beberapa minggu lalu berhenti, ukuran tidak melebihi 5 cm, dengan angka rekurensi 10%.",
+      "image": "/quiz-images/ksi/bedah-282c7d0a1bfd.jpg",
+      "imageCaption": "Foto klinis dari PPT Tumor Jaringan Lunak (hal. 9)"
+    },
+    {
+      "id": 42,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Rasional Tata Laksana",
+      "question": "Gambar berikut menunjukkan tumor jinak jaringan otot lurik yang jarang terjadi, asimptomatik, dan paling sering ditemukan di lidah, otot leher, uvula bagian laring, rongga hidung, ketiak, vulva, atau jantung. Diagnosis dan terapinya adalah...",
+      "options": [
+        "Leiomyoma; terapi kemoterapi",
+        "Rhabdomyoma; terapi eksisi",
+        "Rhabdomyosarcoma; terapi amputasi",
+        "Lipoma; terapi injeksi steroid",
+        "Lymphangioma; terapi observasi"
+      ],
+      "correct": 1,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 10): Rhabdomyoma berasal dari jaringan otot lurik, jarang terjadi, asimptomatik, lokasi khas di lidah, otot leher, uvula bagian laring, rongga hidung, ketiak, vulva, dan jantung, dengan terapi eksisi.",
+      "image": "/quiz-images/ksi/bedah-0ba208e2cdad.jpg",
+      "imageCaption": "Foto klinis dari PPT Tumor Jaringan Lunak (hal. 10)"
+    },
+    {
+      "id": 43,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Prosedur & Operasi",
+      "question": "Seorang pasien datang dengan massa di punggung di bawah kulit yang tumbuh lambat, teraba lunak, mobile, berbatas tegas, dan saat diangkat tampak jaringan kuning berlobus-lobus (multilobulated) seperti pada gambar. Diagnosis dan tindakan operatif yang tepat adalah...",
+      "options": [
+        "Lipoma (berasal dari jaringan lemak); terapi ekstirpasi",
+        "Liposarkoma; terapi amputasi segera",
+        "Kista Atheroma; memiliki puncta (+)",
+        "Tumor Desmoid; terapi radioterapi tunggal",
+        "Synovial sarcoma; selalu nyeri tekan"
+      ],
+      "correct": 0,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 12): Lipoma berasal dari jaringan lemak, sering di bawah kulit, lunak, mobile, multilobulated, ukuran bervariasi dari kecil hingga sangat besar, dan diterapi dengan ekstirpasi.",
+      "image": "/quiz-images/ksi/bedah-f0f711e4ff35.jpg",
+      "imageCaption": "Foto klinis dari PPT Tumor Jaringan Lunak (hal. 12)"
+    },
+    {
+      "id": 44,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Rasional Tata Laksana",
+      "question": "Seorang bayi datang dengan lesi kemerahan menonjol di kulit lengan akibat kumpulan pembuluh darah yang berdilatasi dengan endotel yang menipis seperti pada gambar. Perbedaan tata laksana antara tipe superficial dan tipe cavernous menurut PPT dr. Sasongko adalah...",
+      "options": [
+        "Hemangioma superficial tidak diterapi; Cavernous hemangioma diterapi injeksi steroid atau eksisi",
+        "Hemangioma superficial wajib eksisi luas margin 2 cm; Cavernous hemangioma cukup observasi",
+        "Keduanya wajib mendapat radioterapi dosis tinggi",
+        "Keduanya diterapi dengan aspirasi jarum berulang",
+        "Keduanya diterapi dengan 5-FU topikal"
+      ],
+      "correct": 0,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 14): Hemangioma (2 jenis: cavernous & capillary) adalah kumpulan pembuluh darah berdilatasi dengan endotel menipis. Hemangioma superficial tidak diterapi, sedangkan cavernous hemangioma dapat diterapi injeksi dengan steroid atau eksisi.",
+      "image": "/quiz-images/ksi/bedah-88d667fdd756.jpg",
+      "imageCaption": "Foto klinis dari PPT Tumor Jaringan Lunak (hal. 14)"
+    },
+    {
+      "id": 45,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Etiologi & Klinis",
+      "question": "Seorang bayi datang dengan massa kistik besar di daerah leher yang berasal dari pembuluh limfatik seperti pada gambar. Sifat biologis tumor ini, sebutannya bila membesar berbentuk kistik, serta terapinya adalah...",
+      "options": [
+        "Lymphangioma — bila besar berbentuk kistik disebut Higroma; tidak berubah ganas (hanya mendesak); terapi pembedahan/eksisi",
+        "Kaposi's sarcoma; sangat ganas; terapi kemoterapi",
+        "Angiosarcoma; high-grade; terapi amputasi",
+        "Kista Baker; akibat trauma minor sendi lutut; terapi aspirasi",
+        "Rhabdomyosarcoma; bermetastasis ke paru; terapi radiasi"
+      ],
+      "correct": 0,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 15): Lymphangioma adalah tumor jinak jarang pada bayi dan anak-anak yang berasal dari pembuluh limfatik, paling sering di leher dan kepala. Bila besar berbentuk kistik disebut Higroma; tidak berubah ganas (hanya mendesak jaringan sekitar) dan diterapi dengan pembedahan/eksisi.",
+      "image": "/quiz-images/ksi/bedah-c0e5a19fb894.jpg",
+      "imageCaption": "Foto klinis dari PPT Tumor Jaringan Lunak (hal. 15)"
+    },
+    {
+      "id": 46,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Etiologi & Klinis",
+      "question": "Gambar berikut memperlihatkan kasus Rhabdomyosarcoma (tumor ganas otot lurik) yang sering mengenai bayi/anak-anak maupun dewasa usia 40–70 tahun, terutama di ekstremitas inferior dan kepala-leher. Manakah yang termasuk dalam 5 subtipe histologis Rhabdomyosarcoma pada PPT?",
+      "options": [
+        "Embryonal, Botryoid, Spindle Cell, Alveolar, dan Pleomorphic",
+        "Superficial, Nodular, Morpheaform, Pigmented, dan Cystic",
+        "Myxoid, Fibroblastic, Sclerosing, Inflammatory, dan Angiomatoid",
+        "Monophasic dan Biphasic",
+        "In-situ, Invasive, dan Keratoacanthoma"
+      ],
+      "correct": 0,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 36): Rhabdomyosarcoma sering pada ekstremitas inferior dan kepala-leher (usia anak-anak dan 40–70 tahun) dengan 5 subtipe: Embryonal, Botryoid, Spindle Cell, Alveolar, dan Pleomorphic (juga termasuk sarkoma yang dapat bermetastasis limfogen).",
+      "image": "/quiz-images/ksi/bedah-878db6ccae40.jpg",
+      "imageCaption": "Foto klinis dari PPT Tumor Jaringan Lunak (hal. 36)"
+    },
+    {
+      "id": 47,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Etiologi & Klinis",
+      "question": "Tampak massa kemerahan di regio lutut yang berasal dari sel endotel vaskular (vascular endothelial cell) dengan pelebaran vena kulit dan pulsasi serta kadang teraba hangat seperti pada gambar. Tumor ini sangat jarang (< 1% dari STS). Perbedaan derajat keganasan antara Hemangioendothelioma dan Angiosarcoma adalah...",
+      "options": [
+        "Hemangioendothelioma bersifat Low Grade; Angiosarcoma bersifat High Grade",
+        "Keduanya bersifat jinak tanpa risiko metastasis",
+        "Hemangioendothelioma bersifat High Grade; Angiosarcoma bersifat Low Grade",
+        "Keduanya merupakan varian dari kista sinovial",
+        "Angiosarcoma hanya tumbuh pada mukosa gaster"
+      ],
+      "correct": 0,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 38): Hemangioendothelioma bersifat Low Grade, sedangkan Angiosarcoma bersifat High Grade. Keduanya berasal dari sel endotel vaskular (<1% dari STS), tampak sebagai massa asimptomatik yang kadang hangat dengan pelebaran vena kulit, pulsasi, dan warna kemerahan.",
+      "image": "/quiz-images/ksi/bedah-a81d6517af29.jpg",
+      "imageCaption": "Foto klinis dari PPT Tumor Jaringan Lunak (hal. 38)"
+    },
+    {
+      "id": 48,
+      "topic": "Tumor Jaringan Lunak",
+      "source": "Prosedur & Operasi",
+      "question": "Seorang wanita 28 tahun datang dengan benjolan besar di tungkai bawah kiri sejak 2 tahun yang pecah sejak 6 bulan terakhir seperti pada gambar. Setelah foto toraks, foto cruris, CT scan cruris, dan biopsi insisi didapatkan hasil Pleomorphic Undifferentiated Sarcoma (MFH). Tindakan bedah definitif yang dilakukan pada kasus ekstensif ini adalah...",
+      "options": [
+        "Below-knee amputation (karena destruksi/ukuran luas non-resektabel untuk limb-sparing)",
+        "Ekstirpasi sederhana kapsul tumor",
+        "Aspirasi cairan dan balut tekan",
+        "Observasi berkala tiap 6 bulan",
+        "Kuretase permukaan ulkus"
+      ],
+      "correct": 0,
+      "explanation": "PPT Tumor Jaringan Lunak (hal. 52, 61, 70–74): Meskipun prinsip utama operasi STS ekstremitas adalah limb-sparing operation, pada kasus ekstensif yang pecah/non-resektabel atau merusak struktur vital (seperti kasus wanita 28 thn dengan Pleomorphic undifferentiated sarcoma cruris sinistra), amputasi (Below-knee amputation) menjadi pilihan definitif.",
+      "image": "/quiz-images/ksi/bedah-54a3b1de446e.jpg",
+      "imageCaption": "Foto kasus klinis dari PPT Tumor Jaringan Lunak (hal. 70 & 74)"
+    }
+  ],
+  "quota": {}
+}
