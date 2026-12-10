@@ -3,7 +3,7 @@
   "title": "Dermatoterapi",
   "department": "Ilmu Penyakit Kulit dan Kelamin",
   "teachers": [
-    "dr-erika-dewi-essary"
+    "dr-sukses-hadi"
   ],
   "number": 35,
   "source_page": "11",
@@ -12,5 +12,8 @@
   "schedule_page": 5,
   "lecture_start": "08:00",
   "lecture_end": "10:00",
-  "lecture_location": "RKB 4"
+  "lecture_location": "RKB 4",
+  "schedule_source": "Pengumuman perkuliahan Vorticosa, 11 Desember 2026",
+  "schedule_confirmation": "confirmed",
+  "schedule_note": "Jadwal bisa berubah."
 }
