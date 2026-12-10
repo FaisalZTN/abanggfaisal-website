@@ -1046,7 +1046,7 @@ async function checkSkdiTracker(browser) {
       assert.equal(await edition.inputValue(), '2012');
       await total('736');
       assert.equal(await page.locator('.skdi-row strong').first().textContent(), 'Spina bifida');
-      await page.locator('[data-skdi-level]').selectOption('4A');
+      await page.getByRole('button', { name: '4A', exact: true }).click();
       assert.match(await page.locator('[data-skdi-count]').textContent(), /144/);
       await page.locator('.skdi-row select').first().selectOption('done');
       assert.equal(await page.locator('[data-skdi-done]').textContent(), '1');
@@ -1054,7 +1054,9 @@ async function checkSkdiTracker(browser) {
       await page.waitForFunction(() => document.querySelector('[data-skdi-total]')?.textContent === '987');
       assert.equal(await page.locator('[data-skdi-done]').textContent(), '0');
       assert.equal(await page.locator('.skdi-row').count(), 30);
-      await page.locator('[data-skdi-level]').selectOption('4');
+      const levelFour = page.getByRole('button', { name: '4', exact: true });
+      await levelFour.press('Enter');
+      assert.equal(await levelFour.getAttribute('aria-pressed'), 'true');
       assert.match(await page.locator('[data-skdi-count]').textContent(), /175/);
       await page.locator('[data-skdi-query]').fill('Kejang demam sederhana');
       assert.equal(await page.locator('.skdi-row').count(), 1);
@@ -1065,8 +1067,27 @@ async function checkSkdiTracker(browser) {
       assert.equal(await page.locator('[data-skdi-done]').textContent(), '1');
       await edition.selectOption('2024');
       await page.waitForFunction(() => document.querySelector('[data-skdi-done]')?.textContent === '1');
+      const filterToggle = page.getByRole('button', { name: 'Filter', exact: true });
+      if (width === 360) {
+        assert.ok(await page.getByLabel('Sistem organ').isHidden());
+        await filterToggle.press('Enter');
+        assert.equal(await filterToggle.getAttribute('aria-expanded'), 'true');
+      }
+      await page.getByRole('button', { name: '4', exact: true }).click();
+      await page.getByLabel('Sistem organ').selectOption('Sistem Saraf');
       await page.locator('[data-skdi-status]').selectOption('done');
+      await page.getByLabel('Cari penyakit').fill('demam');
       assert.equal(await page.locator('.skdi-row').count(), 1);
+      if (width === 360) {
+        await filterToggle.click();
+        assert.ok(await page.getByLabel('Sistem organ').isHidden());
+        assert.equal(await page.locator('.skdi-row').count(), 1);
+      }
+      const levelColors = await page.locator(
+        'button[data-skdi-level="4"], .skdi-row .skdi-level, .skdi-competency-card[data-level="4"] .skdi-competency-number'
+      ).evaluateAll(nodes => nodes.map(node => getComputedStyle(node).backgroundColor));
+      assert.equal(levelColors.length, 3);
+      assert.equal(new Set(levelColors).size, 1);
       await page.locator('.skdi-row select').selectOption('new');
       assert.equal(await page.locator('[data-skdi-done]').textContent(), '0');
       const legend = page.locator('.skdi-competency-grid');
@@ -1193,6 +1214,8 @@ async function checkStudyDesign(browser, width) {
     await page.getByRole('heading', { name: 'Sumber belajar' }).waitFor();
     assert.equal(await page.getByRole('link', { name: 'Buka halaman modul' }).getAttribute('href'),
       '/dokumen/modul-skill-lab-4-ksi-2026.pdf#page=12');
+    assert.equal(await page.getByRole('link', { name: 'Buka atlas efloresensi' }).getAttribute('href'),
+      '/ruang-belajar/belajar-osce/ksi-1/atlas-efloresensi/');
     await page.getByRole('link', { name: 'Belajar OSCE', exact: true }).click();
     await page.getByRole('heading', { name: 'Belajar OSCE' }).waitFor();
 
@@ -1222,6 +1245,25 @@ async function checkStudyDesign(browser, width) {
         await page.keyboard.press('Escape');
         assert.ok(await dialog.isHidden());
         await tabs.first().press('Enter');
+      }
+      if (id === 'ksi') {
+        if (mobile) await page.locator('summary', { hasText: 'Referensi Visual Modul' }).click();
+        await page.locator('.visual-grid').waitFor();
+        await page.getByRole('link', { name: 'Buka atlas efloresensi' }).press('Enter');
+        await page.getByRole('heading', { name: 'Atlas efloresensi', exact: true }).waitFor();
+        await checkWidth(page, 'Atlas efloresensi', width);
+        assert.deepEqual(await page.locator('.ksi-atlas-grid').evaluateAll(grids => grids.map(grid => grid.children.length)), [10, 2, 8]);
+        assert.equal(await page.locator('#atlas-primer h3').last().textContent(), 'Purpura');
+        assert.deepEqual(await page.locator('#atlas-pembanding h3').allTextContents(), ['Patch', 'Angioedema']);
+        const primer = page.locator('#atlas-primer');
+        assert.match(await primer.locator('li').filter({has: page.getByRole('heading', {name:'Papul', exact:true})}).textContent(), /< 0,5 cm/);
+        assert.equal(await primer.getByText(/> 0,5 cm/).count(), 3);
+        assert.deepEqual(await page.locator('.ksi-atlas-tips dt').allTextContents(), ['Anamnesis', 'Pemeriksaan', 'Palpasi']);
+        assert.equal(await primer.locator('.ksi-atlas-grid').evaluate(grid => getComputedStyle(grid).gridTemplateColumns.split(' ').length), mobile ? 2 : 4);
+        await page.waitForFunction(() => [...document.querySelectorAll('.ksi-atlas-grid use')].every(use => use.getBBox().width > 0));
+        await page.getByRole('link', { name: 'Anamnesis kulit dan interpretasi UKK' }).click();
+        await tabs.first().waitFor();
+        await page.locator('.visual-grid').waitFor({ state: 'attached' });
       }
       await page.getByRole('button', { name: 'Reset Topik' }).click();
       await page.locator('#scorePercent').getByText('0%', { exact: true }).waitFor();
