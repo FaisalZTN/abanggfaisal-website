@@ -183,13 +183,19 @@ def build_study(root, output, write, head, escape, render_article, preview=False
     write(BASE + 'belajar-osce/', 'Belajar OSCE', 'Pilih semester dan blok untuk membuka Modul Skill Lab.',
           render_osce(catalogue, escape), 'study')
 
-    write(BASE + 'skdi/', 'Database Penyakit SKDI 2024',
+    write(BASE + 'skdi/', 'Database SKDI',
           'Daftar penyakit dan topik klinis berdasarkan kompetensi dokter.', """
     <div class="study-block skdi-tracker" data-skdi-tracker>
       <div class="study-heading"><p class="eyebrow">RUANG BELAJAR · REFERENSI KLINIS</p>
-        <h1>Database SKDI 2024</h1>
+        <h1>Database SKDI</h1>
         <p>Pelajari penyakit dan topik klinis berdasarkan tingkat kompetensi.</p>
         <a class="text-link" href="/ruang-belajar/">@@arrow-left@@ Kembali ke Ruang Belajar</a>
+      </div>
+      <div class="skdi-edition">
+        <label>Edisi SKDI<select data-skdi-edition>
+          <option value="2012" selected>SKDI 2012</option>
+          <option value="2024">SKDI 2024</option>
+        </select></label>
       </div>
       <div class="skdi-summary">
         <div><small>Total entri</small><strong data-skdi-total>—</strong></div>
@@ -200,9 +206,10 @@ def build_study(root, output, write, head, escape, render_article, preview=False
       <div class="skdi-filters">
         <label>Cari penyakit<input data-skdi-query type="search" placeholder="Contoh: otitis, anemia, gastritis"></label>
         <label>Kompetensi<select data-skdi-level><option value="">Semua kompetensi</option>
-          <option value="4">4 · Mandiri dan tuntas</option><option value="3B">3B · Gawat darurat</option>
+          <option value="4A" data-skdi-edition-only="2012">4A · Mandiri dan tuntas</option>
+          <option value="4" data-skdi-edition-only="2024" hidden disabled>4 · Mandiri dan tuntas</option><option value="3B">3B · Gawat darurat</option>
           <option value="3A">3A · Bukan gawat darurat</option><option value="2">2 · Diagnosis dan rujuk</option>
-          <option value="1">1 · Mengenali</option><option value="3">3 · Tanpa A/B di sumber</option></select></label>
+          <option value="1">1 · Mengenali</option><option value="3" data-skdi-edition-only="2024" hidden disabled>3 · Tanpa A/B di sumber</option></select></label>
         <label>Sistem organ<select data-skdi-system><option value="">Semua sistem</option></select></label>
         <label>Status belajar<select data-skdi-status><option value="">Semua status</option>
           <option value="new">Belum dipelajari</option><option value="learning">Sedang dipelajari</option>
@@ -219,8 +226,8 @@ def build_study(root, output, write, head, escape, render_article, preview=False
       <section class="skdi-source" aria-labelledby="skdi-competency-title">
         <h2 id="skdi-competency-title">Tingkat Kompetensi</h2>
         <div class="skdi-competency-grid">
-          <article class="skdi-competency-card" data-level="4">
-            <span class="skdi-competency-number" aria-label="Kompetensi 4">4</span>
+          <article class="skdi-competency-card" data-level="4A">
+            <span class="skdi-competency-number" data-skdi-top-level>4A</span>
             <div><h3>Mandiri dan tuntas</h3><p>Diagnosis dan penatalaksanaan secara mandiri hingga tuntas.</p></div>
           </article>
           <article class="skdi-competency-card" data-level="3B">
@@ -239,19 +246,21 @@ def build_study(root, output, write, head, escape, render_article, preview=False
             <span class="skdi-competency-number" aria-label="Kompetensi 1">1</span>
             <div><h3>Mengenali dan menjelaskan</h3><p>Mengenali serta menjelaskan gambaran klinis penyakit.</p></div>
           </article>
-          <article class="skdi-competency-card" data-level="3">
+          <article class="skdi-competency-card" data-level="3" data-skdi-edition-only="2024" hidden>
             <span class="skdi-competency-number" aria-label="Kompetensi 3 tanpa A atau B">3</span>
             <div><h3>Tanpa subkategori A/B</h3><p>Dua entri tertulis 3 pada sumber; tidak diklasifikasikan ulang.</p></div>
           </article>
         </div>
         <details class="skdi-source-note"><summary>Sumber dan catatan database</summary>
-          <p>Keputusan KKI Nomor 193/KKI/KEP/VIII/2024, Lampiran 3, halaman cetak 90–113.
+          <p data-skdi-edition-only="2012">Standar Kompetensi Dokter Indonesia 2012, Konsil Kedokteran Indonesia,
+          Lampiran 3 (Daftar Penyakit), halaman cetak 45–66. Nomor dan entri berulang mengikuti tabel sumber.</p>
+          <p data-skdi-edition-only="2024" hidden>Keputusan KKI Nomor 193/KKI/KEP/VIII/2024, Lampiran 3, halaman cetak 90–113.
           Transkripsi dari PDF pindaian; verifikasi ke dokumen asli bila diperlukan. Entri berulang
           dipertahankan. Jumlah entri bukan jumlah penyakit unik.</p>
           <p>Status belajar disimpan pada browser ini, bukan penilaian kompetensi formal.</p>
         </details>
       </section>
-      <noscript><p>Aktifkan JavaScript untuk mencari dan mencatat progres. <a href="/skdi-2024.json">Unduh data JSON</a>.</p></noscript>
+      <noscript><p>Aktifkan JavaScript untuk mencari dan mencatat progres. Unduh data <a href="/skdi-2012.json">SKDI 2012</a> atau <a href="/skdi-2024.json">SKDI 2024</a>.</p></noscript>
     </div>""", 'study')
 
 
@@ -450,7 +459,7 @@ def render_pending_block(block, selector, guidelines, write, e):
             f'<h2 id="block-pending">{title}</h2>'
             '<p>Dashboard, jadwal kuliah, daftar dosen, dan materi blok ini sedang disiapkan.</p>'
             '<a class="text-link" href="#guideline">Lihat kumpulan guideline</a></section>'
-            + '<p><a class="text-link" href="/ruang-belajar/skdi/">Database SKDI 2024</a></p>'
+            + '<p><a class="text-link" href="/ruang-belajar/skdi/">Buka Database SKDI</a></p>'
             + guidelines + '</div>')
     write(block_path(block['id']), block['title'] + ' · Ruang Belajar',
           'Jadwal, dosen, dan materi blok ini sedang disiapkan.', body, 'study')

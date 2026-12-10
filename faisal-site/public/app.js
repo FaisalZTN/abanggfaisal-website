@@ -350,31 +350,14 @@ async function initializeSkdiTracker(signal) {
   const get = name => root.querySelector('[data-skdi-' + name + ']');
   const query = get('query'), level = get('level'), system = get('system'), status = get('status');
   const list = get('list'), count = get('count'), pager = get('pager');
-  const storageKey = 'af-skdi-2024-study-v1';
+  const edition = get('edition');
   const states = {new:'Belum dipelajari',learning:'Sedang dipelajari',done:'Sudah dikuasai'};
-  let progress = Object.create(null), page = 1, data;
+  const datasets = new Map(), savedProgress = new Map();
+  let progress, storageKey, search = [], page = 1, data, loadVersion = 0;
   function storageWarning() {
     get('storage').hidden = false;
     get('storage').textContent = 'Penyimpanan browser tidak tersedia; progres hanya berlaku pada sesi ini.';
   }
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
-    if (saved && typeof saved === 'object') {
-      for (const [id, value] of Object.entries(saved)) {
-        if (/^skdi24-\d+$/.test(id) && (value === 'learning' || value === 'done')) progress[id] = value;
-      }
-    }
-  } catch { storageWarning(); }
-  try {
-    const response = await fetch('/skdi-2024.json', {signal});
-    if (!response.ok) throw new Error('Database tidak tersedia');
-    data = await response.json();
-    if (!Array.isArray(data)) throw new Error('Format database tidak valid');
-  } catch (error) {
-    if (!signal.aborted) count.textContent = 'Database gagal dimuat. Muat ulang halaman untuk mencoba kembali.';
-    return;
-  }
-  if (signal.aborted) return;
   const make = (tag, text, cls) => {
     const el = document.createElement(tag);
     if (text !== undefined) el.textContent = text;
@@ -382,9 +365,57 @@ async function initializeSkdiTracker(signal) {
     return el;
   };
   const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('id').trim();
-  const search = data.map(row => ({...row, search: normalize(row.name + ' ' + row.system)}));
-  for (const name of [...new Set(data.map(row => row.system))].sort((a,b)=>a.localeCompare(b,'id'))) {
-    const option = make('option', name); option.value = name; system.append(option);
+  async function loadEdition() {
+    const year = edition.value;
+    const version = ++loadVersion;
+    data = null;
+    page = 1;
+    list.replaceChildren();
+    pager.hidden = true;
+    count.textContent = 'Memuat SKDI ' + year + '…';
+    for (const name of ['total', 'done', 'percent']) get(name).textContent = '—';
+    get('progress').value = 0;
+    level.value = '';
+    system.replaceChildren(new Option('Semua sistem', ''));
+    for (const element of root.querySelectorAll('[data-skdi-edition-only]')) {
+      element.hidden = element.dataset.skdiEditionOnly !== year;
+      if (element instanceof HTMLOptionElement) element.disabled = element.hidden;
+    }
+    const topLevel = get('top-level');
+    topLevel.textContent = year === '2012' ? '4A' : '4';
+    topLevel.closest('article').dataset.level = topLevel.textContent;
+    try {
+      let rows = datasets.get(year);
+      if (!rows) {
+        const response = await fetch('/skdi-' + year + '.json', {signal});
+        if (!response.ok) throw new Error('Database tidak tersedia');
+        rows = await response.json();
+        if (!Array.isArray(rows)) throw new Error('Format database tidak valid');
+        datasets.set(year, rows);
+      }
+      if (signal.aborted || version !== loadVersion) return;
+      storageKey = 'af-skdi-' + year + '-study-v1';
+      progress = savedProgress.get(year);
+      if (!progress) {
+        progress = Object.create(null);
+        savedProgress.set(year, progress);
+        try {
+          const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+          for (const {id} of rows) {
+            const value = saved?.[id];
+            if (value === 'learning' || value === 'done') progress[id] = value;
+          }
+        } catch { storageWarning(); }
+      }
+      data = rows;
+      search = rows.map(row => ({...row, search: normalize(row.name + ' ' + row.system)}));
+      for (const name of [...new Set(rows.map(row => row.system))].sort((a,b)=>a.localeCompare(b,'id'))) {
+        system.append(new Option(name, name));
+      }
+      render();
+    } catch {
+      if (!signal.aborted && version === loadVersion) count.textContent = 'Database gagal dimuat. Muat ulang halaman untuk mencoba kembali.';
+    }
   }
   const stateOf = row => progress[row.id] || 'new';
   const pageSize = 30;
@@ -397,6 +428,7 @@ async function initializeSkdiTracker(signal) {
     get('progress').value = percent;
   }
   function render() {
+    if (!data) return;
     const terms = normalize(query.value).split(/\s+/).filter(Boolean);
     const matches = search.filter(row => (!level.value || row.level === level.value) &&
       (!system.value || row.system === system.value) && (!status.value || stateOf(row) === status.value) &&
@@ -444,7 +476,8 @@ async function initializeSkdiTracker(signal) {
   }
   get('prev').addEventListener('click', () => changePage(-1), { signal });
   get('next').addEventListener('click', () => changePage(1), { signal });
-  render();
+  edition.addEventListener('change', loadEdition, {signal});
+  await loadEdition();
 }
 
 function initializePage(signal) {

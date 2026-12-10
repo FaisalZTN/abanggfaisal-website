@@ -1011,7 +1011,7 @@ async function checkSkdiPaginationFocus(browser) {
       await page.getByRole('button', { name: 'Berikutnya', exact: true }).press('Enter');
       assert.ok(await heading.evaluate(el => el === document.activeElement));
       assert.notEqual(await first.textContent(), initial);
-      assert.match(await count.textContent(), /Halaman 2 dari 33/);
+      assert.match(await count.textContent(), /Halaman 2 dari 25/);
       assert.equal(await count.getAttribute('role'), 'status');
       await page.waitForFunction(() => {
         const heading = document.querySelector('[data-skdi-results-heading]').getBoundingClientRect();
@@ -1023,47 +1023,65 @@ async function checkSkdiPaginationFocus(browser) {
       await page.getByRole('button', { name: 'Sebelumnya', exact: true }).press('Enter');
       assert.ok(await heading.evaluate(el => el === document.activeElement));
       assert.equal(await first.textContent(), initial);
-      assert.match(await count.textContent(), /Halaman 1 dari 33/);
+      assert.match(await count.textContent(), /Halaman 1 dari 25/);
       const query = page.getByRole('searchbox');
       await query.fill('otitis');
       assert.ok(await query.evaluate(el => el === document.activeElement));
-      assert.equal(await count.textContent(), '5 entri ditemukan');
+      assert.equal(await count.textContent(), '6 entri ditemukan');
       console.log('PASS ' + width + ' px: SKDI pagination focuses heading, announces page and preserves search focus');
     } finally { await page.close(); }
   }
 }
 
 async function checkSkdiTracker(browser) {
-  const page = await browser.newPage({ viewport: { width: 360, height: 800 }, isMobile: true, hasTouch: true });
-  try {
-    await page.goto(base + '/ruang-belajar/');
-    await page.getByRole('link', { name: 'Database SKDI', exact: true }).click();
-    await page.waitForURL('**/ruang-belajar/skdi/');
-    await page.waitForFunction(() => document.querySelector('[data-skdi-total]')?.textContent === '987');
-    assert.equal(await page.locator('.skdi-row').count(), 30);
-    await page.locator('[data-skdi-level]').selectOption('4');
-    assert.match(await page.locator('[data-skdi-count]').textContent(), /175/);
-    await page.locator('[data-skdi-query]').fill('Kejang demam sederhana');
-    assert.equal(await page.locator('.skdi-row').count(), 1);
-    await page.locator('.skdi-row select').selectOption('done');
-    assert.equal(await page.locator('[data-skdi-done]').textContent(), '1');
-    await page.reload();
-    await page.waitForFunction(() => document.querySelector('[data-skdi-done]')?.textContent === '1');
-    await page.locator('[data-skdi-status]').selectOption('done');
-    assert.equal(await page.locator('.skdi-row').count(), 1);
-    await page.locator('.skdi-row select').selectOption('new');
-    assert.equal(await page.locator('[data-skdi-done]').textContent(), '0');
-    const legend = page.locator('.skdi-competency-grid');
-    assert.equal(await legend.locator('.skdi-competency-card').count(), 6);
-    for (const level of ['4','3B','3A','2','1','3']) {
-      assert.ok(await legend.locator('[data-level="' + level + '"]').isVisible());
-    }
-    assert.equal(await page.locator('.skdi-source-note').evaluate(el => el.open), false);
-    await page.locator('.skdi-source-note summary').click();
-    assert.equal(await page.locator('.skdi-source-note').evaluate(el => el.open), true);
-    await checkWidth(page, 'Database SKDI 2024', 360);
-    console.log('PASS SKDI: SPA, filters, pagination, persistent progress, mobile width');
-  } finally { await page.close(); }
+  for (const width of [360, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 800 }, isMobile: width === 360, hasTouch: width === 360 });
+    try {
+      await page.goto(base + '/ruang-belajar/');
+      await page.getByRole('link', { name: 'Database SKDI', exact: true }).click();
+      await page.waitForURL('**/ruang-belajar/skdi/');
+      await page.getByRole('heading', { name: 'Database SKDI', exact: true }).waitFor();
+      const edition = page.getByLabel('Edisi SKDI');
+      const total = text => page.waitForFunction(expected => document.querySelector('[data-skdi-total]')?.textContent === expected, text);
+      assert.equal(await edition.inputValue(), '2012');
+      await total('736');
+      assert.equal(await page.locator('.skdi-row strong').first().textContent(), 'Spina bifida');
+      await page.locator('[data-skdi-level]').selectOption('4A');
+      assert.match(await page.locator('[data-skdi-count]').textContent(), /144/);
+      await page.locator('.skdi-row select').first().selectOption('done');
+      assert.equal(await page.locator('[data-skdi-done]').textContent(), '1');
+      await edition.selectOption('2024');
+      await page.waitForFunction(() => document.querySelector('[data-skdi-total]')?.textContent === '987');
+      assert.equal(await page.locator('[data-skdi-done]').textContent(), '0');
+      assert.equal(await page.locator('.skdi-row').count(), 30);
+      await page.locator('[data-skdi-level]').selectOption('4');
+      assert.match(await page.locator('[data-skdi-count]').textContent(), /175/);
+      await page.locator('[data-skdi-query]').fill('Kejang demam sederhana');
+      assert.equal(await page.locator('.skdi-row').count(), 1);
+      await page.locator('.skdi-row select').selectOption('done');
+      assert.equal(await page.locator('[data-skdi-done]').textContent(), '1');
+      await page.reload();
+      await total('736');
+      assert.equal(await page.locator('[data-skdi-done]').textContent(), '1');
+      await edition.selectOption('2024');
+      await page.waitForFunction(() => document.querySelector('[data-skdi-done]')?.textContent === '1');
+      await page.locator('[data-skdi-status]').selectOption('done');
+      assert.equal(await page.locator('.skdi-row').count(), 1);
+      await page.locator('.skdi-row select').selectOption('new');
+      assert.equal(await page.locator('[data-skdi-done]').textContent(), '0');
+      const legend = page.locator('.skdi-competency-grid');
+      assert.equal(await legend.locator('.skdi-competency-card').count(), 6);
+      for (const level of ['4','3B','3A','2','1','3']) {
+        assert.ok(await legend.locator('[data-level="' + level + '"]').isVisible());
+      }
+      assert.equal(await page.locator('.skdi-source-note').evaluate(el => el.open), false);
+      await page.locator('.skdi-source-note summary').click();
+      assert.equal(await page.locator('.skdi-source-note').evaluate(el => el.open), true);
+      assert.match(await page.locator('.skdi-source-note p:visible').first().textContent(), /193\/KKI/);
+      await checkWidth(page, 'Database SKDI', width);
+      console.log('PASS SKDI: SPA, filters, pagination, persistent progress, mobile width');
+    } finally { await page.close(); }
+  }
 }
 
 async function checkStudyDesign(browser, width) {
