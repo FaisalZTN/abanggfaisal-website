@@ -149,9 +149,12 @@ function initializeStudyAgenda(agenda, schedule, signal) {
     shownSlot = slot;
     shownStatus = status;
 
+    const compactUpcoming = nextClass.closest('.study-editorial-hero') && slot && slot.dataset.day !== today;
     nextClass.querySelector('h2').textContent = !slot ? 'Jadwal Kuliah'
-      : slot.dataset.day === today ? 'Hari Ini' : 'Hari yang Akan Datang';
-    nextClass.querySelector('[data-next-status]').textContent = status;
+      : slot.dataset.day === today ? 'Hari Ini' : compactUpcoming ? 'Jadwal terdekat' : 'Hari yang Akan Datang';
+    const statusLabel = nextClass.querySelector('[data-next-status]');
+    statusLabel.textContent = compactUpcoming ? '' : status;
+    statusLabel.hidden = Boolean(compactUpcoming);
     const title = nextClass.querySelector('[data-next-title]');
     const details = nextClass.querySelector('[data-next-details]');
     const material = nextClass.querySelector('[data-next-material]');
@@ -214,7 +217,7 @@ function initializeStudyAgenda(agenda, schedule, signal) {
         count += upcoming.length;
       }
     }
-    remaining.querySelector('[data-remaining-count]').textContent = `· ${count} kelas`;
+    remaining.querySelector('[data-remaining-count]').textContent = `${count} kelas`;
     remaining.hidden = false;
     if (!remaining.open || count === shownRemainingCount) return;
     remaining.querySelector('[data-remaining-list]').replaceChildren(...groups.map(([day, upcoming]) => {
@@ -246,7 +249,7 @@ function initializeStudyAgenda(agenda, schedule, signal) {
       days.push([day, finished]);
       count += finished.length;
     }
-    pastClasses.querySelector('[data-past-count]').textContent = `· ${count} kelas`;
+    pastClasses.querySelector('[data-past-count]').textContent = `${count} kelas`;
     pastClasses.hidden = false;
     if (!pastClasses.open || count === shownPastCount) return;
 
