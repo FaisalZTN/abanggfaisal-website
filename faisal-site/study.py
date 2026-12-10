@@ -180,43 +180,56 @@ def build_study(root, output, write, head, escape, render_article, preview=False
     catalogue = json.loads((root / 'content/study-osce.json').read_text(encoding='utf-8'))
     materials = records('study-osce-materials')
     render_osce_materials(catalogue, materials, write, escape, render_article, preview)
+    write(KSI_ATLAS_PATH, 'Atlas efloresensi', 'Skema lesi kulit untuk latihan OSCE Blok KSI.',
+          render_ksi_atlas(escape), 'study')
     write(BASE + 'belajar-osce/', 'Belajar OSCE', 'Pilih semester dan blok untuk membuka Modul Skill Lab.',
           render_osce(catalogue, escape), 'study')
 
     write(BASE + 'skdi/', 'Database SKDI',
           'Daftar penyakit dan topik klinis berdasarkan kompetensi dokter.', """
     <div class="study-block skdi-tracker" data-skdi-tracker>
-      <div class="study-heading"><p class="eyebrow">RUANG BELAJAR · REFERENSI KLINIS</p>
-        <h1>Database SKDI</h1>
-        <p>Pelajari penyakit dan topik klinis berdasarkan tingkat kompetensi.</p>
-        <a class="text-link" href="/ruang-belajar/">@@arrow-left@@ Kembali ke Ruang Belajar</a>
-      </div>
-      <div class="skdi-edition">
-        <label>Edisi SKDI<select data-skdi-edition>
-          <option value="2012" selected>SKDI 2012</option>
-          <option value="2024">SKDI 2024</option>
-        </select></label>
+      <div class="skdi-heading">
+        <div class="study-heading">
+          <a class="link-action" href="/ruang-belajar/">@@arrow-left@@ Kembali ke Ruang Belajar</a>
+          <h1>Database SKDI</h1>
+          <p>Cari penyakit dan pantau progres belajar.</p>
+        </div>
+        <label class="skdi-edition">Edisi SKDI<select data-skdi-edition>
+            <option value="2012" selected>SKDI 2012</option>
+            <option value="2024">SKDI 2024</option>
+          </select></label>
       </div>
       <div class="skdi-summary">
-        <div><small>Total entri</small><strong data-skdi-total>—</strong></div>
-        <div><small>Sudah dikuasai</small><strong data-skdi-done>—</strong></div>
-        <div><small>Progres belajar</small><strong data-skdi-percent>—</strong></div>
+        <div><strong data-skdi-total>—</strong><small>Total entri</small></div>
+        <div><strong data-skdi-done>—</strong><small>Dikuasai</small></div>
+        <div><strong data-skdi-percent>—</strong><small>Progres belajar</small></div>
         <progress data-skdi-progress max="100" value="0" aria-label="Progres penguasaan seluruh entri"></progress>
       </div>
       <div class="skdi-filters">
         <label>Cari penyakit<input data-skdi-query type="search" placeholder="Contoh: otitis, anemia, gastritis"></label>
-        <label>Kompetensi<select data-skdi-level><option value="">Semua kompetensi</option>
-          <option value="4A" data-skdi-edition-only="2012">4A · Mandiri dan tuntas</option>
-          <option value="4" data-skdi-edition-only="2024" hidden disabled>4 · Mandiri dan tuntas</option><option value="3B">3B · Gawat darurat</option>
-          <option value="3A">3A · Bukan gawat darurat</option><option value="2">2 · Diagnosis dan rujuk</option>
-          <option value="1">1 · Mengenali</option><option value="3" data-skdi-edition-only="2024" hidden disabled>3 · Tanpa A/B di sumber</option></select></label>
-        <label>Sistem organ<select data-skdi-system><option value="">Semua sistem</option></select></label>
-        <label>Status belajar<select data-skdi-status><option value="">Semua status</option>
-          <option value="new">Belum dipelajari</option><option value="learning">Sedang dipelajari</option>
-          <option value="done">Sudah dikuasai</option></select></label>
+        <button class="skdi-filter-toggle" type="button" data-skdi-filter-toggle aria-controls="skdi-extra-filters" aria-expanded="false">Filter</button>
+        <div class="skdi-extra-filters" id="skdi-extra-filters">
+          <label>Sistem organ<select data-skdi-system><option value="">Semua sistem</option></select></label>
+          <label>Status belajar<select data-skdi-status><option value="">Semua status</option>
+            <option value="new">Belum dipelajari</option><option value="learning">Sedang dipelajari</option>
+            <option value="done">Sudah dikuasai</option></select></label>
+        </div>
+        <a class="link-action skdi-guide-link" href="#skdi-competency-title">Panduan kompetensi <span aria-hidden="true">↓</span></a>
+        <div class="skdi-levels" role="group" aria-label="Filter kompetensi">
+          <button type="button" data-skdi-level="" aria-pressed="true">Semua</button>
+          <button type="button" data-skdi-level="4A" data-level="4A" data-skdi-edition-only="2012" aria-pressed="false">4A</button>
+          <button type="button" data-skdi-level="4" data-level="4" data-skdi-edition-only="2024" aria-pressed="false" hidden>4</button>
+          <button type="button" data-skdi-level="3B" data-level="3B" aria-pressed="false">3B</button>
+          <button type="button" data-skdi-level="3A" data-level="3A" aria-pressed="false">3A</button>
+          <button type="button" data-skdi-level="2" data-level="2" aria-pressed="false">2</button>
+          <button type="button" data-skdi-level="1" data-level="1" aria-pressed="false">1</button>
+          <button type="button" data-skdi-level="3" data-level="3" data-skdi-edition-only="2024" aria-pressed="false" hidden>3</button>
+        </div>
       </div>
-      <h2 class="skdi-results-heading" data-skdi-results-heading tabindex="-1">Hasil pencarian</h2>
-      <p class="meta" data-skdi-count role="status" aria-atomic="true">Memuat database…</p>
+      <div class="skdi-results-header">
+        <h2 class="skdi-results-heading" data-skdi-results-heading tabindex="-1">Hasil pencarian</h2>
+        <p class="meta" data-skdi-count role="status" aria-atomic="true">Memuat database…</p>
+      </div>
       <p data-skdi-storage role="status" hidden></p>
       <div data-skdi-list class="skdi-list"></div>
       <div class="skdi-pager" data-skdi-pager hidden>
@@ -273,6 +286,7 @@ def block_path(block_id):
 
 
 OSCE_PATH = BASE + 'belajar-osce/'
+KSI_ATLAS_PATH = OSCE_PATH + 'ksi-1/atlas-efloresensi/'
 STUDY_SUPPORT = '''
 <section id="dukungan" class="study-support editorial-inner" data-study-support aria-labelledby="study-support-title">
   <div>
@@ -311,6 +325,75 @@ def osce_pdf(block, topic):
     return f'{block["pdf_url"]}#page={topic["pdf_page"]}' if block.get('pdf_url') else ''
 
 
+def render_ksi_atlas(e):
+    groups = (
+        ('primer', 'Efloresensi primer', (
+            ('makula', 'Makula', 'Perubahan warna setempat. Permukaan tetap datar.'),
+            ('papul', 'Papul', 'Tonjolan padat, diameter < 0,5 cm.'),
+            ('plak', 'Plak', 'Lesi terangkat berpuncak datar, diameter > 0,5 cm.'),
+            ('vesikel', 'Vesikel', 'Lepuh berisi cairan serum, diameter < 0,5 cm.'),
+            ('bula', 'Bula', 'Lepuh berisi cairan, diameter > 0,5 cm.'),
+            ('pustul', 'Pustul', 'Tonjolan berbatas dengan isi nanah.'),
+            ('nodul', 'Nodul', 'Tonjolan padat, diameter > 0,5 cm.'),
+            ('urtika', 'Urtika', 'Tonjolan sementara akibat edema di dermis superfisial.'),
+            ('kista', 'Kista', 'Rongga berdinding dengan isi cair atau semipadat.'),
+            ('purpura', 'Purpura', 'Bercak merah keunguan yang tidak memucat saat ditekan.'),
+        )),
+        ('pembanding', 'Pembanding', (
+            ('patch', 'Patch', 'Area perubahan warna yang lebih luas dan tetap datar.'),
+            ('angioedema', 'Angioedema', 'Pembengkakan pada lapisan lebih dalam. Bandingkan dengan urtika.'),
+        )),
+        ('sekunder', 'Efloresensi sekunder', (
+            ('skuama', 'Skuama', 'Serpihan lapisan tanduk yang terlepas dari permukaan.'),
+            ('krusta', 'Krusta', 'Serum, darah, atau nanah yang mengering di permukaan.'),
+            ('likenifikasi', 'Likenifikasi', 'Kulit menebal dengan garis kulit makin jelas.'),
+            ('fisura', 'Fisura', 'Celah linier yang dapat masuk ke dermis.'),
+            ('erosi', 'Erosi', 'Kehilangan lapisan epidermis secara superfisial.'),
+            ('ekskoriasi', 'Ekskoriasi', 'Jejak garukan, sering linier. Dapat mencapai dermis papiler dan disertai bintik perdarahan.'),
+            ('ulkus', 'Ulkus', 'Kehilangan jaringan yang mencapai dermis atau lebih dalam.'),
+            ('skar', 'Skar', 'Jaringan parut. Bisa datar, cekung, atau menonjol.'),
+        )),
+    )
+    sections = []
+    for key, heading, entries in groups:
+        cards = ''.join(
+            f'<li><svg viewBox="0 0 136 78" width="136" height="78" aria-hidden="true" focusable="false">'
+            f'<use href="/modul/ksi-efloresensi.svg#{slug}" width="136" height="78"/></svg>'
+            f'<h3>{e(name)}</h3><p>{e(description)}</p></li>'
+            for slug, name, description in entries
+        )
+        source = ('<p class="ksi-atlas-source">Menurut <a href="/dokumen/modul-skill-lab-4-ksi-2026.pdf#page=18">'
+                  'Modul Skill Lab 4 Blok KSI, hlm. 13–16</a>.</p>') if key == 'primer' else ''
+        sections.append(f'<section class="ksi-atlas-group" id="atlas-{key}" aria-labelledby="atlas-heading-{key}">'
+                        f'<h2 id="atlas-heading-{key}">{heading}</h2>{source}'
+                        f'<ul class="ksi-atlas-grid" role="list">{cards}</ul></section>')
+    return f'''
+    <div class="public-editorial editorial-forest ksi-atlas"><div class="editorial-inner">
+      <a class="link-action" href="/modul/osce-ksi.html#topicContent">@@arrow-left@@ Anamnesis kulit dan interpretasi UKK</a>
+      <p class="eyebrow">Semester 5 · Modul Skill Lab 4 · Blok KSI</p>
+      <h1>Atlas efloresensi</h1>
+      <p>Gunakan skema kulit untuk membandingkan elevasi, isi, dan kedalaman lesi. Gambar tidak berskala.</p>
+      {''.join(sections)}
+      <aside class="ksi-atlas-note" aria-labelledby="atlas-kedalaman">
+        <h2 id="atlas-kedalaman">Erosi, ekskoriasi, dan ulkus</h2>
+        <p>Erosi terbatas pada epidermis. Ekskoriasi dikenali dari jejak garukan dan kedalamannya dapat bervariasi.
+        Ulkus mencapai dermis atau lebih dalam.</p>
+      </aside>
+      <section class="ksi-atlas-group" aria-labelledby="atlas-osce">
+        <h2 id="atlas-osce">Cara mendeskripsikan lesi saat OSCE</h2>
+        <dl class="ksi-atlas-tips">
+          <dt>Anamnesis</dt><dd>Tanyakan gatal atau nyeri, kapan lesi mulai muncul, lokasi pertama, arah penyebaran, dan perubahan lesi.</dd>
+          <dt>Pemeriksaan</dt><dd>Deskripsikan lokasi dan distribusi, jenis, jumlah, ukuran, warna, bentuk atau susunan, batas, dan permukaan.</dd>
+          <dt>Palpasi</dt><dd>Jika diperiksa, sebutkan konsistensi lesi, misalnya lunak atau padat.</dd>
+        </dl>
+        <blockquote class="ksi-atlas-note"><strong>Contoh ucapan</strong>
+          <p>“Pada lengan bawah kanan tampak tiga papul kemerahan, bulat, berbatas tegas, berdiameter sekitar 3 mm,
+          tersusun berkelompok, tanpa skuama yang tampak.”</p>
+        </blockquote>
+      </section>
+    </div></div>'''
+
+
 def render_osce_materials(catalogue, materials, write, e, render_article, preview):
     known = set()
     for entry in catalogue:
@@ -335,6 +418,10 @@ def render_osce_materials(catalogue, materials, write, e, render_article, previe
                 if status == 'published' and not sections:
                     raise ValueError(f'Isi materi OSCE belum diisi: {key}')
                 content = ''.join(sections) or '<p>Materi topik ini belum tersedia.</p>'
+                if key == 'ksi-1':
+                    content = (f'<p><a class="link-action" href="{KSI_ATLAS_PATH}">Buka atlas efloresensi @@arrow-right@@</a></p>'
+                               '<p><a href="/modul/osce-ksi.html#topicContent">Buka ringkasan dan galeri modul KSI</a></p>'
+                               + ''.join(sections))
                 title = e(topic['title'])
                 page = topic['page']
                 if type(page) is not int or page < 1:

@@ -348,12 +348,18 @@ async function initializeSkdiTracker(signal) {
   const root = document.querySelector('[data-skdi-tracker]');
   if (!root) return;
   const get = name => root.querySelector('[data-skdi-' + name + ']');
-  const query = get('query'), level = get('level'), system = get('system'), status = get('status');
+  const query = get('query'), system = get('system'), status = get('status');
   const list = get('list'), count = get('count'), pager = get('pager');
   const edition = get('edition');
+  const levels = [...root.querySelectorAll('[data-skdi-level]')];
+  const filterToggle = get('filter-toggle');
   const states = {new:'Belum dipelajari',learning:'Sedang dipelajari',done:'Sudah dikuasai'};
   const datasets = new Map(), savedProgress = new Map();
-  let progress, storageKey, search = [], page = 1, data, loadVersion = 0;
+  let progress, storageKey, search = [], page = 1, data, loadVersion = 0, level = '';
+  function setLevel(value) {
+    level = value;
+    for (const button of levels) button.setAttribute('aria-pressed', String(button.dataset.skdiLevel === level));
+  }
   function storageWarning() {
     get('storage').hidden = false;
     get('storage').textContent = 'Penyimpanan browser tidak tersedia; progres hanya berlaku pada sesi ini.';
@@ -375,11 +381,10 @@ async function initializeSkdiTracker(signal) {
     count.textContent = 'Memuat SKDI ' + year + '…';
     for (const name of ['total', 'done', 'percent']) get(name).textContent = '—';
     get('progress').value = 0;
-    level.value = '';
+    setLevel('');
     system.replaceChildren(new Option('Semua sistem', ''));
     for (const element of root.querySelectorAll('[data-skdi-edition-only]')) {
       element.hidden = element.dataset.skdiEditionOnly !== year;
-      if (element instanceof HTMLOptionElement) element.disabled = element.hidden;
     }
     const topLevel = get('top-level');
     topLevel.textContent = year === '2012' ? '4A' : '4';
@@ -430,7 +435,7 @@ async function initializeSkdiTracker(signal) {
   function render() {
     if (!data) return;
     const terms = normalize(query.value).split(/\s+/).filter(Boolean);
-    const matches = search.filter(row => (!level.value || row.level === level.value) &&
+    const matches = search.filter(row => (!level || row.level === level) &&
       (!system.value || row.system === system.value) && (!status.value || stateOf(row) === status.value) &&
       terms.every(term => row.search.includes(term)));
     const pages = Math.max(1, Math.ceil(matches.length/pageSize));
@@ -445,6 +450,7 @@ async function initializeSkdiTracker(signal) {
       const info = make('div',undefined,'skdi-row-info');
       info.append(make('strong',row.name),make('small',row.system+' · Hlm. '+row.page+' · No. '+row.number));
       const badge = make('span',row.level,'skdi-level'); badge.setAttribute('aria-label','Kompetensi '+row.level);
+      badge.dataset.level = row.level;
       const select = make('select'); select.setAttribute('aria-label','Status belajar '+row.name);
       for (const [key,label] of Object.entries(states)) {
         const option = make('option',label); option.value = key; select.append(option);
@@ -466,7 +472,15 @@ async function initializeSkdiTracker(signal) {
     get('next').disabled = page >= pages;
     updateSummary();
   }
-  for (const el of [query,level,system,status]) el.addEventListener(el===query?'input':'change',()=>{page=1;render();},{signal});
+  for (const el of [query,system,status]) el.addEventListener(el===query?'input':'change',()=>{page=1;render();},{signal});
+  for (const button of levels) button.addEventListener('click', () => {
+    setLevel(button.dataset.skdiLevel);
+    page = 1;
+    render();
+  }, {signal});
+  filterToggle.addEventListener('click', () => {
+    filterToggle.setAttribute('aria-expanded', String(filterToggle.getAttribute('aria-expanded') === 'false'));
+  }, {signal});
   const resultsHeading = get('results-heading');
   function changePage(delta) {
     page += delta;

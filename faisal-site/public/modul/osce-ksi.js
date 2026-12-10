@@ -604,6 +604,9 @@ const IMAGES = {"makula": "data:image/webp;base64,UklGRnQPAABXRUJQVlA4IGgPAACwVQ
       const activeCl = getActiveChecklist(state.topic);
 
       let html = "";
+      if (state.topic === 'kulit') {
+        html += `<p><a class="osce-back" href="/ruang-belajar/belajar-osce/ksi-1/atlas-efloresensi/">Buka atlas efloresensi <span aria-hidden="true">→</span></a></p>`;
+      }
 
       // 1. Concepts
       html += `<section class="section-block">
