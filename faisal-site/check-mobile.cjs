@@ -182,11 +182,10 @@ async function checkExamPriorities(page, width) {
   const panel = page.locator('.study-exam-panel');
   const heading = panel.locator(':scope > summary');
   assert.equal(await page.locator('#study-exam-heading').textContent(), 'Prioritas Ujian CBT KSI');
-  assert.equal(await heading.innerText(), 'Tampilkan daftar prioritas');
+  assert.match(await heading.innerText(), /Prioritas Ujian CBT KSI/);
   assert.equal(await panel.evaluate(element => element.open), false);
   await heading.press('Enter');
   assert.equal(await panel.evaluate(element => element.open), true);
-  assert.equal(await heading.innerText(), 'Sembunyikan daftar prioritas');
   await heading.press('Enter');
   assert.equal(await panel.evaluate(element => element.open), false);
   await page.getByRole('link', { name: 'Prioritas Ujian', exact: true }).click();
@@ -284,7 +283,8 @@ async function checkDashboardOverview(page, width) {
 
   await page.clock.setFixedTime(new Date('2026-11-19T15:00:00Z'));
   await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
-  assert.equal(await today.getByRole('heading', { level: 2 }).textContent(), 'Hari yang Akan Datang');
+  assert.equal(await today.getByRole('heading', { level: 2 }).textContent(), 'Jadwal terdekat');
+  assert.ok(await today.locator('[data-next-status]').isHidden());
   assert.match(await today.textContent(), /Jadwal terdekat.*Glaukoma.*20 November 2026.*07:00–08:00 WITA/s);
   assert.ok(await today.getByRole('link', { name: 'Buka materi' }).isHidden());
   await page.clock.setFixedTime(new Date('2026-12-20T00:00:00Z'));
@@ -687,7 +687,7 @@ async function checkAuditRepairs(browser) {
     await checkWidth(page, 'Portofolio About', 400);
     await page.getByRole('link', { name: 'Buka materi belajar', exact: true }).click();
     await page.waitForURL('**/ruang-belajar/');
-    await page.getByRole('heading', { name: /Modul Skill Lab 4/ }).waitFor();
+    await page.getByRole('heading', { name: 'Skill Lab 4', exact: true }).waitFor();
     await page.goto(base + '/about/');
     await page.getByRole('link', { name: 'Jelajahi karya digital', exact: true }).click();
     await page.waitForURL('**/shop/');
@@ -1114,6 +1114,7 @@ async function checkStudyDesign(browser, width) {
   try {
     await page.goto(base + '/ruang-belajar/');
     await page.evaluate(() => document.fonts.ready);
+    await page.locator('[data-agenda-clock]').waitFor();
     const picker = page.locator('.study-block-picker');
     const trigger = picker.locator('summary');
     const panel = picker.locator('.study-picker-panel');
@@ -1136,7 +1137,7 @@ async function checkStudyDesign(browser, width) {
       assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), 'Metodologi Penelitian II');
     } else {
       const button = await trigger.boundingBox();
-      assert.ok(Math.abs(bounds.x - button.x) < 1);
+      assert.ok(Math.abs(bounds.x + bounds.width - button.x - button.width) < 1);
       assert.ok(bounds.x + bounds.width <= width);
       assert.ok(bounds.y >= button.y + button.height);
     }
@@ -1191,6 +1192,24 @@ async function checkStudyDesign(browser, width) {
     assert.deepEqual(await page.evaluate(() => window.nativeStudyShare),
       { title: 'Ruang Belajar', url: base + '/ruang-belajar/' });
     await checkWidth(page, 'Dukungan Ruang Belajar', width);
+
+    const materials = page.getByRole('region', { name: 'Materi blok', exact: true });
+    const [prioritiesBox, catalogueBox] = await Promise.all(
+      ['.study-exam-panel > summary', '#study-catalogue > summary'].map(selector => materials.locator(selector).boundingBox()));
+    assert.ok(mobile ? catalogueBox.y >= prioritiesBox.y + prioritiesBox.height : Math.abs(catalogueBox.y - prioritiesBox.y) < 1);
+    const chapters = materials.locator('.study-module-chapters');
+    await chapters.locator('summary').press('Enter');
+    assert.ok(await chapters.locator('ol a').first().isVisible());
+    const pdf = materials.getByRole('link', { name: /Pratinjau PDF/ });
+    const download = materials.getByRole('link', { name: 'Unduh PDF' });
+    assert.equal(await pdf.getAttribute('target'), '_blank');
+    assert.equal(await pdf.getAttribute('href'), await download.getAttribute('href'));
+    const previewResponse = await page.request.get(new URL(await pdf.getAttribute('href'), base).href);
+    assert.ok(previewResponse.ok());
+    assert.match(previewResponse.headers()['content-type'], /application\/pdf/);
+    const [file] = await Promise.all([page.waitForEvent('download'), download.click()]);
+    assert.match(file.suggestedFilename(), /\.pdf$/);
+    assert.equal(await page.locator('#sumber-belajar .study-resource-grid a[href^="https://phasemed.id/"]').count(), 2);
 
     await page.getByRole('region', { name: 'Fitur Ruang Belajar' })
       .getByRole('link', { name: 'Skill Lab', exact: true }).click();
