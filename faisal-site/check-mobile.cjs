@@ -1319,10 +1319,26 @@ async function checkStudyDesign(browser, width) {
     await page.getByRole('button', { name: 'Mulai latihan' }).click();
     const question = await currentQuestion();
     const incorrect = (question.correct + 1) % question.options.length;
-    await options.nth(incorrect).click();
+    const questionHeading = page.locator('#metpen-question');
+    assert.equal(await page.locator('.metpen-keyboard-hint').isVisible(), !mobile);
+    if (mobile) {
+      await questionHeading.press('1');
+      assert.equal(await page.locator('#metpen-options input:checked').count(), 0);
+      await questionHeading.press('Space');
+      assert.equal((await currentQuestion()).id, question.id);
+      await options.nth(incorrect).click();
+    } else {
+      for (let index = 0; index < question.options.length; index++) {
+        await page.keyboard.press(String(index + 1));
+        assert.ok(await options.nth(index).locator('input').isChecked());
+      }
+      await page.keyboard.press(String(incorrect + 1));
+      assert.ok(await options.nth(incorrect).locator('input').isChecked());
+    }
     assert.equal(await page.locator('#metpen-options [data-answer]').count(), 0);
     assert.ok(await feedback.isHidden());
-    await score.click();
+    if (mobile) await score.click();
+    else await score.press('Space');
     assert.equal(await options.nth(incorrect).getAttribute('data-answer'), 'wrong');
     assert.equal(await options.nth(question.correct).getAttribute('data-answer'), 'correct');
     const background = locator => locator.evaluate(element => getComputedStyle(element).backgroundColor);
@@ -1332,8 +1348,14 @@ async function checkStudyDesign(browser, width) {
     assert.equal(await feedback.locator('.metpen-correct-key').textContent(), '✓ Jawaban benar ' + 'ABCDE'[question.correct] + ' · ' + question.options[question.correct]);
     assert.ok(await feedback.getByText(question.explanation, { exact: true }).isVisible());
     await checkWidth(page, 'Pembahasan jawaban salah', width);
-    await page.getByRole('button', { name: 'Soal berikutnya' }).click();
+    if (mobile) await page.getByRole('button', { name: 'Soal berikutnya' }).click();
+    else {
+      await page.keyboard.press(String(question.correct + 1));
+      assert.ok(await options.nth(incorrect).locator('input').isChecked());
+      await page.keyboard.press('Space');
+    }
     const next = await currentQuestion();
+    assert.notEqual(next.id, question.id);
     await options.nth(next.correct).click();
     await score.click();
     assert.ok(await feedback.isVisible());
@@ -1344,7 +1366,17 @@ async function checkStudyDesign(browser, width) {
     await page.getByRole('radio', { name: /Simulasi CBT/ }).check();
     page.once('dialog', dialog => dialog.accept());
     await page.getByRole('button', { name: 'Mulai simulasi' }).click();
-    await options.first().click();
+    if (mobile) await options.first().click();
+    else {
+      await page.keyboard.press('1');
+      assert.ok(await options.first().locator('input').isChecked());
+      await page.keyboard.press('Space');
+      assert.match(await page.locator('#metpen-position').textContent(), /^Soal 2 /);
+      await page.locator('#metpen-numbers button').last().click();
+      const lastPosition = await page.locator('#metpen-position').textContent();
+      await page.keyboard.press('Space');
+      assert.equal(await page.locator('#metpen-position').textContent(), lastPosition);
+    }
     assert.ok(await score.isHidden());
     assert.ok(await feedback.isHidden());
     assert.equal(await page.locator('#metpen-options [data-answer]').count(), 0);

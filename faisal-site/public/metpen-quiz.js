@@ -16,6 +16,7 @@
   let timerInterval;
   const minute = 60_000;
   const wideQuiz = matchMedia('(min-width: 960px)');
+  const desktopShortcuts = matchMedia('(min-width: 960px) and (hover: hover) and (pointer: fine)');
 
   function item(tag, text) {
     const node = document.createElement(tag);
@@ -269,6 +270,28 @@
     focus('question');
   }
 
+  function handleQuizShortcut(event) {
+    if (!desktopShortcuts.matches || el('quiz').hidden || event.defaultPrevented || event.repeat ||
+        event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const target = event.target;
+    const answerRadio = target.matches('input[name="metpen-answer"]');
+    if (target.isContentEditable || (!answerRadio && target.closest('input, select, textarea'))) return;
+
+    if (/^[1-5]$/.test(event.key)) {
+      const option = el('options').querySelectorAll('input')[Number(event.key) - 1];
+      if (!option || option.matches(':disabled')) return;
+      event.preventDefault();
+      option.focus({ preventScroll: true });
+      option.click();
+    } else if (event.key === ' ') {
+      // Leave Space available to activate controls or select an unchecked radio.
+      if (target.closest('button, a, summary') || (answerRadio && !target.checked)) return;
+      event.preventDefault();
+      const next = el('next');
+      if (!next.disabled) next.click();
+    }
+  }
+
   function review(filter) {
     for (const button of el('filter').querySelectorAll('button')) {
       button.setAttribute('aria-pressed', String(button.dataset.reviewFilter === filter));
@@ -430,6 +453,7 @@
     });
     el('prev').addEventListener('click', () => move(state.position - 1));
     el('next').addEventListener('click', () => move(state.position + 1));
+    el('quiz').addEventListener('keydown', handleQuizShortcut);
     el('flag').addEventListener('click', () => {
       if (!updateTimer()) return;
       state.flags[state.position] = !state.flags[state.position];
