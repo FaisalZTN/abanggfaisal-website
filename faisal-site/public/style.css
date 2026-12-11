@@ -2657,6 +2657,11 @@ body > .site-footer {
   letter-spacing: normal;
 }
 .metpen-question-figure { margin: 0 0 1rem; }
+.metpen-keyboard-hint { display: none; }
+@media (min-width: 960px) and (hover: hover) and (pointer: fine) {
+  .metpen-keyboard-hint { display: block; margin: 0 0 .55rem; font-size: .82rem; }
+  .metpen-keyboard-hint kbd { font: 650 .82rem var(--font-ui); color: var(--ink); }
+}
 .metpen-question-figure img { display: block; width: auto; max-width: 100%; height: auto; max-height: 26rem; object-fit: contain; }
 .metpen-question-figure figcaption { line-height: 1.45; }
 .metpen-question-heading { border-bottom: 1px solid var(--line); padding-block-end: .6rem; }
