@@ -604,11 +604,15 @@ ksi_farmakologi_bank = asset('ksi-farmakologi-questions.json')
 ksi_mata_bank = asset('ksi-mata-questions.json')
 ksi_bedah_bank = asset('ksi-bedah-questions.json')
 ksi_parasitologi_bank = asset('ksi-parasitologi-questions.json')
+ksi_parasitologi_teori_bank = asset('ksi-parasitologi-teori-questions.json')
+ksi_kulit_kelamin_bank = asset('ksi-kulit-kelamin-questions.json')
 metpen_script = asset('metpen-quiz.js')
 metpen_page = (P / 'templates/metpen-quiz.html').read_text(encoding='utf-8').format(
     bank_url=metpen_bank, ksi_bank_url=ksi_farmakologi_bank,
     ksi_mata_bank_url=ksi_mata_bank, ksi_bedah_bank_url=ksi_bedah_bank,
-    ksi_parasitologi_bank_url=ksi_parasitologi_bank, script_url=metpen_script,
+    ksi_parasitologi_bank_url=ksi_parasitologi_bank,
+    ksi_parasitologi_teori_bank_url=ksi_parasitologi_teori_bank,
+    ksi_kulit_kelamin_bank_url=ksi_kulit_kelamin_bank, script_url=metpen_script,
 )
 write_quiz('/ruang-belajar/latihan-uas-metodologi-penelitian-ii/',
       'Latihan Soal dan Simulasi CBT', 'Latihan Metodologi Penelitian II dan paket Keluhan Sensoris dan Integumentum.', metpen_page,

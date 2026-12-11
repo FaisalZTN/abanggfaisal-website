@@ -1392,7 +1392,7 @@ async function checkStudyDesign(browser, width) {
     await page.getByText('34 soal', { exact: true }).waitFor();
     assert.equal(await packageOption.textContent(), 'Farmakologi');
     assert.deepEqual(await page.locator('#metpen-package option').allTextContents(),
-      ['Farmakologi', 'Ilmu Penyakit Mata', 'Ilmu Bedah', 'Praktikum Parasitologi']);
+      ['Farmakologi', 'Ilmu Penyakit Mata', 'Ilmu Bedah', 'Praktikum Parasitologi', 'Parasitologi (Teori)', 'Ilmu Kulit dan Kelamin']);
     assert.equal(await page.locator('#metpen-session-time').textContent(), '34 menit');
     assert.ok(await page.locator('#metpen-deck').isHidden());
     bank = await (await page.request.get(new URL(await packageOption.getAttribute('data-bank'), base).href)).json();
@@ -1413,6 +1413,8 @@ async function checkStudyDesign(browser, width) {
       ['ksi-mata', 'Ilmu Penyakit Mata', 42],
       ['ksi-bedah', 'Ilmu Bedah', 48],
       ['ksi-parasitologi', 'Praktikum Parasitologi', 30],
+      ['ksi-parasitologi-teori', 'Parasitologi (Teori)', 30],
+      ['ksi-kulit-kelamin', 'Ilmu Kulit dan Kelamin', 40],
     ]) {
       await page.getByLabel('Paket ujian').selectOption(id);
       await page.getByText(count + ' soal', { exact: true }).waitFor();
@@ -1424,11 +1426,15 @@ async function checkStudyDesign(browser, width) {
         assert.equal(images.size, 30);
         for (const image of images) assert.ok(image?.startsWith('/quiz-images/ksi/parasitologi-'));
       }
-      const practice = id === 'ksi-mata';
+      const practice = id === 'ksi-mata' || id === 'ksi-kulit-kelamin';
       await page.getByRole('radio', { name: practice ? /^Latihan/ : /Simulasi CBT/ }).check();
       await page.getByRole('button', { name: practice ? 'Mulai latihan' : 'Mulai simulasi' }).click();
-      const questionWithImage = await currentQuestion();
       const media = page.locator('#metpen-question-media');
+      if (id === 'ksi-kulit-kelamin') {
+        assert.ok(await media.isHidden());
+        await page.getByRole('button', { name: 'Soal berikutnya' }).click();
+      }
+      const questionWithImage = await currentQuestion();
       await page.waitForFunction(() => document.querySelector('#metpen-question-media img')?.naturalWidth > 0);
       assert.equal(await media.locator('img').getAttribute('src'), questionWithImage.image);
       assert.equal(await media.locator('figcaption').count(), 0);
