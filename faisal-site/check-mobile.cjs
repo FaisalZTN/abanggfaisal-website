@@ -1266,6 +1266,13 @@ async function checkStudyDesign(browser, width) {
         await tabs.first().press('Enter');
       }
       if (id === 'ksi') {
+        const atlasButton = page.getByRole('link', { name: 'Buka atlas efloresensi', exact: true });
+        await tabs.nth(1).press('Enter');
+        assert.ok(await atlasButton.isHidden());
+        await tabs.first().press('Enter');
+        assert.ok(await atlasButton.isVisible());
+        const galleryLink = page.getByRole('link', { name: 'Lihat atlas efloresensi', exact: true });
+        assert.equal(await atlasButton.getAttribute('href'), await galleryLink.getAttribute('href'));
         if (mobile) await page.locator('summary', { hasText: 'Referensi Visual Modul' }).click();
         await page.locator('.visual-grid').waitFor();
         await page.getByRole('link', { name: 'Buka atlas efloresensi' }).press('Enter');

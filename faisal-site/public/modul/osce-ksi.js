@@ -28,7 +28,7 @@ const IMAGES = {"makula": "data:image/webp;base64,UklGRnQPAABXRUJQVlA4IGgPAACwVQ
               { tag: "Fisura & Skar", text: "Fisura: belahan linier epidermis-dermis; Skar: hipertrofi/atrofi/keloid" },
               { tag: "Ukuran", text: "Milier (jarum pentul) · Lentikular (biji jagung) · Numular (koin 3-5 cm) · Plakat (>numular)" },
               { tag: "Susunan", text: "Linier (Koebner) · Sirsinar/Anular · Polisiklik · Korimbiformis · Lesi target · Herpetiform · Serpiginosa" },
-              { tag: "Diaskopi", tag: "Tekan kaca objek: memucat = eritema (vasodilatasi); tetap merah = purpura" }
+              { tag: "Diaskopi", text: "Tekan kaca objek: memucat = eritema (vasodilatasi); tetap merah = purpura" }
             ]
           }
         ],
@@ -602,11 +602,9 @@ const IMAGES = {"makula": "data:image/webp;base64,UklGRnQPAABXRUJQVlA4IGgPAACwVQ
       const t = TOPICS[state.topic];
       const container = document.getElementById("topicContent");
       const activeCl = getActiveChecklist(state.topic);
+      document.getElementById("ksiAtlasCallout").hidden = state.topic !== "kulit";
 
       let html = "";
-      if (state.topic === 'kulit') {
-        html += `<p><a class="osce-back" href="/ruang-belajar/belajar-osce/ksi-1/atlas-efloresensi/">Buka atlas efloresensi <span aria-hidden="true">→</span></a></p>`;
-      }
 
       // 1. Concepts
       html += `<section class="section-block">
@@ -630,6 +628,9 @@ const IMAGES = {"makula": "data:image/webp;base64,UklGRnQPAABXRUJQVlA4IGgPAACwVQ
 
       // 2. Visuals
       if (t.visuals && t.visuals.length) {
+        if (state.topic === 'kulit') {
+          html += `<p><a class="ksi-atlas-button ksi-atlas-gallery-link" href="/ruang-belajar/belajar-osce/ksi-1/atlas-efloresensi/">Lihat atlas efloresensi <span aria-hidden="true">→</span></a></p>`;
+        }
         html += `<section class="section-block">
           <h2 class="section-heading">Referensi Visual Modul <span class="section-tag">Klik untuk Zoom</span></h2>
           <div class="visual-grid">
