@@ -1092,7 +1092,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
       <div class="study-next-body">
         <div class="study-next-lead">
           <h2 id="study-next-heading">Ringkasan Jadwal</h2>
-          <p data-next-status></p>
+          <p data-next-status>Sesi berikutnya tampil otomatis sesuai jam perangkatmu. Tanpa JavaScript, buka jadwal lengkap atau unduh kalender.</p>
           <h3 data-next-title hidden></h3>
           <div data-next-confirmation hidden></div>
         </div>
@@ -1106,6 +1106,8 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         <a class="btn" data-next-material hidden>Buka materi</a>
         <a class="text-link study-next-agenda" href="#jadwal-kuliah">{'Lihat agenda' if editorial else 'Jadwal lengkap'}</a>
         <a class="text-link study-next-agenda" href="#sisa-kelas">Sisa Kelas</a>
+        {f'<a class="text-link study-next-agenda" href="{base}{schedule_path}">Jadwal lengkap</a>' if editorial and scheduled else ''}
+        {f'<a class="text-link study-next-agenda" href="{base}kalender/{block_id}.ics" download>Unduh kalender (.ics)</a>' if calendar_ids else ''}
       </div>
         </div>
       </div>
