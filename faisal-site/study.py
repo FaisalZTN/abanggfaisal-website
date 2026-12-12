@@ -597,6 +597,17 @@ def render_guidelines(guidelines, e, *, compact=False):
             '<h2 id="guideline-heading">Kumpulan Guideline</h2>' + body + '</section>')
 
 
+# Paket CBT per departemen blueprint: (label tombol, id paket di halaman latihan soal).
+EXAM_PRACTICE = {
+    'Ilmu Penyakit Kulit dan Kelamin': (('Latihan Kulit dan Kelamin', 'ksi-kulit-kelamin'),),
+    'Ilmu Penyakit Mata': (('Latihan Mata', 'ksi-mata'),),
+    'Ilmu Bedah': (('Latihan Ilmu Bedah', 'ksi-bedah'),),
+    'Farmakologi': (('Latihan Farmakologi', 'ksi-farmakologi'),),
+    'Parasitologi': (('Latihan Parasitologi (Teori)', 'ksi-parasitologi-teori'),
+                     ('Latihan Praktikum Parasitologi', 'ksi-parasitologi')),
+}
+
+
 def render_exam_priorities(blueprint, lectures, teachers, base, e, *, compact=False):
     departments = sorted(blueprint['departments'], key=lambda item: -item['questions'])
     total = sum(item['questions'] for item in departments)
@@ -620,13 +631,18 @@ def render_exam_priorities(blueprint, lectures, teachers, base, e, *, compact=Fa
         links = ''
         if topics:
             links = ''.join(f'<li>{topic}</li>' for topic in topics)
+        packs = EXAM_PRACTICE.get(item['name'], ())
+        practice = ('<p class="study-exam-practice">' + ' '.join(
+            f'<a class="link-action" href="{base}latihan-soal/?blok=ksi&amp;paket={pack}">{e(label)} @@arrow-right@@</a>'
+            for label, pack in packs) + '</p>' if packs
+            else '<p class="study-exam-practice meta">Paket belum tersedia</p>')
         rows.append(
             '<details class="study-topic">'
             f'<summary><span>{e(item.get("label", item["name"]))}</span>'
             f'<span class="study-exam-weight">{count} soal · {percent}'
             f'<progress aria-label="Bobot soal" value="{count}" max="{total}"></progress></span></summary>'
             f'<div class="study-topic-body"><p><strong>Fokus latihan</strong> {e(item["focus"])}</p>'
-            + (f'<ul>{links}</ul>' if links else '') + '</div></details>'
+            + (f'<ul>{links}</ul>' if links else '') + practice + '</div></details>'
         )
     share = f'{combined / total:.0%}'
     title = 'Prioritas Ujian CBT KSI'

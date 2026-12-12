@@ -483,6 +483,8 @@ body:has(:is(.study-block--ksi, .study-block--neuropsikiatri, .study-block--kms)
 }
 .study-exam .study-topic-body li { margin-block: .25rem; }
 .study-exam-lecturers { font-size: .88em; }
+.study-exam-practice { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-top: .85rem; }
+.study-exam-practice .link-action { min-height: 44px; font-weight: 600; }
 
 .study-tutorial-intro,
 .study-topic[open] {
