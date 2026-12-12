@@ -455,7 +455,10 @@ def render_osce_materials(catalogue, materials, write, e, render_article, previe
 
 
 def render_osce(catalogue, e):
-    def picker_button(label, panel, selected):
+    def picker_button(label, panel, selected, available=True):
+        if not available:
+            return (f'<button type="button" disabled aria-controls="{panel}" aria-pressed="false">'
+                    f'{e(label)} <small>Segera hadir</small></button>')
         return (f'<button type="button" aria-controls="{panel}" '
                 f'aria-pressed="{str(selected).lower()}">{e(label)}</button>')
 
@@ -465,7 +468,8 @@ def render_osce(catalogue, e):
         semester = entry['semester']
         active = semester == 5
         panel = f'osce-semester-{semester}'
-        semesters.append(picker_button(f'Semester {semester}', panel, active))
+        has_content = any(block.get('interactive_url') for block in entry['blocks'])
+        semesters.append(picker_button(f'Semester {semester}', panel, active, has_content))
         hidden = '' if active else ' hidden'
         blocks = []
         for block in entry['blocks']:

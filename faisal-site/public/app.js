@@ -685,7 +685,8 @@ function initializePage(signal) {
     } else {
       const requested = 'osce-semester-' + query.get('semester');
       const panel = legacyBlock?.closest('[data-osce-semester]') ?? document.getElementById(requested);
-      if (panel && osce.contains(panel)) selectSemester(panel.id);
+      const trigger = panel && osce.querySelector(`.osce-semester-buttons [aria-controls="${panel.id}"]`);
+      if (trigger && !trigger.disabled) selectSemester(panel.id);
     }
     for (const button of semesters) {
       button.addEventListener('click', () => selectSemester(button.getAttribute('aria-controls')), { signal });

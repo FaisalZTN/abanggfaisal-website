@@ -1230,12 +1230,10 @@ async function checkStudyDesign(browser, width) {
     assert.equal(await visibleBlocks.getByRole('link').count(), 3);
     assert.equal(await page.locator('[data-study-osce] iframe, [data-osce-block] ol').count(), 0);
     for (const semester of [2, 3, 4, 6, 7]) {
-      await semesterButton(semester).press('Enter');
-      assert.equal(await semesterButton(semester).getAttribute('aria-pressed'), 'true');
-      assert.equal(await visibleBlocks.getByRole('link').count(), 0);
-      assert.equal(await page.locator('[data-osce-semester]:visible').getByText('Modul belum tersedia', { exact: true }).count(),
-        semester === 3 || semester === 4 ? 3 : 1);
-      await checkWidth(page, 'Semester ' + semester, width);
+      assert.ok(await semesterButton(semester).isDisabled());
+      assert.match(await semesterButton(semester).textContent(), /Segera hadir/);
+      assert.equal(await semesterButton(5).getAttribute('aria-pressed'), 'true');
+      assert.equal(await visibleBlocks.getByRole('link').count(), 3);
     }
     await page.goto(pickerUrl + 'ksi-1/');
     await page.getByRole('heading', { name: 'Sumber belajar' }).waitFor();
