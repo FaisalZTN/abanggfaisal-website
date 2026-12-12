@@ -9,6 +9,10 @@
     '2023': 'Hypothalamus 2023 (arsip)', '2022': 'Amygdala 2022 (arsip)', all: 'Semua Bank Soal',
   };
   const packagePreference = 'study-quiz-package';
+  const shortcutPreference = 'study-quiz-shortcuts';
+  const shortcutsEnabled = () => {
+    try { return localStorage.getItem(shortcutPreference) !== 'off'; } catch { return true; }
+  };
   const packages = [...el('package').options];
   let key, version, bank, quota, state;
   let questionsById;
@@ -362,7 +366,8 @@
   }
 
   function handleQuizShortcut(event) {
-    if (!desktopShortcuts.matches || el('quiz').hidden || root.querySelector('dialog[open]') ||
+    if (!desktopShortcuts.matches || !shortcutsEnabled() || el('quiz').hidden || root.querySelector('dialog[open]') ||
+        !event.target.closest('.metpen-question-card') ||
         event.defaultPrevented || event.repeat || event.isComposing ||
         event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const target = event.target;
@@ -821,7 +826,15 @@
       if (Math.abs(dx) < 80 || Math.abs(dx) < 2 * Math.abs(dy)) return;
       el(dx < 0 ? 'next' : 'prev').click();
     }, { passive: true });
-    el('shortcuts').addEventListener('click', () => el('help').showModal());
+    const shortcutToggle = el('shortcuts-enabled');
+    shortcutToggle.checked = shortcutsEnabled();
+    shortcutToggle.addEventListener('change', () => {
+      try { localStorage.setItem(shortcutPreference, shortcutToggle.checked ? 'on' : 'off'); } catch {}
+    });
+    el('shortcuts').addEventListener('click', () => {
+      shortcutToggle.checked = shortcutsEnabled();
+      el('help').showModal();
+    });
     el('help').addEventListener('close', () => {
       if (!el('timeout').open) el('shortcuts').focus();
     });

@@ -2954,3 +2954,6 @@ body:has([data-metpen][data-screen="quiz"]) .site-visitors { display: none; }
 .study-collapsible > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .study-collapsible > summary h2 { margin: .25rem 0; font-size: clamp(1.5rem, 3vw, 2.25rem); }
 .study-collapsible[open] > summary { margin-block-end: 1rem; }
+
+/* Fokus saat sesi berjalan: sembunyikan elemen non-esensial di footer. */
+body:has([data-metpen][data-screen="quiz"]) :is(.site-footer-quote, .site-visitors) { display: none; }
