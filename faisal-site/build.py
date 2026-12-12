@@ -14,14 +14,16 @@ shutil.copytree(P/'public',D)
 optimize(P/'public',D)
 versioned_assets = set()
 
-def asset(name, data=None):
+def asset(name, data=None, *, generated=False):
     if data is None: data=(P/'public'/name).read_bytes()
     path=pathlib.Path(name)
     versioned=path.stem+'.'+hashlib.sha256(data).hexdigest()[:12]+path.suffix
-    (D/versioned).write_bytes(data)
-    (D/path).unlink(missing_ok=True)
-    versioned_assets.add('/'+versioned)
-    return '/'+versioned
+    output = f'generated/{versioned}' if generated else versioned
+    (D / output).write_bytes(data)
+    (D / path).unlink(missing_ok=True)
+    if not generated:
+        versioned_assets.add('/' + output)
+    return '/' + output
 icon_source = (P/'public/gentleface-icons.svg').read_text()
 gentleface_url = asset('gentleface-icons.svg')
 tabler_url = asset('workroom-tabler.svg')
@@ -185,7 +187,7 @@ def write(path,title,desc,body,section='home',item=None):
     if not image:
         _, subtitle, background, accent = section_covers.get(section, section_covers['home'])
         page_id = hashlib.sha256(path.encode()).hexdigest()[:12]
-        image = asset(f'social-page-{page_id}.jpg', social_card(title, subtitle, background, accent))
+        image = asset(f'social-page-{page_id}.jpg', social_card(title, subtitle, background, accent), generated=True)
     extra = f'<meta property="og:image" content="https://abanggfaisal.my.id{e(image)}">'
     if section == 'journal' and 'iso_date' in item:
         extra+='<meta property="article:published_time" content="'+e(item['iso_date'])+'">'

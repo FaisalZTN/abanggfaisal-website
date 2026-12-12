@@ -19,6 +19,8 @@ for preview in [False,True]:
     scenario = P/'dist/ruang-belajar/tutorial/benda-asing-kornea/index.html'
     assert 'href="/modul/pbl-corpus-alienum-kornea.html"' in scenario.read_text(), scenario
     files=list((P/'dist').rglob('*.html'))
+    header_rules = (P / 'dist/_headers').read_text().splitlines()
+    assert sum(line.startswith(('/', 'https://')) for line in header_rules) <= 100
     descriptions = {}
     canonical_urls = set()
     for f in files:
