@@ -1400,7 +1400,7 @@ async function checkStudyDesign(browser, width) {
     await page.getByText('34 soal', { exact: true }).waitFor();
     assert.equal(await packageOption.textContent(), 'Farmakologi');
     assert.deepEqual(await page.locator('#metpen-package option').allTextContents(),
-      ['Farmakologi', 'Ilmu Penyakit Mata', 'Ilmu Bedah', 'Praktikum Parasitologi', 'Parasitologi (Teori)', 'Ilmu Kulit dan Kelamin']);
+      ['Farmakologi', 'Ilmu Penyakit Mata', 'Ilmu Bedah', 'Praktikum Parasitologi', 'Parasitologi (Teori)', 'UB 2021', 'UB 2022', 'UB 2023', 'Ilmu Kulit dan Kelamin']);
     assert.equal(await page.locator('#metpen-session-time').textContent(), '34 menit');
     assert.ok(await page.locator('#metpen-deck').isHidden());
     bank = await (await page.request.get(new URL(await packageOption.getAttribute('data-bank'), base).href)).json();
