@@ -524,7 +524,98 @@ async function initializeSkdiTracker(signal) {
   await loadEdition();
 }
 
+const diagnosticLabels = {
+  'voucher-copy': 'Kode voucher disalin',
+  'product-click': 'Tautan produk dibuka',
+  'quiz-start': 'Sesi latihan dimulai',
+  'quiz-finish': 'Sesi latihan selesai',
+  'quiz-bank-error': 'Bank soal gagal dimuat',
+  'search-empty': 'Pencarian tanpa hasil',
+};
+const diagnosticKey = 'site-diagnostics-v1';
+const diagnosticPreference = 'site-diagnostics-enabled';
+
+function diagnosticCounts() {
+  try {
+    const data = JSON.parse(localStorage.getItem(diagnosticKey));
+    return Object.fromEntries(Object.keys(diagnosticLabels).map(name => {
+      const count = data?.[name];
+      return [name, Number.isSafeInteger(count) && count >= 0 ? count : 0];
+    }));
+  } catch {
+    return {};
+  }
+}
+
+function recordDiagnostic(name) {
+  if (!Object.hasOwn(diagnosticLabels, name) || navigator.globalPrivacyControl === true) return;
+  try {
+    if (localStorage.getItem(diagnosticPreference) !== 'yes') return;
+    const counts = diagnosticCounts();
+    counts[name] = Math.min(Number.MAX_SAFE_INTEGER, (counts[name] || 0) + 1);
+    localStorage.setItem(diagnosticKey, JSON.stringify(counts));
+  } catch {}
+}
+
+document.addEventListener('study-quiz-diagnostic', event => recordDiagnostic(event.detail));
+document.addEventListener('click', event => {
+  if (event.target.closest('[data-product-click]')) recordDiagnostic('product-click');
+});
+
+function initializeDiagnostics(panel, signal) {
+  const enabled = panel.querySelector('[data-diagnostics-enabled]');
+  const countsList = panel.querySelector('[data-diagnostics-counts]');
+  const status = panel.querySelector('[data-diagnostics-status]');
+  if (navigator.globalPrivacyControl === true) {
+    enabled.disabled = true;
+    status.textContent = 'Diagnostik dinonaktifkan oleh preferensi privasi browser.';
+  } else {
+    try { enabled.checked = localStorage.getItem(diagnosticPreference) === 'yes'; } catch {}
+  }
+  function renderCounts() {
+    const counts = diagnosticCounts();
+    countsList.replaceChildren(...Object.entries(diagnosticLabels).map(([name, label]) => {
+      const row = document.createElement('div');
+      const term = document.createElement('dt');
+      term.textContent = label;
+      const count = document.createElement('dd');
+      count.textContent = counts[name] || 0;
+      row.append(term, count);
+      return row;
+    }));
+  }
+  enabled.addEventListener('change', () => {
+    try {
+      if (enabled.checked) localStorage.setItem(diagnosticPreference, 'yes');
+      else localStorage.removeItem(diagnosticPreference);
+      status.textContent = enabled.checked ? 'Diagnostik aktif di perangkat ini.' : 'Diagnostik dijeda.';
+    } catch {
+      enabled.checked = false;
+      status.textContent = 'Penyimpanan browser tidak tersedia.';
+    }
+  }, { signal });
+  panel.querySelector('[data-diagnostics-clear]').addEventListener('click', () => {
+    try {
+      localStorage.removeItem(diagnosticKey);
+      renderCounts();
+      status.textContent = 'Hitungan dihapus.';
+    } catch {
+      status.textContent = 'Hitungan belum bisa dihapus.';
+    }
+  }, { signal });
+  renderCounts();
+  panel.hidden = false;
+}
+
 function initializePage(signal) {
+  let diagnosticSearchTimer;
+  function trackSearchOutcome(isEmpty) {
+    clearTimeout(diagnosticSearchTimer);
+    if (isEmpty) diagnosticSearchTimer = setTimeout(() => recordDiagnostic('search-empty'), 600);
+  }
+  signal.addEventListener('abort', () => clearTimeout(diagnosticSearchTimer), { once: true });
+  const diagnostics = document.querySelector('[data-site-diagnostics]');
+  if (diagnostics) initializeDiagnostics(diagnostics, signal);
   const support = document.querySelector('[data-study-support]');
   if (support) {
     const dialog = support.querySelector('dialog');
@@ -657,6 +748,7 @@ function initializePage(signal) {
       if (navigator.clipboard?.writeText) {
         try {
           await navigator.clipboard.writeText(code.textContent);
+          recordDiagnostic('voucher-copy');
           if (!signal.aborted) status.textContent = 'Kode disalin.';
           return;
         } catch {
@@ -719,6 +811,20 @@ function initializePage(signal) {
     feedbackToggle.setAttribute('aria-expanded', String(open));
     feedbackToggle.textContent = open ? 'Tutup form' : 'Tulis masukan';
   }, { signal });
+  if (feedback && location.hash === '#beri-masukan') {
+    try {
+      const report = sessionStorage.getItem('study-quiz-report');
+      if (report && !feedback.elements.message.value) {
+        feedback.elements.category.value = 'Materi belajar';
+        feedback.elements.message.value = report.slice(0, 1200);
+        if (feedback.hidden) feedbackToggle.click();
+        const length = feedback.querySelector('#feedback-length');
+        length.textContent = feedback.elements.message.value.length + ' / 1200 karakter';
+        feedback.elements.name.focus({ preventScroll: true });
+        sessionStorage.removeItem('study-quiz-report');
+      }
+    } catch {}
+  }
   const commentsEndpoint = '/api/study-comments';
   const comments = document.querySelector('[data-study-comments]');
   const commentList = comments?.querySelector('[data-comment-list]');
@@ -896,6 +1002,7 @@ function initializePage(signal) {
         card.hidden = !matches || ++count > limit;
       }
       document.querySelector('#empty').hidden = count > 0;
+      trackSearchOutcome(Boolean(query) && !count);
       document.querySelector('#count').textContent = count > limit
         ? limit + ' dari ' + count + ' hasil' : count + (journalCategories ? ' tulisan' : ' hasil');
       if (hasMaterial) {
@@ -1093,6 +1200,7 @@ function initializePage(signal) {
         count += matches.length;
       }
       results.hidden = count === 0;
+      trackSearchOutcome(Boolean(terms.length) && !count);
       status.textContent = count ? `${count} hasil`
         : unifiedSearch.value.trim() ? 'Tidak ada hasil. Coba nama atau kata kunci lain.' : '';
     }
@@ -1311,10 +1419,11 @@ if (siteVisitors) {
   const endpoint = '/api/site-visitors';
   const counters = [...siteVisitors.querySelectorAll('[data-visit-count]')];
   const number = new Intl.NumberFormat('id-ID');
-  let busy = false;
+  let request;
   let lastRefresh = 0;
+  const quiz = document.querySelector('[data-metpen]');
 
-  async function registerVisit() {
+  async function registerVisit(signal) {
     if (navigator.globalPrivacyControl === true) return;
     try {
       const day = String(Math.floor((Date.now() + 8 * 3_600_000) / 86_400_000));
@@ -1322,7 +1431,7 @@ if (siteVisitors) {
       const visitor = localStorage.getItem('site-visitor') || crypto.randomUUID();
       localStorage.setItem('site-visitor', visitor);
       const result = await fetch(endpoint, {
-        method: 'POST', headers: { 'X-Site-Visitor': visitor }, signal: AbortSignal.timeout(8000),
+        method: 'POST', headers: { 'X-Site-Visitor': visitor }, signal,
       });
       if (result.ok) localStorage.setItem('site-visitor-day', day);
     } catch {
@@ -1331,25 +1440,33 @@ if (siteVisitors) {
   }
 
   async function refresh() {
-    if (document.hidden || busy) return;
-    busy = true;
+    if (document.hidden || request || quiz?.dataset.screen === 'quiz') return;
+    request = new AbortController();
+    const requestSignal = () => AbortSignal.any([request.signal, AbortSignal.timeout(8000)]);
     try {
-      await registerVisit();
-      const response = await fetch(endpoint, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+      await registerVisit(requestSignal());
+      if (request.signal.aborted) return;
+      const response = await fetch(endpoint, { cache: 'no-store', signal: requestSignal() });
       if (!response.ok) throw new Error('Visitor statistics unavailable');
       const counts = await response.json();
       if (!counters.every(el => Number.isSafeInteger(counts[el.dataset.visitCount]) && counts[el.dataset.visitCount] >= 0)) {
         throw new Error('Invalid visitor counts');
       }
       for (const el of counters) el.textContent = number.format(counts[el.dataset.visitCount]);
-      siteVisitors.hidden = false;
+      siteVisitors.hidden = Boolean(request.signal.aborted);
     } catch {
       siteVisitors.hidden = true;
     } finally {
-      busy = false;
+      request = undefined;
       lastRefresh = Date.now();
     }
   }
+  quiz?.addEventListener('quiz-screen-change', () => {
+    if (quiz.dataset.screen === 'quiz') {
+      request?.abort();
+      siteVisitors.hidden = true;
+    } else void refresh();
+  });
   void refresh();
   setInterval(refresh, 60_000);
   document.addEventListener('visibilitychange', () => {

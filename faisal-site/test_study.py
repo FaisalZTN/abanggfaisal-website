@@ -88,7 +88,7 @@ class StudyBlockTests(unittest.TestCase):
 
             pages = {}
 
-            def write(path, title, description, body, section):
+            def write(path, title, description, body, section, item=None):
                 pages[path] = body
 
             output = root / 'dist'

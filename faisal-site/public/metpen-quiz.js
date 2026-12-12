@@ -6,7 +6,7 @@
   const letters = 'ABCDE';
   const packageLabels = {
     blueprint: 'Simulasi Blueprint', new: 'Materi Baru 2026',
-    '2023': 'Hypothalamus 2023', '2022': 'Amygdala 2022', all: 'Semua Bank Soal',
+    '2023': 'Hypothalamus 2023 (arsip)', '2022': 'Amygdala 2022 (arsip)', all: 'Semua Bank Soal',
   };
   const packagePreference = 'study-quiz-package';
   const packages = [...el('package').options];
@@ -16,7 +16,11 @@
   let timerInterval;
   const minute = 60_000;
   const wideQuiz = matchMedia('(min-width: 960px)');
-  const desktopShortcuts = matchMedia('(min-width: 960px) and (hover: hover) and (pointer: fine)');
+  const desktopShortcuts = matchMedia('(hover: hover) and (pointer: fine)');
+
+  function recordDiagnostic(detail) {
+    document.dispatchEvent(new CustomEvent('study-quiz-diagnostic', { detail }));
+  }
 
   function item(tag, text) {
     const node = document.createElement(tag);
@@ -78,6 +82,11 @@
     if (storageFailed) el('save').textContent = 'Penyimpanan browser nonaktif. Progres tersedia selama halaman ini terbuka.';
   }
 
+  function discardSession() {
+    state = null;
+    save();
+  }
+
   function restore() {
     let saved;
     try {
@@ -96,15 +105,20 @@
       || ![attempt.flags, attempt.checked].every(rows => Array.isArray(rows)
         && rows.length === attempt.ids.length && rows.every(value => typeof value === 'boolean'))
       || typeof attempt.finished !== 'boolean') return null;
-    if (!attempt.finished && !Number.isFinite(attempt.deadline)) {
-      attempt.deadline = Date.now() + attempt.ids.length * minute;
+    if (attempt.mode !== 'practice' || attempt.endTimestamp !== null) {
+      attempt.endTimestamp = Number.isFinite(attempt.endTimestamp) ? attempt.endTimestamp
+        : Number.isFinite(attempt.deadline) ? attempt.deadline : Date.now() + attempt.ids.length * minute;
     }
+    attempt.startedAt ??= (attempt.endTimestamp ?? Date.now()) - attempt.ids.length * minute;
     return attempt;
   }
 
   function screen(name) {
+    const changed = root.dataset.screen !== name;
     root.dataset.screen = name;
+    if (changed) root.dispatchEvent(new Event('quiz-screen-change'));
     for (const view of ['setup', 'quiz', 'result']) el(view).hidden = view !== name;
+    el('history').hidden = name === 'quiz';
   }
 
   function focus(name) {
@@ -112,39 +126,79 @@
     el(name).scrollIntoView({ block: 'nearest' });
   }
 
+  function ask(opener, title, description, action, accept, cancel = 'Batal') {
+    const dialog = el('confirm');
+    if (dialog.open) return;
+    el('confirm-title').textContent = title;
+    el('confirm-description').textContent = description;
+    el('confirm-cancel').textContent = cancel;
+    el('confirm-cancel').hidden = !cancel;
+    el('confirm-accept').textContent = accept;
+    dialog.returnValue = '';
+    dialog.addEventListener('close', () => {
+      if (dialog.returnValue === 'accept') action();
+      else if (!el('timeout').open) opener?.focus();
+    }, { once: true });
+    dialog.showModal();
+    (cancel ? el('confirm-cancel') : el('confirm-accept')).focus();
+  }
+
+  function countSummary() {
+    return `${answered()} terjawab, ${state.ids.length - answered()} kosong, ${state.flags.filter(Boolean).length} ragu`;
+  }
+
   function finish(expired = false) {
     if (state.finished) return;
     clearInterval(timerInterval);
     state.finished = true;
     state.expired = expired;
+    state.finishedAt = expired ? state.endTimestamp : Date.now();
     save();
-    renderResults();
+    recordHistory();
+    recordDiagnostic('quiz-finish');
+    if (!expired) return renderResults();
+    for (const dialog of root.querySelectorAll('dialog[open]')) dialog.close('timeout');
+    el('timeout-detail').textContent = countSummary();
+    el('timeout').showModal();
   }
+
+  function formatTime(seconds) {
+    return [Math.floor(seconds / 60), seconds % 60].map(value => String(value).padStart(2, '0')).join(':');
+  }
+
+  let previousSeconds;
 
   function updateTimer() {
     if (!state || state.finished) return false;
-    const remaining = Math.max(0, Math.ceil((state.deadline - Date.now()) / 1000));
+    el('clock').hidden = state.endTimestamp === null;
+    if (el('clock').hidden) return true;
+    const remaining = Math.max(0, Math.ceil((state.endTimestamp - Date.now()) / 1000));
     if (!remaining) {
       finish(true);
       return false;
     }
-    const mm = String(Math.floor(remaining / 60)).padStart(2, '0');
-    const ss = String(remaining % 60).padStart(2, '0');
-    const timer = el('timer');
-    timer.textContent = mm + ':' + ss;
-    timer.closest('.metpen-clock').classList.toggle('is-low', remaining <= 60);
+    el('timer').textContent = formatTime(remaining);
+    el('clock').classList.toggle('is-low', remaining <= 300);
+    el('clock-warning').hidden = remaining > 300;
+    const crossed = [60, 300, 600].find(threshold =>
+      remaining <= threshold && (previousSeconds === undefined ? remaining === threshold : previousSeconds > threshold));
+    if (crossed) el('time-notice').textContent = 'Sisa waktu ' + (remaining === crossed
+      ? crossed / 60 + ' menit.' : 'kurang dari ' + crossed / 60 + ' menit.');
+    previousSeconds = remaining;
     return true;
   }
 
   function startTimer() {
     clearInterval(timerInterval);
-    if (updateTimer()) timerInterval = setInterval(updateTimer, 250);
+    if (updateTimer() && state.endTimestamp !== null) timerInterval = setInterval(updateTimer, 250);
   }
 
-  function start(rows, deck, mode) {
+  function start(rows, deck, mode, untimed = mode === 'practice' && el('untimed').checked) {
+    const startedAt = Date.now();
+    recordDiagnostic('quiz-start');
     state = {
-      ids: rows.map(q => q.id), deck, mode, position: 0, finished: false,
-      deadline: Date.now() + rows.length * minute,
+      ids: rows.map(q => q.id), deck, mode, position: 0, finished: false, startedAt,
+      endTimestamp: untimed ? null : startedAt + rows.length * minute,
       answers: rows.map(() => null), flags: rows.map(() => false), checked: rows.map(() => false),
     };
     el('jump').open = wideQuiz.matches;
@@ -152,24 +206,38 @@
     resume();
   }
 
+  function updateSavedDetail() {
+    if (!state) return;
+    const seconds = Math.max(0, Math.ceil((state.endTimestamp - Date.now()) / 1000));
+    let time = 'Waktu habis';
+    if (state.finished) time = 'Selesai';
+    else if (state.endTimestamp === null) time = 'Tanpa batas waktu';
+    else if (seconds) time = formatTime(seconds) + ' tersisa';
+    const label = el('package').selectedOptions[0].dataset.label;
+    el('saved-detail').textContent = `${label} · Soal ${state.position + 1}/${state.ids.length} · ${time}`;
+  }
+
   function showSetup({ focusDeck = true } = {}) {
     clearInterval(timerInterval);
-    if (state) {
-      el('deck').value = state.deck;
-      el('setup').querySelector('form').elements.mode.value = state.mode;
-    }
-    el('resume').hidden = !state;
+    if (state) el('deck').value = state.deck;
+    el('saved-session').hidden = !state;
+    updateSavedDetail();
+    if (state && !state.finished && state.endTimestamp !== null) timerInterval = setInterval(updateSavedDetail, 1000);
     el('resume').textContent = state?.finished ? 'Lihat hasil sebelumnya' : 'Lanjutkan sesi';
     screen('setup');
     updateSetupSummary();
-    if (focusDeck) (el('deck').hidden ? el('package') : el('deck')).focus();
+    if (focusDeck) focus(el('deck').hidden ? 'package' : 'deck');
   }
 
   function updateSetupSummary() {
-    const count = Number(el('deck').selectedOptions[0].dataset.count);
+    const size = Number(el('deck').selectedOptions[0].dataset.count);
+    for (const option of el('limit').options) option.disabled = Number(option.value) > size;
+    if (el('limit').selectedOptions[0].disabled) el('limit').value = 'all';
+    const count = el('limit').value === 'all' ? size : Number(el('limit').value);
     const exam = el('setup').querySelector('form').elements.mode.value === 'exam';
     el('session-count').textContent = count + ' soal';
-    el('session-time').textContent = count + ' menit';
+    el('untimed-setting').hidden = exam;
+    el('session-time').textContent = !exam && el('untimed').checked ? 'Tanpa batas waktu' : count + ' menit';
     el('session-review').textContent = exam ? 'Setelah sesi' : 'Saat latihan';
     el('start').textContent = exam ? 'Mulai simulasi' : 'Mulai latihan';
   }
@@ -183,21 +251,34 @@
     const ragu = state.flags.filter(Boolean).length;
     const count = answered();
     el('count').textContent = `${count} dari ${total} terjawab${ragu ? ' · ' + ragu + ' ragu' : ''}`;
+    el('list-open').textContent = `Daftar soal (${count}/${total})`;
+    el('practice-legend').hidden = state.mode !== 'practice';
     el('meter').max = total;
     el('meter').value = count;
     el('current-mode').textContent = state.mode === 'practice' ? 'Latihan' : 'Simulasi CBT';
     el('numbers').replaceChildren(...state.ids.map((_, index) => {
       const hasAnswer = state.answers[index] !== null;
       const flag = state.flags[index];
-      const b = item('button', (index + 1) + (hasAnswer ? ' ✓' : '') + (flag ? ' ?' : ''));
+      const graded = state.mode === 'practice' && state.checked[index];
+      const correct = graded && state.answers[index] === questionsById.get(state.ids[index]).correct;
+      const b = item('button', index + 1);
+      const symbol = item('span', (hasAnswer ? '✓' : '○') + (graded ? (correct ? ' ✓' : ' ✗') : '') + (flag ? ' ⚑' : ''));
+      symbol.setAttribute('aria-hidden', 'true');
+      b.append(symbol);
       b.type = 'button';
       b.dataset.index = index;
       b.classList.toggle('is-answered', hasAnswer);
       b.classList.toggle('is-flagged', flag);
-      b.setAttribute('aria-label', 'Soal ' + (index + 1) + (hasAnswer ? ', terjawab' : ', kosong') + (flag ? ', ragu' : ''));
+      b.setAttribute('aria-label', 'Soal ' + (index + 1) + (hasAnswer ? ', terjawab' : ', kosong') + (flag ? ', ragu' : '') + (graded ? (correct ? ', benar' : ', salah') : ''));
       if (index === state.position) b.setAttribute('aria-current', 'step');
       return b;
     }));
+  }
+
+  function renderFlag() {
+    const flagged = state.flags[state.position];
+    el('flag').setAttribute('aria-pressed', String(flagged));
+    el('flag').textContent = flagged ? 'Ragu ⚑' : 'Tandai ragu';
   }
 
   function renderQuestion() {
@@ -217,9 +298,8 @@
     const media = el('question-media');
     media.hidden = !q.image;
     media.replaceChildren(...(q.image ? [questionFigure(q, checked)] : []));
-    el('flag').setAttribute('aria-pressed', String(state.flags[index]));
-    el('flag').textContent = state.flags[index] ? 'Ragu ✓' : 'Tandai ragu';
-    el('options').disabled = checked;
+    renderFlag();
+    el('options').closest('fieldset').disabled = checked;
     el('options').replaceChildren(...q.options.map((opt, optionIndex) => {
       const label = item('label', '');
       const radio = item('input', '');
@@ -256,14 +336,16 @@
       explanation.append(item('strong', 'Jawaban benar'),
         item('p', 'Kunci ' + letters[q.correct] + ' · ' + q.options[q.correct]), item('p', q.explanation));
     }
+    if (checked) explanation.append(reportButton(q));
     el('prev').disabled = index === 0;
     el('next').disabled = index + 1 === state.ids.length;
     renderProgress();
   }
 
   function move(index) {
-    if (!updateTimer()) return;
+    if (index < 0 || index >= state.ids.length || !updateTimer()) return;
     state.position = index;
+    if (el('drawer').open) el('drawer').close('jump');
     if (!wideQuiz.matches) el('jump').open = false;
     save();
     renderQuestion();
@@ -271,24 +353,29 @@
   }
 
   function handleQuizShortcut(event) {
-    if (!desktopShortcuts.matches || el('quiz').hidden || event.defaultPrevented || event.repeat ||
-        event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!desktopShortcuts.matches || el('quiz').hidden || root.querySelector('dialog[open]') ||
+        event.defaultPrevented || event.repeat || event.isComposing ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const target = event.target;
     const answerRadio = target.matches('input[name="metpen-answer"]');
     if (target.isContentEditable || (!answerRadio && target.closest('input, select, textarea'))) return;
 
-    if (/^[1-5]$/.test(event.key)) {
-      const option = el('options').querySelectorAll('input')[Number(event.key) - 1];
+    const key = event.key.toUpperCase();
+    const index = /^[1-5]$/.test(key) ? Number(key) - 1 : letters.indexOf(key);
+    if (index >= 0 && key.length === 1) {
+      const option = el('options').querySelectorAll('input')[index];
       if (!option || option.matches(':disabled')) return;
       event.preventDefault();
       option.focus({ preventScroll: true });
       option.click();
-    } else if (event.key === ' ') {
-      // Leave Space available to activate controls or select an unchecked radio.
-      if (target.closest('button, a, summary') || (answerRadio && !target.checked)) return;
+    } else {
+      // Preserve native arrow navigation within the radio group.
+      if (answerRadio && (key === 'ARROWLEFT' || key === 'ARROWRIGHT')) return;
+      if (key === 'ENTER' && (target.closest('button, a, summary') || state.mode !== 'practice')) return;
+      const action = { ARROWLEFT: 'prev', ARROWRIGHT: 'next', R: 'flag', ENTER: 'check' }[key];
+      if (!action || el(action).disabled) return;
       event.preventDefault();
-      const next = el('next');
-      if (!next.disabled) next.click();
+      el(action).click();
     }
   }
 
@@ -301,16 +388,17 @@
       const q = questionsById.get(id);
       const answer = state.answers[index];
       const correct = answer === q.correct;
-      if (wrongOnly && correct) return [];
+      if ((wrongOnly && correct) || (filter === 'flag' && !state.flags[index])) return [];
       const detail = item('details', '');
       const summary = item('summary', `Soal ${index + 1} · ${q.topic} · ${correct ? 'Benar' : answer === null ? 'Kosong' : 'Salah'}`);
       detail.append(summary, item('p', q.question));
       if (q.image) detail.append(questionFigure(q, true));
       detail.append(item('p', answer === null ? 'Belum dijawab' : 'Jawabanmu ' + letters[answer] + ' · ' + q.options[answer]),
         item('p', 'Kunci ' + letters[q.correct] + ' · ' + q.options[q.correct]), item('p', q.explanation));
+      detail.append(reportButton(q));
       return [detail];
     });
-    el('review').replaceChildren(...(breakdown.length ? breakdown : [item('p', 'Semua jawaban benar.')]));
+    el('review').replaceChildren(...(breakdown.length ? breakdown : [item('p', filter === 'flag' ? 'Tidak ada soal yang ditandai ragu.' : 'Semua jawaban benar.')]));
   }
 
   function wrongQuestions() {
@@ -318,7 +406,7 @@
       .map(id => questionsById.get(id));
   }
 
-  function renderResults() {
+  function computeResults() {
     const total = state.ids.length;
     const topics = new Map();
     let correct = 0;
@@ -332,61 +420,225 @@
       }
       topics.set(topic, result);
     });
+    const breakdown = [...topics].map(([topic, result]) => ({
+      topic, ...result, percent: result.right / result.total * 100,
+    })).sort((a, b) => a.percent - b.percent);
+    return { correct, total, breakdown, flagged: state.flags.filter(Boolean).length };
+  }
+
+  const historyKey = 'study-quiz-history';
+  let reportQuestion;
+  let reportOpener;
+
+  function reportButton(question) {
+    const button = item('button', 'Laporkan soal ini');
+    button.type = 'button';
+    button.className = 'metpen-text-action';
+    button.addEventListener('click', () => {
+      reportQuestion = question;
+      reportOpener = button;
+      el('report-form').reset();
+      el('report-error').textContent = '';
+      el('report-question').textContent = question.question;
+      el('report').showModal();
+    });
+    return button;
+  }
+
+  function readHistory() {
+    try {
+      const entries = JSON.parse(localStorage.getItem(historyKey));
+      return Array.isArray(entries) ? entries.filter(entry => typeof entry?.packageLabel === 'string' &&
+        Number.isFinite(entry.date) && Number.isFinite(entry.score)).slice(0, 10) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function renderHistory() {
+    const entries = readHistory();
+    el('history-empty').hidden = Boolean(entries.length);
+    el('history-clear').hidden = !entries.length;
+    const dateFormat = new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Makassar' });
+    el('history-list').replaceChildren(...entries.map(entry => {
+      const row = item('li', '');
+      const bar = item('meter', '');
+      bar.max = 100;
+      bar.value = entry.score;
+      bar.setAttribute('aria-hidden', 'true');
+      row.append(item('strong', entry.packageLabel),
+        item('p', `${dateFormat.format(entry.date)} WITA · ${entry.mode} · ${entry.score}%`), bar,
+        item('p', 'Topik dengan skor terendah · ' + entry.weakest));
+      return row;
+    }));
+  }
+
+  function recordHistory() {
+    const { correct, total, breakdown } = computeResults();
+    const entry = {
+      date: state.finishedAt, packageLabel: el('package').selectedOptions[0].dataset.label,
+      mode: state.mode === 'practice' ? 'Latihan' : 'Simulasi CBT',
+      score: Math.round(correct / total * 100), weakest: breakdown[0].topic,
+    };
+    try {
+      localStorage.setItem(historyKey, JSON.stringify([entry, ...readHistory()].slice(0, 10)));
+    } catch {
+      el('history-status').textContent = 'Riwayat belum bisa disimpan di perangkat ini.';
+    }
+    renderHistory();
+  }
+
+  async function copyText(text, status, success) {
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = success;
+    } catch {
+      status.textContent = 'Salin teks berikut secara manual. ' + text;
+    }
+  }
+
+  function renderResults() {
+    const { correct, total, breakdown, flagged } = computeResults();
+    const blank = total - answered();
+    const elapsed = Math.max(0, Math.round(((state.finishedAt ?? Date.now()) - state.startedAt) / 1000));
     screen('result');
     el('expired').hidden = !state.expired;
-    el('score').textContent = 'Nilai ' + Math.round(correct / total * 100) + ' / 100';
-    el('summary').textContent = `${correct} benar · ${answered() - correct} salah · ${total - answered()} kosong`;
-    el('topics').replaceChildren(...[...topics].map(([topic, x]) => item('li', `${topic} · ${x.right}/${x.total} benar`)));
+    el('score').textContent = `${correct}/${total} · ${Math.round(correct / total * 100)}%`;
+    el('summary').textContent = `${correct} benar · ${answered() - correct} salah · ${blank} kosong · ${flagged} ragu` +
+      (state.finishedAt ? ' · Waktu ' + formatTime(elapsed) : '');
+    el('topics').replaceChildren(...breakdown.map(({ topic, right, total, percent }) => {
+      const li = item('li', '');
+      const label = item('span', `${topic} · ${right}/${total} benar · ${Math.round(percent)}%`);
+      const bar = item('meter', '');
+      bar.max = 100;
+      bar.value = percent;
+      bar.setAttribute('aria-hidden', 'true');
+      li.append(label, bar);
+      if (percent < 60) li.append(item('small', 'Perlu diulang'));
+      return li;
+    }));
     el('retry').hidden = correct === total;
+    el('retry').textContent = `Ulangi ${total - correct} soal salah dan kosong`;
+    for (const [filter, label] of Object.entries({
+      wrong: `Salah & kosong (${total - correct})`, flag: `Ragu (${flagged})`, all: `Semua (${total})`,
+    })) el('filter').querySelector(`[data-review-filter="${filter}"]`).textContent = label;
+    el('result-copy-status').textContent = '';
     review(correct === total ? 'all' : 'wrong');
     focus('score');
   }
 
   function resume() {
     if (state.finished) renderResults();
-    else if (updateTimer()) {
+    else {
+      previousSeconds = undefined;
+      el('time-notice').textContent = '';
       renderQuestion();
-      focus('question');
-      startTimer();
+      if (updateTimer()) {
+        focus('question');
+        startTimer();
+      }
     }
   }
 
   function showPackages(preferred) {
     const selector = el('package');
     const available = packages.filter(option => option.dataset.block === el('block').value);
-    selector.replaceChildren(...available);
-    if (available.some(option => option.value === preferred)) selector.value = preferred;
+    const groups = [
+      ['Ujian resmi', available.filter(option => option.hasAttribute('data-blueprint'))],
+      ['Arsip UB per tahun', available.filter(option => option.value.startsWith('ksi-ub-')).reverse()],
+      ['Semua bank soal', available.filter(option => !option.hasAttribute('data-blueprint') && !option.value.startsWith('ksi-ub-'))],
+    ];
+    selector.replaceChildren(...groups.flatMap(([label, options]) => {
+      if (!options.length) return [];
+      const group = document.createElement('optgroup');
+      group.label = label;
+      group.append(...options);
+      return [group];
+    }));
+    selector.value = available.some(option => option.value === preferred) ? preferred : available[0].value;
   }
 
-  async function loadPackage(focusTarget) {
-    const selector = el('package');
-    const selected = selector.selectedOptions[0];
-    const restoreFocus = focusTarget instanceof HTMLElement && document.activeElement === focusTarget;
-    key = selected.value;
-    version = selected.dataset.bank;
-    const load = el('load');
-    el('setup').hidden = true;
-    load.hidden = false;
-    load.textContent = 'Memuat bank soal…';
+  let bankRequest;
+
+  async function readBank(url, signal) {
+    const cacheKey = 'study-quiz-bank:' + url;
     try {
-      const response = await fetch(version);
-      if (!response.ok) throw new Error('Bank soal gagal dimuat');
-      ({ questions: bank, quota } = await response.json());
+      const cached = JSON.parse(localStorage.getItem(cacheKey));
+      if (Array.isArray(cached?.questions) && cached.questions.length) return cached;
+    } catch {}
+    const response = await fetch(url, { signal });
+    if (!response.ok) throw new Error('Bank soal gagal dimuat');
+    const data = await response.json();
+    if (!Array.isArray(data.questions) || !data.questions.length) throw new Error('Bank soal kosong');
+    try {
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const previous = localStorage.key(i);
+        if (previous?.startsWith('study-quiz-bank:') &&
+            previous.replace(/\.[a-f0-9]{12}\.json$/, '.json') === cacheKey.replace(/\.[a-f0-9]{12}\.json$/, '.json')) {
+          localStorage.removeItem(previous);
+        }
+      }
+      localStorage.setItem(cacheKey, JSON.stringify(data));
+    } catch {}
+    return data;
+  }
+
+  const setupForm = el('setup').querySelector('form');
+
+  function syncPackageUrl() {
+    const selected = el('package').selectedOptions[0];
+    const { label, block } = selected.dataset;
+    const mode = setupForm.elements.mode.value;
+    const url = new URL(location.href);
+    url.searchParams.set('blok', block);
+    url.searchParams.set('paket', selected.value);
+    url.searchParams.set('mode', mode);
+    history.replaceState(history.state, '', url);
+    el('crumb').textContent = label;
+    el('page-title').textContent = label;
+    document.title = label + ' · Latihan Soal — abanggfaisal.';
+    document.querySelector('meta[name="description"]').content = 'Latihan soal dan simulasi CBT untuk paket ' + label + '.';
+    el('share-status').textContent = '';
+  }
+
+  async function loadPackage() {
+    bankRequest?.abort();
+    clearInterval(timerInterval);
+    const request = new AbortController();
+    bankRequest = request;
+    const selected = el('package').selectedOptions[0];
+    syncPackageUrl();
+    const url = selected.dataset.bank;
+    const load = el('load');
+    state = null;
+    el('setup').setAttribute('aria-busy', 'true');
+    el('info').hidden = true;
+    el('start').setAttribute('aria-disabled', 'true');
+    el('deck').disabled = true;
+    el('saved-session').hidden = true;
+    el('load-error').hidden = true;
+    load.hidden = false;
+    for (const name of ['session-count', 'session-time', 'session-review']) el(name).textContent = '';
+    const deadline = setTimeout(() => request.abort(), 10_000);
+    try {
+      const data = await readBank(url, request.signal);
+      if (request !== bankRequest) return;
+      key = selected.value;
+      version = url;
+      bank = data.questions;
+      quota = data.quota ?? {};
       questionsById = new Map(bank.map(q => [q.id, q]));
     } catch {
-      const retry = item('button', 'Coba lagi');
-      retry.type = 'button';
-      retry.addEventListener('click', () => void loadPackage());
-      load.replaceChildren(document.createTextNode('Bank soal belum termuat. '), retry);
-      el('setup').hidden = false;
-      el('start').disabled = true;
-      el('resume').hidden = true;
-      el('deck').replaceChildren();
-      el('deck').hidden = el('deck-label').hidden = true;
-      el('info').hidden = true;
-      for (const name of ['session-count', 'session-time', 'session-review']) el(name).textContent = '—';
-      if (restoreFocus) focusTarget.focus();
+      if (request !== bankRequest) return;
+      el('load-error').hidden = false;
+      recordDiagnostic('quiz-bank-error');
       return;
+    } finally {
+      clearTimeout(deadline);
+      if (request === bankRequest) {
+        load.hidden = true;
+        el('setup').setAttribute('aria-busy', 'false');
+      }
     }
 
     const blueprint = selected.hasAttribute('data-blueprint');
@@ -395,6 +647,10 @@
     el('deck').hidden = decks.length < 2;
     el('deck-label').hidden = el('deck').hidden;
     el('info').hidden = !blueprint;
+    if (blueprint) {
+      const blueprintCount = Object.values(quota).reduce((sum, count) => sum + count, 0);
+      el('info-overview').textContent = `${blueprintCount} soal dari bank ${bank.length} soal unik, termasuk ${bank.filter(q => q.isNew).length} soal materi baru.`;
+    }
     for (const deck of decks) {
       const label = packageLabels[deck];
       const count = packageQuestions(deck).length;
@@ -404,48 +660,133 @@
       el('deck').append(option);
     }
     el('quota').replaceChildren(...Object.entries(quota).map(([topic, count]) => {
-      const row = item('li', '');
-      row.append(item('span', topic), item('strong', count + ' soal'));
+      const row = item('tr', '');
+      const heading = item('th', topic);
+      heading.scope = 'row';
+      row.append(heading, item('td', count));
       return row;
     }));
     state = restore();
     if (state) save();
     try { localStorage.setItem(packagePreference, key); } catch {}
     load.hidden = true;
-    el('start').disabled = false;
+    el('start').setAttribute('aria-disabled', 'false');
+    el('deck').disabled = false;
     showSetup({ focusDeck: false });
-    if (restoreFocus) focusTarget.focus();
   }
 
   function init() {
-    const setupForm = el('setup').querySelector('form');
+    renderHistory();
+    el('history-clear').addEventListener('click', () => {
+      ask(el('history-clear'), 'Hapus riwayat?', 'Riwayat belajar akan dihapus dari perangkat ini.', () => {
+        try {
+          localStorage.removeItem(historyKey);
+          renderHistory();
+          el('history-status').textContent = 'Riwayat dihapus.';
+        } catch {
+          el('history-status').textContent = 'Riwayat belum bisa dihapus.';
+        }
+        el('history-title').tabIndex = -1;
+        el('history-title').focus();
+      }, 'Hapus riwayat');
+    });
+    el('report-cancel').addEventListener('click', () => el('report').close());
+    el('report').addEventListener('close', () => {
+      if (!el('timeout').open) reportOpener?.focus();
+    });
+    el('report-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const { label } = el('package').selectedOptions[0].dataset;
+      const note = el('report-note').value.trim();
+      const message = `Paket: ${label} (${key})\nID soal: ${reportQuestion.id}\nAlasan: ${el('report-reason').value}` +
+        (note ? '\nCatatan: ' + note : '');
+      try {
+        sessionStorage.setItem('study-quiz-report', message);
+      } catch {
+        el('report-error').textContent = 'Tidak bisa menyiapkan formulir. Coba aktifkan penyimpanan browser.';
+        return;
+      }
+      location.assign('/ruang-belajar/#beri-masukan');
+    });
+    const params = new URLSearchParams(location.search);
     let preferred;
     try { preferred = localStorage.getItem(packagePreference); } catch {}
+    const preset = packages.find(option => option.value === params.get('paket') &&
+      (!params.has('blok') || option.dataset.block === params.get('blok')));
     const savedPackage = packages.find(option => option.value === preferred);
-    if (savedPackage) el('block').value = savedPackage.dataset.block;
-    showPackages(preferred);
+    const requestedBlock = [...el('block').options].find(option => option.value === params.get('blok'))?.value;
+    el('block').value = preset?.dataset.block ?? requestedBlock ?? savedPackage?.dataset.block ?? el('block').value;
+    showPackages(preset?.value ?? (requestedBlock ? undefined : preferred));
+    if (['practice', 'exam'].includes(params.get('mode'))) setupForm.elements.mode.value = params.get('mode');
+    el('share').addEventListener('click', () => void copyText(location.href, el('share-status'), 'Tautan disalin.'));
     setupForm.addEventListener('change', event => {
       if (event.target === el('block')) {
         showPackages();
-        void loadPackage(event.target);
-      } else if (event.target === el('package')) void loadPackage(event.target);
-      else if (!el('start').disabled) updateSetupSummary();
+        void loadPackage();
+      } else if (event.target === el('package')) void loadPackage();
+      else {
+        if (event.target.name === 'mode') syncPackageUrl();
+        if (el('start').getAttribute('aria-disabled') === 'false') updateSetupSummary();
+      }
     });
     setupForm.addEventListener('submit', event => {
       event.preventDefault();
-      if (el('start').disabled) return;
-      if (state && (state.finished || answered() || state.flags.some(Boolean))
-        && !confirm('Mulai sesi baru? Progres sesi sebelumnya akan diganti.')) return;
+      if ((el('start').getAttribute('aria-disabled') === 'true')) return;
       const deck = el('deck').value;
-      start(packageQuestions(deck), deck, setupForm.elements.mode.value);
+      const begin = () => {
+        const pool = packageQuestions(deck);
+        const rows = el('shuffle').checked ? shuffle(pool) : pool;
+        start(rows.slice(0, Number(el('limit').value) || rows.length), deck, setupForm.elements.mode.value);
+      };
+      if (state && !state.finished) {
+        ask(el('start'), 'Mulai sesi baru?', 'Progres sesi sebelumnya akan diganti.', begin, 'Mulai sesi baru');
+      } else begin();
     });
+    el('info').addEventListener('click', event => {
+      const link = event.target.closest('[data-quiz-deck]');
+      if (!link) return;
+      event.preventDefault();
+      el('deck').value = link.dataset.quizDeck;
+      updateSetupSummary();
+      focus('deck');
+    });
+    el('load-retry').addEventListener('click', async () => {
+      await loadPackage();
+      (el('load-error').hidden ? el('start') : el('load-retry')).focus();
+    });
+    el('timeout').addEventListener('close', renderResults);
     el('resume').addEventListener('click', resume);
-    el('setup-open').addEventListener('click', showSetup);
+    el('delete').addEventListener('click', () => {
+      ask(el('delete'), 'Hapus sesi?', 'Progres sesi ini akan hilang dari perangkat.', () => {
+        discardSession();
+        showSetup();
+      }, 'Hapus sesi');
+    });
+    el('setup-open').addEventListener('click', () => {
+      ask(el('setup-open'), 'Ganti paket/mode?', 'Sesi akan hilang. Lanjutkan?', () => {
+        discardSession();
+        showSetup();
+      }, 'Ganti paket/mode');
+    });
     el('new').addEventListener('click', showSetup);
-    el('retry').addEventListener('click', () => start(wrongQuestions(), state.deck, state.mode));
+    el('retry').addEventListener('click', () => start(wrongQuestions(), state.deck, state.mode, state.endTimestamp === null));
+    el('copy-result').addEventListener('click', () => {
+      const summary = [el('package').selectedOptions[0].dataset.label, el('score').textContent, el('summary').textContent,
+        ...[...el('topics').querySelectorAll('li > span')].map(topic => topic.textContent)].join('\n');
+      void copyText(summary, el('result-copy-status'), 'Ringkasan hasil disalin.');
+    });
     el('filter').addEventListener('click', event => {
       const button = event.target.closest('button[data-review-filter]');
       if (button) review(button.dataset.reviewFilter);
+    });
+    el('list-open').addEventListener('click', () => {
+      el('drawer').returnValue = '';
+      el('drawer-content').append(...el('jump').querySelectorAll('p, .metpen-numbers'));
+      el('drawer').showModal();
+    });
+    el('drawer').addEventListener('close', () => {
+      el('jump').append(...el('drawer-content').children);
+      if (el('drawer').returnValue !== 'jump' && !el('quiz').hidden) el('list-open').focus();
     });
     el('numbers').addEventListener('click', event => {
       const button = event.target.closest('button[data-index]');
@@ -454,11 +795,35 @@
     el('prev').addEventListener('click', () => move(state.position - 1));
     el('next').addEventListener('click', () => move(state.position + 1));
     el('quiz').addEventListener('keydown', handleQuizShortcut);
+    const card = el('quiz').querySelector('.metpen-question-card');
+    let swipeStart;
+    card.addEventListener('touchstart', event => {
+      swipeStart = null;
+      if (event.touches.length !== 1 || event.target.closest('button, a, label, input, details')) return;
+      const { clientX, clientY } = event.touches[0];
+      swipeStart = { clientX, clientY };
+    }, { passive: true });
+    card.addEventListener('touchcancel', () => { swipeStart = null; }, { passive: true });
+    card.addEventListener('touchend', event => {
+      const start = swipeStart;
+      swipeStart = null;
+      if (!start || event.touches.length) return;
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - start.clientX;
+      const dy = touch.clientY - start.clientY;
+      if (Math.abs(dx) < 80 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+      el(dx < 0 ? 'next' : 'prev').click();
+    }, { passive: true });
+    el('shortcuts').addEventListener('click', () => el('help').showModal());
+    el('help').addEventListener('close', () => {
+      if (!el('timeout').open) el('shortcuts').focus();
+    });
     el('flag').addEventListener('click', () => {
       if (!updateTimer()) return;
       state.flags[state.position] = !state.flags[state.position];
       save();
-      renderQuestion();
+      renderFlag();
+      renderProgress();
     });
     el('options').addEventListener('change', event => {
       if (!event.target.matches('input[name="metpen-answer"]') || !updateTimer()) return;
@@ -476,15 +841,37 @@
       focus('explanation');
     });
     el('finish').addEventListener('click', () => {
-      const blanks = state.ids.length - answered();
-      if (blanks && !confirm(`${blanks} soal masih kosong. Selesaikan sesi dan lihat hasil?`)) return;
-      if (updateTimer()) finish();
+      if (updateTimer()) ask(el('finish'), 'Selesaikan sesi?', countSummary(), () => {
+        if (updateTimer()) finish();
+      }, 'Selesaikan', 'Kembali periksa');
     });
     el('jump').open = wideQuiz.matches;
     wideQuiz.addEventListener('change', event => { el('jump').open = event.matches; });
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && !el('quiz').hidden) updateTimer();
     });
+    root.addEventListener('keydown', event => {
+      const dialog = event.target.closest('dialog[open]');
+      if (!dialog || event.key !== 'Tab') return;
+      const controls = [...dialog.querySelectorAll('button, a[href], input, select, textarea')]
+        .filter(control => !control.disabled && control.getClientRects().length);
+      const edge = event.shiftKey ? controls[0] : controls.at(-1);
+      if (event.target === edge) {
+        event.preventDefault();
+        (event.shiftKey ? controls.at(-1) : controls[0]).focus();
+      }
+    });
+    const header = document.querySelector('body > header');
+    if (header && 'ResizeObserver' in window) {
+      const toolbar = root.querySelector('.metpen-question-heading');
+      const observer = new ResizeObserver(() => {
+        const style = document.documentElement.style;
+        style.setProperty('--metpen-header-height', header.offsetHeight + 'px');
+        style.setProperty('--metpen-toolbar-height', toolbar.offsetHeight + 'px');
+      });
+      observer.observe(header);
+      observer.observe(toolbar);
+    }
     void loadPackage();
   }
 

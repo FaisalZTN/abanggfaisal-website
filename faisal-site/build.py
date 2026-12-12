@@ -4,6 +4,7 @@ from build_deps import ensure
 ensure()
 from study import build_study
 from social import social_card
+from foundation import structured_data, trust_links, write_trust_pages
 from images import optimize, tag, ASSETS
 from editorial import normalize, media, render_article, available, label, https_url
 P=pathlib.Path(__file__).parent
@@ -13,14 +14,16 @@ shutil.copytree(P/'public',D)
 optimize(P/'public',D)
 versioned_assets = set()
 
-def asset(name, data=None):
+def asset(name, data=None, *, generated=False):
     if data is None: data=(P/'public'/name).read_bytes()
     path=pathlib.Path(name)
     versioned=path.stem+'.'+hashlib.sha256(data).hexdigest()[:12]+path.suffix
-    (D/versioned).write_bytes(data)
-    (D/path).unlink(missing_ok=True)
-    versioned_assets.add('/'+versioned)
-    return '/'+versioned
+    output = f'generated/{versioned}' if generated else versioned
+    (D / output).write_bytes(data)
+    (D / path).unlink(missing_ok=True)
+    if not generated:
+        versioned_assets.add('/' + output)
+    return '/' + output
 icon_source = (P/'public/gentleface-icons.svg').read_text()
 gentleface_url = asset('gentleface-icons.svg')
 tabler_url = asset('workroom-tabler.svg')
@@ -96,9 +99,9 @@ comment_migration = (P/'migrations/comments/0001_moderation_and_limits.sql').rea
 workroom_source = workroom_source.replace('/* BUILD_COMMENT_SCHEMA */ []', json.dumps(
     [sql.strip() for sql in comment_migration.split(';') if sql.strip()]
 ))
-style_url=asset('style.css')
-social_cover_url=asset('social-cover.jpg')
-(D/'social-cover.jpg').write_bytes((P/'public/social-cover.jpg').read_bytes())
+inter_url = asset('fonts/inter-latin.woff2')
+style_data = (P / 'public/style.css').read_bytes().replace(b'/fonts/inter-latin.woff2', inter_url.encode())
+style_url = asset('style.css', style_data)
 script_url=asset('app.js')
 journal_story_url=asset('journal-story.js')
 theme_bootstrap = '''<script>
@@ -162,10 +165,6 @@ section_covers = {
     'journal': ('Journal', 'Catatan dan tulisan reflektif', '#302538', '#dfc9ea'),
     'about': ('Tentang Faisal', 'Pendidikan, pengalaman, dan proyek', '#222d40', '#c0d3f4'),
 }
-section_cover_urls = {
-    section: asset(f'social-{section}.jpg', social_card(*design))
-    for section, design in section_covers.items()
-}
 
 
 def write_quiz(path, title, desc, body, cover=None):
@@ -175,7 +174,7 @@ def write_quiz(path, title, desc, body, cover=None):
         cover = asset(f'social-quiz-{slug}.jpg', social_card(
             title, 'Latihan soal & simulasi CBT', '#132b25', '#d5ecd6',
         ))
-    write(path, title, desc, body, 'study', item={'cover': cover})
+    write(path, title, desc, body, 'study', item={'cover': cover, 'schema_type': 'Quiz'})
 
 
 def write(path,title,desc,body,section='home',item=None):
@@ -184,15 +183,22 @@ def write(path,title,desc,body,section='home',item=None):
     title=item.get('seo_title') or title
     desc=item.get('seo_description') or desc
     extra=''
-    image = item.get('cover') or item.get('thumbnail') or section_cover_urls.get(section, social_cover_url)
+    image = item.get('cover') or item.get('thumbnail')
+    if not image:
+        _, subtitle, background, accent = section_covers.get(section, section_covers['home'])
+        page_id = hashlib.sha256(path.encode()).hexdigest()[:12]
+        image = asset(f'social-page-{page_id}.jpg', social_card(title, subtitle, background, accent), generated=True)
     extra = f'<meta property="og:image" content="https://abanggfaisal.my.id{e(image)}">'
-    if section=='journal' and item:
+    if section == 'journal' and 'iso_date' in item:
         extra+='<meta property="article:published_time" content="'+e(item['iso_date'])+'">'
     extra+='<meta name="twitter:card" content="summary_large_image">'
     canonical='https://abanggfaisal.my.id'+path
+    kind = item.get('schema_type') or ('Article' if 'iso_date' in item else
+                                       'Product' if section == 'shop' and 'id' in item else 'WebPage')
+    extra += structured_data(kind, canonical, title, desc, 'https://abanggfaisal.my.id' + image, item)
     nav=''.join(f'<a href="{url}"'+(' aria-current="page"' if section==key else '')+f'>{name}</a>' for key,url,name in [('home','/','Home'),('journal','/journal/','Journal'),('study','/ruang-belajar/','Ruang Belajar'),('shop','/shop/','Shop'),('about','/about/','About')])
     reading_mode = ' data-journal-reading="manuscript"' if section == 'journal' and item else ''
-    page=f'''<!doctype html><html lang="id"{reading_mode}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)} — {brand}.</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="{'article' if section=='journal' and item else 'website'}">{extra}<meta name="theme-color" content="#f6f4ed">{theme_bootstrap}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{style_url}"><script src="{script_url}" defer></script>{'<meta name="robots" content="noindex,nofollow">' if noindex or path=='/404.html' else ''}</head><body><a class="skip" href="#main">Lewati ke konten</a><header><div class="container header-inner"><a class="brand" href="/">{brand}<span>.</span></a><button id="menu" aria-controls="nav" aria-expanded="false"><span class="site-menu-open">Menu</span><span class="site-menu-close">Tutup</span> {site_icon("menu")}</button><nav id="nav" aria-label="Navigasi utama"><span class="site-nav-capsule" aria-hidden="true"></span><div class="site-nav-links">{nav}<a href="/workroom/">Workroom</a></div></nav><button id="theme" aria-label="Mode gelap" aria-pressed="false">{theme_icon}</button></div></header><div class="visually-hidden" id="site-route-status" role="status"></div><main id="main" class="container">{'<p class="notice">PRATINJAU · Termasuk konten draft untuk pemeriksaan.</p>' if preview else ''}{body}</main><footer class="container site-footer">
+    page=f'''<!doctype html><html lang="id"{reading_mode}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)} — {brand}.</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="{'article' if kind == 'Article' else 'website'}">{extra}<meta name="theme-color" content="#f6f4ed">{theme_bootstrap}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="{inter_url}" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{style_url}"><script src="{script_url}" defer></script>{'<meta name="robots" content="noindex,nofollow">' if noindex or path=='/404.html' else ''}</head><body><a class="skip" href="#main">Lewati ke konten</a><header><div class="container header-inner"><a class="brand" href="/">{brand}<span>.</span></a><button id="menu" aria-controls="nav" aria-expanded="false"><span class="site-menu-open">Menu</span><span class="site-menu-close">Tutup</span> {site_icon("menu")}</button><nav id="nav" aria-label="Navigasi utama"><span class="site-nav-capsule" aria-hidden="true"></span><div class="site-nav-links">{nav}<a href="/workroom/">Workroom</a></div></nav><button id="theme" aria-label="Mode gelap" aria-pressed="false">{theme_icon}</button></div></header><div class="visually-hidden" id="site-route-status" role="status"></div><main id="main" class="container">{'<p class="notice">PRATINJAU · Termasuk konten draft untuk pemeriksaan.</p>' if preview else ''}{body}</main><footer class="container site-footer">
       <blockquote class="site-footer-quote">“Jangan lupa berdoa, tanpa Tuhan kita bukan siapa-siapa”</blockquote>
       <div class="site-footer-main">
         <div class="site-footer-brand">
@@ -211,6 +217,7 @@ def write(path,title,desc,body,section='home',item=None):
         </dl>
       </section>''' if not noindex and path != '/404.html' else ''}
       </div>
+      <nav class="site-trust-links" aria-label="Kebijakan situs">{trust_links()}</nav>
       <div class="site-footer-bottom">
         <small>© 2026 {brand}.</small>
         <button id="back-to-top" type="button">{site_icon("arrow-up")} Ke atas</button>
@@ -221,7 +228,7 @@ def write(path,title,desc,body,section='home',item=None):
     for src in re.findall(r'<img[^>]+src="([^"]+)"',body):
         if not (D/html.unescape(src).lstrip('/')).is_file():raise ValueError('Missing rendered image: '+src)
     out=D/('404.html' if path=='/404.html' else path.strip('/')+'/index.html' if path!='/' else 'index.html');out.parent.mkdir(parents=True,exist_ok=True);out.write_text(page)
-    if path!='/404.html':paths.append(path)
+    if path != '/404.html' and not noindex: paths.append(path)
 def ringkaspaham_logo():
     return """
     <a class="ringkaspaham-logo" href="https://ringkaspaham.id/" aria-label="RingkasPaham, situs resmi">
@@ -247,9 +254,9 @@ def voucher_actions(product):
         f'<div class="voucher-code"><code tabindex="-1">{code}</code>'
         '<button type="button" class="voucher-copy" data-copy-voucher hidden>Salin kode</button></div>'
         '<p data-voucher-status role="status"></p>'
-        f'<a class="btn" href="{e(product["checkout"])}" rel="sponsored noopener noreferrer">'
+        f'<a class="btn" data-product-click href="{e(product["checkout"])}" rel="sponsored noopener noreferrer">'
         'Buka dengan voucher @@external-link@@</a>'
-        f'{official_link}</div>'
+        f'{official_link}<a class="text-link" href="/kebijakan-afiliasi/">Kebijakan afiliasi</a></div>'
     )
 
 def home_voucher(product):
@@ -316,7 +323,7 @@ def shop_listing(product):
         f'<li class="shop-catalog-card"><div class="shop-card-meta">'
         f'<span>{e(product["category"])}</span><span class="{status_class}">{price}</span></div>'
         f'<h3>{e(product["title"])}</h3><p>{e(product["short"])}</p>{logo}'
-        f'<a class="{link_class} shop-card-action" href="{href}">{action} @@arrow-right@@</a></li>'
+        f'<a class="{link_class} shop-card-action" data-product-click href="{href}">{action} @@arrow-right@@</a></li>'
     )
 
 shop_description = 'Langganan aplikasi dan voucher digital.'
@@ -511,7 +518,7 @@ for p in products:
     checkout = p.get('checkout', '')
     purchasable = available(p)
     action = 'Pesan via Telegram' if checkout.startswith('https://t.me/') else 'Beli melalui penyedia checkout'
-    cta = (f'<a class="btn" href="{e(checkout)}" rel="noopener noreferrer">{action} @@external-link@@</a>'
+    cta = (f'<a class="btn" data-product-click href="{e(checkout)}" rel="noopener noreferrer">{action} @@external-link@@</a>'
            if purchasable else '')
     if purchasable and p.get('coupon_code'):
         body = (
@@ -533,7 +540,7 @@ for p in products:
             f'<section class="page-hero"><div class="eyebrow">{e(p["category"])}</div>'
             f'<h1>{e(p["title"])}</h1>{status}<p class="intro">{e(p["description"])}</p></section>'
             f'{price_html}<p>Format: {e(p["format"])}</p><p>{e(p["license"])}</p>'
-            f'{cta}{provider_link}{fulfillment_html}</div>')
+            f'{cta}{provider_link}{fulfillment_html}<a class="link-action" href="/hak-cipta-sumber/">Hak cipta &amp; sumber</a></div>')
     body = f'<section class="product-layout">{info}{media(p,art(p["art"],p["title"]),True)}</section>'
     previews=p.get('previews') or []
     if previews:body+='<section class="section"><h2>Lebih dekat dengan produk.</h2><div class="grid">'+''.join('<figure>'+tag(x['image'],x['alt'])+'<figcaption>'+e(x.get('caption',''))+'</figcaption></figure>' for x in previews)+'</div></section>'
@@ -597,27 +604,27 @@ about = f'''<div class="about-portfolio public-editorial public-about">
   {contact_section}
 </div>'''
 write('/about/', 'Tentang Faisal', 'Portofolio Faisal, mahasiswa kedokteran FKIK Universitas Lambung Mangkurat: pendidikan, pengalaman organisasi, dan proyek digital.', about, 'about')
+write_trust_pages(write)
 build_study(P, D, write, head, e, render_article, preview)
-metpen_bank = asset('metpen-questions.json')
-ksi_farmakologi_bank = asset('ksi-farmakologi-questions.json')
-ksi_mata_bank = asset('ksi-mata-questions.json')
-ksi_bedah_bank = asset('ksi-bedah-questions.json')
-ksi_parasitologi_bank = asset('ksi-parasitologi-questions.json')
-ksi_parasitologi_teori_bank = asset('ksi-parasitologi-teori-questions.json')
-ksi_kulit_kelamin_bank = asset('ksi-kulit-kelamin-questions.json')
-ksi_ub_2021_bank = asset('ksi-ub-2021-questions.json')
-ksi_ub_2022_bank = asset('ksi-ub-2022-questions.json')
-ksi_ub_2023_bank = asset('ksi-ub-2023-questions.json')
-metpen_script = asset('metpen-quiz.js')
+quiz_banks = {
+    'bank': 'metpen-questions.json',
+    'ksi_bank': 'ksi-farmakologi-questions.json',
+    'ksi_mata_bank': 'ksi-mata-questions.json',
+    'ksi_bedah_bank': 'ksi-bedah-questions.json',
+    'ksi_parasitologi_bank': 'ksi-parasitologi-questions.json',
+    'ksi_parasitologi_teori_bank': 'ksi-parasitologi-teori-questions.json',
+    'ksi_kulit_kelamin_bank': 'ksi-kulit-kelamin-questions.json',
+    'ksi_ub_2021_bank': 'ksi-ub-2021-questions.json',
+    'ksi_ub_2022_bank': 'ksi-ub-2022-questions.json',
+    'ksi_ub_2023_bank': 'ksi-ub-2023-questions.json',
+}
+quiz_fields = {}
+for bank_field, filename in quiz_banks.items():
+    data = (P / 'public' / filename).read_bytes()
+    quiz_fields[bank_field + '_url'] = asset(filename, data)
+    quiz_fields[bank_field + '_count'] = len(json.loads(data)['questions'])
 metpen_page = (P / 'templates/metpen-quiz.html').read_text(encoding='utf-8').format(
-    bank_url=metpen_bank, ksi_bank_url=ksi_farmakologi_bank,
-    ksi_mata_bank_url=ksi_mata_bank, ksi_bedah_bank_url=ksi_bedah_bank,
-    ksi_parasitologi_bank_url=ksi_parasitologi_bank,
-    ksi_parasitologi_teori_bank_url=ksi_parasitologi_teori_bank,
-    ksi_ub_2021_bank_url=ksi_ub_2021_bank,
-    ksi_ub_2022_bank_url=ksi_ub_2022_bank,
-    ksi_ub_2023_bank_url=ksi_ub_2023_bank,
-    ksi_kulit_kelamin_bank_url=ksi_kulit_kelamin_bank, script_url=metpen_script,
+    **quiz_fields, script_url=asset('metpen-quiz.js'),
 )
 write_quiz('/ruang-belajar/latihan-uas-metodologi-penelitian-ii/',
       'Latihan Soal dan Simulasi CBT', 'Latihan Metodologi Penelitian II dan paket Keluhan Sensoris dan Integumentum.', metpen_page,
