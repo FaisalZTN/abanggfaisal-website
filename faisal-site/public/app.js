@@ -772,7 +772,8 @@ function initializePage(signal) {
   }
 
   const openCollapsible = () => {
-    const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const id = location.hash.slice(1);
+    const target = id ? document.getElementById(decodeURIComponent(id)) : null;
     if (target?.matches('details.study-collapsible')) target.open = true;
   };
   openCollapsible();
