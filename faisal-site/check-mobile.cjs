@@ -11,7 +11,7 @@ async function checkResponsivePages(browser) {
     '/shop/', '/shop/creative-kit/', '/ruang-belajar/', '/ruang-belajar/jadwal-lengkap/',
     '/ruang-belajar/pengajar/', '/ruang-belajar/tutorial/kusta/', '/ruang-belajar/belajar-osce/',
     '/ruang-belajar/belajar-osce/ksi-1/', '/ruang-belajar/skdi/', '/ruang-belajar/blok/kms/',
-    '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/', '/404.html'];
+    '/ruang-belajar/latihan-soal/', '/404.html'];
   for (const width of widths) {
     const galaxy = width === 400 || width === 867;
     const page = await browser.newPage({
@@ -301,10 +301,10 @@ async function checkDashboardOverview(page, width) {
 
   const shortcuts = page.getByRole('navigation', { name: 'Pintasan Ruang Belajar' });
   const features = page.getByRole('region', { name: 'Fitur Ruang Belajar' });
-  const practiceUrl = '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/';
+  const practiceUrl = '/ruang-belajar/latihan-soal/';
   for (const [name, destination] of [
     ['Jadwal Kuliah', '/ruang-belajar/jadwal-lengkap/'],
-    ['Skill Lab', '/ruang-belajar/belajar-osce/'],
+    ['Belajar OSCE', '/ruang-belajar/belajar-osce/'],
     ['Prioritas Ujian', '/ruang-belajar/#prioritas-ujian'],
     ['Latihan Soal / CBT', practiceUrl],
     ['Database SKDI', '/ruang-belajar/skdi/'],
@@ -538,6 +538,8 @@ async function checkInteractiveAccessibility(browser) {
       const feedback = page.locator('[data-study-feedback]');
       const toggle = page.locator('[data-feedback-toggle]');
       const comments = page.getByRole('region', { name: 'Komentar publik' });
+      assert.equal(await page.locator('#beri-masukan').evaluate(element => element.open), false);
+      await page.locator('#beri-masukan > summary').click();
       await comments.getByText('Materinya membantu.').waitFor();
       assert.ok(await feedback.isHidden());
       assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
@@ -600,6 +602,7 @@ async function checkInteractiveAccessibility(browser) {
             };
           ` }));
         await page.reload();
+        await page.locator('#beri-masukan > summary').click();
         await toggle.click();
         await feedback.getByLabel('Topik masukan').selectOption({ label: 'Materi belajar' });
         await feedback.getByLabel('Nama (wajib)', { exact: true }).fill('Penguji');
@@ -733,14 +736,14 @@ async function checkAuditRepairs(browser) {
 
     await page.goto(base + '/ruang-belajar/');
     await page.getByRole('link', { name: 'Latihan Soal / CBT', exact: true }).click();
-    await page.waitForURL('**/ruang-belajar/latihan-uas-metodologi-penelitian-ii/');
+    await page.waitForURL('**/ruang-belajar/latihan-soal/');
     await page.getByRole('heading', { name: 'Siapkan sesi' }).waitFor();
     await page.locator('#metpen-session-count').filter({ hasText: /^50 soal$/ }).waitFor();
     await page.locator('#metpen-deck').selectOption('new');
     assert.equal(await page.locator('#metpen-session-count').textContent(), '17 soal');
     await page.getByRole('radio', { name: /Simulasi CBT/ }).check();
     assert.equal(await page.locator('#metpen-session-review').textContent(), 'Setelah sesi');
-    await page.getByRole('button', { name: 'Mulai simulasi' }).click();
+    await page.getByRole('button', { name: 'Mulai Simulasi CBT' }).click();
     await page.locator('#metpen-question').waitFor();
     assert.ok(await page.getByRole('button', { name: 'Cek jawaban' }).isHidden());
     await page.locator('#metpen-options label').first().click();
@@ -1163,6 +1166,7 @@ async function checkStudyDesign(browser, width) {
     assert.deepEqual(await layout(), closed);
     assert.ok(await trigger.evaluate(element => document.activeElement === element));
 
+    await page.locator('#dukungan > summary').click();
     const support = page.getByRole('region', { name: 'Terbantu dengan Ruang Belajar?' });
     const posterDialog = page.getByRole('dialog', { name: 'Traktir kopi via QRIS' });
     const posterLink = support.getByRole('link', { name: 'Traktir kopi via QRIS' });
@@ -1220,7 +1224,7 @@ async function checkStudyDesign(browser, width) {
     assert.equal(await page.locator('#sumber-belajar .study-resource-grid a[href^="https://phasemed.id/"]').count(), 2);
 
     await page.getByRole('region', { name: 'Fitur Ruang Belajar' })
-      .getByRole('link', { name: 'Skill Lab', exact: true }).click();
+      .getByRole('link', { name: 'Belajar OSCE', exact: true }).click();
     await page.getByRole('heading', { name: 'Belajar OSCE' }).waitFor();
     await checkWidth(page, 'Belajar OSCE', width);
     const semesterButton = number => page.getByRole('button', { name: 'Semester ' + number });
@@ -1230,12 +1234,10 @@ async function checkStudyDesign(browser, width) {
     assert.equal(await visibleBlocks.getByRole('link').count(), 3);
     assert.equal(await page.locator('[data-study-osce] iframe, [data-osce-block] ol').count(), 0);
     for (const semester of [2, 3, 4, 6, 7]) {
-      await semesterButton(semester).press('Enter');
-      assert.equal(await semesterButton(semester).getAttribute('aria-pressed'), 'true');
-      assert.equal(await visibleBlocks.getByRole('link').count(), 0);
-      assert.equal(await page.locator('[data-osce-semester]:visible').getByText('Modul belum tersedia', { exact: true }).count(),
-        semester === 3 || semester === 4 ? 3 : 1);
-      await checkWidth(page, 'Semester ' + semester, width);
+      assert.ok(await semesterButton(semester).isDisabled());
+      assert.match(await semesterButton(semester).textContent(), /Segera hadir/);
+      assert.equal(await semesterButton(5).getAttribute('aria-pressed'), 'true');
+      assert.equal(await visibleBlocks.getByRole('link').count(), 3);
     }
     await page.goto(pickerUrl + 'ksi-1/');
     await page.getByRole('heading', { name: 'Sumber belajar' }).waitFor();
@@ -1307,8 +1309,8 @@ async function checkStudyDesign(browser, width) {
       assert.equal(await visibleBlocks.getByRole('link').count(), 3);
     }
 
-    await page.goto(base + '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/');
-    await page.getByRole('heading', { name: 'UAS Metodologi Penelitian II', exact: true }).waitFor();
+    await page.goto(base + '/ruang-belajar/latihan-soal/');
+    await page.getByRole('heading', { name: 'Latihan Soal & CBT', exact: true }).waitFor();
     const packageOption = page.locator('#metpen-package option:checked');
     const packageLabel = () => packageOption.getAttribute('data-label');
     const confirmAction = () => page.locator('#metpen-confirm-accept').click();
@@ -1326,7 +1328,7 @@ async function checkStudyDesign(browser, width) {
       assert.ok(question, 'question is present in selected package');
       return question;
     };
-    await page.getByRole('button', { name: 'Mulai latihan' }).click();
+    await page.getByRole('button', { name: 'Mulai Latihan' }).click();
     const question = await currentQuestion();
     const incorrect = (question.correct + 1) % question.options.length;
     const questionHeading = page.locator('#metpen-question');
@@ -1379,7 +1381,7 @@ async function checkStudyDesign(browser, width) {
     await change.click();
     await confirmAction();
     await page.getByRole('radio', { name: /Simulasi CBT/ }).check();
-    await page.getByRole('button', { name: 'Mulai simulasi' }).click();
+    await page.getByRole('button', { name: 'Mulai Simulasi CBT' }).click();
     if (mobile) await options.first().click();
     else {
       await page.keyboard.press('1');
@@ -1406,13 +1408,13 @@ async function checkStudyDesign(browser, width) {
     await page.getByText('34 soal', { exact: true }).waitFor();
     assert.equal(await packageLabel(), 'Farmakologi');
     assert.deepEqual(await page.locator('#metpen-package option').evaluateAll(options => options.map(option => option.dataset.label)),
-      ['UB 2023', 'UB 2022', 'UB 2021', 'Farmakologi', 'Ilmu Penyakit Mata', 'Ilmu Bedah', 'Praktikum Parasitologi', 'Parasitologi (Teori)', 'Ilmu Kulit dan Kelamin']);
+      ['UB 2023', 'UB 2022', 'UB 2021', 'Farmakologi', 'Ilmu Penyakit Mata', 'Ilmu Bedah', 'Praktikum Parasitologi', 'Parasitologi (Teori)', 'Ilmu Penyakit Kulit dan Kelamin']);
     assert.equal(await page.locator('#metpen-session-time').textContent(), '34 menit');
     assert.ok(await page.locator('#metpen-deck').isHidden());
     bank = await (await page.request.get(new URL(await packageOption.getAttribute('data-bank'), base).href)).json();
     assert.equal(bank.questions.length, 34);
     await page.getByRole('radio', { name: /^Latihan/ }).check();
-    await page.getByRole('button', { name: 'Mulai latihan' }).click();
+    await page.getByRole('button', { name: 'Mulai Latihan' }).click();
     const farmakologiQuestion = await currentQuestion();
     await options.nth(farmakologiQuestion.correct).click();
     await score.click();
@@ -1429,7 +1431,7 @@ async function checkStudyDesign(browser, width) {
       ['ksi-bedah', 'Ilmu Bedah', 48],
       ['ksi-parasitologi', 'Praktikum Parasitologi', 30],
       ['ksi-parasitologi-teori', 'Parasitologi (Teori)', 30],
-      ['ksi-kulit-kelamin', 'Ilmu Kulit dan Kelamin', 40],
+      ['ksi-kulit-kelamin', 'Ilmu Penyakit Kulit dan Kelamin', 40],
     ]) {
       await page.getByLabel('Paket ujian').selectOption(id);
       await page.getByText(count + ' soal', { exact: true }).waitFor();
@@ -1443,7 +1445,7 @@ async function checkStudyDesign(browser, width) {
       }
       const practice = id === 'ksi-mata' || id === 'ksi-kulit-kelamin';
       await page.getByRole('radio', { name: practice ? /^Latihan/ : /Simulasi CBT/ }).check();
-      await page.getByRole('button', { name: practice ? 'Mulai latihan' : 'Mulai simulasi' }).click();
+      await page.getByRole('button', { name: practice ? 'Mulai Latihan' : 'Mulai Simulasi CBT' }).click();
       const media = page.locator('#metpen-question-media');
       if (id === 'ksi-kulit-kelamin') {
         assert.ok(await media.isHidden());
@@ -1482,7 +1484,7 @@ async function checkStudyDesign(browser, width) {
       assert.equal(bank.questions.length, count);
       const practice = year !== 2023;
       await page.getByRole('radio', { name: practice ? /^Latihan/ : /Simulasi CBT/ }).check();
-      await page.getByRole('button', { name: practice ? 'Mulai latihan' : 'Mulai simulasi' }).click();
+      await page.getByRole('button', { name: practice ? 'Mulai Latihan' : 'Mulai Simulasi CBT' }).click();
       const question = await currentQuestion();
       assert.equal(await options.count(), question.options.length);
       await options.nth(question.correct).click();

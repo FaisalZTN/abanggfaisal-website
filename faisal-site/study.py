@@ -290,9 +290,10 @@ def block_path(block_id):
 OSCE_PATH = BASE + 'belajar-osce/'
 KSI_ATLAS_PATH = OSCE_PATH + 'ksi-1/atlas-efloresensi/'
 STUDY_SUPPORT = '''
-<section id="dukungan" class="study-support editorial-inner" data-study-support aria-labelledby="study-support-title">
+<details id="dukungan" class="study-collapsible editorial-inner">
+<summary><h2 id="study-support-title">Terbantu dengan Ruang Belajar?</h2></summary>
+<section class="study-support" data-study-support aria-labelledby="study-support-title">
   <div>
-    <h2 id="study-support-title">Terbantu dengan Ruang Belajar?</h2>
     <p>Dukung pembaruan jadwal, latihan soal, dan materi OSCE.</p>
     <div class="study-support-actions">
       <a class="btn" href="/study-support/qris-poster.webp" data-qris-open>Traktir kopi via QRIS @@external-link@@</a>
@@ -315,7 +316,8 @@ STUDY_SUPPORT = '''
     <img data-qris-poster width="1135" height="1600" alt="Poster QRIS Faisal dengan kode pembayaran utuh">
     <p>Pindai dari aplikasi pembayaran.</p>
   </dialog>
-</section>'''
+</section>
+</details>'''
 OSCE_SECTIONS = (
     ('goals', 'Tujuan belajar'),
     ('preparation', 'Persiapan'),
@@ -453,7 +455,10 @@ def render_osce_materials(catalogue, materials, write, e, render_article, previe
 
 
 def render_osce(catalogue, e):
-    def picker_button(label, panel, selected):
+    def picker_button(label, panel, selected, available=True):
+        if not available:
+            return (f'<button type="button" disabled aria-controls="{panel}" aria-pressed="false">'
+                    f'{e(label)} <small>Segera hadir</small></button>')
         return (f'<button type="button" aria-controls="{panel}" '
                 f'aria-pressed="{str(selected).lower()}">{e(label)}</button>')
 
@@ -463,7 +468,8 @@ def render_osce(catalogue, e):
         semester = entry['semester']
         active = semester == 5
         panel = f'osce-semester-{semester}'
-        semesters.append(picker_button(f'Semester {semester}', panel, active))
+        has_content = any(block.get('interactive_url') for block in entry['blocks'])
+        semesters.append(picker_button(f'Semester {semester}', panel, active, has_content))
         hidden = '' if active else ' hidden'
         blocks = []
         for block in entry['blocks']:
@@ -573,7 +579,6 @@ def render_guidelines(guidelines, e, *, compact=False):
         if compact:
             block = item.get('block', '')
             label = 'Untuk blok ini' if block == DEFAULT_BLOCK else 'Umum'
-            review = review or '<p class="meta">Tanggal tinjau belum tersedia</p>'
             entry = (f'<li data-block="{e(block)}"><a href="{e(item["url"])}">{e(item["title"])}{icon}</a>'
                      f'<small class="material-state">{label}</small>{issuer}{review}</li>')
             group = documents if block == DEFAULT_BLOCK else portals
@@ -595,6 +600,17 @@ def render_guidelines(guidelines, e, *, compact=False):
         body = '<p class="study-guideline-empty">Belum ada guideline yang ditambahkan.</p>'
     return ('<section class="study-section study-guidelines" id="guideline" aria-labelledby="guideline-heading">'
             '<h2 id="guideline-heading">Kumpulan Guideline</h2>' + body + '</section>')
+
+
+# Paket CBT per departemen blueprint: (label tombol, id paket di halaman latihan soal).
+EXAM_PRACTICE = {
+    'Ilmu Penyakit Kulit dan Kelamin': (('Latihan Kulit dan Kelamin', 'ksi-kulit-kelamin'),),
+    'Ilmu Penyakit Mata': (('Latihan Mata', 'ksi-mata'),),
+    'Ilmu Bedah': (('Latihan Ilmu Bedah', 'ksi-bedah'),),
+    'Farmakologi': (('Latihan Farmakologi', 'ksi-farmakologi'),),
+    'Parasitologi': (('Latihan Parasitologi (Teori)', 'ksi-parasitologi-teori'),
+                     ('Latihan Praktikum Parasitologi', 'ksi-parasitologi')),
+}
 
 
 def render_exam_priorities(blueprint, lectures, teachers, base, e, *, compact=False):
@@ -620,13 +636,18 @@ def render_exam_priorities(blueprint, lectures, teachers, base, e, *, compact=Fa
         links = ''
         if topics:
             links = ''.join(f'<li>{topic}</li>' for topic in topics)
+        packs = EXAM_PRACTICE.get(item['name'], ())
+        practice = ('<p class="study-exam-practice">' + ' '.join(
+            f'<a class="link-action" href="{base}latihan-soal/?blok=ksi&amp;paket={pack}">{e(label)} @@arrow-right@@</a>'
+            for label, pack in packs) + '</p>' if packs
+            else '<p class="study-exam-practice meta">Paket belum tersedia</p>')
         rows.append(
             '<details class="study-topic">'
-            f'<summary><span>{e(item.get("label", item["name"]))}</span>'
+            f'<summary><span>{e(item["name"])}</span>'
             f'<span class="study-exam-weight">{count} soal · {percent}'
             f'<progress aria-label="Bobot soal" value="{count}" max="{total}"></progress></span></summary>'
             f'<div class="study-topic-body"><p><strong>Fokus latihan</strong> {e(item["focus"])}</p>'
-            + (f'<ul>{links}</ul>' if links else '') + '</div></details>'
+            + (f'<ul>{links}</ul>' if links else '') + practice + '</div></details>'
         )
     share = f'{combined / total:.0%}'
     title = 'Prioritas Ujian CBT KSI'
@@ -991,8 +1012,8 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         f'<h3>{link("tutorial/" + item["id"] + "/", item["title"])}</h3><p>{e(item["short"])}</p></article>'
         for item in sessions)
     resources = f'''
-    <section class="study-section" id="sumber-belajar" aria-labelledby="study-resources-heading">
-      <h2 id="study-resources-heading">Sumber Belajar</h2>
+    <details class="study-section study-collapsible" id="sumber-belajar">
+      <summary><h2 id="study-resources-heading">Sumber Belajar</h2></summary>
       {guidelines if editorial else ''}
       <div class="study-resource-grid">
         <article class="card study-resource">
@@ -1047,26 +1068,26 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
           </div>
         </article>
       </div>
-    </section>'''
+    </details>'''
     blueprint = block.get('exam_blueprint')
     skill_labs = block.get('skill_labs') or []
     skill_lab_pdf = block.get('skill_lab_pdf')
     skill_lab_chapters = block.get('skill_lab_chapters') or []
     skill_lab = (skill_lab_module(skill_lab_pdf, skill_lab_chapters) if skill_lab_pdf
                  else skill_lab_section(skill_labs) if skill_labs else '')
-    primary_shortcuts = (('#kuliah', 'Katalog Kuliah'),) if editorial else (
+    primary_shortcuts = () if editorial else (
         ('#jadwal-kuliah', 'Jadwal'),
         ('#kuliah', 'Katalog'),
-        *([('#skill-lab', 'Skill Lab')] if skill_lab else []),
+        *([('#skill-lab', 'Modul PDF Skill Lab 4')] if skill_lab else []),
         *([('#prioritas-ujian', 'Prioritas Ujian')] if blueprint else []),
         *([('#ujian', 'Jadwal Ujian')] if course else []),
     )
     secondary_shortcuts = (
         *([('#arsip-kelas', 'Arsip Kelas')] if editorial else []),
         ('pengajar/', 'Direktori dosen'),
-        *([] if course else [('#tutorial', 'Tutorial')]),
+        *([] if course or editorial else [('#tutorial', 'Tutorial')]),
         ('#guideline', 'Guideline'),
-        ('#sumber-belajar', 'Sumber belajar'),
+        *([] if editorial else [('#sumber-belajar', 'Sumber belajar')]),
         ('#beri-masukan', 'Beri masukan'),
     )
     upcoming = f"""
@@ -1074,7 +1095,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
       <div class="study-next-body">
         <div class="study-next-lead">
           <h2 id="study-next-heading">Ringkasan Jadwal</h2>
-          <p data-next-status></p>
+          <p data-next-status>Sesi berikutnya tampil otomatis sesuai jam perangkatmu. Tanpa JavaScript, buka jadwal lengkap atau unduh kalender.</p>
           <h3 data-next-title hidden></h3>
           <div data-next-confirmation hidden></div>
         </div>
@@ -1088,6 +1109,8 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         <a class="btn" data-next-material hidden>Buka materi</a>
         <a class="text-link study-next-agenda" href="#jadwal-kuliah">{'Lihat agenda' if editorial else 'Jadwal lengkap'}</a>
         <a class="text-link study-next-agenda" href="#sisa-kelas">Sisa Kelas</a>
+        {f'<a class="text-link study-next-agenda" href="{base}{schedule_path}">Jadwal lengkap</a>' if editorial and scheduled else ''}
+        {f'<a class="text-link study-next-agenda" href="{base}kalender/{block_id}.ics" download>Unduh kalender (.ics)</a>' if calendar_ids else ''}
       </div>
         </div>
       </div>
@@ -1132,10 +1155,11 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         + '</section>'
     )
     feedback = """
-    <section class="study-section" id="beri-masukan" aria-labelledby="study-feedback-heading">
+    <details class="study-section study-collapsible" id="beri-masukan">
+      <summary><h2 id="study-feedback-heading">Beri masukan</h2></summary>
+      <div class="study-feedback-layout">
       <div class="study-feedback-panel">
         <div class="study-feedback-intro">
-          <h2 id="study-feedback-heading">Beri masukan</h2>
           <p>Laporkan kendala atau usulkan materi baru.</p>
           <div class="study-feedback-links">
             <button class="btn" type="button" data-feedback-toggle aria-controls="study-feedback-form" aria-expanded="false">Tulis masukan</button>
@@ -1182,22 +1206,22 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
           </div>
         </form>
       </div>
-    """ + comment_history + "</section>"
+    """ + comment_history + "</div></details>"
     heading = (f'<div class="study-heading"><p class="eyebrow">{e(subtitle)}</p>'
                '<h1>Ruang Belajar</h1></div>')
     if editorial:
         sections = [('jadwal-kuliah', 'Jadwal'), ('prioritas-ujian', 'Prioritas Ujian'),
-                    ('kuliah', 'Katalog'), ('tutorial', 'Tutorial'), ('skill-lab', 'Skill Lab'),
+                    ('kuliah', 'Katalog'), ('tutorial', 'Tutorial'), ('skill-lab', 'Modul PDF Skill Lab 4'),
                     ('sumber-belajar', 'Sumber')]
         nav = '<nav class="study-index" aria-label="Bagian Ruang Belajar">' + ''.join(
             f'<a href="#{key}">{label}</a>' for key, label in sections
             if (key != 'prioritas-ujian' or blueprint) and (key != 'skill-lab' or skill_lab)
         ) + '</nav>'
         agenda = schedule_dashboard(unified_search + shortcuts)
-        practice_path = 'latihan-uas-metodologi-penelitian-ii/'
+        practice_path = 'latihan-soal/'
         features = (
             (schedule_path, 'calendar-day', 'Jadwal Kuliah', 'Cek waktu, lokasi, dan pengajar dalam WITA.'),
-            ('belajar-osce/', 'stethoscope', 'Skill Lab', 'Pelajari materi keterampilan klinis dan persiapan OSCE.'),
+            ('belajar-osce/', 'stethoscope', 'Belajar OSCE', 'Pelajari materi keterampilan klinis dan persiapan OSCE.'),
             *([('#prioritas-ujian', 'target', 'Prioritas Ujian', 'Lihat topik dan distribusi soal dari blueprint ujian.')] if blueprint else []),
             (practice_path, 'checklist', 'Latihan Soal / CBT', 'Kerjakan latihan soal atau simulasi CBT.'),
             ('skdi/', 'database', 'Database SKDI', 'Cari kompetensi dokter dan tandai progres belajar.'),
@@ -1205,7 +1229,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         feature_rows = ''.join(
             f'<li><a href="{base}{target}" aria-labelledby="study-feature-{icon}">'
             f'<span class="study-feature-title" id="study-feature-{icon}">@@{icon}@@ {e(label)}</span>'
-            f'<span class="study-feature-description">{e(description)}</span><small>Tersedia</small>@@arrow-right@@</a></li>'
+            f'<span class="study-feature-description">{e(description)}</span>@@arrow-right@@</a></li>'
             for target, icon, label, description in features
         )
         block_meta = ''.join(f'<p>{e(value)}</p>' for value in (

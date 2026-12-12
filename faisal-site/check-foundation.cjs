@@ -9,7 +9,7 @@ const routes = [
   ['shop', '/shop/'], ['about', '/about/'], ['privasi', '/privasi/'],
 ];
 const output = path.resolve('quality-reports/visual');
-const quiz = '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/';
+const quiz = '/ruang-belajar/latihan-soal/';
 
 async function capture(browser) {
   fs.mkdirSync(output, { recursive: true });

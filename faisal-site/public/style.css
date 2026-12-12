@@ -483,6 +483,8 @@ body:has(:is(.study-block--ksi, .study-block--neuropsikiatri, .study-block--kms)
 }
 .study-exam .study-topic-body li { margin-block: .25rem; }
 .study-exam-lecturers { font-size: .88em; }
+.study-exam-practice { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-top: .85rem; }
+.study-exam-practice .link-action { min-height: 44px; font-weight: 600; }
 
 .study-tutorial-intro,
 .study-topic[open] {
@@ -922,7 +924,7 @@ details[open] > summary::after {
 /* Let all controls inherit a transparent browser tap overlay. */
 :root { -webkit-tap-highlight-color: transparent; }
 
-#beri-masukan {
+.study-feedback-layout {
   display: grid;
   grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
   align-items: start;
@@ -972,7 +974,7 @@ details[open] > summary::after {
 .study-feedback-actions p:not(:empty) { margin-block-start: .55rem; }
 
 @media (max-width: 740px) {
-  #beri-masukan, .study-feedback-pair { grid-template-columns: minmax(0, 1fr); }
+  .study-feedback-layout, .study-feedback-pair { grid-template-columns: minmax(0, 1fr); }
   .study-feedback-form .btn { inline-size: 100%; }
 }
 
@@ -2321,6 +2323,8 @@ body > .site-footer {
   cursor: pointer;
 }
 .osce-picker button:hover { background: var(--osce-hover); }
+.osce-picker button:disabled { cursor: not-allowed; opacity: .65; }
+.osce-picker button small { display: block; font-size: .72rem; font-weight: 500; }
 .osce-picker button[aria-pressed="true"] { background: var(--accent); color: #18261f; }
 .osce-picker button:focus-visible, .study-osce a:focus-visible { outline-color: var(--accent); }
 .osce-module { margin: 1.1rem 0 .65rem; color: var(--muted); }
@@ -2768,7 +2772,6 @@ body > .site-footer {
 .study-index a[aria-current] { background: var(--ink); color: var(--paper); }
 .public-study :is(section, article, details)[id] { scroll-margin-top: 5rem; }
 .study-feature-list a { min-height: 48px; }
-.study-feature-list small { color: var(--accent); font-weight: 600; }
 .study-feature-list a:active { border-color: var(--accent); background: var(--wash); }
 @media (601px <= width <= 1024px) {
   .study-feature-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -2846,6 +2849,8 @@ body:has(.public-study) > header #nav a { min-height: 44px; }
 
 .metpen-setting { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
 #metpen-setup .metpen-setting input { width: auto; margin: 0; }
+.metpen-setting-disabled { color: var(--muted); cursor: not-allowed; }
+.metpen-setting-help { margin: -.35rem 0 .5rem; }
 #metpen-saved-session { border-top: 1px solid var(--line); margin-top: .75rem; }
 
 .metpen-clock.is-low { border-color: var(--answer-wrong-line); background: var(--answer-wrong-bg); color: var(--answer-wrong-ink); }
@@ -2933,3 +2938,22 @@ body:has([data-metpen][data-screen="quiz"]) .site-visitors { display: none; }
 .site-footer .site-trust-links { display: flex; flex-wrap: wrap; gap: 0 .85rem; margin: 0; padding: 0; }
 .site-footer .site-trust-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: .8rem; }
 .site-footer .site-trust-links a:focus-visible, .trust-page :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.study-collapsible > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-block-size: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+.study-collapsible > summary::-webkit-details-marker { display: none; }
+.study-collapsible > summary::after { content: "+"; flex: none; font-size: 1.5rem; line-height: 1; }
+.study-collapsible[open] > summary::after { content: "−"; }
+.study-collapsible > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.study-collapsible > summary h2 { margin: .25rem 0; font-size: clamp(1.5rem, 3vw, 2.25rem); }
+.study-collapsible[open] > summary { margin-block-end: 1rem; }
+
+/* Fokus saat sesi berjalan: sembunyikan elemen non-esensial di footer. */
+body:has([data-metpen][data-screen="quiz"]) :is(.site-footer-quote, .site-visitors) { display: none; }

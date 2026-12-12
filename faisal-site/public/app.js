@@ -685,7 +685,8 @@ function initializePage(signal) {
     } else {
       const requested = 'osce-semester-' + query.get('semester');
       const panel = legacyBlock?.closest('[data-osce-semester]') ?? document.getElementById(requested);
-      if (panel && osce.contains(panel)) selectSemester(panel.id);
+      const trigger = panel && osce.querySelector(`.osce-semester-buttons [aria-controls="${panel.id}"]`);
+      if (trigger && !trigger.disabled) selectSemester(panel.id);
     }
     for (const button of semesters) {
       button.addEventListener('click', () => selectSemester(button.getAttribute('aria-controls')), { signal });
@@ -770,6 +771,13 @@ function initializePage(signal) {
     }, { signal });
   }
 
+  const openCollapsible = () => {
+    const id = location.hash.slice(1);
+    const target = id ? document.getElementById(decodeURIComponent(id)) : null;
+    if (target?.matches('details.study-collapsible')) target.open = true;
+  };
+  openCollapsible();
+  window.addEventListener('hashchange', openCollapsible, { signal });
   const indexNav = document.querySelector('.study-index');
   if (indexNav && 'IntersectionObserver' in window) {
     const links = [...indexNav.children];

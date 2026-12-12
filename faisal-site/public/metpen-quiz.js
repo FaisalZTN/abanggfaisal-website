@@ -9,6 +9,10 @@
     '2023': 'Hypothalamus 2023 (arsip)', '2022': 'Amygdala 2022 (arsip)', all: 'Semua Bank Soal',
   };
   const packagePreference = 'study-quiz-package';
+  const shortcutPreference = 'study-quiz-shortcuts';
+  const shortcutsEnabled = () => {
+    try { return localStorage.getItem(shortcutPreference) !== 'off'; } catch { return true; }
+  };
   const packages = [...el('package').options];
   let key, version, bank, quota, state;
   let questionsById;
@@ -236,10 +240,19 @@
     const count = el('limit').value === 'all' ? size : Number(el('limit').value);
     const exam = el('setup').querySelector('form').elements.mode.value === 'exam';
     el('session-count').textContent = count + ' soal';
-    el('untimed-setting').hidden = exam;
+    const untimed = el('untimed');
+    if (exam && !untimed.disabled) untimed.dataset.previous = untimed.checked;
+    untimed.disabled = exam;
+    if (exam) untimed.checked = false;
+    else if (untimed.dataset.previous) {
+      untimed.checked = untimed.dataset.previous === 'true';
+      delete untimed.dataset.previous;
+    }
+    el('untimed-help').hidden = !exam;
+    el('untimed-setting').classList.toggle('metpen-setting-disabled', exam);
     el('session-time').textContent = !exam && el('untimed').checked ? 'Tanpa batas waktu' : count + ' menit';
     el('session-review').textContent = exam ? 'Setelah sesi' : 'Saat latihan';
-    el('start').textContent = exam ? 'Mulai simulasi' : 'Mulai latihan';
+    el('start').textContent = exam ? 'Mulai Simulasi CBT' : 'Mulai Latihan';
   }
 
   function answered() {
@@ -353,7 +366,8 @@
   }
 
   function handleQuizShortcut(event) {
-    if (!desktopShortcuts.matches || el('quiz').hidden || root.querySelector('dialog[open]') ||
+    if (!desktopShortcuts.matches || !shortcutsEnabled() || el('quiz').hidden || root.querySelector('dialog[open]') ||
+        !event.target.closest('.metpen-question-card') ||
         event.defaultPrevented || event.repeat || event.isComposing ||
         event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const target = event.target;
@@ -545,8 +559,8 @@
     const available = packages.filter(option => option.dataset.block === el('block').value);
     const groups = [
       ['Ujian resmi', available.filter(option => option.hasAttribute('data-blueprint'))],
-      ['Arsip UB per tahun', available.filter(option => option.value.startsWith('ksi-ub-')).reverse()],
-      ['Semua bank soal', available.filter(option => !option.hasAttribute('data-blueprint') && !option.value.startsWith('ksi-ub-'))],
+      ['Arsip ujian (UB 2021–2023)', available.filter(option => option.value.startsWith('ksi-ub-')).reverse()],
+      ['Per departemen', available.filter(option => !option.hasAttribute('data-blueprint') && !option.value.startsWith('ksi-ub-'))],
     ];
     selector.replaceChildren(...groups.flatMap(([label, options]) => {
       if (!options.length) return [];
@@ -556,6 +570,7 @@
       return [group];
     }));
     selector.value = available.some(option => option.value === preferred) ? preferred : available[0].value;
+    el('package-help').hidden = !available.some(option => option.value.startsWith('ksi-ub-'));
   }
 
   let bankRequest;
@@ -595,9 +610,6 @@
     url.searchParams.set('mode', mode);
     history.replaceState(history.state, '', url);
     el('crumb').textContent = label;
-    el('page-title').textContent = label;
-    document.title = label + ' · Latihan Soal — abanggfaisal.';
-    document.querySelector('meta[name="description"]').content = 'Latihan soal dan simulasi CBT untuk paket ' + label + '.';
     el('share-status').textContent = '';
   }
 
@@ -814,7 +826,15 @@
       if (Math.abs(dx) < 80 || Math.abs(dx) < 2 * Math.abs(dy)) return;
       el(dx < 0 ? 'next' : 'prev').click();
     }, { passive: true });
-    el('shortcuts').addEventListener('click', () => el('help').showModal());
+    const shortcutToggle = el('shortcuts-enabled');
+    shortcutToggle.checked = shortcutsEnabled();
+    shortcutToggle.addEventListener('change', () => {
+      try { localStorage.setItem(shortcutPreference, shortcutToggle.checked ? 'on' : 'off'); } catch {}
+    });
+    el('shortcuts').addEventListener('click', () => {
+      shortcutToggle.checked = shortcutsEnabled();
+      el('help').showModal();
+    });
     el('help').addEventListener('close', () => {
       if (!el('timeout').open) el('shortcuts').focus();
     });

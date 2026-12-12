@@ -3,12 +3,12 @@
     <nav class="metpen-back metpen-breadcrumb" aria-label="Breadcrumb">
       <ol>
         <li><a href="/ruang-belajar/">Ruang Belajar</a></li>
-        <li><a href="./">Latihan Soal</a></li>
+        <li><a href="/ruang-belajar/latihan-soal/">Latihan Soal &amp; CBT</a></li>
         <li id="metpen-crumb" aria-current="page">UAS Metodologi Penelitian II</li>
       </ol>
     </nav>
-    <h1 id="metpen-page-title">UAS Metodologi Penelitian II</h1>
-    <p class="metpen-intro">Pilih blok, paket soal, dan cara mengerjakan.</p>
+    <h1 id="metpen-page-title">Latihan Soal &amp; CBT</h1>
+    <p class="metpen-intro">Pilih blok, paket soal, dan cara mengerjakan. Paket tersedia untuk Metodologi Penelitian II dan blok KSI.</p>
   </div>
   <div id="metpen-load" class="metpen-skeleton" role="status" aria-label="Bank soal sedang disiapkan"><span></span><span></span><span></span></div>
   <div id="metpen-load-error" role="alert" hidden>
@@ -26,7 +26,7 @@
         <option value="ksi">Keluhan Sensoris dan Integumentum</option>
       </select>
       <label for="metpen-package">Paket ujian</label>
-      <select id="metpen-package" name="package">
+      <select id="metpen-package" name="package" aria-describedby="metpen-package-help">
         <option value="metpen-uas-ii-2026" data-block="metpen" data-bank="{bank_url}" data-blueprint data-label="UAS Metodologi Penelitian II">UAS Metodologi Penelitian II · {bank_count} soal</option>
         <option value="ksi-farmakologi" data-block="ksi" data-bank="{ksi_bank_url}" data-label="Farmakologi">Farmakologi · {ksi_bank_count} soal</option>
         <option value="ksi-mata" data-block="ksi" data-bank="{ksi_mata_bank_url}" data-label="Ilmu Penyakit Mata">Ilmu Penyakit Mata · {ksi_mata_bank_count} soal</option>
@@ -36,8 +36,9 @@
         <option value="ksi-ub-2021" data-block="ksi" data-bank="{ksi_ub_2021_bank_url}" data-label="UB 2021">UB 2021 · {ksi_ub_2021_bank_count} soal</option>
         <option value="ksi-ub-2022" data-block="ksi" data-bank="{ksi_ub_2022_bank_url}" data-label="UB 2022">UB 2022 · {ksi_ub_2022_bank_count} soal</option>
         <option value="ksi-ub-2023" data-block="ksi" data-bank="{ksi_ub_2023_bank_url}" data-label="UB 2023">UB 2023 · {ksi_ub_2023_bank_count} soal</option>
-        <option value="ksi-kulit-kelamin" data-block="ksi" data-bank="{ksi_kulit_kelamin_bank_url}" data-label="Ilmu Kulit dan Kelamin">Ilmu Kulit dan Kelamin · {ksi_kulit_kelamin_bank_count} soal</option>
+        <option value="ksi-kulit-kelamin" data-block="ksi" data-bank="{ksi_kulit_kelamin_bank_url}" data-label="Ilmu Penyakit Kulit dan Kelamin">Ilmu Penyakit Kulit dan Kelamin · {ksi_kulit_kelamin_bank_count} soal</option>
       </select>
+      <p id="metpen-package-help" class="meta metpen-setting-help" hidden>UB: arsip soal ujian blok KSI tahun 2021–2023, bukan soal per departemen.</p>
       <label for="metpen-deck" id="metpen-deck-label">Bank soal</label>
       <select id="metpen-deck" name="deck"></select>
       <fieldset id="metpen-mode">
@@ -56,9 +57,10 @@
         <option value="10">10 soal</option><option value="25">25 soal</option>
         <option value="50">50 soal</option><option value="all" selected>Semua soal</option>
       </select>
-      <label id="metpen-untimed-setting" class="metpen-setting"><input id="metpen-untimed" type="checkbox"> Latihan tanpa batas waktu</label>
+      <label id="metpen-untimed-setting" class="metpen-setting"><input id="metpen-untimed" type="checkbox" aria-describedby="metpen-untimed-help"> Latihan tanpa batas waktu</label>
+      <p id="metpen-untimed-help" class="meta metpen-setting-help" hidden>Simulasi CBT selalu berwaktu.</p>
       <label class="metpen-setting"><input id="metpen-shuffle" type="checkbox"> Acak urutan soal</label>
-      <div class="metpen-actions"><button class="btn" id="metpen-start" aria-disabled="true">Mulai latihan</button></div>
+      <div class="metpen-actions"><button class="btn" id="metpen-start" aria-disabled="true">Mulai Latihan</button></div>
     </form>
     <aside class="metpen-mode-guide" aria-labelledby="metpen-session-title">
       <h2 id="metpen-session-title">Ringkasan sesi</h2>
@@ -188,6 +190,8 @@
   <dialog id="metpen-help" aria-labelledby="metpen-help-title">
     <h2 id="metpen-help-title">Pintasan keyboard</h2>
     <ul><li>A–E atau 1–5 untuk memilih jawaban</li><li>← / → untuk berpindah soal</li><li>R untuk menandai ragu</li><li>Enter untuk cek jawaban saat Latihan</li></ul>
+    <label class="metpen-setting"><input id="metpen-shortcuts-enabled" type="checkbox" checked> Aktifkan pintasan keyboard</label>
+    <p class="meta">Pintasan hanya bekerja saat fokus ada di area soal, bukan di kolom isian.</p>
     <form method="dialog"><button type="submit" autofocus>Tutup</button></form>
   </dialog>
   <dialog id="metpen-report" aria-labelledby="metpen-report-title">
