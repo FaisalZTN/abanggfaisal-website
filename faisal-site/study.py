@@ -579,7 +579,6 @@ def render_guidelines(guidelines, e, *, compact=False):
         if compact:
             block = item.get('block', '')
             label = 'Untuk blok ini' if block == DEFAULT_BLOCK else 'Umum'
-            review = review or '<p class="meta">Tanggal tinjau belum tersedia</p>'
             entry = (f'<li data-block="{e(block)}"><a href="{e(item["url"])}">{e(item["title"])}{icon}</a>'
                      f'<small class="material-state">{label}</small>{issuer}{review}</li>')
             group = documents if block == DEFAULT_BLOCK else portals
@@ -1229,7 +1228,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         feature_rows = ''.join(
             f'<li><a href="{base}{target}" aria-labelledby="study-feature-{icon}">'
             f'<span class="study-feature-title" id="study-feature-{icon}">@@{icon}@@ {e(label)}</span>'
-            f'<span class="study-feature-description">{e(description)}</span><small>Tersedia</small>@@arrow-right@@</a></li>'
+            f'<span class="study-feature-description">{e(description)}</span>@@arrow-right@@</a></li>'
             for target, icon, label, description in features
         )
         block_meta = ''.join(f'<p>{e(value)}</p>' for value in (
