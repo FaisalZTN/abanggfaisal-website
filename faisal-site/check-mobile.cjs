@@ -304,7 +304,7 @@ async function checkDashboardOverview(page, width) {
   const practiceUrl = '/ruang-belajar/latihan-soal/';
   for (const [name, destination] of [
     ['Jadwal Kuliah', '/ruang-belajar/jadwal-lengkap/'],
-    ['Skill Lab', '/ruang-belajar/belajar-osce/'],
+    ['Belajar OSCE', '/ruang-belajar/belajar-osce/'],
     ['Prioritas Ujian', '/ruang-belajar/#prioritas-ujian'],
     ['Latihan Soal / CBT', practiceUrl],
     ['Database SKDI', '/ruang-belajar/skdi/'],
@@ -1220,7 +1220,7 @@ async function checkStudyDesign(browser, width) {
     assert.equal(await page.locator('#sumber-belajar .study-resource-grid a[href^="https://phasemed.id/"]').count(), 2);
 
     await page.getByRole('region', { name: 'Fitur Ruang Belajar' })
-      .getByRole('link', { name: 'Skill Lab', exact: true }).click();
+      .getByRole('link', { name: 'Belajar OSCE', exact: true }).click();
     await page.getByRole('heading', { name: 'Belajar OSCE' }).waitFor();
     await checkWidth(page, 'Belajar OSCE', width);
     const semesterButton = number => page.getByRole('button', { name: 'Semester ' + number });

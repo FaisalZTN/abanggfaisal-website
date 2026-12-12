@@ -1070,19 +1070,19 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
     skill_lab_chapters = block.get('skill_lab_chapters') or []
     skill_lab = (skill_lab_module(skill_lab_pdf, skill_lab_chapters) if skill_lab_pdf
                  else skill_lab_section(skill_labs) if skill_labs else '')
-    primary_shortcuts = (('#kuliah', 'Katalog Kuliah'),) if editorial else (
+    primary_shortcuts = () if editorial else (
         ('#jadwal-kuliah', 'Jadwal'),
         ('#kuliah', 'Katalog'),
-        *([('#skill-lab', 'Skill Lab')] if skill_lab else []),
+        *([('#skill-lab', 'Modul PDF Skill Lab 4')] if skill_lab else []),
         *([('#prioritas-ujian', 'Prioritas Ujian')] if blueprint else []),
         *([('#ujian', 'Jadwal Ujian')] if course else []),
     )
     secondary_shortcuts = (
         *([('#arsip-kelas', 'Arsip Kelas')] if editorial else []),
         ('pengajar/', 'Direktori dosen'),
-        *([] if course else [('#tutorial', 'Tutorial')]),
+        *([] if course or editorial else [('#tutorial', 'Tutorial')]),
         ('#guideline', 'Guideline'),
-        ('#sumber-belajar', 'Sumber belajar'),
+        *([] if editorial else [('#sumber-belajar', 'Sumber belajar')]),
         ('#beri-masukan', 'Beri masukan'),
     )
     upcoming = f"""
@@ -1203,7 +1203,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
                '<h1>Ruang Belajar</h1></div>')
     if editorial:
         sections = [('jadwal-kuliah', 'Jadwal'), ('prioritas-ujian', 'Prioritas Ujian'),
-                    ('kuliah', 'Katalog'), ('tutorial', 'Tutorial'), ('skill-lab', 'Skill Lab'),
+                    ('kuliah', 'Katalog'), ('tutorial', 'Tutorial'), ('skill-lab', 'Modul PDF Skill Lab 4'),
                     ('sumber-belajar', 'Sumber')]
         nav = '<nav class="study-index" aria-label="Bagian Ruang Belajar">' + ''.join(
             f'<a href="#{key}">{label}</a>' for key, label in sections
@@ -1213,7 +1213,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         practice_path = 'latihan-soal/'
         features = (
             (schedule_path, 'calendar-day', 'Jadwal Kuliah', 'Cek waktu, lokasi, dan pengajar dalam WITA.'),
-            ('belajar-osce/', 'stethoscope', 'Skill Lab', 'Pelajari materi keterampilan klinis dan persiapan OSCE.'),
+            ('belajar-osce/', 'stethoscope', 'Belajar OSCE', 'Pelajari materi keterampilan klinis dan persiapan OSCE.'),
             *([('#prioritas-ujian', 'target', 'Prioritas Ujian', 'Lihat topik dan distribusi soal dari blueprint ujian.')] if blueprint else []),
             (practice_path, 'checklist', 'Latihan Soal / CBT', 'Kerjakan latihan soal atau simulasi CBT.'),
             ('skdi/', 'database', 'Database SKDI', 'Cari kompetensi dokter dan tandai progres belajar.'),
