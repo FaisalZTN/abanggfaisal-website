@@ -116,7 +116,7 @@ class StudyBlockTests(unittest.TestCase):
             self.assertIn('STATUS:TENTATIVE', old_calendar)
             self.assertIn('SUMMARY:Belum terkonfirmasi: Kuliah lama', old_calendar)
             self.assertNotIn('BEGIN:VALARM', old_calendar)
-            self.assertIn('BELUM TERKONFIRMASI', pages[legacy + 'jadwal-lengkap/'])
+            self.assertIn('Sesuai jadwal awal', pages[legacy + 'jadwal-lengkap/'])
             self.assertIn('UID:aktif-baru-baru@', new_calendar)
             self.assertNotIn('SUMMARY:Kuliah lama', new_calendar)
             self.assertFalse((output / 'ruang-belajar/blok/blok-berikutnya/kalender').exists())

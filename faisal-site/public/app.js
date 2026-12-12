@@ -200,7 +200,34 @@ function initializeStudyAgenda(agenda, schedule, signal) {
     date.textContent = dateLabel.format(day);
     date.dateTime = key;
     panel.querySelector('[data-agenda-count]').textContent = `${sessions.length} kuliah`;
-    panel.querySelector('[data-agenda-empty]').hidden = sessions.length > 0;
+    const empty = panel.querySelector('[data-agenda-empty]');
+    empty.hidden = sessions.length > 0;
+    empty.textContent = panel === panels[0] ? 'Hari ini tidak ada sesi. Selamat beristirahat!'
+      : 'Besok tidak ada sesi. Kamu bisa belajar mandiri.';
+    if (!sessions.length) {
+      const next = [...slots.keys()].find(date => date > key);
+      const slot = slots.get(next)?.[0];
+      if (!slot) empty.textContent = 'Belum ada sesi terverifikasi untuk tanggal ini. Periksa lagi nanti.';
+      if (slot && (panel === panels[0] || !panels[0].querySelector('.study-following'))) {
+        const { hours, location, calendar } = slot.dataset;
+        const days = (Date.parse(next) - day.getTime()) / 86400000 + Number(panel === panels[1]);
+        const card = document.createElement('span');
+        card.className = 'study-following';
+        const title = document.createElement('strong');
+        title.textContent = 'Sesi berikutnya · ' + slot.querySelector('.study-slot-title').textContent;
+        card.append(title, (days === 1 ? 'Besok' : days + ' hari lagi') + ' · ' +
+          dateLabel.format(new Date(next)) + ' · ' + hours + (slot.dataset.start ? ' WITA · ' : ' · ') + (location || 'Lokasi belum tercantum'),
+          slot.querySelector('.study-confirmation').cloneNode(true));
+        if (calendar) {
+          const link = document.createElement('a');
+          link.href = calendar;
+          link.download = '';
+          link.textContent = 'Tambah ke kalender';
+          card.append(link);
+        }
+        empty.append(card);
+      }
+    }
     panel.querySelector('[data-agenda-list]').replaceChildren(...sessions.map(slot => cloneSlot(slot)));
   }
 
@@ -513,12 +540,18 @@ function initializePage(signal) {
       }, { signal });
     }
     dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }), { signal });
-    support.querySelector('[data-study-share]').addEventListener('click', async () => {
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        dialog.querySelector('button').focus();
+      }
+    }, { signal });
+    async function shareStudy(event) {
       const url = new URL('/ruang-belajar/', location.origin).href;
       const status = support.querySelector('[data-study-share-status]');
       const field = support.querySelector('[data-study-share-url]');
       status.hidden = field.hidden = true;
-      if (navigator.share) {
+      if (event.currentTarget.hasAttribute('data-study-share') && navigator.share) {
         try {
           await navigator.share({ title: 'Ruang Belajar', url });
           return;
@@ -537,7 +570,10 @@ function initializePage(signal) {
         status.textContent = 'Salin tautan Ruang Belajar dari kolom berikut.';
       }
       status.hidden = false;
-    }, { signal });
+    }
+    for (const button of support.querySelectorAll('[data-study-share], [data-study-copy]')) {
+      button.addEventListener('click', shareStudy, { signal });
+    }
   }
   const osce = document.querySelector('[data-study-osce]');
   if (osce) {
@@ -642,6 +678,39 @@ function initializePage(signal) {
     }, { signal });
   }
 
+  const indexNav = document.querySelector('.study-index');
+  if (indexNav && 'IntersectionObserver' in window) {
+    const links = [...indexNav.children];
+    const sections = links.map(link => document.querySelector(link.hash));
+    const header = document.querySelector('body > header');
+    const highlight = () => {
+      const visible = sections.filter(section => {
+        const box = section.getBoundingClientRect();
+        return box.bottom > header.offsetHeight + indexNav.offsetHeight && box.top < innerHeight * .55;
+      });
+      const current = visible.find(section => '#' + section.id === location.hash) || visible[0];
+      if (!current) return;
+      const active = links[sections.indexOf(current)];
+      if (active.hasAttribute('aria-current')) return;
+      links.forEach(link => link.removeAttribute('aria-current'));
+      active.setAttribute('aria-current', 'location');
+      indexNav.scrollLeft = active.offsetLeft - (indexNav.clientWidth - active.offsetWidth) / 2;
+    };
+    let observer;
+    function observeSections() {
+      observer?.disconnect();
+      indexNav.style.top = header.offsetHeight + 'px';
+      const top = header.offsetHeight + indexNav.offsetHeight;
+      observer = new IntersectionObserver(highlight, {
+        rootMargin: '-' + top + 'px 0px -' + Math.round(innerHeight * .45) + 'px 0px'
+      });
+      sections.forEach(section => observer.observe(section));
+    }
+    observeSections();
+    window.addEventListener('resize', observeSections, { signal });
+    window.addEventListener('hashchange', highlight, { signal });
+    signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+  }
   const feedback = document.querySelector('[data-study-feedback]');
   const feedbackToggle = document.querySelector('[data-feedback-toggle]');
   feedbackToggle?.addEventListener('click', () => {
@@ -697,6 +766,32 @@ function initializePage(signal) {
       })
       .catch(() => {});
   }
+  const messageField = feedback?.elements.message;
+  function updateLength() {
+    feedback.querySelector('#feedback-length').textContent = messageField.value.length + ' / 1200 karakter';
+  }
+  if (feedback) {
+    messageField.addEventListener('input', updateLength, { signal });
+    for (const field of feedback.querySelectorAll('.study-feedback-field :is(input,select,textarea)')) {
+      const error = document.createElement('small');
+      error.id = field.id + '-error';
+      error.className = 'study-field-error';
+      error.hidden = true;
+      field.after(error);
+      field.setAttribute('aria-describedby', [field.getAttribute('aria-describedby'), error.id].filter(Boolean).join(' '));
+      const validate = () => {
+        const problem = field.validity.valueMissing ? 'Lengkapi kolom ini.'
+          : field.validity.typeMismatch ? 'Masukkan alamat email yang valid.' : field.validationMessage;
+        field.setAttribute('aria-invalid', String(Boolean(problem)));
+        error.hidden = !problem;
+        error.textContent = problem ? '⚠ ' + problem : '';
+      };
+      field.addEventListener('invalid', validate, { signal });
+      field.addEventListener('input', () => {
+        if (!error.hidden) validate();
+      }, { signal });
+    }
+  }
   feedback?.addEventListener('submit', async event => {
     event.preventDefault();
     const button = feedback.querySelector('button[type="submit"]');
@@ -711,6 +806,7 @@ function initializePage(signal) {
       return;
     }
     button.disabled = true;
+    button.textContent = 'Mengirim…';
     failure.textContent = '';
     status.dataset.state = 'pending';
     status.textContent = 'Mengirim masukan…';
@@ -728,6 +824,7 @@ function initializePage(signal) {
       if (!response.ok) throw new Error('Feedback submission failed');
       const result = publish ? await response.json() : null;
       feedback.reset();
+      updateLength();
       if (challengeHost) challengeHost.hidden = true;
       status.dataset.state = 'success';
       status.textContent = result?.pending ? 'Masukan terkirim. Komentar menunggu persetujuan.'
@@ -739,6 +836,7 @@ function initializePage(signal) {
     } finally {
       if (publish && !signal.aborted && challengeWidget !== undefined) challengeApi.reset(challengeWidget);
       button.disabled = false;
+      button.textContent = 'Kirim masukan';
     }
   }, { signal });
 
@@ -754,13 +852,44 @@ function initializePage(signal) {
       : null;
     const step = Number(results.dataset.pageSize) || cards.length || 1;
     let limit = step;
+    const hasMaterial = document.querySelector('#has-material');
+    const chips = document.querySelector('[data-filter-chips]');
+    const clear = document.querySelector('[data-filter-reset]');
+    const withMaterial = new Set(hasMaterial ? cards.filter(card => card.querySelector('[data-available="1"]')) : []);
+    const controls = { cari: search, departemen: category, urut: sort, materi: hasMaterial };
+    function syncFilters() {
+      const url = new URL(location.href);
+      chips.replaceChildren();
+      for (const [key, field] of Object.entries(controls)) {
+        const value = field === hasMaterial ? (field.checked ? '1' : '') : field.value.trim();
+        if (!value || (field === sort && value === 'module')) {
+          url.searchParams.delete(key);
+          continue;
+        }
+        url.searchParams.set(key, value);
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        const label = field === hasMaterial ? 'Ada materi' : field.selectedOptions?.[0]?.textContent || value;
+        chip.textContent = label + ' ×';
+        chip.setAttribute('aria-label', 'Hapus filter ' + label);
+        chip.onclick = () => {
+          if (field === hasMaterial) field.checked = false;
+          else field.value = field === sort ? 'module' : '';
+          sort.dispatchEvent(new Event('change'));
+          field.focus();
+        };
+        chips.append(chip);
+      }
+      clear.hidden = !chips.childElementCount;
+      if (url.href !== location.href) history.replaceState(history.state, '', url);
+    }
     function filter() {
       const query = search.value.trim().toLocaleLowerCase('id');
       const terms = studyWords ? studySearchWords(query) : [];
       const selectedCategory = journalCategories?.querySelector(':checked')?.value ?? category?.value;
       let count = 0;
       for (const card of cards) {
-        const matches = (!selectedCategory || card.dataset.category === selectedCategory)
+        const matches = (!hasMaterial?.checked || withMaterial.has(card)) && (!selectedCategory || card.dataset.category === selectedCategory)
           && (studyWords
             ? Number.isFinite(studyMatchScore(terms, studyWords.get(card)))
             : (card.dataset.search + ' ' + card.dataset.category).toLocaleLowerCase('id').includes(query));
@@ -769,6 +898,10 @@ function initializePage(signal) {
       document.querySelector('#empty').hidden = count > 0;
       document.querySelector('#count').textContent = count > limit
         ? limit + ' dari ' + count + ' hasil' : count + (journalCategories ? ' tulisan' : ' hasil');
+      if (hasMaterial) {
+        document.querySelector('#count').textContent = 'Menampilkan ' + count + ' dari ' + cards.length + ' kuliah';
+        syncFilters();
+      }
       if (more) more.hidden = count <= limit;
     }
     function reset() { limit = step; filter(); }
@@ -780,25 +913,52 @@ function initializePage(signal) {
       const target = cards.find(card => card.id && '#' + card.id === location.hash);
       if (catalogue && (target || location.hash === '#kuliah')) catalogue.open = true;
       if (!target) return;
-      search.value = '';
-      category.value = '';
-      limit = Math.max(limit, cards.indexOf(target) + 1);
-      filter();
+      if (!hasMaterial || target.hidden) {
+        search.value = '';
+        category.value = '';
+        if (hasMaterial) hasMaterial.checked = false;
+        limit = Math.max(limit, cards.indexOf(target) + 1);
+        filter();
+      }
       const title = target.querySelector('h3');
       title.tabIndex = -1;
       title.focus({ preventScroll: true });
       target.scrollIntoView({ block: 'start' });
     }
-    search.addEventListener('input', reset);
+    let timer;
+    search.addEventListener('input', () => {
+      clearTimeout(timer);
+      if (hasMaterial) timer = setTimeout(reset, 200);
+      else reset();
+    }, { signal });
+    signal.addEventListener('abort', () => clearTimeout(timer), { once: true });
     (journalCategories ?? category).addEventListener('change', reset);
     if (sort) {
-      sort.addEventListener('change', () => {
+      const params = new URLSearchParams(location.search);
+      search.value = params.get('cari') || '';
+      category.value = params.get('departemen') || '';
+      if (!category.value) category.value = '';
+      sort.value = params.get('urut') || 'module';
+      if (!sort.value) sort.value = 'module';
+      hasMaterial.checked = params.get('materi') === '1';
+      if (search.value || category.value || hasMaterial.checked || sort.value !== 'module') catalogue.open = true;
+      hasMaterial.addEventListener('change', reset, { signal });
+      clear.addEventListener('click', () => {
+        search.value = category.value = '';
+        hasMaterial.checked = false;
+        sort.value = 'module';
+        reorder();
+        search.focus();
+      }, { signal });
+      function reorder() {
         const ordered = sort.value === 'date'
           ? [...cards].sort((left, right) => (left.dataset.sortDate || '9999').localeCompare(right.dataset.sortDate || '9999'))
-          : cards;
+          : sort.value === 'material' ? [...cards].sort((a, b) => withMaterial.has(b) - withMaterial.has(a)) : cards;
         results.append(...ordered);
         filter();
-      });
+      }
+      sort.addEventListener('change', reorder, { signal });
+      reorder();
       window.addEventListener('hashchange', revealLinkedCard, { signal });
       document.addEventListener('click', event => {
         const anchor = event.target.closest('a[href]');
@@ -809,8 +969,11 @@ function initializePage(signal) {
           const material = linkedCard?.querySelector('.study-material');
           if (material) material.open = true;
         }
-        if (anchor.hash === location.hash) {
-          if (linkedCard) event.preventDefault();
+        if (linkedCard) {
+          event.preventDefault();
+          if (anchor.hash !== location.hash) history.pushState(history.state, '', anchor.hash);
+          revealLinkedCard();
+        } else if (anchor.hash === location.hash) {
           revealLinkedCard();
         }
       }, { signal });
@@ -871,21 +1034,27 @@ function initializePage(signal) {
       cancelAlignment();
       signal.removeEventListener('abort', cancelAlignment);
     }
-    fetch(scheduleSource.dataset.scheduleSource, { signal })
-      .then(response => {
+    const errorPanel = agenda.querySelector('[data-schedule-error]');
+    const summary = document.querySelector('[data-study-next]');
+    async function loadAgenda() {
+      errorPanel.hidden = true;
+      summary?.setAttribute('aria-busy', 'true');
+      try {
+        const response = await fetch(scheduleSource.dataset.scheduleSource, { signal });
         if (!response.ok) throw new Error('Schedule unavailable');
-        return response.json();
-      })
-      .then(({ markup }) => {
+        const { markup } = await response.json();
         if (signal.aborted) return;
         if (typeof markup !== 'string') throw new Error('Schedule unavailable');
-        const schedule = new DOMParser().parseFromString(markup, 'text/html');
-        initializeStudyAgenda(agenda, schedule, signal);
-      })
-      .catch(() => {
-        if (!signal.aborted) agenda.querySelector('[data-schedule-error]').hidden = false;
-      })
-      .finally(finishAlignment);
+        initializeStudyAgenda(agenda, new DOMParser().parseFromString(markup, 'text/html'), signal);
+      } catch {
+        if (!signal.aborted) errorPanel.hidden = false;
+      } finally {
+        summary?.removeAttribute('aria-busy');
+        finishAlignment();
+      }
+    }
+    errorPanel.querySelector('button').addEventListener('click', loadAgenda, { signal });
+    void loadAgenda();
   }
   const unifiedSearch = document.querySelector('#study-search');
   if (unifiedSearch) {
@@ -1112,7 +1281,7 @@ if (primaryRoutes.has(renderedPath) && !location.search) {
     ++navigationVersion;
     pageTransition?.skipTransition();
     const destination = new URL(location.href);
-    if (destination.pathname === renderedPath && !destination.search) return;
+    if (destination.pathname === renderedPath && (!destination.search || document.querySelector('#has-material'))) return;
     if (isPrimaryRoute(destination)) visitPage(destination, true);
     else location.reload();
   });
@@ -1141,7 +1310,6 @@ const siteVisitors = document.querySelector('.site-visitors');
 if (siteVisitors) {
   const endpoint = '/api/site-visitors';
   const counters = [...siteVisitors.querySelectorAll('[data-visit-count]')];
-  const status = siteVisitors.querySelector('.site-visitors-status');
   const number = new Intl.NumberFormat('id-ID');
   let busy = false;
   let lastRefresh = 0;
@@ -1174,9 +1342,9 @@ if (siteVisitors) {
         throw new Error('Invalid visitor counts');
       }
       for (const el of counters) el.textContent = number.format(counts[el.dataset.visitCount]);
-      status.hidden = true;
+      siteVisitors.hidden = false;
     } catch {
-      status.hidden = false;
+      siteVisitors.hidden = true;
     } finally {
       busy = false;
       lastRefresh = Date.now();

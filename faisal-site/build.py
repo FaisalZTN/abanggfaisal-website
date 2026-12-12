@@ -202,14 +202,13 @@ def write(path,title,desc,body,section='home',item=None):
             <a href="/ruang-belajar/#dukungan">{site_icon("coffee")} Traktir kopi {site_icon("external-link")}</a>
           </div>
         </div>
-      {'''<section class="site-visitors" aria-label="Pengunjung unik per browser">
+      {'''<section class="site-visitors" hidden aria-label="Pengunjung unik per browser">
         <h2>Pengunjung website</h2>
         <dl>
-          <div><dt>Hari ini (WITA)</dt><dd data-visit-count="daily">—</dd></div>
-          <div><dt>7 hari terakhir</dt><dd data-visit-count="weekly">—</dd></div>
-          <div><dt>30 hari terakhir</dt><dd data-visit-count="monthly">—</dd></div>
+          <div><dt>Hari ini (WITA)</dt><dd data-visit-count="daily"></dd></div>
+          <div><dt>7 hari terakhir</dt><dd data-visit-count="weekly"></dd></div>
+          <div><dt>30 hari terakhir</dt><dd data-visit-count="monthly"></dd></div>
         </dl>
-        <p class="site-visitors-status" hidden>Statistik sementara tidak tersedia.</p>
       </section>''' if not noindex and path != '/404.html' else ''}
       </div>
       <div class="site-footer-bottom">
