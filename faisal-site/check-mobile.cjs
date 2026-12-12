@@ -740,7 +740,7 @@ async function checkAuditRepairs(browser) {
     assert.equal(await page.locator('#metpen-session-count').textContent(), '17 soal');
     await page.getByRole('radio', { name: /Simulasi CBT/ }).check();
     assert.equal(await page.locator('#metpen-session-review').textContent(), 'Setelah sesi');
-    await page.getByRole('button', { name: 'Mulai simulasi' }).click();
+    await page.getByRole('button', { name: 'Mulai Simulasi CBT' }).click();
     await page.locator('#metpen-question').waitFor();
     assert.ok(await page.getByRole('button', { name: 'Cek jawaban' }).isHidden());
     await page.locator('#metpen-options label').first().click();
@@ -1326,7 +1326,7 @@ async function checkStudyDesign(browser, width) {
       assert.ok(question, 'question is present in selected package');
       return question;
     };
-    await page.getByRole('button', { name: 'Mulai latihan' }).click();
+    await page.getByRole('button', { name: 'Mulai Latihan' }).click();
     const question = await currentQuestion();
     const incorrect = (question.correct + 1) % question.options.length;
     const questionHeading = page.locator('#metpen-question');
@@ -1379,7 +1379,7 @@ async function checkStudyDesign(browser, width) {
     await change.click();
     await confirmAction();
     await page.getByRole('radio', { name: /Simulasi CBT/ }).check();
-    await page.getByRole('button', { name: 'Mulai simulasi' }).click();
+    await page.getByRole('button', { name: 'Mulai Simulasi CBT' }).click();
     if (mobile) await options.first().click();
     else {
       await page.keyboard.press('1');
@@ -1412,7 +1412,7 @@ async function checkStudyDesign(browser, width) {
     bank = await (await page.request.get(new URL(await packageOption.getAttribute('data-bank'), base).href)).json();
     assert.equal(bank.questions.length, 34);
     await page.getByRole('radio', { name: /^Latihan/ }).check();
-    await page.getByRole('button', { name: 'Mulai latihan' }).click();
+    await page.getByRole('button', { name: 'Mulai Latihan' }).click();
     const farmakologiQuestion = await currentQuestion();
     await options.nth(farmakologiQuestion.correct).click();
     await score.click();
@@ -1443,7 +1443,7 @@ async function checkStudyDesign(browser, width) {
       }
       const practice = id === 'ksi-mata' || id === 'ksi-kulit-kelamin';
       await page.getByRole('radio', { name: practice ? /^Latihan/ : /Simulasi CBT/ }).check();
-      await page.getByRole('button', { name: practice ? 'Mulai latihan' : 'Mulai simulasi' }).click();
+      await page.getByRole('button', { name: practice ? 'Mulai Latihan' : 'Mulai Simulasi CBT' }).click();
       const media = page.locator('#metpen-question-media');
       if (id === 'ksi-kulit-kelamin') {
         assert.ok(await media.isHidden());
@@ -1482,7 +1482,7 @@ async function checkStudyDesign(browser, width) {
       assert.equal(bank.questions.length, count);
       const practice = year !== 2023;
       await page.getByRole('radio', { name: practice ? /^Latihan/ : /Simulasi CBT/ }).check();
-      await page.getByRole('button', { name: practice ? 'Mulai latihan' : 'Mulai simulasi' }).click();
+      await page.getByRole('button', { name: practice ? 'Mulai Latihan' : 'Mulai Simulasi CBT' }).click();
       const question = await currentQuestion();
       assert.equal(await options.count(), question.options.length);
       await options.nth(question.correct).click();

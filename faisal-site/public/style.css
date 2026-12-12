@@ -2848,6 +2848,8 @@ body:has(.public-study) > header #nav a { min-height: 44px; }
 
 .metpen-setting { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
 #metpen-setup .metpen-setting input { width: auto; margin: 0; }
+.metpen-setting-disabled { color: var(--muted); cursor: not-allowed; }
+.metpen-setting-help { margin: -.35rem 0 .5rem; }
 #metpen-saved-session { border-top: 1px solid var(--line); margin-top: .75rem; }
 
 .metpen-clock.is-low { border-color: var(--answer-wrong-line); background: var(--answer-wrong-bg); color: var(--answer-wrong-ink); }

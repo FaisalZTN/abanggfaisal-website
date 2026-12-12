@@ -236,10 +236,19 @@
     const count = el('limit').value === 'all' ? size : Number(el('limit').value);
     const exam = el('setup').querySelector('form').elements.mode.value === 'exam';
     el('session-count').textContent = count + ' soal';
-    el('untimed-setting').hidden = exam;
+    const untimed = el('untimed');
+    if (exam && !untimed.disabled) untimed.dataset.previous = untimed.checked;
+    untimed.disabled = exam;
+    if (exam) untimed.checked = false;
+    else if (untimed.dataset.previous) {
+      untimed.checked = untimed.dataset.previous === 'true';
+      delete untimed.dataset.previous;
+    }
+    el('untimed-help').hidden = !exam;
+    el('untimed-setting').classList.toggle('metpen-setting-disabled', exam);
     el('session-time').textContent = !exam && el('untimed').checked ? 'Tanpa batas waktu' : count + ' menit';
     el('session-review').textContent = exam ? 'Setelah sesi' : 'Saat latihan';
-    el('start').textContent = exam ? 'Mulai simulasi' : 'Mulai latihan';
+    el('start').textContent = exam ? 'Mulai Simulasi CBT' : 'Mulai Latihan';
   }
 
   function answered() {

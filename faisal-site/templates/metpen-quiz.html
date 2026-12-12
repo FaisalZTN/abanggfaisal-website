@@ -56,9 +56,10 @@
         <option value="10">10 soal</option><option value="25">25 soal</option>
         <option value="50">50 soal</option><option value="all" selected>Semua soal</option>
       </select>
-      <label id="metpen-untimed-setting" class="metpen-setting"><input id="metpen-untimed" type="checkbox"> Latihan tanpa batas waktu</label>
+      <label id="metpen-untimed-setting" class="metpen-setting"><input id="metpen-untimed" type="checkbox" aria-describedby="metpen-untimed-help"> Latihan tanpa batas waktu</label>
+      <p id="metpen-untimed-help" class="meta metpen-setting-help" hidden>Simulasi CBT selalu berwaktu.</p>
       <label class="metpen-setting"><input id="metpen-shuffle" type="checkbox"> Acak urutan soal</label>
-      <div class="metpen-actions"><button class="btn" id="metpen-start" aria-disabled="true">Mulai latihan</button></div>
+      <div class="metpen-actions"><button class="btn" id="metpen-start" aria-disabled="true">Mulai Latihan</button></div>
     </form>
     <aside class="metpen-mode-guide" aria-labelledby="metpen-session-title">
       <h2 id="metpen-session-title">Ringkasan sesi</h2>
