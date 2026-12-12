@@ -121,9 +121,9 @@ async function checkStudyFlow(page, width) {
   await page.waitForFunction(() => document.activeElement.matches('#insect-bites h3'));
   await checkWidth(page, 'Katalog terbuka', width);
   const card = page.locator('#insect-bites');
-  await card.getByText('Bahan belajar', { exact: true }).click();
+  await card.getByText('Detail', { exact: true }).click();
   assert.ok(await card.getByRole('link', { name: /Reaksi Gigitan Serangga/ }).isVisible());
-  await checkWidth(page, 'Bahan belajar terbuka', width);
+  await checkWidth(page, 'Detail terbuka', width);
 
   const search = page.getByRole('searchbox', { name: 'Cari materi atau dosen' });
   await search.fill('gigitan serangga');
@@ -137,7 +137,14 @@ async function checkStudyFlow(page, width) {
   await search.fill('gigtan serangga');
   assert.ok(await card.isVisible());
   await search.fill('bukan-sesi');
-  assert.ok(await page.locator('#empty').isVisible());
+  await page.locator('#empty').waitFor();
+  assert.equal(new URL(page.url()).searchParams.get('cari'), 'bukan-sesi');
+  await page.locator('[data-filter-reset]').click();
+  await page.check('#has-material');
+  assert.ok(await page.locator('#results article:visible').count() > 0);
+  assert.equal(await page.locator('#results article:visible [data-available="0"]').count(), 0);
+  await page.locator('[data-filter-chips] button').click();
+  assert.equal(await page.locator('#has-material').isChecked(), false);
 
   await page.locator('.study-block-picker > summary').click();
   const pendingBlock = page.locator('.study-block-selector').getByText('Blok berikutnya Segera hadir', { exact: true });
@@ -188,7 +195,7 @@ async function checkExamPriorities(page, width) {
   assert.equal(await panel.evaluate(element => element.open), true);
   await heading.press('Enter');
   assert.equal(await panel.evaluate(element => element.open), false);
-  await page.getByRole('link', { name: 'Prioritas Ujian', exact: true }).click();
+  await page.locator('.study-feature-list').getByRole('link', { name: 'Prioritas Ujian', exact: true }).click();
   const priorities = page.locator('#prioritas-ujian');
   await page.waitForFunction(() => document.querySelector('.study-exam-panel').open);
   assert.equal(await priorities.locator('.study-topic > summary').count(), 9);
@@ -545,7 +552,7 @@ async function checkInteractiveAccessibility(browser) {
       await toggle.press('Enter');
       assert.equal(await toggle.textContent(), 'Tutup form');
       assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
-      assert.equal(await feedback.getByRole('checkbox', { name: /Izinkan nama/ }).isChecked(), false);
+      assert.equal(await feedback.getByRole('checkbox', { name: /Komentar publik/ }).isChecked(), false);
       await feedback.getByLabel('Topik masukan').selectOption({ label: 'Materi belajar' });
       await feedback.getByLabel('Nama (wajib)', { exact: true }).fill('Penguji');
       await feedback.getByLabel('Pesan (wajib)', { exact: true }).fill('Uji pesan gagal.');
@@ -597,7 +604,7 @@ async function checkInteractiveAccessibility(browser) {
         await feedback.getByLabel('Topik masukan').selectOption({ label: 'Materi belajar' });
         await feedback.getByLabel('Nama (wajib)', { exact: true }).fill('Penguji');
         await feedback.getByLabel('Pesan (wajib)', { exact: true }).fill('Uji tantangan.');
-        await feedback.getByRole('checkbox', { name: /Izinkan nama/ }).check();
+        await feedback.getByRole('checkbox', { name: /Komentar publik/ }).check();
         await feedback.locator('[name="cf-turnstile-response"]').waitFor({ state: 'attached' });
         await feedback.getByRole('button', { name: 'Kirim masukan' }).click();
         await feedback.getByRole('status').filter({ hasText: 'Komentar menunggu persetujuan' }).waitFor();
@@ -633,7 +640,7 @@ async function checkAuditRepairs(browser) {
     assert.match(await pacu.textContent(), /13:00–15:00.*RKB 4/s);
     assert.equal(await monday.getByText(/perioperatif serta PACU/).count(), 0);
     for (const row of [eye, skin, pacu]) {
-      const badge = row.getByText('TERKONFIRMASI', { exact: true });
+      const badge = row.getByText('Pasti', { exact: true });
       assert.ok(await badge.isVisible());
       assert.equal(await badge.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(35, 116, 71)');
     }
@@ -658,9 +665,9 @@ async function checkAuditRepairs(browser) {
     assert.equal(await jump.getAttribute('href'), '#jadwal-2026-12-08');
     const tuesday = page.locator('#jadwal-2026-12-08 + ul .study-slot');
     assert.equal(await tuesday.count(), 3);
-    assert.match(await tuesday.nth(0).textContent(), /08:30–10:00.*Antivirus.*TERKONFIRMASI.*Zoom Meeting/s);
-    assert.match(await tuesday.nth(1).textContent(), /10:00–12:00.*Farmakoterapi penyakit infeksi jamur.*TERKONFIRMASI.*RKB 4/s);
-    assert.match(await tuesday.nth(2).textContent(), /12:00–16:00.*Skill Lab.*TERKONFIRMASI.*Instruktur Skill Lab.*Ruangan Skill Lab.*Jadwal bisa berubah/s);
+    assert.match(await tuesday.nth(0).textContent(), /08:30–10:00.*Antivirus.*Pasti.*Zoom Meeting/s);
+    assert.match(await tuesday.nth(1).textContent(), /10:00–12:00.*Farmakoterapi penyakit infeksi jamur.*Pasti.*RKB 4/s);
+    assert.match(await tuesday.nth(2).textContent(), /12:00–16:00.*Skill Lab.*Pasti.*Instruktur Skill Lab.*Ruangan Skill Lab.*Jadwal bisa berubah/s);
     const skillLab = await (await page.request.get(calendar + 'kuliah-skill-lab-2026-12-08.ics')).text();
     assert.match(skillLab, /DTSTART:20261208T040000Z/);
     assert.match(skillLab, /DTEND:20261208T080000Z/);
@@ -674,7 +681,7 @@ async function checkAuditRepairs(browser) {
     await page.clock.setFixedTime(new Date('2026-12-09T04:15:00Z'));
     await page.goto(base + '/ruang-belajar/');
     await page.locator('[data-next-title]').getByText(/perioperatif serta PACU/).waitFor();
-    await page.locator('[data-next-confirmation]').getByText('TERKONFIRMASI', { exact: true }).waitFor();
+    await page.locator('[data-next-confirmation]').getByText('Pasti', { exact: true }).waitFor();
     await checkWidth(page, 'Ringkasan Jadwal PACU', 400);
 
     await page.goto(base + '/about/');
@@ -774,6 +781,7 @@ async function checkJournalAccessibility(browser) {
       viewport: { width, height: 867 }, isMobile: width < 768, hasTouch: width < 768,
       forcedColors: 'active', reducedMotion: 'reduce',
     });
+    await page.route('**/api/site-visitors', route => route.fulfill({ json: { daily: 2, weekly: 4, monthly: 6 } }));
     let finishRetry;
     const retryResponse = new Promise(resolve => { finishRetry = resolve; });
     const selectedMarker = locator => locator.evaluate(el => getComputedStyle(el).textDecorationLine);
@@ -870,8 +878,8 @@ async function checkRemainingDeepLink(browser) {
       const target = page.locator('#sisa-kelas');
       const waitForAnchor = () => page.waitForFunction(() => {
         const top = document.querySelector('#sisa-kelas').getBoundingClientRect().top;
-        const headerBottom = document.querySelector('body > header').getBoundingClientRect().bottom;
-        return top >= headerBottom && top - headerBottom < 30;
+        const headerBottom = document.querySelector('.study-index').getBoundingClientRect().bottom;
+        return top >= headerBottom && top - headerBottom < 58;
       });
       const holdAgenda = () => new Promise(ready => {
         void page.route(/study-agenda-[a-f0-9]+[.]json$/, async route => {
