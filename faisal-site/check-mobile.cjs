@@ -1466,6 +1466,32 @@ async function checkStudyDesign(browser, width) {
         await page.getByRole('button', { name: 'Latihan baru' }).click();
       }
     }
+    for (const [year, count] of [[2021, 31], [2022, 69], [2023, 122]]) {
+      await page.getByLabel('Paket ujian').selectOption('ksi-ub-' + year);
+      await page.getByText(count + ' soal', { exact: true }).waitFor();
+      assert.equal(await packageOption.textContent(), 'UB ' + year);
+      bank = await (await page.request.get(new URL(await packageOption.getAttribute('data-bank'), base).href)).json();
+      assert.equal(bank.questions.length, count);
+      const practice = year !== 2023;
+      await page.getByRole('radio', { name: practice ? /^Latihan/ : /Simulasi CBT/ }).check();
+      await page.getByRole('button', { name: practice ? 'Mulai latihan' : 'Mulai simulasi' }).click();
+      const question = await currentQuestion();
+      assert.equal(await options.count(), question.options.length);
+      await options.nth(question.correct).click();
+      if (practice) {
+        await score.click();
+        await feedback.getByText(question.explanation, { exact: true }).waitFor();
+        await checkWidth(page, 'UB ' + year, width);
+        await page.getByRole('button', { name: 'Ganti paket atau mode' }).click();
+      } else {
+        assert.ok(await feedback.isHidden());
+        page.once('dialog', dialog => dialog.accept());
+        await page.getByRole('button', { name: 'Selesai & lihat hasil' }).click();
+        await page.getByRole('button', { name: 'Semua soal', exact: true }).click();
+        assert.equal(await page.locator('#metpen-review summary').count(), count);
+        await page.getByRole('button', { name: 'Latihan baru' }).click();
+      }
+    }
     await block.selectOption('metpen');
     await page.getByRole('button', { name: 'Lihat hasil sebelumnya' }).waitFor();
     assert.equal(await packageOption.textContent(), 'UAS Metodologi Penelitian II');
