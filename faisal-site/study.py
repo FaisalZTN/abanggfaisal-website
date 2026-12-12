@@ -1157,6 +1157,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
     feedback = """
     <details class="study-section study-collapsible" id="beri-masukan">
       <summary><h2 id="study-feedback-heading">Beri masukan</h2></summary>
+      <div class="study-feedback-layout">
       <div class="study-feedback-panel">
         <div class="study-feedback-intro">
           <p>Laporkan kendala atau usulkan materi baru.</p>
@@ -1205,7 +1206,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
           </div>
         </form>
       </div>
-    """ + comment_history + "</details>"
+    """ + comment_history + "</div></details>"
     heading = (f'<div class="study-heading"><p class="eyebrow">{e(subtitle)}</p>'
                '<h1>Ruang Belajar</h1></div>')
     if editorial:

@@ -924,7 +924,7 @@ details[open] > summary::after {
 /* Let all controls inherit a transparent browser tap overlay. */
 :root { -webkit-tap-highlight-color: transparent; }
 
-#beri-masukan {
+.study-feedback-layout {
   display: grid;
   grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
   align-items: start;
@@ -974,7 +974,7 @@ details[open] > summary::after {
 .study-feedback-actions p:not(:empty) { margin-block-start: .55rem; }
 
 @media (max-width: 740px) {
-  #beri-masukan, .study-feedback-pair { grid-template-columns: minmax(0, 1fr); }
+  .study-feedback-layout, .study-feedback-pair { grid-template-columns: minmax(0, 1fr); }
   .study-feedback-form .btn { inline-size: 100%; }
 }
 

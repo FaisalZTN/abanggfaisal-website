@@ -538,6 +538,8 @@ async function checkInteractiveAccessibility(browser) {
       const feedback = page.locator('[data-study-feedback]');
       const toggle = page.locator('[data-feedback-toggle]');
       const comments = page.getByRole('region', { name: 'Komentar publik' });
+      assert.equal(await page.locator('#beri-masukan').evaluate(element => element.open), false);
+      await page.locator('#beri-masukan > summary').click();
       await comments.getByText('Materinya membantu.').waitFor();
       assert.ok(await feedback.isHidden());
       assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
@@ -600,6 +602,7 @@ async function checkInteractiveAccessibility(browser) {
             };
           ` }));
         await page.reload();
+        await page.locator('#beri-masukan > summary').click();
         await toggle.click();
         await feedback.getByLabel('Topik masukan').selectOption({ label: 'Materi belajar' });
         await feedback.getByLabel('Nama (wajib)', { exact: true }).fill('Penguji');
@@ -1163,6 +1166,7 @@ async function checkStudyDesign(browser, width) {
     assert.deepEqual(await layout(), closed);
     assert.ok(await trigger.evaluate(element => document.activeElement === element));
 
+    await page.locator('#dukungan > summary').click();
     const support = page.getByRole('region', { name: 'Terbantu dengan Ruang Belajar?' });
     const posterDialog = page.getByRole('dialog', { name: 'Traktir kopi via QRIS' });
     const posterLink = support.getByRole('link', { name: 'Traktir kopi via QRIS' });
