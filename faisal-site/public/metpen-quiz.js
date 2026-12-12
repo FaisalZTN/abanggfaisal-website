@@ -554,8 +554,8 @@
     const available = packages.filter(option => option.dataset.block === el('block').value);
     const groups = [
       ['Ujian resmi', available.filter(option => option.hasAttribute('data-blueprint'))],
-      ['Arsip UB per tahun', available.filter(option => option.value.startsWith('ksi-ub-')).reverse()],
-      ['Semua bank soal', available.filter(option => !option.hasAttribute('data-blueprint') && !option.value.startsWith('ksi-ub-'))],
+      ['Arsip ujian (UB 2021–2023)', available.filter(option => option.value.startsWith('ksi-ub-')).reverse()],
+      ['Per departemen', available.filter(option => !option.hasAttribute('data-blueprint') && !option.value.startsWith('ksi-ub-'))],
     ];
     selector.replaceChildren(...groups.flatMap(([label, options]) => {
       if (!options.length) return [];
@@ -565,6 +565,7 @@
       return [group];
     }));
     selector.value = available.some(option => option.value === preferred) ? preferred : available[0].value;
+    el('package-help').hidden = !available.some(option => option.value.startsWith('ksi-ub-'));
   }
 
   let bankRequest;

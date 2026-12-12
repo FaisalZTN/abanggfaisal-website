@@ -640,7 +640,7 @@ def render_exam_priorities(blueprint, lectures, teachers, base, e, *, compact=Fa
             else '<p class="study-exam-practice meta">Paket belum tersedia</p>')
         rows.append(
             '<details class="study-topic">'
-            f'<summary><span>{e(item.get("label", item["name"]))}</span>'
+            f'<summary><span>{e(item["name"])}</span>'
             f'<span class="study-exam-weight">{count} soal · {percent}'
             f'<progress aria-label="Bobot soal" value="{count}" max="{total}"></progress></span></summary>'
             f'<div class="study-topic-body"><p><strong>Fokus latihan</strong> {e(item["focus"])}</p>'

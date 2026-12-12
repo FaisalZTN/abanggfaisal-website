@@ -1406,7 +1406,7 @@ async function checkStudyDesign(browser, width) {
     await page.getByText('34 soal', { exact: true }).waitFor();
     assert.equal(await packageLabel(), 'Farmakologi');
     assert.deepEqual(await page.locator('#metpen-package option').evaluateAll(options => options.map(option => option.dataset.label)),
-      ['UB 2023', 'UB 2022', 'UB 2021', 'Farmakologi', 'Ilmu Penyakit Mata', 'Ilmu Bedah', 'Praktikum Parasitologi', 'Parasitologi (Teori)', 'Ilmu Kulit dan Kelamin']);
+      ['UB 2023', 'UB 2022', 'UB 2021', 'Farmakologi', 'Ilmu Penyakit Mata', 'Ilmu Bedah', 'Praktikum Parasitologi', 'Parasitologi (Teori)', 'Ilmu Penyakit Kulit dan Kelamin']);
     assert.equal(await page.locator('#metpen-session-time').textContent(), '34 menit');
     assert.ok(await page.locator('#metpen-deck').isHidden());
     bank = await (await page.request.get(new URL(await packageOption.getAttribute('data-bank'), base).href)).json();
@@ -1429,7 +1429,7 @@ async function checkStudyDesign(browser, width) {
       ['ksi-bedah', 'Ilmu Bedah', 48],
       ['ksi-parasitologi', 'Praktikum Parasitologi', 30],
       ['ksi-parasitologi-teori', 'Parasitologi (Teori)', 30],
-      ['ksi-kulit-kelamin', 'Ilmu Kulit dan Kelamin', 40],
+      ['ksi-kulit-kelamin', 'Ilmu Penyakit Kulit dan Kelamin', 40],
     ]) {
       await page.getByLabel('Paket ujian').selectOption(id);
       await page.getByText(count + ' soal', { exact: true }).waitFor();
