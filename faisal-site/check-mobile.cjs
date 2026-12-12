@@ -735,7 +735,7 @@ async function checkAuditRepairs(browser) {
     await page.getByRole('link', { name: 'Latihan Soal / CBT', exact: true }).click();
     await page.waitForURL('**/ruang-belajar/latihan-uas-metodologi-penelitian-ii/');
     await page.getByRole('heading', { name: 'Siapkan sesi' }).waitFor();
-    assert.equal(await page.locator('#metpen-session-count').textContent(), '50 soal');
+    await page.locator('#metpen-session-count').filter({ hasText: /^50 soal$/ }).waitFor();
     await page.locator('#metpen-deck').selectOption('new');
     assert.equal(await page.locator('#metpen-session-count').textContent(), '17 soal');
     await page.getByRole('radio', { name: /Simulasi CBT/ }).check();
@@ -1308,9 +1308,11 @@ async function checkStudyDesign(browser, width) {
     }
 
     await page.goto(base + '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/');
-    await page.getByRole('heading', { name: 'Latihan Soal', exact: true }).waitFor();
+    await page.getByRole('heading', { name: 'UAS Metodologi Penelitian II', exact: true }).waitFor();
     const packageOption = page.locator('#metpen-package option:checked');
-    assert.equal(await packageOption.textContent(), 'UAS Metodologi Penelitian II');
+    const packageLabel = () => packageOption.getAttribute('data-label');
+    const confirmAction = () => page.locator('#metpen-confirm-accept').click();
+    assert.equal(await packageLabel(), 'UAS Metodologi Penelitian II');
     const url = await packageOption.getAttribute('data-bank');
     let bank = await (await page.request.get(new URL(url, base).href)).json();
     const options = page.locator('#metpen-options label');
@@ -1360,7 +1362,7 @@ async function checkStudyDesign(browser, width) {
     else {
       await page.keyboard.press(String(question.correct + 1));
       assert.ok(await options.nth(incorrect).locator('input').isChecked());
-      await page.keyboard.press('Space');
+      await page.keyboard.press('ArrowRight');
     }
     const next = await currentQuestion();
     assert.notEqual(next.id, question.id);
@@ -1370,27 +1372,31 @@ async function checkStudyDesign(browser, width) {
     assert.ok(await feedback.getByText(/Jawaban kamu salah/).isHidden());
     assert.equal(await options.nth(next.correct).getAttribute('data-answer'), 'correct');
 
-    await page.getByRole('button', { name: 'Ganti paket atau mode' }).click();
+    const change = page.getByRole('button', { name: 'Ganti paket/mode' });
+    await change.click();
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => document.activeElement.id === 'metpen-setup-open');
+    await change.click();
+    await confirmAction();
     await page.getByRole('radio', { name: /Simulasi CBT/ }).check();
-    page.once('dialog', dialog => dialog.accept());
     await page.getByRole('button', { name: 'Mulai simulasi' }).click();
     if (mobile) await options.first().click();
     else {
       await page.keyboard.press('1');
       assert.ok(await options.first().locator('input').isChecked());
-      await page.keyboard.press('Space');
+      await questionHeading.press('ArrowRight');
       assert.match(await page.locator('#metpen-position').textContent(), /^Soal 2 /);
       await page.locator('#metpen-numbers button').last().click();
       const lastPosition = await page.locator('#metpen-position').textContent();
-      await page.keyboard.press('Space');
+      await questionHeading.press('ArrowRight');
       assert.equal(await page.locator('#metpen-position').textContent(), lastPosition);
     }
     assert.ok(await score.isHidden());
     assert.ok(await feedback.isHidden());
     assert.equal(await page.locator('#metpen-options [data-answer]').count(), 0);
-    page.once('dialog', dialog => dialog.accept());
-    await page.getByRole('button', { name: 'Selesai & lihat hasil' }).click();
-    await page.getByRole('button', { name: 'Semua soal', exact: true }).click();
+        await page.getByRole('button', { name: 'Selesai & lihat hasil' }).click();
+        await confirmAction();
+    await page.getByRole('button', { name: /^Semua \(/ }).click();
     await page.locator('#metpen-review summary').first().click();
     assert.ok(await page.locator('#metpen-review').getByText(/^Kunci /).first().isVisible());
 
@@ -1398,9 +1404,9 @@ async function checkStudyDesign(browser, width) {
     const block = page.getByLabel('Blok atau mata kuliah');
     await block.selectOption('ksi');
     await page.getByText('34 soal', { exact: true }).waitFor();
-    assert.equal(await packageOption.textContent(), 'Farmakologi');
-    assert.deepEqual(await page.locator('#metpen-package option').allTextContents(),
-      ['Farmakologi', 'Ilmu Penyakit Mata', 'Ilmu Bedah', 'Praktikum Parasitologi', 'Parasitologi (Teori)', 'UB 2021', 'UB 2022', 'UB 2023', 'Ilmu Kulit dan Kelamin']);
+    assert.equal(await packageLabel(), 'Farmakologi');
+    assert.deepEqual(await page.locator('#metpen-package option').evaluateAll(options => options.map(option => option.dataset.label)),
+      ['UB 2023', 'UB 2022', 'UB 2021', 'Farmakologi', 'Ilmu Penyakit Mata', 'Ilmu Bedah', 'Praktikum Parasitologi', 'Parasitologi (Teori)', 'Ilmu Kulit dan Kelamin']);
     assert.equal(await page.locator('#metpen-session-time').textContent(), '34 menit');
     assert.ok(await page.locator('#metpen-deck').isHidden());
     bank = await (await page.request.get(new URL(await packageOption.getAttribute('data-bank'), base).href)).json();
@@ -1416,7 +1422,8 @@ async function checkStudyDesign(browser, width) {
     assert.equal((await currentQuestion()).id, farmakologiQuestion.id);
     assert.ok(await feedback.isVisible());
     await checkWidth(page, 'Farmakologi', width);
-    await page.getByRole('button', { name: 'Ganti paket atau mode' }).click();
+    await page.getByRole('button', { name: 'Ganti paket/mode' }).click();
+    await confirmAction();
     for (const [id, label, count] of [
       ['ksi-mata', 'Ilmu Penyakit Mata', 42],
       ['ksi-bedah', 'Ilmu Bedah', 48],
@@ -1426,7 +1433,7 @@ async function checkStudyDesign(browser, width) {
     ]) {
       await page.getByLabel('Paket ujian').selectOption(id);
       await page.getByText(count + ' soal', { exact: true }).waitFor();
-      assert.equal(await packageOption.textContent(), label);
+      assert.equal(await packageLabel(), label);
       bank = await (await page.request.get(new URL(await packageOption.getAttribute('data-bank'), base).href)).json();
       assert.equal(bank.questions.length, count);
       if (id === 'ksi-parasitologi') {
@@ -1452,14 +1459,15 @@ async function checkStudyDesign(browser, width) {
         await media.getByText(questionWithImage.imageCaption, { exact: true }).waitFor();
         assert.ok(await feedback.getByText(questionWithImage.explanation, { exact: true }).isVisible());
         await checkWidth(page, label, width);
-        await page.getByRole('button', { name: 'Ganti paket atau mode' }).click();
+        await page.getByRole('button', { name: 'Ganti paket/mode' }).click();
+        await confirmAction();
       } else {
         assert.ok(await feedback.isHidden());
         assert.ok(await score.isHidden());
         assert.equal(await media.locator('figcaption').count(), 0);
-        page.once('dialog', dialog => dialog.accept());
         await page.getByRole('button', { name: 'Selesai & lihat hasil' }).click();
-        await page.getByRole('button', { name: 'Semua soal', exact: true }).click();
+        await confirmAction();
+        await page.getByRole('button', { name: /^Semua \(/ }).click();
         assert.equal(await page.locator('#metpen-review summary').count(), count);
         await page.locator('#metpen-review summary').first().click();
         assert.ok(await page.locator('#metpen-review').getByText(questionWithImage.imageCaption, { exact: true }).first().isVisible());
@@ -1469,7 +1477,7 @@ async function checkStudyDesign(browser, width) {
     for (const [year, count] of [[2021, 31], [2022, 69], [2023, 122]]) {
       await page.getByLabel('Paket ujian').selectOption('ksi-ub-' + year);
       await page.getByText(count + ' soal', { exact: true }).waitFor();
-      assert.equal(await packageOption.textContent(), 'UB ' + year);
+      assert.equal(await packageLabel(), 'UB ' + year);
       bank = await (await page.request.get(new URL(await packageOption.getAttribute('data-bank'), base).href)).json();
       assert.equal(bank.questions.length, count);
       const practice = year !== 2023;
@@ -1482,19 +1490,20 @@ async function checkStudyDesign(browser, width) {
         await score.click();
         await feedback.getByText(question.explanation, { exact: true }).waitFor();
         await checkWidth(page, 'UB ' + year, width);
-        await page.getByRole('button', { name: 'Ganti paket atau mode' }).click();
+        await page.getByRole('button', { name: 'Ganti paket/mode' }).click();
+        await confirmAction();
       } else {
         assert.ok(await feedback.isHidden());
-        page.once('dialog', dialog => dialog.accept());
         await page.getByRole('button', { name: 'Selesai & lihat hasil' }).click();
-        await page.getByRole('button', { name: 'Semua soal', exact: true }).click();
+        await confirmAction();
+        await page.getByRole('button', { name: /^Semua \(/ }).click();
         assert.equal(await page.locator('#metpen-review summary').count(), count);
         await page.getByRole('button', { name: 'Latihan baru' }).click();
       }
     }
     await block.selectOption('metpen');
     await page.getByRole('button', { name: 'Lihat hasil sebelumnya' }).waitFor();
-    assert.equal(await packageOption.textContent(), 'UAS Metodologi Penelitian II');
+    assert.equal(await packageLabel(), 'UAS Metodologi Penelitian II');
     assert.deepEqual(errors, []);
     console.log('PASS ' + width + ' px: block picker, direct OSCE modules, practice feedback and CBT reveal');
   } finally {

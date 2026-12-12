@@ -676,7 +676,8 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
 
     def page(path, title, intro, body):
         write(base + path, title, intro,
-              f'<div class="study-block study-block--{block_id}">{body}</div>', 'study')
+              f'<div class="study-block study-block--{block_id}">{body}</div>', 'study',
+              item={'schema_type': 'Course'} if not path and not editorial else None)
 
     def date_label(day):
         return f'{day.day} {MONTHS[day.month - 1]} {day.year}'
@@ -786,7 +787,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             (output / 'generated').mkdir(exist_ok=True)
             (output / 'generated' / filename).write_bytes(serialized)
             page('jadwal-lengkap/', 'Jadwal lengkap · ' + block_name,
-                 'Daftar sesi dalam WITA beserta status konfirmasi yang diketahui.',
+                 f'Daftar sesi {block_name} dalam WITA beserta status konfirmasi yang diketahui.',
                  f'<section class="study-section" data-full-schedule><h1>Jadwal lengkap</h1>'
                  f'<p>{e(block_name)} · WITA · {e(schedule_source)}</p>'
                  f'<div class="study-agenda-links study-schedule-nav">'
@@ -1259,7 +1260,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         note = f'<p class="meta">{e(person["note"])}</p>' if person.get('note') else ''
         topic_list = (f'<ul class="study-topics">{topics}</ul>' if topics
                       else '<p>Belum ada sesi yang tercantum untuk pengajar ini.</p>')
-        page(url, person['title'], f'Daftar kuliah {block_name}.',
+        page(url, person['title'], f'Daftar kuliah {person["title"]} untuk {block_name}.',
              back() + head(e(person['department']), e(person['title']), e(subtitle)) + note
              + '<section class="section"><h2>Materi kuliah</h2>' + topic_list + '</section>')
     page('pengajar/', 'Direktori Pengajar', subtitle, back()

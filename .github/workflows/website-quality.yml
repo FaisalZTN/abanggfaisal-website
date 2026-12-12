@@ -27,6 +27,7 @@ jobs:
           python3 check.py
           python3 -m unittest discover -p 'test_*.py' -v
           node --check public/app.js
+          node --check public/metpen-quiz.js
       - name: Start local production build
         run: |
           python3 faisal-site/check-serve.py > /tmp/site-server.log 2>&1 &
@@ -39,6 +40,8 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/website-qa" --no-audit --no-fund playwright@1.56.1 axe-core@4.11.1
           NODE_PATH="$RUNNER_TEMP/website-qa/node_modules" node faisal-site/check-mobile.cjs
+      - name: Visual and privacy smoke tests
+        run: NODE_PATH="$RUNNER_TEMP/website-qa/node_modules" node faisal-site/check-foundation.cjs
       - name: Lighthouse reports
         run: |
           mkdir -p quality-reports
@@ -59,10 +62,15 @@ jobs:
           import json, pathlib, os, re
           from urllib.request import urlopen
           rows=['| Report | Performance | Accessibility | SEO | LCP ms | CLS |','|---|---|---|---|---|---|']
+          failures = []
+          minimum = {'performance': 0.80, 'accessibility': 0.95, 'seo': 0.90}
           for p in sorted(pathlib.Path('quality-reports').glob('*.json')):
               x=json.loads(p.read_text())
               if x.get('runtimeError'): raise RuntimeError(str(x['runtimeError']))
               c=x['categories']; a=x['audits']
+              if not p.stem.startswith('production-'):
+                  failures.extend(f'{p.stem}: {key} {c[key]["score"]} < {limit}'
+                                  for key, limit in minimum.items() if (c[key]['score'] or 0) < limit)
               rows.append(f"| {p.stem} | {c['performance']['score']} | {c['accessibility']['score']} | {c['seo']['score']} | {a['largest-contentful-paint']['numericValue']:.0f} | {a['cumulative-layout-shift']['numericValue']:.3f} |")
           rows.extend(['', '### Production HTTP headers', ''])
           try:
@@ -77,6 +85,8 @@ jobs:
               rows.append(f'- Production headers unavailable ({type(error).__name__}).')
           print('\n'.join(rows))
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write('\n'.join(rows))
+          if failures:
+              raise SystemExit('Lighthouse score below minimum:\n' + '\n'.join(failures))
           PY
       - name: Save reports
         if: always()
