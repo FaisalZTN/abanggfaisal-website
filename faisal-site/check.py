@@ -40,7 +40,7 @@ for preview in [False,True]:
             if '/journal/' in p.canonical and '/journal/' != urlsplit(p.canonical).path:
                 assert data['@type'] == 'Article', f
             route = urlsplit(p.canonical).path
-            if route == '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/':
+            if route == '/ruang-belajar/latihan-soal/':
                 assert data['@type'] == 'Quiz', f
             elif route == '/ruang-belajar/blok/metodologi-riset-ii/':
                 assert data['@type'] == 'Course', f

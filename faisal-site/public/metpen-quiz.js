@@ -595,9 +595,6 @@
     url.searchParams.set('mode', mode);
     history.replaceState(history.state, '', url);
     el('crumb').textContent = label;
-    el('page-title').textContent = label;
-    document.title = label + ' · Latihan Soal — abanggfaisal.';
-    document.querySelector('meta[name="description"]').content = 'Latihan soal dan simulasi CBT untuk paket ' + label + '.';
     el('share-status').textContent = '';
   }
 

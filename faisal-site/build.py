@@ -626,8 +626,8 @@ for bank_field, filename in quiz_banks.items():
 metpen_page = (P / 'templates/metpen-quiz.html').read_text(encoding='utf-8').format(
     **quiz_fields, script_url=asset('metpen-quiz.js'),
 )
-write_quiz('/ruang-belajar/latihan-uas-metodologi-penelitian-ii/',
-      'Latihan Soal dan Simulasi CBT', 'Latihan Metodologi Penelitian II dan paket Keluhan Sensoris dan Integumentum.', metpen_page,
+write_quiz('/ruang-belajar/latihan-soal/',
+      'Latihan Soal & CBT', 'Latihan soal dan simulasi CBT lintas mata kuliah: Metodologi Penelitian II, paket per departemen KSI, dan arsip ujian UB 2021–2023.', metpen_page,
       cover=asset('metpen-social.jpg'))
 
 write('/404.html','Halaman tidak ditemukan','Halaman tidak tersedia.',head('404','A little off the page.','Halaman yang Anda cari tidak tersedia.')+'<a class="btn" href="/">Kembali ke Home</a>')

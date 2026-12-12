@@ -1194,7 +1194,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             if (key != 'prioritas-ujian' or blueprint) and (key != 'skill-lab' or skill_lab)
         ) + '</nav>'
         agenda = schedule_dashboard(unified_search + shortcuts)
-        practice_path = 'latihan-uas-metodologi-penelitian-ii/'
+        practice_path = 'latihan-soal/'
         features = (
             (schedule_path, 'calendar-day', 'Jadwal Kuliah', 'Cek waktu, lokasi, dan pengajar dalam WITA.'),
             ('belajar-osce/', 'stethoscope', 'Skill Lab', 'Pelajari materi keterampilan klinis dan persiapan OSCE.'),

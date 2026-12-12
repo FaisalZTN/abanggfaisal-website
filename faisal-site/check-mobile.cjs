@@ -11,7 +11,7 @@ async function checkResponsivePages(browser) {
     '/shop/', '/shop/creative-kit/', '/ruang-belajar/', '/ruang-belajar/jadwal-lengkap/',
     '/ruang-belajar/pengajar/', '/ruang-belajar/tutorial/kusta/', '/ruang-belajar/belajar-osce/',
     '/ruang-belajar/belajar-osce/ksi-1/', '/ruang-belajar/skdi/', '/ruang-belajar/blok/kms/',
-    '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/', '/404.html'];
+    '/ruang-belajar/latihan-soal/', '/404.html'];
   for (const width of widths) {
     const galaxy = width === 400 || width === 867;
     const page = await browser.newPage({
@@ -301,7 +301,7 @@ async function checkDashboardOverview(page, width) {
 
   const shortcuts = page.getByRole('navigation', { name: 'Pintasan Ruang Belajar' });
   const features = page.getByRole('region', { name: 'Fitur Ruang Belajar' });
-  const practiceUrl = '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/';
+  const practiceUrl = '/ruang-belajar/latihan-soal/';
   for (const [name, destination] of [
     ['Jadwal Kuliah', '/ruang-belajar/jadwal-lengkap/'],
     ['Skill Lab', '/ruang-belajar/belajar-osce/'],
@@ -733,7 +733,7 @@ async function checkAuditRepairs(browser) {
 
     await page.goto(base + '/ruang-belajar/');
     await page.getByRole('link', { name: 'Latihan Soal / CBT', exact: true }).click();
-    await page.waitForURL('**/ruang-belajar/latihan-uas-metodologi-penelitian-ii/');
+    await page.waitForURL('**/ruang-belajar/latihan-soal/');
     await page.getByRole('heading', { name: 'Siapkan sesi' }).waitFor();
     await page.locator('#metpen-session-count').filter({ hasText: /^50 soal$/ }).waitFor();
     await page.locator('#metpen-deck').selectOption('new');
@@ -1307,8 +1307,8 @@ async function checkStudyDesign(browser, width) {
       assert.equal(await visibleBlocks.getByRole('link').count(), 3);
     }
 
-    await page.goto(base + '/ruang-belajar/latihan-uas-metodologi-penelitian-ii/');
-    await page.getByRole('heading', { name: 'UAS Metodologi Penelitian II', exact: true }).waitFor();
+    await page.goto(base + '/ruang-belajar/latihan-soal/');
+    await page.getByRole('heading', { name: 'Latihan Soal & CBT', exact: true }).waitFor();
     const packageOption = page.locator('#metpen-package option:checked');
     const packageLabel = () => packageOption.getAttribute('data-label');
     const confirmAction = () => page.locator('#metpen-confirm-accept').click();
