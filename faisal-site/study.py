@@ -290,9 +290,10 @@ def block_path(block_id):
 OSCE_PATH = BASE + 'belajar-osce/'
 KSI_ATLAS_PATH = OSCE_PATH + 'ksi-1/atlas-efloresensi/'
 STUDY_SUPPORT = '''
-<section id="dukungan" class="study-support editorial-inner" data-study-support aria-labelledby="study-support-title">
+<details id="dukungan" class="study-collapsible editorial-inner">
+<summary><h2 id="study-support-title">Terbantu dengan Ruang Belajar?</h2></summary>
+<section class="study-support" data-study-support aria-labelledby="study-support-title">
   <div>
-    <h2 id="study-support-title">Terbantu dengan Ruang Belajar?</h2>
     <p>Dukung pembaruan jadwal, latihan soal, dan materi OSCE.</p>
     <div class="study-support-actions">
       <a class="btn" href="/study-support/qris-poster.webp" data-qris-open>Traktir kopi via QRIS @@external-link@@</a>
@@ -315,7 +316,8 @@ STUDY_SUPPORT = '''
     <img data-qris-poster width="1135" height="1600" alt="Poster QRIS Faisal dengan kode pembayaran utuh">
     <p>Pindai dari aplikasi pembayaran.</p>
   </dialog>
-</section>'''
+</section>
+</details>'''
 OSCE_SECTIONS = (
     ('goals', 'Tujuan belajar'),
     ('preparation', 'Persiapan'),
@@ -1007,8 +1009,8 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         f'<h3>{link("tutorial/" + item["id"] + "/", item["title"])}</h3><p>{e(item["short"])}</p></article>'
         for item in sessions)
     resources = f'''
-    <section class="study-section" id="sumber-belajar" aria-labelledby="study-resources-heading">
-      <h2 id="study-resources-heading">Sumber Belajar</h2>
+    <details class="study-section study-collapsible" id="sumber-belajar">
+      <summary><h2 id="study-resources-heading">Sumber Belajar</h2></summary>
       {guidelines if editorial else ''}
       <div class="study-resource-grid">
         <article class="card study-resource">
@@ -1063,7 +1065,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
           </div>
         </article>
       </div>
-    </section>'''
+    </details>'''
     blueprint = block.get('exam_blueprint')
     skill_labs = block.get('skill_labs') or []
     skill_lab_pdf = block.get('skill_lab_pdf')
@@ -1148,10 +1150,10 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         + '</section>'
     )
     feedback = """
-    <section class="study-section" id="beri-masukan" aria-labelledby="study-feedback-heading">
+    <details class="study-section study-collapsible" id="beri-masukan">
+      <summary><h2 id="study-feedback-heading">Beri masukan</h2></summary>
       <div class="study-feedback-panel">
         <div class="study-feedback-intro">
-          <h2 id="study-feedback-heading">Beri masukan</h2>
           <p>Laporkan kendala atau usulkan materi baru.</p>
           <div class="study-feedback-links">
             <button class="btn" type="button" data-feedback-toggle aria-controls="study-feedback-form" aria-expanded="false">Tulis masukan</button>
@@ -1198,7 +1200,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
           </div>
         </form>
       </div>
-    """ + comment_history + "</section>"
+    """ + comment_history + "</details>"
     heading = (f'<div class="study-heading"><p class="eyebrow">{e(subtitle)}</p>'
                '<h1>Ruang Belajar</h1></div>')
     if editorial:

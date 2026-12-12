@@ -770,6 +770,12 @@ function initializePage(signal) {
     }, { signal });
   }
 
+  const openCollapsible = () => {
+    const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target?.matches('details.study-collapsible')) target.open = true;
+  };
+  openCollapsible();
+  window.addEventListener('hashchange', openCollapsible, { signal });
   const indexNav = document.querySelector('.study-index');
   if (indexNav && 'IntersectionObserver' in window) {
     const links = [...indexNav.children];
