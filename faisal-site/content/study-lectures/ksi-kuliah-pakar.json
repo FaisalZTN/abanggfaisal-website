@@ -7,6 +7,11 @@
   "status": "published",
   "lecture_date": "2026-12-14",
   "lecture_start": "08:00",
-  "lecture_end": "12:00",
-  "schedule_page": 5
+  "lecture_end": "09:40",
+  "lecture_location": "RKB 4",
+  "schedule_instructor": "Tim Dosen",
+  "schedule_source": "Pengumuman Perkuliahan Vorticosa · jadwal 14 Desember 2026",
+  "schedule_confirmation": "confirmed",
+  "schedule_note": "Jadwal bisa berubah.",
+  "notes": "Presentasi kelompok dan tanya jawab pakar. Hadir 30 menit sebelum kuliah dimulai."
 }
