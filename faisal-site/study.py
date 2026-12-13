@@ -1110,16 +1110,16 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         <a class="text-link study-next-agenda" href="#jadwal-kuliah">{'Lihat agenda' if editorial else 'Jadwal lengkap'}</a>
         <a class="text-link study-next-agenda" href="#sisa-kelas">Sisa Kelas</a>
         {f'<a class="text-link study-next-agenda" href="{base}{schedule_path}">Jadwal lengkap</a>' if editorial and scheduled else ''}
-        {f'<a class="text-link study-next-agenda" href="{base}kalender/{block_id}.ics" download>Unduh kalender (.ics)</a>' if calendar_ids else ''}
+        {f'<a class="text-link study-next-agenda" href="{base}kalender/{block_id}.ics" download>Kalender (.ics)</a>' if calendar_ids else ''}
       </div>
         </div>
       </div>
     </section>""" if block['status'] == 'active' else ''
+    primary_links = (''.join(link(path, label) for path, label in primary_shortcuts)
+                     + ('' if editorial else '<a href="/ruang-belajar/skdi/">Database SKDI</a>'))
     shortcuts = ('<nav class="study-shortcuts" aria-label="Pintasan Ruang Belajar">'
-                 '<div class="study-shortcuts-primary">'
-                 + ''.join(link(path, label) for path, label in primary_shortcuts)
-                 + ('' if editorial else '<a href="/ruang-belajar/skdi/">Database SKDI</a>')
-                 + '</div><details class="study-shortcuts-more"><summary>Lainnya</summary><div>'
+                 + (f'<div class="study-shortcuts-primary">{primary_links}</div>' if primary_links else '')
+                 + '<details class="study-shortcuts-more"><summary>Lainnya</summary><div>'
                  + ''.join(link(path, label) for path, label in secondary_shortcuts)
                  + '</div></details></nav>')
     visible_teachers = [x for x in roster.values() if block_id != DEFAULT_BLOCK or counts[x['id']]]
@@ -1227,7 +1227,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             ('skdi/', 'database', 'Database SKDI', 'Cari kompetensi dokter dan tandai progres belajar.'),
         )
         feature_rows = ''.join(
-            f'<li><a href="{base}{target}" aria-labelledby="study-feature-{icon}">'
+            f'<li><a class="study-feature-link" href="{base}{target}" aria-labelledby="study-feature-{icon}">'
             f'<span class="study-feature-title" id="study-feature-{icon}">@@{icon}@@ {e(label)}</span>'
             f'<span class="study-feature-description">{e(description)}</span>@@arrow-right@@</a></li>'
             for target, icon, label, description in features

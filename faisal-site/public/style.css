@@ -2957,3 +2957,44 @@ body:has([data-metpen][data-screen="quiz"]) .site-visitors { display: none; }
 
 /* Fokus saat sesi berjalan: sembunyikan elemen non-esensial di footer. */
 body:has([data-metpen][data-screen="quiz"]) :is(.site-footer-quote, .site-visitors) { display: none; }
+
+/* Layar HP: kurangi chrome yang menempel dan rapikan kontrol. */
+@media (max-width: 640px) {
+  /* Sesi soal: header situs ikut scroll agar soal tidak tertutup tiga lapis elemen menempel. */
+  body:has(.metpen[data-screen="quiz"]) > header { position: static; }
+  .metpen[data-screen="quiz"] .metpen-question-heading {
+    top: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: .4rem;
+    padding-block: .35rem;
+  }
+  .metpen[data-screen="quiz"] .metpen-question-heading > :first-child { min-width: 0; }
+  .metpen[data-screen="quiz"] .metpen-position { margin: 0; font-weight: 650; color: var(--ink); }
+  .metpen[data-screen="quiz"] #metpen-topic {
+    margin: 0; font-size: .72rem; line-height: 1.3;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .metpen[data-screen="quiz"] .metpen-clock-controls { display: contents; }
+  .metpen[data-screen="quiz"] #metpen-flag { padding-inline: .6rem; font-size: .85rem; }
+  .metpen[data-screen="quiz"] .metpen-clock { min-width: 4.25rem; padding-inline: .4rem; }
+  html:has(.metpen[data-screen="quiz"]) {
+    scroll-padding-top: calc(var(--metpen-toolbar-height, 3.5rem) + .5rem);
+  }
+  /* Tombol langkah bawah: ruang napas di dalam tombol dan tinggi teks seragam. */
+  .metpen .metpen-step-bar { gap: .4rem; }
+  .metpen .metpen-step-bar button { padding-inline: .5rem; gap: .3rem; font-size: .8125rem; white-space: nowrap; }
+}
+
+@media (max-width: 640px) {
+  /* Ruang Belajar: hanya tab bar yang menempel; header ikut scroll. */
+  body:has(.public-study) > header { position: static; }
+  .study-index { padding-block: .2rem; scrollbar-width: none; }
+  /* Offset anchor mengikuti tinggi tab bar saja (header tidak lagi menempel). */
+  html:has(.public-study) { scroll-padding-top: 0; }
+  .public-study :is(section, article, details)[id] { scroll-margin-top: 3.75rem; }
+  .study-index-scope :is(a, button, input, summary, select):focus-visible { scroll-margin-top: 3.75rem; }
+  .study-next-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; width: 100%; }
+  .study-next-actions .btn { grid-column: 1 / -1; justify-self: start; }
+}

@@ -396,7 +396,8 @@ async function checkHeader(page, width) {
   assert.equal(await page.locator('#back-to-top').count(), 1);
   await backToTop.scrollIntoViewIfNeeded();
   const bar = page.locator('body > header');
-  assert.ok(Math.abs((await bar.boundingBox()).y) <= 1);
+  // Di HP (<=640px) header Ruang Belajar ikut scroll; hanya tab bar yang menempel.
+  if (page.viewportSize().width > 640) assert.ok(Math.abs((await bar.boundingBox()).y) <= 1);
   await backToTop.focus();
   await backToTop.press('Enter');
   await page.waitForFunction(() => window.scrollY === 0);
