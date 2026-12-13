@@ -1,0 +1,90 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from study import valid_date
+from study_prescriptions import load_prescriptions, search_entries, validate
+
+ROOT = Path(__file__).parent
+
+
+def base(**changes):
+    entry = {
+        'id': 'contoh', 'block': 'ksi', 'system': 'kulit', 'title': 'Contoh', 'status': 'published',
+        'summary': 'Ringkasan', 'diagnosis': 'Gejala',
+        'regimens': [{'title': 'Terapi', 'drugs': [{'name': 'Obat', 'dose': '1 × 1'}]}],
+        'sources': [{'label': 'Slide kuliah'}], 'reviewed_on': '2026-12-13', 'review_status': 'perlu-dicek',
+    }
+    entry.update(changes)
+    return entry
+
+
+class PrescriptionValidationTests(unittest.TestCase):
+    blocks = {'ksi': {}}
+
+    def check(self, **changes):
+        validate(base(**changes), self.blocks, valid_date)
+
+    def test_valid_entry_passes(self):
+        self.check()
+
+    def test_published_needs_source_review_date_and_dose(self):
+        for changes in ({'sources': []}, {'reviewed_on': ''}, {'reviewed_on': '2026-13-40'}, {'regimens': []},
+                        {'regimens': [{'title': 'T', 'drugs': [{'name': 'Obat', 'dose': ' '}]}]},
+                        {'regimens': [{'title': 'T', 'drugs': [{'name': 'Obat', 'dose': '1',}],
+                                       'prescriptions': [{'r': 'R/ x', 's': ''}]}]}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.check(**changes)
+
+    def test_source_url_must_be_https(self):
+        with self.assertRaises(ValueError):
+            self.check(sources=[{'label': 'Pedoman', 'url': 'http://example.com'}])
+        self.check(sources=[{'label': 'Pedoman', 'url': 'https://example.com/pedoman'}])
+
+    def test_unknown_system_status_block_and_review_are_rejected(self):
+        for changes in ({'system': 'gigi'}, {'status': 'terbit'}, {'block': 'tidak-ada'}, {'review_status': 'x'}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.check(**changes)
+
+    def test_draft_may_be_incomplete_and_is_hidden_from_search(self):
+        draft = base(status='draft', sources=[], regimens=[], diagnosis='', reviewed_on='')
+        self.check(**draft)
+        self.assertEqual(search_entries({'contoh': draft}, preview=False), [])
+        self.assertEqual(len(search_entries({'contoh': draft}, preview=True)), 1)
+
+    def test_file_name_must_match_id(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp, 'content', 'study-prescriptions')
+            folder.mkdir(parents=True)
+            (folder / 'lain.json').write_text(json.dumps(base()), encoding='utf-8')
+            with self.assertRaises(ValueError):
+                load_prescriptions(Path(tmp), self.blocks, valid_date)
+
+
+class PublishedContentTests(unittest.TestCase):
+    def test_repository_content_is_valid_and_complete(self):
+        blocks = {'ksi': {}}
+        items = load_prescriptions(ROOT, blocks, valid_date)
+        self.assertEqual(len(items), 16)
+        counts = {}
+        for item in items.values():
+            counts[item['system']] = counts.get(item['system'], 0) + 1
+            self.assertEqual(item['status'], 'published')
+        self.assertEqual(counts, {'mata': 5, 'tht': 5, 'kulit': 6})
+
+    def test_practice_packages_exist_in_quiz(self):
+        quiz = (ROOT / 'templates/metpen-quiz.html').read_text(encoding='utf-8')
+        for item in load_prescriptions(ROOT, {'ksi': {}}, valid_date).values():
+            if item.get('practice'):
+                self.assertIn(f'value="{item["practice"]}"', quiz, item['id'])
+
+    def test_no_pediatric_dosing_in_prescriptions(self):
+        text = ' '.join(path.read_text(encoding='utf-8').lower()
+                        for path in (ROOT / 'content/study-prescriptions').glob('*.json'))
+        for marker in ('mg/kgbb', 'mg/kg', 'puyer', 'pulv', 'u/kgbb', 'dry syr'):
+            self.assertNotIn(marker, text)
+
+
+if __name__ == '__main__':
+    unittest.main()

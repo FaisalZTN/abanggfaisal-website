@@ -1,0 +1,68 @@
+{
+  "id": "hordeolum",
+  "block": "ksi",
+  "system": "mata",
+  "title": "Hordeolum",
+  "status": "published",
+  "summary": "Salep mata antibiotik; antibiotik oral bila luas.",
+  "diagnosis": "Peradangan supuratif kelenjar kelopak mata, dikenal dua bentuk:\n- **Hordeolum eksternum**: infeksi kelenjar Zeiss atau Moll.\n- **Hordeolum internum**: infeksi kelenjar Meibom yang terletak di dalam tarsus.",
+  "regimens": [
+    {
+      "title": "Terapi topikal",
+      "drugs": [
+        {
+          "name": "Oksitetrasiklin salep mata",
+          "dose": "Oleskan setiap 8 jam",
+          "form": "Salep mata"
+        },
+        {
+          "name": "Kloramfenikol salep mata",
+          "dose": "Setiap 2 jam",
+          "form": "Salep mata",
+          "fornas": "Salep mata 1%",
+          "note": "Slide menulis “1 tetes tiap 2 jam” untuk salep; cek aturan pakai pada pedoman."
+        }
+      ],
+      "prescriptions": [
+        {
+          "r": "R/ Oxytetracycline unguentum ophthalmicum 1% tube No. I",
+          "s": "S. tdd extend OU"
+        }
+      ]
+    },
+    {
+      "title": "Terapi oral sistemik",
+      "drugs": [
+        {
+          "name": "Eritromisin",
+          "dose": "500 mg pada dewasa",
+          "rule": "4 kali sehari pada contoh resep slide",
+          "form": "Tablet",
+          "fornas": "Tab/kaps 250 mg, 500 mg"
+        },
+        {
+          "name": "Dikloksasilin",
+          "dose": "4 kali sehari",
+          "duration": "3 hari"
+        }
+      ],
+      "prescriptions": [
+        {
+          "r": "R/ Erithromycin tab 500 mg No. XX",
+          "s": "S. qdd tab 1 pc (0.6.h)"
+        }
+      ]
+    }
+  ],
+  "practice": "ksi-mata",
+  "sources": [
+    {
+      "label": "Slide kuliah “Resep Integumentum”, Blok KSI PSKPS 2024, hlm. 37–38"
+    },
+    {
+      "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    }
+  ],
+  "reviewed_on": "2026-12-13",
+  "review_status": "perlu-dicek"
+}

@@ -40,7 +40,7 @@ public_icon_url = asset('site-icons.svg', ('<svg xmlns="http://www.w3.org/2000/s
     </svg>''').encode())
 
 def site_icon(name):
-    sprite = tabler_url if name in {'stethoscope', 'database', 'calendar-day', 'target', 'checklist', 'coffee'} else public_icon_url
+    sprite = tabler_url if name in {'stethoscope', 'database', 'calendar-day', 'target', 'checklist', 'coffee', 'file-text'} else public_icon_url
     return f'<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="{sprite}#{name}"/></svg>'
 
 theme_icon = """<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -223,7 +223,7 @@ def write(path,title,desc,body,section='home',item=None):
         <button id="back-to-top" type="button">{site_icon("arrow-up")} Ke atas</button>
       </div>
     </footer>{analytics}</body></html>'''
-    page = re.sub(r'@@(arrow-left|arrow-right|external-link|chevron-left|chevron-right|stethoscope|database|calendar-day|target|checklist)@@',
+    page = re.sub(r'@@(arrow-left|arrow-right|external-link|chevron-left|chevron-right|stethoscope|database|calendar-day|target|checklist|file-text)@@',
                   lambda match: site_icon(match[1]), page)
     for src in re.findall(r'<img[^>]+src="([^"]+)"',body):
         if not (D/html.unescape(src).lstrip('/')).is_file():raise ValueError('Missing rendered image: '+src)

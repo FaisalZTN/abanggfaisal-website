@@ -1,0 +1,67 @@
+{
+  "id": "sinusitis",
+  "block": "ksi",
+  "system": "tht",
+  "title": "Sinusitis (rinosinusitis)",
+  "status": "published",
+  "summary": "Sebagian besar virus dan membaik sendiri; antibiotik bila tidak membaik lebih dari 7 hari.",
+  "diagnosis": "Rinosinusitis adalah penyakit akibat peradangan pada mukosa sinus paranasal dan rongga hidung. Rinosinusitis akibat virus biasanya membaik dalam 7–10 hari.",
+  "non_drug": "Pada rinorea dan obstruksi, irigasi hidung dengan NaCl 0,9%.",
+  "regimens": [
+    {
+      "title": "Terapi",
+      "drugs": [
+        {
+          "name": "Analgesik",
+          "dose": "Parasetamol 500 mg, 1 tablet bila perlu",
+          "rule": "Bila nyeri, 3 kali sehari",
+          "form": "Tablet"
+        },
+        {
+          "name": "Dekongestan",
+          "dose": "Sesuai sediaan",
+          "rule": "Bila hidung tersumbat",
+          "duration": "Tidak lebih dari 3 hari"
+        },
+        {
+          "name": "Antihistamin",
+          "dose": "Cetirizine 10 mg, 1 tablet bila perlu",
+          "rule": "Untuk rinorea, kongesti nasal, dan bersin",
+          "form": "Tablet"
+        },
+        {
+          "name": "Amoksisilin–klavulanat",
+          "dose": "3 × 625 mg per hari",
+          "duration": "5–10 hari",
+          "form": "Tablet",
+          "note": "Bila lebih dari 7 hari tidak ada perbaikan."
+        }
+      ],
+      "prescriptions": [
+        {
+          "r": "R/ Amoxicillin Clavulanate tab 625 mg No. XV",
+          "s": "S. tdd tab 1 pc (0.8.h)"
+        },
+        {
+          "r": "R/ Paracetamol tab 500 mg No. XV",
+          "s": "S. prn tdd tab 1 pc (durdol)"
+        },
+        {
+          "r": "R/ Cetirizine tab 10 mg No. V",
+          "s": "S. prn sdd tab 1 pc (rhinorea)"
+        }
+      ]
+    }
+  ],
+  "practice": "",
+  "sources": [
+    {
+      "label": "Slide kuliah “Resep Integumentum”, Blok KSI PSKPS 2024, hlm. 31–32"
+    },
+    {
+      "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    }
+  ],
+  "reviewed_on": "2026-12-13",
+  "review_status": "perlu-dicek"
+}

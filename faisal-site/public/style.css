@@ -2998,3 +2998,80 @@ body:has([data-metpen][data-screen="quiz"]) :is(.site-footer-quote, .site-visito
   .study-next-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; width: 100%; }
   .study-next-actions .btn { grid-column: 1 / -1; justify-self: start; }
 }
+
+/* Resep Penyakit */
+.study-resep .editorial-forest > .editorial-inner > h1 { margin-block: 1rem .75rem; overflow-wrap: anywhere; }
+.study-resep .editorial-inner > p { max-width: 62ch; }
+.resep-disclaimer {
+  margin: 1rem 0 0;
+  padding: .75rem .9rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: .5rem;
+  background: var(--osce-card);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.resep-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.resep-chips a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .4rem .95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--osce-card);
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.resep-chips a:hover { background: var(--osce-hover); }
+.resep-chips small { color: var(--muted); font-size: .78rem; }
+.study-resep section[id^="resep-"] { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); scroll-margin-top: 4.5rem; }
+.study-resep section[id^="resep-"] h2 { margin: 0 0 .7rem; font: 400 clamp(1.6rem, 4vw, 2.2rem)/1.1 var(--journal-heading); }
+.resep-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.resep-list a {
+  display: grid;
+  align-content: start;
+  gap: .25rem;
+  min-height: 44px;
+  height: 100%;
+  padding: .8rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: var(--osce-card);
+  color: var(--ink);
+  text-decoration: none;
+}
+.resep-list a:hover { background: var(--osce-hover); }
+.resep-list strong { font: 650 1rem/1.35 var(--font-ui); }
+.resep-list span { color: var(--muted); font-size: .85rem; line-height: 1.45; }
+.resep-regimen { margin-top: .85rem; padding: .9rem; border: 1px solid var(--line); border-radius: .55rem; background: color-mix(in srgb, var(--osce-card) 60%, transparent); }
+.osce-material-body .resep-regimen h3 { font: 650 1.05rem/1.4 var(--font-ui); }
+.resep-note { margin: .35rem 0 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+.resep-drugs { display: grid; gap: .6rem; margin: .7rem 0 0; padding: 0; list-style: none; }
+.resep-drugs li { display: grid; gap: .1rem; padding-left: .75rem; border-left: 2px solid var(--accent); overflow-wrap: anywhere; }
+.resep-dose { font-weight: 600; line-height: 1.45; }
+.resep-meta, .resep-fornas, .resep-drugs small { color: var(--muted); font-size: .85rem; line-height: 1.45; }
+.resep-rx { margin-top: .85rem; padding: .7rem .8rem; border: 1px dashed var(--line); border-radius: .45rem; }
+.resep-rx h4 { margin: 0 0 .35rem; color: var(--accent); font: 650 .85rem/1.4 var(--font-ui); letter-spacing: 0; }
+.resep-rx ol { margin: 0; padding: 0; list-style: none; font: .88rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.resep-rx li { display: grid; padding-block: .4rem; border-bottom: 1px dashed var(--line); overflow-wrap: anywhere; }
+.resep-rx li:last-child { border-bottom: 0; padding-bottom: 0; }
+.resep-source ul { margin: 0 0 .7rem; padding-left: 1.1rem; font-size: .88rem; line-height: 1.5; }
+.resep-source li { margin-bottom: .4rem; overflow-wrap: anywhere; }
+.resep-source p { font-size: .88rem; line-height: 1.5; margin: 0 0 .6rem; }
+.resep-source .btn { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; background: var(--accent); color: #18261f; font-weight: 650; }
+.resep-source .btn:hover { background: var(--ink); color: #18261f; }
+@media (max-width: 700px) {
+  .resep-list { grid-template-columns: minmax(0, 1fr); }
+  .resep-regimen { padding: .75rem; }
+}
+@media print {
+  .study-resep .link-action, .study-resep .resep-chips, .study-resep .btn, header, footer { display: none !important; }
+  .study-resep, .study-resep * { background: #fff !important; color: #000 !important; }
+  .study-resep .osce-material-layout { display: block; }
+  .resep-regimen { break-inside: avoid; }
+}

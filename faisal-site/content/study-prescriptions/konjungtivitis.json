@@ -1,0 +1,93 @@
+{
+  "id": "konjungtivitis",
+  "block": "ksi",
+  "system": "mata",
+  "title": "Konjungtivitis",
+  "status": "published",
+  "summary": "Terapi berbeda menurut penyebab: alergika, bakteri, viral, dan gonore.",
+  "diagnosis": "Pilih terapi sesuai penyebab: alergika, bakteri, viral, atau gonore.",
+  "regimens": [
+    {
+      "title": "Konjungtivitis alergika",
+      "drugs": [
+        {
+          "name": "Fluorometolon 0,1%",
+          "dose": "1 tetes, 2 kali sehari",
+          "duration": "2 minggu",
+          "form": "Tetes mata",
+          "fornas": "Tetes mata 0,1%"
+        }
+      ],
+      "prescriptions": [
+        {
+          "r": "R/ Fluorometolon eye drops 0,1% lag No. I",
+          "s": "S. bdd gtt I OU"
+        }
+      ]
+    },
+    {
+      "title": "Konjungtivitis bakteri",
+      "drugs": [
+        {
+          "name": "Kloramfenikol tetes mata 0,5%",
+          "dose": "1 tetes, 6 kali sehari",
+          "duration": "3 hari",
+          "form": "Tetes mata",
+          "fornas": "Tetes mata 0,5% dan 1%"
+        },
+        {
+          "name": "Kloramfenikol salep mata 1%",
+          "dose": "Oleskan 3 kali sehari",
+          "duration": "3 hari",
+          "form": "Salep mata",
+          "fornas": "Salep mata 1%"
+        }
+      ],
+      "prescriptions": [
+        {
+          "r": "R/ Chloramphenicol eye drops 0,5% lag No. I",
+          "s": "S. 6dd gtt I OU"
+        },
+        {
+          "r": "atau R/ Chloramphenicol ungt opth 1% tube No. I",
+          "s": "S. tdd extend OU"
+        }
+      ]
+    },
+    {
+      "title": "Konjungtivitis viral",
+      "drugs": [
+        {
+          "name": "Salep asiklovir 3%",
+          "dose": "Oleskan 5 kali sehari",
+          "duration": "10 hari",
+          "form": "Salep mata",
+          "fornas": "Salep mata 3%"
+        }
+      ],
+      "note": "Tercantum seperti pada slide. Cek indikasi antivirus pada pedoman, karena konjungtivitis viral umumnya sembuh sendiri."
+    },
+    {
+      "title": "Konjungtivitis gonore",
+      "drugs": [
+        {
+          "name": "Kloramfenikol tetes mata 0,5–1%",
+          "dose": "1 tetes setiap jam",
+          "duration": "Sampai tidak ditemukan kuman GO pada sediaan apus selama 3 hari berturut-turut",
+          "form": "Tetes mata"
+        }
+      ]
+    }
+  ],
+  "practice": "ksi-mata",
+  "sources": [
+    {
+      "label": "Slide kuliah “Resep Integumentum”, Blok KSI PSKPS 2024, hlm. 33–36"
+    },
+    {
+      "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    }
+  ],
+  "reviewed_on": "2026-12-13",
+  "review_status": "perlu-dicek"
+}

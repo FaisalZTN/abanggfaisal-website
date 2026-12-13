@@ -1,0 +1,266 @@
+{
+  "id": "tinea",
+  "block": "ksi",
+  "system": "kulit",
+  "title": "Tinea",
+  "status": "published",
+  "summary": "Terapi topikal dan sistemik menurut lokasi: manuum, pedis, fasialis, barbae, korporis, kruris, kapitis.",
+  "diagnosis": "Infeksi jamur dermatofita pada kulit. Pilih terapi sesuai lokasi lesi.\n- **Tip belajar dari slide:** hafalkan satu antijamur yang tersedia untuk semua lokasi, karena dosisnya mirip.",
+  "regimens": [
+    {
+      "title": "Tinea manuum",
+      "drugs": [
+        {
+          "name": "Terapi topikal",
+          "dose": "Alilamin (terbinafin) 1 kali sehari, 1–2 minggu; azol 2 kali sehari, 2–6 minggu"
+        },
+        {
+          "name": "Terbinafin",
+          "dose": "250 mg per hari",
+          "duration": "2 minggu",
+          "form": "Oral"
+        },
+        {
+          "name": "Itrakonazol",
+          "dose": "100–200 mg per hari",
+          "duration": "1–4 minggu",
+          "form": "Oral"
+        },
+        {
+          "name": "Flukonazol",
+          "dose": "150 mg per minggu",
+          "duration": "3–4 minggu",
+          "form": "Oral"
+        }
+      ]
+    },
+    {
+      "title": "Tinea pedis",
+      "drugs": [
+        {
+          "name": "Terapi topikal",
+          "dose": "Alilamin (terbinafin) 1 kali sehari, 1–2 minggu; azol 2 kali sehari, 4–6 minggu"
+        },
+        {
+          "name": "Terbinafin",
+          "dose": "250 mg per hari",
+          "duration": "2 minggu",
+          "form": "Oral"
+        },
+        {
+          "name": "Itrakonazol",
+          "dose": "100–200 mg per hari",
+          "duration": "3 minggu",
+          "form": "Oral"
+        },
+        {
+          "name": "Flukonazol",
+          "dose": "150 mg per minggu",
+          "duration": "4 minggu",
+          "form": "Oral"
+        }
+      ]
+    },
+    {
+      "title": "Tinea fasialis",
+      "drugs": [
+        {
+          "name": "Terapi topikal",
+          "dose": "Alilamin (terbinafin) 1 kali sehari, 3–4 minggu; azol 2 kali sehari, 4–6 minggu"
+        },
+        {
+          "name": "Terbinafin",
+          "dose": "250 mg per hari",
+          "duration": "1–2 minggu",
+          "form": "Oral"
+        },
+        {
+          "name": "Itrakonazol",
+          "dose": "100–200 mg per hari",
+          "duration": "1 minggu",
+          "form": "Oral"
+        },
+        {
+          "name": "Flukonazol",
+          "dose": "150 mg per minggu",
+          "duration": "4 minggu",
+          "form": "Oral"
+        }
+      ]
+    },
+    {
+      "title": "Tinea barbae",
+      "drugs": [
+        {
+          "name": "Terapi topikal",
+          "dose": "Sampo ketokonazol 1%, 2 kali per minggu"
+        },
+        {
+          "name": "Griseofulvin",
+          "dose": "1 g per hari",
+          "duration": "6 minggu",
+          "form": "Oral"
+        },
+        {
+          "name": "Terbinafin",
+          "dose": "250 mg per hari",
+          "duration": "2–4 minggu",
+          "form": "Oral"
+        },
+        {
+          "name": "Itrakonazol",
+          "dose": "200 mg per hari",
+          "duration": "2–4 minggu",
+          "form": "Oral"
+        },
+        {
+          "name": "Flukonazol",
+          "dose": "200 mg per hari",
+          "duration": "4–6 minggu",
+          "form": "Oral"
+        }
+      ]
+    },
+    {
+      "title": "Tinea korporis",
+      "drugs": [
+        {
+          "name": "Terapi topikal",
+          "dose": "Golongan imidazol 1–2 kali sehari, 4–6 minggu"
+        },
+        {
+          "name": "Terbinafin",
+          "dose": "250 mg per hari",
+          "duration": "2–3 minggu",
+          "form": "Oral"
+        },
+        {
+          "name": "Itrakonazol",
+          "dose": "100–200 mg per hari",
+          "duration": "1–2 minggu",
+          "form": "Oral"
+        },
+        {
+          "name": "Flukonazol",
+          "dose": "150–300 mg per minggu",
+          "duration": "3–4 minggu",
+          "form": "Oral"
+        },
+        {
+          "name": "Griseofulvin",
+          "dose": "500 mg per hari",
+          "duration": "6 minggu",
+          "form": "Oral"
+        }
+      ],
+      "note": "Contoh resep slide untuk tinea korporis. Pada slide, dosis griseofulvin tertulis “500 g/hari”; di sini dibaca 500 mg/hari.",
+      "prescriptions": [
+        {
+          "r": "R/ Terbinafin tab 250 mg No. XXIV",
+          "s": "S. sdd tab 1 pc (0.24.h)"
+        },
+        {
+          "r": "R/ Ketoconazole cream 2% tube No. II",
+          "s": "S. bdd ue"
+        }
+      ]
+    },
+    {
+      "title": "Tinea kruris",
+      "drugs": [
+        {
+          "name": "Terapi topikal",
+          "dose": "Golongan imidazol 1–2 kali sehari, 4–6 minggu"
+        },
+        {
+          "name": "Terbinafin",
+          "dose": "250 mg per hari",
+          "duration": "2–3 minggu",
+          "form": "Oral"
+        },
+        {
+          "name": "Itrakonazol",
+          "dose": "100–200 mg per hari",
+          "duration": "1–2 minggu",
+          "form": "Oral"
+        },
+        {
+          "name": "Flukonazol",
+          "dose": "150–300 mg per minggu",
+          "duration": "3–4 minggu",
+          "form": "Oral"
+        },
+        {
+          "name": "Griseofulvin",
+          "dose": "500 mg per hari",
+          "duration": "6 minggu",
+          "form": "Oral"
+        }
+      ]
+    },
+    {
+      "title": "Tinea kapitis",
+      "drugs": [
+        {
+          "name": "Terapi topikal",
+          "dose": "Sampo ketokonazol 2%, 2–3 kali per minggu, selama 2–4 minggu"
+        },
+        {
+          "name": "Griseofulvin",
+          "dose": "250 mg",
+          "duration": "4–8 minggu",
+          "form": "Oral"
+        },
+        {
+          "name": "Terbinafin",
+          "dose": "250 mg",
+          "duration": "4 minggu",
+          "form": "Oral"
+        },
+        {
+          "name": "Itrakonazol",
+          "dose": "200 mg per hari",
+          "duration": "4–6 minggu",
+          "form": "Oral"
+        },
+        {
+          "name": "Ketokonazol",
+          "dose": "200–400 mg per hari",
+          "duration": "4–6 minggu",
+          "form": "Oral"
+        },
+        {
+          "name": "Flukonazol",
+          "dose": "200 mg per minggu",
+          "duration": "4 minggu",
+          "form": "Oral"
+        }
+      ],
+      "note": "Contoh resep slide untuk tinea kapitis tipe grey patch. Tipe inflamasi dapat diberi antibiotik oral.",
+      "prescriptions": [
+        {
+          "r": "R/ Terbinafin tab 250 mg No. XXIV",
+          "s": "S. sdd tab 1 pc (0.24.h)"
+        },
+        {
+          "r": "R/ Ketoconazole scalp sol 2% lag No. I",
+          "s": "S. uc"
+        }
+      ]
+    }
+  ],
+  "practice": "ksi-kulit-kelamin",
+  "sources": [
+    {
+      "label": "Slide kuliah “Resep Integumentum”, Blok KSI PSKPS 2024, hlm. 12–14"
+    },
+    {
+      "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    },
+    {
+      "label": "Fornas 2023 untuk tinea (slide hlm. 13): griseofulvin tab 125/250/500 mg; terbinafin tab 250 mg; ketokonazol tab 200 mg; itrakonazol kaps 100 mg; flukonazol kaps 150 mg; ketokonazol krim 2%; ketokonazol scalp solution 2%; mikonazol krim 2%."
+    }
+  ],
+  "reviewed_on": "2026-12-13",
+  "review_status": "perlu-dicek"
+}

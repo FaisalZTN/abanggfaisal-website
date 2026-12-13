@@ -1,0 +1,58 @@
+{
+  "id": "varisela",
+  "block": "ksi",
+  "system": "kulit",
+  "title": "Varisela",
+  "status": "published",
+  "summary": "Antivirus oral dosis dewasa untuk varisela, ditambah parasetamol bila demam.",
+  "diagnosis": "- Prodromal: demam, nyeri kepala, lesu.\n- Ruam polimorfik yang menyebar sentrifugal, dimulai dari wajah dan kulit kepala lalu ke tubuh.\n- Makula eritematosa dengan vesikel “dewdrop on a rose petal”; lesi tampak dalam berbagai stadium sekaligus.",
+  "regimens": [
+    {
+      "title": "Varisela dewasa",
+      "drugs": [
+        {
+          "name": "Asiklovir",
+          "dose": "5 × 800 mg per hari",
+          "duration": "7 hari",
+          "form": "Tablet",
+          "fornas": "Tab 200 mg, 400 mg; serbuk injeksi 250 mg"
+        },
+        {
+          "name": "Valasiklovir",
+          "dose": "3 × 1 g per hari",
+          "duration": "7 hari",
+          "form": "Tablet",
+          "fornas": "Tab 500 mg"
+        },
+        {
+          "name": "Parasetamol",
+          "dose": "500 mg, 1 tablet bila perlu",
+          "rule": "Bila demam, 3 kali sehari",
+          "form": "Tablet"
+        }
+      ],
+      "note": "Contoh resep slide memakai asiklovir 400 mg, jadi 2 tablet per kali minum.",
+      "prescriptions": [
+        {
+          "r": "R/ Acyclovir tab 400 mg No. LXX",
+          "s": "S. 5 dd tab 2 pc"
+        },
+        {
+          "r": "R/ Paracetamol tab 500 mg No. XV",
+          "s": "S. prn tdd tab 1 pc (febris)"
+        }
+      ]
+    }
+  ],
+  "practice": "ksi-kulit-kelamin",
+  "sources": [
+    {
+      "label": "Slide kuliah “Resep Integumentum”, Blok KSI PSKPS 2024, hlm. 3–5"
+    },
+    {
+      "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    }
+  ],
+  "reviewed_on": "2026-12-13",
+  "review_status": "perlu-dicek"
+}

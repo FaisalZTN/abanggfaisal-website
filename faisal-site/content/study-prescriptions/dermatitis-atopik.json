@@ -1,0 +1,88 @@
+{
+  "id": "dermatitis-atopik",
+  "block": "ksi",
+  "system": "kulit",
+  "title": "Dermatitis atopik",
+  "status": "published",
+  "summary": "Lima pilar terapi: pelembab, kortikosteroid topikal sesuai potensi, dan antihistamin untuk gatal.",
+  "diagnosis": "Peradangan kulit kronis kambuhan yang berhubungan dengan penyakit atopi lain. Terapi bertumpu pada **lima pilar**:\n1. Edukasi.\n2. Identifikasi dan penghindaran faktor pencetus, serta modifikasi gaya hidup.\n3. Memperbaiki, mempertahankan, dan memulihkan fungsi sawar kulit dengan pelembab.\n4. Menghilangkan inflamasi pada kulit.\n5. Mengendalikan dan mengeliminasi siklus gatal-garuk.",
+  "regimens": [
+    {
+      "title": "Pelembab",
+      "drugs": [
+        {
+          "name": "Oklusif",
+          "dose": "Petrolatum, minyak mineral"
+        },
+        {
+          "name": "Humektan",
+          "dose": "Asam hialuronat, gliserin, urea (komponen NMF)"
+        },
+        {
+          "name": "Emolien",
+          "dose": "Setil alkohol, stearil alkohol, oktil stearat"
+        }
+      ]
+    },
+    {
+      "title": "Kortikosteroid topikal (KST) menurut potensi",
+      "drugs": [
+        {
+          "name": "Potensi ringan",
+          "dose": "Hidrokortison krim 1% atau 2,5%"
+        },
+        {
+          "name": "Potensi sedang",
+          "dose": "Mometason furoat krim/salep 0,1%; flusinolon asetonid krim/salep 0,025%"
+        },
+        {
+          "name": "Potensi tinggi",
+          "dose": "Desoksimetason krim/salep 0,25%"
+        },
+        {
+          "name": "Potensi sangat tinggi",
+          "dose": "Klobetasol propionat krim/salep 0,05%"
+        }
+      ],
+      "note": "Pilih KST sesuai usia, kelainan klinis, dan lokasi. Dewasa: potensi tinggi atau superpoten. Wajah dan fleksura: potensi sedang selama 5–7 hari, lalu diganti ke potensi lebih rendah. Bayi (0–2 tahun): maksimum potensi rendah. Anak (di atas 2 tahun sampai pubertas): maksimum potensi sedang."
+    },
+    {
+      "title": "Gatal",
+      "drugs": [
+        {
+          "name": "Antihistamin",
+          "dose": "Cetirizine 10 mg, 1 tablet bila perlu",
+          "rule": "1 kali sehari bila gatal",
+          "form": "Tablet",
+          "fornas": "Tab 10 mg"
+        }
+      ],
+      "note": "Contoh slide: Nadia, 17 tahun, gatal di lipat siku dan lutut 2 minggu, memberat malam hari; plak eritematosa, kulit kering, ekskoriasi, likenifikasi ringan di regio fleksural, tanpa infeksi sekunder. Diagnosis: dermatitis atopik eksaserbasi sedang.",
+      "prescriptions": [
+        {
+          "r": "R/ Mometasone furoate cream 0,1% tube No. I",
+          "s": "S. bdd ue"
+        },
+        {
+          "r": "R/ Urea cream 20% tube No. I",
+          "s": "S. bdd ue"
+        },
+        {
+          "r": "R/ Cetirizine tab 10 mg No. V",
+          "s": "S. prn sdd tab 1 pc (pruritus)"
+        }
+      ]
+    }
+  ],
+  "practice": "ksi-kulit-kelamin",
+  "sources": [
+    {
+      "label": "Slide kuliah “Resep Integumentum”, Blok KSI PSKPS 2024, hlm. 17–20"
+    },
+    {
+      "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    }
+  ],
+  "reviewed_on": "2026-12-13",
+  "review_status": "perlu-dicek"
+}

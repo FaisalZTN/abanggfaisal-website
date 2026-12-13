@@ -1,0 +1,56 @@
+{
+  "id": "otitis-eksterna",
+  "block": "ksi",
+  "system": "tht",
+  "title": "Otitis eksterna",
+  "status": "published",
+  "summary": "Radang liang telinga luar: salep antibiotik untuk sirkumskripta, tetes kombinasi untuk difus.",
+  "diagnosis": "Radang pada liang telinga luar. Terapi bergantung pada bentuk: akut sirkumskripta pada stadium infiltrat, atau akut difus.",
+  "regimens": [
+    {
+      "title": "OE akut sirkumskripta (stadium infiltrat)",
+      "drugs": [
+        {
+          "name": "Salep antibiotik polimiksin B + basitrasin",
+          "dose": "Oleskan 3–4 kali sehari",
+          "duration": "7–10 hari",
+          "form": "Salep telinga",
+          "fornas": "Basitrasin 500 IU/g + polimiksin 10.000 IU/g salep"
+        }
+      ],
+      "prescriptions": [
+        {
+          "r": "R/ Bacitracin + Polymyxin B ear ointment 500/10.000 IU/g tube No. I",
+          "s": "S. tdd ue AU"
+        }
+      ]
+    },
+    {
+      "title": "OE akut difus",
+      "drugs": [
+        {
+          "name": "Tampon dengan campuran polimiksin B, neomisin, hidrokortison, dan anestesi topikal",
+          "dose": "Tampon dipasang pada liang telinga"
+        }
+      ],
+      "note": "Contoh resep slide tertulis “ear ointment” tetapi memakai satuan fl dan aturan gtt, yaitu sediaan tetes.",
+      "prescriptions": [
+        {
+          "r": "R/ Polymyxin B + Neomycin + Fludrocortison + Lidocaine ear ointment 10.000 iu/ 5 mg/ 1 mg/ 40 mg fl No. I",
+          "s": "S. tdd gtt IV AU"
+        }
+      ]
+    }
+  ],
+  "practice": "",
+  "sources": [
+    {
+      "label": "Slide kuliah “Resep Integumentum”, Blok KSI PSKPS 2024, hlm. 21–23"
+    },
+    {
+      "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    }
+  ],
+  "reviewed_on": "2026-12-13",
+  "review_status": "perlu-dicek"
+}

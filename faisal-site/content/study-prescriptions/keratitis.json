@@ -1,0 +1,88 @@
+{
+  "id": "keratitis",
+  "block": "ksi",
+  "system": "mata",
+  "title": "Keratitis",
+  "status": "published",
+  "summary": "Terapi menurut penyebab: bakteri, virus (HSV/VZV), dan jamur.",
+  "diagnosis": "- **Keratitis infeksi**: bakteri (*Streptococcus*, *Staphylococcus*, *Pseudomonas*), virus (HSV, VZV), jamur (*Aspergillus*, *Fusarium*, *Candida*), protozoa (*Acanthamoeba*).\n- **Keratitis non-infeksi**: misalnya akibat trikiasis atau benda asing.",
+  "regimens": [
+    {
+      "title": "Keratitis bakteri",
+      "drugs": [
+        {
+          "name": "Salep kloramfenikol 1% atau tetes mata kloramfenikol",
+          "dose": "3 kali sehari",
+          "form": "Salep atau tetes mata"
+        },
+        {
+          "name": "Salep eritromisin 0,5%",
+          "dose": "2–6 kali sehari",
+          "form": "Salep mata"
+        },
+        {
+          "name": "Salep siprofloksasin 0,3%",
+          "dose": "3 kali sehari",
+          "form": "Salep mata"
+        }
+      ]
+    },
+    {
+      "title": "Keratitis virus (HSV dan VZV)",
+      "drugs": [
+        {
+          "name": "Asiklovir oral untuk HSV",
+          "dose": "5 × 400 mg per hari",
+          "duration": "3–5 hari",
+          "form": "Tablet"
+        },
+        {
+          "name": "Asiklovir oral untuk VZV",
+          "dose": "5 × 800 mg per hari",
+          "duration": "7–10 hari",
+          "form": "Tablet"
+        },
+        {
+          "name": "Gansiklovir topikal 0,15%",
+          "dose": "5 kali sehari",
+          "duration": "Sampai ulkus hilang"
+        },
+        {
+          "name": "Asiklovir topikal 3%",
+          "dose": "5 kali sehari",
+          "duration": "7–10 hari"
+        }
+      ],
+      "note": "Slide menulis “HZV” untuk herpes zoster; di sini dibaca VZV."
+    },
+    {
+      "title": "Keratitis jamur",
+      "drugs": [
+        {
+          "name": "Natamisin 5%",
+          "dose": "1 tetes, 4–6 kali sehari",
+          "form": "Tetes mata"
+        },
+        {
+          "name": "Amfoterisin B 1,5%",
+          "dose": "1 tetes setiap jam",
+          "form": "Tetes mata"
+        }
+      ]
+    }
+  ],
+  "practice": "ksi-mata",
+  "sources": [
+    {
+      "label": "Slide kuliah “Resep Integumentum”, Blok KSI PSKPS 2024, hlm. 39–40"
+    },
+    {
+      "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    },
+    {
+      "label": "Slide tidak memuat contoh resep untuk keratitis."
+    }
+  ],
+  "reviewed_on": "2026-12-13",
+  "review_status": "perlu-dicek"
+}

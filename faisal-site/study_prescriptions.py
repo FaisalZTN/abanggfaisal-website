@@ -1,0 +1,202 @@
+"""Resep Penyakit: validasi dan render halaman latihan peresepan per penyakit."""
+import json
+import re
+
+from editorial import https_url
+
+BASE = '/ruang-belajar/'
+RESEP_PATH = BASE + 'resep/'
+QUIZ_PATH = BASE + 'latihan-soal/'
+SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
+DATE = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}')
+SYSTEMS = (('mata', 'Mata'), ('tht', 'THT'), ('kulit', 'Kulit'))
+STATUSES = ('draft', 'published')
+REVIEW = {
+    'berlaku': 'Sudah dicek dengan pedoman yang berlaku',
+    'perlu-dicek': 'Perlu dicek ulang dengan pedoman terbaru',
+    'digantikan': 'Pedoman sudah berubah, jangan dipakai',
+}
+DISCLAIMER = ('Untuk latihan peresepan dewasa, bukan pengganti pertimbangan klinis dan pedoman terbaru. '
+              'Periksa alergi, kehamilan, fungsi organ, dan interaksi obat sebelum meresepkan.')
+
+
+def load_prescriptions(root, blocks, valid_date):
+    """Baca JSON resep dan validasi ketat; kegagalan menghentikan build."""
+    items = {}
+    for path in sorted((root / 'content' / 'study-prescriptions').glob('*.json')):
+        entry = json.loads(path.read_text(encoding='utf-8'))
+        key = entry.get('id', '')
+        if not SLUG.fullmatch(key) or key in items or path.stem != key:
+            raise ValueError(f'ID resep tidak valid, ganda, atau tidak sama dengan nama berkas: {path.name}')
+        items[key] = entry
+        validate(entry, blocks, valid_date)
+    return items
+
+
+def validate(entry, blocks, valid_date):
+    key = entry['id']
+    if not entry.get('title', '').strip() or not entry.get('summary', '').strip():
+        raise ValueError(f'Resep {key}: judul dan ringkasan wajib diisi.')
+    if entry.get('block', 'ksi') not in blocks:
+        raise ValueError(f'Resep {key}: blok tidak ditemukan.')
+    if entry.get('system') not in dict(SYSTEMS):
+        raise ValueError(f'Resep {key}: sistem harus mata, tht, atau kulit.')
+    if entry.get('status') not in STATUSES:
+        raise ValueError(f'Resep {key}: status harus draft atau published.')
+    if entry.get('practice') and not SLUG.fullmatch(entry['practice']):
+        raise ValueError(f'Resep {key}: ID paket latihan soal tidak valid.')
+    if entry.get('review_status') not in REVIEW:
+        raise ValueError(f'Resep {key}: status tinjauan tidak dikenal.')
+    if entry.get('status') != 'published':
+        return
+    if not valid_date(entry.get('reviewed_on')):
+        raise ValueError(f'Resep {key}: tanggal peninjauan wajib diisi dengan benar.')
+    if not entry.get('diagnosis', '').strip():
+        raise ValueError(f'Resep {key}: gambaran klinis wajib diisi.')
+    sources = entry.get('sources') or []
+    if not sources:
+        raise ValueError(f'Resep {key}: minimal satu sumber wajib dicantumkan.')
+    for source in sources:
+        if not source.get('label', '').strip():
+            raise ValueError(f'Resep {key}: setiap sumber memerlukan label.')
+        if source.get('url') and not https_url(source['url']):
+            raise ValueError(f'Resep {key}: URL sumber harus HTTPS.')
+    regimens = entry.get('regimens') or []
+    if not regimens:
+        raise ValueError(f'Resep {key}: minimal satu regimen wajib diisi.')
+    for regimen in regimens:
+        if not regimen.get('title', '').strip() or not regimen.get('drugs'):
+            raise ValueError(f'Resep {key}: setiap regimen memerlukan judul dan obat.')
+        for drug in regimen['drugs']:
+            if not drug.get('name', '').strip() or not drug.get('dose', '').strip():
+                raise ValueError(f'Resep {key}: setiap obat memerlukan nama dan dosis.')
+        for line in regimen.get('prescriptions') or []:
+            if not line.get('r', '').strip() or not line.get('s', '').strip():
+                raise ValueError(f'Resep {key}: baris resep memerlukan R/ dan S.')
+
+
+def format_date(value, months):
+    year, month, day = value.split('-')
+    return f'{int(day)} {months[int(month) - 1]} {year}'
+
+
+def visible(entries, preview):
+    return [item for item in entries.values() if preview or item['status'] == 'published']
+
+
+def search_entries(entries, preview):
+    labels = dict(SYSTEMS)
+    result = []
+    for item in sorted(visible(entries, preview), key=lambda x: x['title'].casefold()):
+        names = ' '.join(drug['name'] for regimen in item['regimens'] for drug in regimen['drugs'])
+        result.append((item['title'], f'Resep Penyakit · {labels[item["system"]]}', names,
+                       f'{RESEP_PATH}{item["id"]}/'))
+    return result
+
+
+def render_drug(drug, e):
+    meta = ' · '.join(e(value) for value in (drug.get('rule'), drug.get('duration'), drug.get('form')) if value)
+    parts = [f'<strong>{e(drug["name"])}</strong>', f'<span class="resep-dose">{e(drug["dose"])}</span>']
+    if meta:
+        parts.append(f'<span class="resep-meta">{meta}</span>')
+    if drug.get('fornas'):
+        parts.append(f'<span class="resep-fornas">Fornas 2023: {e(drug["fornas"])}</span>')
+    if drug.get('note'):
+        parts.append(f'<small>{e(drug["note"])}</small>')
+    return '<li>' + ''.join(parts) + '</li>'
+
+
+def render_regimen(regimen, e):
+    html = [f'<article class="resep-regimen"><h3>{e(regimen["title"])}</h3>']
+    if regimen.get('note'):
+        html.append(f'<p class="resep-note">{e(regimen["note"])}</p>')
+    html.append('<ul class="resep-drugs">' + ''.join(render_drug(d, e) for d in regimen['drugs']) + '</ul>')
+    if regimen.get('prescriptions'):
+        lines = ''.join(f'<li><span>{e(x["r"])}</span><span>{e(x["s"])}</span></li>'
+                        for x in regimen['prescriptions'])
+        html.append(f'<div class="resep-rx"><h4>Contoh resep</h4><ol>{lines}</ol></div>')
+    html.append('</article>')
+    return ''.join(html)
+
+
+def prose(text, render_article):
+    return '<div class="prose">' + render_article({'article': text}) + '</div>'
+
+
+def practice_link(item):
+    if item.get('practice'):
+        return (f'<p><a class="btn" href="{QUIZ_PATH}?blok={item.get("block", "ksi")}&amp;paket={item["practice"]}">'
+                'Latihan soal terkait @@arrow-right@@</a></p>')
+    return '<p class="resep-note">Paket latihan soal untuk topik ini belum tersedia.</p>'
+
+
+def render_detail(item, blocks, months, write, e, render_article):
+    labels = dict(SYSTEMS)
+    block = blocks[item.get('block', 'ksi')]
+    sections = [f'<section><h2>Gambaran klinis</h2>{prose(item["diagnosis"], render_article)}</section>']
+    if item.get('non_drug', '').strip():
+        sections.append(f'<section><h2>Terapi non-obat</h2>{prose(item["non_drug"], render_article)}</section>')
+    sections.append('<section><h2>Obat dan resep</h2>'
+                    + ''.join(render_regimen(r, e) for r in item['regimens']) + '</section>')
+    if item.get('notes', '').strip():
+        sections.append(f'<section><h2>Catatan</h2>{prose(item["notes"], render_article)}</section>')
+    sources = ''.join(
+        '<li>' + (f'<a href="{e(s["url"])}">{e(s["label"])} @@external-link@@</a>' if s.get('url') else e(s['label'])) + '</li>'
+        for s in item.get('sources') or [])
+    reviewed = (f'<p>Terakhir ditinjau {e(format_date(item["reviewed_on"], months))}.</p>'
+                if item.get('reviewed_on') else '')
+    write(f'{RESEP_PATH}{item["id"]}/', f'Resep {item["title"]}',
+          f'Obat, dosis dewasa, dan contoh resep untuk {item["title"]}. {item["summary"]}', f'''
+    <div class="public-editorial study-osce osce-material study-resep">
+      <div class="editorial-forest"><div class="editorial-inner">
+        <a class="link-action" href="{RESEP_PATH}">@@arrow-left@@ Resep Penyakit</a>
+        <p class="osce-material-block">{e(labels[item["system"]])} · {e(block["title"])}</p>
+        <h1>{e(item["title"])}</h1>
+        <p>{e(item["summary"])}</p>
+        <p class="resep-disclaimer" role="note"><strong>Materi belajar.</strong> {e(DISCLAIMER)}</p>
+        <div class="osce-material-layout">
+          <div class="osce-material-body resep-body">{"".join(sections)}</div>
+          <aside class="osce-material-source resep-source"><h2>Sumber</h2>
+            <ul>{sources}</ul>
+            {reviewed}
+            <p class="resep-review">{e(REVIEW[item["review_status"]])}.</p>
+            {practice_link(item)}
+          </aside>
+        </div>
+      </div></div>
+    </div>''', 'study')
+
+
+def render_index(entries, write, e):
+    groups = []
+    chips = []
+    for system, label in SYSTEMS:
+        group = sorted((x for x in entries if x['system'] == system), key=lambda x: x['title'].casefold())
+        if not group:
+            continue
+        chips.append(f'<a href="#resep-{system}">{e(label)} <small>{len(group)}</small></a>')
+        links = ''.join(
+            f'<li><a href="{RESEP_PATH}{x["id"]}/"><strong>{e(x["title"])}</strong>'
+            f'<span>{e(x["summary"])}</span></a></li>' for x in group)
+        groups.append(f'<section id="resep-{system}" aria-labelledby="resep-{system}-title">'
+                      f'<h2 id="resep-{system}-title">{e(label)}</h2><ul class="resep-list">{links}</ul></section>')
+    body = ('<p>Belum ada resep yang diterbitkan.</p>' if not groups else
+            '<nav class="resep-chips" aria-label="Sistem organ">' + ''.join(chips) + '</nav>' + ''.join(groups))
+    write(RESEP_PATH, 'Resep Penyakit',
+          'Obat, dosis dewasa, dan contoh resep per penyakit untuk Blok Keluhan Sensoris dan Integumentum.', f'''
+    <div class="public-editorial study-osce study-resep" data-study-resep>
+      <div class="editorial-forest"><div class="editorial-inner">
+        <a class="link-action" href="{BASE}">@@arrow-left@@ Ruang Belajar</a>
+        <h1>Resep Penyakit</h1>
+        <p>Pilihan obat, dosis dewasa, dan contoh resep per penyakit untuk Blok Keluhan Sensoris dan Integumentum.</p>
+        <p class="resep-disclaimer" role="note"><strong>Materi belajar.</strong> {e(DISCLAIMER)}</p>
+        {body}
+      </div></div>
+    </div>''', 'study')
+
+
+def render_prescriptions(entries, blocks, months, write, e, render_article, preview):
+    shown = visible(entries, preview)
+    for item in shown:
+        render_detail(item, blocks, months, write, e, render_article)
+    render_index(shown, write, e)

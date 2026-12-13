@@ -1,0 +1,112 @@
+{
+  "id": "otitis-media-akut",
+  "block": "ksi",
+  "system": "tht",
+  "title": "Otitis media akut",
+  "status": "published",
+  "summary": "Terapi menurut stadium: dekongestan hidung, antibiotik, analgesik, dan miringotomi pada stadium supurasi.",
+  "diagnosis": "Stadium dan tampilan membran timpani:\n- **Oklusi tuba**: suram, retraksi, refleks cahaya hilang.\n- **Hiperemis**: hiperemis dan edema.\n- **Supurasi**: menonjol ke luar (*bulging*), berwarna kekuningan.\n- **Perforasi**: perforasi membran timpani; liang telinga luar basah atau penuh sekret.\n- **Resolusi**: membran timpani tetap perforasi atau utuh; sekret berkurang atau mengering.",
+  "regimens": [
+    {
+      "title": "Terapi menurut stadium",
+      "drugs": [
+        {
+          "name": "Oklusi tuba",
+          "dose": "Tetes hidung dekongestan dan antibiotik"
+        },
+        {
+          "name": "Presupurasi",
+          "dose": "Analgesik, antibiotik, dan tetes hidung"
+        },
+        {
+          "name": "Supurasi",
+          "dose": "Antibiotik, simptomatik, dan miringotomi"
+        },
+        {
+          "name": "Perforasi",
+          "dose": "H2O2 3% selama 3–5 hari dan antibiotik"
+        }
+      ]
+    },
+    {
+      "title": "Antibiotik dewasa",
+      "drugs": [
+        {
+          "name": "Amoksisilin",
+          "dose": "3 × 500 mg per hari",
+          "duration": "10–14 hari",
+          "form": "Tablet",
+          "fornas": "Tab 250 mg, 500 mg"
+        },
+        {
+          "name": "Trimetoprim–sulfametoksazol",
+          "dose": "2 × 160 mg TMP per hari",
+          "form": "Tablet",
+          "fornas": "Tab 160/800 mg"
+        },
+        {
+          "name": "Amoksisilin–asam klavulanat",
+          "dose": "3 × 500 mg per hari",
+          "form": "Tablet",
+          "fornas": "Tab 625 mg"
+        },
+        {
+          "name": "Eritromisin",
+          "dose": "4 × 500 mg per hari",
+          "form": "Tablet atau kapsul",
+          "fornas": "Tab/kaps 250 mg, 500 mg"
+        }
+      ]
+    },
+    {
+      "title": "Dekongestan hidung",
+      "drugs": [
+        {
+          "name": "Oksimetazolin",
+          "dose": "2 semprotan, 2 kali sehari",
+          "form": "Semprot 0,05% atau tetes hidung 0,025%",
+          "fornas": "Tetes hidung 0,025%; semprot (slide menulis 0,5%, contoh resep 0,05%)"
+        }
+      ],
+      "note": "Contoh stadium oklusi tuba.",
+      "prescriptions": [
+        {
+          "r": "R/ Oxymetazoline nasal spray 0,05% fl No. I",
+          "s": "S bdd spray II NDS"
+        }
+      ]
+    },
+    {
+      "title": "Contoh stadium hiperemis",
+      "drugs": [
+        {
+          "name": "Eritromisin 500 mg",
+          "dose": "1 tablet 4 kali sehari",
+          "form": "Tablet"
+        }
+      ],
+      "note": "Jumlah obat pada contoh slide setara 7 hari, sedangkan tabel antibiotik slide menyebut amoksisilin 10–14 hari. Cek lamanya terapi pada pedoman.",
+      "prescriptions": [
+        {
+          "r": "R/ Erithromycin tab 500 mg No. XXVIII",
+          "s": "S qdd tab 1 pc (0.6.h)"
+        },
+        {
+          "r": "R/ Oxymetazoline nasal spray 0,05% fl No. I",
+          "s": "S bdd spray II NDS"
+        }
+      ]
+    }
+  ],
+  "practice": "",
+  "sources": [
+    {
+      "label": "Slide kuliah “Resep Integumentum”, Blok KSI PSKPS 2024, hlm. 24–26"
+    },
+    {
+      "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    }
+  ],
+  "reviewed_on": "2026-12-13",
+  "review_status": "perlu-dicek"
+}

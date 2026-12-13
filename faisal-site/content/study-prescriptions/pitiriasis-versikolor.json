@@ -1,0 +1,49 @@
+{
+  "id": "pitiriasis-versikolor",
+  "block": "ksi",
+  "system": "kulit",
+  "title": "Pitiriasis versikolor",
+  "status": "published",
+  "summary": "Sampo ketokonazol 2% selama 3 hari; azol topikal untuk wajah dan genital.",
+  "diagnosis": "- Infeksi oportunistik kulit (epidermomikosis) yang kronik ringan, disebabkan *Malassezia* spp.\n- Predileksi di area seboroik: tubuh bagian atas, wajah, leher.",
+  "regimens": [
+    {
+      "title": "Terapi topikal",
+      "drugs": [
+        {
+          "name": "Sampo ketokonazol 2%",
+          "dose": "Sekali sehari",
+          "duration": "3 hari berturut-turut",
+          "form": "Sampo / scalp solution"
+        },
+        {
+          "name": "Krim mikonazol 2%",
+          "dose": "2 kali sehari",
+          "rule": "Untuk wajah dan genital; atau gunakan vehikulum solutio atau azol topikal lain",
+          "form": "Krim"
+        }
+      ],
+      "prescriptions": [
+        {
+          "r": "R/ Ketoconazole scalp sol 2% lag No. I",
+          "s": "S. sdd ue"
+        },
+        {
+          "r": "R/ Miconazole cream 2% tube No. I",
+          "s": "S. bdd ue"
+        }
+      ]
+    }
+  ],
+  "practice": "ksi-kulit-kelamin",
+  "sources": [
+    {
+      "label": "Slide kuliah “Resep Integumentum”, Blok KSI PSKPS 2024, hlm. 15–16"
+    },
+    {
+      "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    }
+  ],
+  "reviewed_on": "2026-12-13",
+  "review_status": "perlu-dicek"
+}

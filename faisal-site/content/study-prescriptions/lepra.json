@@ -1,0 +1,80 @@
+{
+  "id": "lepra",
+  "block": "ksi",
+  "system": "kulit",
+  "title": "Lepra (kusta)",
+  "status": "published",
+  "summary": "Regimen MDT dewasa: PB 6 dosis dalam 6–9 bulan, MB 12 dosis dalam 12–18 bulan.",
+  "diagnosis": "- Bercak putih atau kemerahan yang baal; tidak dapat merasakan panas maupun nyeri.\n- Tipe ditentukan menjadi **paucibasiler (PB)** atau **multibasiler (MB)** sebelum memilih regimen.\n- Contoh slide: Tn. Ardiansyah, 27 tahun, bercak sejak 10 bulan yang makin banyak dan sebagian baal, diagnosis morbus Hansen tipe MB.",
+  "regimens": [
+    {
+      "title": "Tipe PB (dewasa, usia di atas 15 tahun)",
+      "drugs": [
+        {
+          "name": "Rifampisin",
+          "dose": "600 mg per bulan",
+          "rule": "Diminum di depan petugas",
+          "form": "Kapsul 300 mg; tablet 450 mg, 600 mg"
+        },
+        {
+          "name": "Dapson",
+          "dose": "100 mg per bulan, lalu 100 mg per hari",
+          "form": "Tablet 50 mg atau 100 mg",
+          "note": "Slide mencantumkan tab 100 mg untuk dosis bulanan dan tab 50 mg untuk dosis harian; contoh resep MB memakai tab 100 mg untuk dosis harian."
+        }
+      ],
+      "note": "Diberikan sebanyak 6 dosis yang diselesaikan dalam 6–9 bulan."
+    },
+    {
+      "title": "Tipe MB (dewasa, usia di atas 15 tahun)",
+      "drugs": [
+        {
+          "name": "Rifampisin",
+          "dose": "600 mg per bulan",
+          "rule": "Diminum di depan petugas",
+          "form": "Kapsul 300 mg; tablet 450 mg, 600 mg"
+        },
+        {
+          "name": "Dapson",
+          "dose": "100 mg per bulan, lalu 100 mg per hari",
+          "form": "Tablet 50 mg atau 100 mg"
+        },
+        {
+          "name": "Klofazimin",
+          "dose": "300 mg per bulan (3 kapsul 100 mg), lalu 50 mg per hari",
+          "form": "Kapsul 50 mg dan 100 mg"
+        }
+      ],
+      "note": "Diberikan sebanyak 12 dosis yang diselesaikan dalam 12–18 bulan.",
+      "prescriptions": [
+        {
+          "r": "R/ Rifampicin tab 600 mg No. I",
+          "s": "S. sdd tab 1"
+        },
+        {
+          "r": "R/ Dapsone tab 100 mg No. XXX",
+          "s": "S. sdd tab 1 pc (0.24.h)"
+        },
+        {
+          "r": "R/ Clofazimine caps 100 mg No. III",
+          "s": "S. sdd caps III pc"
+        },
+        {
+          "r": "R/ Clofazimine caps 50 mg No. XXX",
+          "s": "S. sdd caps 1 pc (0.24.h)"
+        }
+      ]
+    }
+  ],
+  "practice": "ksi-kulit-kelamin",
+  "sources": [
+    {
+      "label": "Slide kuliah “Resep Integumentum”, Blok KSI PSKPS 2024, hlm. 9–11"
+    },
+    {
+      "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    }
+  ],
+  "reviewed_on": "2026-12-13",
+  "review_status": "perlu-dicek"
+}

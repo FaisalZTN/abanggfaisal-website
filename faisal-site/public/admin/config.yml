@@ -29,6 +29,66 @@ collections:
       - {label: Langkah keterampilan, name: steps, widget: markdown, required: false}
       - {label: Checklist latihan, name: checklist, widget: markdown, required: false}
       - {label: Status, name: status, widget: select, options: [draft, published], default: draft}
+  - name: study-prescriptions
+    label: Resep Penyakit
+    folder: faisal-site/content/study-prescriptions
+    create: true
+    extension: json
+    format: json
+    identifier_field: id
+    slug: '{{id}}'
+    summary: "{{title}} · {{system}} · {{status}}"
+    fields:
+      - label: ID
+        name: id
+        widget: string
+        hint: "Huruf kecil dan tanda hubung, misalnya impetigo. Menjadi bagian URL."
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Gunakan huruf kecil, angka, dan tanda hubung.']
+      - {label: Blok, name: block, widget: string, default: ksi}
+      - {label: Sistem, name: system, widget: select, options: [{label: Mata, value: mata}, {label: THT, value: tht}, {label: Kulit, value: kulit}]}
+      - {label: Judul, name: title, widget: string}
+      - {label: Ringkasan, name: summary, widget: text}
+      - {label: Gambaran klinis, name: diagnosis, widget: markdown, buttons: [bold, italic, bulleted-list, numbered-list]}
+      - {label: Terapi non-obat, name: non_drug, widget: markdown, required: false, buttons: [bold, italic, bulleted-list, numbered-list]}
+      - label: Regimen
+        name: regimens
+        widget: list
+        summary: "{{fields.title}}"
+        fields:
+          - {label: Judul regimen, name: title, widget: string}
+          - {label: Catatan, name: note, widget: text, required: false}
+          - label: Obat
+            name: drugs
+            widget: list
+            summary: "{{fields.name}} · {{fields.dose}}"
+            fields:
+              - {label: Nama obat, name: name, widget: string}
+              - {label: Dosis dewasa, name: dose, widget: string}
+              - {label: Aturan pakai, name: rule, widget: string, required: false}
+              - {label: Durasi, name: duration, widget: string, required: false}
+              - {label: Sediaan, name: form, widget: string, required: false}
+              - {label: Sediaan Fornas, name: fornas, widget: string, required: false}
+              - {label: Catatan obat, name: note, widget: text, required: false}
+          - label: Contoh resep
+            name: prescriptions
+            widget: list
+            required: false
+            summary: "{{fields.r}}"
+            fields:
+              - {label: Baris R/, name: r, widget: string}
+              - {label: Baris S., name: s, widget: string}
+      - {label: Catatan, name: notes, widget: markdown, required: false, buttons: [bold, italic, bulleted-list]}
+      - {label: ID paket latihan soal, name: practice, widget: string, required: false, hint: "Contoh: ksi-kulit-kelamin atau ksi-mata. Kosongkan bila belum ada."}
+      - label: Sumber
+        name: sources
+        widget: list
+        summary: "{{fields.label}}"
+        fields:
+          - {label: Label, name: label, widget: string}
+          - {label: URL HTTPS, name: url, widget: string, required: false}
+      - {label: Terakhir ditinjau, name: reviewed_on, widget: string, required: false, hint: "Format 2026-12-13. Wajib untuk status published.", pattern: ['^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$', 'Gunakan format YYYY-MM-DD.']}
+      - {label: Status tinjauan, name: review_status, widget: select, options: [{label: Perlu dicek, value: perlu-dicek}, {label: Berlaku, value: berlaku}, {label: Digantikan, value: digantikan}], default: perlu-dicek}
+      - {label: Status, name: status, widget: select, options: [draft, published], default: draft}
   - name: journal
     label: Journal
     folder: faisal-site/content/journal
