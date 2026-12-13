@@ -16,6 +16,7 @@ REVIEW = {
     'perlu-dicek': 'Perlu dicek ulang dengan pedoman terbaru',
     'digantikan': 'Pedoman sudah berubah, jangan dipakai',
 }
+PLACEHOLDER_SOURCE = re.compile(r'belum ada|belum diverifikasi|harus diverifikasi|perlu diverifikasi', re.I)
 DISCLAIMER = ('Untuk latihan peresepan dewasa, bukan pengganti pertimbangan klinis dan pedoman terbaru. '
               'Periksa alergi, kehamilan, fungsi organ, dan interaksi obat sebelum meresepkan.')
 
@@ -59,6 +60,8 @@ def validate(entry, blocks, valid_date):
     for source in sources:
         if not source.get('label', '').strip():
             raise ValueError(f'Resep {key}: setiap sumber memerlukan label.')
+        if PLACEHOLDER_SOURCE.search(source['label']):
+            raise ValueError(f'Resep {key}: sumber masih berupa catatan "belum ada/harus diverifikasi"; simpan sebagai draft sampai sumbernya jelas.')
         if source.get('url') and not https_url(source['url']):
             raise ValueError(f'Resep {key}: URL sumber harus HTTPS.')
     regimens = entry.get('regimens') or []
@@ -130,6 +133,13 @@ def practice_link(item):
     return '<p class="resep-note">Paket latihan soal untuk topik ini belum tersedia.</p>'
 
 
+def review_banner(item):
+    if item['review_status'] == 'berlaku':
+        return ''
+    return (f'<p class="resep-review-banner" role="note"><strong>Status: {REVIEW[item["review_status"]]}.</strong> '
+            'Cocokkan dosis dengan PNPK atau pedoman profesi sebelum dipakai belajar.</p>')
+
+
 def render_detail(item, blocks, months, write, e, render_article):
     labels = dict(SYSTEMS)
     block = blocks[item.get('block', 'ksi')]
@@ -154,6 +164,7 @@ def render_detail(item, blocks, months, write, e, render_article):
         <h1>{e(item["title"])}</h1>
         <p>{e(item["summary"])}</p>
         <p class="resep-disclaimer" role="note"><strong>Materi belajar.</strong> {e(DISCLAIMER)}</p>
+        {review_banner(item)}
         <div class="osce-material-layout">
           <div class="osce-material-body resep-body">{"".join(sections)}</div>
           <aside class="osce-material-source resep-source"><h2>Sumber</h2>
@@ -177,7 +188,9 @@ def render_index(entries, write, e):
         chips.append(f'<a href="#resep-{system}">{e(label)} <small>{len(group)}</small></a>')
         links = ''.join(
             f'<li><a href="{RESEP_PATH}{x["id"]}/"><strong>{e(x["title"])}</strong>'
-            f'<span>{e(x["summary"])}</span></a></li>' for x in group)
+            f'<span>{e(x["summary"])}</span>'
+            + ('' if x['review_status'] == 'berlaku' else f'<em class="resep-status">{e(REVIEW[x["review_status"]])}</em>')
+            + '</a></li>' for x in group)
         groups.append(f'<section id="resep-{system}" aria-labelledby="resep-{system}-title">'
                       f'<h2 id="resep-{system}-title">{e(label)}</h2><ul class="resep-list">{links}</ul></section>')
     body = ('<p>Belum ada resep yang diterbitkan.</p>' if not groups else

@@ -1523,11 +1523,16 @@ async function checkPrescriptions(browser) {
       await page.goto(base + '/ruang-belajar/resep/');
       assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), 'Resep Penyakit');
       assert.match(await page.locator('.resep-disclaimer').textContent(), /bukan pengganti pertimbangan klinis/);
-      for (const [system, count] of [['mata', 5], ['tht', 5], ['kulit', 6]]) {
+      for (const [system, count] of [['mata', 4], ['tht', 5], ['kulit', 6]]) {
         assert.equal(await page.locator('#resep-' + system + ' .resep-list a').count(), count, system);
       }
+      assert.equal(await page.getByRole('link', { name: /^Blefaritis/ }).count(), 0, 'Blefaritis tanpa sumber tidak boleh tayang');
+      assert.ok(await page.locator('.resep-status').first().isVisible(), 'status tinjauan terlihat di indeks');
       await page.getByRole('link', { name: /^Impetigo/ }).click();
       await page.waitForURL('**/resep/impetigo/');
+      const banner = await page.locator('.resep-review-banner').boundingBox();
+      const firstDose = await page.locator('.resep-regimen').first().boundingBox();
+      assert.ok(banner && firstDose && banner.y < firstDose.y, 'peringatan status tampil sebelum dosis');
       assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
       assert.ok(await page.locator('.resep-rx').first().isVisible());
       assert.match(await page.locator('.resep-disclaimer').textContent(), /pedoman terbaru/);
@@ -1582,6 +1587,36 @@ async function checkKnpPretest(browser) {
   console.log('PASS Pretest Skill Lab Neuropsikiatri: tautan langsung, paket 25 soal, latihan, pembahasan, dan layar 360/1440 px');
 }
 
+async function checkAuditWave1(browser) {
+  const tablet = await browser.newPage({ viewport: { width: 768, height: 1024 } });
+  try {
+    await tablet.goto(base + '/');
+    const voucher = await tablet.locator('.home-voucher').boundingBox();
+    const title = await tablet.locator('#home-voucher-title').boundingBox();
+    assert.ok(voucher.height < 700 && title.width > 250, `voucher 768 px: ${voucher.height} x ${title.width}`);
+    await checkWidth(tablet, 'Beranda 768', 768);
+  } finally {
+    await tablet.close();
+  }
+  const desktop = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  try {
+    await desktop.goto(base + '/ruang-belajar/latihan-soal/?blok=knp&paket=knp-pretest-skill&mode=practice');
+    await desktop.getByRole('button', { name: 'Mulai Latihan' }).click();
+    await desktop.locator('#metpen-question').click();
+    assert.equal(await desktop.evaluate(() => document.activeElement === document.body || !document.activeElement.closest('input')), true);
+    await desktop.keyboard.press('2');
+    assert.equal(await desktop.locator('#metpen-options input:checked').count(), 1, 'pintasan 2 memilih opsi setelah klik teks soal');
+    const printed = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    await printed.goto(base + '/journal/awal-dari-segalanya/');
+    await printed.emulateMedia({ media: 'print' });
+    assert.ok(await printed.locator('main h1').isVisible(), 'judul artikel tercetak');
+    await printed.close();
+  } finally {
+    await desktop.close();
+  }
+  console.log('PASS gelombang 1 audit: voucher tablet, pintasan setelah klik teks soal, judul artikel saat cetak');
+}
+
 async function main() {
   const chromiumPath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
   const browser = await chromium.launch(chromiumPath ? { executablePath: chromiumPath } : { channel: 'chrome' });
@@ -1592,6 +1627,7 @@ async function main() {
     await checkResponsivePages(browser);
     await checkPrescriptions(browser);
     await checkKnpPretest(browser);
+    await checkAuditWave1(browser);
     await checkAuditRepairs(browser);
     await checkJournalAccessibility(browser);
     await checkVoucherCopy(browser);

@@ -37,6 +37,12 @@ class PrescriptionValidationTests(unittest.TestCase):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 self.check(**changes)
 
+    def test_published_rejects_placeholder_source(self):
+        for label in ('Belum ada slide untuk topik ini', 'Isi harus diverifikasi dengan PNPK'):
+            with self.subTest(label=label), self.assertRaises(ValueError):
+                self.check(sources=[{'label': label}])
+        self.check(status='draft', sources=[{'label': 'Belum ada slide'}])
+
     def test_source_url_must_be_https(self):
         with self.assertRaises(ValueError):
             self.check(sources=[{'label': 'Pedoman', 'url': 'http://example.com'}])
@@ -69,9 +75,11 @@ class PublishedContentTests(unittest.TestCase):
         self.assertEqual(len(items), 16)
         counts = {}
         for item in items.values():
+            if item['status'] != 'published':
+                self.assertEqual(item['id'], 'blefaritis')  # belum ada sumber; tetap draft
+                continue
             counts[item['system']] = counts.get(item['system'], 0) + 1
-            self.assertEqual(item['status'], 'published')
-        self.assertEqual(counts, {'mata': 5, 'tht': 5, 'kulit': 6})
+        self.assertEqual(counts, {'mata': 4, 'tht': 5, 'kulit': 6})
 
     def test_practice_packages_exist_in_quiz(self):
         quiz = (ROOT / 'templates/metpen-quiz.html').read_text(encoding='utf-8')
