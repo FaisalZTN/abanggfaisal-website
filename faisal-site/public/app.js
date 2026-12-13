@@ -783,10 +783,11 @@ function initializePage(signal) {
     const links = [...indexNav.children];
     const sections = links.map(link => document.querySelector(link.hash));
     const header = document.querySelector('body > header');
+    const stickyHeader = () => getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
     const highlight = () => {
       const visible = sections.filter(section => {
         const box = section.getBoundingClientRect();
-        return box.bottom > header.offsetHeight + indexNav.offsetHeight && box.top < innerHeight * .55;
+        return box.bottom > stickyHeader() + indexNav.offsetHeight && box.top < innerHeight * .55;
       });
       const current = visible.find(section => '#' + section.id === location.hash) || visible[0];
       if (!current) return;
@@ -799,8 +800,8 @@ function initializePage(signal) {
     let observer;
     function observeSections() {
       observer?.disconnect();
-      indexNav.style.top = header.offsetHeight + 'px';
-      const top = header.offsetHeight + indexNav.offsetHeight;
+      indexNav.style.top = stickyHeader() + 'px';
+      const top = stickyHeader() + indexNav.offsetHeight;
       observer = new IntersectionObserver(highlight, {
         rootMargin: '-' + top + 'px 0px -' + Math.round(innerHeight * .45) + 'px 0px'
       });
