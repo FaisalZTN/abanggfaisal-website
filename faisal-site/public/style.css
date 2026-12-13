@@ -2851,7 +2851,11 @@ body:has(.public-study) > header #nav a { min-height: 44px; }
 #metpen-setup .metpen-setting input { width: auto; margin: 0; }
 .metpen-setting-disabled { color: var(--muted); cursor: not-allowed; }
 .metpen-setting-help { margin: -.35rem 0 .5rem; }
-#metpen-saved-session { border-top: 1px solid var(--line); margin-top: .75rem; }
+#metpen-saved-session { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .85rem 1rem; border-inline-start: 3px solid var(--accent); background: var(--wash); }
+#metpen-saved-session[hidden] { display: none; }
+#metpen-saved-session p { flex: 1 1 14rem; margin: 0; font-weight: 650; }
+#metpen-saved-session button { min-height: 44px; }
+.study-feedback-prefill { margin: 0 0 .75rem; padding: .6rem .8rem; border-inline-start: 3px solid var(--accent); background: var(--wash); font-size: .92rem; }
 
 .metpen-clock.is-low { border-color: var(--answer-wrong-line); background: var(--answer-wrong-bg); color: var(--answer-wrong-ink); }
 @media (max-width: 640px) {
@@ -2988,6 +2992,16 @@ body:has([data-metpen][data-screen="quiz"]) :is(.site-footer-quote, .site-visito
 }
 
 @media (max-width: 640px) {
+  /* Teks sangat besar: lepaskan elemen menempel dan izinkan label turun baris (WCAG 1.4.4, 1.4.10). */
+  .metpen.is-tall-chrome[data-screen="quiz"] { padding-bottom: 1rem; }
+  .metpen.is-tall-chrome[data-screen="quiz"] .metpen-question-heading { position: static; display: flex; flex-wrap: wrap; }
+  .metpen.is-tall-chrome[data-screen="quiz"] .metpen-question-heading > :first-child { flex: 1 1 8ch; min-width: 8ch; }
+  .metpen.is-tall-chrome[data-screen="quiz"] #metpen-topic { white-space: normal; overflow: visible; text-overflow: clip; }
+  .metpen.is-tall-chrome .metpen-step-bar { position: static; display: flex; flex-wrap: wrap; padding: .5rem 0; border-top: 0; }
+  .metpen.is-tall-chrome .metpen-step-bar button { flex: 1 1 auto; white-space: normal; height: auto; }
+}
+
+@media (max-width: 640px) {
   /* Ruang Belajar: hanya tab bar yang menempel; header ikut scroll. */
   body:has(.public-study) > header { position: static; }
   .study-index { padding-block: .2rem; scrollbar-width: none; }
@@ -3077,3 +3091,7 @@ body:has([data-metpen][data-screen="quiz"]) :is(.site-footer-quote, .site-visito
   .study-resep .osce-material-layout { display: block; }
   .resep-regimen { break-inside: avoid; }
 }
+
+.metpen-image-error { margin: 0 0 1rem; padding: .6rem .8rem; border: 1px dashed var(--line); font-size: .92rem; }
+.metpen-image-error button { min-height: 44px; padding-inline: .25rem; }
+[data-study-feedback] { scroll-margin-top: 5rem; }

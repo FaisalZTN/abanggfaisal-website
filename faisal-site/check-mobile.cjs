@@ -1617,6 +1617,60 @@ async function checkAuditWave1(browser) {
   console.log('PASS gelombang 1 audit: voucher tablet, pintasan setelah klik teks soal, judul artikel saat cetak');
 }
 
+async function checkAuditWave2(browser) {
+  const context = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+  await context.route('**/*', route => route.request().method() === 'POST' ? route.abort() : route.continue());
+  const page = await context.newPage();
+  try {
+    const quizUrl = base + '/ruang-belajar/latihan-soal/?blok=knp&paket=knp-pretest-skill&mode=practice';
+    await page.goto(quizUrl);
+    await page.getByRole('button', { name: 'Mulai Latihan' }).click();
+    await page.locator('#metpen-options label').first().click();
+    await page.getByRole('button', { name: 'Cek jawaban' }).click();
+    // B-02/B-03: laporan soal dibuka di tab baru, sesi dan timer tetap di tab ini.
+    await page.getByRole('button', { name: 'Laporkan soal ini' }).click();
+    await page.locator('#metpen-report-reason').selectOption('Kunci salah');
+    const [popup] = await Promise.all([context.waitForEvent('page'), page.getByRole('button', { name: 'Buka formulir di tab baru' }).click()]);
+    await popup.waitForLoadState('domcontentloaded');
+    assert.equal(await page.locator('#metpen-quiz').isVisible(), true, 'sesi tetap di tab asal');
+    assert.match(await popup.locator('#study-feedback-message').inputValue(), /Alasan: Kunci salah/);
+    assert.equal(await popup.locator('#study-feedback-name').evaluate(input => input.required), false);
+    await popup.waitForFunction(() => {
+      const box = document.querySelector('#study-feedback-message').getBoundingClientRect();
+      return box.top >= 0 && box.bottom <= innerHeight;
+    });
+    await popup.close();
+    // B-05: sesi yang belum selesai terlihat di atas lipatan setelah refresh.
+    await page.reload();
+    const resume = page.getByRole('button', { name: 'Lanjutkan sesi' });
+    await resume.waitFor();
+    assert.ok((await resume.boundingBox()).y < 812 / 2, 'tombol lanjut sesi di bagian atas layar');
+    await resume.click();
+    // B-04: teks sangat besar melepas elemen menempel.
+    await page.evaluate(() => { document.documentElement.style.fontSize = '32px'; });
+    await page.waitForFunction(() => document.querySelector('.metpen').classList.contains('is-tall-chrome'));
+    const stepPosition = await page.locator('.metpen-step-bar').evaluate(node => getComputedStyle(node).position);
+    assert.notEqual(stepPosition, 'fixed');
+    assert.equal(await page.locator('.metpen-question-heading').evaluate(node => getComputedStyle(node).position), 'static');
+    await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+    // B-06/B-07: gambar punya dimensi dan ada pesan saat gagal dimuat.
+    await page.goto(base + '/ruang-belajar/latihan-soal/?blok=ksi&paket=ksi-bedah&mode=practice');
+    await page.getByRole('button', { name: 'Mulai Latihan' }).click();
+    const image = page.locator('#metpen-question-media img');
+    for (let i = 0; i < 12 && !(await image.count()); i++) await page.getByRole('button', { name: /Berikutnya/ }).click();
+    assert.ok(await image.count(), 'paket Bedah punya soal bergambar');
+    assert.ok(Number(await image.getAttribute('width')) > 0 && Number(await image.getAttribute('height')) > 0);
+    await context.setOffline(true);
+    await image.evaluate(node => { node.src = node.src.split('?')[0] + '?offline=' + Date.now(); });
+    await page.locator('.metpen-image-error').waitFor();
+    assert.ok(await page.getByRole('button', { name: 'coba lagi' }).isVisible());
+    await context.setOffline(false);
+  } finally {
+    await context.close();
+  }
+  console.log('PASS gelombang 2 audit: laporan soal di tab baru, sesi tersimpan di atas, teks besar, gambar soal');
+}
+
 async function main() {
   const chromiumPath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
   const browser = await chromium.launch(chromiumPath ? { executablePath: chromiumPath } : { channel: 'chrome' });
@@ -1628,6 +1682,7 @@ async function main() {
     await checkPrescriptions(browser);
     await checkKnpPretest(browser);
     await checkAuditWave1(browser);
+    await checkAuditWave2(browser);
     await checkAuditRepairs(browser);
     await checkJournalAccessibility(browser);
     await checkVoucherCopy(browser);

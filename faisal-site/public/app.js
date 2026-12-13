@@ -787,7 +787,8 @@ function initializePage(signal) {
     const highlight = () => {
       const visible = sections.filter(section => {
         const box = section.getBoundingClientRect();
-        return box.bottom > stickyHeader() + indexNav.offsetHeight && box.top < innerHeight * .55;
+        // Sisa section yang hanya mengintip di bawah tab bar tidak dihitung sebagai posisi aktif.
+        return box.bottom > stickyHeader() + indexNav.offsetHeight + 48 && box.top < innerHeight * .55;
       });
       const current = visible.find(section => '#' + section.id === location.hash) || visible[0];
       if (!current) return;
@@ -822,14 +823,40 @@ function initializePage(signal) {
   }, { signal });
   if (feedback && location.hash === '#beri-masukan') {
     try {
-      const report = sessionStorage.getItem('study-quiz-report');
+      // Latihan Soal membuka formulir di tab baru (sesi dan timer tetap berjalan), jadi pesan dititipkan di localStorage.
+      const report = localStorage.getItem('study-quiz-report') || sessionStorage.getItem('study-quiz-report');
       if (report && !feedback.elements.message.value) {
         feedback.elements.category.value = 'Materi belajar';
         feedback.elements.message.value = report.slice(0, 1200);
+        document.querySelector('#beri-masukan').open = true;
         if (feedback.hidden) feedbackToggle.click();
         const length = feedback.querySelector('#feedback-length');
         length.textContent = feedback.elements.message.value.length + ' / 1200 karakter';
-        feedback.elements.name.focus({ preventScroll: true });
+        // Laporan soal tidak wajib menyebut nama.
+        feedback.elements.name.required = false;
+        const nameHint = feedback.querySelector('label[for="study-feedback-name"] span');
+        if (nameHint) nameHint.textContent = '(opsional)';
+        const notice = document.createElement('p');
+        notice.className = 'study-feedback-prefill';
+        notice.setAttribute('role', 'status');
+        notice.textContent = 'Laporan soal sudah disiapkan. Periksa pesannya, lalu kirim.';
+        feedback.prepend(notice);
+        const reveal = () => {
+          feedback.scrollIntoView({ block: 'start', behavior: 'instant' });
+          feedback.elements.message.focus({ preventScroll: true });
+        };
+        requestAnimationFrame(reveal);
+        // Katalog dan gambar di atas formulir dirender belakangan dan menggeser tata letak:
+        // ikuti perubahan tinggi halaman sampai pengguna menggulir sendiri atau 3 detik berlalu.
+        if ('ResizeObserver' in window) {
+          const follow = new ResizeObserver(reveal);
+          follow.observe(document.body);
+          const stop = () => follow.disconnect();
+          setTimeout(stop, 3000);
+          for (const type of ['wheel', 'touchstart', 'keydown']) window.addEventListener(type, stop, { once: true, passive: true, signal });
+          signal.addEventListener('abort', stop, { once: true });
+        }
+        localStorage.removeItem('study-quiz-report');
         sessionStorage.removeItem('study-quiz-report');
       }
     } catch {}
