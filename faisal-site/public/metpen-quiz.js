@@ -40,6 +40,27 @@
     image.alt = 'Ilustrasi soal';
     image.loading = showCaption ? 'lazy' : 'eager';
     image.decoding = 'async';
+    // Dimensi bawaan mencegah opsi jawaban bergeser saat gambar selesai dimuat.
+    if (question.imageWidth && question.imageHeight) {
+      image.width = question.imageWidth;
+      image.height = question.imageHeight;
+    }
+    image.addEventListener('error', () => {
+      const failure = item('p', 'Gambar gagal dimuat. Periksa koneksi, lalu ');
+      failure.className = 'metpen-image-error';
+      failure.setAttribute('role', 'status');
+      const retry = item('button', 'coba lagi');
+      retry.type = 'button';
+      retry.className = 'metpen-text-action';
+      retry.addEventListener('click', () => {
+        image.hidden = false;
+        failure.remove();
+        image.src = question.image + (question.image.includes('?') ? '&' : '?') + 'retry=' + Date.now();
+      });
+      failure.append(retry, '.');
+      image.hidden = true;
+      image.after(failure);
+    });
     figure.append(image);
     if (showCaption && question.imageCaption) figure.append(item('figcaption', question.imageCaption));
     return figure;
@@ -311,6 +332,11 @@
     const media = el('question-media');
     media.hidden = !q.image;
     media.replaceChildren(...(q.image ? [questionFigure(q, checked)] : []));
+    // Muat gambar tiga soal berikutnya agar tetap tampil bila koneksi putus di tengah sesi.
+    for (const id of state.ids.slice(index + 1, index + 4)) {
+      const next = questionsById.get(id);
+      if (next?.image) new Image().src = next.image;
+    }
     renderFlag();
     el('options').closest('fieldset').disabled = checked;
     el('options').replaceChildren(...q.options.map((opt, optionIndex) => {
@@ -714,12 +740,18 @@
       const message = `Paket: ${label} (${key})\nID soal: ${reportQuestion.id}\nAlasan: ${el('report-reason').value}` +
         (note ? '\nCatatan: ' + note : '');
       try {
-        sessionStorage.setItem('study-quiz-report', message);
+        localStorage.setItem('study-quiz-report', message);
       } catch {
         el('report-error').textContent = 'Tidak bisa menyiapkan formulir. Coba aktifkan penyimpanan browser.';
         return;
       }
-      location.assign('/ruang-belajar/#beri-masukan');
+      // Tab baru: sesi dan timer di tab ini tidak terganggu.
+      const link = document.createElement('a');
+      link.href = '/ruang-belajar/#beri-masukan';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.click();
+      el('report').close();
     });
     const params = new URLSearchParams(location.search);
     let preferred;
@@ -889,9 +921,13 @@
         const style = document.documentElement.style;
         style.setProperty('--metpen-header-height', header.offsetHeight + 'px');
         style.setProperty('--metpen-toolbar-height', toolbar.offsetHeight + 'px');
+        // Teks diperbesar: header soal dan bar bawah tidak boleh memakan sebagian besar layar.
+        const stepBar = root.querySelector('.metpen-step-bar');
+        root.classList.toggle('is-tall-chrome', toolbar.offsetHeight > innerHeight * .2 || stepBar.offsetHeight > innerHeight * .2);
       });
       observer.observe(header);
       observer.observe(toolbar);
+      observer.observe(root.querySelector('.metpen-step-bar'));
     }
     void loadPackage();
   }

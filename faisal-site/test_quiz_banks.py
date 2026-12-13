@@ -26,5 +26,20 @@ class PretestBankTests(unittest.TestCase):
         self.assertIn('value="knp-pretest-skill" data-block="knp"', template)
 
 
+class QuizImageTests(unittest.TestCase):
+    def test_question_images_have_dimensions_matching_the_file(self):
+        from PIL import Image
+        checked = 0
+        for path in (ROOT / 'public').glob('*questions*.json'):
+            for q in json.loads(path.read_text(encoding='utf-8'))['questions']:
+                if not q.get('image'):
+                    continue
+                with self.subTest(bank=path.name, id=q['id']):
+                    width, height = Image.open(ROOT / 'public' / q['image'].lstrip('/')).size
+                    self.assertEqual((q.get('imageWidth'), q.get('imageHeight')), (width, height))
+                    checked += 1
+        self.assertGreater(checked, 100)
+
+
 if __name__ == '__main__':
     unittest.main()
