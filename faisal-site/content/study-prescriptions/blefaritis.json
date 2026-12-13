@@ -1,0 +1,40 @@
+{
+  "id": "blefaritis",
+  "block": "ksi",
+  "system": "mata",
+  "title": "Blefaritis",
+  "status": "published",
+  "summary": "Kebersihan kelopak mata dan salep antibiotik; topik ini tidak ada pada slide kuliah.",
+  "diagnosis": "Peradangan pada tepi kelopak mata. Topik ini belum dibahas pada slide kuliah, jadi isinya ringkasan umum yang perlu dicek dengan pedoman.",
+  "non_drug": "Bersihkan tepi kelopak mata dan kompres hangat. Langkah ini tidak berasal dari slide dan perlu diverifikasi.",
+  "regimens": [
+    {
+      "title": "Terapi (perlu verifikasi)",
+      "drugs": [
+        {
+          "name": "Salep mata kloramfenikol 1%",
+          "dose": "Oleskan 3 kali sehari",
+          "rule": "Pada tepi kelopak mata setelah dibersihkan",
+          "form": "Salep mata",
+          "fornas": "Salep mata 1%",
+          "note": "Dosis mengikuti pola salep kloramfenikol pada slide konjungtivitis dan keratitis, bukan dari slide blefaritis."
+        }
+      ],
+      "note": "Contoh resep disusun mengikuti pola slide, bukan salinan dari slide.",
+      "prescriptions": [
+        {
+          "r": "R/ Chloramphenicol ungt opth 1% tube No. I",
+          "s": "S. tdd extend OU"
+        }
+      ]
+    }
+  ],
+  "practice": "ksi-mata",
+  "sources": [
+    {
+      "label": "Belum ada slide untuk blefaritis. Isi disusun dari pola terapi mata pada slide yang sama (hlm. 34–35, 39) dan harus diverifikasi dengan PPK FKTP atau PNPK sebelum dipakai belajar."
+    }
+  ],
+  "reviewed_on": "2026-12-13",
+  "review_status": "perlu-dicek"
+}

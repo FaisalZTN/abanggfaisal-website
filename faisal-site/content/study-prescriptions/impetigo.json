@@ -1,0 +1,100 @@
+{
+  "id": "impetigo",
+  "block": "ksi",
+  "system": "kulit",
+  "title": "Impetigo",
+  "status": "published",
+  "summary": "Topikal untuk lesi terbatas; antibiotik oral 5–7 hari bila lesi luas.",
+  "diagnosis": "- **Krustosa**: papul, vesikel, atau pustul dengan krusta kuning seperti madu; menular lewat oto-inokulasi.\n- **Bulosa**: bula flaksid, dapat ada hipopion, tampak kolaret; tanda Nikolsky negatif.",
+  "non_drug": "Lesi berkrusta atau bernanah dibersihkan dengan NaCl 0,9% atau air hangat sebelum salep dioleskan.",
+  "regimens": [
+    {
+      "title": "Topikal",
+      "drugs": [
+        {
+          "name": "Asam fusidat 2% atau mupirosin 2%",
+          "dose": "Oleskan tipis",
+          "rule": "2–3 kali sehari",
+          "duration": "7–10 hari",
+          "form": "Krim atau salep",
+          "note": "Dipakai bila lesi terbuka. Bila tertutup krusta atau pus, bersihkan dulu dengan NaCl 0,9% atau air hangat."
+        }
+      ],
+      "prescriptions": [
+        {
+          "r": "R/ Mupirocin cream 2% tube No. I",
+          "s": "S. bdd ue"
+        }
+      ]
+    },
+    {
+      "title": "Sistemik lini 1",
+      "drugs": [
+        {
+          "name": "Kloksasilin atau dikloksasilin",
+          "dose": "4 × 250–500 mg per hari",
+          "duration": "5–7 hari",
+          "fornas": "Tidak tersedia di Fornas"
+        },
+        {
+          "name": "Sefaleksin",
+          "dose": "4 × 500 mg per hari",
+          "duration": "5–7 hari",
+          "form": "Kapsul",
+          "fornas": "Kaps 500 mg"
+        },
+        {
+          "name": "Amoksisilin–klavulanat",
+          "dose": "3 × 625 mg per hari",
+          "duration": "5–7 hari",
+          "form": "Tablet",
+          "fornas": "Tab 625 mg"
+        }
+      ],
+      "note": "Contoh slide: Tn. Rizky, 23 tahun, luka berkeropeng kekuningan di wajah dan lengan selama 7 hari, impetigo nonbulosa.",
+      "prescriptions": [
+        {
+          "r": "R/ Amoxicillin clavulanat tab 625 mg No. XV",
+          "s": "S. tdd tab 1 pc (0.8.h)"
+        }
+      ]
+    },
+    {
+      "title": "Sistemik lini 2",
+      "drugs": [
+        {
+          "name": "Klindamisin",
+          "dose": "3–4 × 300–450 mg per hari",
+          "duration": "5–7 hari",
+          "form": "Kapsul",
+          "fornas": "Kaps 150 mg, 300 mg"
+        },
+        {
+          "name": "Eritromisin",
+          "dose": "3–4 × 300–450 mg per hari",
+          "duration": "5–7 hari",
+          "form": "Tablet atau kapsul",
+          "fornas": "Tab/kaps 250 mg, 500 mg"
+        },
+        {
+          "name": "Kotrimoksazol",
+          "dose": "160/800 mg, 2 kali sehari",
+          "duration": "5–7 hari",
+          "form": "Tablet",
+          "fornas": "Tab 160/800 mg"
+        }
+      ]
+    }
+  ],
+  "practice": "ksi-kulit-kelamin",
+  "sources": [
+    {
+      "label": "Slide kuliah “Resep Integumentum”, Blok KSI PSKPS 2024, hlm. 6–8"
+    },
+    {
+      "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    }
+  ],
+  "reviewed_on": "2026-12-13",
+  "review_status": "perlu-dicek"
+}

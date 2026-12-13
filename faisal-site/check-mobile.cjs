@@ -11,7 +11,7 @@ async function checkResponsivePages(browser) {
     '/shop/', '/shop/creative-kit/', '/ruang-belajar/', '/ruang-belajar/jadwal-lengkap/',
     '/ruang-belajar/pengajar/', '/ruang-belajar/tutorial/kusta/', '/ruang-belajar/belajar-osce/',
     '/ruang-belajar/belajar-osce/ksi-1/', '/ruang-belajar/skdi/', '/ruang-belajar/blok/kms/',
-    '/ruang-belajar/latihan-soal/', '/404.html'];
+    '/ruang-belajar/latihan-soal/', '/ruang-belajar/resep/', '/ruang-belajar/resep/impetigo/', '/404.html'];
   for (const width of widths) {
     const galaxy = width === 400 || width === 867;
     const page = await browser.newPage({
@@ -307,6 +307,7 @@ async function checkDashboardOverview(page, width) {
     ['Jadwal Kuliah', '/ruang-belajar/jadwal-lengkap/'],
     ['Belajar OSCE', '/ruang-belajar/belajar-osce/'],
     ['Prioritas Ujian', '/ruang-belajar/#prioritas-ujian'],
+    ['Resep Penyakit', '/ruang-belajar/resep/'],
     ['Latihan Soal / CBT', practiceUrl],
     ['Database SKDI', '/ruang-belajar/skdi/'],
   ]) {
@@ -1515,6 +1516,41 @@ async function checkStudyDesign(browser, width) {
   }
 }
 
+async function checkPrescriptions(browser) {
+  for (const width of [320, 360, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 800 }, isMobile: width < 768, hasTouch: width < 768, reducedMotion: 'reduce' });
+    try {
+      await page.goto(base + '/ruang-belajar/resep/');
+      assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), 'Resep Penyakit');
+      assert.match(await page.locator('.resep-disclaimer').textContent(), /bukan pengganti pertimbangan klinis/);
+      for (const [system, count] of [['mata', 5], ['tht', 5], ['kulit', 6]]) {
+        assert.equal(await page.locator('#resep-' + system + ' .resep-list a').count(), count, system);
+      }
+      await page.getByRole('link', { name: /^Impetigo/ }).click();
+      await page.waitForURL('**/resep/impetigo/');
+      assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
+      assert.ok(await page.locator('.resep-rx').first().isVisible());
+      assert.match(await page.locator('.resep-disclaimer').textContent(), /pedoman terbaru/);
+      assert.equal(await page.getByRole('link', { name: /Latihan soal terkait/ }).getAttribute('href'),
+        '/ruang-belajar/latihan-soal/?blok=ksi&paket=ksi-kulit-kelamin');
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      assert.ok(overflow <= 0, 'resep detail overflows by ' + overflow + ' px at ' + width);
+      for (const box of await page.locator('.resep-drugs li, .resep-rx li').all()) {
+        const { right } = await box.evaluate(element => element.getBoundingClientRect().toJSON());
+        assert.ok(right <= width, 'resep text must stay inside the viewport at ' + width);
+      }
+      await page.goto(base + '/ruang-belajar/resep/tinea/');
+      assert.equal(await page.locator('.resep-regimen').count(), 7);
+      await page.goto(base + '/ruang-belajar/resep/otitis-eksterna/');
+      assert.equal(await page.getByRole('link', { name: /Latihan soal terkait/ }).count(), 0);
+      assert.match(await page.locator('.resep-source').textContent(), /belum tersedia/);
+    } finally {
+      await page.close();
+    }
+  }
+  console.log('PASS Resep Penyakit: indeks, detail, disclaimer permanen, tautan latihan soal, dan layar 320/360/1440 px');
+}
+
 async function main() {
   const chromiumPath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
   const browser = await chromium.launch(chromiumPath ? { executablePath: chromiumPath } : { channel: 'chrome' });
@@ -1523,6 +1559,7 @@ async function main() {
     await checkPageTransition(browser);
     await checkDesktopNavCapsule(browser);
     await checkResponsivePages(browser);
+    await checkPrescriptions(browser);
     await checkAuditRepairs(browser);
     await checkJournalAccessibility(browser);
     await checkVoucherCopy(browser);

@@ -1,0 +1,50 @@
+{
+  "id": "rinitis-alergika",
+  "block": "ksi",
+  "system": "tht",
+  "title": "Rinitis alergika",
+  "status": "published",
+  "summary": "Antihistamin, dekongestan, dan kortikosteroid intranasal.",
+  "diagnosis": "Penyakit inflamasi akibat reaksi alergi pada pasien atopi yang sebelumnya sudah tersensitisasi oleh alergen yang sama, dengan pelepasan mediator kimia saat terpajan ulang oleh alergen spesifik.",
+  "regimens": [
+    {
+      "title": "Terapi",
+      "drugs": [
+        {
+          "name": "Dekongestan hidung topikal (oksimetazolin)",
+          "dose": "2 semprotan, 2 kali sehari",
+          "form": "Semprot hidung",
+          "fornas": "Tetes hidung 0,025%; semprot 0,05%"
+        },
+        {
+          "name": "Antihistamin oral",
+          "dose": "Cetirizine 10 mg, 1 tablet per hari",
+          "form": "Tablet",
+          "fornas": "Klorfeniramin tab 4 mg; cetirizine tab 10 mg; loratadin tab 10 mg"
+        }
+      ],
+      "note": "Kortikosteroid topikal yang sering dipakai: beklometason, budesonid, flutikason, mometason furoat, dan triamsinolon. Terapi sistemik: antihistamin dan dekongestan oral.",
+      "prescriptions": [
+        {
+          "r": "R/ Cetirizine tab 10 mg No. V",
+          "s": "S. sdd tab 1 pc"
+        },
+        {
+          "r": "R/ Oxymetazoline nasal spray 0,025% fl No. I",
+          "s": "S bdd spray II"
+        }
+      ]
+    }
+  ],
+  "practice": "",
+  "sources": [
+    {
+      "label": "Slide kuliah “Resep Integumentum”, Blok KSI PSKPS 2024, hlm. 28–30"
+    },
+    {
+      "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    }
+  ],
+  "reviewed_on": "2026-12-13",
+  "review_status": "perlu-dicek"
+}

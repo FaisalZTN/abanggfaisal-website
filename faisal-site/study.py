@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 from datetime import date
 
 from editorial import https_url
+from study_prescriptions import load_prescriptions, render_prescriptions, search_entries
 from study_calendar import schedule_reference, write_calendar
 
 BASE = '/ruang-belajar/'
@@ -87,6 +88,7 @@ def build_study(root, output, write, head, escape, render_article, preview=False
     teachers = records('study-teachers')
     lectures = records('study-lectures')
     tutorials = records('study-tutorials')
+    prescriptions = load_prescriptions(root, blocks, valid_date)
     guidelines = json.loads((root / 'content/study-guidelines.json').read_text(encoding='utf-8')).get('entries') or []
     for item in (*teachers.values(), *lectures.values(), *tutorials.values()):
         if entry_block(item) not in blocks:
@@ -175,13 +177,14 @@ def build_study(root, output, write, head, escape, render_article, preview=False
         render_block(block, selector, compact_guidelines if block_id == DEFAULT_BLOCK else shared_guidelines,
                      lectures_by_block[block_id], tutorials_by_block[block_id],
                      teachers, teachers_by_block[block_id], output, write, head, escape, render_article, preview,
-                     comments=comments,
+                     comments=comments, prescriptions=search_entries(prescriptions, preview),
                      combined_schedule=[(item, blocks[entry_block(item)]) for item in published]
                      if block_id == DEFAULT_BLOCK else None)
 
     catalogue = json.loads((root / 'content/study-osce.json').read_text(encoding='utf-8'))
     materials = records('study-osce-materials')
     render_osce_materials(catalogue, materials, write, escape, render_article, preview)
+    render_prescriptions(prescriptions, blocks, MONTHS, write, escape, render_article, preview)
     write(KSI_ATLAS_PATH, 'Atlas efloresensi', 'Skema lesi kulit untuk latihan OSCE Blok KSI.',
           render_ksi_atlas(escape), 'study')
     write(BASE + 'belajar-osce/', 'Belajar OSCE', 'Pilih semester dan blok untuk membuka Modul Skill Lab.',
@@ -666,7 +669,7 @@ def render_exam_priorities(blueprint, lectures, teachers, base, e, *, compact=Fa
 
 
 def render_block(block, selector, guidelines, lectures, tutorials, teachers, roster,
-                 output, write, head, e, render_article, preview, *, comments=(), combined_schedule=None):
+                 output, write, head, e, render_article, preview, *, comments=(), prescriptions=(), combined_schedule=None):
     block_id = block['id']
     editorial = block_id == DEFAULT_BLOCK
     base = block_path(block_id)
@@ -1139,6 +1142,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         ('Topik', [(item['title'], item['department'], ' '.join(item.get('keywords') or []), base + '#' + item['id'])
                    for item in active]),
         ('Modul dan tutorial', module_results),
+        *([('Resep Penyakit', list(prescriptions))] if editorial else []),
     ], e)
     tutorial_section = (f'<section class="study-section" id="tutorial"><h2>Tutorial {e(block_name)}</h2>'
                         + (f'<div class="grid">{tutorial_cards}</div>' if tutorial_cards else '<p>Belum ada tutorial.</p>')
@@ -1223,6 +1227,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             (schedule_path, 'calendar-day', 'Jadwal Kuliah', 'Cek waktu, lokasi, dan pengajar dalam WITA.'),
             ('belajar-osce/', 'stethoscope', 'Belajar OSCE', 'Pelajari materi keterampilan klinis dan persiapan OSCE.'),
             *([('#prioritas-ujian', 'target', 'Prioritas Ujian', 'Lihat topik dan distribusi soal dari blueprint ujian.')] if blueprint else []),
+            *([('resep/', 'file-text', 'Resep Penyakit', 'Pelajari obat, dosis dewasa, dan contoh resep per penyakit.')] if prescriptions else []),
             (practice_path, 'checklist', 'Latihan Soal / CBT', 'Kerjakan latihan soal atau simulasi CBT.'),
             ('skdi/', 'database', 'Database SKDI', 'Cari kompetensi dokter dan tandai progres belajar.'),
         )

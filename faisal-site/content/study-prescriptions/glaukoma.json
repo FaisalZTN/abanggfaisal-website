@@ -1,0 +1,71 @@
+{
+  "id": "glaukoma",
+  "block": "ksi",
+  "system": "mata",
+  "title": "Glaukoma akut",
+  "status": "published",
+  "summary": "Terapi awal penurun tekanan intraokular sambil menyiapkan rujukan.",
+  "diagnosis": "Glaukoma akut adalah glaukoma akibat peningkatan tekanan intraokular yang mendadak.",
+  "regimens": [
+    {
+      "title": "Terapi",
+      "drugs": [
+        {
+          "name": "Asetazolamid",
+          "dose": "500 mg, dilanjutkan 4 × 250 mg per hari",
+          "form": "Tablet 250 mg"
+        },
+        {
+          "name": "Kalium klorida",
+          "dose": "0,5 g, 3 kali sehari",
+          "form": "Tablet 600 mg"
+        },
+        {
+          "name": "Timolol 0,5%",
+          "dose": "1 tetes, 2 kali sehari",
+          "form": "Tetes mata"
+        },
+        {
+          "name": "Tetes mata kombinasi kortikosteroid dan antibiotik",
+          "dose": "1 tetes, 4–6 kali sehari",
+          "form": "Tetes mata"
+        }
+      ],
+      "note": "Pilokarpin 2% muncul pada contoh resep slide, tetapi tidak disebut pada teks terapinya.",
+      "prescriptions": [
+        {
+          "r": "R/ Acetazolamid HCL tab 250 mg No. II",
+          "s": "S. sdd tab II pc"
+        },
+        {
+          "r": "R/ Timolol eye drops 0,5% fl No. I",
+          "s": "S. bdd gtt I OU"
+        },
+        {
+          "r": "R/ Pilocarpin eye drops 2% fl No. I",
+          "s": "S. tdd gtt I OU"
+        },
+        {
+          "r": "R/ Kalium Klorida tab 600 mg No. III",
+          "s": "S. tdd tab 1 pc"
+        },
+        {
+          "r": "R/ Betametason eye drop 1 mg/ml fl No. I",
+          "s": "S. prn qdd gtt I OU (inflamasi)"
+        }
+      ]
+    }
+  ],
+  "notes": "Glaukoma akut adalah kedaruratan mata. Terapi di atas hanya langkah awal; pasien perlu dirujuk ke spesialis mata. Catatan ini tidak berasal dari slide.",
+  "practice": "ksi-mata",
+  "sources": [
+    {
+      "label": "Slide kuliah “Resep Integumentum”, Blok KSI PSKPS 2024, hlm. 41–42"
+    },
+    {
+      "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    }
+  ],
+  "reviewed_on": "2026-12-13",
+  "review_status": "perlu-dicek"
+}

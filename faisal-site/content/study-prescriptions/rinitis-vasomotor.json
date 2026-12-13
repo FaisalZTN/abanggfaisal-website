@@ -1,0 +1,46 @@
+{
+  "id": "rinitis-vasomotor",
+  "block": "ksi",
+  "system": "tht",
+  "title": "Rinitis vasomotor",
+  "status": "published",
+  "summary": "Kortikosteroid intranasal (budesonid atau flutikason) sebagai terapi utama.",
+  "diagnosis": "Salah satu bentuk rinitis kronik yang tidak diketahui penyebabnya (idiopatik), tanpa infeksi, alergi, eosinofilia, perubahan hormonal, dan pajanan obat.",
+  "regimens": [
+    {
+      "title": "Terapi",
+      "drugs": [
+        {
+          "name": "Budesonid",
+          "dose": "100–200 mcg per hari, 1–2 kali sehari; dapat dinaikkan sampai 400 mcg",
+          "duration": "2 minggu",
+          "form": "Inhalasi / semprot hidung",
+          "fornas": "Serbuk inhalasi 200 mcg"
+        },
+        {
+          "name": "Flutikason propionat",
+          "dose": "200 mcg, 1 kali sehari",
+          "duration": "1–2 bulan",
+          "form": "Semprot hidung"
+        }
+      ],
+      "prescriptions": [
+        {
+          "r": "R/ Budesonide inhalation suspension 200 mcg lag No. I",
+          "s": "S. bdd puff 1"
+        }
+      ]
+    }
+  ],
+  "practice": "",
+  "sources": [
+    {
+      "label": "Slide kuliah “Resep Integumentum”, Blok KSI PSKPS 2024, hlm. 27 dan 30"
+    },
+    {
+      "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    }
+  ],
+  "reviewed_on": "2026-12-13",
+  "review_status": "perlu-dicek"
+}

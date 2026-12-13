@@ -27,6 +27,8 @@ Untuk menulis materi OSCE, buka `/admin/` → **Materi OSCE**. Salin ID dari bag
 
 Jika mengedit lewat repositori, simpan satu berkas JSON per topik di `faisal-site/content/study-osce-materials/`. Gunakan contoh draft `ksi-1.json` sebagai format. Aktifkan `PREVIEW_CONTENT=1` saat build lokal untuk melihat isi draft.
 
+Resep Penyakit (`/ruang-belajar/resep/`): satu JSON per penyakit di `faisal-site/content/study-prescriptions/` (CMS: **Resep Penyakit**; render di `study_prescriptions.py`). Hanya dosis dewasa. Entri `published` wajib punya sumber, `reviewed_on`, dan dosis tiap obat; `review_status` diganti `berlaku` hanya setelah dicek ke PNPK/pedoman profesi. Disclaimer di halaman bersifat permanen.
+
 Validasi ketat saat build (slug, URL HTTPS, status, jadwal, relasi antar-blok). Gagal validasi = build gagal — jangan publikasi data rusak.
 
 ### Workroom Faysaruworks
