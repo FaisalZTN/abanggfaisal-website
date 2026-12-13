@@ -270,7 +270,7 @@ async function checkKmsAndResearch(page, width) {
   assert.match(calendar, /DTSTART:20261124T233000Z/);
   assert.match(calendar, /LOCATION:Zoom/);
   assert.equal((calendar.match(/BEGIN:VEVENT/g) || []).length, 19);
-  assert.match(calendar, /DTSTART:20261214T050000Z\r?\nDTEND:20261214T070000Z/);
+  assert.match(calendar, /DTSTART:20261214T044000Z\r?\nDTEND:20261214T061000Z/);
   await checkWidth(page, 'Metodologi Penelitian II', width);
 }
 
