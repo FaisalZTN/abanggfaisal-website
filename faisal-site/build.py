@@ -617,6 +617,7 @@ quiz_banks = {
     'ksi_ub_2021_bank': 'ksi-ub-2021-questions.json',
     'ksi_ub_2022_bank': 'ksi-ub-2022-questions.json',
     'ksi_ub_2023_bank': 'ksi-ub-2023-questions.json',
+    'knp_pretest_bank': 'knp-pretest-skill-questions.json',
 }
 quiz_fields = {}
 for bank_field, filename in quiz_banks.items():
@@ -627,7 +628,7 @@ metpen_page = (P / 'templates/metpen-quiz.html').read_text(encoding='utf-8').for
     **quiz_fields, script_url=asset('metpen-quiz.js'),
 )
 write_quiz('/ruang-belajar/latihan-soal/',
-      'Latihan Soal & CBT', 'Latihan soal dan simulasi CBT lintas mata kuliah: Metodologi Penelitian II, paket per departemen KSI, dan arsip ujian UB 2021–2023.', metpen_page,
+      'Latihan Soal & CBT', 'Latihan soal dan simulasi CBT lintas mata kuliah: Metodologi Penelitian II, paket per departemen KSI, arsip ujian UB 2021–2023, dan pretest Skill Lab Neuropsikiatri.', metpen_page,
       cover=asset('metpen-social.jpg'))
 
 write('/404.html','Halaman tidak ditemukan','Halaman tidak tersedia.',head('404','A little off the page.','Halaman yang Anda cari tidak tersedia.')+'<a class="btn" href="/">Kembali ke Home</a>')

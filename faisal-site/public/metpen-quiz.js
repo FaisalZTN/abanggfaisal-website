@@ -560,7 +560,8 @@
     const groups = [
       ['Ujian resmi', available.filter(option => option.hasAttribute('data-blueprint'))],
       ['Arsip ujian (UB 2021–2023)', available.filter(option => option.value.startsWith('ksi-ub-')).reverse()],
-      ['Per departemen', available.filter(option => !option.hasAttribute('data-blueprint') && !option.value.startsWith('ksi-ub-'))],
+      ['Pretest', available.filter(option => option.value.startsWith('knp-pretest-'))],
+      ['Per departemen', available.filter(option => option.value.startsWith('ksi-') && !option.value.startsWith('ksi-ub-'))],
     ];
     selector.replaceChildren(...groups.flatMap(([label, options]) => {
       if (!options.length) return [];
