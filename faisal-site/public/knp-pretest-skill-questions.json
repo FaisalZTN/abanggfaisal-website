@@ -1,0 +1,380 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "topic": "Anamnesis keluhan neurologi",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Apakah riwayat penyakit dahulu yang perlu ditanyakan untuk mengarahkan pada diagnosa presinkop atau sinkop jantung?",
+      "options": [
+        "Nyeri kepala",
+        "Nyeri dada",
+        "Alergi kulit",
+        "Sakit kuning",
+        "Batuk lama"
+      ],
+      "correct": 1,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: riwayat penyakit jantung pada pasien atau keluarga mengarahkan pada sinkop kardiak. Nyeri dada adalah satu-satunya pilihan yang berkaitan dengan jantung."
+    },
+    {
+      "id": 2,
+      "topic": "Anamnesis keluhan neurologi",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Apa kondisi yang perlu dibedakan pada pasien dengan keluhan pusing?",
+      "options": [
+        "Vertigo – disekuilibrium – presinkop – sinkop",
+        "Presinkop – sinkop – migren – cluster headache",
+        "Sinkop – vertigo – migren – tension headache",
+        "Vertigo – tension headache – cluster headache – migren",
+        "Disekuilibrium – sinkop – migren – tension headache"
+      ],
+      "correct": 0,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: pusing dikategorikan menjadi vertigo, presinkop atau sinkop, disekuilibrium, dan kepala terasa ringan (lightheadedness). Migren, cluster, dan tension headache adalah jenis sakit kepala, bukan pusing."
+    },
+    {
+      "id": 3,
+      "topic": "Refleks patologis dan rangsang meningeal",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Apa nama pemeriksaan apabila dilakukan ekstensi pada jari tengah penderita dan kemudian dipetik pada kuku jari tengah dengan menggunakan ibu jari pemeriksa?",
+      "options": [
+        "Refleks Moro",
+        "Refleks Tromner",
+        "Refleks Hoffmann",
+        "Refleks Babinski",
+        "Refleks grasping"
+      ],
+      "correct": 2,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: refleks Hoffmann dibangkitkan dengan ekstensi jari tengah penderita lalu memetik kukunya dengan ibu jari pemeriksa. Pada refleks Tromner, yang dipetik adalah ujung jari telunjuk sisi dalam. Hasil positif berupa fleksi ibu jari atau jari lain."
+    },
+    {
+      "id": 4,
+      "topic": "Anamnesis keluhan neurologi",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Apakah keluhan utama yang sering muncul pada gangguan neurologi?",
+      "options": [
+        "Nyeri sendi",
+        "Gatal",
+        "Sefalgia",
+        "Mata kabur",
+        "Mialgia"
+      ],
+      "correct": 2,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: keluhan utama gangguan sistem saraf yang sering muncul adalah sakit kepala (sefalgia), pusing (vertigo), pingsan, lumpuh atau kelemahan, kejang, dan tremor."
+    },
+    {
+      "id": 5,
+      "topic": "Status mental dan psikiatri",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Keyakinan tentang (sebagian) tubuhnya yang tidak mungkin benar, misalnya otaknya sudah mencair, ada seekor kuda dalam perutnya, merupakan bentuk waham…",
+      "options": [
+        "Waham somatik atau hipokondrik",
+        "Waham kejar",
+        "Waham kebesaran",
+        "Waham dosa",
+        "Waham nihilistik"
+      ],
+      "correct": 0,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: waham somatik atau hipokondrik adalah keyakinan tentang (sebagian) tubuhnya yang tidak mungkin benar, dengan contoh yang sama persis seperti pada soal."
+    },
+    {
+      "id": 6,
+      "topic": "Anamnesis keluhan neurologi",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Berapa lama durasi sakit kepala yang akan didapatkan pada keluhan sakit kepala tipe cluster headache?",
+      "options": [
+        "5 jam – 3 hari",
+        "15 menit – 3 jam",
+        "10 menit – 1 hari",
+        "4 jam – 3 hari",
+        "30 menit – 1 minggu"
+      ],
+      "correct": 1,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: cluster headache berlangsung 15 menit sampai 3 jam, migren 4 jam sampai 3 hari, dan tension headache 30 menit sampai 1 minggu."
+    },
+    {
+      "id": 7,
+      "topic": "Refleks patologis dan rangsang meningeal",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Apa kegunaan pemeriksaan Kernig sign?",
+      "options": [
+        "Untuk menilai refleks patologis",
+        "Untuk menilai fungsi serebelum",
+        "Untuk menilai nyeri punggung bawah",
+        "Untuk menilai adanya radang pada selaput otak",
+        "Untuk menilai status kesadaran pasien"
+      ],
+      "correct": 3,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: tanda Kernig, kaku kuduk, dan Brudzinski II termasuk tanda iritasi selaput otak (rangsang meningeal). Nyeri punggung bawah dinilai dengan tanda Lasegue dan tes Bragard-Sicard."
+    },
+    {
+      "id": 8,
+      "topic": "Refleks patologis dan rangsang meningeal",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Apa nama pemeriksaan apabila tungkai penderita diangkat secara perlahan tanpa fleksi di lutut, pada sudut kurang 60 derajat, menyebabkan rasa sakit menjalar mulai dari bokong sampai ke ujung kaki?",
+      "options": [
+        "Tes Brudzinski II",
+        "Tes Lasegue",
+        "Tes Brudzinski",
+        "Tes Bragard-Sicard",
+        "Tes Kernig"
+      ],
+      "correct": 1,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: tanda Lasegue (straight leg raising test) positif bila nyeri menjalar dari bokong sampai ujung kaki pada sudut kurang dari 60 derajat. Bragard-Sicard adalah lanjutannya dengan dorsofleksi telapak atau ibu jari kaki."
+    },
+    {
+      "id": 9,
+      "topic": "Anamnesis keluhan neurologi",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Apa sifat sakit kepala yang perlu ditanyakan pada anamnesa pasien migren?",
+      "options": [
+        "Apakah rasanya seperti diikat atau ditekan di sekeliling kepala?",
+        "Apakah terasa seperti ditusuk-tusuk?",
+        "Apakah ada nyeri mata seperti cekot-cekot?",
+        "Apakah sakit kepala berdenyut seperti denyut jantung?",
+        "Apakah terasa berat di belakang kepala?"
+      ],
+      "correct": 3,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: sakit kepala berdenyut seperti denyut jantung mengarah ke migren (atau arteritis sel raksasa), sedangkan rasa diikat atau ditekan di sekeliling kepala mengarah ke tension headache."
+    },
+    {
+      "id": 10,
+      "topic": "Refleks patologis dan rangsang meningeal",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Bagaimana cara pemeriksaan kaku kuduk?",
+      "options": [
+        "Penderita berbaring terlentang. Tungkai penderita diangkat secara perlahan tanpa fleksi di lutut.",
+        "Penderita berbaring terlentang. Salah satu tungkai penderita diekstensikan pada sendi lutut dan fleksi secara pasif pada sendi panggul.",
+        "Penderita berbaring terlentang. Tungkai penderita diangkat secara perlahan tanpa fleksi di lutut dilanjutkan dengan dorsofleksi telapak kaki.",
+        "Pasien berbaring telentang, kemudian dilakukan fleksi sendi panggul dan lutut, lalu ekstensi sendi lutut.",
+        "Penderita berbaring terlentang. Secara pasif kepala penderita difleksikan ke arah dada dengan tangan pemeriksa memegang oksiput penderita."
+      ],
+      "correct": 4,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: kaku kuduk diperiksa dengan memfleksikan kepala penderita secara pasif ke arah dada sambil memegang oksiput. Tes positif bila terasa tahanan. Pilihan lain berturut-turut adalah Lasegue, Brudzinski II, Bragard, dan Kernig."
+    },
+    {
+      "id": 11,
+      "topic": "Anamnesis keluhan neurologi",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Apakah pertanyaan yang mengarahkan pada diagnosa epilepsi?",
+      "options": [
+        "Apakah merasakan mual dan muntah setelah episode kejang?",
+        "Apakah merasakan adanya deja vu atau jamais vu sebelum episode kejang?",
+        "Apakah merasakan nyeri kepala sebelum episode kejang?",
+        "Apakah ada rasa sesak nafas saat serangan?",
+        "Apakah ada aura sebelum episode kejang?"
+      ],
+      "correct": 1,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: modul menyebut rasa deja vu atau jamais vu sebelum episode kejang sebagai pertanyaan yang mengarahkan ke epilepsi. Aura visual yang klasik justru mengarahkan ke migren."
+    },
+    {
+      "id": 12,
+      "topic": "Status mental dan psikiatri",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Pikiran hubungan (ideas of reference) seperti pembicaraan orang lain, benda-benda atau suatu kejadian dihubungkan dengan dirinya merupakan penilaian terhadap:",
+      "options": [
+        "Proses pikir",
+        "Arus pikir",
+        "Pikiran abstrak",
+        "Isi pikir",
+        "Uji daya nilai"
+      ],
+      "correct": 3,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: pikiran hubungan (ideas of reference) termasuk gangguan isi pikir, bersama fantasi, preokupasi, obsesi, dan waham. Arus pikir menyangkut cara penyampaian gagasan, misalnya inkoherensi atau tangensial."
+    },
+    {
+      "id": 13,
+      "topic": "Anamnesis keluhan neurologi",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Apakah riwayat penyakit dahulu yang perlu digali pada keluhan lumpuh atau kelemahan yang mengarah pada defisiensi vitamin B12?",
+      "options": [
+        "Vegetarian",
+        "Diabetes",
+        "Hipertensi",
+        "Penyakit ginjal",
+        "Hiperkolesterolemia"
+      ],
+      "correct": 0,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: pasien vegetarian mengarahkan pada defisiensi vitamin B12. Riwayat diabetes mengarahkan pada pingsan karena neuropati otonom."
+    },
+    {
+      "id": 14,
+      "topic": "Status mental dan psikiatri",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Seorang pasien sadar sepenuhnya tentang motif dan perasaan dalam dirinyalah yang menjadi dasar dari gejala-gejalanya, maka pasien tersebut memiliki tilikan:",
+      "options": [
+        "VI",
+        "I",
+        "III",
+        "II",
+        "IV"
+      ],
+      "correct": 0,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: tilikan derajat 6 (tilikan emosional) adalah sadar sepenuhnya tentang motif dan perasaan dalam dirinya yang menjadi dasar gejala. Derajat 5 adalah tilikan intelektual, dan derajat 4 sadar bahwa penyakit disebabkan sesuatu yang tidak diketahui dalam dirinya."
+    },
+    {
+      "id": 15,
+      "topic": "Fungsi serebelum dan gaya berjalan",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Apa nama tes fungsi serebelum yang ditandai dengan pasien berdiri tegak kemudian pasien diminta untuk menutup mata?",
+      "options": [
+        "Manuver jari tangan ke hidung ke jari tangan",
+        "Manuver tepukan tangan pada paha",
+        "Tes Romberg",
+        "Manuver sentuhan jari tangan",
+        "Tes gaya berjalan"
+      ],
+      "correct": 2,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: tes Romberg menilai keseimbangan: pasien berdiri tegak dengan kaki rapat, mata terbuka lalu tertutup, diamati sekitar 30 detik. Positif bila pasien kehilangan keseimbangan dan mengayun dengan mata tertutup."
+    },
+    {
+      "id": 16,
+      "topic": "Fungsi serebelum dan gaya berjalan",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Apa nama pemeriksaan fungsi serebelum dimana pasien diminta berjalan dengan jari kaki ke tumit lalu tumit ke jari kaki atau melompat dengan satu kaki?",
+      "options": [
+        "Tes gaya berjalan",
+        "Tes Romberg",
+        "Manuver jari tangan ke hidung ke jari tangan",
+        "Tandem walking",
+        "Manuver sentuhan jari tangan"
+      ],
+      "correct": 3,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: bila ada kecurigaan kelainan gaya berjalan, pasien diminta manuver tambahan berupa tandem walking (berjalan dengan jari kaki ke tumit lalu tumit ke jari kaki) atau melompat dengan satu kaki."
+    },
+    {
+      "id": 17,
+      "topic": "Anamnesis keluhan neurologi",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Apakah penyebab pingsan yang didahului oleh adanya pemicu seperti berdiri lama atau berada di lingkungan yang panas berdesakan?",
+      "options": [
+        "Hipotensi",
+        "Epilepsi",
+        "Sinkop jantung",
+        "Sinkop sinus karotis",
+        "Sinkop vasovagal"
+      ],
+      "correct": 4,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: pingsan yang didahului pemicu seperti berdiri lama, lingkungan panas dan berdesakan, nyeri hebat, atau emosi berat umumnya disebabkan oleh sinkop vasovagal. Sinkop sinus karotis dipicu gerakan atau tekanan pada leher."
+    },
+    {
+      "id": 18,
+      "topic": "Refleks patologis dan rangsang meningeal",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Apa tanda positif dari tes Brudzinski II?",
+      "options": [
+        "Terdapat rasa nyeri setelah tungkai penderita diangkat secara perlahan tanpa fleksi di lutut, pada sudut kurang 60 derajat",
+        "Terdapat adanya suatu tahanan pada saat kepala penderita difleksikan ke dada",
+        "Terdapat dorsofleksi dari ibu jari yang disertai ekstensor plantar response",
+        "Terdapat gerakan fleksi di lutut dan panggul secara reflektoris pada tungkai sisi kontralateral setelah fleksi sendi panggul dan lutut, lalu ekstensi sendi lutut",
+        "Terdapat fleksi reflektoris di sendi lutut dan sendi panggul pada tungkai yang kontralateral secara involunter setelah tungkai penderita diekstensikan pada sendi lutut dan fleksi secara pasif pada sendi panggul"
+      ],
+      "correct": 4,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: Brudzinski II positif bila tungkai yang kontralateral ikut fleksi secara reflektoris dan involunter di lutut dan panggul ketika satu tungkai diekstensikan di lutut dan difleksikan pasif di panggul. Pilihan d menggambarkan tanda Kernig."
+    },
+    {
+      "id": 19,
+      "topic": "Fungsi serebelum dan gaya berjalan",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Pada manuver tepukan tangan pada paha, apa gerakan yang dilakukan oleh telapak tangan?",
+      "options": [
+        "Supinasi dan pronasi",
+        "Abduktor dan adduktor",
+        "Fleksi dan supinasi",
+        "Fleksi dan ekstensi",
+        "Fleksi dan abduktor"
+      ],
+      "correct": 0,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: pasien menepuk paha dengan punggung tangan lalu bergantian melakukan supinasi dan pronasi telapak tangan, dengan kecepatan meningkat sampai maksimal."
+    },
+    {
+      "id": 20,
+      "topic": "Tremor",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Apakah pertanyaan yang mengarahkan pada diagnosa Parkinson?",
+      "options": [
+        "Apakah bersama tremor juga mengalami gangguan penglihatan?",
+        "Apakah sering menggeleng-gelengkan kepala ke kiri dan ke kanan?",
+        "Apakah terdapat tremor pada kedua tangan?",
+        "Apakah keluhan muncul mendadak dan memburuk dengan cepat?",
+        "Apakah muncul tremor saat istirahat atau duduk diam?"
+      ],
+      "correct": 4,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: resting tremor (3–6 Hz, terjadi tanpa kontraksi otot volunter) adalah tremor khas penyakit Parkinson. Action tremor lebih sering akibat tremor esensial, penyakit serebelum, atau intoksikasi."
+    },
+    {
+      "id": 21,
+      "topic": "Kesadaran dan GCS",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Pasien laki-laki umur 35 tahun datang dengan keluhan penurunan kesadaran setelah kecelakaan lalu lintas sekitar 1 jam yang lalu. Setelah melakukan anamnesis, dokter melakukan pemeriksaan GCS, pada saat pasien disuruh membuka mata, pasien membuka mata dengan rangsangan nyeri, pada saat ditanya, pasien hanya mengeluarkan suara merintih, dan pada saat lengan atas dirangsang nyeri, pasien meluruskan lengan atas dan bawah. Berapa total skor GCS pasien tersebut?",
+      "options": [
+        "15",
+        "6",
+        "12",
+        "3",
+        "5"
+      ],
+      "correct": 1,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: membuka mata terhadap nyeri = E2, hanya suara merintih = V2, meluruskan lengan (ekstensi, deserebrasi) = M2, total 2 + 2 + 2 = 6 (cedera kepala berat)."
+    },
+    {
+      "id": 22,
+      "topic": "Status mental dan psikiatri",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Pertanyaan mengenai apakah yang akan dilakukan pasien pada situasi tertentu, misalnya bila ia menemukan sepucuk surat di jalan yang sudah ada prangko dan alamat lengkapnya memberi penjelasan kepada kita tentang:",
+      "options": [
+        "Isi pikir",
+        "Uji daya nilai",
+        "Proses pikir",
+        "Arus pikir",
+        "Pikiran abstrak"
+      ],
+      "correct": 1,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: contoh surat di jalan yang sudah ada prangko dan alamat lengkap adalah pertanyaan untuk uji daya nilai."
+    },
+    {
+      "id": 23,
+      "topic": "Status mental dan psikiatri",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Pertanyaan mengenai apa beda buah apel dan buah jeruk, kemudian apa persamaan keduanya memberi penjelasan kepada kita tentang:",
+      "options": [
+        "Pikiran abstrak",
+        "Arus pikir",
+        "Proses pikir",
+        "Isi pikir",
+        "Uji daya nilai"
+      ],
+      "correct": 0,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: menanyakan beda dan persamaan apel dan jeruk, atau makna peribahasa, adalah cara menilai pikiran abstrak."
+    },
+    {
+      "id": 24,
+      "topic": "Kesadaran dan GCS",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Pasien laki-laki umur 25 tahun datang ke UGD RS dengan keluhan penurunan kesadaran setelah kecelakaan lalu lintas sekitar 1 jam yang lalu. Setelah melakukan aloanamnesis, dokter melakukan pemeriksaan GCS, pada saat pasien disuruh membuka mata, pasien membuka mata dengan rangsangan nyeri, pada saat ditanya, pasien hanya mengeluarkan suara merintih, dan pada saat lengan atas dirangsang nyeri, tampak lengan pasien berusaha menjauhi/menghindari nyeri. Berdasarkan pemeriksaan tersebut, bagaimana nilai GCS dari pasien tersebut?",
+      "options": [
+        "E4-V4-M4",
+        "E3-V3-M1",
+        "E4-V5-M6",
+        "E1-V1-M1",
+        "E2-V2-M4"
+      ],
+      "correct": 4,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: membuka mata terhadap nyeri = E2, hanya suara merintih = V2, gerakan menghindar (withdrawal) = M4, sehingga E2-V2-M4 dengan total 8."
+    },
+    {
+      "id": 25,
+      "topic": "Anamnesis keluhan neurologi",
+      "source": "Pretest Skill Lab 4 Neuropsikiatri",
+      "question": "Apa jawaban yang diharapkan dari seorang pasien dengan tension headache terkait frekuensi nyeri?",
+      "options": [
+        "Muncul 1–2x/minggu",
+        "Muncul 3–4x/minggu",
+        "Muncul 4x/bulan",
+        "Muncul 3–4x/hari",
+        "Muncul 1–2x/hari"
+      ],
+      "correct": 0,
+      "explanation": "Modul Skill Lab 4 Blok Neuropsikiatri 2026: tension headache bisa muncul sekali atau dua kali seminggu, migren sekali atau dua kali sebulan, dan cluster headache 1–4 kali sehari."
+    }
+  ],
+  "quota": {}
+}

@@ -1551,6 +1551,37 @@ async function checkPrescriptions(browser) {
   console.log('PASS Resep Penyakit: indeks, detail, disclaimer permanen, tautan latihan soal, dan layar 320/360/1440 px');
 }
 
+async function checkKnpPretest(browser) {
+  for (const width of [360, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 800 }, isMobile: width < 768, hasTouch: width < 768, reducedMotion: 'reduce' });
+    try {
+      await page.goto(base + '/ruang-belajar/latihan-soal/?blok=knp&paket=knp-pretest-skill');
+      await page.locator('#metpen-session-count').getByText('25 soal', { exact: true }).waitFor();
+      assert.equal(await page.getByLabel('Blok atau mata kuliah').inputValue(), 'knp');
+      assert.equal(await page.locator('#metpen-package option:checked').getAttribute('data-label'), 'Pretest Skill Lab Neuropsikiatri');
+      assert.deepEqual(await page.locator('#metpen-package option').evaluateAll(options => options.map(option => option.value)), ['knp-pretest-skill']);
+      assert.equal(await page.locator('#metpen-package optgroup').getAttribute('label'), 'Pretest');
+      await page.getByRole('radio', { name: /^Latihan/ }).check();
+      await page.getByRole('button', { name: 'Mulai Latihan' }).click();
+      const options = page.locator('#metpen-options label');
+      const bank = await (await page.request.get(new URL(await page.locator('#metpen-package option:checked').getAttribute('data-bank'), base).href)).json();
+      assert.equal(bank.questions.length, 25);
+      const text = await page.locator('#metpen-question').textContent();
+      const optionsText = await options.locator('span:nth-child(3)').allTextContents();
+      const question = bank.questions.find(row => row.question === text &&
+        JSON.stringify(row.options) === JSON.stringify(optionsText));
+      assert.ok(question, 'question must come from the Pretest bank');
+      await options.nth(question.correct).click();
+      await page.getByRole('button', { name: 'Cek jawaban' }).click();
+      assert.ok(await page.locator('#metpen-explanation').getByText(question.explanation, { exact: true }).isVisible());
+      await checkWidth(page, 'Pretest Neuropsikiatri', width);
+    } finally {
+      await page.close();
+    }
+  }
+  console.log('PASS Pretest Skill Lab Neuropsikiatri: tautan langsung, paket 25 soal, latihan, pembahasan, dan layar 360/1440 px');
+}
+
 async function main() {
   const chromiumPath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
   const browser = await chromium.launch(chromiumPath ? { executablePath: chromiumPath } : { channel: 'chrome' });
@@ -1560,6 +1591,7 @@ async function main() {
     await checkDesktopNavCapsule(browser);
     await checkResponsivePages(browser);
     await checkPrescriptions(browser);
+    await checkKnpPretest(browser);
     await checkAuditRepairs(browser);
     await checkJournalAccessibility(browser);
     await checkVoucherCopy(browser);
