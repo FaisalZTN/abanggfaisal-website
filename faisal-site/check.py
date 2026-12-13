@@ -21,6 +21,13 @@ for preview in [False,True]:
     files=list((P/'dist').rglob('*.html'))
     header_rules = (P / 'dist/_headers').read_text().splitlines()
     assert sum(line.startswith(('/', 'https://')) for line in header_rules) <= 100
+    # Cloudflare Pages tidak menggabungkan blok path yang sama: tiap path hanya boleh satu blok.
+    paths = [line for line in header_rules if line.startswith('/')]
+    assert len(paths) == len(set(paths)), 'blok path ganda di _headers'
+    root_block = header_rules[header_rules.index('/*') + 1:header_rules.index('/admin/*')]
+    for name in ('Strict-Transport-Security', 'Permissions-Policy', 'Content-Security-Policy-Report-Only'):
+        assert any(line.strip().startswith(name + ':') for line in root_block), name
+    assert any('X-Robots-Tag: noindex' in line for line in header_rules[header_rules.index('/admin/*'):header_rules.index('/admin/*') + 4])
     descriptions = {}
     canonical_urls = set()
     for f in files:

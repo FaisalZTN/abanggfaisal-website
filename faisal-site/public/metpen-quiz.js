@@ -367,7 +367,7 @@
 
   function handleQuizShortcut(event) {
     if (!desktopShortcuts.matches || !shortcutsEnabled() || el('quiz').hidden || root.querySelector('dialog[open]') ||
-        !event.target.closest('.metpen-question-card') ||
+        !(event.target === document.body || event.target.closest('.metpen-question-card')) ||
         event.defaultPrevented || event.repeat || event.isComposing ||
         event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const target = event.target;
@@ -807,7 +807,7 @@
     });
     el('prev').addEventListener('click', () => move(state.position - 1));
     el('next').addEventListener('click', () => move(state.position + 1));
-    el('quiz').addEventListener('keydown', handleQuizShortcut);
+    document.addEventListener('keydown', handleQuizShortcut);
     const card = el('quiz').querySelector('.metpen-question-card');
     let swipeStart;
     card.addEventListener('touchstart', event => {

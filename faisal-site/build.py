@@ -184,6 +184,8 @@ def write(path,title,desc,body,section='home',item=None):
     desc=item.get('seo_description') or desc
     extra=''
     image = item.get('cover') or item.get('thumbnail')
+    if section == 'journal':
+        image = None  # cover mentah tidak berukuran 1200×630; pakai kartu sosial yang dibuat build
     if not image:
         _, subtitle, background, accent = section_covers.get(section, section_covers['home'])
         page_id = hashlib.sha256(path.encode()).hexdigest()[:12]
@@ -636,22 +638,16 @@ write('/404.html','Halaman tidak ditemukan','Halaman tidak tersedia.',head('404'
 (D/'robots.txt').write_text('User-agent: *\n'+('Disallow: /' if noindex else 'Allow: /\nSitemap: https://abanggfaisal.my.id/sitemap.xml')+'\n')
 inline_theme = theme_bootstrap.removeprefix('<script>').removesuffix('</script>')
 theme_hash = base64.b64encode(hashlib.sha256(inline_theme.encode()).digest()).decode()
-with (D/'_headers').open('a') as headers:
-    for url in sorted(versioned_assets):
-        headers.write(f'\n{url}\n  Cache-Control: public, max-age=31536000, immutable\n')
-    headers.write(f"""
-/*
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'sha256-{theme_hash}' https://static.cloudflareinsights.com/beacon.min.js https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com https://open.spotify.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; base-uri 'self'; frame-ancestors 'none'
-/admin/*
-  ! Content-Security-Policy-Report-Only
-/modul/osce-kms.html
-  ! Content-Security-Policy-Report-Only
-  Content-Security-Policy: frame-ancestors 'self'
-/modul/osce-knp.html
-  ! Content-Security-Policy-Report-Only
-  Content-Security-Policy: frame-ancestors 'self'
-/modul/osce-ksi.html
-  ! Content-Security-Policy-Report-Only
-  Content-Security-Policy: frame-ancestors 'self'
-""")
+headers_path = D/'_headers'
+headers_text = headers_path.read_text()
+# Cloudflare Pages tidak menggabungkan blok path yang sama: sisipkan ke blok yang sudah ada.
+csp = (f"  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'sha256-{theme_hash}' https://static.cloudflareinsights.com/beacon.min.js https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com https://open.spotify.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; base-uri 'self'; frame-ancestors 'none'\n")
+for marker, addition in (('/*\n', csp), ('/admin/*\n', '  ! Content-Security-Policy-Report-Only\n')):
+    assert headers_text.count('\n' + marker) + headers_text.startswith(marker) == 1, f'blok {marker.strip()} harus tunggal di public/_headers'
+    headers_text = headers_text.replace(marker, marker + addition, 1) if headers_text.startswith(marker) else headers_text.replace('\n' + marker, '\n' + marker + addition, 1)
+for url in sorted(versioned_assets):
+    headers_text += f'\n{url}\n  Cache-Control: public, max-age=31536000, immutable\n'
+for module in ('osce-kms', 'osce-knp', 'osce-ksi'):
+    headers_text += f"\n/modul/{module}.html\n  ! Content-Security-Policy-Report-Only\n  Content-Security-Policy: frame-ancestors 'self'\n"
+headers_path.write_text(headers_text)
 print(f'Built {len(paths)} pages; preview={preview}')
