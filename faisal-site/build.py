@@ -32,6 +32,9 @@ selected_symbols = ''.join(re.findall(
     r'<symbol id="(?:' + '|'.join(sorted(public_icons)) + r')"[^>]*>.*?</symbol>', icon_source, flags=re.S,
 ))
 public_icon_url = asset('site-icons.svg', ('<svg xmlns="http://www.w3.org/2000/svg">' + selected_symbols + '''
+    <symbol id="message-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 16a9 9 0 1 1 4 4l-5 1zM8 10h8M8 14h5"/>
+    </symbol>
     <symbol id="journal-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 1 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
     <symbol id="journal-up" viewBox="0 0 24 24"><path d="M12 3 3 12h5v8h8v-8h5Z"/></symbol>
     <symbol id="journal-share" viewBox="0 0 24 24"><path d="m13 4 8 7-8 7v-4c-4.4 0-7.3 1.1-10 5 0-6.3 3.8-10 10-11Z"/></symbol>
@@ -229,7 +232,7 @@ def write(path,title,desc,body,section='home',item=None):
         <button id="back-to-top" type="button">{site_icon("arrow-up")} Ke atas</button>
       </div>
     </footer>{analytics}</body></html>'''
-    page = re.sub(r'@@(arrow-left|arrow-right|external-link|chevron-left|chevron-right|stethoscope|database|calendar-day|target|checklist|file-text)@@',
+    page = re.sub(r'@@(arrow-left|arrow-right|external-link|chevron-left|chevron-right|stethoscope|database|calendar-day|target|checklist|file-text|coffee|message-circle)@@',
                   lambda match: site_icon(match[1]), page)
     for src in re.findall(r'<img[^>]+src="([^"]+)"',body):
         if not (D/html.unescape(src).lstrip('/')).is_file():raise ValueError('Missing rendered image: '+src)

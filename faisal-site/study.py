@@ -293,8 +293,9 @@ def block_path(block_id):
 OSCE_PATH = BASE + 'belajar-osce/'
 KSI_ATLAS_PATH = OSCE_PATH + 'ksi-1/atlas-efloresensi/'
 STUDY_SUPPORT = '''
-<details id="dukungan" class="study-collapsible editorial-inner">
-<summary><h2 id="study-support-title">Terbantu dengan Ruang Belajar?</h2></summary>
+<details id="dukungan" class="study-collapsible">
+<summary>@@coffee@@<h2 id="study-support-title">Dukung Ruang Belajar</h2>
+  <small>Traktir kopi lewat QRIS.</small>@@chevron-right@@</summary>
 <section class="study-support" data-study-support aria-labelledby="study-support-title">
   <div>
     <p>Dukung pembaruan jadwal, latihan soal, dan materi OSCE.</p>
@@ -1175,9 +1176,14 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
            '<ul data-comment-list hidden></ul><p data-no-comments>Belum ada komentar yang diterbitkan.</p>')
         + '</section>'
     )
-    feedback = """
+    feedback_heading = (
+        '<summary>@@message-circle@@<h2 id="study-feedback-heading">Beri masukan</h2>'
+        '<small>Kirim kritik atau saran.</small>@@chevron-right@@</summary>'
+        if editorial else '<summary><h2 id="study-feedback-heading">Beri masukan</h2></summary>'
+    )
+    feedback = f"""
     <details class="study-section study-collapsible" id="beri-masukan">
-      <summary><h2 id="study-feedback-heading">Beri masukan</h2></summary>
+      {feedback_heading}
       <div class="study-feedback-layout">
       <div class="study-feedback-panel">
         <div class="study-feedback-intro">

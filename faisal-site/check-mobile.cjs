@@ -564,8 +564,13 @@ async function checkInteractiveAccessibility(browser) {
       assert.equal(await page.getByRole('link', { name: 'Lewat email' }).getAttribute('href'), 'mailto:abanggfaisal@gmail.com');
       const feedbackColumn = await page.locator('.study-feedback-panel').boundingBox();
       const commentColumn = await comments.boundingBox();
-      assert.ok(width === 360 ? commentColumn.y >= feedbackColumn.y + feedbackColumn.height
-        : commentColumn.x >= feedbackColumn.x + feedbackColumn.width);
+      assert.ok(commentColumn.y >= feedbackColumn.y + feedbackColumn.height);
+      const headers = await page.locator('.study-contact > details > summary')
+        .evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().toJSON()));
+      assert.equal(headers.length, 2);
+      assert.equal(headers[0].width, headers[1].width);
+      assert.ok(width === 360 ? headers[1].y > headers[0].bottom
+        : headers[1].y === headers[0].y && headers[1].height === headers[0].height);
       if (process.env.STUDY_FEEDBACK_QA_DIR) await page.locator('#beri-masukan').screenshot({
         path: require('node:path').join(process.env.STUDY_FEEDBACK_QA_DIR, 'feedback-closed-' + width + '.png'),
       });
@@ -1185,7 +1190,7 @@ async function checkStudyDesign(browser, width) {
     assert.ok(await trigger.evaluate(element => document.activeElement === element));
 
     await page.locator('#dukungan > summary').click();
-    const support = page.getByRole('region', { name: 'Terbantu dengan Ruang Belajar?' });
+    const support = page.getByRole('region', { name: 'Dukung Ruang Belajar' });
     const posterDialog = page.getByRole('dialog', { name: 'Traktir kopi via QRIS' });
     const posterLink = support.getByRole('link', { name: 'Traktir kopi via QRIS' });
     const preview = support.getByRole('link', { name: 'Buka poster QRIS' });
