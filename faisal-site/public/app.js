@@ -52,13 +52,6 @@ if (prescriptions) {
   new ResizeObserver(() => {
     prescriptions.style.setProperty('--reading-top', header.offsetHeight + 'px');
   }).observe(header);
-  prescriptions.addEventListener('click', event => {
-    const card = event.target.closest('.resep-list details[open] > summary')?.parentElement;
-    if (!card) return;
-    // Keep the trigger in place as its sticky range shrinks to zero.
-    const delta = card.getBoundingClientRect().top + card.clientTop - header.offsetHeight;
-    if (delta < -1) window.scrollBy({ top: delta, behavior: 'instant' });
-  });
 }
 
 function setMenu(open) {

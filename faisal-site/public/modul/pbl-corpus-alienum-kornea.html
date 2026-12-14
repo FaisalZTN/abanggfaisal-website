@@ -36,8 +36,11 @@
                 height: 340px;
             }
         }
-        .fade-in {
-            animation: fadeIn 0.25s ease-in-out;
+        @media (prefers-reduced-motion: no-preference) {
+            .fade-in { animation: fadeIn var(--motion-panel); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .transition { transition: none !important; }
         }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(4px); }

@@ -209,6 +209,7 @@ def render_index(entries, treatments, write, e):
     write(RESEP_PATH, 'Resep Penyakit',
           'Obat, dosis dewasa, dan contoh resep per penyakit untuk Blok Keluhan Sensoris dan Integumentum.', f'''
     <div class="public-editorial study-osce study-resep" data-study-resep>
+      <script defer src="/reading-motion.js"></script>
       <div class="editorial-forest"><div class="editorial-inner">
         <a class="link-action" href="{BASE}">@@arrow-left@@ Ruang Belajar</a>
         <h1>Resep Penyakit</h1>
