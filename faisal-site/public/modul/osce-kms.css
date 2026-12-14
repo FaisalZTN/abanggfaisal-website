@@ -810,14 +810,6 @@
     .osce-back:hover { text-decoration: underline; }
 
     @media (max-width: 600px) {
-      body {
-        --bg-base: #18261f;
-        --bg-surface: #20352c;
-        --bg-card: #20352c;
-        --border-subtle: #42594e;
-        --accent-sage: #c0d7a7;
-        padding: 12px 16px 24px;
-      }
       .osce-header {
         padding: 0;
         margin-bottom: 14px;

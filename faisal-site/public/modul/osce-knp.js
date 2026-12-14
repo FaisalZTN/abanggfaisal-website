@@ -694,7 +694,7 @@ const NEURO_BANK = {
       const tabsHtml = Object.entries(bankData)
         .map(
           ([key, val]) =>
-            `<button class="sub-tab ${tabClass} ${key === activeKey ? "active" : ""}" data-key="${key}" type="button">${val.label}</button>`
+            `<button class="sub-tab ${tabClass} ${key === activeKey ? "active" : ""}" aria-pressed="${key === activeKey}" data-key="${key}" type="button">${val.label}</button>`
         )
         .join("");
       const formatPoints = (str, pillClass) => {
@@ -732,7 +732,9 @@ const NEURO_BANK = {
           `
         )
         .join("");
+      const hadFocus = mount.contains(document.activeElement);
       mount.innerHTML = `<div class="sub-tabs">${tabsHtml}</div><div class="disease-grid">${cardsHtml}</div>`;
+      if (hadFocus) mount.querySelector(".sub-tab.active").focus({ preventScroll: true });
     }
 
     function renderChecklistItem(item) {

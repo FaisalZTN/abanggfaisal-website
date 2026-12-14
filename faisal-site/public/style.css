@@ -2304,11 +2304,14 @@ body > .site-footer {
 }
 .osce-picker > p { margin: 0 0 .4rem; font-weight: 600; }
 .osce-picker { container-type: inline-size; }
-.osce-semester-buttons { display: grid; gap: .6rem; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.osce-semester-buttons { display: grid; max-width: 51rem; gap: .6rem; grid-template-columns: repeat(6, minmax(0, 1fr)); }
 @container (width < 41rem) {
   .osce-semester-buttons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@container (width < 18rem) {
+@container (width < 21rem) {
+  .osce-semester-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (width < 14rem) {
   .osce-semester-buttons { grid-template-columns: minmax(0, 1fr); }
 }
 .osce-picker button {
@@ -2323,15 +2326,16 @@ body > .site-footer {
   font-weight: 650;
   cursor: pointer;
 }
-.osce-picker button:hover { background: var(--osce-hover); }
-.osce-picker button:disabled { cursor: not-allowed; opacity: .65; }
+
+.osce-picker button:disabled { cursor: not-allowed; color: var(--muted); }
 .osce-picker button small { display: block; font-size: .72rem; font-weight: 500; }
 .osce-picker button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .osce-picker button:focus-visible, .study-osce a:focus-visible { outline-color: var(--accent); }
 .osce-module { margin: 1.1rem 0 .65rem; color: var(--muted); }
 .osce-block-list {
   display: grid;
-  counter-reset: block;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .6rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2358,7 +2362,11 @@ body > .site-footer {
   font-weight: 650;
   text-decoration: none;
 }
-.osce-block-list a:hover { background: var(--osce-hover); }
+@media (hover: hover) and (pointer: fine) {
+  .osce-block-list li:has(a:hover), .osce-picker button:enabled:hover { border-color: var(--accent); }
+}
+.osce-block-list a span { min-width: 0; overflow-wrap: anywhere; }
+.osce-block-list a small { display: block; margin-top: .2rem; color: var(--muted); font-weight: 400; }
 .osce-block-list a svg { flex: none; color: var(--accent); }
 .osce-block-list small, .osce-unavailable { color: var(--notice-text); }
 .osce-unavailable { margin: 0; padding: .7rem .85rem; border-inline-start: 2px solid currentColor; background: var(--osce-card); }
@@ -3246,15 +3254,7 @@ body > .site-footer { padding-inline: max(var(--gutter), (100% - 1152px) / 2); }
 
 .public-editorial.study-osce .editorial-forest h1 { font: var(--page-type); }
 .study-osce .editorial-inner { width: var(--content-width); }
-.study-osce :is(.osce-picker > p, .osce-module) { font: var(--section-type); color: var(--ink); }
-.osce-picker button:disabled { opacity: 1; color: var(--muted); }
-.osce-picker button { min-height: 72px; }
 .osce-picker button[aria-pressed=false]:enabled small { visibility: hidden; }
-.osce-block-list li { counter-increment: block; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
-.osce-block-list a { justify-content: start; background: transparent; padding: 1rem 0; font-size: 1rem; }
-.osce-block-list a::before { content: counter(block, decimal-leading-zero) / ""; color: var(--muted); font-weight: 400; }
-.osce-block-list a small { display: block; margin-top: 4px; color: var(--muted); font-weight: 400; }
-.osce-block-list a svg { margin-left: auto; }
 .ksi-atlas-grid li { border-radius: 8px; }
 
 /* Practice, simulation and review */
