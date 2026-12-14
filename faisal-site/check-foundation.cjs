@@ -6,10 +6,9 @@ const { chromium } = require('playwright');
 const origin = 'http://localhost:8080';
 const routes = [
   ['home', '/'], ['journal', '/journal/'], ['ruang-belajar', '/ruang-belajar/'],
-  ['shop', '/shop/'], ['about', '/about/'], ['privasi', '/privasi/'],
+  ['shop', '/shop/'], ['about', '/about/'], ['latihan', '/ruang-belajar/latihan-soal/'],
 ];
 const output = path.resolve('quality-reports/visual');
-const quiz = '/ruang-belajar/latihan-soal/';
 
 async function capture(browser) {
   fs.mkdirSync(output, { recursive: true });
@@ -31,15 +30,15 @@ async function capture(browser) {
           }));
           assert.deepEqual(layout, { dark: theme === 'dark', overflow: 0 }, route + ' ' + width);
           assert.equal(await page.locator('main h1').count(), 1, route);
-          assert.equal(await page.locator('footer .site-trust-links a').count(), 4, route);
+          assert.equal(await page.locator('footer .site-trust-links').count(), 0, route);
           assert.equal(await page.locator('footer [data-visit-count]').first().isVisible(), false, route);
           await page.screenshot({ path: path.join(output, name + '-' + width + '-' + theme + '.png'), animations: 'disabled' });
         }
         await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
-        const violations = await page.evaluate(async () => (await axe.run('main', {
+        const violations = await page.evaluate(async () => (await axe.run('footer', {
           runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] },
         })).violations.map(rule => [rule.id, rule.nodes.map(node => node.target)]));
-        assert.deepEqual(violations, [], 'Privasi · ' + width + ' · ' + theme);
+        assert.deepEqual(violations, [], 'Footer · ' + width + ' · ' + theme);
       } finally {
         await page.close();
       }
@@ -47,36 +46,11 @@ async function capture(browser) {
   }
 }
 
-async function diagnostics(browser) {
-  const page = await browser.newPage({ reducedMotion: 'reduce' });
-  try {
-    await page.goto(origin + '/privasi/');
-    const control = page.locator('[data-diagnostics-enabled]');
-    assert.equal(await control.isChecked(), false);
-    await control.check();
-    await page.goto(origin + quiz);
-    await page.locator('#metpen-start[aria-disabled="false"]').click();
-    await page.locator('#metpen-finish').click();
-    await page.locator('#metpen-confirm-accept').click();
-    await page.locator('#metpen-score').waitFor();
-    await page.goto(origin + '/privasi/');
-    const counts = await page.evaluate(() => JSON.parse(localStorage.getItem('site-diagnostics-v1')));
-    assert.equal(counts['quiz-start'], 1);
-    assert.equal(counts['quiz-finish'], 1);
-    assert.equal(Object.values(counts).reduce((sum, count) => sum + count, 0), 2);
-    await page.locator('[data-diagnostics-clear]').click();
-    assert.equal(await page.evaluate(() => localStorage.getItem('site-diagnostics-v1')), null);
-  } finally {
-    await page.close();
-  }
-}
-
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome' });
   try {
     await capture(browser);
-    await diagnostics(browser);
-    console.log('PASS visual: six pages, desktop/mobile, both themes; privacy and local diagnostics');
+    console.log('PASS visual: six pages, desktop/mobile, both themes; footer accessibility');
   } finally {
     await browser.close();
   }

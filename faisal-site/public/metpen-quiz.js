@@ -22,10 +22,6 @@
   const wideQuiz = matchMedia('(min-width: 960px)');
   const desktopShortcuts = matchMedia('(hover: hover) and (pointer: fine)');
 
-  function recordDiagnostic(detail) {
-    document.dispatchEvent(new CustomEvent('study-quiz-diagnostic', { detail }));
-  }
-
   function item(tag, text) {
     const node = document.createElement(tag);
     node.textContent = text;
@@ -180,7 +176,6 @@
     state.finishedAt = expired ? state.endTimestamp : Date.now();
     save();
     recordHistory();
-    recordDiagnostic('quiz-finish');
     if (!expired) return renderResults();
     for (const dialog of root.querySelectorAll('dialog[open]')) dialog.close('timeout');
     el('timeout-detail').textContent = countSummary();
@@ -220,7 +215,6 @@
 
   function start(rows, deck, mode, untimed = mode === 'practice' && el('untimed').checked) {
     const startedAt = Date.now();
-    recordDiagnostic('quiz-start');
     state = {
       ids: rows.map(q => q.id), deck, mode, position: 0, finished: false, startedAt,
       endTimestamp: untimed ? null : startedAt + rows.length * minute,
@@ -670,7 +664,6 @@
     } catch {
       if (request !== bankRequest) return;
       el('load-error').hidden = false;
-      recordDiagnostic('quiz-bank-error');
       return;
     } finally {
       clearTimeout(deadline);

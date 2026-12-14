@@ -4,7 +4,7 @@ from build_deps import ensure
 ensure()
 from study import build_study
 from social import social_card
-from foundation import structured_data, trust_links, write_trust_pages
+from foundation import structured_data
 from images import optimize, tag, ASSETS
 from editorial import normalize, media, render_article, available, label, https_url
 P=pathlib.Path(__file__).parent
@@ -219,7 +219,6 @@ def write(path,title,desc,body,section='home',item=None):
         </dl>
       </section>''' if not noindex and path != '/404.html' else ''}
       </div>
-      <nav class="site-trust-links" aria-label="Kebijakan situs">{trust_links()}</nav>
       <div class="site-footer-bottom">
         <small>© 2026 {brand}.</small>
         <button id="back-to-top" type="button">{site_icon("arrow-up")} Ke atas</button>
@@ -256,9 +255,9 @@ def voucher_actions(product):
         f'<div class="voucher-code"><code tabindex="-1">{code}</code>'
         '<button type="button" class="voucher-copy" data-copy-voucher hidden>Salin kode</button></div>'
         '<p data-voucher-status role="status"></p>'
-        f'<a class="btn" data-product-click href="{e(product["checkout"])}" rel="sponsored noopener noreferrer">'
+        f'<a class="btn" href="{e(product["checkout"])}" rel="sponsored noopener noreferrer">'
         'Buka dengan voucher @@external-link@@</a>'
-        f'{official_link}<a class="text-link" href="/kebijakan-afiliasi/">Kebijakan afiliasi</a></div>'
+        f'{official_link}</div>'
     )
 
 def home_voucher(product):
@@ -325,7 +324,7 @@ def shop_listing(product):
         f'<li class="shop-catalog-card"><div class="shop-card-meta">'
         f'<span>{e(product["category"])}</span><span class="{status_class}">{price}</span></div>'
         f'<h3>{e(product["title"])}</h3><p>{e(product["short"])}</p>{logo}'
-        f'<a class="{link_class} shop-card-action" data-product-click href="{href}">{action} @@arrow-right@@</a></li>'
+        f'<a class="{link_class} shop-card-action" href="{href}">{action} @@arrow-right@@</a></li>'
     )
 
 shop_description = 'Langganan aplikasi dan voucher digital.'
@@ -520,7 +519,7 @@ for p in products:
     checkout = p.get('checkout', '')
     purchasable = available(p)
     action = 'Pesan via Telegram' if checkout.startswith('https://t.me/') else 'Beli melalui penyedia checkout'
-    cta = (f'<a class="btn" data-product-click href="{e(checkout)}" rel="noopener noreferrer">{action} @@external-link@@</a>'
+    cta = (f'<a class="btn" href="{e(checkout)}" rel="noopener noreferrer">{action} @@external-link@@</a>'
            if purchasable else '')
     if purchasable and p.get('coupon_code'):
         body = (
@@ -542,7 +541,7 @@ for p in products:
             f'<section class="page-hero"><div class="eyebrow">{e(p["category"])}</div>'
             f'<h1>{e(p["title"])}</h1>{status}<p class="intro">{e(p["description"])}</p></section>'
             f'{price_html}<p>Format: {e(p["format"])}</p><p>{e(p["license"])}</p>'
-            f'{cta}{provider_link}{fulfillment_html}<a class="link-action" href="/hak-cipta-sumber/">Hak cipta &amp; sumber</a></div>')
+            f'{cta}{provider_link}{fulfillment_html}</div>')
     body = f'<section class="product-layout">{info}{media(p,art(p["art"],p["title"]),True)}</section>'
     previews=p.get('previews') or []
     if previews:body+='<section class="section"><h2>Lebih dekat dengan produk.</h2><div class="grid">'+''.join('<figure>'+tag(x['image'],x['alt'])+'<figcaption>'+e(x.get('caption',''))+'</figcaption></figure>' for x in previews)+'</div></section>'
@@ -606,7 +605,6 @@ about = f'''<div class="about-portfolio public-editorial public-about">
   {contact_section}
 </div>'''
 write('/about/', 'Tentang Faisal', 'Portofolio Faisal, mahasiswa kedokteran FKIK Universitas Lambung Mangkurat: pendidikan, pengalaman organisasi, dan proyek digital.', about, 'about')
-write_trust_pages(write)
 build_study(P, D, write, head, e, render_article, preview)
 quiz_banks = {
     'bank': 'metpen-questions.json',

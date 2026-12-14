@@ -524,98 +524,7 @@ async function initializeSkdiTracker(signal) {
   await loadEdition();
 }
 
-const diagnosticLabels = {
-  'voucher-copy': 'Kode voucher disalin',
-  'product-click': 'Tautan produk dibuka',
-  'quiz-start': 'Sesi latihan dimulai',
-  'quiz-finish': 'Sesi latihan selesai',
-  'quiz-bank-error': 'Bank soal gagal dimuat',
-  'search-empty': 'Pencarian tanpa hasil',
-};
-const diagnosticKey = 'site-diagnostics-v1';
-const diagnosticPreference = 'site-diagnostics-enabled';
-
-function diagnosticCounts() {
-  try {
-    const data = JSON.parse(localStorage.getItem(diagnosticKey));
-    return Object.fromEntries(Object.keys(diagnosticLabels).map(name => {
-      const count = data?.[name];
-      return [name, Number.isSafeInteger(count) && count >= 0 ? count : 0];
-    }));
-  } catch {
-    return {};
-  }
-}
-
-function recordDiagnostic(name) {
-  if (!Object.hasOwn(diagnosticLabels, name) || navigator.globalPrivacyControl === true) return;
-  try {
-    if (localStorage.getItem(diagnosticPreference) !== 'yes') return;
-    const counts = diagnosticCounts();
-    counts[name] = Math.min(Number.MAX_SAFE_INTEGER, (counts[name] || 0) + 1);
-    localStorage.setItem(diagnosticKey, JSON.stringify(counts));
-  } catch {}
-}
-
-document.addEventListener('study-quiz-diagnostic', event => recordDiagnostic(event.detail));
-document.addEventListener('click', event => {
-  if (event.target.closest('[data-product-click]')) recordDiagnostic('product-click');
-});
-
-function initializeDiagnostics(panel, signal) {
-  const enabled = panel.querySelector('[data-diagnostics-enabled]');
-  const countsList = panel.querySelector('[data-diagnostics-counts]');
-  const status = panel.querySelector('[data-diagnostics-status]');
-  if (navigator.globalPrivacyControl === true) {
-    enabled.disabled = true;
-    status.textContent = 'Diagnostik dinonaktifkan oleh preferensi privasi browser.';
-  } else {
-    try { enabled.checked = localStorage.getItem(diagnosticPreference) === 'yes'; } catch {}
-  }
-  function renderCounts() {
-    const counts = diagnosticCounts();
-    countsList.replaceChildren(...Object.entries(diagnosticLabels).map(([name, label]) => {
-      const row = document.createElement('div');
-      const term = document.createElement('dt');
-      term.textContent = label;
-      const count = document.createElement('dd');
-      count.textContent = counts[name] || 0;
-      row.append(term, count);
-      return row;
-    }));
-  }
-  enabled.addEventListener('change', () => {
-    try {
-      if (enabled.checked) localStorage.setItem(diagnosticPreference, 'yes');
-      else localStorage.removeItem(diagnosticPreference);
-      status.textContent = enabled.checked ? 'Diagnostik aktif di perangkat ini.' : 'Diagnostik dijeda.';
-    } catch {
-      enabled.checked = false;
-      status.textContent = 'Penyimpanan browser tidak tersedia.';
-    }
-  }, { signal });
-  panel.querySelector('[data-diagnostics-clear]').addEventListener('click', () => {
-    try {
-      localStorage.removeItem(diagnosticKey);
-      renderCounts();
-      status.textContent = 'Hitungan dihapus.';
-    } catch {
-      status.textContent = 'Hitungan belum bisa dihapus.';
-    }
-  }, { signal });
-  renderCounts();
-  panel.hidden = false;
-}
-
 function initializePage(signal) {
-  let diagnosticSearchTimer;
-  function trackSearchOutcome(isEmpty) {
-    clearTimeout(diagnosticSearchTimer);
-    if (isEmpty) diagnosticSearchTimer = setTimeout(() => recordDiagnostic('search-empty'), 600);
-  }
-  signal.addEventListener('abort', () => clearTimeout(diagnosticSearchTimer), { once: true });
-  const diagnostics = document.querySelector('[data-site-diagnostics]');
-  if (diagnostics) initializeDiagnostics(diagnostics, signal);
   const support = document.querySelector('[data-study-support]');
   if (support) {
     const dialog = support.querySelector('dialog');
@@ -749,7 +658,6 @@ function initializePage(signal) {
       if (navigator.clipboard?.writeText) {
         try {
           await navigator.clipboard.writeText(code.textContent);
-          recordDiagnostic('voucher-copy');
           if (!signal.aborted) status.textContent = 'Kode disalin.';
           return;
         } catch {
@@ -1038,7 +946,6 @@ function initializePage(signal) {
         card.hidden = !matches || ++count > limit;
       }
       document.querySelector('#empty').hidden = count > 0;
-      trackSearchOutcome(Boolean(query) && !count);
       document.querySelector('#count').textContent = count > limit
         ? limit + ' dari ' + count + ' hasil' : count + (journalCategories ? ' tulisan' : ' hasil');
       if (hasMaterial) {
@@ -1236,7 +1143,6 @@ function initializePage(signal) {
         count += matches.length;
       }
       results.hidden = count === 0;
-      trackSearchOutcome(Boolean(terms.length) && !count);
       status.textContent = count ? `${count} hasil`
         : unifiedSearch.value.trim() ? 'Tidak ada hasil. Coba nama atau kata kunci lain.' : '';
     }
