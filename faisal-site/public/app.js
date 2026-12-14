@@ -721,7 +721,9 @@ function initializePage(signal) {
   const lectures = materials?.querySelector('#kuliah');
   function arrangeMaterials() {
     if (!exam || !lectures) return;
-    const first = wideMaterials.matches && lectures.querySelector(':scope > details').open ? lectures : exam;
+    const catalogueFirst = lectures.querySelector(':scope > details').open ||
+      (lectures.classList.contains('collapsing') && !exam.querySelector(':scope > details').open);
+    const first = wideMaterials.matches && catalogueFirst ? lectures : exam;
     if (materials.firstElementChild === first) return;
     // Move the sibling of the focused disclosure, preserving keyboard focus and nested state.
     if (first.contains(document.activeElement)) materials.append(materials.firstElementChild);
@@ -731,8 +733,21 @@ function initializePage(signal) {
     for (const section of [exam, lectures]) {
       const panel = section.querySelector(':scope > details');
       const summary = panel.querySelector('summary');
+      // Keep the full width until the closing text has folded away.
+      summary.addEventListener('click', () => {
+        if (panel.open && wideMaterials.matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          section.classList.add('collapsing');
+          requestAnimationFrame(async () => {
+            const fold = panel.getAnimations().find(animation => animation.transitionProperty === 'padding-bottom');
+            if (fold) await fold.finished.catch(() => {}); // Interrupted by reopening.
+            section.classList.remove('collapsing');
+            arrangeMaterials();
+          });
+        }
+      }, { signal });
       panel.addEventListener('toggle', () => {
         if (panel.open) {
+          section.classList.remove('collapsing');
           const other = section === exam ? lectures : exam;
           other.querySelector(':scope > details').open = false;
         }
@@ -1090,6 +1105,10 @@ function initializePage(signal) {
         }
         if (linkedCard) {
           event.preventDefault();
+          // A manually opened exam panel has no fragment for Back to restore.
+          if (exam?.contains(anchor) && location.hash !== '#prioritas-ujian') {
+            history.replaceState(history.state, '', '#prioritas-ujian');
+          }
           if (anchor.hash !== location.hash) history.pushState(history.state, '', anchor.hash);
           revealLinkedCard();
         } else if (anchor.hash === location.hash) {

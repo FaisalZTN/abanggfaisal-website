@@ -105,6 +105,7 @@ workroom_source = workroom_source.replace('/* BUILD_COMMENT_SCHEMA */ []', json.
 ))
 inter_url = asset('fonts/inter-latin.woff2')
 style_data = (P / 'public/style.css').read_bytes().replace(b'/fonts/inter-latin.woff2', inter_url.encode())
+style_data += b'\n' + (P / 'public/motion.css').read_bytes()
 style_url = asset('style.css', style_data)
 script_url=asset('app.js')
 journal_story_url=asset('journal-story.js')

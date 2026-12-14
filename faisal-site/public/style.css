@@ -844,7 +844,7 @@ body > header {
   ::view-transition-new(active-destination) { animation: none; height: 100%; }
   @supports not (view-transition-name: active-destination) {
     #nav[data-capsule-positioned] .site-nav-capsule {
-      transition: inset-inline-start 280ms ease, inline-size 280ms ease;
+      transition: inset-inline-start var(--motion), inline-size var(--motion);
     }
   }
 
@@ -861,27 +861,6 @@ body > header {
 }
 
 /* Animate the content at its natural height, including nested accordions. */
-@supports selector(details::details-content) and (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
-  @media (prefers-reduced-motion: no-preference) {
-    details::details-content {
-      interpolate-size: allow-keywords;
-      block-size: 0;
-      opacity: 0;
-      overflow: clip;
-      overflow-clip-margin: 4px;
-      transition:
-        block-size 360ms cubic-bezier(.22, 1, .36, 1),
-        opacity 260ms ease,
-        content-visibility 360ms allow-discrete;
-    }
-
-    details[open]::details-content {
-      block-size: auto;
-      opacity: 1;
-    }
-  }
-}
-
 /* Keep the horizontal stroke fixed while the vertical stroke retracts. */
 details > summary {
   min-block-size: 44px;
@@ -916,10 +895,6 @@ details > summary::after {
 
 details[open] > summary::after {
   background-size: .8rem 2px, 2px 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  details > summary::after { transition: background-size 180ms ease; }
 }
 
 /* Let all controls inherit a transparent browser tap overlay. */
@@ -2528,14 +2503,6 @@ body > .site-footer {
 @media (hover: hover) and (pointer: fine) {
   .study-material-disclosures > section > details > summary:hover { color: var(--accent); }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .study-material-disclosures > section > details[open] > :not(summary) {
-    animation: reveal-material 200ms ease-out;
-  }
-}
-@keyframes reveal-material {
-  from { opacity: .75; transform: translateY(-4px); }
-}
 .study-material-disclosures :is(.study-exam-panel, .study-catalogue)[open] { padding-block-end: .75rem; }
 .study-editorial-material #tutorial { margin-block: .85rem; }
 .study-editorial-material #tutorial > h2, .study-editorial-material #skill-lab h2,
@@ -2849,7 +2816,7 @@ body:has(.public-study) > header #nav a { min-height: 44px; }
 .public-study .study-key { line-height: 2; }
 .study-index-scope :is(a, button, input, summary, select):focus-visible { scroll-margin-top: 5rem; }
 /* Direct links must focus the lecture before the next paint. */
-#study-catalogue::details-content { transition: none; }
+
 
 .metpen dialog { width: min(30rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: .65rem; padding: 1rem; }
 .metpen dialog::backdrop { background: rgb(0 0 0 / .55); }
@@ -3344,7 +3311,7 @@ body > .site-footer { padding-inline: max(var(--gutter), (100% - 1152px) / 2); }
   .resep-drugs { margin-top: 0; gap: 0; }
 }
 
-.study-material-disclosures:has(> section > details[open]) > section { grid-column: 1/-1; }
+.study-material-disclosures:has(> section > details[open], > section.collapsing) > section { grid-column: 1/-1; }
 .exam-distribution { display: grid; gap: 1rem; padding-block: 1rem; }
 .exam-overview, .exam-distribution .study-topic-body { background: var(--paper); padding: 16px; border-radius: 8px; }
 .exam-overview p { margin: 0; }
@@ -3367,10 +3334,10 @@ body > .site-footer { padding-inline: max(var(--gutter), (100% - 1152px) / 2); }
     .exam-distribution { grid-template-rows: auto repeat(var(--departments), auto) 1fr; row-gap: 0; }
     .exam-overview { grid-row: 1 / span 3; }
     .exam-departments .study-topic > summary { position: relative; padding-right: 2rem; }
-    .exam-departments, .exam-departments details, .exam-departments details[open]::details-content { display: contents; }
-    .exam-departments details:not([open])::details-content { display: none; }
+    .exam-departments, .exam-departments details { display: contents; }
+    .exam-departments details::details-content { grid-column: 2; grid-row: 4/-1; min-width: 0; }
     .exam-departments > h3, .exam-departments summary { grid-column: 1; border-bottom: 1px solid var(--line); }
-    .exam-departments details[open] .study-topic-body { grid-column: 2; grid-row: 4/-1; margin-top: 12px; }
+    .exam-departments .study-topic-body { margin-top: 12px; }
     .exam-distribution > .meta { grid-column: 1/-1; grid-row: -1; }
   }
 }

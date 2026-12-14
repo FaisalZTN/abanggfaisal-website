@@ -167,8 +167,6 @@ body .osce-container { max-width: 1152px; margin-inline: auto; min-width: 0; }
 body .osce-title { font: 400 clamp(2.25rem,5vw,3rem)/1.16 "Instrument Serif",serif; }
 body .topic-tabs { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 8px; }
 body .topic-tab { min-height: 52px; white-space: normal; text-align: left; border-radius: 6px; }
-.reading-links { display: flex; gap: 1rem; margin-bottom: 16px; border-bottom: 1px solid var(--border-subtle); }
-.reading-links a:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-sage); font-size: .875rem; }
 body .score-panel { border-radius: 8px; }
 .nbl-badge:not(.passed) { color: #f3cf99; }
 :root[data-theme="light"] .nbl-badge:not(.passed) { color: #784815; }

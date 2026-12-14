@@ -71,6 +71,7 @@
         document.documentElement.dataset.theme =
             pblThemePreference || (pblSystemTheme.matches ? 'dark' : 'light');
     </script>
+    <link rel="stylesheet" href="/motion.css">
 </head>
 <body class="antialiased selection:bg-teal-100 selection:text-teal-900">
 
@@ -95,7 +96,7 @@
 
                 <div class="flex shrink-0 items-center gap-1">
                 <button id="moduleTheme" type="button" class="rounded-lg border border-stone-200 text-slate-700 hover:bg-stone-100" aria-label="Mode gelap" aria-pressed="false" title="Mode gelap">☾</button>
-                <button id="mobileMenuBtn" type="button" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:bg-stone-100 border border-stone-200" aria-label="Buka Menu">
+                <button id="mobileMenuBtn" type="button" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:bg-stone-100 border border-stone-200" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
                     <span class="text-base font-bold">☰ Menu</span>
                 </button>
                 </div>
@@ -1333,7 +1334,8 @@
             initCharts();
 
             document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-                document.getElementById('mobileMenu').classList.toggle('hidden');
+                const hidden = document.getElementById('mobileMenu').classList.toggle('hidden');
+                document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', String(!hidden));
             });
 
             document.getElementById('modeOccurrenceBtn').addEventListener('click', () => {

@@ -45,14 +45,10 @@ function osceSyncSections(container, openSections) {
 function osceReadingLinks(container) {
   const checklist = container.querySelector('.score-pill, .score-btn');
   const section = checklist?.closest('.section-card') || checklist?.closest('.section-block');
-  const link = document.querySelector('.reading-links a[href="#tilik"]');
-  link.hidden = !section;
-  if (section) {
-    section.id = 'tilik';
-    link.onclick = () => {
-      if (section.matches('details')) section.open = true;
-      section.querySelector('.section-header[aria-expanded="false"]')?.click();
-    };
+  if (section) section.id = 'tilik';
+  for (const button of container.querySelectorAll('.toggle-answer-btn, .case-toggle-btn')) {
+    button.setAttribute('aria-controls', button.dataset.target || 'case-answer-' + button.dataset.caseIdx);
+    button.setAttribute('aria-expanded', 'false');
   }
   container.querySelectorAll('.checklist-item').forEach((item, index) => {
     const label = item.querySelector('.check-text, .checklist-text');
@@ -94,3 +90,26 @@ if (!document.body.classList.contains('module-kms')) {
     }
   });
 }
+
+// The checklist is rendered dynamically and starts collapsed on small screens.
+function revealOsceAnchor() {
+  if (!['#tilik', '#skor', '#topicContent'].includes(location.hash)) return;
+  const section = document.getElementById(location.hash.slice(1));
+  if (!section) return;
+  if (section.matches('details')) section.open = true;
+  section.querySelector(':scope > .section-header[aria-expanded="false"]')?.click();
+  section.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+window.addEventListener('hashchange', revealOsceAnchor);
+document.addEventListener('DOMContentLoaded', revealOsceAnchor);
+
+// Only animate explicit changes, never the initial render or score updates.
+document.addEventListener('click', event => {
+  const header = event.target.closest('button.section-header');
+  if (header) header.closest('.section-card').classList.add('motion-ready');
+  const toggle = event.target.closest('.toggle-answer-btn, .case-toggle-btn');
+  if (toggle) {
+    const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+    toggle.setAttribute('aria-expanded', String(panel.matches('.visible, .open')));
+  }
+});
