@@ -5,7 +5,20 @@ function setTheme(dark) {
   themeColor.content = dark ? '#18261f' : '#f6f4ed';
   theme.setAttribute('aria-pressed', String(dark));
 }
-setTheme(document.documentElement.classList.contains('dark'));
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+function syncTheme() {
+  let saved;
+  try { saved = localStorage.getItem('theme'); } catch {}
+  setTheme(saved === 'dark' || (saved !== 'light' && systemTheme.matches));
+}
+syncTheme();
+systemTheme.addEventListener('change', syncTheme);
+window.addEventListener('storage', event => {
+  if (!event.key || event.key === 'theme') syncTheme();
+});
+window.addEventListener('pageshow', event => {
+  if (event.persisted) syncTheme();
+});
 theme.addEventListener('click', () => {
   const dark = !document.documentElement.classList.contains('dark');
   setTheme(dark);

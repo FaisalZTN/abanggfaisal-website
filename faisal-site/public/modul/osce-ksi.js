@@ -554,17 +554,14 @@ const IMAGES = {"makula": "data:image/webp;base64,UklGRnQPAABXRUJQVlA4IGgPAACwVQ
       checkedSteps: {}
     };
 
-    let theme = "dark";
     const progress = osceModuleProgress(STORAGE_KEY, saved => {
       state.scores = saved.scores || {};
       state.checkedSteps = saved.checkedSteps || {};
-      theme = saved.theme === "light" ? "light" : "dark";
-      applyTheme(theme);
       renderTopic(true);
     });
 
     function saveState() {
-      progress.save({ scores: state.scores, checkedSteps: state.checkedSteps, theme });
+      progress.save({ scores: state.scores, checkedSteps: state.checkedSteps, theme: document.documentElement.dataset.theme });
     }
 
     function getActiveChecklist(topicKey) {
@@ -823,17 +820,4 @@ const IMAGES = {"makula": "data:image/webp;base64,UklGRnQPAABXRUJQVlA4IGgPAACwVQ
 
     renderTopic();
 
-    const themeButton = document.getElementById("themeToggleBtn");
-
-    function applyTheme(mode) {
-      document.documentElement.dataset.theme = mode;
-      themeButton.textContent = mode === "light" ? "Mode Gelap" : "Mode Terang";
-    }
-
-    applyTheme(theme);
     matchMedia("(max-width: 600px)").addEventListener("change", () => renderTopic());
-    themeButton.addEventListener("click", () => {
-      theme = theme === "light" ? "dark" : "light";
-      applyTheme(theme);
-      saveState();
-    });
