@@ -147,9 +147,7 @@ def review_banner(item):
             'Cocokkan dosis dengan PNPK atau pedoman profesi sebelum dipakai belajar.</p>')
 
 
-def render_detail(item, blocks, months, write, e, render_article):
-    labels = dict(SYSTEMS)
-    block = blocks[item.get('block', 'ksi')]
+def render_treatment(item, months, e, render_article):
     sections = [f'<section><h2>Gambaran klinis</h2>{prose(item["diagnosis"], render_article)}</section>']
     if item.get('non_drug', '').strip():
         sections.append(f'<section><h2>Terapi non-obat</h2>{prose(item["non_drug"], render_article)}</section>')
@@ -162,6 +160,21 @@ def render_detail(item, blocks, months, write, e, render_article):
         for s in item.get('sources') or [])
     reviewed = (f'<p>Terakhir ditinjau {e(format_date(item["reviewed_on"], months))}.</p>'
                 if item.get('reviewed_on') else '')
+    return f'''{review_banner(item)}
+        <div class="osce-material-layout">
+          <div class="osce-material-body resep-body">{"".join(sections)}</div>
+          <aside class="osce-material-source resep-source"><h2>Sumber</h2>
+            <ul>{sources}</ul>
+            {reviewed}
+            <p class="resep-review">{e(REVIEW[item["review_status"]])}.</p>
+            {practice_link(item)}
+          </aside>
+        </div>'''
+
+
+def render_detail(item, blocks, treatment, write, e):
+    labels = dict(SYSTEMS)
+    block = blocks[item.get('block', 'ksi')]
     write(f'{RESEP_PATH}{item["id"]}/', f'Resep {item["title"]}',
           f'Obat, dosis dewasa, dan contoh resep untuk {item["title"]}. {item["summary"]}', f'''
     <div class="public-editorial study-osce osce-material study-resep">
@@ -171,21 +184,12 @@ def render_detail(item, blocks, months, write, e, render_article):
         <h1>{e(item["title"])}</h1>
         <p>{e(item["summary"])}</p>
         <p class="resep-disclaimer" role="note"><strong>Materi belajar.</strong> {e(DISCLAIMER)}</p>
-        {review_banner(item)}
-        <div class="osce-material-layout">
-          <div class="osce-material-body resep-body">{"".join(sections)}</div>
-          <aside class="osce-material-source resep-source"><h2>Sumber</h2>
-            <ul>{sources}</ul>
-            {reviewed}
-            <p class="resep-review">{e(REVIEW[item["review_status"]])}.</p>
-            {practice_link(item)}
-          </aside>
-        </div>
+        {treatment}
       </div></div>
     </div>''', 'study')
 
 
-def render_index(entries, write, e):
+def render_index(entries, treatments, write, e):
     groups = []
     chips = []
     for system, label in SYSTEMS:
@@ -193,13 +197,13 @@ def render_index(entries, write, e):
         if not group:
             continue
         chips.append(f'<a href="#resep-{system}">{e(label)} <small>{len(group)}</small></a>')
-        links = ''.join(
-            f'<li><a href="{RESEP_PATH}{x["id"]}/"><strong>{e(x["title"])}</strong>'
-            f'<span>{e(x["summary"])}</span>'
-            + ('' if x['review_status'] == 'berlaku' else f'<em class="resep-status">{e(REVIEW[x["review_status"]])}</em>')
-            + '</a></li>' for x in group)
+        cards = ''.join(
+            f'<li><details><summary>{e(x["title"])}</summary>'
+            f'<div class="resep-panel"><p>{e(x["summary"])}</p>{treatments[x["id"]]}'
+            f'<a class="link-action" href="{RESEP_PATH}{x["id"]}/">Buka halaman {e(x["title"])} @@arrow-right@@</a>'
+            '</div></details></li>' for x in group)
         groups.append(f'<section id="resep-{system}" aria-labelledby="resep-{system}-title">'
-                      f'<h2 id="resep-{system}-title">{e(label)}</h2><ul class="resep-list">{links}</ul></section>')
+                      f'<h2 id="resep-{system}-title">{e(label)}</h2><ul class="resep-list">{cards}</ul></section>')
     body = ('<p>Belum ada resep yang diterbitkan.</p>' if not groups else
             '<nav class="resep-chips" aria-label="Sistem organ">' + ''.join(chips) + '</nav>' + ''.join(groups))
     write(RESEP_PATH, 'Resep Penyakit',
@@ -217,6 +221,8 @@ def render_index(entries, write, e):
 
 def render_prescriptions(entries, blocks, months, write, e, render_article, preview):
     shown = visible(entries, preview)
+    treatments = {}
     for item in shown:
-        render_detail(item, blocks, months, write, e, render_article)
-    render_index(shown, write, e)
+        treatments[item['id']] = render_treatment(item, months, e, render_article)
+        render_detail(item, blocks, treatments[item['id']], write, e)
+    render_index(shown, treatments, write, e)

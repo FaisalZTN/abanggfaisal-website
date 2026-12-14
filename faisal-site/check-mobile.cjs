@@ -1549,11 +1549,14 @@ async function checkPrescriptions(browser) {
       assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), 'Resep Penyakit');
       assert.match(await page.locator('.resep-disclaimer').textContent(), /bukan pengganti pertimbangan klinis/);
       for (const [system, count] of [['mata', 4], ['tht', 5], ['kulit', 6]]) {
-        assert.equal(await page.locator('#resep-' + system + ' .resep-list a').count(), count, system);
+        assert.equal(await page.locator('#resep-' + system + ' .resep-list summary').count(), count, system);
       }
-      assert.equal(await page.getByRole('link', { name: /^Blefaritis/ }).count(), 0, 'Blefaritis tanpa sumber tidak boleh tayang');
-      assert.ok(await page.locator('.resep-status').first().isVisible(), 'status tinjauan terlihat di indeks');
-      await page.getByRole('link', { name: /^Impetigo/ }).click();
+      assert.equal(await page.locator('.resep-list summary').filter({ hasText: /^Blefaritis/ }).count(), 0, 'Blefaritis tanpa sumber tidak boleh tayang');
+      const card = page.locator('.resep-list details').filter({ has: page.locator('summary', { hasText: /^Impetigo/ }) });
+      await card.locator('summary').press('Enter');
+      assert.ok(await card.locator('.resep-review-banner').isVisible(), 'status tinjauan terlihat di indeks');
+      assert.ok(await card.locator('.resep-rx').first().isVisible());
+      await card.getByRole('link', { name: /^Buka halaman Impetigo/ }).click();
       await page.waitForURL('**/resep/impetigo/');
       const banner = await page.locator('.resep-review-banner').boundingBox();
       const firstDose = await page.locator('.resep-regimen').first().boundingBox();
