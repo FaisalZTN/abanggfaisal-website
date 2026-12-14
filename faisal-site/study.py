@@ -815,11 +815,12 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             (output / 'generated' / filename).write_bytes(serialized)
             page('jadwal-lengkap/', 'Jadwal lengkap · ' + block_name,
                  f'Daftar sesi {block_name} dalam WITA beserta status konfirmasi yang diketahui.',
-                 f'<section class="study-section" data-full-schedule><h1>Jadwal lengkap</h1>'
+                 f'<section class="study-section" data-full-schedule>'
+                 f'<a class="link-action" href="{base}#jadwal-kuliah">@@arrow-left@@ Kembali ke ringkasan jadwal</a>'
+                 '<h1>Jadwal lengkap</h1>'
                  f'<p>{e(block_name)} · WITA · {e(schedule_source)}</p>'
                  f'<div class="study-agenda-links study-schedule-nav">'
-                 '<a class="btn" data-schedule-jump hidden>Lompat ke jadwal berikutnya @@arrow-right@@</a>'
-                 f'<a class="link-action" href="{base}#jadwal-kuliah">Kembali ke ringkasan jadwal</a></div>'
+                 '<a class="btn" data-schedule-jump hidden>Lompat ke jadwal berikutnya @@arrow-right@@</a></div>'
                  + schedule_markup
                  + '</section>')
             schedule_link = (f'<a class="link-action" href="{base}jadwal-lengkap/" data-schedule-source="/generated/{filename}">'
@@ -889,8 +890,9 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         size = (output / 'dokumen' / filename).stat().st_size / 1_000_000
         file_size = f'{size:.2f}'.replace('.', ',')
         chapter_links = ''.join(
-            f'<li><a href="{pdf}#page={chapter["pdf_page"]}" target="_blank" rel="noopener">'
-            f'{e(chapter["title"])}<span class="visually-hidden"> (PDF, tab baru)</span></a></li>'
+            f'<li><a class="link-action" href="{pdf}#page={chapter["pdf_page"]}" target="_blank" rel="noopener">'
+            f'<span>{e(chapter["title"])}</span><span class="meta">hlm. {chapter["pdf_page"]}</span>'
+            '<span class="visually-hidden"> (PDF, tab baru)</span>@@external-link@@</a></li>'
             for chapter in chapters)
         chapter_list = ('<details class="study-module-chapters"><summary>Daftar bab</summary>'
                         f'<ol>{chapter_links}</ol></details>') if chapter_links else ''
@@ -1311,6 +1313,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
              + '<p class="meta">Catatan belajar Faisal</p>'
              + ('<p><a class="btn" href="/modul/pbl-corpus-alienum-kornea.html">Buka modul PBL kornea</a></p>'
                 if item['id'] == 'benda-asing-kornea' else '')
-             + '<div class="prose study-tutorial-intro">' + render_article(item) + '</div>'
-             + tutorial_topics(item)
-             + ('<h2>Kuliah terkait</h2><ul>' + related_links + '</ul>' if related else '') + '</article>')
+             + '<div class="tutorial-columns"><div class="prose study-tutorial-intro">'
+             + render_article(item) + '</div>' + tutorial_topics(item)
+             + ('<section><h2>Kuliah terkait</h2><ul>' + related_links + '</ul></section>' if related else '')
+             + '</div></article>')
