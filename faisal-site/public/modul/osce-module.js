@@ -42,7 +42,18 @@ function osceSyncSections(container, openSections) {
   });
 }
 
+// Allow for wrapping titles and KSI's nested disease disclosures.
+const osceHeadingSizes = new ResizeObserver(entries => {
+  for (const { target } of entries) {
+    target.parentElement.style.setProperty('--heading-height', target.offsetHeight + 'px');
+  }
+});
+
 function osceReadingLinks(container) {
+  osceHeadingSizes.disconnect();
+  for (const title of container.querySelectorAll('.section-header, .section-heading')) {
+    osceHeadingSizes.observe(title);
+  }
   const checklist = container.querySelector('.score-pill, .score-btn');
   const section = checklist?.closest('.section-card') || checklist?.closest('.section-block');
   if (section) section.id = 'tilik';
@@ -102,6 +113,15 @@ function revealOsceAnchor() {
 }
 window.addEventListener('hashchange', revealOsceAnchor);
 document.addEventListener('DOMContentLoaded', revealOsceAnchor);
+
+// Align a pinned trigger before the native or button-driven collapse.
+document.addEventListener('click', event => {
+  const title = event.target.closest('#topicContent :is(button.section-header[aria-expanded="true"], details[open] > summary)');
+  if (!title) return;
+  const card = title.parentElement;
+  const delta = card.getBoundingClientRect().top + card.clientTop - parseFloat(getComputedStyle(title).top);
+  if (delta < -1) window.scrollBy({ top: delta, behavior: 'instant' });
+}, true);
 
 // Only animate explicit changes, never the initial render or score updates.
 document.addEventListener('click', event => {

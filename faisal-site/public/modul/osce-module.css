@@ -133,7 +133,7 @@
   .module-ksi .osce-title { max-inline-size: none; }
   .module-ksi .section-block { margin-bottom: 0; padding: 0 12px 12px; }
   .module-ksi .section-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); }
-  .module-ksi .section-card summary {
+  .module-ksi .section-card > summary {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     column-gap: 10px;
@@ -141,7 +141,7 @@
     list-style: none;
     font: 650 14px/1.4 Inter, sans-serif;
   }
-  .module-ksi .section-card summary::before {
+  .module-ksi .section-card > summary::before {
     content: counter(section, decimal-leading-zero);
     color: var(--accent-sage);
     font-size: 12px;

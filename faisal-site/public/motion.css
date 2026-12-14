@@ -4,6 +4,37 @@
   --motion: var(--motion-duration) var(--motion-ease);
 }
 
+/* Keep the heading inside its own panel, including during collapse. */
+@media screen {
+  .resep-list details > summary,
+  #topicContent :is(.section-header, .section-heading, summary.disease-name) {
+    position: sticky;
+    top: var(--reading-top, 0px);
+    z-index: 2;
+    outline-offset: -3px;
+  }
+  .resep-list details > summary { background: var(--osce-card); }
+  .resep-panel :is(a, button) { scroll-margin-top: 4rem; }
+  #topicContent .section-card { overflow: clip; }
+  #topicContent button.section-header { background: var(--bg-card); }
+  #topicContent summary.section-header { background: var(--bg-surface); }
+  #topicContent .section-heading {
+    background: var(--bg-base);
+    margin-bottom: 0;
+    padding-bottom: 12px;
+  }
+  #topicContent summary.disease-name {
+    top: var(--heading-height);
+    z-index: 1;
+    background: var(--bg-surface);
+    list-style: none;
+    overflow-wrap: anywhere;
+  }
+  #topicContent :is(.section-body, .section-block) :is(button, summary, a, [tabindex]) {
+    scroll-margin-top: calc(var(--heading-height) + .5rem);
+  }
+}
+
 /* Keep native disclosure state and focus. The browser reverses interrupted transitions. */
 @media (prefers-reduced-motion: no-preference) {
   details > summary::after { transition: background-size var(--motion), rotate var(--motion); }

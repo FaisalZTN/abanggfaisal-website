@@ -46,6 +46,21 @@ const navResize = new ResizeObserver(positionNavCapsule);
 navResize.observe(nav);
 for (const link of nav.querySelectorAll('a')) navResize.observe(link);
 
+const prescriptions = document.querySelector('[data-study-resep]');
+if (prescriptions) {
+  const header = document.querySelector('body > header');
+  new ResizeObserver(() => {
+    prescriptions.style.setProperty('--reading-top', header.offsetHeight + 'px');
+  }).observe(header);
+  prescriptions.addEventListener('click', event => {
+    const card = event.target.closest('.resep-list details[open] > summary')?.parentElement;
+    if (!card) return;
+    // Keep the trigger in place as its sticky range shrinks to zero.
+    const delta = card.getBoundingClientRect().top + card.clientTop - header.offsetHeight;
+    if (delta < -1) window.scrollBy({ top: delta, behavior: 'instant' });
+  });
+}
+
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   nav.classList.toggle('open', open);
