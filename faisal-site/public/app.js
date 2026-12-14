@@ -5,7 +5,20 @@ function setTheme(dark) {
   themeColor.content = dark ? '#18261f' : '#f6f4ed';
   theme.setAttribute('aria-pressed', String(dark));
 }
-setTheme(document.documentElement.classList.contains('dark'));
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+function syncTheme() {
+  let saved;
+  try { saved = localStorage.getItem('theme'); } catch {}
+  setTheme(saved === 'dark' || (saved !== 'light' && systemTheme.matches));
+}
+syncTheme();
+systemTheme.addEventListener('change', syncTheme);
+window.addEventListener('storage', event => {
+  if (!event.key || event.key === 'theme') syncTheme();
+});
+window.addEventListener('pageshow', event => {
+  if (event.persisted) syncTheme();
+});
 theme.addEventListener('click', () => {
   const dark = !document.documentElement.classList.contains('dark');
   setTheme(dark);
@@ -32,6 +45,14 @@ positionNavCapsule();
 const navResize = new ResizeObserver(positionNavCapsule);
 navResize.observe(nav);
 for (const link of nav.querySelectorAll('a')) navResize.observe(link);
+
+const prescriptions = document.querySelector('[data-study-resep]');
+if (prescriptions) {
+  const header = document.querySelector('body > header');
+  new ResizeObserver(() => {
+    prescriptions.style.setProperty('--reading-top', header.offsetHeight + 'px');
+  }).observe(header);
+}
 
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
@@ -124,6 +145,15 @@ function initializeStudyAgenda(agenda, schedule, signal) {
   const clockTime = clock.querySelector('time');
   const grid = agenda.querySelector('[data-agenda-days]');
   const panels = [...grid.children];
+  const dayFilter = agenda.querySelector('[data-day-filter]');
+  if (dayFilter) {
+    dayFilter.hidden = false;
+    dayFilter.onchange = () => {
+      panels.forEach((panel, index) => {
+        panel.hidden = dayFilter.value !== '' && Number(dayFilter.value) !== index;
+      });
+    };
+  }
   const pastClasses = agenda.querySelector('#arsip-kelas');
   const remaining = agenda.querySelector('[data-remaining-details]');
   const nextClass = document.querySelector('[data-study-next]');
@@ -172,6 +202,7 @@ function initializeStudyAgenda(agenda, schedule, signal) {
       date.dateTime = day;
       date.textContent = dateLabel.format(new Date(day));
       details.querySelector('[data-next-hours]').textContent = start ? hours + ' WITA' : hours;
+      details.classList.toggle('is-online', /zoom|online|daring|meet/i.test(room));
       details.querySelector('[data-next-room]').textContent = room || 'Lokasi belum tercantum';
       details.querySelector('[data-next-people]').textContent = teachers || 'Dosen belum tercantum';
       const url = new URL(session.getAttribute('href'), location.href);
@@ -253,7 +284,7 @@ function initializeStudyAgenda(agenda, schedule, signal) {
       const date = document.createElement('time');
       date.dateTime = day;
       date.textContent = dateLabel.format(new Date(day));
-      heading.append(date);
+      heading.append(panels[0].querySelector('.study-agenda-day-head svg').cloneNode(true), date);
       const list = document.createElement('ul');
       list.className = 'study-agenda-list';
       list.append(...upcoming.map(slot => cloneSlot(slot, 'h5')));
@@ -286,7 +317,7 @@ function initializeStudyAgenda(agenda, schedule, signal) {
       const date = document.createElement('time');
       date.dateTime = day;
       date.textContent = dateLabel.format(new Date(day));
-      heading.append(date);
+      heading.append(panels[0].querySelector('.study-agenda-day-head svg').cloneNode(true), date);
       const list = document.createElement('ul');
       list.className = 'study-agenda-list';
       list.append(...finished.map(slot => cloneSlot(slot)));
@@ -490,7 +521,13 @@ async function initializeSkdiTracker(signal) {
         if (select.value === 'new') delete progress[row.id]; else progress[row.id] = select.value;
         try {localStorage.setItem(storageKey,JSON.stringify(progress));} catch {storageWarning();}
         updateSummary();
-        if (status.value) render();
+        if (status.value) {
+          // The edited row leaves the filtered results. Keep keyboard navigation in context.
+          const index = Array.from(list.children).indexOf(article);
+          render();
+          const remaining = list.querySelectorAll('select');
+          (remaining[index] || remaining[remaining.length - 1] || status).focus();
+        }
       });
       article.append(info,badge,select); fragment.append(article);
     }
@@ -686,6 +723,52 @@ function initializePage(signal) {
   };
   openCollapsible();
   window.addEventListener('hashchange', openCollapsible, { signal });
+  const materials = document.querySelector('.study-material-disclosures');
+  const wideMaterials = matchMedia('(min-width: 701px)');
+  const exam = materials?.querySelector('#prioritas-ujian');
+  const lectures = materials?.querySelector('#kuliah');
+  function arrangeMaterials() {
+    if (!exam || !lectures) return;
+    const catalogueFirst = lectures.querySelector(':scope > details').open ||
+      (lectures.classList.contains('collapsing') && !exam.querySelector(':scope > details').open);
+    const first = wideMaterials.matches && catalogueFirst ? lectures : exam;
+    if (materials.firstElementChild === first) return;
+    // Move the sibling of the focused disclosure, preserving keyboard focus and nested state.
+    if (first.contains(document.activeElement)) materials.append(materials.firstElementChild);
+    else materials.prepend(first);
+  }
+  if (exam && lectures) {
+    for (const section of [exam, lectures]) {
+      const panel = section.querySelector(':scope > details');
+      const summary = panel.querySelector('summary');
+      // Keep the full width until the closing text has folded away.
+      summary.addEventListener('click', () => {
+        if (panel.open && wideMaterials.matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          section.classList.add('collapsing');
+          requestAnimationFrame(async () => {
+            const fold = panel.getAnimations().find(animation => animation.transitionProperty === 'padding-bottom');
+            if (fold) await fold.finished.catch(() => {}); // Interrupted by reopening.
+            section.classList.remove('collapsing');
+            arrangeMaterials();
+          });
+        }
+      }, { signal });
+      panel.addEventListener('toggle', () => {
+        if (panel.open) {
+          section.classList.remove('collapsing');
+          const other = section === exam ? lectures : exam;
+          other.querySelector(':scope > details').open = false;
+        }
+        arrangeMaterials();
+        if (summary === document.activeElement) {
+          const box = summary.getBoundingClientRect();
+          if (box.top < 125 || box.bottom > innerHeight) summary.scrollIntoView({ block: 'center' });
+        }
+      }, { signal });
+    }
+    wideMaterials.addEventListener('change', arrangeMaterials, { signal });
+    arrangeMaterials();
+  }
   const indexNav = document.querySelector('.study-index');
   if (indexNav && 'IntersectionObserver' in window) {
     const links = [...indexNav.children];
@@ -962,7 +1045,15 @@ function initializePage(signal) {
       }
       const target = cards.find(card => card.id && '#' + card.id === location.hash);
       if (catalogue && (target || location.hash === '#kuliah')) catalogue.open = true;
-      if (!target) return;
+      arrangeMaterials();
+      if (!target) {
+        const section = location.hash === '#kuliah' ? lectures : location.hash === '#prioritas-ujian' ? exam : null;
+        if (section) {
+          section.querySelector('summary').focus({ preventScroll: true });
+          section.scrollIntoView({ block: 'start' });
+        }
+        return;
+      }
       if (!hasMaterial || target.hidden) {
         search.value = '';
         category.value = '';
@@ -992,6 +1083,7 @@ function initializePage(signal) {
       if (!sort.value) sort.value = 'module';
       hasMaterial.checked = params.get('materi') === '1';
       if (search.value || category.value || hasMaterial.checked || sort.value !== 'module') catalogue.open = true;
+      arrangeMaterials();
       hasMaterial.addEventListener('change', reset, { signal });
       clear.addEventListener('click', () => {
         search.value = category.value = '';
@@ -1021,6 +1113,10 @@ function initializePage(signal) {
         }
         if (linkedCard) {
           event.preventDefault();
+          // A manually opened exam panel has no fragment for Back to restore.
+          if (exam?.contains(anchor) && location.hash !== '#prioritas-ujian') {
+            history.replaceState(history.state, '', '#prioritas-ujian');
+          }
           if (anchor.hash !== location.hash) history.pushState(history.state, '', anchor.hash);
           revealLinkedCard();
         } else if (anchor.hash === location.hash) {

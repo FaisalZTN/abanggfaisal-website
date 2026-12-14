@@ -7,8 +7,11 @@
   <meta name="description" content="Ringkasan dan checklist latihan OSCE Keluhan Neuropsikiatri." />
   <link rel="canonical" href="https://abanggfaisal.my.id/modul/osce-knp.html" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; font-src 'self'; base-uri 'none'; form-action 'none'" />
+  <script src="/modul/module-theme.js"></script>
   <link rel="stylesheet" href="/modul/osce-knp.css" />
   <link rel="stylesheet" href="/modul/osce-module.css" />
+  <link rel="stylesheet" href="/motion.css" />
+  <script src="/reading-motion.js" defer></script>
   <script src="/modul/osce-module.js" defer></script>
   <script src="/modul/osce-knp.js" defer></script>
 </head>
@@ -16,6 +19,7 @@
   <div class="osce-container">
     <header class="osce-header">
       <a class="osce-back" href="/ruang-belajar/belajar-osce/?semester=5"><span aria-hidden="true">←</span> Belajar OSCE</a>
+      <button type="button" id="themeToggleBtn" class="theme-toggle-btn">Ganti tema</button>
       <div class="eyebrow">
         <span class="eyebrow-dot"></span>
         <span>Semester 5 · Modul Skill Lab 4</span>
@@ -31,7 +35,7 @@
       <button class="topic-tab" aria-pressed="false" data-topic="mse">3. Pemeriksaan Status Mental</button>
     </nav>
 
-    <section class="score-panel" aria-label="Skor Latihan Checklist">
+    <section id="skor" class="score-panel" aria-label="Skor Latihan Checklist">
       <div class="score-info">
         <div class="score-top">
           <span class="score-label">Skor simulasi topik</span>
