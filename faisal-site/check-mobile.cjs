@@ -210,6 +210,21 @@ async function checkExamPriorities(page, width) {
   await skin.getByRole('link', { name: 'Dermatitis eksematosa', exact: true }).press('Enter');
   await page.waitForFunction(() => document.activeElement.matches('#dermatitis-eksematosa h3'));
   assert.ok(await page.locator('#study-catalogue').evaluate(element => element.open));
+  assert.equal(await panel.evaluate(element => element.open), false);
+  const materials = page.locator('.study-material-disclosures');
+  assert.equal(await materials.evaluate(grid => grid.firstElementChild.id),
+    width > 700 ? 'kuliah' : 'prioritas-ujian');
+  const cards = materials.locator('#study-catalogue .study-row');
+  assert.equal(await cards.count(), 50);
+  assert.ok(await cards.evaluateAll(rows => rows.every(row => {
+    const style = getComputedStyle(row);
+    return parseFloat(style.paddingInlineStart) >= 16 && parseFloat(style.paddingInlineEnd) >= 16 &&
+      row.scrollWidth <= row.clientWidth + 1;
+  })), 'Catalogue cards need a readable inset without horizontal overflow');
+  await page.goBack();
+  await page.waitForFunction(() => document.querySelector('.study-exam-panel').open);
+  await page.goForward();
+  await page.waitForFunction(() => document.activeElement.matches('#dermatitis-eksematosa h3'));
 }
 
 async function checkCurrentBlockArchive(page, width) {
