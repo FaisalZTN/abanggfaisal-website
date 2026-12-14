@@ -3292,3 +3292,32 @@ body > .site-footer { padding-inline: max(var(--gutter), (100% - 1152px) / 2); }
   .resep-duration b { position: absolute; clip-path: inset(50%); }
   .resep-drugs { margin-top: 0; gap: 0; }
 }
+
+.study-material-disclosures > section:has(> details[open]) { grid-column: 1/-1; }
+.exam-distribution { display: grid; gap: 1rem; padding-block: 1rem; }
+.exam-overview, .exam-distribution .study-topic-body { background: var(--paper); padding: 16px; border-radius: 8px; }
+.exam-overview p { margin: 0; }
+.exam-overview strong { display: block; font: 400 1.75rem/1.2 var(--journal-heading); }
+.exam-departments > h3 { font: 600 1.25rem/1.4 var(--font-ui); margin: 0 0 .75rem; }
+.exam-departments .study-topic { background: transparent; box-shadow: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; margin: 0; }
+.exam-departments .study-topic > summary { min-height: 56px; align-items: center; font: 500 .94rem/1.4 var(--font-ui); padding-inline: .5rem 1.75rem; }
+.exam-departments .study-exam-weight { text-align: right; background: transparent; padding: 0; }
+.exam-departments .study-topic-body h4 { margin: 0; font: 600 1.125rem/1.4 var(--font-ui); }
+.exam-departments .study-topic-body ul { padding: 0; list-style: none; }
+.exam-departments .study-topic-body li { border-top: 1px solid var(--line); padding-block: .5rem; }
+.study-exam-practice a:first-child { padding: 8px 12px; border-radius: 4px; background: var(--accent); color: var(--paper); }
+@media (min-width: 960px) {
+  .exam-distribution { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); align-items: start; gap: 16px 32px; }
+  .exam-overview { grid-area: 1/2; }
+  .exam-departments { grid-area: 1/1/3/2; }
+  .exam-distribution > .meta { grid-column: 2; }
+  @supports selector(details::details-content) {
+    .exam-distribution { grid-template-rows: auto repeat(var(--departments), auto); row-gap: 0; }
+    .exam-overview { grid-row: 1 / span 3; }
+    .exam-departments .study-topic > summary { position: relative; padding-right: 2rem; }
+    .exam-departments, .exam-departments details, .exam-departments details[open]::details-content { display: contents; }
+    .exam-departments > h3, .exam-departments summary { grid-column: 1; border-bottom: 1px solid var(--line); }
+    .exam-departments details[open] .study-topic-body { grid-column: 2; grid-row: 4/-1; margin-top: 12px; }
+    .exam-distribution > .meta { grid-column: 1/-1; grid-row: -1; }
+  }
+}

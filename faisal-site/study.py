@@ -646,11 +646,11 @@ def render_exam_priorities(blueprint, lectures, teachers, base, e, *, compact=Fa
             for label, pack in packs) + '</p>' if packs
             else '<p class="study-exam-practice meta">Paket belum tersedia</p>')
         rows.append(
-            '<details class="study-topic">'
+            '<details class="study-topic" name="exam-department">'
             f'<summary><span>{e(item["name"])}</span>'
             f'<span class="study-exam-weight">{count} soal · {percent}'
             f'<progress aria-label="Bobot soal" value="{count}" max="{total}"></progress></span></summary>'
-            f'<div class="study-topic-body"><p><strong>Fokus latihan</strong> {e(item["focus"])}</p>'
+            f'<div class="study-topic-body"><h4>{e(item["name"])}</h4><p><strong>Fokus latihan</strong> {e(item["focus"])}</p>'
             + (f'<ul>{links}</ul>' if links else '') + practice + '</div></details>'
         )
     share = f'{combined / total:.0%}'
@@ -662,11 +662,13 @@ def render_exam_priorities(blueprint, lectures, teachers, base, e, *, compact=Fa
     return ('<section class="study-section study-agenda study-exam" id="prioritas-ujian" '
             f'aria-labelledby="study-exam-heading">{heading}'
             f'<details class="study-exam-panel"><summary>{summary}</summary>'
+            f'<div class="exam-distribution" style="--departments: {len(rows)}"><div class="exam-overview">'
             f'<p><strong>{combined} dari {total} soal ({share})</strong> dialokasikan untuk {e(names)}.'
             ' Buka departemen untuk melihat fokus latihan dan topik kuliah.</p>'
-            + ''.join(rows)
+            '</div><div class="exam-departments"><h3>Alokasi per departemen</h3>'
+            + ''.join(rows) + '</div>'
             + f'<p class="meta">Alokasi soal per departemen mengikuti {e(blueprint["source"])}. '
-            'Pembagian per materi belum diketahui; fokus sesuai bobot departemen.</p></details></section>')
+            'Pembagian per materi belum diketahui; fokus sesuai bobot departemen.</p></div></details></section>')
 
 
 def render_block(block, selector, guidelines, lectures, tutorials, teachers, roster,
