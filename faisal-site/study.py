@@ -1112,8 +1112,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         <a class="btn" data-next-material hidden>Buka materi</a>
         <a class="text-link study-next-agenda" href="#jadwal-kuliah">{'Lihat agenda' if editorial else 'Jadwal lengkap'}</a>
         <a class="text-link study-next-agenda" href="#sisa-kelas">Sisa Kelas</a>
-        {f'<a class="text-link study-next-agenda" href="{base}{schedule_path}">Jadwal lengkap</a>' if editorial and scheduled else ''}
-        {f'<a class="text-link study-next-agenda" href="{base}kalender/{block_id}.ics" download>Kalender (.ics)</a>' if calendar_ids else ''}
+        {f'<a class="text-link study-next-agenda" href="{base}kalender/{block_id}.ics" download>Kalender (.ics)</a>' if calendar_ids and not editorial else ''}
       </div>
         </div>
       </div>
@@ -1122,7 +1121,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
                      + ('' if editorial else '<a href="/ruang-belajar/skdi/">Database SKDI</a>'))
     shortcuts = ('<nav class="study-shortcuts" aria-label="Pintasan Ruang Belajar">'
                  + (f'<div class="study-shortcuts-primary">{primary_links}</div>' if primary_links else '')
-                 + '<details class="study-shortcuts-more"><summary>Lainnya</summary><div>'
+                 + '<details class="study-shortcuts-more"><summary>Pintasan</summary><div>'
                  + ''.join(link(path, label) for path, label in secondary_shortcuts)
                  + '</div></details></nav>')
     visible_teachers = [x for x in roster.values() if block_id != DEFAULT_BLOCK or counts[x['id']]]
@@ -1221,7 +1220,10 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             f'<a href="#{key}">{label}</a>' for key, label in sections
             if (key != 'prioritas-ujian' or blueprint) and (key != 'skill-lab' or skill_lab)
         ) + '</nav>'
-        agenda = schedule_dashboard(unified_search + shortcuts)
+        day_filter = ('<select aria-label="Filter jadwal" data-day-filter hidden>'
+                      '<option value="">Filter jadwal</option><option value="0">Hari ini</option>'
+                      '<option value="1">Besok</option></select>')
+        agenda = schedule_dashboard('<div class="agenda-tools">' + unified_search + day_filter + shortcuts + '</div>')
         practice_path = 'latihan-soal/'
         features = (
             (schedule_path, 'calendar-day', 'Jadwal Kuliah', 'Cek waktu, lokasi, dan pengajar dalam WITA.'),
@@ -1243,10 +1245,10 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
                    f'<div class="editorial-title-pair"><h1>Ruang Belajar</h1>'
                    f'<div class="study-editorial-context"><p>Blok aktif</p><strong>{e(block_name)}</strong>'
                    f'<div class="study-block-meta"><div>{block_meta}</div>{selector}</div></div>'
-                   '</div><section class="study-features" aria-labelledby="study-features-title">'
+                   f'</div>{upcoming}<section class="study-features" aria-labelledby="study-features-title">'
                    '<h2 id="study-features-title">Fitur Ruang Belajar</h2>'
                    f'<ul class="study-feature-list">{feature_rows}</ul></section>'
-                   f'{upcoming}</div></section><div class="study-index-scope">{nav}'
+                   f'</div></section><div class="study-index-scope">{nav}'
                    '<div class="editorial-inner study-editorial-schedule">'
                    + agenda + '</div>')
     else:
@@ -1273,8 +1275,8 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
     page('', 'Ruang Belajar' if editorial else block_name + ' · Ruang Belajar', intro,
          ('<div class="public-editorial public-study">' if editorial else '') + heading
          + (exam_section() if course else '') + material
-         + ('' if editorial else guidelines + resources) + feedback + STUDY_QUOTE
-         + ('</div>' + STUDY_SUPPORT + '</div>' if editorial else ''))
+         + (('<div class="study-contact">' + feedback + STUDY_SUPPORT + '</div>' + STUDY_QUOTE + '</div></div>')
+            if editorial else guidelines + resources + feedback + STUDY_QUOTE))
 
     directory = []
     for person in sorted(roster.values(), key=lambda x: x['title'].casefold()):

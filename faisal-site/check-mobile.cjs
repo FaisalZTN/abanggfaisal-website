@@ -314,12 +314,12 @@ async function checkDashboardOverview(page, width) {
     assert.equal(await features.getByRole('link', { name, exact: true }).getAttribute('href'), destination);
   }
   assert.equal(await page.locator(`a[href="${practiceUrl}"]`).count(), 1);
-  assert.ok(await features.evaluate(element => element.nextElementSibling?.matches('[data-study-next]')));
+  assert.ok(await features.evaluate(element => element.previousElementSibling?.matches('[data-study-next]')));
   assert.equal(await shortcuts.locator(`a[href="${practiceUrl}"]`).count(), 0);
-  await shortcuts.getByText('Lainnya', { exact: true }).press('Enter');
+  await shortcuts.getByText('Pintasan', { exact: true }).press('Enter');
   assert.ok(await shortcuts.getByRole('link', { name: 'Direktori dosen' }).isVisible());
   assert.ok(await shortcuts.getByRole('link', { name: 'Arsip Kelas' }).isVisible());
-  await shortcuts.getByText('Lainnya', { exact: true }).press('Enter');
+  await shortcuts.getByText('Pintasan', { exact: true }).press('Enter');
 
   const search = page.getByRole('searchbox', { name: 'Cari di Ruang Belajar' });
   const results = page.locator('#study-search-results');

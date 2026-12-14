@@ -124,6 +124,15 @@ function initializeStudyAgenda(agenda, schedule, signal) {
   const clockTime = clock.querySelector('time');
   const grid = agenda.querySelector('[data-agenda-days]');
   const panels = [...grid.children];
+  const dayFilter = agenda.querySelector('[data-day-filter]');
+  if (dayFilter) {
+    dayFilter.hidden = false;
+    dayFilter.onchange = () => {
+      panels.forEach((panel, index) => {
+        panel.hidden = dayFilter.value !== '' && Number(dayFilter.value) !== index;
+      });
+    };
+  }
   const pastClasses = agenda.querySelector('#arsip-kelas');
   const remaining = agenda.querySelector('[data-remaining-details]');
   const nextClass = document.querySelector('[data-study-next]');
