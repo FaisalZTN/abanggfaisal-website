@@ -98,10 +98,15 @@ def search_entries(entries, preview):
 
 
 def render_drug(drug, e):
-    meta = ' · '.join(e(value) for value in (drug.get('rule'), drug.get('duration'), drug.get('form')) if value)
-    parts = [f'<strong>{e(drug["name"])}</strong>', f'<span class="resep-dose">{e(drug["dose"])}</span>']
-    if meta:
-        parts.append(f'<span class="resep-meta">{meta}</span>')
+    def field(key):
+        return f'<span>{e(drug[key])}</span>' if drug.get(key) else ''
+
+    parts = [
+        f'<div><strong>{e(drug["name"])}</strong>{field("form")}</div>',
+        f'<div class="resep-dose">{field("dose")}{field("rule")}</div>',
+    ]
+    if drug.get('duration'):
+        parts.append(f'<div class="resep-duration"><b>Durasi </b>{field("duration")}</div>')
     if drug.get('fornas'):
         parts.append(f'<span class="resep-fornas">Fornas 2023: {e(drug["fornas"])}</span>')
     if drug.get('note'):
@@ -113,6 +118,8 @@ def render_regimen(regimen, e):
     html = [f'<article class="resep-regimen"><h3>{e(regimen["title"])}</h3>']
     if regimen.get('note'):
         html.append(f'<p class="resep-note">{e(regimen["note"])}</p>')
+    html.append('<div class="resep-columns" aria-hidden="true"><span>Obat dan sediaan</span>'
+                '<span>Dosis dan aturan pakai</span><span>Durasi</span></div>')
     html.append('<ul class="resep-drugs">' + ''.join(render_drug(d, e) for d in regimen['drugs']) + '</ul>')
     if regimen.get('prescriptions'):
         lines = ''.join(f'<li><span>{e(x["r"])}</span><span>{e(x["s"])}</span></li>'
