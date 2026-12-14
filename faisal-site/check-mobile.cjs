@@ -1222,6 +1222,15 @@ async function checkStudyDesign(browser, width) {
     const previewResponse = await page.request.get(new URL(await pdf.getAttribute('href'), base).href);
     assert.ok(previewResponse.ok());
     assert.match(previewResponse.headers()['content-type'], /application\/pdf/);
+    const chapterLinks = chapters.locator('ol a');
+    const chapterCount = await chapterLinks.count();
+    assert.ok(chapterCount > 0);
+    for (const chapter of await chapterLinks.all()) {
+      const pageNumber = await chapter.locator('.meta').textContent();
+      assert.match(pageNumber, /^hlm\. [1-9]\d*$/);
+      assert.equal(await chapter.getAttribute('href'), await pdf.getAttribute('href') + '#page=' + pageNumber.slice(5));
+      assert.ok(await chapter.evaluate(link => link.clientWidth >= link.scrollWidth && link.offsetHeight >= 44));
+    }
     const [file] = await Promise.all([page.waitForEvent('download'), download.click()]);
     assert.match(file.suggestedFilename(), /\.pdf$/);
     assert.equal(await page.locator('#sumber-belajar .study-resource-grid a[href^="https://phasemed.id/"]').count(), 2);
@@ -1290,6 +1299,7 @@ async function checkStudyDesign(browser, width) {
         await page.locator('.visual-grid').waitFor();
         await page.getByRole('link', { name: 'Buka atlas efloresensi' }).press('Enter');
         await page.getByRole('heading', { name: 'Atlas efloresensi', exact: true }).waitFor();
+        await page.waitForLoadState('load');
         await checkWidth(page, 'Atlas efloresensi', width);
         assert.deepEqual(await page.locator('.ksi-atlas-grid').evaluateAll(grids => grids.map(grid => grid.children.length)), [10, 2, 8]);
         assert.equal(await page.locator('#atlas-primer h3').last().textContent(), 'Purpura');
@@ -1631,7 +1641,8 @@ async function checkAuditWave2(browser) {
     await page.getByRole('button', { name: 'Laporkan soal ini' }).click();
     await page.locator('#metpen-report-reason').selectOption('Kunci salah');
     const [popup] = await Promise.all([context.waitForEvent('page'), page.getByRole('button', { name: 'Buka formulir di tab baru' }).click()]);
-    await popup.waitForLoadState('domcontentloaded');
+    await popup.waitForURL('**/ruang-belajar/#beri-masukan');
+    await popup.locator('#study-feedback-message').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#metpen-quiz').isVisible(), true, 'sesi tetap di tab asal');
     assert.match(await popup.locator('#study-feedback-message').inputValue(), /Alasan: Kunci salah/);
     assert.equal(await popup.locator('#study-feedback-name').evaluate(input => input.required), false);
@@ -1671,11 +1682,100 @@ async function checkAuditWave2(browser) {
   console.log('PASS gelombang 2 audit: laporan soal di tab baru, sesi tersimpan di atas, teks besar, gambar soal');
 }
 
+async function checkStudyReflow(browser) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  const study = base + '/ruang-belajar/';
+  let release;
+  try {
+    // The shortcuts and agenda links must stay put as the search and schedule become available.
+    const pending = new Promise(resolve => { release = resolve; });
+    await page.route(/study-agenda-[a-f0-9]+[.]json$/, async route => {
+      await pending;
+      await route.continue();
+    }, { times: 1 });
+    await page.goto(study, { waitUntil: 'domcontentloaded' });
+    await page.locator('[data-study-next][aria-busy]').waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    const positions = () => page.locator('.study-next-actions, .study-shortcuts-more')
+      .evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().right));
+    const before = await positions();
+    release();
+    await page.locator('[data-day-filter]').waitFor();
+    const after = await positions();
+    assert.equal(before.length, 2);
+    assert.ok(before.every((x, i) => Math.abs(x - after[i]) < 2), 'agenda controls jumped horizontally');
+
+    for (const [path, ready] of [['', '[data-day-filter]'], ['skdi/', '.skdi-row'], ['belajar-osce/', '.osce-semester-buttons']]) {
+      if (path) await page.goto(study + path);
+      await page.locator(ready).first().waitFor();
+      await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of [400, 720]) {
+        await page.setViewportSize({ width, height: 758 });
+        await checkWidth(page, path + ' at 200% text', width);
+      }
+    }
+    console.log('PASS study: stable agenda controls and 200% text at 400 and 720 px');
+  } finally {
+    release();
+    await page.close();
+  }
+}
+
+async function checkSimulationExpiry(browser) {
+  const page = await browser.newPage({ viewport: { width: 400, height: 758 }, reducedMotion: 'reduce' });
+  try {
+    // Freeze only Date. Keep the real interval active across reload and the confirmation dialog.
+    const start = Date.UTC(2026, 11, 7);
+    await page.clock.setFixedTime(new Date(start));
+    await page.goto(base + '/ruang-belajar/latihan-soal/?blok=ksi&paket=ksi-ub-2023&mode=exam');
+    await page.locator('#metpen-start[aria-disabled=false]').waitFor();
+    await page.locator('#metpen-limit').selectOption('10');
+    await page.locator('#metpen-start').click();
+    const confirm = page.locator('#metpen-confirm-accept');
+    if (await confirm.isVisible()) await confirm.click();
+    const timer = page.locator('#metpen-timer');
+    await timer.waitFor();
+    assert.equal(await timer.textContent(), '10:00');
+    const question = page.locator('#metpen-question');
+    const first = await question.textContent();
+    await page.locator('.metpen-option').first().click();
+    await page.locator('#metpen-flag').click();
+    await page.locator('#metpen-next').click();
+    await page.clock.setFixedTime(new Date(start + 65000));
+    await page.reload();
+    await page.locator('#metpen-resume').click();
+    assert.equal(await timer.textContent(), '08:55');
+    assert.match(await page.locator('#metpen-position').textContent(), /^Soal 2 /);
+    await page.locator('#metpen-prev').click();
+    assert.equal(await question.textContent(), first);
+    assert.equal(await page.locator('#metpen-flag').getAttribute('aria-pressed'), 'true');
+    assert.ok(await page.locator('#metpen-options input').first().isChecked());
+    assert.equal(await page.locator('#metpen-options [data-answer], #metpen-numbers [data-grade]').count(), 0);
+    assert.equal(await page.locator('#metpen-explanation').textContent(), '');
+    await page.locator('#metpen-finish').click();
+    await page.locator('#metpen-confirm-cancel').click();
+    await page.locator('#metpen-finish').click();
+    await confirm.waitFor();
+    await page.clock.setFixedTime(new Date(start + 600000));
+    await page.locator('#metpen-timeout button').click();
+    await page.locator('#metpen-score').waitFor();
+    await page.locator('[data-review-filter="all"]').click();
+    assert.equal(await page.locator('#metpen-review summary').count(), 10);
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('study-quiz-history')).length), 1);
+    console.log('PASS CBT: timer, resume, flags, hidden grading, cancellation and automatic submission');
+  } finally {
+    await page.close();
+  }
+}
+
 async function main() {
   const chromiumPath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
   const browser = await chromium.launch(chromiumPath ? { executablePath: chromiumPath } : { channel: 'chrome' });
   try {
     for (const width of [360, 1440]) await checkStudyDesign(browser, width);
+    await checkStudyReflow(browser);
+    await checkSimulationExpiry(browser);
     await checkPageTransition(browser);
     await checkDesktopNavCapsule(browser);
     await checkResponsivePages(browser);

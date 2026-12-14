@@ -54,6 +54,14 @@ function osceReadingLinks(container) {
       section.querySelector('.section-header[aria-expanded="false"]')?.click();
     };
   }
+  container.querySelectorAll('.checklist-item').forEach((item, index) => {
+    const label = item.querySelector('.check-text, .checklist-text');
+    const group = item.querySelector('.score-btn-group, .score-btns');
+    if (!label || !group) return;
+    label.id ||= 'checklist-step-' + (index + 1);
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-labelledby', label.id);
+  });
   container.querySelectorAll('.score-pill, .score-btn').forEach(button => {
     button.setAttribute('aria-pressed', button.classList.contains('active-' + button.textContent));
   });

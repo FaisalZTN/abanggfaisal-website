@@ -90,7 +90,6 @@
       .score-value { font-size: 1.5rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
       .score-total { font-size: .7rem; font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
       .nbl-badge, .nbl-badge.passed { border: 0; padding: 0; background: transparent; }
-      :root:not([data-theme="light"]) .nbl-badge:not(.passed) { color: #f3cf99; }
       .progress-track { height: 6px; background: var(--border-subtle); }
       .score-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .btn-ghost {
@@ -171,7 +170,10 @@ body .topic-tab { min-height: 52px; white-space: normal; text-align: left; borde
 .reading-links { display: flex; gap: 1rem; margin-bottom: 16px; border-bottom: 1px solid var(--border-subtle); }
 .reading-links a:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-sage); font-size: .875rem; }
 body .score-panel { border-radius: 8px; }
-body :is(.score-btn,.score-pill) { min-width: 44px; min-height: 44px; border-radius: 6px; }
+.nbl-badge:not(.passed) { color: #f3cf99; }
+:root[data-theme="light"] .nbl-badge:not(.passed) { color: #784815; }
+body :is(.score-btn,.score-pill) { min-width: 44px; min-height: 44px; border-radius: 6px; border-color: var(--text-secondary); }
+.module-ksi .score-btn:is(.active-0,.active-1) { color: var(--text-primary); }
 body [aria-pressed=true]:is(.score-btn,.score-pill) { outline: 2px solid currentColor; outline-offset: -4px; }
 body :focus-visible { outline: 3px solid var(--accent-sage); outline-offset: 2px; }
 #topicContent :is(.section-title,.section-heading) { font: 400 clamp(1.7rem,3vw,2.25rem)/1.25 "Instrument Serif",serif; }
