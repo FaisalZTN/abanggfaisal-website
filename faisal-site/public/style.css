@@ -1598,10 +1598,11 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
 .shop-previous-price { color: var(--muted); font-weight: 400; margin-inline-end: .3rem; }
 
 /* SKDI catalogue: shared study theme, small-screen first. */
-.skdi-tracker{max-width:1088px;margin-inline:auto;padding-block:1rem 2rem}
+main.container:has(.skdi-tracker) { width: var(--content-width); max-width: none; }
+.skdi-tracker{max-width:1152px;margin-inline:auto;padding-block:1rem 2rem}
 .skdi-heading{display:flex;flex-wrap:wrap;gap:.6rem 1rem;justify-content:space-between;align-items:end}
 .skdi-heading .study-heading{padding:0}
-.skdi-heading .study-heading h1{margin:.15em 0;font:400 clamp(2.65rem,6vw,4.75rem)/1 var(--journal-heading)}
+.skdi-heading .study-heading h1 { margin: .15em 0; font: var(--page-type); }
 .skdi-heading .study-heading p{margin:0;font-size:.92rem}
 .skdi-edition{display:grid;gap:.25rem;font-size:.82rem;font-weight:600;min-width:9rem}
 .skdi-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;padding:.7rem 1rem;border:1px solid var(--line);border-radius:.55rem;background:color-mix(in srgb,var(--wash) 45%,var(--paper));margin:.9rem 0}
@@ -1613,14 +1614,15 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
 .skdi-guide-link{font-size:.85rem}
 .skdi-levels{display:flex;flex-wrap:wrap;gap:.35rem;grid-column:1/-1}
 .skdi-levels button,.skdi-filter-toggle{min-height:44px;padding:.3rem .6rem;border-radius:.4rem;font-size:.85rem;font-weight:650;background:var(--paper)}
-.skdi-levels button{min-width:36px}
+.skdi-levels button { min-width: 44px; }
+.skdi-levels button[aria-pressed="true"]::before { content: "✓ " / ""; }
 .skdi-levels button[aria-pressed="true"]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
 .skdi-levels button:not([data-level])[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .skdi-filters input,.skdi-tracker select{width:100%;min-width:0;min-height:44px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:.55rem;padding:.45rem .65rem;font-size:.88rem}
 .skdi-results-header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.25rem .75rem;padding-block-end:.35rem}
 .skdi-results-heading{font-size:1.15rem;font-weight:650;margin:0;letter-spacing:0}
 .skdi-results-header .meta{margin:0;font-size:.75rem;letter-spacing:0}
-.skdi-list{display:grid}.skdi-row{display:grid;grid-template-columns:minmax(0,1fr) 3rem minmax(9rem,12rem);align-items:center;gap:.75rem;border-block-end:1px solid var(--line);padding:.55rem .65rem .55rem 0}
+.skdi-list{display:grid}.skdi-row{display:grid;grid-template-columns:minmax(0,1fr) 3rem minmax(10rem, 268px);align-items:center;gap:.75rem;border-block-end:1px solid var(--line);padding:.55rem .65rem .55rem 0}
 .skdi-row:first-child{border-block-start:1px solid var(--line)}
 .skdi-row-info{min-width:0}.skdi-row-info strong{display:block;font-size:.96rem;line-height:1.5;overflow-wrap:anywhere}.skdi-row-info small{display:block;color:var(--muted);font-size:.75rem;line-height:1.5;margin-top:.25rem;overflow-wrap:anywhere}
 .skdi-level{justify-self:center;display:inline-grid;place-items:center;min-width:1.8rem;padding:.18rem .35rem;border-radius:.4rem;font-size:.83rem;font-weight:700}
@@ -1643,9 +1645,9 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
   .skdi-filter-toggle{display:block;grid-column:1;grid-row:2}
   .skdi-filter-toggle[aria-expanded="false"] + .skdi-extra-filters{display:none}
   .skdi-guide-link{grid-column:2;grid-row:2;justify-self:end;text-align:right}
-  .skdi-row{grid-template-columns:minmax(0,1fr) auto;gap:.4rem;align-items:start;border:1px solid var(--line);border-radius:.55rem;padding:.65rem}
-  .skdi-list{gap:.45rem}
-  .skdi-row select{grid-column:1/-1;justify-self:start;width:min(100%,15rem)}
+  .skdi-row { grid-template-columns: minmax(0,1fr) auto; gap: .4rem; align-items: start; padding: .75rem 0; }
+  .skdi-heading .skdi-edition { width: 100%; }
+  .skdi-row select { grid-column: 1/-1; width: 100%; }
   .skdi-summary{padding:.65rem;gap:.4rem}
   .skdi-pager{gap:.5rem}
 }
@@ -1653,7 +1655,7 @@ a:any-link, a:any-link:hover :is(h2, h3, strong) { text-decoration-line: none !i
 
 /* SKDI competency legend: always-visible cards, independent of source notes. */
 .skdi-source>h2{font-size:clamp(1.25rem,3vw,1.55rem);font-weight:700;letter-spacing:-.025em;margin:.25rem 0 1rem}
-.skdi-competency-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.skdi-competency-grid { display: grid; }
 .skdi-competency-card{display:flex;align-items:flex-start;gap:.6rem;min-width:0;padding:.7rem;border:1px solid var(--line);border-radius:.55rem;background:var(--paper)}
 .skdi-competency-card>div{min-width:0}
 .skdi-competency-number{display:grid;place-items:center;flex:0 0 2.1rem;min-height:1.8rem;border-radius:.4rem;font-size:.85rem;font-weight:750;line-height:1;font-variant-numeric:tabular-nums}
@@ -3240,4 +3242,21 @@ body > .site-footer { padding-inline: max(var(--gutter), (100% - 1152px) / 2); }
   .metpen .metpen-result-layout { grid-template-columns: minmax(0,1fr) minmax(320px,33%); gap: 32px; }
   .metpen-result-layout > .metpen-card { grid-area: 1/2; }
   .metpen-review-panel { grid-area: 1/1; }
+}
+
+.skdi-edition { width: 268px; }
+.skdi-tracker :is(input,select) { background: var(--surface); min-height: 44px; border-color: var(--edge); }
+.skdi-summary { padding: 16px; background: var(--surface); }
+.skdi-summary strong { font-size: 1.25rem; }
+.skdi-summary div:nth-child(n) { justify-self: start; }
+.skdi-tracker .skdi-competency-grid { grid-template-columns: 1fr; gap: 0; }
+.skdi-competency-grid .skdi-competency-card { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 12px 0; align-items: center; }
+.skdi-tracker #skdi-competency-title { font: var(--section-type); }
+.skdi-tracker .skdi-level { border-radius: 4px; }
+.skdi-guide-link { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 741px) {
+  .skdi-filters { grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; gap: 12px 16px; }
+  .skdi-extra-filters { grid-column: 2/-1; }
+  .skdi-guide-link { grid-column: 3; grid-row: 2; }
+  .skdi-levels { grid-column: 1/3; grid-row: 2; }
 }
