@@ -75,6 +75,21 @@ module.exports = async function checkVisitors(browser, origin) {
       await mkdir(process.env.VISITORS_QA_DIR, { recursive: true });
       await page.locator('.site-footer').screenshot({ path: path.join(process.env.VISITORS_QA_DIR, 'footer-after.png') });
     }
+    // Isolate the midnight rollover from the real-time fixtures above.
+    const originalNow = Date.now;
+    try {
+      sql.exec('DELETE FROM site_visitor_days');
+      Date.now = () => Date.parse('2026-12-14T15:59:59Z');
+      await send(visitor);
+      assert.deepEqual(await read(), { daily: 1, weekly: 1, monthly: 1 });
+      Date.now = () => Date.parse('2026-12-14T16:00:00Z');
+      assert.deepEqual(await read(), { daily: 0, weekly: 1, monthly: 1 });
+      await send(visitor);
+      await send(visitor);
+      assert.deepEqual(await read(), { daily: 1, weekly: 1, monthly: 1 });
+    } finally {
+      Date.now = originalNow;
+    }
     console.log('PASS visitor counts: unique browsers, WITA windows, refresh, privacy opt-out and mobile width');
   } finally {
     await page.close();

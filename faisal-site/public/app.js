@@ -513,7 +513,13 @@ async function initializeSkdiTracker(signal) {
         if (select.value === 'new') delete progress[row.id]; else progress[row.id] = select.value;
         try {localStorage.setItem(storageKey,JSON.stringify(progress));} catch {storageWarning();}
         updateSummary();
-        if (status.value) render();
+        if (status.value) {
+          // The edited row leaves the filtered results. Keep keyboard navigation in context.
+          const index = Array.from(list.children).indexOf(article);
+          render();
+          const remaining = list.querySelectorAll('select');
+          (remaining[index] || remaining[remaining.length - 1] || status).focus();
+        }
       });
       article.append(info,badge,select); fragment.append(article);
     }
