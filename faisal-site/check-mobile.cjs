@@ -1114,7 +1114,8 @@ async function checkSkdiTracker(browser) {
       assert.equal(await page.locator('.skdi-row').count(), 1);
       if (width === 360) {
         await filterToggle.click();
-        assert.ok(await page.getByLabel('Sistem organ').isHidden());
+        assert.equal(await filterToggle.getAttribute('aria-expanded'), 'false');
+        await page.getByLabel('Sistem organ').waitFor({ state: 'hidden', timeout: 2000 });
         assert.equal(await page.locator('.skdi-row').count(), 1);
       }
       const levelColors = await page.locator(
