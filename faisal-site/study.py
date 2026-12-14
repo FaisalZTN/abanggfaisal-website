@@ -463,7 +463,7 @@ def render_osce(catalogue, e):
             return (f'<button type="button" disabled aria-controls="{panel}" aria-pressed="false">'
                     f'{e(label)} <small>Segera hadir</small></button>')
         return (f'<button type="button" aria-controls="{panel}" '
-                f'aria-pressed="{str(selected).lower()}">{e(label)}</button>')
+                f'aria-pressed="{str(selected).lower()}">{e(label)}<small>Terpilih</small></button>')
 
     semesters = []
     panels = []
@@ -479,7 +479,8 @@ def render_osce(catalogue, e):
             title = e(block['title'])
             block_id = e(block['id'])
             if url := block.get('interactive_url'):
-                blocks.append(f'<li data-osce-block="{block_id}"><a href="{e(url)}">{title} @@arrow-right@@</a></li>')
+                blocks.append(f'<li data-osce-block="{block_id}"><a href="{e(url)}"><span>{title}'
+                              f'<small>{len(block["topics"])} topik</small></span> @@arrow-right@@</a></li>')
             else:
                 blocks.append(f'<li data-osce-block="{block_id}"><span>{title}</span>'
                               '<small>Modul belum tersedia</small></li>')

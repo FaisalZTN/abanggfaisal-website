@@ -614,7 +614,7 @@ const IMAGES = {"makula": "data:image/webp;base64,UklGRnQPAABXRUJQVlA4IGgPAACwVQ
         html += `<div class="concept-card">
           <div class="concept-card-title">${c.title}</div>
           <ul class="capsule-list">
-            ${c.items.map(it => `<li class="capsule-item"><span class="capsule-pill">${it.tag}</span><span>${it.text}</span></li>`).join("")}
+            ${c.items.map(it => `<li class="capsule-item"><span class="capsule-pill">${it.tag}</span><span>${it.text ?? ""}</span></li>`).join("")}
           </ul>
         </div>`;
       });
@@ -649,14 +649,14 @@ const IMAGES = {"makula": "data:image/webp;base64,UklGRnQPAABXRUJQVlA4IGgPAACwVQ
         html += `<section class="section-block">
           <h2 class="section-heading">Bank Penyakit &amp; Anamnesis Khas <span class="section-tag">SKDI</span></h2>
           <div class="disease-grid">
-            ${t.diseases.map(d => `
-              <div class="disease-card">
-                <div class="disease-name"><span>${d.name}</span><span class="skdi-pill">${d.skdi}</span></div>
+            ${t.diseases.map((d, index) => `
+              <details class="disease-card" ${index === 0 ? "open" : ""}>
+                <summary class="disease-name"><span>${d.name}</span><span class="skdi-pill">${d.skdi}</span></summary>
                 <div class="disease-meta">
                   <div class="disease-row"><b>Patognomonik:</b> ${d.patog}</div>
                   <div class="disease-row"><b>Anamnesis:</b> ${d.anam}</div>
                 </div>
-              </div>
+              </details>
             `).join("")}
           </div>
         </section>`;
@@ -731,6 +731,7 @@ const IMAGES = {"makula": "data:image/webp;base64,UklGRnQPAABXRUJQVlA4IGgPAACwVQ
           card.append(summary, section);
         });
       }
+      osceReadingLinks(container);
       bindEvents();
       updateScoreBar();
     }

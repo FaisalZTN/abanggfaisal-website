@@ -2222,16 +2222,16 @@ body > .site-footer {
 .study-osce .editorial-inner { padding-block: clamp(1.75rem, 4vw, 3rem) 3rem; }
 .osce-material .editorial-inner { max-width: 1088px; }
 .ksi-atlas .editorial-inner {
-  width: min(1088px, calc(100% - 32px));
+  width: var(--content-width);
   padding-block: 1.5rem 2rem;
 }
 .ksi-atlas .eyebrow { margin: 1rem 0 .6rem; color: var(--accent); letter-spacing: 0; }
-.ksi-atlas h1 { margin: 0; font: 400 clamp(2.8rem, 7vw, 5rem)/.98 var(--journal-heading); }
+.ksi-atlas h1 { margin: 0; font: var(--page-type); }
 .ksi-atlas :is(h2, h3, p) { margin: 0; }
 .ksi-atlas h1 + p { margin-block-start: .9rem; }
 .ksi-atlas-group { margin-block-start: 1.25rem; padding-block-start: 1.1rem; border-block-start: 1px solid var(--line); }
 .ksi-atlas-group h2, .ksi-atlas-note h2 {
-  font: 400 clamp(1.9rem,4vw,3rem)/1.05 var(--journal-heading);
+  font: var(--section-type);
   letter-spacing: 0;
   margin-block-end: .65rem;
 }
@@ -2300,7 +2300,7 @@ body > .site-footer {
 }
 .osce-picker > p { margin: 0 0 .4rem; font-weight: 600; }
 .osce-semester-buttons { display: grid; gap: .6rem; }
-.osce-semester-buttons { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 51rem; }
+.osce-semester-buttons { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 100%; }
 .osce-picker button {
   min-block-size: 44px;
   padding: .5rem .65rem;
@@ -2321,8 +2321,7 @@ body > .site-footer {
 .osce-module { margin: 1.1rem 0 .65rem; color: var(--muted); }
 .osce-block-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .6rem;
+  counter-reset: block;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -3195,3 +3194,16 @@ body > .site-footer { padding-inline: max(var(--gutter), (100% - 1152px) / 2); }
   .agenda-tools .study-search { grid-column: 1/-1; }
   .study-editorial-hero .study-next-actions a[href="#jadwal-kuliah"] { grid-column: 1/-1; }
 }
+
+.public-editorial.study-osce .editorial-forest h1 { font: var(--page-type); }
+.study-osce .editorial-inner { width: var(--content-width); }
+.study-osce :is(.osce-picker > p, .osce-module) { font: var(--section-type); color: var(--ink); }
+.osce-picker button:disabled { opacity: 1; color: var(--muted); }
+.osce-picker button { min-height: 72px; }
+.osce-picker button[aria-pressed=false]:enabled small { visibility: hidden; }
+.osce-block-list li { counter-increment: block; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.osce-block-list a { justify-content: start; background: transparent; padding: 1rem 0; font-size: 1rem; }
+.osce-block-list a::before { content: counter(block, decimal-leading-zero) / ""; color: var(--muted); font-weight: 400; }
+.osce-block-list a small { display: block; margin-top: 4px; color: var(--muted); font-weight: 400; }
+.osce-block-list a svg { margin-left: auto; }
+.ksi-atlas-grid li { border-radius: 8px; }

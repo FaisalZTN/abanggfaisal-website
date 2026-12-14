@@ -723,6 +723,7 @@ const TOPIC_DATA = {
           <div class="section-body">${casesHtml}</div>
         </article>
       `;
+      osceReadingLinks(container);
 
       const compact = matchMedia("(max-width: 600px)").matches;
       container.querySelectorAll(".section-card").forEach((card, index) => {

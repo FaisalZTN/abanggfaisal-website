@@ -42,7 +42,24 @@ function osceSyncSections(container, openSections) {
   });
 }
 
-{
+function osceReadingLinks(container) {
+  const checklist = container.querySelector('.score-pill, .score-btn');
+  const section = checklist?.closest('.section-card') || checklist?.closest('.section-block');
+  const link = document.querySelector('.reading-links a[href="#tilik"]');
+  link.hidden = !section;
+  if (section) {
+    section.id = 'tilik';
+    link.onclick = () => {
+      if (section.matches('details')) section.open = true;
+      section.querySelector('.section-header[aria-expanded="false"]')?.click();
+    };
+  }
+  container.querySelectorAll('.score-pill, .score-btn').forEach(button => {
+    button.setAttribute('aria-pressed', button.classList.contains('active-' + button.textContent));
+  });
+}
+
+if (!document.body.classList.contains('module-kms')) {
   const modal = document.getElementById('lightboxModal');
   const close = document.getElementById('lightboxClose');
   let trigger;

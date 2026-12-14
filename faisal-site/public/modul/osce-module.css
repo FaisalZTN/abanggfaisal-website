@@ -152,3 +152,46 @@
   .concept-grid, .disease-grid, .visual-grid { grid-template-columns: minmax(0, 1fr); }
   .theme-toggle-btn { min-height: 44px; }
 }
+
+:root:not([data-theme="light"]) body {
+  --bg-base: #18261f;
+  --bg-surface: #20352c;
+  --bg-card: #20352c;
+  --bg-card-hover: #30493e;
+  --text-primary: #f0f0df;
+  --text-secondary: #c0cbbd;
+  --text-muted: #b6c3b6;
+  --accent-sage: #c0d7a7;
+  --border-subtle: #48584b;
+}
+body .osce-container { max-width: 1152px; margin-inline: auto; min-width: 0; }
+body .osce-title { font: 400 clamp(2.25rem,5vw,3rem)/1.16 "Instrument Serif",serif; }
+body .topic-tabs { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 8px; }
+body .topic-tab { min-height: 52px; white-space: normal; text-align: left; border-radius: 6px; }
+.reading-links { display: flex; gap: 1rem; margin-bottom: 16px; border-bottom: 1px solid var(--border-subtle); }
+.reading-links a:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-sage); font-size: .875rem; }
+body .score-panel { border-radius: 8px; }
+body :is(.score-btn,.score-pill) { min-width: 44px; min-height: 44px; border-radius: 6px; }
+body [aria-pressed=true]:is(.score-btn,.score-pill) { outline: 2px solid currentColor; outline-offset: -4px; }
+body :focus-visible { outline: 3px solid var(--accent-sage); outline-offset: 2px; }
+#topicContent :is(.section-title,.section-heading) { font: 400 clamp(1.7rem,3vw,2.25rem)/1.25 "Instrument Serif",serif; }
+#topicContent :is(.section-card,.disease-card,.concept-card,.checklist-group) { border-radius: 8px; box-shadow: none; }
+#topicContent .disease-grid { grid-template-columns: minmax(0,1fr); gap: 8px; }
+#topicContent .disease-name { cursor: pointer; min-height: 44px; align-items: center; margin: 0; }
+#topicContent .disease-name::after { content: "+" / ""; margin-left: auto; }
+#topicContent details[open] > .disease-name::after { content: "−" / ""; }
+#topicContent .disease-card:has(summary) { padding-block: 4px; }
+#topicContent .disease-meta { padding-block: 8px; }
+@media (min-width: 960px) {
+  body .osce-container { display: grid; grid-auto-flow: dense; grid-template-columns: minmax(0,1fr) 336px; gap: 16px 32px; align-items: start; }
+  .osce-container > * { grid-column: 1/-1; min-width: 0; }
+  .osce-container > .score-panel { grid-column: 2; grid-row: auto; position: sticky; top: 16px; display: grid; gap: 12px; }
+  .osce-container > #topicContent { grid-column: 1; }
+  .osce-container .score-actions { display: grid; }
+  .osce-container .score-info { min-width: 0; }
+  .osce-container .score-top { display: flex; flex-wrap: wrap; gap: 8px; }
+  #topicContent .concept-grid { grid-template-columns: 1fr; }
+  #topicContent .concept-card { border: 0; background: transparent; padding: 0; }
+  #topicContent .capsule-item { background: transparent; border: 0; border-bottom: 1px solid var(--border-subtle); border-radius: 0; }
+  #topicContent .visual-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}

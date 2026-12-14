@@ -855,6 +855,7 @@ const NEURO_BANK = {
           <div class="section-body">${casesHtml}</div>
         </article>
       `;
+      osceReadingLinks(container);
 
       if (currentTopic === "anamnesis") {
         renderBank("neuroBankContainer", NEURO_BANK, currentNeuroCat, "neuro-cat-tab");
