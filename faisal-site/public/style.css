@@ -710,7 +710,7 @@ body:has(:is(.study-block--ksi, .study-block--neuropsikiatri, .study-block--kms)
   #nav a, #menu, #theme { transition: background-color .18s ease, color .18s ease; }
 }
 
-@media (max-width: 740px) {
+@media (max-width: 900px) {
   .header-inner { flex-wrap: wrap; gap: .5rem; padding-block: .75rem; min-height: 78px; }
   .header-inner .brand { margin-right: auto; }
   .header-inner .brand, .site-footer-brand .brand {
@@ -812,11 +812,11 @@ body > header {
   inline-size: 0;
   block-size: 0;
   background: var(--nav-highlight, var(--accent));
-  border-radius: 999px;
+  clip-path: inset(calc(100% - 2px) 0 0);
   pointer-events: none;
 }
 #nav[data-capsule-positioned] a[aria-current="page"] { background: transparent; }
-@media (max-width: 740px) {
+@media (max-width: 900px) {
   .site-nav-capsule { display: none; }
   .site-nav-links { display: grid; grid-template-columns: inherit; grid-column: 1 / -1; }
 }
@@ -1816,8 +1816,8 @@ body > header :is(#nav, #menu, #theme) { box-shadow: none; background: transpare
 body > header #nav { border: 0; padding: 0; }
 body > header #nav a { font-size: .8125rem; padding-inline: .8rem; min-height: 40px; }
 body > header :is(#nav a, #menu, #theme) { border-radius: 4px; }
-body > header #nav a[aria-current="page"] { color: #18261f; }
-body > header #nav:not([data-capsule-positioned]) a[aria-current="page"] { background: var(--nav-highlight); }
+body > header #nav a[aria-current="page"] { color: var(--nav-highlight); }
+body > header #nav:not([data-capsule-positioned]) a[aria-current="page"] { background: var(--journal-forest); box-shadow: inset 0 -2px var(--nav-highlight); }
 body > header #nav[data-capsule-positioned] a[aria-current="page"] { background: transparent; }
 body > header #theme { min-width: 40px; min-height: 40px; }
 
@@ -1955,18 +1955,9 @@ body > .site-footer {
   display: flex;
   gap: clamp(.65rem, 1.1vw, 1rem);
   margin: 0;
-  padding: .7rem clamp(.9rem, 1.7vw, 1.5rem);
-  border: 1px solid var(--line);
-  border-radius: .625rem;
-  background: color-mix(in srgb, var(--wash) 40%, var(--journal-forest));
-  font: 400 clamp(1.25rem, 1rem + 1.1vw, 1.875rem)/1.16 var(--journal-heading);
-}
-.site-footer-quote::before {
-  content: "";
-  flex: 0 0 3px;
-  margin-block: .15em;
-  border-radius: 3px;
-  background: var(--accent);
+  padding: 0 0 0 .55em;
+  border-left: 3px solid var(--accent);
+  font: 400 clamp(1.375rem, 2.5vw, 2.25rem)/1.2 var(--journal-heading);
 }
 .site-footer-main {
   display: grid;
@@ -2004,7 +1995,7 @@ body > .site-footer {
   .site-footer-main .site-visitors { padding-block-start: .85rem; border-block-start: 1px solid var(--line); }
 }
 
-@media (max-width: 740px) {
+@media (max-width: 900px) {
   .header-inner { flex-wrap: wrap; padding-block: 0; min-height: 68px; }
   body > header #menu {
     display: inline-flex;
@@ -3083,3 +3074,55 @@ body:has([data-metpen][data-screen="quiz"]) :is(.site-footer-quote, .site-visito
 .metpen-image-error { margin: 0 0 1rem; padding: .6rem .8rem; border: 1px dashed var(--line); font-size: .92rem; }
 .metpen-image-error button { min-height: 44px; padding-inline: .25rem; }
 [data-study-feedback] { scroll-margin-top: 5rem; }
+
+/* Ruang Belajar: semantic pairs shared by the study views. */
+:root {
+  --surface: #fff;
+  --elevated: #fff;
+  --sub: #4b6357;
+  --edge: #788376;
+  --on-accent: #fff;
+  --error: #f7e4e0;
+  --on-error: #802d2b;
+  --good: #e0eee3;
+  --on-good: #23563b;
+  --gutter: 16px;
+  --content-width: min(1152px, 100% - 2 * var(--gutter));
+  --section-type: 400 clamp(2rem, 3vw, 2.25rem)/1.22 var(--journal-heading);
+  --page-type: 400 clamp(2.5rem, 5vw, 3rem)/1.17 var(--journal-heading);
+}
+:root.dark {
+  --surface: #20352c;
+  --elevated: #30493e;
+  --sub: #c0cbbd;
+  --edge: #829581;
+  --on-accent: #18261f;
+  --error: #422827;
+  --on-error: #ffd0cc;
+  --good: #243e31;
+  --on-good: #c4e2b6;
+}
+@media (min-width: 601px) { :root { --gutter: 24px; } }
+@media (min-width: 960px) { :root { --gutter: 32px; } }
+.header-inner { width: var(--content-width); min-height: 72px; }
+body > header #nav a { min-height: 44px; font-size: .875rem; font-weight: 400; }
+body > header :is(#theme, #menu) {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+}
+body > header :focus-visible, .site-footer :focus-visible {
+  outline: 2px solid var(--nav-highlight);
+  outline-offset: 2px;
+}
+body > .site-footer { padding-inline: max(var(--gutter), (100% - 1152px) / 2); }
+.site-footer-main { border-top: 1px solid var(--line); padding-top: 1rem; }
+@media (max-width: 900px) {
+  .header-inner { min-height: 60px; gap: 0; }
+  body > header #theme { order: 1; margin-left: auto; }
+  body > header #menu { order: 2; margin-left: 0; font-size: 1.5rem; }
+  body > header #nav a { padding: 0; justify-content: space-between; }
+  body > header #nav a::after { content: "›" / ""; color: var(--nav-highlight); }
+  .header-inner:has(#nav.open) { padding: 0 0 12px; }
+}

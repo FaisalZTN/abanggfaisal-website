@@ -346,7 +346,7 @@ async function checkHeader(page, width) {
   await page.goto(base);
   const header = page.getByRole('navigation', { name: 'Navigasi utama' });
   const menu = page.locator('#menu');
-  const isMobile = width <= 740;
+  const isMobile = width <= 900;
   if (isMobile) {
     assert.ok(!(await header.isVisible()));
     await menu.click();
