@@ -36,6 +36,10 @@ public_icon_url = asset('site-icons.svg', ('<svg xmlns="http://www.w3.org/2000/s
     <symbol id="journal-up" viewBox="0 0 24 24"><path d="M12 3 3 12h5v8h8v-8h5Z"/></symbol>
     <symbol id="journal-share" viewBox="0 0 24 24"><path d="m13 4 8 7-8 7v-4c-4.4 0-7.3 1.1-10 5 0-6.3 3.8-10 10-11Z"/></symbol>
     <symbol id="journal-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></symbol>
+    <symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     </svg>''').encode())
 
@@ -605,7 +609,7 @@ about = f'''<div class="about-portfolio public-editorial public-about">
   {contact_section}
 </div>'''
 write('/about/', 'Tentang Faisal', 'Portofolio Faisal, mahasiswa kedokteran FKIK Universitas Lambung Mangkurat: pendidikan, pengalaman organisasi, dan proyek digital.', about, 'about')
-build_study(P, D, write, head, e, render_article, preview)
+build_study(P, D, write, head, e, render_article, preview, icon=site_icon)
 quiz_banks = {
     'bank': 'metpen-questions.json',
     'ksi_bank': 'ksi-farmakologi-questions.json',

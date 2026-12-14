@@ -99,7 +99,26 @@ main{min-height:60vh;min-height:60dvh}h1,h2,h3,p,a{overflow-wrap:anywhere}.hero{
 .study-next-facts[hidden] { display: none; }
 .study-next-facts dt { color: var(--muted); font-size: .78rem; }
 .study-next-facts dd { margin: .15rem 0 0; color: var(--ink); overflow-wrap: anywhere; }
-.study-next-facts time, .study-next-facts strong { display: block; }
+.study-next-facts dd > span:has(time, strong) { display: block; }
+.study-next-facts:not(.is-online) dd > svg + svg,
+.study-next-facts.is-online dd > svg:has(+ svg) { display: none; }
+:is(.study-next-facts, .study-agenda-day-head, .study-slot, .study-date, .study-lecturers, .material-state,
+    [data-full-schedule] h2, [data-remaining-list] h4, #arsip-kelas h3) .ui-icon {
+  width: 1rem;
+  height: 1rem;
+  margin-inline-end: .35rem;
+  vertical-align: -.17em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--accent);
+}
+#study-catalogue .study-date > :is(time, span) { display: block; }
+#study-catalogue .study-date .study-confirmation { display: inline-flex; margin: .35rem 0 0; }
+#study-catalogue .material-state { display: inline-block; }
+
 
 .study-confirmation {
   display: inline-block;
@@ -375,7 +394,7 @@ body:has(:is(.study-block--ksi, .study-block--neuropsikiatri, .study-block--kms)
 .study-agenda-list:empty { display: none; }
 .study-slot {
   display: grid;
-  grid-template-columns: 6.3rem minmax(0, 1fr);
+  grid-template-columns: 7.5rem minmax(0, 1fr);
   gap: .65rem;
   align-items: start;
   padding: .65rem 0;
@@ -460,7 +479,9 @@ body:has(:is(.study-block--ksi, .study-block--neuropsikiatri, .study-block--kms)
   color: var(--ink);
   font-weight: 650;
 }
-.study-exam-panel > summary:hover { background: var(--wash); }
+@media (hover: hover) and (pointer: fine) {
+  .study-exam-panel > summary:hover { color: var(--accent); }
+}
 .study-exam-panel > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .study-exam-panel .exam-panel-hide, .study-exam-panel[open] .exam-panel-show { display: none; }
 .study-exam-panel[open] .exam-panel-hide { display: inline; }
@@ -2473,7 +2494,25 @@ body > .site-footer {
 .study-material-disclosures { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .study-material-disclosures > section { margin: 0; min-width: 0; }
 .study-material-disclosures :is(.study-exam,.study-catalogue) { padding: 0; box-shadow: none; }
-.study-material-disclosures .study-exam-panel > summary { padding-inline-start: 0; border: 0; }
+.study-material-disclosures > section > details > summary {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding-inline-start: 0;
+  color: var(--ink);
+}
+.study-material-disclosures > section > details[open] > summary { color: var(--accent); }
+@media (hover: hover) and (pointer: fine) {
+  .study-material-disclosures > section > details > summary:hover { color: var(--accent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .study-material-disclosures > section > details[open] > :not(summary) {
+    animation: reveal-material 200ms ease-out;
+  }
+}
+@keyframes reveal-material {
+  from { opacity: .75; transform: translateY(-4px); }
+}
 .study-material-disclosures :is(.study-exam-panel, .study-catalogue)[open] { padding-block-end: .75rem; }
 .study-editorial-material #tutorial { margin-block: .85rem; }
 .study-editorial-material #tutorial > h2, .study-editorial-material #skill-lab h2,
@@ -2753,7 +2792,7 @@ body > .site-footer {
 .study-confirmation[data-schedule-confirmation="missing"]::before { content: "○ "; }
 .study-next[aria-busy] [data-next-status] { background: var(--wash); border-radius: var(--radius); }
 
-#study-catalogue .study-calendar-link { float: right; display: grid; place-items: center; margin: 0; }
+#study-catalogue .study-calendar-link { float: right; display: grid; place-items: center; margin: 0 0 .25rem .5rem; }
 #study-catalogue .study-calendar-link svg { width: 1.3rem; height: 1.3rem; }
 #study-catalogue .toolbar { flex-wrap: wrap; }
 #study-catalogue #has-material { width: 44px; min-width: 44px; flex: none; vertical-align: middle; }
@@ -3290,7 +3329,7 @@ body > .site-footer { padding-inline: max(var(--gutter), (100% - 1152px) / 2); }
   .resep-drugs { margin-top: 0; gap: 0; }
 }
 
-.study-material-disclosures > section:has(> details[open]) { grid-column: 1/-1; }
+.study-material-disclosures:has(> section > details[open]) > section { grid-column: 1/-1; }
 .exam-distribution { display: grid; gap: 1rem; padding-block: 1rem; }
 .exam-overview, .exam-distribution .study-topic-body { background: var(--paper); padding: 16px; border-radius: 8px; }
 .exam-overview p { margin: 0; }
@@ -3355,7 +3394,7 @@ body:has([data-full-schedule], .study-tutorial)::before { content: none; }
 .tutorial-columns .study-tutorial-topics > p { font-size: .875rem; margin: 0; }
 .study-editorial-material #study-resources-heading { font: 600 1rem/1.5 var(--font-ui); margin: 0; }
 .study-editorial-material :is(.study-resource,.study-exam,.study-catalogue) { border-radius: 0; border-width: 1px 0 0; background: transparent; }
-.study-editorial-material #study-catalogue .study-row { padding: 16px 0; border: 0; border-radius: 0; border-top: 1px solid var(--line); }
+.study-editorial-material #study-catalogue .study-row { padding: 16px; border: 0; border-radius: 0; border-top: 1px solid var(--line); }
 @media (max-width: 600px) {
   [data-full-schedule] .study-schedule-nav .btn { width: 100%; }
   [data-full-schedule] h1, .study-tutorial.reading .page-hero h1 { font-size: 2rem; }

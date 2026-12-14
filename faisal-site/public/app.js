@@ -194,6 +194,7 @@ function initializeStudyAgenda(agenda, schedule, signal) {
       date.dateTime = day;
       date.textContent = dateLabel.format(new Date(day));
       details.querySelector('[data-next-hours]').textContent = start ? hours + ' WITA' : hours;
+      details.classList.toggle('is-online', /zoom|online|daring|meet/i.test(room));
       details.querySelector('[data-next-room]').textContent = room || 'Lokasi belum tercantum';
       details.querySelector('[data-next-people]').textContent = teachers || 'Dosen belum tercantum';
       const url = new URL(session.getAttribute('href'), location.href);
@@ -275,7 +276,7 @@ function initializeStudyAgenda(agenda, schedule, signal) {
       const date = document.createElement('time');
       date.dateTime = day;
       date.textContent = dateLabel.format(new Date(day));
-      heading.append(date);
+      heading.append(panels[0].querySelector('.study-agenda-day-head svg').cloneNode(true), date);
       const list = document.createElement('ul');
       list.className = 'study-agenda-list';
       list.append(...upcoming.map(slot => cloneSlot(slot, 'h5')));
@@ -308,7 +309,7 @@ function initializeStudyAgenda(agenda, schedule, signal) {
       const date = document.createElement('time');
       date.dateTime = day;
       date.textContent = dateLabel.format(new Date(day));
-      heading.append(date);
+      heading.append(panels[0].querySelector('.study-agenda-day-head svg').cloneNode(true), date);
       const list = document.createElement('ul');
       list.className = 'study-agenda-list';
       list.append(...finished.map(slot => cloneSlot(slot)));
@@ -708,6 +709,37 @@ function initializePage(signal) {
   };
   openCollapsible();
   window.addEventListener('hashchange', openCollapsible, { signal });
+  const materials = document.querySelector('.study-material-disclosures');
+  const wideMaterials = matchMedia('(min-width: 701px)');
+  const exam = materials?.querySelector('#prioritas-ujian');
+  const lectures = materials?.querySelector('#kuliah');
+  function arrangeMaterials() {
+    if (!exam || !lectures) return;
+    const first = wideMaterials.matches && lectures.querySelector(':scope > details').open ? lectures : exam;
+    if (materials.firstElementChild === first) return;
+    // Move the sibling of the focused disclosure, preserving keyboard focus and nested state.
+    if (first.contains(document.activeElement)) materials.append(materials.firstElementChild);
+    else materials.prepend(first);
+  }
+  if (exam && lectures) {
+    for (const section of [exam, lectures]) {
+      const panel = section.querySelector(':scope > details');
+      const summary = panel.querySelector('summary');
+      panel.addEventListener('toggle', () => {
+        if (panel.open) {
+          const other = section === exam ? lectures : exam;
+          other.querySelector(':scope > details').open = false;
+        }
+        arrangeMaterials();
+        if (summary === document.activeElement) {
+          const box = summary.getBoundingClientRect();
+          if (box.top < 125 || box.bottom > innerHeight) summary.scrollIntoView({ block: 'center' });
+        }
+      }, { signal });
+    }
+    wideMaterials.addEventListener('change', arrangeMaterials, { signal });
+    arrangeMaterials();
+  }
   const indexNav = document.querySelector('.study-index');
   if (indexNav && 'IntersectionObserver' in window) {
     const links = [...indexNav.children];
@@ -984,7 +1016,15 @@ function initializePage(signal) {
       }
       const target = cards.find(card => card.id && '#' + card.id === location.hash);
       if (catalogue && (target || location.hash === '#kuliah')) catalogue.open = true;
-      if (!target) return;
+      arrangeMaterials();
+      if (!target) {
+        const section = location.hash === '#kuliah' ? lectures : location.hash === '#prioritas-ujian' ? exam : null;
+        if (section) {
+          section.querySelector('summary').focus({ preventScroll: true });
+          section.scrollIntoView({ block: 'start' });
+        }
+        return;
+      }
       if (!hasMaterial || target.hidden) {
         search.value = '';
         category.value = '';
@@ -1014,6 +1054,7 @@ function initializePage(signal) {
       if (!sort.value) sort.value = 'module';
       hasMaterial.checked = params.get('materi') === '1';
       if (search.value || category.value || hasMaterial.checked || sort.value !== 'module') catalogue.open = true;
+      arrangeMaterials();
       hasMaterial.addEventListener('change', reset, { signal });
       clear.addEventListener('click', () => {
         search.value = category.value = '';
