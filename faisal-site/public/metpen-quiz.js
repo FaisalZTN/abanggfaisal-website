@@ -587,13 +587,13 @@
     const selector = el('package');
     const available = packages.filter(option => option.dataset.block === el('block').value);
     const groups = [
-      ['Ujian resmi', available.filter(option => option.hasAttribute('data-blueprint'))],
+      [null, available.filter(option => option.hasAttribute('data-blueprint'))],
       ['Arsip ujian (UB 2021–2023)', available.filter(option => option.value.startsWith('ksi-ub-')).reverse()],
       ['Pretest', available.filter(option => option.value.startsWith('knp-pretest-'))],
       ['Per departemen', available.filter(option => option.value.startsWith('ksi-') && !option.value.startsWith('ksi-ub-'))],
     ];
     selector.replaceChildren(...groups.flatMap(([label, options]) => {
-      if (!options.length) return [];
+      if (!label || !options.length) return options;
       const group = document.createElement('optgroup');
       group.label = label;
       group.append(...options);

@@ -3045,15 +3045,12 @@ body:has([data-metpen][data-screen="quiz"]) :is(.site-footer-quote, .site-visito
   gap: .25rem;
   min-height: 44px;
   height: 100%;
-  padding: .8rem .9rem;
-  border: 1px solid var(--line);
-  border-radius: .5rem;
-  background: var(--osce-card);
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
   color: var(--ink);
   text-decoration: none;
 }
-.resep-list a:hover { background: var(--osce-hover); }
-.resep-list strong { font: 650 1rem/1.35 var(--font-ui); }
+.resep-list strong { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 650 1rem/1.35 var(--font-ui); }
 .resep-list span { color: var(--muted); font-size: .85rem; line-height: 1.45; }
 .resep-regimen { margin-top: .85rem; padding: .9rem; border: 1px solid var(--line); border-radius: .55rem; background: color-mix(in srgb, var(--osce-card) 60%, transparent); }
 .osce-material-body .resep-regimen h3 { font: 650 1.05rem/1.4 var(--font-ui); }
@@ -3282,15 +3279,10 @@ body > .site-footer { padding-inline: max(var(--gutter), (100% - 1152px) / 2); }
 .study-resep .editorial-inner > .resep-disclaimer { max-width: none; border-radius: 6px; background: var(--osce-card); }
 .resep-chips a { min-height: 44px; border-radius: 4px; }
 .study-resep .resep-list { gap: 0 24px; }
-.study-resep .resep-list a {
-  padding: 12px 0;
-  background: transparent;
-  border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
+@media (hover: hover) and (pointer: fine) {
+  .resep-list a:hover strong { color: var(--accent); }
 }
-.study-resep .resep-list a:hover { background: var(--osce-hover); }
-.resep-list strong::after { content: "→" / ""; float: right; margin-left: 8px; color: var(--accent); }
+.resep-list strong::after { content: "→" / ""; flex: none; color: var(--accent); }
 .study-resep .resep-regimen { background: transparent; padding: 0; border: 0; margin-top: 24px; }
 .study-resep .resep-rx { border: 0; background: var(--osce-card); border-radius: 6px; }
 .resep-rx ol { font: 400 .9375rem/1.6 var(--font-ui); }
@@ -3420,6 +3412,7 @@ body:has([data-full-schedule], .study-tutorial)::before { content: none; }
     main select:disabled { cursor: default; }
     main select::picker-icon { color: var(--accent); }
     main select:not([multiple], [size])::picker(select) {
+      position-try-order: normal;
       margin-block: 4px;
       padding: .25rem;
       max-height: min(50dvh, 22rem);
