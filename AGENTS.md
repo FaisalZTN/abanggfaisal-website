@@ -2,6 +2,16 @@
 
 Ikuti panduan arsitektur, build dan keamanan di [CLAUDE.md](CLAUDE.md).
 
+## Skill wajib untuk agen coding
+
+Codex dan agen coding lain wajib membaca panduan berikut sebelum mengerjakan perubahan. Gunakan skill dari plugin jika tersedia, atau baca langsung `SKILL.md` di repo.
+
+- [Ponytail](.agents/skills/ponytail/SKILL.md) untuk setiap tugas coding dan review. Pilih perubahan terkecil yang menyelesaikan seluruh kebutuhan.
+- [Antislop](.agents/skills/antislop/SKILL.md) untuk membuat, mengubah, atau meninjau UI, halaman web, teks yang dibaca pengguna, dan komentar kode.
+- [Antislop Pixel](.agents/skills/antislop-pixel/SKILL.md) untuk pekerjaan UI yang memakai screenshot, rekaman layar, atau tautan sebagai referensi visual. Jalankan pemeriksaan awal dan ukur referensi sebelum implementasi.
+
+Instruksi pengguna serta aturan keamanan dan pengujian repo tetap berlaku.
+
 ## Pengujian perangkat asli
 
 - Uji setiap perubahan signifikan pada UI/UX, CSS, JavaScript, navigasi, atau performa di Samsung Galaxy A16 melalui Faysaru Android Toolkit jika perangkat tersedia. Lakukan build lokal dan simpan bukti audit sebelum serta sesudah perubahan. Desktop mobile emulation melengkapi pengujian perangkat asli.
@@ -11,6 +21,6 @@ Ikuti panduan arsitektur, build dan keamanan di [CLAUDE.md](CLAUDE.md).
 
 ## Pekerjaan UI/UX dan frontend
 
-- Gunakan skill [faysaru-ux-design](.agents/skills/faysaru-ux-design/SKILL.md) sebagai pedoman standar untuk desain UI/UX, redesign, implementasi frontend, audit aksesibilitas, dan review desain atau perubahan antarmuka. Baca modul referensi yang relevan dengan tugas.
+- Skill [faysaru-ux-design](.agents/skills/faysaru-ux-design/SKILL.md) opsional dan dapat dipakai sebagai referensi tambahan untuk pekerjaan UI/UX.
 - Pilih Laws of UX sesuai kebutuhan pengguna dan bukti yang tersedia. Pertahankan fungsi, perilaku, alur, dan aksesibilitas website dalam lingkup perubahan yang diminta.
 - Ikuti aturan arsitektur, keamanan, dan pengujian repository. Pertahankan mekanisme keamanan dan kontrol akses, serta patuhi otorisasi GitHub dan branch protection.
