@@ -67,7 +67,7 @@ def validate_lecture_schedule(item):
         raise ValueError(f'{title}: isi tanggal, sumber jadwal, dan jam mulai–selesai WITA yang valid.')
 
 
-def build_study(root, output, write, head, escape, render_article, preview=False):
+def build_study(root, output, write, head, escape, render_article, preview=False, *, icon=lambda name: ""):
     def records(collection):
         items = {}
         for path in sorted((root / 'content' / collection).glob('*.json')):
@@ -177,7 +177,7 @@ def build_study(root, output, write, head, escape, render_article, preview=False
         render_block(block, selector, compact_guidelines if block_id == DEFAULT_BLOCK else shared_guidelines,
                      lectures_by_block[block_id], tutorials_by_block[block_id],
                      teachers, teachers_by_block[block_id], output, write, head, escape, render_article, preview,
-                     comments=comments, prescriptions=search_entries(prescriptions, preview),
+                     icon=icon, comments=comments, prescriptions=search_entries(prescriptions, preview),
                      combined_schedule=[(item, blocks[entry_block(item)]) for item in published]
                      if block_id == DEFAULT_BLOCK else None)
 
@@ -293,8 +293,9 @@ def block_path(block_id):
 OSCE_PATH = BASE + 'belajar-osce/'
 KSI_ATLAS_PATH = OSCE_PATH + 'ksi-1/atlas-efloresensi/'
 STUDY_SUPPORT = '''
-<details id="dukungan" class="study-collapsible editorial-inner">
-<summary><h2 id="study-support-title">Terbantu dengan Ruang Belajar?</h2></summary>
+<details id="dukungan" class="study-collapsible">
+<summary>@@coffee@@<h2 id="study-support-title">Dukung Ruang Belajar</h2>
+  <small>Traktir kopi lewat QRIS.</small>@@chevron-right@@</summary>
 <section class="study-support" data-study-support aria-labelledby="study-support-title">
   <div>
     <p>Dukung pembaruan jadwal, latihan soal, dan materi OSCE.</p>
@@ -463,7 +464,7 @@ def render_osce(catalogue, e):
             return (f'<button type="button" disabled aria-controls="{panel}" aria-pressed="false">'
                     f'{e(label)} <small>Segera hadir</small></button>')
         return (f'<button type="button" aria-controls="{panel}" '
-                f'aria-pressed="{str(selected).lower()}">{e(label)}</button>')
+                f'aria-pressed="{str(selected).lower()}">{e(label)}<small>Terpilih</small></button>')
 
     semesters = []
     panels = []
@@ -479,7 +480,8 @@ def render_osce(catalogue, e):
             title = e(block['title'])
             block_id = e(block['id'])
             if url := block.get('interactive_url'):
-                blocks.append(f'<li data-osce-block="{block_id}"><a href="{e(url)}">{title} @@arrow-right@@</a></li>')
+                blocks.append(f'<li data-osce-block="{block_id}"><a href="{e(url)}"><span>{title}'
+                              f'<small>{len(block["topics"])} topik</small></span> @@arrow-right@@</a></li>')
             else:
                 blocks.append(f'<li data-osce-block="{block_id}"><span>{title}</span>'
                               '<small>Modul belum tersedia</small></li>')
@@ -645,11 +647,11 @@ def render_exam_priorities(blueprint, lectures, teachers, base, e, *, compact=Fa
             for label, pack in packs) + '</p>' if packs
             else '<p class="study-exam-practice meta">Paket belum tersedia</p>')
         rows.append(
-            '<details class="study-topic">'
+            '<details class="study-topic" name="exam-department">'
             f'<summary><span>{e(item["name"])}</span>'
             f'<span class="study-exam-weight">{count} soal · {percent}'
             f'<progress aria-label="Bobot soal" value="{count}" max="{total}"></progress></span></summary>'
-            f'<div class="study-topic-body"><p><strong>Fokus latihan</strong> {e(item["focus"])}</p>'
+            f'<div class="study-topic-body"><h4>{e(item["name"])}</h4><p><strong>Fokus latihan</strong> {e(item["focus"])}</p>'
             + (f'<ul>{links}</ul>' if links else '') + practice + '</div></details>'
         )
     share = f'{combined / total:.0%}'
@@ -660,16 +662,19 @@ def render_exam_priorities(blueprint, lectures, teachers, base, e, *, compact=Fa
                '<span class="exam-panel-hide">Sembunyikan daftar prioritas</span>')
     return ('<section class="study-section study-agenda study-exam" id="prioritas-ujian" '
             f'aria-labelledby="study-exam-heading">{heading}'
-            f'<details class="study-exam-panel"><summary>{summary}</summary>'
+            f'<details class="study-exam-panel" name="study-materials"><summary>{summary}</summary>'
+            f'<div class="exam-distribution" style="--departments: {len(rows)}"><div class="exam-overview">'
             f'<p><strong>{combined} dari {total} soal ({share})</strong> dialokasikan untuk {e(names)}.'
             ' Buka departemen untuk melihat fokus latihan dan topik kuliah.</p>'
-            + ''.join(rows)
+            '</div><div class="exam-departments"><h3>Alokasi per departemen</h3>'
+            + ''.join(rows) + '</div>'
             + f'<p class="meta">Alokasi soal per departemen mengikuti {e(blueprint["source"])}. '
-            'Pembagian per materi belum diketahui; fokus sesuai bobot departemen.</p></details></section>')
+            'Pembagian per materi belum diketahui; fokus sesuai bobot departemen.</p></div></details></section>')
 
 
 def render_block(block, selector, guidelines, lectures, tutorials, teachers, roster,
-                 output, write, head, e, render_article, preview, *, comments=(), prescriptions=(), combined_schedule=None):
+                 output, write, head, e, render_article, preview, *, icon, comments=(),
+                 prescriptions=(), combined_schedule=None):
     block_id = block['id']
     editorial = block_id == DEFAULT_BLOCK
     base = block_path(block_id)
@@ -715,8 +720,14 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         label = {'confirmed': 'Pasti', 'tentative': 'Sesuai jadwal awal', 'missing': 'Belum dijadwalkan'}[confirmation]
         return f'<span class="study-confirmation" data-schedule-confirmation="{confirmation}">{label}</span>'
 
+    def room_icon(room):
+        return icon('video' if re.search(r'zoom|online|daring|meet', room, re.I) else 'pin')
+
     def schedule(item, show_source=True):
         location = f' · {e(item["lecture_location"])}' if item.get('lecture_location') else ''
+        if not show_source and location:
+            room = item['lecture_location']
+            location = f' <span>{room_icon(room)}{e(room)}</span>'
         if not item.get('lecture_date'):
             note = ('Belum terlaksana · Belum ada jadwal' if item.get('class_not_held')
                     else item.get('schedule_note') or 'Jadwal belum terverifikasi')
@@ -728,7 +739,12 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             hours = f' · {e(hours)} WITA'
         elif item['department'] == 'Ujian':
             hours = ' · Jam ujian belum tercantum'
-        return (f'<span class="study-date"><time datetime="{day.isoformat()}">{label}</time>{hours}'
+        calendar = ''
+        if not show_source:
+            calendar = icon('calendar-day')
+            if hours:
+                hours = f' <span>{icon("clock")}{hours.removeprefix(" · ")}</span>'
+        return (f'<span class="study-date"><time datetime="{day.isoformat()}">{calendar}{label}</time>{hours}'
                 f'{location}{confirmation_badge(item)}'
                 + (f'<small class="study-schedule-source"> · {e(schedule_reference(item, schedule_source))}</small>' if show_source else '')
                 + '</span>')
@@ -773,7 +789,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             hours = lecture_hours(item) or ('Jam ujian belum tercantum' if item['department'] == 'Ujian' else 'Jam belum tercatat')
             people = ', '.join(teachers[key]['title'] for key in (item.get('teachers') or [])) or item.get('schedule_instructor') or ''
             location = item.get('lecture_location') or ''
-            location_html = f'<p class="study-slot-location">{e(location)}</p>' if location else ''
+            location_html = f'<p class="study-slot-location">{room_icon(location)}{e(location)}</p>' if location else ''
             remaining = 'data-remaining-class ' if source_block['id'] == block_id and item['department'] != 'Ujian' else ''
             calendar = (block_path(source_block['id']) + 'kalender/kuliah-' + item['id'] + '.ics'
                         if item.get('lecture_start') or item['department'] == 'Ujian' else '')
@@ -782,15 +798,15 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
                 f'data-start="{e(item.get("lecture_start") or "")}" data-end="{e(item.get("lecture_end") or "")}" '
                 f'data-people="{e(people)}" data-location="{e(location)}" data-hours="{e(hours)}" data-calendar="{e(calendar)}" '
                 f'data-schedule-note="{e(item.get("schedule_note") or "")}">'
-                f'<p class="study-slot-time">{e(hours)}<span data-session-state hidden></span></p>'
+                f'<p class="study-slot-time">{icon("clock")}{e(hours)}<span data-session-state hidden></span></p>'
                 f'<div><h3 class="study-slot-title"><a href="{e(session_url)}">{e(item["title"])}</a></h3>{confirmation_badge(item)}'
-                f'<p>{e(people or "Dosen belum tercantum")}</p>{location_html}'
+                f'<p>{icon("person")}{e(people or "Dosen belum tercantum")}</p>{location_html}'
                 f'<details class="study-slot-reference"><summary>Catatan dan sumber</summary>'
                 f'<p>{e(reference)}</p></details></div></li>'
             )
         days = ''.join(
             f'<section class="study-agenda-day"><div class="study-agenda-day-head">'
-            f'<div><h3>{title}</h3><time data-agenda-date></time></div><span data-agenda-count></span></div>'
+            f'<div><h3>{title}</h3>{icon("calendar-day")}<time data-agenda-date></time></div><span data-agenda-count></span></div>'
             f'<ul class="study-agenda-list" data-agenda-list></ul><p class="study-agenda-empty" data-agenda-empty hidden>'
             f'Tidak ada sesi di jadwal hari ini.</p></section>'
             for title in ('Hari ini', 'Besok')
@@ -801,7 +817,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         schedule_days = []
         for key, slots in entries.items():
             day = date.fromisoformat(key)
-            schedule_days.append(f'<h2 id="jadwal-{key}" tabindex="-1"><time datetime="{key}">{date_label(day)}</time></h2>'
+            schedule_days.append(f'<h2 id="jadwal-{key}" tabindex="-1"><time datetime="{key}">{icon("calendar-day")}{date_label(day)}</time></h2>'
                                  f'<ul class="study-agenda-list">{"".join(slots)}</ul>')
         schedule_link = ''
         if schedule_days:
@@ -812,11 +828,12 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             (output / 'generated' / filename).write_bytes(serialized)
             page('jadwal-lengkap/', 'Jadwal lengkap · ' + block_name,
                  f'Daftar sesi {block_name} dalam WITA beserta status konfirmasi yang diketahui.',
-                 f'<section class="study-section" data-full-schedule><h1>Jadwal lengkap</h1>'
+                 f'<section class="study-section" data-full-schedule>'
+                 f'<a class="link-action" href="{base}#jadwal-kuliah">@@arrow-left@@ Kembali ke ringkasan jadwal</a>'
+                 '<h1>Jadwal lengkap</h1>'
                  f'<p>{e(block_name)} · WITA · {e(schedule_source)}</p>'
                  f'<div class="study-agenda-links study-schedule-nav">'
-                 '<a class="btn" data-schedule-jump hidden>Lompat ke jadwal berikutnya @@arrow-right@@</a>'
-                 f'<a class="link-action" href="{base}#jadwal-kuliah">Kembali ke ringkasan jadwal</a></div>'
+                 '<a class="btn" data-schedule-jump hidden>Lompat ke jadwal berikutnya @@arrow-right@@</a></div>'
                  + schedule_markup
                  + '</section>')
             schedule_link = (f'<a class="link-action" href="{base}jadwal-lengkap/" data-schedule-source="/generated/{filename}">'
@@ -886,8 +903,9 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         size = (output / 'dokumen' / filename).stat().st_size / 1_000_000
         file_size = f'{size:.2f}'.replace('.', ',')
         chapter_links = ''.join(
-            f'<li><a href="{pdf}#page={chapter["pdf_page"]}" target="_blank" rel="noopener">'
-            f'{e(chapter["title"])}<span class="visually-hidden"> (PDF, tab baru)</span></a></li>'
+            f'<li><a class="link-action" href="{pdf}#page={chapter["pdf_page"]}" target="_blank" rel="noopener">'
+            f'<span>{e(chapter["title"])}</span><span class="meta">hlm. {chapter["pdf_page"]}</span>'
+            '<span class="visually-hidden"> (PDF, tab baru)</span>@@external-link@@</a></li>'
             for chapter in chapters)
         chapter_list = ('<details class="study-module-chapters"><summary>Daftar bab</summary>'
                         f'<ol>{chapter_links}</ol></details>') if chapter_links else ''
@@ -1001,8 +1019,8 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             refs.append(schedule_reference(item, schedule_source))
         cards.append(card(item['department'], query,
                           calendar_link + f'<p class="eyebrow">{e(item["department"])}</p><h3>{e(item["title"])}</h3>'
-                          f'{schedule(item, False)}<p class="study-lecturers">{links or "Dosen belum tercantum"}</p>'
-                          f'<small class="material-state" data-available="{int(bool(content))}">{badge}</small>'
+                          f'{schedule(item, False)}<p class="study-lecturers">{icon("person")}{links or "Dosen belum tercantum"}</p>'
+                          f'<small class="material-state" data-available="{int(bool(content))}">{icon("file-text") if content else icon("clock")}{badge}</small>'
                           f'<details class="{"study-material" if content else "study-reference"}"><summary>Detail</summary>'
                           + content + f'<p class="meta">Sumber: {e(" · ".join(refs))}</p></details>', item['id'], date_key))
     intro = (f'Jadwal kuliah, praktikum, dan ujian {block_name}.' if course else
@@ -1104,16 +1122,16 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         </div>
         <div class="study-next-row">
         <dl class="study-next-facts" data-next-details hidden>
-          <div><dt>Waktu</dt><dd><time data-next-date></time><strong data-next-hours></strong></dd></div>
-          <div><dt>Lokasi</dt><dd data-next-room></dd></div>
-          <div><dt>Pengajar</dt><dd data-next-people></dd></div>
+          <div><dt>Waktu</dt><dd><span>{icon("calendar-day")}<time data-next-date></time></span>
+            <span>{icon("clock")}<strong data-next-hours></strong></span></dd></div>
+          <div><dt>Lokasi</dt><dd>{icon("pin")}{icon("video")}<span data-next-room></span></dd></div>
+          <div><dt>Pengajar</dt><dd>{icon("person")}<span data-next-people></span></dd></div>
         </dl>
       <div class="study-next-actions">
         <a class="btn" data-next-material hidden>Buka materi</a>
         <a class="text-link study-next-agenda" href="#jadwal-kuliah">{'Lihat agenda' if editorial else 'Jadwal lengkap'}</a>
         <a class="text-link study-next-agenda" href="#sisa-kelas">Sisa Kelas</a>
-        {f'<a class="text-link study-next-agenda" href="{base}{schedule_path}">Jadwal lengkap</a>' if editorial and scheduled else ''}
-        {f'<a class="text-link study-next-agenda" href="{base}kalender/{block_id}.ics" download>Kalender (.ics)</a>' if calendar_ids else ''}
+        {f'<a class="text-link study-next-agenda" href="{base}kalender/{block_id}.ics" download>Kalender (.ics)</a>' if calendar_ids and not editorial else ''}
       </div>
         </div>
       </div>
@@ -1122,7 +1140,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
                      + ('' if editorial else '<a href="/ruang-belajar/skdi/">Database SKDI</a>'))
     shortcuts = ('<nav class="study-shortcuts" aria-label="Pintasan Ruang Belajar">'
                  + (f'<div class="study-shortcuts-primary">{primary_links}</div>' if primary_links else '')
-                 + '<details class="study-shortcuts-more"><summary>Lainnya</summary><div>'
+                 + '<details class="study-shortcuts-more"><summary>Pintasan</summary><div>'
                  + ''.join(link(path, label) for path, label in secondary_shortcuts)
                  + '</div></details></nav>')
     visible_teachers = [x for x in roster.values() if block_id != DEFAULT_BLOCK or counts[x['id']]]
@@ -1158,9 +1176,14 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
            '<ul data-comment-list hidden></ul><p data-no-comments>Belum ada komentar yang diterbitkan.</p>')
         + '</section>'
     )
-    feedback = """
+    feedback_heading = (
+        '<summary>@@message-circle@@<h2 id="study-feedback-heading">Beri masukan</h2>'
+        '<small>Kirim kritik atau saran.</small>@@chevron-right@@</summary>'
+        if editorial else '<summary><h2 id="study-feedback-heading">Beri masukan</h2></summary>'
+    )
+    feedback = f"""
     <details class="study-section study-collapsible" id="beri-masukan">
-      <summary><h2 id="study-feedback-heading">Beri masukan</h2></summary>
+      {feedback_heading}
       <div class="study-feedback-layout">
       <div class="study-feedback-panel">
         <div class="study-feedback-intro">
@@ -1221,7 +1244,10 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             f'<a href="#{key}">{label}</a>' for key, label in sections
             if (key != 'prioritas-ujian' or blueprint) and (key != 'skill-lab' or skill_lab)
         ) + '</nav>'
-        agenda = schedule_dashboard(unified_search + shortcuts)
+        day_filter = ('<select aria-label="Filter jadwal" data-day-filter hidden>'
+                      '<option value="">Filter jadwal</option><option value="0">Hari ini</option>'
+                      '<option value="1">Besok</option></select>')
+        agenda = schedule_dashboard('<div class="agenda-tools">' + unified_search + day_filter + shortcuts + '</div>')
         practice_path = 'latihan-soal/'
         features = (
             (schedule_path, 'calendar-day', 'Jadwal Kuliah', 'Cek waktu, lokasi, dan pengajar dalam WITA.'),
@@ -1243,10 +1269,10 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
                    f'<div class="editorial-title-pair"><h1>Ruang Belajar</h1>'
                    f'<div class="study-editorial-context"><p>Blok aktif</p><strong>{e(block_name)}</strong>'
                    f'<div class="study-block-meta"><div>{block_meta}</div>{selector}</div></div>'
-                   '</div><section class="study-features" aria-labelledby="study-features-title">'
+                   f'</div>{upcoming}<section class="study-features" aria-labelledby="study-features-title">'
                    '<h2 id="study-features-title">Fitur Ruang Belajar</h2>'
                    f'<ul class="study-feature-list">{feature_rows}</ul></section>'
-                   f'{upcoming}</div></section><div class="study-index-scope">{nav}'
+                   f'</div></section><div class="study-index-scope">{nav}'
                    '<div class="editorial-inner study-editorial-schedule">'
                    + agenda + '</div>')
     else:
@@ -1257,7 +1283,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
                          '<span class="catalogue-hide">Sembunyikan katalog</span>')
     catalogue_panel = (
          f'<section class="study-section" id="kuliah">{catalogue_heading}'
-         + f'<details id="study-catalogue" class="study-catalogue"><summary>{catalogue_summary}</summary>'
+         + f'<details name="study-materials" id="study-catalogue" class="study-catalogue"><summary>{catalogue_summary}</summary>'
          + f'<p class="meta">{e(catalogue_hint)}</p>'
          + listing(''.join(cards), {x['department'] for x in active}, 'Cari materi atau dosen', catalogue=True)
          + '</details></section>')
@@ -1273,8 +1299,8 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
     page('', 'Ruang Belajar' if editorial else block_name + ' · Ruang Belajar', intro,
          ('<div class="public-editorial public-study">' if editorial else '') + heading
          + (exam_section() if course else '') + material
-         + ('' if editorial else guidelines + resources) + feedback + STUDY_QUOTE
-         + ('</div>' + STUDY_SUPPORT + '</div>' if editorial else ''))
+         + (('<div class="study-contact">' + feedback + STUDY_SUPPORT + '</div>' + STUDY_QUOTE + '</div></div>')
+            if editorial else guidelines + resources + feedback + STUDY_QUOTE))
 
     directory = []
     for person in sorted(roster.values(), key=lambda x: x['title'].casefold()):
@@ -1306,6 +1332,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
              + '<p class="meta">Catatan belajar Faisal</p>'
              + ('<p><a class="btn" href="/modul/pbl-corpus-alienum-kornea.html">Buka modul PBL kornea</a></p>'
                 if item['id'] == 'benda-asing-kornea' else '')
-             + '<div class="prose study-tutorial-intro">' + render_article(item) + '</div>'
-             + tutorial_topics(item)
-             + ('<h2>Kuliah terkait</h2><ul>' + related_links + '</ul>' if related else '') + '</article>')
+             + '<div class="tutorial-columns"><div class="prose study-tutorial-intro">'
+             + render_article(item) + '</div>' + tutorial_topics(item)
+             + ('<section><h2>Kuliah terkait</h2><ul>' + related_links + '</ul></section>' if related else '')
+             + '</div></article>')

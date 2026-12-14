@@ -137,6 +137,7 @@
   function screen(name) {
     const changed = root.dataset.screen !== name;
     root.dataset.screen = name;
+    if (name !== 'result') el('page-title').textContent = 'Latihan Soal & CBT';
     if (changed) root.dispatchEvent(new Event('quiz-screen-change'));
     for (const view of ['setup', 'quiz', 'result']) el(view).hidden = view !== name;
     el('history').hidden = name === 'quiz';
@@ -295,6 +296,7 @@
       b.append(symbol);
       b.type = 'button';
       b.dataset.index = index;
+      if (graded) b.dataset.grade = correct ? 'correct' : 'wrong';
       b.classList.toggle('is-answered', hasAnswer);
       b.classList.toggle('is-flagged', flag);
       b.setAttribute('aria-label', 'Soal ' + (index + 1) + (hasAnswer ? ', terjawab' : ', kosong') + (flag ? ', ragu' : '') + (graded ? (correct ? ', benar' : ', salah') : ''));
@@ -350,7 +352,7 @@
         label.append(answerBadge('Jawaban benar', true));
       } else if (wrong && optionIndex === chosen) {
         label.dataset.answer = 'wrong';
-        label.append(answerBadge('Jawaban kamu', false));
+        label.append(answerBadge('Jawaban kamu salah', false));
       }
       return label;
     }));
@@ -427,9 +429,15 @@
       const summary = item('summary', `Soal ${index + 1} · ${q.topic} · ${correct ? 'Benar' : answer === null ? 'Kosong' : 'Salah'}`);
       detail.append(summary, item('p', q.question));
       if (q.image) detail.append(questionFigure(q, true));
-      detail.append(item('p', answer === null ? 'Belum dijawab' : 'Jawabanmu ' + letters[answer] + ' · ' + q.options[answer]),
-        item('p', 'Kunci ' + letters[q.correct] + ' · ' + q.options[q.correct]), item('p', q.explanation));
-      detail.append(reportButton(q));
+      detail.append(item('p', answer === null ? 'Belum dijawab' : 'Jawabanmu ' + letters[answer] + ' · ' + q.options[answer]));
+      const feedback = item('div', '');
+      feedback.className = 'review-feedback';
+      feedback.dataset.grade = correct ? 'correct' : 'wrong';
+      const label = correct ? 'Jawaban benar' : answer === null ? 'Belum dijawab' : 'Jawaban kamu salah';
+      const key = item('p', 'Kunci ' + letters[q.correct] + ' · ' + q.options[q.correct]);
+      key.className = 'metpen-correct-key';
+      feedback.append(answerBadge(label, correct), item('p', q.explanation), key);
+      detail.append(feedback, reportButton(q));
       return [detail];
     });
     el('review').replaceChildren(...(breakdown.length ? breakdown : [item('p', filter === 'flag' ? 'Tidak ada soal yang ditandai ragu.' : 'Semua jawaban benar.')]));
@@ -536,6 +544,7 @@
     const blank = total - answered();
     const elapsed = Math.max(0, Math.round(((state.finishedAt ?? Date.now()) - state.startedAt) / 1000));
     screen('result');
+    el('page-title').textContent = state.mode === 'exam' ? 'Hasil simulasi' : 'Hasil latihan';
     el('expired').hidden = !state.expired;
     el('score').textContent = `${correct}/${total} · ${Math.round(correct / total * 100)}%`;
     el('summary').textContent = `${correct} benar · ${answered() - correct} salah · ${blank} kosong · ${flagged} ragu` +
@@ -578,13 +587,13 @@
     const selector = el('package');
     const available = packages.filter(option => option.dataset.block === el('block').value);
     const groups = [
-      ['Ujian resmi', available.filter(option => option.hasAttribute('data-blueprint'))],
+      [null, available.filter(option => option.hasAttribute('data-blueprint'))],
       ['Arsip ujian (UB 2021–2023)', available.filter(option => option.value.startsWith('ksi-ub-')).reverse()],
       ['Pretest', available.filter(option => option.value.startsWith('knp-pretest-'))],
       ['Per departemen', available.filter(option => option.value.startsWith('ksi-') && !option.value.startsWith('ksi-ub-'))],
     ];
     selector.replaceChildren(...groups.flatMap(([label, options]) => {
-      if (!options.length) return [];
+      if (!label || !options.length) return options;
       const group = document.createElement('optgroup');
       group.label = label;
       group.append(...options);

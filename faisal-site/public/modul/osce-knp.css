@@ -98,7 +98,6 @@
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .topic-tab:hover {
@@ -179,7 +178,6 @@
       width: 0%;
       background: var(--accent-sage);
       border-radius: var(--radius-pill);
-      transition: width 0.25s ease;
     }
 
     .score-actions {
@@ -198,7 +196,6 @@
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .btn-ghost:hover {
@@ -263,7 +260,6 @@
       width: 18px;
       height: 18px;
       color: var(--text-secondary);
-      transition: transform 0.2s ease;
       flex-shrink: 0;
     }
 
@@ -554,7 +550,6 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
       cursor: zoom-in;
     }
 
@@ -688,7 +683,6 @@
       border-radius: var(--radius-md);
       padding: 11px 14px;
       margin-bottom: 8px;
-      transition: border-color 0.15s ease;
     }
 
     .checklist-item.done-2 {
@@ -730,7 +724,6 @@
       font-weight: 600;
       padding: 5px 10px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .score-pill:hover {
@@ -811,7 +804,6 @@
       border-radius: 8px;
       padding: 8px 11px;
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .case-step-item:hover {

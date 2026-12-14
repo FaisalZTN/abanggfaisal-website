@@ -90,7 +90,6 @@
       .score-value { font-size: 1.5rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
       .score-total { font-size: .7rem; font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
       .nbl-badge, .nbl-badge.passed { border: 0; padding: 0; background: transparent; }
-      :root:not([data-theme="light"]) .nbl-badge:not(.passed) { color: #f3cf99; }
       .progress-track { height: 6px; background: var(--border-subtle); }
       .score-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .btn-ghost {
@@ -134,7 +133,7 @@
   .module-ksi .osce-title { max-inline-size: none; }
   .module-ksi .section-block { margin-bottom: 0; padding: 0 12px 12px; }
   .module-ksi .section-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); }
-  .module-ksi .section-card summary {
+  .module-ksi .section-card > summary {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     column-gap: 10px;
@@ -142,7 +141,7 @@
     list-style: none;
     font: 650 14px/1.4 Inter, sans-serif;
   }
-  .module-ksi .section-card summary::before {
+  .module-ksi .section-card > summary::before {
     content: counter(section, decimal-leading-zero);
     color: var(--accent-sage);
     font-size: 12px;
@@ -152,3 +151,99 @@
   .concept-grid, .disease-grid, .visual-grid { grid-template-columns: minmax(0, 1fr); }
   .theme-toggle-btn { min-height: 44px; }
 }
+
+:root:not([data-theme="light"]) body {
+  --bg-base: #18261f;
+  --bg-surface: #20352c;
+  --bg-card: #20352c;
+  --bg-card-hover: #30493e;
+  --text-primary: #f0f0df;
+  --text-secondary: #c0cbbd;
+  --text-muted: #b6c3b6;
+  --accent-sage: #c0d7a7;
+  --border-subtle: #48584b;
+}
+body .osce-container { max-width: 1152px; margin-inline: auto; min-width: 0; }
+body .osce-title { font: 400 clamp(2.25rem,5vw,3rem)/1.16 "Instrument Serif",serif; }
+body .topic-tabs { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 8px; }
+body .topic-tab { min-height: 52px; white-space: normal; text-align: left; border-radius: 6px; }
+body .score-panel { border-radius: 8px; }
+.nbl-badge:not(.passed) { color: #f3cf99; }
+:root[data-theme="light"] .nbl-badge:not(.passed) { color: #784815; }
+body :is(.score-btn,.score-pill) { min-width: 44px; min-height: 44px; border-radius: 6px; border-color: var(--text-secondary); }
+.module-ksi .score-btn:is(.active-0,.active-1) { color: var(--text-primary); }
+body [aria-pressed=true]:is(.score-btn,.score-pill) { outline: 2px solid currentColor; outline-offset: -4px; }
+body :focus-visible { outline: 3px solid var(--accent-sage); outline-offset: 2px; }
+#topicContent :is(.section-title,.section-heading) { font: 400 clamp(1.7rem,3vw,2.25rem)/1.25 "Instrument Serif",serif; }
+#topicContent :is(.section-card,.disease-card,.concept-card,.checklist-group) { border-radius: 8px; box-shadow: none; }
+/* The KSI bank uses disclosures. Anatomy and neurology show parallel cards. */
+.module-ksi #topicContent .disease-grid { grid-template-columns: minmax(0,1fr); gap: 8px; }
+.disease-bank-wrap { container-type: inline-size; }
+.disease-bank-wrap .disease-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@container (min-width: 30rem) {
+  .disease-bank-wrap .disease-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (min-width: 43rem) {
+  .disease-bank-wrap .disease-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.disease-bank-wrap .disease-card {
+  background: var(--bg-base);
+  overflow-wrap: anywhere;
+}
+.disease-bank-wrap :is(.bank-key-pill, .bank-ask-pill) { max-width: 100%; white-space: normal; }
+.disease-bank-wrap .sub-tab { max-width: 100%; overflow-wrap: anywhere; }
+.disease-bank-wrap .sub-tab.active { border-color: var(--accent-sage); }
+
+#topicContent .disease-name { cursor: pointer; min-height: 44px; align-items: center; margin: 0; }
+#topicContent .disease-name::after { content: "+" / ""; margin-left: auto; }
+#topicContent details[open] > .disease-name::after { content: "−" / ""; }
+#topicContent .disease-card:has(summary) { padding-block: 4px; }
+#topicContent .disease-meta { padding-block: 8px; }
+@media (min-width: 960px) {
+  body .osce-container { display: grid; grid-auto-flow: dense; grid-template-columns: minmax(0,1fr) 336px; gap: 16px 32px; align-items: start; }
+  .osce-container > * { grid-column: 1/-1; min-width: 0; }
+  .osce-container > .score-panel { grid-column: 2; grid-row: auto; position: sticky; top: 16px; display: grid; gap: 12px; }
+  .osce-container > #topicContent { grid-column: 1; }
+  .osce-container .score-actions { display: grid; }
+  .osce-container .score-info { min-width: 0; }
+  .osce-container .score-top { display: flex; flex-wrap: wrap; gap: 8px; }
+  #topicContent .concept-grid { grid-template-columns: 1fr; }
+  #topicContent .concept-card { border: 0; background: transparent; padding: 0; }
+  #topicContent .capsule-item { background: transparent; border: 0; border-bottom: 1px solid var(--border-subtle); border-radius: 0; }
+  #topicContent .visual-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+
+
+:root[data-theme="light"] {
+  --bg-base: #f6f4ed;
+  --bg-surface: #ffffff;
+  --bg-card: #edf3ee;
+  --bg-card-hover: #e2ece4;
+  --border-subtle: rgba(21, 58, 43, 0.14);
+  --border-strong: rgba(21, 58, 43, 0.30);
+  --text-primary: #24392f;
+  --text-secondary: #3b594d;
+  --text-muted: #506356;
+  --accent-sage: #1e6b45;
+  --accent-sage-dim: rgba(30, 107, 69, 0.11);
+  --accent-orange: #874119;
+  --accent-warn-bg: rgba(201, 91, 43, 0.09);
+  --accent-warn-border: rgba(201, 91, 43, 0.32);
+  --on-accent: #ffffff;
+  --on-orange: #ffffff;
+  --progress-start: #3a8f63;
+  --score1-color: #805010;
+}
+:root[data-theme="light"] :is(.topic-tab.active, .score-pill.active-1, .score-pill.active-2, .case-step-item.checked .case-step-num) {
+  color: var(--on-accent);
+}
+.osce-header .theme-toggle-btn {
+  min-height: 44px;
+  padding: .5rem .75rem;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--text-secondary);
+  border-radius: 6px;
+  cursor: pointer;
+}
+:is(.module-kms, .module-knp) .theme-toggle-btn { float: right; margin-left: .5rem; }

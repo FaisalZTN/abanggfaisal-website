@@ -539,7 +539,7 @@ const TOPIC_DATA = {
       const tabsHtml = Object.entries(DISEASE_BANK)
         .map(
           ([key, val]) =>
-            `<button class="sub-tab disease-region-tab ${key === currentDiseaseRegion ? "active" : ""}" data-region="${key}" type="button">${val.label}</button>`
+            `<button class="sub-tab disease-region-tab ${key === currentDiseaseRegion ? "active" : ""}" aria-pressed="${key === currentDiseaseRegion}" data-region="${key}" type="button">${val.label}</button>`
         )
         .join("");
       const cardsHtml = DISEASE_BANK[currentDiseaseRegion].items
@@ -553,7 +553,9 @@ const TOPIC_DATA = {
           `
         )
         .join("");
+      const hadFocus = mount.contains(document.activeElement);
       mount.innerHTML = `<div class="sub-tabs">${tabsHtml}</div><div class="disease-grid">${cardsHtml}</div>`;
+      if (hadFocus) mount.querySelector(".sub-tab.active").focus({ preventScroll: true });
     }
 
     let currentTopic = "anamnesis";
@@ -723,6 +725,7 @@ const TOPIC_DATA = {
           <div class="section-body">${casesHtml}</div>
         </article>
       `;
+      osceReadingLinks(container);
 
       const compact = matchMedia("(max-width: 600px)").matches;
       container.querySelectorAll(".section-card").forEach((card, index) => {

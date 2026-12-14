@@ -42,7 +42,39 @@ function osceSyncSections(container, openSections) {
   });
 }
 
-{
+// Allow for wrapping titles and KSI's nested disease disclosures.
+const osceHeadingSizes = new ResizeObserver(entries => {
+  for (const { target } of entries) {
+    target.parentElement.style.setProperty('--heading-height', target.offsetHeight + 'px');
+  }
+});
+
+function osceReadingLinks(container) {
+  osceHeadingSizes.disconnect();
+  for (const title of container.querySelectorAll('.section-header, .section-heading')) {
+    osceHeadingSizes.observe(title);
+  }
+  const checklist = container.querySelector('.score-pill, .score-btn');
+  const section = checklist?.closest('.section-card') || checklist?.closest('.section-block');
+  if (section) section.id = 'tilik';
+  for (const button of container.querySelectorAll('.toggle-answer-btn, .case-toggle-btn')) {
+    button.setAttribute('aria-controls', button.dataset.target || 'case-answer-' + button.dataset.caseIdx);
+    button.setAttribute('aria-expanded', 'false');
+  }
+  container.querySelectorAll('.checklist-item').forEach((item, index) => {
+    const label = item.querySelector('.check-text, .checklist-text');
+    const group = item.querySelector('.score-btn-group, .score-btns');
+    if (!label || !group) return;
+    label.id ||= 'checklist-step-' + (index + 1);
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-labelledby', label.id);
+  });
+  container.querySelectorAll('.score-pill, .score-btn').forEach(button => {
+    button.setAttribute('aria-pressed', button.classList.contains('active-' + button.textContent));
+  });
+}
+
+if (!document.body.classList.contains('module-kms')) {
   const modal = document.getElementById('lightboxModal');
   const close = document.getElementById('lightboxClose');
   let trigger;
@@ -69,3 +101,26 @@ function osceSyncSections(container, openSections) {
     }
   });
 }
+
+// The checklist is rendered dynamically and starts collapsed on small screens.
+function revealOsceAnchor() {
+  if (!['#tilik', '#skor', '#topicContent'].includes(location.hash)) return;
+  const section = document.getElementById(location.hash.slice(1));
+  if (!section) return;
+  if (section.matches('details')) section.open = true;
+  section.querySelector(':scope > .section-header[aria-expanded="false"]')?.click();
+  section.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+window.addEventListener('hashchange', revealOsceAnchor);
+document.addEventListener('DOMContentLoaded', revealOsceAnchor);
+
+// Only animate explicit changes, never the initial render or score updates.
+document.addEventListener('click', event => {
+  const header = event.target.closest('button.section-header');
+  if (header) header.closest('.section-card').classList.add('motion-ready');
+  const toggle = event.target.closest('.toggle-answer-btn, .case-toggle-btn');
+  if (toggle) {
+    const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+    toggle.setAttribute('aria-expanded', String(panel.matches('.visible, .open')));
+  }
+});

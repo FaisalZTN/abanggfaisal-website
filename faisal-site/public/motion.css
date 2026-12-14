@@ -1,0 +1,196 @@
+:root {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-panel: 500ms var(--motion-ease);
+  --motion-dialog: 400ms var(--motion-ease);
+  --motion-dropdown: 300ms var(--motion-ease);
+  --motion-theme: 300ms var(--motion-ease);
+  --motion-chevron: 250ms var(--motion-ease);
+  --motion-feedback: 150ms var(--motion-ease);
+}
+
+/* Keep the heading inside its own panel, including during collapse. */
+@media screen {
+  .resep-list details > summary,
+  #topicContent :is(.section-header, .section-heading, summary.disease-name) {
+    position: sticky;
+    top: var(--reading-top, 0px);
+    z-index: 2;
+    outline-offset: -3px;
+  }
+  .resep-list details > summary { background: var(--osce-card); }
+  .resep-panel :is(a, button) { scroll-margin-top: 4rem; }
+  #topicContent .section-card { overflow: clip; }
+  #topicContent button.section-header { background: var(--bg-card); }
+  #topicContent summary.section-header { background: var(--bg-surface); }
+  #topicContent .section-heading {
+    background: var(--bg-base);
+    margin-bottom: 0;
+    padding-bottom: 12px;
+  }
+  #topicContent summary.disease-name {
+    top: var(--heading-height);
+    z-index: 1;
+    background: var(--bg-surface);
+    list-style: none;
+    overflow-wrap: anywhere;
+  }
+  #topicContent :is(.section-body, .section-block) :is(button, summary, a, [tabindex]) {
+    scroll-margin-top: calc(var(--heading-height) + .5rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Animate surfaces, not every descendant of a long study page. */
+  body, body > header, .editorial-forest, .editorial-paper, .resep-list details,
+  .section-card, .section-heading, .score-panel, .osce-header, .concept-card, .disease-card {
+    transition: color var(--motion-theme), background-color var(--motion-theme), border-color var(--motion-theme);
+  }
+  button, a, summary, .checklist-item, .case-step-item, .visual-card {
+    transition: color var(--motion-feedback), background-color var(--motion-feedback),
+                border-color var(--motion-feedback), transform var(--motion-feedback);
+  }
+  .progress-fill { transition: width var(--motion-feedback); }
+  details > summary::after { transition: background-size var(--motion-chevron), rotate var(--motion-chevron); }
+  .section-header .chevron { transition: transform var(--motion-chevron); }
+  .study-material-disclosures > section > details { transition: padding-block-end var(--motion-panel); }
+  .study-material-disclosures > section > details[open] > summary { animation: panel-arrival var(--motion-panel); }
+  @keyframes panel-arrival {
+    from { translate: 0 .375rem; opacity: .75; }
+  }
+  .section-header::after { transition: rotate var(--motion-chevron); }
+  .section-header[aria-expanded="true"]::after,
+  details[open] > :is(.section-header, .disease-name)::after { rotate: 180deg; }
+
+  @supports (transition-behavior: allow-discrete) {
+    dialog, dialog::backdrop, .lightbox-modal {
+      opacity: 0;
+      transition: opacity var(--motion-dialog), display var(--motion-dialog) allow-discrete,
+                  overlay var(--motion-dialog) allow-discrete;
+    }
+    dialog[open], dialog[open]::backdrop, .lightbox-modal.open { opacity: 1; }
+    dialog:not([open]), dialog:not([open])::backdrop, .lightbox-modal:not(.open) {
+      pointer-events: none;
+      interactivity: inert;
+    }
+    @starting-style {
+      dialog[open], dialog[open]::backdrop, .lightbox-modal.open { opacity: 0; }
+    }
+  }
+
+  /* The browser reverses interrupted transitions and retains native disclosure state. */
+  @supports (transition-behavior: allow-discrete) and (interpolate-size: allow-keywords) {
+    .study-block-picker, #mobileMenu, #nav { --panel-time: var(--motion-dropdown); }
+    @media (max-width: 700px) {
+      .study-block-picker { --panel-time: var(--motion-dialog); }
+    }
+    details::details-content {
+      --motion: var(--panel-time, var(--motion-panel));
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      overflow-clip-margin: 6px;
+      transition: block-size var(--motion), opacity var(--motion),
+                  content-visibility var(--motion) allow-discrete;
+    }
+    details[open]::details-content { block-size: auto; opacity: 1; }
+
+    /* Fixed sheets must stay relative to the viewport. */
+    .study-block-picker::details-content {
+      overflow: visible;
+      block-size: auto;
+      opacity: 1;
+    }
+    .study-picker-panel {
+      transition: opacity var(--panel-time), translate var(--panel-time);
+    }
+    @starting-style {
+      .study-block-picker[open] .study-picker-panel { opacity: 0; translate: 0 -.375rem; }
+    }
+    .study-block-picker:not([open]) .study-picker-panel {
+      opacity: 0;
+      translate: 0 -.375rem;
+      pointer-events: none; interactivity: inert;
+    }
+    @media (max-width: 700px) {
+      @starting-style {
+        .study-block-picker[open] .study-picker-panel { translate: 0 .75rem; }
+      }
+      .study-block-picker:not([open]) .study-picker-panel { translate: 0 .75rem; }
+      .study-picker-backdrop {
+        transition: opacity var(--panel-time), display var(--panel-time) allow-discrete;
+      }
+      .study-block-picker:not([open]) .study-picker-backdrop { opacity: 0; pointer-events: none; interactivity: inert; }
+      @starting-style { .study-block-picker[open] .study-picker-backdrop { opacity: 0; } }
+    }
+
+    /* Panels controlled by buttons retain their existing display modes. */
+    :is(.section-body, .case-answer, .module-ksi .case-steps, .study-feedback-form,
+        .skdi-extra-filters, #mobileMenu, #nav, #metpen-explanation) {
+      --motion: var(--panel-time, var(--motion-panel));
+      interpolate-size: allow-keywords;
+      transition: block-size var(--motion), opacity var(--motion), translate var(--motion),
+                  padding-block var(--motion), margin-block var(--motion), display var(--motion) allow-discrete;
+    }
+    .section-card:not(.open) > .section-body, .case-answer:not(.visible),
+    .module-ksi .case-steps:not(.open), .study-feedback-form[hidden], #metpen-explanation[hidden],
+    #mobileMenu.hidden {
+      block-size: 0;
+      opacity: 0;
+      margin-block: 0;
+      padding-block: 0;
+      pointer-events: none; interactivity: inert;
+    }
+    @media (max-width: 900px) {
+      #nav:not(.open) { block-size: 0; opacity: 0; translate: 0 -.375rem; pointer-events: none; interactivity: inert; }
+    }
+    @media (max-width: 740px) {
+      .skdi-filter-toggle[aria-expanded="false"] + .skdi-extra-filters {
+        block-size: 0;
+        opacity: 0;
+        pointer-events: none; interactivity: inert;
+      }
+    }
+    @starting-style {
+      .section-card.motion-ready.open > .section-body, .case-answer.visible, .module-ksi .case-steps.open,
+      .study-feedback-form:not([hidden]), #metpen-explanation:not([hidden]), #mobileMenu:not(.hidden) {
+        block-size: 0;
+        opacity: 0;
+        margin-block: 0;
+        padding-block: 0;
+      }
+      @media (max-width: 900px) {
+        #nav.open { block-size: 0; opacity: 0; translate: 0 -.375rem; }
+      }
+      @media (max-width: 740px) {
+        .skdi-filter-toggle[aria-expanded="true"] + .skdi-extra-filters { block-size: 0; opacity: 0; }
+      }
+    }
+    :is(.section-body, .case-answer, .module-ksi .case-steps, .study-feedback-form,
+        .skdi-extra-filters, #mobileMenu, #metpen-explanation) {
+      overflow: clip;
+      overflow-clip-margin: 6px;
+    }
+    @media (max-width: 900px) {
+      #nav { overflow: clip; overflow-clip-margin: 6px; }
+    }
+  }
+
+  @supports (appearance: base-select) and selector(select::picker(select)) {
+    @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+      main select:not([multiple], [size])::picker(select) {
+        --motion: var(--motion-dropdown);
+        opacity: 0;
+        translate: 0 -.375rem;
+        transition: opacity var(--motion), translate var(--motion),
+                    display var(--motion) allow-discrete, overlay var(--motion) allow-discrete;
+      }
+      main select:open::picker(select) { opacity: 1; translate: none; }
+      @starting-style {
+        main select:open::picker(select) { opacity: 0; translate: 0 -.375rem; }
+      }
+      main select::picker-icon { transition: rotate var(--motion-chevron); }
+      main select:open::picker-icon { rotate: 180deg; }
+    }
+  }
+}
