@@ -1,16 +1,19 @@
 {
   "id": "kelainan-bawaan-pada-telinga",
-  "title": "Kelainan bawaan pada telinga",
+  "title": "Kelainan bawaan pada telinga serta trauma telinga, benda asing, dan serumen",
   "department": "Ilmu Penyakit THT-BKL",
   "teachers": [
-    "dr-rina-desdwi-utami-s"
+    "dr-shinta-devi-aguslia"
   ],
   "number": 18,
   "source_page": "10",
   "status": "published",
   "lecture_date": "2026-12-15",
-  "schedule_page": 4,
-  "lecture_start": "08:00",
-  "lecture_end": "09:00",
-  "lecture_location": "RKB 4"
+  "lecture_start": "10:00",
+  "lecture_end": "12:00",
+  "lecture_location": "RKB 4",
+  "schedule_source": "Pengumuman Perkuliahan Vorticosa · jadwal 15 Desember 2026",
+  "schedule_confirmation": "confirmed",
+  "schedule_note": "Jadwal bisa berubah.",
+  "notes": "Hadir tepat waktu. Dianjurkan tiba 30 menit sebelum kuliah. Isi presensi fisik melalui koti."
 }
