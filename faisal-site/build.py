@@ -110,6 +110,7 @@ inter_url = asset('fonts/inter-latin.woff2')
 style_data = (P / 'public/style.css').read_bytes().replace(b'/fonts/inter-latin.woff2', inter_url.encode())
 style_data += b'\n' + (P / 'public/motion.css').read_bytes()
 style_url = asset('style.css', style_data)
+celestial_icons = asset('celestial-icons.svg')
 script_url=asset('app.js')
 journal_story_url=asset('journal-story.js')
 theme_bootstrap = '''<script>
@@ -123,7 +124,6 @@ theme_bootstrap = '''<script>
     }
   } catch {}
   document.documentElement.classList.toggle('dark', dark);
-  document.querySelector('meta[name=theme-color]').content = dark ? '#18261f' : '#f6f4ed';
 })();
 </script>'''
 admin = D / 'admin/index.html'
@@ -208,7 +208,7 @@ def write(path,title,desc,body,section='home',item=None):
     extra += structured_data(kind, canonical, title, desc, 'https://abanggfaisal.my.id' + image, item)
     nav=''.join(f'<a href="{url}"'+(' aria-current="page"' if section==key else '')+f'>{name}</a>' for key,url,name in [('home','/','Home'),('journal','/journal/','Journal'),('study','/ruang-belajar/','Ruang Belajar'),('shop','/shop/','Shop'),('about','/about/','About')])
     reading_mode = ' data-journal-reading="manuscript"' if section == 'journal' and item else ''
-    page=f'''<!doctype html><html lang="id"{reading_mode}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)} — {brand}.</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="{'article' if kind == 'Article' else 'website'}">{extra}<meta name="theme-color" content="#f6f4ed">{theme_bootstrap}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="{inter_url}" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{style_url}"><script src="{script_url}" defer></script>{'<meta name="robots" content="noindex,nofollow">' if noindex or path=='/404.html' else ''}</head><body><a class="skip" href="#main">Lewati ke konten</a><header><div class="container header-inner"><a class="brand" href="/">{brand}<span>.</span></a><button id="menu" aria-controls="nav" aria-expanded="false"><span class="site-menu-open visually-hidden">Menu</span><span class="site-menu-close"><span class="visually-hidden">Tutup</span><span aria-hidden="true">×</span></span> {site_icon("menu")}</button><nav id="nav" aria-label="Navigasi utama"><span class="site-nav-capsule" aria-hidden="true"></span><div class="site-nav-links">{nav}</div></nav><button id="theme" aria-label="Mode gelap" aria-pressed="false">{theme_icon}</button></div></header><div class="visually-hidden" id="site-route-status" role="status"></div><main id="main" class="container">{'<p class="notice">PRATINJAU · Termasuk konten draft untuk pemeriksaan.</p>' if preview else ''}{body}</main><footer class="container site-footer">
+    page=f'''<!doctype html><html lang="id"{reading_mode}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)} — {brand}.</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="{'article' if kind == 'Article' else 'website'}">{extra}<meta name="theme-color" content="#0c1446">{theme_bootstrap}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="{inter_url}" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{style_url}"><link rel="stylesheet" href="/celestial.css"><script src="{script_url}" defer></script>{'<meta name="robots" content="noindex,nofollow">' if noindex or path=='/404.html' else ''}</head><body><a class="skip" href="#main">Lewati ke konten</a><header><div class="container header-inner"><a class="brand" href="/">{brand}<span>.</span></a><button id="menu" aria-controls="nav" aria-expanded="false"><span class="site-menu-open visually-hidden">Menu</span><span class="site-menu-close"><span class="visually-hidden">Tutup</span><span aria-hidden="true">×</span></span> {site_icon("menu")}</button><nav id="nav" aria-label="Navigasi utama"><span class="site-nav-capsule" aria-hidden="true"></span><div class="site-nav-links">{nav}</div></nav><button id="theme" aria-label="Mode gelap" aria-pressed="false">{theme_icon}</button></div></header><div class="visually-hidden" id="site-route-status" role="status"></div><main id="main" class="container">{'<p class="notice">PRATINJAU · Termasuk konten draft untuk pemeriksaan.</p>' if preview else ''}{body}</main><footer class="container site-footer">
       <blockquote class="site-footer-quote">“Jangan lupa berdoa, tanpa Tuhan kita bukan siapa-siapa.”</blockquote>
       <div class="site-footer-main">
         <div class="site-footer-brand">
@@ -231,7 +231,7 @@ def write(path,title,desc,body,section='home',item=None):
         <small>© 2026 {brand}.</small>
         <button id="back-to-top" type="button">{site_icon("arrow-up")} Ke atas</button>
       </div>
-    </footer>{analytics}</body></html>'''
+    </footer><div class="celestial-grid" aria-hidden="true"></div>{analytics}</body></html>'''
     page = re.sub(r'@@(arrow-left|arrow-right|external-link|chevron-left|chevron-right|stethoscope|database|calendar-day|target|checklist|file-text|coffee|message-circle)@@',
                   lambda match: site_icon(match[1]), page)
     for src in re.findall(r'<img[^>]+src="([^"]+)"',body):
@@ -279,21 +279,22 @@ def home_voucher(product):
 
 ringkaspaham = next((p for p in products if p['id'] == 'ringkaspaham' and available(p) and p.get('coupon_code')), None)
 home_destinations = (
-    ('Ruang Belajar', '/ruang-belajar/', 'Jadwal, materi, dan tutorial kuliah.'),
-    ('Journal', '/journal/', 'Tulisan dan refleksi personal.'),
-    ('Shop', '/shop/', 'Karya digital dan materi belajar.'),
-    ('About', '/about/', 'Kenali Faisal dan cerita di balik situs ini.'),
+    ('Ruang Belajar', '/ruang-belajar/', 'Jadwal, materi, dan tutorial kuliah.', 'book'),
+    ('Journal', '/journal/', 'Tulisan dan refleksi personal.', 'feather'),
+    ('Shop', '/shop/', 'Karya digital dan materi belajar.', 'shopping-bag'),
+    ('About', '/about/', 'Kenali Faisal dan cerita di balik situs ini.', 'user'),
 )
 destination_cards = []
-for destination_title, url, summary in home_destinations:
-    schedule = '<a class="link-action" href="/ruang-belajar/#jadwal-kuliah">Jadwal kuliah hari ini</a>' if url == '/ruang-belajar/' else ''
+for destination_title, url, summary, icon in home_destinations:
+    schedule = '<a class="link-action" href="/ruang-belajar/#jadwal-kuliah">Jadwal kuliah hari ini @@arrow-right@@</a>' if url == '/ruang-belajar/' else ''
     destination_cards.append(
-        f'<li><div><h3><a href="{url}">{destination_title} {site_icon("arrow-right")}</a></h3>'
+        f'<li><div><h3><a href="{url}"><svg class="destination-icon" aria-hidden="true">'
+        f'<use href="{celestial_icons}#{icon}"/></svg>{destination_title} {site_icon("arrow-right")}</a></h3>'
         f'<p>{summary}</p>{schedule}</div></li>'
     )
 home_links = f"""
 <section class="section site-destinations" aria-labelledby="site-destinations-title">
-  <h2 id="site-destinations-title">Jelajahi situs</h2>
+  <h2 id="site-destinations-title" class="visually-hidden">Jelajahi situs</h2>
   <ul>{''.join(destination_cards)}</ul>
 </section>
 """
@@ -339,7 +340,7 @@ shop_description = 'Langganan aplikasi dan voucher digital.'
 shop_catalog = '<ul class="shop-catalog" aria-label="Produk Shop">' + ''.join(map(shop_listing, shop_items)) + '</ul>'
 write('/shop/', 'Shop', shop_description, f"""
   <div class="public-editorial public-shop">
-    <section class="editorial-forest">
+    <section class="editorial-forest celestial-hero">
       <div class="editorial-inner editorial-title-pair">
         <h1>Shop</h1><p class="intro">{e(shop_description)}</p>
       </div>
@@ -378,33 +379,32 @@ def journal_index_card(item, featured=False):
 
 write('/', 'Ruang untuk berpikir, menulis, dan berkarya', 'Journal personal dan karya digital Faisal.', f"""
   <div class="public-editorial public-home">
-    <section class="editorial-forest">
-      <div class="editorial-inner editorial-home-hero">
-        <div>
-          <h1>Thoughts to keep.<br><em>Stories to share.</em></h1>
+    <section class="celestial-hero">
+      <div class="editorial-inner">
+        <div class="home-intro">
+          <h1 lang="en">Thoughts to keep.<br>Stories to share.</h1>
           <p class="intro">Ruang kecil untuk merawat rasa ingin tahu, menuliskan pengalaman, dan membagikan karya yang berguna.</p>
-          <div class="actions"><a class="btn" href="/journal/">Jelajahi Journal @@arrow-right@@</a>
-            <a class="link-action" href="/shop/">Temukan karya saya @@arrow-right@@</a></div>
+          <div class="actions"><a class="btn" href="/ruang-belajar/">Jelajahi Ruang Belajar @@arrow-right@@</a>
+            <a class="btn secondary" href="/journal/">Baca Journal</a></div>
         </div>
-        {art(1, 'a quiet place to begin')}
+        {home_links}
       </div>
     </section>
-    {f'<div class="editorial-inner editorial-band">{home_voucher(ringkaspaham)}</div>' if ringkaspaham else ''}
     <section class="editorial-inner editorial-band" aria-labelledby="home-journal-title">
-      <div class="editorial-section-head"><h2 id="home-journal-title">From the journal.</h2>
+      <div class="editorial-section-head"><h2 id="home-journal-title"><span lang="en">From the journal.</span><span>Journal</span></h2>
         <a class="link-action" href="/journal/">Semua tulisan @@arrow-right@@</a>
       </div>
       <div class="editorial-journal-list">{''.join(map(journal_index_card, articles[:3]))}</div>
     </section>
-    <div class="editorial-inner">{home_links}</div>
+    {f'<div class="editorial-inner editorial-band">{home_voucher(ringkaspaham)}</div>' if ringkaspaham else ''}
     <section class="editorial-inner editorial-band" aria-labelledby="home-shop-title">
-      <div class="editorial-section-head"><h2 id="home-shop-title">Made with intention.</h2>
+      <div class="editorial-section-head"><h2 id="home-shop-title"><span lang="en">Made with intention.</span><span>Shop</span></h2>
         <a class="link-action" href="/shop/">Kunjungi Shop @@arrow-right@@</a>
       </div>
       {shop_catalog}
     </section>
     <section class="editorial-inner editorial-band editorial-statement">
-      <h2>Belajar. Mencatat.<br><em>Berbagi.</em></h2>
+      <h2>Belajar. Mencatat. Berbagi.</h2>
       <div><p class="intro">Saya Faisal, mahasiswa kedokteran yang tertarik pada proses belajar, tulisan reflektif, dan desain. Website ini menjadi ruang untuk mempertemukan ketiganya.</p>
         <a class="link-action" href="/about/">Kenali saya lebih dekat @@arrow-right@@</a></div>
     </section>
@@ -419,13 +419,13 @@ journal_filters = ''.join(
 )
 write('/journal/', 'Journal', journal_description, f"""
     <section class="journal-index-hero">
-      <div class="journal-index-inner">
-        <div class="journal-index-heading"><h1>Journal</h1><div>
+      <div class="celestial-hero">
+        <div class="journal-index-heading journal-index-inner"><h1>Journal</h1><div>
           <p>{e(journal_description)}</p>
           <a href="#arsip">Lihat arsip <span aria-hidden="true">↓</span></a>
         </div></div>
-        {journal_index_card(articles[0], featured=True) if articles else ''}
       </div>
+      <div class="journal-index-inner">{journal_index_card(articles[0], featured=True) if articles else ''}</div>
     </section>
     <section class="journal-index-archive journal-index-inner" id="arsip" aria-labelledby="journal-archive-title">
       <div class="journal-archive-heading">
@@ -577,7 +577,7 @@ if contact_email or (contact and profile.get('contact_approved') is True):
       <div><p>Untuk kolaborasi, pertanyaan tentang karya, atau sekadar menyapa.</p>{contact_action}</div>
     </section>'''
 about = f'''<div class="about-portfolio public-editorial public-about">
-  <section class="editorial-forest" aria-labelledby="about-title">
+  <section class="editorial-forest celestial-hero" aria-labelledby="about-title">
   <div class="editorial-inner about-profile-hero">
     <div>
       <p class="about-kicker">PROFIL & PORTOFOLIO</p>
@@ -631,7 +631,8 @@ quiz_fields = {}
 for bank_field, filename in quiz_banks.items():
     data = (P / 'public' / filename).read_bytes()
     quiz_fields[bank_field + '_url'] = asset(filename, data)
-    quiz_fields[bank_field + '_count'] = len(json.loads(data)['questions'])
+    bank = json.loads(data)
+    quiz_fields[bank_field + '_count'] = len(bank['questions']) + len(bank.get('recall', []))
 metpen_page = (P / 'templates/metpen-quiz.html').read_text(encoding='utf-8').format(
     **quiz_fields, script_url=asset('metpen-quiz.js'),
 )

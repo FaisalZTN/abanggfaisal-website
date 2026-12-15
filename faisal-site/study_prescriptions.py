@@ -52,8 +52,8 @@ def validate(entry, blocks, valid_date):
         return
     if not valid_date(entry.get('reviewed_on')):
         raise ValueError(f'Resep {key}: tanggal peninjauan wajib diisi dengan benar.')
-    if not entry.get('diagnosis', '').strip():
-        raise ValueError(f'Resep {key}: gambaran klinis wajib diisi.')
+    if not entry.get('definition', '').strip() or not entry.get('diagnosis', '').strip():
+        raise ValueError(f'Resep {key}: definisi dan manifestasi klinis wajib diisi.')
     sources = entry.get('sources') or []
     if not sources:
         raise ValueError(f'Resep {key}: minimal satu sumber wajib dicantumkan.')
@@ -121,12 +121,21 @@ def render_regimen(regimen, e):
     html.append('<div class="resep-columns" aria-hidden="true"><span>Obat dan sediaan</span>'
                 '<span>Dosis dan aturan pakai</span><span>Durasi</span></div>')
     html.append('<ul class="resep-drugs">' + ''.join(render_drug(d, e) for d in regimen['drugs']) + '</ul>')
-    if regimen.get('prescriptions'):
-        lines = ''.join(f'<li><span>{e(x["r"])}</span><span>{e(x["s"])}</span></li>'
-                        for x in regimen['prescriptions'])
-        html.append(f'<div class="resep-rx"><h4>Contoh resep</h4><ol>{lines}</ol></div>')
     html.append('</article>')
     return ''.join(html)
+
+
+def render_example(regimen, e):
+    def line(text):
+        prefix = re.match(r'(?:atau )?R/|S\.?(?=\s)', text)
+        if not prefix:
+            return e(text)
+        return f'<b>{e(prefix[0])}</b>{e(text[prefix.end():])}'
+
+    rows = ''.join(f'<li><code>{line(x["r"])}</code>\n<code>{line(x["s"])}</code></li>\n'
+                   for x in regimen['prescriptions'])
+    return (f'<article class="resep-rx"><h3>{e(regimen["title"])}</h3>'
+            f'<ol role="list">{rows}</ol></article>')
 
 
 def prose(text, render_article):
@@ -148,13 +157,20 @@ def review_banner(item):
 
 
 def render_treatment(item, months, e, render_article):
-    sections = [f'<section><h2>Gambaran klinis</h2>{prose(item["diagnosis"], render_article)}</section>']
+    sections = [f'<section><h2>{title}</h2>{prose(item[key], render_article)}</section>'
+                for key, title in [('definition', 'Definisi penyakit'), ('diagnosis', 'Manifestasi klinis')]
+                if item.get(key, '').strip()]
+    sections.append('<section><h2>Obat dan resep</h2>')
     if item.get('non_drug', '').strip():
-        sections.append(f'<section><h2>Terapi non-obat</h2>{prose(item["non_drug"], render_article)}</section>')
-    sections.append('<section><h2>Obat dan resep</h2>'
-                    + ''.join(render_regimen(r, e) for r in item['regimens']) + '</section>')
+        sections.append(f'<h3>Terapi non-obat</h3>{prose(item["non_drug"], render_article)}')
+    sections.extend(render_regimen(r, e) for r in item['regimens'])
+    sections.append('</section><section><h2>Contoh resep</h2>')
+    examples = [render_example(r, e) for r in item['regimens'] if r.get('prescriptions')]
+    sections.extend(examples or ['<p class="resep-note">Materi ini belum memuat contoh resep.</p>'])
+    sections.append('</section><section><h2>Catatan</h2>')
     if item.get('notes', '').strip():
-        sections.append(f'<section><h2>Catatan</h2>{prose(item["notes"], render_article)}</section>')
+        sections.append(prose(item['notes'], render_article))
+    sections.append(f'<p class="resep-note">{e(REVIEW[item["review_status"]])}.</p></section>')
     sources = ''.join(
         '<li>' + (f'<a href="{e(s["url"])}">{e(s["label"])} @@external-link@@</a>' if s.get('url') else e(s['label'])) + '</li>'
         for s in item.get('sources') or [])
@@ -166,7 +182,6 @@ def render_treatment(item, months, e, render_article):
           <aside class="osce-material-source resep-source"><h2>Sumber</h2>
             <ul>{sources}</ul>
             {reviewed}
-            <p class="resep-review">{e(REVIEW[item["review_status"]])}.</p>
             {practice_link(item)}
           </aside>
         </div>'''

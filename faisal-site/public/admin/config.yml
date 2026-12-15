@@ -48,7 +48,8 @@ collections:
       - {label: Sistem, name: system, widget: select, options: [{label: Mata, value: mata}, {label: THT, value: tht}, {label: Kulit, value: kulit}]}
       - {label: Judul, name: title, widget: string}
       - {label: Ringkasan, name: summary, widget: text}
-      - {label: Gambaran klinis, name: diagnosis, widget: markdown, buttons: [bold, italic, bulleted-list, numbered-list]}
+      - {label: Definisi penyakit, name: definition, widget: markdown, buttons: [bold, italic, bulleted-list, numbered-list]}
+      - {label: Manifestasi klinis, name: diagnosis, widget: markdown, buttons: [bold, italic, bulleted-list, numbered-list]}
       - {label: Terapi non-obat, name: non_drug, widget: markdown, required: false, buttons: [bold, italic, bulleted-list, numbered-list]}
       - label: Regimen
         name: regimens

@@ -5,7 +5,9 @@
   "title": "Blefaritis",
   "status": "draft",
   "summary": "Kebersihan kelopak mata dan salep antibiotik; topik ini tidak ada pada slide kuliah.",
-  "diagnosis": "Peradangan pada tepi kelopak mata. Topik ini belum dibahas pada slide kuliah, jadi isinya ringkasan umum yang perlu dicek dengan pedoman.",
+  "definition": "Peradangan pada tepi kelopak mata.",
+  "diagnosis": "Tepi kelopak mata tampak merah, terasa gatal, dan mengalami iritasi.",
+  "notes": "Topik ini belum dibahas pada slide kuliah, jadi isinya ringkasan umum yang perlu dicek dengan pedoman.",
   "non_drug": "Bersihkan tepi kelopak mata dan kompres hangat. Langkah ini tidak berasal dari slide dan perlu diverifikasi.",
   "regimens": [
     {
@@ -33,6 +35,10 @@
   "sources": [
     {
       "label": "Belum ada slide untuk blefaritis. Isi disusun dari pola terapi mata pada slide yang sama (hlm. 34–35, 39) dan harus diverifikasi dengan PPK FKTP atau PNPK sebelum dipakai belajar."
+    },
+    {
+      "label": "MedlinePlus · Blepharitis (gambaran klinis)",
+      "url": "https://medlineplus.gov/ency/article/001619.htm"
     }
   ],
   "reviewed_on": "2026-12-13",

@@ -492,10 +492,14 @@ def render_osce(catalogue, e):
 
     return f'''
     <div class="public-editorial study-osce" data-study-osce>
-      <div class="editorial-forest">
+      <div class="celestial-hero">
         <div class="editorial-inner">
           <a class="link-action" href="{BASE}">@@arrow-left@@ Ruang Belajar</a>
           <h1>Belajar OSCE</h1>
+        </div>
+      </div>
+      <div class="editorial-forest">
+        <div class="editorial-inner">
           <div class="osce-picker" role="group" aria-label="Semester">
             <p>Semester</p><div class="osce-semester-buttons">{"".join(semesters)}</div>
           </div>
@@ -1112,7 +1116,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         ('#beri-masukan', 'Beri masukan'),
     )
     upcoming = f"""
-    <section class="study-next" id="ringkasan-jadwal" data-study-next aria-labelledby="study-next-heading">
+    <section class="study-next" id="ringkasan-jadwal" data-study-next aria-label="Ringkasan Jadwal">
       <div class="study-next-body">
         <div class="study-next-lead">
           <h2 id="study-next-heading">Ringkasan Jadwal</h2>
@@ -1258,18 +1262,18 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             ('skdi/', 'database', 'Database SKDI', 'Cari kompetensi dokter dan tandai progres belajar.'),
         )
         feature_rows = ''.join(
-            f'<li><a class="study-feature-link" href="{base}{target}" aria-labelledby="study-feature-{icon}">'
+            f'<li><a class="study-feature-link" href="{base}{target}">'
             f'<span class="study-feature-title" id="study-feature-{icon}">@@{icon}@@ {e(label)}</span>'
             f'<span class="study-feature-description">{e(description)}</span>@@arrow-right@@</a></li>'
             for target, icon, label, description in features
         )
         block_meta = ''.join(f'<p>{e(value)}</p>' for value in (
             block.get('semester'), f'Tahun ajaran {block["period"]}' if block.get('period') else '') if value)
-        heading = ('<section class="editorial-forest study-editorial-hero"><div class="editorial-inner">'
-                   f'<div class="editorial-title-pair"><h1>Ruang Belajar</h1>'
+        heading = ('<section class="editorial-forest study-editorial-hero"><div class="celestial-hero">'
+                   f'<div class="editorial-inner editorial-title-pair"><h1>Ruang Belajar</h1>'
                    f'<div class="study-editorial-context"><p>Blok aktif</p><strong>{e(block_name)}</strong>'
                    f'<div class="study-block-meta"><div>{block_meta}</div>{selector}</div></div>'
-                   f'</div>{upcoming}<section class="study-features" aria-labelledby="study-features-title">'
+                   f'</div></div><div class="editorial-inner">{upcoming}<section class="study-features" aria-labelledby="study-features-title">'
                    '<h2 id="study-features-title">Fitur Ruang Belajar</h2>'
                    f'<ul class="study-feature-list">{feature_rows}</ul></section>'
                    f'</div></section><div class="study-index-scope">{nav}'

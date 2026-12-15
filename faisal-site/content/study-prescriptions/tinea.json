@@ -5,7 +5,9 @@
   "title": "Tinea",
   "status": "published",
   "summary": "Terapi topikal dan sistemik menurut lokasi: manuum, pedis, fasialis, barbae, korporis, kruris, kapitis.",
-  "diagnosis": "Infeksi jamur dermatofita pada kulit. Pilih terapi sesuai lokasi lesi.\n- **Tip belajar dari slide:** hafalkan satu antijamur yang tersedia untuk semua lokasi, karena dosisnya mirip.",
+  "definition": "Infeksi jamur dermatofita pada kulit.",
+  "diagnosis": "Gambaran bergantung pada lokasi. Pada kulit tubuh dapat muncul ruam gatal berbentuk cincin dengan bagian tengah lebih jernih. Di sela jari kaki, kulit dapat gatal dan mengelupas.",
+  "notes": "Pilih terapi sesuai lokasi lesi.\n- **Tip belajar dari slide:** hafalkan satu antijamur yang tersedia untuk semua lokasi, karena dosisnya mirip.",
   "regimens": [
     {
       "title": "Tinea manuum",
@@ -259,6 +261,10 @@
     },
     {
       "label": "Fornas 2023 untuk tinea (slide hlm. 13): griseofulvin tab 125/250/500 mg; terbinafin tab 250 mg; ketokonazol tab 200 mg; itrakonazol kaps 100 mg; flukonazol kaps 150 mg; ketokonazol krim 2%; ketokonazol scalp solution 2%; mikonazol krim 2%."
+    },
+    {
+      "label": "CDC · Symptoms of Ringworm (gambaran klinis)",
+      "url": "https://www.cdc.gov/ringworm/signs-symptoms/index.html"
     }
   ],
   "reviewed_on": "2026-12-13",

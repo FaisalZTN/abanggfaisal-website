@@ -28,6 +28,28 @@
     return node;
   }
 
+  const sentenceSegmenter = typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter('id', { granularity: 'sentence' }) : null;
+
+  function explanationPoints(text) {
+    const list = item('ul', '');
+    list.className = 'metpen-explanation-points';
+    for (const line of text.split(/\r?\n+|(?<=;)\s+/)) {
+      const sentences = sentenceSegmenter
+        ? Array.from(sentenceSegmenter.segment(line), part => part.segment)
+        : [line];
+      let point = '';
+      for (const sentence of sentences) {
+        point += sentence;
+        if (!point.trim() || /\b(?:dr|prof|no|hlm|hal|mis|dsb|dkk|tn|ny)\.$/i.test(point.trimEnd())) continue;
+        list.append(item('li', point.trim()));
+        point = '';
+      }
+      if (point.trim()) list.append(item('li', point.trim()));
+    }
+    return list;
+  }
+
   function questionFigure(question, showCaption) {
     const figure = item('figure', '');
     figure.className = 'metpen-question-figure';
@@ -366,10 +388,10 @@
       const key = item('p', '');
       key.className = 'metpen-correct-key';
       key.append(answerBadge('Jawaban benar', true), ' ', letters[q.correct] + ' · ' + q.options[q.correct]);
-      explanation.append(answerBadge('Jawaban kamu salah', false), item('p', q.explanation), key);
+      explanation.append(answerBadge('Jawaban kamu salah', false), explanationPoints(q.explanation), key);
     } else if (checked) {
       explanation.append(item('strong', 'Jawaban benar'),
-        item('p', 'Kunci ' + letters[q.correct] + ' · ' + q.options[q.correct]), item('p', q.explanation));
+        item('p', 'Kunci ' + letters[q.correct] + ' · ' + q.options[q.correct]), explanationPoints(q.explanation));
     }
     if (checked) explanation.append(reportButton(q));
     el('prev').disabled = index === 0;
@@ -436,7 +458,7 @@
       const label = correct ? 'Jawaban benar' : answer === null ? 'Belum dijawab' : 'Jawaban kamu salah';
       const key = item('p', 'Kunci ' + letters[q.correct] + ' · ' + q.options[q.correct]);
       key.className = 'metpen-correct-key';
-      feedback.append(answerBadge(label, correct), item('p', q.explanation), key);
+      feedback.append(answerBadge(label, correct), explanationPoints(q.explanation), key);
       detail.append(feedback, reportButton(q));
       return [detail];
     });
@@ -600,10 +622,27 @@
       return [group];
     }));
     selector.value = available.some(option => option.value === preferred) ? preferred : available[0].value;
-    el('package-help').hidden = !available.some(option => option.value.startsWith('ksi-ub-'));
+    el('package-help').hidden = !selector.value.startsWith('ksi-ub-');
   }
 
   let bankRequest;
+
+  function renderRecall(questions = []) {
+    const panel = el('recall');
+    panel.open = false;
+    panel.hidden = questions.length === 0;
+    el('recall-title').textContent = `Soal recall · ${questions.length}`;
+    el('recall-list').replaceChildren(...questions.map(q => {
+      const row = item('li', '');
+      const reference = item('p', q.source);
+      reference.className = 'meta';
+      const answer = item('details', '');
+      answer.append(item('summary', 'Lihat jawaban'), item('p', q.answer));
+      if (q.note && q.note !== 'Catatan sumber: ' + q.answer) answer.append(item('p', q.note));
+      row.append(reference, item('p', q.question), answer);
+      return row;
+    }));
+  }
 
   async function readBank(url, signal) {
     const cacheKey = 'study-quiz-bank:' + url;
@@ -632,6 +671,7 @@
 
   function syncPackageUrl() {
     const selected = el('package').selectedOptions[0];
+    el('package-help').hidden = !selected.value.startsWith('ksi-ub-');
     const { label, block } = selected.dataset;
     const mode = setupForm.elements.mode.value;
     const url = new URL(location.href);
@@ -659,6 +699,7 @@
     el('deck').disabled = true;
     el('saved-session').hidden = true;
     el('load-error').hidden = true;
+    renderRecall();
     load.hidden = false;
     for (const name of ['session-count', 'session-time', 'session-review']) el(name).textContent = '';
     const deadline = setTimeout(() => request.abort(), 10_000);
@@ -670,6 +711,7 @@
       bank = data.questions;
       quota = data.quota ?? {};
       questionsById = new Map(bank.map(q => [q.id, q]));
+      renderRecall(data.recall);
     } catch {
       if (request !== bankRequest) return;
       el('load-error').hidden = false;

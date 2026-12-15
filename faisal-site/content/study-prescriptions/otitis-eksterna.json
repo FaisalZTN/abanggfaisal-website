@@ -5,7 +5,9 @@
   "title": "Otitis eksterna",
   "status": "published",
   "summary": "Radang liang telinga luar: salep antibiotik untuk sirkumskripta, tetes kombinasi untuk difus.",
-  "diagnosis": "Radang pada liang telinga luar. Terapi bergantung pada bentuk: akut sirkumskripta pada stadium infiltrat, atau akut difus.",
+  "definition": "Radang pada liang telinga luar.",
+  "diagnosis": "Nyeri telinga dapat bertambah saat daun telinga ditarik. Liang telinga bisa tampak merah, bengkak, atau mengeluarkan cairan.",
+  "notes": "Terapi bergantung pada bentuk: akut sirkumskripta pada stadium infiltrat, atau akut difus.",
   "regimens": [
     {
       "title": "OE akut sirkumskripta (stadium infiltrat)",
@@ -49,6 +51,10 @@
     },
     {
       "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    },
+    {
+      "label": "MedlinePlus · Swimmer’s ear (gambaran klinis)",
+      "url": "https://medlineplus.gov/ency/article/000622.htm"
     }
   ],
   "reviewed_on": "2026-12-13",

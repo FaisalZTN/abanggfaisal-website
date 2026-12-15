@@ -625,12 +625,12 @@ const IMAGES = {"makula": "data:image/webp;base64,UklGRnQPAABXRUJQVlA4IGgPAACwVQ
 
       // 2. Visuals
       if (t.visuals && t.visuals.length) {
+        html += `<section class="section-block">
+          <h2 class="section-heading">Referensi Visual Modul <span class="section-tag">Klik untuk Zoom</span></h2>`;
         if (state.topic === 'kulit') {
           html += `<p><a class="ksi-atlas-button ksi-atlas-gallery-link" href="/ruang-belajar/belajar-osce/ksi-1/atlas-efloresensi/">Lihat atlas efloresensi <span aria-hidden="true">→</span></a></p>`;
         }
-        html += `<section class="section-block">
-          <h2 class="section-heading">Referensi Visual Modul <span class="section-tag">Klik untuk Zoom</span></h2>
-          <div class="visual-grid">
+        html += `<div class="visual-grid">
             ${t.visuals.map(v => `
               <div class="visual-card" role="button" tabindex="0" data-img-key="${v.key}" data-img-caption="${v.title} — ${v.desc}">
                 <img class="visual-thumb" src="${IMAGES[v.key]}" alt="${v.title}" loading="lazy" />

@@ -31,7 +31,7 @@ async function checkResponsivePages(browser) {
             const css = getComputedStyle(element);
             const { x, width, height } = element.getBoundingClientRect();
             // Optional visitor counters and their status can change the footer's height.
-            return [css.display, css.backgroundColor, css.color, css.fontSize, css.padding, x, width,
+            return [css.display, element.matches('body > header') ? null : css.backgroundColor, css.color, css.fontSize, css.padding, x, width,
               element.matches('.site-footer') ? null : height];
           }));
         if (path === '/') homeLayout = layout;
@@ -43,6 +43,15 @@ async function checkResponsivePages(browser) {
     }
   }
   console.log('PASS responsive public pages and shared Home header/footer at all target widths');
+}
+
+
+async function checkExplanation(feedback, expected) {
+  const points = feedback.locator('.metpen-explanation-points');
+  await points.waitFor({ state: 'visible' });
+  const lines = await points.locator('li').allTextContents();
+  assert.ok(lines.length > 0);
+  assert.equal(lines.join('').replace(/\s+/g, ''), expected.replace(/\s+/g, ''));
 }
 
 async function checkWidth(page, name, width) {
@@ -195,7 +204,7 @@ async function checkExamPriorities(page, width) {
   assert.equal(await panel.evaluate(element => element.open), true);
   await heading.press('Enter');
   assert.equal(await panel.evaluate(element => element.open), false);
-  await page.locator('.study-feature-list').getByRole('link', { name: 'Prioritas Ujian', exact: true }).click();
+  await page.locator('.study-feature-list').getByRole('link', { name: /^Prioritas Ujian\b/ }).click();
   const priorities = page.locator('#prioritas-ujian');
   await page.waitForFunction(() => document.querySelector('.study-exam-panel').open);
   assert.equal(await priorities.locator('.study-topic > summary').count(), 9);
@@ -326,7 +335,7 @@ async function checkDashboardOverview(page, width) {
     ['Latihan Soal / CBT', practiceUrl],
     ['Database SKDI', '/ruang-belajar/skdi/'],
   ]) {
-    assert.equal(await features.getByRole('link', { name, exact: true }).getAttribute('href'), destination);
+    assert.equal(await features.getByRole('link', { name: new RegExp('^' + name + '(?: |$)') }).getAttribute('href'), destination);
   }
   assert.equal(await page.locator(`a[href="${practiceUrl}"]`).count(), 1);
   assert.ok(await features.evaluate(element => element.previousElementSibling?.matches('[data-study-next]')));
@@ -394,13 +403,18 @@ async function checkHeader(page, width) {
   }
   await checkThemeCenter();
   const highlight = isMobile ? home : header.locator('.site-nav-capsule');
-  const getBackground = locator => locator.evaluate(element => getComputedStyle(element).backgroundColor);
-  const light = await getBackground(page.locator('#main'));
-  assert.notEqual(await getBackground(highlight), 'rgba(0, 0, 0, 0)');
+  const pageBackground = () => page.locator('body').evaluate(element => getComputedStyle(element).backgroundColor);
+  const hasHighlight = () => highlight.evaluate(element => {
+    const css = getComputedStyle(element);
+    return css.backgroundColor !== 'rgba(0, 0, 0, 0)' || css.boxShadow !== 'none' ||
+      css.textDecorationLine.includes('underline');
+  });
+  const light = await pageBackground();
+  assert.ok(await hasHighlight());
   await theme.click();
   await checkThemeCenter();
-  assert.notEqual(await getBackground(page.locator('#main')), light);
-  assert.notEqual(await getBackground(highlight), 'rgba(0, 0, 0, 0)');
+  assert.notEqual(await pageBackground(), light);
+  assert.ok(await hasHighlight());
   await header.getByRole('link', { name: 'About', exact: true }).click();
   await page.waitForURL(base + '/about/');
   if (isMobile) await menu.click();
@@ -454,8 +468,13 @@ async function checkPageTransition(browser) {
         return transition;
       };
     });
-    await page.getByRole('link', { name: 'Jelajahi Journal', exact: false }).first().tap();
+    const shortcuts = page.locator('.site-destinations');
+    const schedule = shortcuts.getByRole('link', { name: 'Jadwal kuliah hari ini' });
+    const lastCard = await shortcuts.locator('li').last().boundingBox();
+    assert.ok((await schedule.boundingBox()).y >= lastCard.y + lastCard.height);
+    await page.getByRole('link', { name: 'Baca Journal', exact: true }).tap();
     await page.waitForURL('**/journal/');
+    assert.equal(await page.locator('link[href="/celestial.css"]').count(), 1);
     await page.waitForFunction(() => document.activeElement.matches('#main h1') &&
       document.querySelector('#site-route-status').textContent === 'Halaman Journal');
     await page.waitForFunction(() => document.documentElement.hasAttribute('data-page-cover-duration'));
@@ -1072,7 +1091,7 @@ async function checkSkdiTracker(browser) {
     const page = await browser.newPage({ viewport: { width, height: 800 }, isMobile: width === 360, hasTouch: width === 360 });
     try {
       await page.goto(base + '/ruang-belajar/');
-      await page.getByRole('link', { name: 'Database SKDI', exact: true }).click();
+      await page.getByRole('link', { name: /^Database SKDI\b/ }).click();
       await page.waitForURL('**/ruang-belajar/skdi/');
       await page.getByRole('heading', { name: 'Database SKDI', exact: true }).waitFor();
       const edition = page.getByLabel('Edisi SKDI');
@@ -1257,7 +1276,7 @@ async function checkStudyDesign(browser, width) {
     assert.equal(await page.locator('#sumber-belajar .study-resource-grid a[href^="https://phasemed.id/"]').count(), 2);
 
     await page.getByRole('region', { name: 'Fitur Ruang Belajar' })
-      .getByRole('link', { name: 'Belajar OSCE', exact: true }).click();
+      .getByRole('link', { name: /^Belajar OSCE\b/ }).click();
     await page.getByRole('heading', { name: 'Belajar OSCE' }).waitFor();
     await checkWidth(page, 'Belajar OSCE', width);
     const semesterButton = number => page.getByRole('button', { name: 'Semester ' + number });
@@ -1315,8 +1334,11 @@ async function checkStudyDesign(browser, width) {
         await tabs.first().press('Enter');
         assert.ok(await atlasButton.isVisible());
         const galleryLink = page.getByRole('link', { name: 'Lihat atlas efloresensi', exact: true });
+        if (mobile) {
+          assert.ok(await galleryLink.isHidden());
+          await page.locator('summary', { hasText: 'Referensi Visual Modul' }).click();
+        }
         assert.equal(await atlasButton.getAttribute('href'), await galleryLink.getAttribute('href'));
-        if (mobile) await page.locator('summary', { hasText: 'Referensi Visual Modul' }).click();
         await page.locator('.visual-grid').waitFor();
         await page.getByRole('link', { name: 'Buka atlas efloresensi' }).press('Enter');
         await page.getByRole('heading', { name: 'Atlas efloresensi', exact: true }).waitFor();
@@ -1392,7 +1414,7 @@ async function checkStudyDesign(browser, width) {
     assert.equal(await background(options.nth(question.correct)), await background(feedback.locator('.metpen-correct-key')));
     assert.ok(await feedback.getByText(/Jawaban kamu salah/).isVisible());
     assert.equal(await feedback.locator('.metpen-correct-key').textContent(), '✓ Jawaban benar ' + 'ABCDE'[question.correct] + ' · ' + question.options[question.correct]);
-    assert.ok(await feedback.getByText(question.explanation, { exact: true }).isVisible());
+    await checkExplanation(feedback, question.explanation);
     await checkWidth(page, 'Pembahasan jawaban salah', width);
     if (mobile) await page.getByRole('button', { name: 'Soal berikutnya' }).click();
     else {
@@ -1452,7 +1474,7 @@ async function checkStudyDesign(browser, width) {
     const farmakologiQuestion = await currentQuestion();
     await options.nth(farmakologiQuestion.correct).click();
     await score.click();
-    assert.ok(await feedback.getByText(farmakologiQuestion.explanation, { exact: true }).isVisible());
+    await checkExplanation(feedback, farmakologiQuestion.explanation);
     await page.reload();
     await page.getByRole('button', { name: 'Lanjutkan sesi' }).click();
     assert.equal((await currentQuestion()).id, farmakologiQuestion.id);
@@ -1493,7 +1515,7 @@ async function checkStudyDesign(browser, width) {
       if (practice) {
         await score.click();
         await media.getByText(questionWithImage.imageCaption, { exact: true }).waitFor();
-        assert.ok(await feedback.getByText(questionWithImage.explanation, { exact: true }).isVisible());
+        await checkExplanation(feedback, questionWithImage.explanation);
         await checkWidth(page, label, width);
         await page.getByRole('button', { name: 'Ganti paket/mode' }).click();
         await confirmAction();
@@ -1510,7 +1532,7 @@ async function checkStudyDesign(browser, width) {
         await page.getByRole('button', { name: 'Latihan baru' }).click();
       }
     }
-    for (const [year, count] of [[2021, 31], [2022, 69], [2023, 122]]) {
+    for (const [year, count] of [[2021, 45], [2022, 86], [2023, 139]]) {
       await page.getByLabel('Paket ujian').selectOption('ksi-ub-' + year);
       await page.getByText(count + ' soal', { exact: true }).waitFor();
       assert.equal(await packageLabel(), 'UB ' + year);
@@ -1524,7 +1546,7 @@ async function checkStudyDesign(browser, width) {
       await options.nth(question.correct).click();
       if (practice) {
         await score.click();
-        await feedback.getByText(question.explanation, { exact: true }).waitFor();
+        await checkExplanation(feedback, question.explanation);
         await checkWidth(page, 'UB ' + year, width);
         await page.getByRole('button', { name: 'Ganti paket/mode' }).click();
         await confirmAction();
@@ -1612,7 +1634,7 @@ async function checkKnpPretest(browser) {
       assert.ok(question, 'question must come from the Pretest bank');
       await options.nth(question.correct).click();
       await page.getByRole('button', { name: 'Cek jawaban' }).click();
-      assert.ok(await page.locator('#metpen-explanation').getByText(question.explanation, { exact: true }).isVisible());
+      await checkExplanation(page.locator('#metpen-explanation'), question.explanation);
       await checkWidth(page, 'Pretest Neuropsikiatri', width);
     } finally {
       await page.close();

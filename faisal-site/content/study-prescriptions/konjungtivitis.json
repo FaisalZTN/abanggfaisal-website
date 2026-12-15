@@ -5,7 +5,9 @@
   "title": "Konjungtivitis",
   "status": "published",
   "summary": "Terapi berbeda menurut penyebab: alergika, bakteri, viral, dan gonore.",
-  "diagnosis": "Pilih terapi sesuai penyebab: alergika, bakteri, viral, atau gonore.",
+  "definition": "Konjungtivitis adalah peradangan selaput yang melapisi bagian dalam kelopak dan bagian putih mata.",
+  "diagnosis": "Mata tampak merah, dapat terasa gatal atau perih, dan bisa mengeluarkan sekret. Kelopak mata dapat membengkak.",
+  "notes": "Pilih terapi sesuai penyebab: alergika, bakteri, viral, atau gonore.",
   "regimens": [
     {
       "title": "Konjungtivitis alergika",
@@ -86,6 +88,10 @@
     },
     {
       "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    },
+    {
+      "label": "MedlinePlus · Pink Eye (gambaran klinis)",
+      "url": "https://medlineplus.gov/pinkeye.html"
     }
   ],
   "reviewed_on": "2026-12-13",

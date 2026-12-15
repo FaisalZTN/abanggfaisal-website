@@ -5,6 +5,7 @@
   "title": "Otitis media akut",
   "status": "published",
   "summary": "Terapi menurut stadium: dekongestan hidung, antibiotik, analgesik, dan miringotomi pada stadium supurasi.",
+  "definition": "Otitis media akut adalah infeksi dan peradangan akut pada telinga tengah, di belakang membran timpani.",
   "diagnosis": "Stadium dan tampilan membran timpani:\n- **Oklusi tuba**: suram, retraksi, refleks cahaya hilang.\n- **Hiperemis**: hiperemis dan edema.\n- **Supurasi**: menonjol ke luar (*bulging*), berwarna kekuningan.\n- **Perforasi**: perforasi membran timpani; liang telinga luar basah atau penuh sekret.\n- **Resolusi**: membran timpani tetap perforasi atau utuh; sekret berkurang atau mengering.",
   "regimens": [
     {
@@ -105,6 +106,10 @@
     },
     {
       "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    },
+    {
+      "label": "MedlinePlus · Ear infections in adults – acute (gambaran klinis)",
+      "url": "https://medlineplus.gov/ency/article/007865.htm"
     }
   ],
   "reviewed_on": "2026-12-13",

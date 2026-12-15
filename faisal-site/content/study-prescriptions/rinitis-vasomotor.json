@@ -5,7 +5,8 @@
   "title": "Rinitis vasomotor",
   "status": "published",
   "summary": "Kortikosteroid intranasal (budesonid atau flutikason) sebagai terapi utama.",
-  "diagnosis": "Salah satu bentuk rinitis kronik yang tidak diketahui penyebabnya (idiopatik), tanpa infeksi, alergi, eosinofilia, perubahan hormonal, dan pajanan obat.",
+  "definition": "Salah satu bentuk rinitis kronik yang tidak diketahui penyebabnya (idiopatik), tanpa infeksi, alergi, eosinofilia, perubahan hormonal, dan pajanan obat.",
+  "diagnosis": "Keluhan berupa hidung tersumbat, hidung berair, dan bersin.",
   "regimens": [
     {
       "title": "Terapi",
@@ -39,6 +40,10 @@
     },
     {
       "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    },
+    {
+      "label": "MedlinePlus · Nonallergic rhinopathy (gambaran klinis)",
+      "url": "https://medlineplus.gov/ency/article/001648.htm"
     }
   ],
   "reviewed_on": "2026-12-13",

@@ -12,12 +12,10 @@
     <title>PBL Oftalmologi: Corpus Alienum Cornea Oculi & Analisis Faktor Risiko</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        @font-face { font-family: Inter; src: url("/fonts/inter-variable.woff2"); font-weight: 100 900; font-display: swap; }
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: Inter, sans-serif;
             background-color: #FAF9F6;
             color: #1E293B;
             overflow-x: hidden;
@@ -75,8 +73,9 @@
             pblThemePreference || (pblSystemTheme.matches ? 'dark' : 'light');
     </script>
     <link rel="stylesheet" href="/motion.css">
+    <link rel="stylesheet" href="/celestial.css">
 </head>
-<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+<body class="antialiased module-pbl">
 
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -383,7 +382,7 @@
                     <h3 class="font-bold text-slate-900">Matriks Diagnosis Banding Nyeri Mata Akut Pasca-Mengelas</h3>
                     <span class="text-xs text-slate-500">Geser ke samping pada layar kecil untuk melihat seluruh kolom</span>
                 </div>
-                <div class="overflow-x-auto border border-stone-200 rounded-xl">
+                <div tabindex="0" class="overflow-x-auto border border-stone-200 rounded-xl">
                     <table class="w-full text-left border-collapse text-xs sm:text-sm">
                         <thead>
                             <tr class="bg-stone-100 text-slate-800 border-b border-stone-200">
@@ -451,7 +450,7 @@
                     </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <select id="refFilterSelect" class="px-3 py-2 text-xs sm:text-sm bg-white border border-stone-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-600">
+                    <select id="refFilterSelect" aria-label="Asal referensi" class="px-3 py-2 text-xs sm:text-sm bg-white border border-stone-200 rounded-lg text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-600">
                         <option value="all">Semua Referensi (22)</option>
                         <option value="nasional">Pedoman &amp; Riset Indonesia</option>
                         <option value="internasional">Literatur Internasional</option>
@@ -827,7 +826,7 @@
                 id: 'farmakologi',
                 title: '3. Terapi Farmakologi Pasca-Ekstraksi',
                 html: `
-                    <div class="overflow-x-auto border border-stone-200 rounded-xl">
+                    <div tabindex="0" class="overflow-x-auto border border-stone-200 rounded-xl">
                         <table class="w-full text-left border-collapse text-xs sm:text-sm">
                             <thead>
                                 <tr class="bg-stone-100 text-slate-800 border-b border-stone-200">
@@ -1388,5 +1387,6 @@
             applyTheme(document.documentElement.dataset.theme);
         });
     </script>
+<div class="celestial-grid" aria-hidden="true"></div>
 </body>
 </html>

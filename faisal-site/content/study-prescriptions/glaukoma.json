@@ -5,7 +5,8 @@
   "title": "Glaukoma akut",
   "status": "published",
   "summary": "Terapi awal penurun tekanan intraokular sambil menyiapkan rujukan.",
-  "diagnosis": "Glaukoma akut adalah glaukoma akibat peningkatan tekanan intraokular yang mendadak.",
+  "definition": "Glaukoma akut adalah glaukoma akibat peningkatan tekanan intraokular yang mendadak.",
+  "diagnosis": "Pada serangan sudut tertutup akut, mata dapat terasa sangat nyeri secara mendadak. Penglihatan dapat mengabur dan muncul lingkaran berwarna di sekitar cahaya. Mual atau muntah juga dapat menyertai serangan.",
   "regimens": [
     {
       "title": "Terapi",
@@ -64,6 +65,14 @@
     },
     {
       "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    },
+    {
+      "label": "Kemenkes RI · PNPK Tata Laksana Glaukoma 2023, hlm. 11 (gambaran klinis)",
+      "url": "https://jdih.kemkes.go.id/common/dokumen/KMK%20No.%20HK.01.07-MENKES-1488-2023%20ttg%20Pedoman%20Nasional%20Pelayanan%20Kedokteran%20Tata%20Laksana%20Glaukoma-signed.pdf#page=11"
+    },
+    {
+      "label": "MedlinePlus · Glaucoma Tests (gambaran klinis)",
+      "url": "https://medlineplus.gov/lab-tests/glaucoma-tests/"
     }
   ],
   "reviewed_on": "2026-12-13",
