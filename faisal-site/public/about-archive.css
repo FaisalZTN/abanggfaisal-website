@@ -57,7 +57,7 @@
   font: 700 .8rem/1.2 system-ui; rotate: 7deg;
 }
 .archive-sticker.is-dragging { cursor: grabbing; rotate: var(--drag-tilt); }
-html:has(.about-archive) { scrollbar-gutter: stable; }
+html:has(.archive-dialog[open].reserve-scrollbar) { scrollbar-gutter: stable; }
 .archive-social {
   display: flex; align-items: center; gap: .35rem; color: white;
   inset: 0 auto auto 0; border: 3px solid white; border-radius: 2rem;

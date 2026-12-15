@@ -177,6 +177,7 @@ export function initArchive(root, signal) {
     if (src) story.prepend(heading);
     story.scrollTop = 0;
     flip.setAttribute('aria-label', 'Flip ke cerita');
+    dialog.classList.toggle('reserve-scrollbar', innerWidth > document.documentElement.clientWidth);
     dialog.showModal();
     dialog.scrollTop = 0;
     if (!reduced.matches && (!src || thumbnail?.naturalWidth)) {
