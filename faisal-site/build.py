@@ -111,6 +111,7 @@ style_data = (P / 'public/style.css').read_bytes().replace(b'/fonts/inter-latin.
 style_data += b'\n' + (P / 'public/motion.css').read_bytes()
 style_url = asset('style.css', style_data)
 celestial_icons = asset('celestial-icons.svg')
+favicon_revision = hashlib.sha256((P / 'public/favicon.svg').read_bytes()).hexdigest()[:12]
 script_url=asset('app.js')
 journal_story_url=asset('journal-story.js')
 theme_bootstrap = '''<script>
@@ -208,7 +209,7 @@ def write(path,title,desc,body,section='home',item=None):
     extra += structured_data(kind, canonical, title, desc, 'https://abanggfaisal.my.id' + image, item)
     nav=''.join(f'<a href="{url}"'+(' aria-current="page"' if section==key else '')+f'>{name}</a>' for key,url,name in [('home','/','Home'),('journal','/journal/','Journal'),('study','/ruang-belajar/','Ruang Belajar'),('shop','/shop/','Shop'),('about','/about/','About')])
     reading_mode = ' data-journal-reading="manuscript"' if section == 'journal' and item else ''
-    page=f'''<!doctype html><html lang="id"{reading_mode}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)} — {brand}.</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="{'article' if kind == 'Article' else 'website'}">{extra}<meta name="theme-color" content="#0c1446">{theme_bootstrap}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="{inter_url}" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{style_url}"><link rel="stylesheet" href="/celestial.css"><script src="{script_url}" defer></script>{'<meta name="robots" content="noindex,nofollow">' if noindex or path=='/404.html' else ''}</head><body><a class="skip" href="#main">Lewati ke konten</a><header><div class="container header-inner"><a class="brand" href="/">{brand}<span>.</span></a><button id="menu" aria-controls="nav" aria-expanded="false"><span class="site-menu-open visually-hidden">Menu</span><span class="site-menu-close"><span class="visually-hidden">Tutup</span><span aria-hidden="true">×</span></span> {site_icon("menu")}</button><nav id="nav" aria-label="Navigasi utama"><span class="site-nav-capsule" aria-hidden="true"></span><div class="site-nav-links">{nav}</div></nav><button id="theme" aria-label="Mode gelap" aria-pressed="false">{theme_icon}</button></div></header><div class="visually-hidden" id="site-route-status" role="status"></div><main id="main" class="container">{'<p class="notice">PRATINJAU · Termasuk konten draft untuk pemeriksaan.</p>' if preview else ''}{body}</main><footer class="container site-footer">
+    page=f'''<!doctype html><html lang="id"{reading_mode}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)} — {brand}.</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="{'article' if kind == 'Article' else 'website'}">{extra}<meta name="theme-color" content="#0c1446">{theme_bootstrap}<link rel="icon" href="/favicon.svg?v={favicon_revision}" type="image/svg+xml"><link rel="preload" href="{inter_url}" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{style_url}"><link rel="stylesheet" href="/celestial.css"><script src="{script_url}" defer></script>{'<meta name="robots" content="noindex,nofollow">' if noindex or path=='/404.html' else ''}</head><body><a class="skip" href="#main">Lewati ke konten</a><header><div class="container header-inner"><a class="brand" href="/">{brand}<span>.</span></a><button id="menu" aria-controls="nav" aria-expanded="false"><span class="site-menu-open visually-hidden">Menu</span><span class="site-menu-close"><span class="visually-hidden">Tutup</span><span aria-hidden="true">×</span></span> {site_icon("menu")}</button><nav id="nav" aria-label="Navigasi utama"><span class="site-nav-capsule" aria-hidden="true"></span><div class="site-nav-links">{nav}</div></nav><button id="theme" aria-label="Mode gelap" aria-pressed="false">{theme_icon}</button></div></header><div class="visually-hidden" id="site-route-status" role="status"></div><main id="main" class="container">{'<p class="notice">PRATINJAU · Termasuk konten draft untuk pemeriksaan.</p>' if preview else ''}{body}</main><footer class="container site-footer">
       <blockquote class="site-footer-quote">“Jangan lupa berdoa, tanpa Tuhan kita bukan siapa-siapa.”</blockquote>
       <div class="site-footer-main">
         <div class="site-footer-brand">
@@ -609,6 +610,14 @@ about = f'''<div class="about-portfolio public-editorial public-about">
       <li><article><h3>Shop</h3><p>Ruang untuk karya dan layanan digital.</p>
         <a class="link-action" href="/shop/">Jelajahi karya digital @@arrow-right@@</a></article></li>
     </ul>
+  </section>
+  <section class="editorial-inner editorial-band about-section about-education" id="makna-ikon" aria-labelledby="about-icon-title">
+    <h2 id="about-icon-title">Makna di balik ikon</h2>
+    <article>
+      <img src="/favicon.svg" width="56" height="56" alt="Ikon ujung pena di atas latar biru">
+      <p>Pena mengingatkan saya untuk terus mencari ilmu, mencatat apa yang saya pelajari, lalu membagikannya agar bermanfaat bagi orang lain.</p>
+      <p>Biru melambangkan kebaikan. Saya memilihnya sebagai pengingat untuk membawa niat baik dalam cara saya belajar, menulis, dan berbagi.</p>
+    </article>
   </section>
   {contact_section}
 </div>'''

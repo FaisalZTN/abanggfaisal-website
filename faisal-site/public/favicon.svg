@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#24392f"/><text x="20" y="47" font-family="Georgia" font-style="italic" font-size="48" fill="#f6f4ed">f.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#1b2f7a"/>
+  <path d="m35 14 15 15-7 6-15-15z" fill="#7faedc"/>
+  <path fill="#f7faff" fill-rule="evenodd"
+        d="m25 23 16 16-8 9-19 4 4-19zm3 11a3 3 0 0 0-2.7 4.3l-9.1 9.1 2.4 2.4 9.1-9.1A3 3 0 1 0 28 34z"/>
+</svg>
