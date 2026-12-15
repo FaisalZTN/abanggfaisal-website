@@ -17,7 +17,7 @@ def render_archive(root, e, image_tag):
         if not re.fullmatch(r'[a-z0-9-]+', key) or key in seen or category not in CATEGORIES:
             raise ValueError(f'Entri arsip tidak valid: {key}')
         seen.add(key)
-        if image and (not re.fullmatch(r'/uploads/[a-zA-Z0-9_.-]+', image)
+        if image and (not re.fullmatch(r'(?:/uploads/[a-zA-Z0-9_.-]+|/favicon\.svg)', image)
                       or not (root / 'public' / image[1:]).is_file()
                       or not entry.get('alt', '').strip()):
             raise ValueError(f'Gambar atau teks alternatif arsip tidak valid: {key}')

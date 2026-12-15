@@ -1,6 +1,25 @@
 {
   "entries": [
     {
+      "id": "bakti-sosial-3",
+      "category": "Kepanitiaan",
+      "title": "Bakti Sosial 3",
+      "date": "8 November 2026",
+      "image": "/uploads/bakti-sosial-3.jpg",
+      "alt": "Faisal memegang mikrofon di depan spanduk Bakti Sosial 3 dan peserta yang duduk di halaman sekolah.",
+      "role": "Sekretaris dan moderator pembukaan",
+      "story": "Saya jadi sekretaris di kepanitiaan Bakti Sosial 3. Saat pembukaan, saya juga kebagian memegang mikrofon sebagai moderator. Hari itu kami mengadakan pengobatan dan sunatan massal gratis."
+    },
+    {
+      "id": "ascending-oktober",
+      "category": "Pribadi",
+      "title": "Sabtu di atas tali",
+      "date": "Oktober 2026",
+      "image": "/uploads/ascending-oktober.jpg",
+      "alt": "Faisal tersenyum dan mengacungkan jempol sambil bergantung pada tali di pohon.",
+      "story": "Sabtu pagi menjelang akhir Oktober, saya mencoba ascending dengan perlengkapan lengkap. Di foto ini, saya masih sempat mengacungkan jempol sambil bergelantungan di pohon. Seru banget! Kegiatannya berlangsung dari pagi sampai hampir sore."
+    },
+    {
       "id": "langit-banua",
       "category": "Pribadi",
       "title": "Langit di Banua",
@@ -31,8 +50,10 @@
       "id": "ruang-belajar",
       "category": "Proyek",
       "title": "Ruang Belajar",
-      "story": "Saya menyusun jadwal kuliah, modul, dan referensi klinis dalam satu tempat agar materi lebih mudah ditemukan dan digunakan.",
-      "link": "#karya"
+      "story": "Awalnya saya cuma penasaran, bagaimana caranya bikin website sendiri? Terinspirasi dari Medium, saya ingin punya tempat sendiri untuk menulis artikel.\n\nLalu saya kepikiran, kalau sudah punya website, kenapa tidak sekalian memakainya untuk mengatur jadwal kuliah dan menyimpan materi? Dari situ lahir Ruang Belajar. Saya ingin teman-teman juga bisa menemukan jadwal, modul, dan referensi yang mereka butuhkan di satu tempat.",
+      "link": "/ruang-belajar/",
+      "image": "/favicon.svg",
+      "alt": "Ikon pena putih di atas latar biru abanggfaisal."
     }
   ]
 }
