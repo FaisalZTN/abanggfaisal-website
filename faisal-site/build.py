@@ -3,7 +3,7 @@ from urllib.parse import urlparse
 from build_deps import ensure
 ensure()
 from study import build_study
-from social import social_card
+from social import home_social_card, social_card
 from foundation import structured_data
 from images import optimize, tag, ASSETS
 from editorial import normalize, media, render_article, available, label, https_url
@@ -198,8 +198,11 @@ def write(path,title,desc,body,section='home',item=None):
     if not image:
         _, subtitle, background, accent = section_covers.get(section, section_covers['home'])
         page_id = hashlib.sha256(path.encode()).hexdigest()[:12]
-        image = asset(f'social-page-{page_id}.jpg', social_card(title, subtitle, background, accent), generated=True)
+        card = home_social_card(P / 'public') if path == '/' else social_card(title, subtitle, background, accent)
+        image = asset(f'social-page-{page_id}.jpg', card, generated=True)
     extra = f'<meta property="og:image" content="https://abanggfaisal.my.id{e(image)}">'
+    if path == '/':
+        extra += '<meta property="og:image:alt" content="Halo, saya Faisal. Mahasiswa kedokteran yang tertarik pada anatomi, pendidikan kedokteran, dan desain digital.">'
     if section == 'journal' and 'iso_date' in item:
         extra+='<meta property="article:published_time" content="'+e(item['iso_date'])+'">'
     extra+='<meta name="twitter:card" content="summary_large_image">'
@@ -378,7 +381,7 @@ def journal_index_card(item, featured=False):
             f'<div class="journal-index-cover">{cover}</div><div>{content}</div>'
             '<span class="journal-index-action" aria-hidden="true">@@arrow-right@@</span></a>')
 
-write('/', 'Ruang untuk berpikir, menulis, dan berkarya', 'Journal personal dan karya digital Faisal.', f"""
+write('/', 'Ruang untuk berpikir, menulis, dan berkarya', 'Saya Faisal, mahasiswa kedokteran yang tertarik pada anatomi, pendidikan kedokteran, dan desain digital. Temukan tulisan, bahan belajar, dan proyek saya.', f"""
   <div class="public-editorial public-home">
     <section class="celestial-hero">
       <div class="editorial-inner">

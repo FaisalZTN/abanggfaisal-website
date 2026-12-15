@@ -4,6 +4,38 @@ from textwrap import wrap
 from PIL import Image, ImageDraw, ImageFont
 
 
+def home_social_card(public):
+    """The Celestial Blue introduction shown when someone shares the homepage."""
+    width, height = 1200, 630
+    base = Image.new('RGB', (width, height), '#0c1446')
+    with Image.open(public / 'celestial-wave.webp') as source:
+        from PIL import ImageOps
+        wave = ImageOps.fit(source.convert('RGB'), base.size, centering=(.65, .44))
+    fade = Image.new('L', (width, 1))
+    fade.putdata([round(175 * (x / (width - 1)) ** 2.3) for x in range(width)])
+    base.paste(wave, mask=fade.resize(base.size))
+
+    draw = ImageDraw.Draw(base)
+    def font(size, serif=False):
+        return (ImageFont.truetype(public / 'fonts' / 'instrument-serif.ttf', size)
+                if serif else ImageFont.load_default(size=size))
+
+    for x in range(720, width, 48):
+        draw.line((x, 0, x, height), fill='#223769')
+    for y in range(48, height, 48):
+        draw.line((720, y, width, y), fill='#223769')
+
+    draw.text((84, 105), 'abanggfaisal.my.id', font=font(28), fill='#b4d9fc')
+    draw.text((78, 174), 'Halo, saya Faisal.', font=font(108, serif=True), fill='#f7faff')
+    draw.multiline_text((84, 325), 'Mahasiswa kedokteran yang tertarik pada anatomi,\npendidikan kedokteran, dan desain digital.',
+                        font=font(31), fill='#d6e6f7', spacing=12)
+    draw.line((84, 485, 386, 485), fill='#7faedc', width=2)
+    draw.text((84, 518), 'Tulisan, bahan belajar, dan proyek.', font=font(25), fill='#b4d9fc')
+    output = BytesIO()
+    base.save(output, format='JPEG', quality=90, optimize=True)
+    return output.getvalue()
+
+
 def social_card(title, subtitle, background, accent):
     image = Image.new('RGB', (1200, 630), background)
     draw = ImageDraw.Draw(image)
