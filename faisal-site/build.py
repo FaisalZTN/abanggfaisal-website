@@ -3,6 +3,7 @@ from urllib.parse import urlparse
 from build_deps import ensure
 ensure()
 from study import build_study
+from about_archive import render_archive
 from social import home_social_card, social_card
 from foundation import structured_data
 from images import optimize, tag, ASSETS
@@ -272,36 +273,6 @@ def voucher_actions(product):
         f'{official_link}</div>'
     )
 
-def home_voucher(product):
-    return (
-        '<section class="home-voucher" aria-labelledby="home-voucher-title">'
-        f'<div>{ringkaspaham_logo()}<h2 id="home-voucher-title">Voucher RingkasPaham</h2>'
-        f'<p>{e(product["description"])}</p>'
-        f'<a class="text-link" href="/shop/{e(product["id"])}/">Lihat cara pakai</a></div>'
-        f'<div>{voucher_actions(product)}<small>{e(product["fulfillment_note"])}</small></div></section>'
-    )
-
-ringkaspaham = next((p for p in products if p['id'] == 'ringkaspaham' and available(p) and p.get('coupon_code')), None)
-home_destinations = (
-    ('Ruang Belajar', '/ruang-belajar/', 'Jadwal, materi, dan tutorial kuliah.', 'book'),
-    ('Journal', '/journal/', 'Tulisan dan refleksi personal.', 'feather'),
-    ('Shop', '/shop/', 'Karya digital dan materi belajar.', 'shopping-bag'),
-    ('About', '/about/', 'Kenali Faisal dan cerita di balik situs ini.', 'user'),
-)
-destination_cards = []
-for destination_title, url, summary, icon in home_destinations:
-    schedule = '<a class="link-action" href="/ruang-belajar/#jadwal-kuliah">Jadwal kuliah hari ini @@arrow-right@@</a>' if url == '/ruang-belajar/' else ''
-    destination_cards.append(
-        f'<li><div><h3><a href="{url}"><svg class="destination-icon" aria-hidden="true">'
-        f'<use href="{celestial_icons}#{icon}"/></svg>{destination_title} {site_icon("arrow-right")}</a></h3>'
-        f'<p>{summary}</p>{schedule}</div></li>'
-    )
-home_links = f"""
-<section class="section site-destinations" aria-labelledby="site-destinations-title">
-  <h2 id="site-destinations-title" class="visually-hidden">Jelajahi situs</h2>
-  <ul>{''.join(destination_cards)}</ul>
-</section>
-"""
 shop_order = ('ringkaspaham', 'chatgpt-plus-1-bulan')
 shop_items = sorted((p for p in products if p['id'] in shop_order), key=lambda p: shop_order.index(p['id']))
 
@@ -383,34 +354,42 @@ def journal_index_card(item, featured=False):
 
 write('/', 'Ruang untuk berpikir, menulis, dan berkarya', 'Saya Faisal, mahasiswa kedokteran yang tertarik pada anatomi, pendidikan kedokteran, dan desain digital. Temukan tulisan, bahan belajar, dan proyek saya.', f"""
   <div class="public-editorial public-home">
-    <section class="celestial-hero">
-      <div class="editorial-inner">
-        <div class="home-intro">
-          <h1 lang="en">Thoughts to keep.<br>Stories to share.</h1>
-          <p class="intro">Ruang kecil untuk merawat rasa ingin tahu, menuliskan pengalaman, dan membagikan karya yang berguna.</p>
-          <div class="actions"><a class="btn" href="/ruang-belajar/">Jelajahi Ruang Belajar @@arrow-right@@</a>
-            <a class="btn secondary" href="/journal/">Baca Journal</a></div>
-        </div>
-        {home_links}
+  <link rel="stylesheet" href="/about-archive.css">
+  <section class="faisal-intro" lang="en" aria-labelledby="home-title">
+    <div class="faisal-byline">
+      <img src="/about-faisal.jpeg" width="56" height="56" alt="">
+      <div><h1 id="home-title">Muhammad Faisal</h1>
+        <span>Medical Student · Banjarmasin, Indonesia</span></div>
+    </div>
+    <p>I'm a medical student at <a href="https://pskps.ulm.ac.id/"><img class="profile-link-icon" src="/ulm.png" width="18" height="18" alt="">&#8288;Universitas Lambung Mangkurat</a> and a member of <a href="https://tbmcalamusscriptorius.blogspot.com/"><img class="profile-link-icon" src="/tbm-cs.png" width="18" height="18" alt="">&#8288;TBM Calamus Scriptorius XXVIII</a>. I help people learn medicine with AI.</p>
+    <p>I founded <a href="https://abanggfaisal.my.id/ruang-belajar"><img class="profile-link-icon" src="/favicon.svg" width="18" height="18" alt="">&#8288;Ruang Belajar</a>, a learning platform designed to make medical education and academic information more accessible. I'm passionate about technology, design, and AI, and I enjoy bringing them together to build meaningful digital experiences, mostly on my own website.</p>
+    <p>You can find me on <a href="https://www.instagram.com/abanggfaisal"><img class="profile-link-icon" src="/instagram.png" width="18" height="18" alt="">&#8288;Instagram</a> and <a href="https://www.threads.com/@faysaru.jp"><img class="profile-link-icon" src="/threads.png" width="18" height="18" alt="">&#8288;Threads</a>.</p>
+    <a class="link-action" href="/about/" lang="id">Perjalanan saya @@arrow-right@@</a>
+  </section>
+  {render_archive(P, e, tag)}
+    <section class="editorial-inner editorial-band featured-projects" id="karya" aria-labelledby="projects-title">
+      <div class="editorial-section-head">
+        <h2 id="projects-title" lang="en">Featured Projects</h2>
+        <a class="link-action" href="/shop/">Kunjungi Shop @@arrow-right@@</a>
+      </div>
+      <div class="project-pair">
+        <article>
+          <h3><a href="/ruang-belajar/"><svg class="destination-icon" aria-hidden="true"><use href="{celestial_icons}#book"/></svg>Ruang Belajar @@arrow-right@@</a></h3>
+          <p>Jadwal kuliah, modul, dan referensi klinis yang saya susun agar lebih mudah ditemukan dan digunakan.</p>
+          <a class="link-action" href="/ruang-belajar/#jadwal-kuliah">Jadwal kuliah hari ini @@arrow-right@@</a>
+        </article>
+        <article>
+          <h3><a href="/journal/"><svg class="destination-icon" aria-hidden="true"><use href="{celestial_icons}#feather"/></svg>Journal @@arrow-right@@</a></h3>
+          <p>Tulisan reflektif tentang kehidupan sehari-hari, pengalaman belajar, dan hal yang sedang saya pikirkan.</p>
+          <a class="link-action" href="/journal/#arsip">Jelajahi arsip tulisan @@arrow-right@@</a>
+        </article>
       </div>
     </section>
     <section class="editorial-inner editorial-band" aria-labelledby="home-journal-title">
-      <div class="editorial-section-head"><h2 id="home-journal-title"><span lang="en">From the journal.</span><span>Journal</span></h2>
+      <div class="editorial-section-head"><h2 id="home-journal-title" lang="en">Latest Journal</h2>
         <a class="link-action" href="/journal/">Semua tulisan @@arrow-right@@</a>
       </div>
       <div class="editorial-journal-list">{''.join(map(journal_index_card, articles[:3]))}</div>
-    </section>
-    {f'<div class="editorial-inner editorial-band">{home_voucher(ringkaspaham)}</div>' if ringkaspaham else ''}
-    <section class="editorial-inner editorial-band" aria-labelledby="home-shop-title">
-      <div class="editorial-section-head"><h2 id="home-shop-title"><span lang="en">Made with intention.</span><span>Shop</span></h2>
-        <a class="link-action" href="/shop/">Kunjungi Shop @@arrow-right@@</a>
-      </div>
-      {shop_catalog}
-    </section>
-    <section class="editorial-inner editorial-band editorial-statement">
-      <h2>Belajar. Mencatat. Berbagi.</h2>
-      <div><p class="intro">Saya Faisal, mahasiswa kedokteran yang tertarik pada proses belajar, tulisan reflektif, dan desain. Website ini menjadi ruang untuk mempertemukan ketiganya.</p>
-        <a class="link-action" href="/about/">Kenali saya lebih dekat @@arrow-right@@</a></div>
     </section>
   </div>
 """)
@@ -581,19 +560,16 @@ if contact_email or (contact and profile.get('contact_approved') is True):
       <div><p>Untuk kolaborasi, pertanyaan tentang karya, atau sekadar menyapa.</p>{contact_action}</div>
     </section>'''
 about = f'''<div class="about-portfolio public-editorial public-about">
-  <section class="editorial-forest celestial-hero" aria-labelledby="about-title">
-  <div class="editorial-inner about-profile-hero">
+  <link rel="stylesheet" href="/about-archive.css">
+  <section class="editorial-inner journey-intro" aria-labelledby="about-title">
     <div>
-      <p class="about-kicker">PROFIL & PORTOFOLIO</p>
-      <h1 id="about-title">Halo, saya {e(profile['display_name'])}.</h1>
-      <p class="intro">{e(profile['intro'])}</p>
-      <nav class="about-jump" aria-label="Bagian portofolio">
-        <a class="btn" href="#pengalaman">Lihat pengalaman @@arrow-right@@</a>
-        <a class="link-action" href="#karya">Jelajahi proyek @@arrow-right@@</a>
-      </nav>
+      <p class="about-kicker">Muhammad Faisal</p>
+      <h1 id="about-title">Dari Banua ke kedokteran</h1>
+      <p>Di asrama SMAN Banua, hari-hari saya mengikuti jadwal yang teratur. Setelah lulus, saya justru sering teringat hal-hal kecil, seperti langit senja di atas asrama.</p>
+      <a class="link-action" href="/journal/life-after-graduation-missing-something/">Baca cerita setelah lulus @@arrow-right@@</a>
     </div>
-    <div class="about-profile-mark" aria-hidden="true"><span>f.</span></div>
-  </div></section>
+    <figure>{tag('/uploads/banua-sunset.webp', 'Bulan sabit di atas awan saat senja di SMAN Banua', sizes='(max-width: 700px) 90vw, 460px')}</figure>
+  </section>
   <section class="editorial-inner editorial-band about-section about-education" id="pendidikan" aria-labelledby="about-education-title">
     <div><p class="about-kicker">01 / PENDIDIKAN</p><h2 id="about-education-title">Tempat saya belajar.</h2></div>
     <article><h3>{e(education['program'])}</h3><p>{e(education['campus'])}</p>
@@ -602,17 +578,6 @@ about = f'''<div class="about-portfolio public-editorial public-about">
   <section class="editorial-inner editorial-band about-section" id="pengalaman" aria-labelledby="about-experience-title">
     <div><p class="about-kicker">02 / PENGALAMAN</p><h2 id="about-experience-title">Organisasi & kegiatan.</h2></div>
     <ul class="about-experience">{experience}</ul>
-  </section>
-  <section class="editorial-inner editorial-band about-section" id="karya" aria-labelledby="about-work-title">
-    <div><p class="about-kicker">03 / PILIHAN KARYA</p><h2 id="about-work-title">Dari pemikiran menjadi karya.</h2></div>
-    <ul class="about-projects">
-      <li><article><h3>Ruang Belajar</h3><p>Jadwal kuliah, modul, dan referensi klinis yang saya susun agar lebih mudah ditemukan dan digunakan.</p>
-        <a class="link-action" href="/ruang-belajar/">Buka materi belajar @@arrow-right@@</a></article></li>
-      <li><article><h3>Journal</h3><p>Tulisan reflektif tentang kehidupan sehari-hari, pengalaman belajar, dan hal yang sedang saya pikirkan.</p>
-        <a class="link-action" href="/journal/">Baca catatan saya @@arrow-right@@</a></article></li>
-      <li><article><h3>Shop</h3><p>Ruang untuk karya dan layanan digital.</p>
-        <a class="link-action" href="/shop/">Jelajahi karya digital @@arrow-right@@</a></article></li>
-    </ul>
   </section>
   <section class="editorial-inner editorial-band about-section about-education" id="makna-ikon" aria-labelledby="about-icon-title">
     <h2 id="about-icon-title">Makna di balik ikon</h2>
@@ -624,7 +589,7 @@ about = f'''<div class="about-portfolio public-editorial public-about">
   </section>
   {contact_section}
 </div>'''
-write('/about/', 'Tentang Faisal', 'Portofolio Faisal, mahasiswa kedokteran FKIK Universitas Lambung Mangkurat: pendidikan, pengalaman organisasi, dan proyek digital.', about, 'about')
+write('/about/', 'Tentang Faisal', 'Perjalanan Muhammad Faisal dari SMAN Banua ke pendidikan dokter di Universitas Lambung Mangkurat dan kegiatan organisasi di kampus.', about, 'about')
 build_study(P, D, write, head, e, render_article, preview, icon=site_icon)
 quiz_banks = {
     'bank': 'metpen-questions.json',

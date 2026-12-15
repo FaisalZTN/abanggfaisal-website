@@ -108,7 +108,7 @@ body .journal-index-hero, body .editorial-forest,
     left: -288px;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='288' height='48'%3E%3Cpath d='M0 24 Q72 14 144 24 T288 24' fill='none' stroke='%235a8fc6' stroke-opacity='.16'/%3E%3C/svg%3E");
     background-size: 288px 48px;
-    animation: celestial-ripple 18s steps(288) infinite;
+    animation: celestial-ripple 15s steps(288) infinite;
   }
   @keyframes celestial-ripple {
     to { transform: translateX(288px); }

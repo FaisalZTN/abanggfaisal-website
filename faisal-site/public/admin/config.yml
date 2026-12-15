@@ -166,6 +166,28 @@ collections:
       - {label: Judul SEO, name: seo_title, widget: string, required: false, hint: "Kosong = judul konten; usahakan sekitar 60 karakter."}
       - {label: Deskripsi SEO, name: seo_description, widget: text, required: false, hint: "Kosong = ringkasan; usahakan sekitar 150–160 karakter."}
       - {label: Status, name: status, widget: select, options: [draft, published], default: draft}
+  - name: about_archive
+    label: Arsip Home
+    files:
+      - name: frames
+        label: A Life in Frames
+        file: faisal-site/content/about-archive.json
+        format: json
+        fields:
+          - label: Dokumentasi
+            name: entries
+            widget: list
+            summary: '{{fields.title}} · {{fields.category}}'
+            fields:
+              - {label: ID unik, name: id, widget: string, pattern: ['^[a-z0-9-]+$', 'Gunakan huruf kecil, angka, dan tanda hubung']}
+              - {label: Foto, name: image, widget: image, required: false, hint: 'Unggah foto asli; kosongkan bila belum ada dokumentasi foto.'}
+              - {label: Deskripsi foto, name: alt, widget: string, required: false, hint: 'Wajib bila foto diisi.'}
+              - {label: Judul, name: title, widget: string}
+              - {label: Tanggal atau keterangan waktu, name: date, widget: string, required: false}
+              - {label: Kategori, name: category, widget: select, options: [Organisasi, Kepanitiaan, Pendidikan, Proyek, Pencapaian, Pribadi]}
+              - {label: Peran, name: role, widget: string, required: false}
+              - {label: Cerita, name: story, widget: text, required: false, hint: 'Isi cerita jika bingkai tanpa foto.'}
+              - {label: Tautan sumber, name: link, widget: string, required: false, hint: 'Tautan internal situs, bila ada.'}
   - name: settings
     label: Profil personal
     files:
