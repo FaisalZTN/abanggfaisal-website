@@ -468,11 +468,9 @@ async function checkPageTransition(browser) {
         return transition;
       };
     });
-    const shortcuts = page.locator('.site-destinations');
-    const schedule = shortcuts.getByRole('link', { name: 'Jadwal kuliah hari ini' });
-    const lastCard = await shortcuts.locator('li').last().boundingBox();
-    assert.ok((await schedule.boundingBox()).y >= lastCard.y + lastCard.height);
-    await page.getByRole('link', { name: 'Baca Journal', exact: true }).tap();
+    const projects = page.locator('.project-pair');
+    assert.ok(await projects.getByRole('link', { name: 'Jadwal kuliah hari ini' }).isVisible());
+    await projects.getByRole('link', { name: 'Journal', exact: true }).tap();
     await page.waitForURL('**/journal/');
     assert.equal(await page.locator('link[href="/celestial.css"]').count(), 1);
     await page.waitForFunction(() => document.activeElement.matches('#main h1') &&
@@ -483,11 +481,11 @@ async function checkPageTransition(browser) {
 
     await page.goBack();
     await page.waitForURL(base + '/');
-    await page.locator('.site-destinations').waitFor();
+    await page.locator('.project-pair').waitFor();
     assert.ok(await page.evaluate(() => window.originalHeader === document.querySelector('header')));
 
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.locator('.site-destinations a[href="/ruang-belajar/"]').tap();
+    await page.locator('.project-pair a[href="/ruang-belajar/"]').tap();
     await page.waitForURL('**/ruang-belajar/');
     const search = page.getByRole('searchbox', { name: 'Cari di Ruang Belajar' });
     await search.fill('agng');
@@ -556,10 +554,10 @@ async function checkInteractiveAccessibility(browser) {
       if (width === 360) await page.locator('#menu').click();
       await audit('body > header', 'Open navigation');
       await checkWidth(page, 'Jelajahi situs', width);
-      assert.equal(await page.locator('.site-destinations li').count(), 4);
+      assert.equal(await page.locator('.project-pair article').count(), 2);
       await page.locator('#theme').click();
       assert.equal(await page.locator('#theme').getAttribute('aria-pressed'), 'true');
-      await audit('.site-destinations', 'Dark destination grid');
+      await audit('.project-pair', 'Dark destination grid');
 
       await page.route('**/api/study-comments', route => route.fulfill({
         json: { comments: [{ name: 'Pembaca', message: 'Materinya membantu.' }] },
@@ -730,18 +728,17 @@ async function checkAuditRepairs(browser) {
     await checkWidth(page, 'Ringkasan Jadwal PACU', 400);
 
     await page.goto(base + '/about/');
-    await page.getByRole('heading', { name: 'Halo, saya Faisal.' }).waitFor();
+    await page.getByRole('heading', { name: 'Dari Banua ke kedokteran' }).waitFor();
     assert.ok(await page.getByText(/Universitas Lambung Mangkurat/).isVisible());
     assert.ok(await page.getByRole('heading', { name: 'Laboratorium Anatomi FKIK ULM' }).isVisible());
     assert.ok(await page.getByRole('heading', { name: 'Tim Bantuan Medis Calamus scriptorius' }).isVisible());
-    await page.getByRole('link', { name: 'Lihat pengalaman' }).click();
-    assert.match(page.url(), /#pengalaman$/);
-    await checkWidth(page, 'Portofolio About', 400);
-    await page.getByRole('link', { name: 'Buka materi belajar', exact: true }).click();
+    await checkWidth(page, 'Perjalanan About', 400);
+    await page.goto(base + '/');
+    await page.locator('.project-pair a[href="/ruang-belajar/"]').click();
     await page.waitForURL('**/ruang-belajar/');
     await page.getByRole('heading', { name: 'Skill Lab 4', exact: true }).waitFor();
-    await page.goto(base + '/about/');
-    await page.getByRole('link', { name: 'Jelajahi karya digital', exact: true }).click();
+    await page.goto(base + '/');
+    await page.getByRole('link', { name: 'Kunjungi Shop', exact: true }).click();
     await page.waitForURL('**/shop/');
     const voucher = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Voucher RingkasPaham' }) });
     const plus = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'ChatGPT Plus 1 Bulan' }) });
@@ -1647,9 +1644,10 @@ async function checkAuditWave1(browser) {
   const tablet = await browser.newPage({ viewport: { width: 768, height: 1024 } });
   try {
     await tablet.goto(base + '/');
-    const voucher = await tablet.locator('.home-voucher').boundingBox();
-    const title = await tablet.locator('#home-voucher-title').boundingBox();
-    assert.ok(voucher.height < 700 && title.width > 250, `voucher 768 px: ${voucher.height} x ${title.width}`);
+    const icons = tablet.locator('.faisal-intro p a img');
+    assert.equal(await icons.count(), 5);
+    assert.ok(await icons.evaluateAll(images => images.every(img => img.naturalWidth > 0 && img.alt === '')));
+    assert.equal(await tablet.locator('.editorial-journal-list a').count(), 3);
     await checkWidth(tablet, 'Beranda 768', 768);
   } finally {
     await tablet.close();

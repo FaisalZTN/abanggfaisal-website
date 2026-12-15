@@ -1,0 +1,38 @@
+{
+  "entries": [
+    {
+      "id": "langit-banua",
+      "category": "Pribadi",
+      "title": "Langit di Banua",
+      "date": "Juni 2024 · tanggal publikasi",
+      "image": "/uploads/banua-sunset.webp",
+      "alt": "Bulan sabit di atas awan merah muda saat senja di SMAN Banua",
+      "story": "Dalam tulisan setelah lulus, saya mengenang hal-hal kecil dari masa asrama di SMAN Banua. Salah satunya pemandangan langit saat senja.",
+      "link": "/journal/life-after-graduation-missing-something/"
+    },
+    {
+      "id": "jadwal-banua",
+      "category": "Pendidikan",
+      "title": "Jadwal kelas di Banua",
+      "date": "Juni 2024 · tanggal publikasi",
+      "image": "/uploads/banua-time-blocking.webp",
+      "alt": "Jadwal belajar kelas XII B di SMAN Banua",
+      "story": "Jadwal kelas ini menjadi contoh time blocking dalam tulisan saya tentang kehidupan setelah lulus. Rutinitas di Banua membuat saya terbiasa menjalani hari dengan jadwal yang jelas.",
+      "link": "/journal/life-after-graduation-missing-something/"
+    },
+    {
+      "id": "calamus",
+      "category": "Organisasi",
+      "title": "Calamus scriptorius",
+      "story": "Saya menjadi anggota Tim Bantuan Medis Calamus scriptorius dan berpartisipasi dalam kegiatan pendidikan serta pengembangan anggota.",
+      "link": "/about/#pengalaman"
+    },
+    {
+      "id": "ruang-belajar",
+      "category": "Proyek",
+      "title": "Ruang Belajar",
+      "story": "Saya menyusun jadwal kuliah, modul, dan referensi klinis dalam satu tempat agar materi lebih mudah ditemukan dan digunakan.",
+      "link": "#karya"
+    }
+  ]
+}

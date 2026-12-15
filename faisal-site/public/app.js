@@ -560,6 +560,19 @@ async function initializeSkdiTracker(signal) {
 }
 
 function initializePage(signal) {
+  if (!/^\/(workroom|admin)(\/|$)/.test(location.pathname)) {
+    import('/public-wheel.js').then(({ initWheel }) => initWheel(signal))
+      .catch(() => {}); // Native scrolling remains available offline.
+  }
+
+  const archive = document.querySelector('[data-about-archive]');
+  if (archive) {
+    import('/about-archive.js').then(({ initArchive }) => {
+      if (!signal.aborted) initArchive(archive, signal);
+    }).catch(() => {
+      // Archive captions and story links remain available without JavaScript.
+    });
+  }
   if (document.querySelector('.celestial-hero')) {
     const header = document.querySelector('body > header');
     header.classList.toggle('over-wave', window.scrollY < 2);
