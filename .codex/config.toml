@@ -7,3 +7,11 @@ startup_timeout_sec = 120
 command = "npx"
 args = ["--yes", "@playwright/mcp@0.0.87", "--headless", "--isolated", "--browser", "chromium"]
 startup_timeout_sec = 120
+
+[mcp_servers.remotion_ffmpeg]
+command = "uv"
+args = ["run", "--no-project", "--python", "3.12", "python", ".agents/skills/remotion-ffmpeg-skill/mcp/server.py"]
+startup_timeout_sec = 120
+
+[mcp_servers.remotion_ffmpeg.env]
+FFMPEG_SKILL_DIR = ".agents/skills/ffmpeg-skill"
