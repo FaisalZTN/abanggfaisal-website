@@ -357,7 +357,7 @@ write('/', 'Ruang untuk berpikir, menulis, dan berkarya', 'Saya Faisal, mahasisw
   <link rel="stylesheet" href="/about-archive.css">
   <section class="faisal-intro" lang="en" aria-labelledby="home-title">
     <div class="faisal-byline">
-      <img src="/about-faisal.jpeg" width="56" height="56" alt="">
+      {tag('/uploads/about-faisal.jpeg', '', css='profile-avatar', sizes='56px')}
       <div><h1 id="home-title">Muhammad Faisal</h1>
         <span>Medical Student · Banjarmasin, Indonesia</span></div>
     </div>
