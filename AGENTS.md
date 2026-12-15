@@ -31,3 +31,8 @@ Instruksi pengguna serta aturan keamanan dan pengujian repo tetap berlaku.
 - Gunakan Playwright MCP untuk uji interaksi berulang di build lokal dengan profil sementara. Pada Windows, pasang Chrome for Testing dengan `npx --yes @playwright/mcp@0.0.87 install-browser chrome-for-testing`. Gunakan browser Codex jika tugas bergantung pada tab atau sesi yang sudah dibuka pengguna. Pakai satu pengendali per sesi browser. Ikuti pengujian perangkat asli di atas dan gunakan data dummy untuk Workroom.
 - Skill desain, proses, dan QA tetap menentukan cara kerja. Serena dan Playwright menyediakan alat eksekusi. Gunakan satu rangkaian pemeriksaan untuk bukti yang sama.
 - Untuk Codex gunakan registrasi di `.codex/config.toml` dari akar proyek tepercaya. Hindari menambahkan registrasi yang sama ke konfigurasi global. Dependensi lokalnya adalah Git, `uvx`, Node.js/npm dan Chrome for Testing. Versi server dipatok di konfigurasi proyek.
+
+## Produksi video Remotion dan FFmpeg
+
+- Ikuti `.agents/skills/remotion-best-practices/SKILL.md` dan sub-skill relevan. Gunakan `.agents/skills/remotion-ffmpeg-skill/SKILL.md` bersama `.agents/skills/ffmpeg-skill/SKILL.md` untuk mengukur sumber, timeline SRT, sinkronisasi audio/subtitle, ekstraksi still, mixing/ducking, dan validasi frame.
+- Terapkan `Impeccable` untuk estetika dan `Antislop Pixel` untuk screenshot referensi. Gunakan satu workflow render dan satu set bukti QA.
