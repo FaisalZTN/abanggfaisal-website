@@ -5,7 +5,8 @@
   "title": "Rinitis alergika",
   "status": "published",
   "summary": "Antihistamin, dekongestan, dan kortikosteroid intranasal.",
-  "diagnosis": "Penyakit inflamasi akibat reaksi alergi pada pasien atopi yang sebelumnya sudah tersensitisasi oleh alergen yang sama, dengan pelepasan mediator kimia saat terpajan ulang oleh alergen spesifik.",
+  "definition": "Penyakit inflamasi akibat reaksi alergi pada pasien atopi yang sebelumnya sudah tersensitisasi oleh alergen yang sama, dengan pelepasan mediator kimia saat terpajan ulang oleh alergen spesifik.",
+  "diagnosis": "Hidung terasa gatal, berair, atau tersumbat. Pasien dapat bersin berulang dan mengalami mata berair.",
   "regimens": [
     {
       "title": "Terapi",
@@ -43,6 +44,10 @@
     },
     {
       "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    },
+    {
+      "label": "MedlinePlus · Allergic rhinitis (gambaran klinis)",
+      "url": "https://medlineplus.gov/ency/article/000813.htm"
     }
   ],
   "reviewed_on": "2026-12-13",

@@ -1,8 +1,6 @@
 const theme = document.querySelector('#theme');
-const themeColor = document.querySelector('meta[name="theme-color"]');
 function setTheme(dark) {
   document.documentElement.classList.toggle('dark', dark);
-  themeColor.content = dark ? '#18261f' : '#f6f4ed';
   theme.setAttribute('aria-pressed', String(dark));
 }
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
@@ -562,6 +560,29 @@ async function initializeSkdiTracker(signal) {
 }
 
 function initializePage(signal) {
+  if (document.querySelector('.celestial-hero')) {
+    const header = document.querySelector('body > header');
+    header.classList.toggle('over-wave', window.scrollY < 2);
+    if ('IntersectionObserver' in window) {
+      const marker = document.createElement('div');
+      marker.className = 'site-scroll-start';
+      marker.setAttribute('aria-hidden', 'true');
+      document.body.prepend(marker);
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!signal.aborted) header.classList.toggle('over-wave', entry.intersectionRatio > 0);
+      }, { threshold: Number.EPSILON });
+      observer.observe(marker);
+      signal.addEventListener('abort', () => {
+        observer.disconnect();
+        marker.remove();
+      }, { once: true });
+    } else {
+      window.addEventListener('scroll', () => {
+        header.classList.toggle('over-wave', window.scrollY < 2);
+      }, { passive: true, signal });
+    }
+    signal.addEventListener('abort', () => header.classList.remove('over-wave'), { once: true });
+  }
   const support = document.querySelector('[data-study-support]');
   if (support) {
     const dialog = support.querySelector('dialog');
@@ -776,24 +797,28 @@ function initializePage(signal) {
     const header = document.querySelector('body > header');
     const stickyHeader = () => getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
     const highlight = () => {
+      const top = stickyHeader() + indexNav.offsetHeight + 48;
+      const bottom = innerHeight * .55;
       const visible = sections.filter(section => {
         const box = section.getBoundingClientRect();
         // Sisa section yang hanya mengintip di bawah tab bar tidak dihitung sebagai posisi aktif.
-        return box.bottom > stickyHeader() + indexNav.offsetHeight + 48 && box.top < innerHeight * .55;
+        return box.bottom > top && box.top < bottom;
       });
       const current = visible.find(section => '#' + section.id === location.hash) || visible[0];
       if (!current) return;
       const active = links[sections.indexOf(current)];
       if (active.hasAttribute('aria-current')) return;
+      const offset = active.offsetLeft - (indexNav.clientWidth - active.offsetWidth) / 2;
       links.forEach(link => link.removeAttribute('aria-current'));
       active.setAttribute('aria-current', 'location');
-      indexNav.scrollLeft = active.offsetLeft - (indexNav.clientWidth - active.offsetWidth) / 2;
+      indexNav.scrollLeft = offset;
     };
     let observer;
     function observeSections() {
       observer?.disconnect();
-      indexNav.style.top = stickyHeader() + 'px';
-      const top = stickyHeader() + indexNav.offsetHeight;
+      const headerHeight = stickyHeader();
+      const top = headerHeight + indexNav.offsetHeight;
+      indexNav.style.top = headerHeight + 'px';
       observer = new IntersectionObserver(highlight, {
         rootMargin: '-' + top + 'px 0px -' + Math.round(innerHeight * .45) + 'px 0px'
       });

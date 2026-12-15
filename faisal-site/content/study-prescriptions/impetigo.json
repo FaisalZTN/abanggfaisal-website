@@ -5,6 +5,7 @@
   "title": "Impetigo",
   "status": "published",
   "summary": "Topikal untuk lesi terbatas; antibiotik oral 5–7 hari bila lesi luas.",
+  "definition": "Impetigo adalah infeksi kulit oleh bakteri, terutama *Staphylococcus aureus* atau *Streptococcus pyogenes*.",
   "diagnosis": "- **Krustosa**: papul, vesikel, atau pustul dengan krusta kuning seperti madu; menular lewat oto-inokulasi.\n- **Bulosa**: bula flaksid, dapat ada hipopion, tampak kolaret; tanda Nikolsky negatif.",
   "non_drug": "Lesi berkrusta atau bernanah dibersihkan dengan NaCl 0,9% atau air hangat sebelum salep dioleskan.",
   "regimens": [
@@ -93,6 +94,10 @@
     },
     {
       "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    },
+    {
+      "label": "CDC · About Impetigo (gambaran klinis)",
+      "url": "https://www.cdc.gov/group-a-strep/about/impetigo.html"
     }
   ],
   "reviewed_on": "2026-12-13",

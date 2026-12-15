@@ -5,7 +5,8 @@
   "title": "Keratitis",
   "status": "published",
   "summary": "Terapi menurut penyebab: bakteri, virus (HSV/VZV), dan jamur.",
-  "diagnosis": "- **Keratitis infeksi**: bakteri (*Streptococcus*, *Staphylococcus*, *Pseudomonas*), virus (HSV, VZV), jamur (*Aspergillus*, *Fusarium*, *Candida*), protozoa (*Acanthamoeba*).\n- **Keratitis non-infeksi**: misalnya akibat trikiasis atau benda asing.",
+  "definition": "Keratitis adalah peradangan kornea, lapisan bening di bagian depan mata.\n\n- **Keratitis infeksi**: bakteri (*Streptococcus*, *Staphylococcus*, *Pseudomonas*), virus (HSV, VZV), jamur (*Aspergillus*, *Fusarium*, *Candida*), protozoa (*Acanthamoeba*).\n- **Keratitis non-infeksi**: misalnya akibat trikiasis atau benda asing.",
+  "diagnosis": "Mata dapat terasa nyeri, merah, berair, dan peka terhadap cahaya. Penglihatan bisa mengabur.",
   "regimens": [
     {
       "title": "Keratitis bakteri",
@@ -81,6 +82,10 @@
     },
     {
       "label": "Slide tidak memuat contoh resep untuk keratitis."
+    },
+    {
+      "label": "Mayo Clinic · Keratitis (gambaran klinis)",
+      "url": "https://www.mayoclinic.org/diseases-conditions/keratitis/symptoms-causes/syc-20374110"
     }
   ],
   "reviewed_on": "2026-12-13",

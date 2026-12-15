@@ -1,10 +1,11 @@
 import json
 import tempfile
 import unittest
+from html import escape
 from pathlib import Path
 
 from study import valid_date
-from study_prescriptions import load_prescriptions, search_entries, validate
+from study_prescriptions import load_prescriptions, render_treatment, search_entries, validate
 
 ROOT = Path(__file__).parent
 
@@ -12,7 +13,7 @@ ROOT = Path(__file__).parent
 def base(**changes):
     entry = {
         'id': 'contoh', 'block': 'ksi', 'system': 'kulit', 'title': 'Contoh', 'status': 'published',
-        'summary': 'Ringkasan', 'diagnosis': 'Gejala',
+        'summary': 'Ringkasan', 'definition': 'Definisi', 'diagnosis': 'Gejala',
         'regimens': [{'title': 'Terapi', 'drugs': [{'name': 'Obat', 'dose': '1 × 1'}]}],
         'sources': [{'label': 'Slide kuliah'}], 'reviewed_on': '2026-12-13', 'review_status': 'perlu-dicek',
     }
@@ -28,6 +29,11 @@ class PrescriptionValidationTests(unittest.TestCase):
 
     def test_valid_entry_passes(self):
         self.check()
+
+    def test_published_needs_definition_and_manifestations(self):
+        for field in ('definition', 'diagnosis'):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.check(**{field: ' '})
 
     def test_published_needs_source_review_date_and_dose(self):
         for changes in ({'sources': []}, {'reviewed_on': ''}, {'reviewed_on': '2026-13-40'}, {'regimens': []},
@@ -69,6 +75,22 @@ class PrescriptionValidationTests(unittest.TestCase):
 
 
 class PublishedContentTests(unittest.TestCase):
+    def test_examples_follow_all_regimens_and_keep_their_titles(self):
+        item = base(regimens=[
+            {'title': title, 'drugs': [{'name': name, 'dose': 'Dosis'}],
+             'prescriptions': [{'r': 'R/ ' + name, 's': 'S. Aturan'}]}
+            for title, name in [('Terapi A', 'A & B'), ('Terapi B', 'C')]
+        ])
+        html = render_treatment(item, ['Bulan'] * 12, escape, lambda data: data['article'])
+        expected = ['Definisi penyakit', 'Manifestasi klinis', 'Obat dan resep',
+                    'Contoh resep', 'Catatan', 'Sumber']
+        self.assertEqual([part.split('</h2>')[0] for part in html.split('<h2>')[1:]], expected)
+        self.assertLess(html.rindex('class="resep-drugs"'), html.index('class="resep-rx"'))
+        self.assertIn('<code><b>R/</b> A &amp; B</code>', html)
+        self.assertEqual(html.count('<code><b>S.</b> Aturan</code>'), 2)
+        for title in ('Terapi A', 'Terapi B'):
+            self.assertIn(f'class="resep-rx"><h3>{title}</h3>', html)
+
     def test_repository_content_is_valid_and_complete(self):
         blocks = {'ksi': {}}
         items = load_prescriptions(ROOT, blocks, valid_date)

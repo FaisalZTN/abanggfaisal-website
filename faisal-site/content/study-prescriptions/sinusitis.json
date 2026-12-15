@@ -5,7 +5,8 @@
   "title": "Sinusitis (rinosinusitis)",
   "status": "published",
   "summary": "Sebagian besar virus dan membaik sendiri; antibiotik bila tidak membaik lebih dari 7 hari.",
-  "diagnosis": "Rinosinusitis adalah penyakit akibat peradangan pada mukosa sinus paranasal dan rongga hidung. Rinosinusitis akibat virus biasanya membaik dalam 7–10 hari.",
+  "definition": "Rinosinusitis adalah penyakit akibat peradangan pada mukosa sinus paranasal dan rongga hidung.",
+  "diagnosis": "Hidung dapat tersumbat dan mengeluarkan sekret. Pasien dapat merasakan tekanan atau nyeri di wajah serta penurunan penciuman. Rinosinusitis akibat virus biasanya membaik dalam 7–10 hari.",
   "non_drug": "Pada rinorea dan obstruksi, irigasi hidung dengan NaCl 0,9%.",
   "regimens": [
     {
@@ -60,6 +61,10 @@
     },
     {
       "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    },
+    {
+      "label": "MedlinePlus · Sinusitis (gambaran klinis)",
+      "url": "https://medlineplus.gov/ency/article/000647.htm"
     }
   ],
   "reviewed_on": "2026-12-13",

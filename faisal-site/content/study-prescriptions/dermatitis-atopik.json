@@ -5,7 +5,9 @@
   "title": "Dermatitis atopik",
   "status": "published",
   "summary": "Lima pilar terapi: pelembab, kortikosteroid topikal sesuai potensi, dan antihistamin untuk gatal.",
-  "diagnosis": "Peradangan kulit kronis kambuhan yang berhubungan dengan penyakit atopi lain. Terapi bertumpu pada **lima pilar**:\n1. Edukasi.\n2. Identifikasi dan penghindaran faktor pencetus, serta modifikasi gaya hidup.\n3. Memperbaiki, mempertahankan, dan memulihkan fungsi sawar kulit dengan pelembab.\n4. Menghilangkan inflamasi pada kulit.\n5. Mengendalikan dan mengeliminasi siklus gatal-garuk.",
+  "definition": "Peradangan kulit kronis kambuhan yang berhubungan dengan penyakit atopi lain.",
+  "diagnosis": "Gatal dapat muncul sebelum ruam terlihat. Kulit bisa tampak kering, meradang, dan menebal akibat garukan berulang.",
+  "notes": "Terapi bertumpu pada **lima pilar**:\n1. Edukasi.\n2. Identifikasi dan penghindaran faktor pencetus, serta modifikasi gaya hidup.\n3. Memperbaiki, mempertahankan, dan memulihkan fungsi sawar kulit dengan pelembab.\n4. Menghilangkan inflamasi pada kulit.\n5. Mengendalikan dan mengeliminasi siklus gatal-garuk.",
   "regimens": [
     {
       "title": "Pelembab",
@@ -81,6 +83,10 @@
     },
     {
       "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    },
+    {
+      "label": "MedlinePlus · Atopic dermatitis (gambaran klinis)",
+      "url": "https://medlineplus.gov/ency/article/000853.htm"
     }
   ],
   "reviewed_on": "2026-12-13",

@@ -26,6 +26,24 @@ class PretestBankTests(unittest.TestCase):
         self.assertIn('value="knp-pretest-skill" data-block="knp"', template)
 
 
+class KsiArchiveBankTests(unittest.TestCase):
+    def test_mcq_and_recall_keep_their_original_question_ids(self):
+        counts = {2021: (45, 11), 2022: (86, 24), 2023: (139, 18)}
+        for year, (mcq_count, recall_count) in counts.items():
+            with self.subTest(year=year):
+                path = ROOT / 'public' / f'ksi-ub-{year}-questions.json'
+                data = json.loads(path.read_text(encoding='utf-8'))
+                mcq, recall = data['questions'], data['recall']
+                self.assertEqual((len(mcq), len(recall)), (mcq_count, recall_count))
+                ids = [q['id'] for q in mcq + recall]
+                self.assertEqual(len(ids), len(set(ids)))
+                for q in mcq:
+                    self.assertTrue(2 <= len(q['options']) <= 5)
+                    self.assertIn(q['correct'], range(len(q['options'])))
+                for q in recall:
+                    self.assertTrue(q['answer'].strip())
+
+
 class QuizImageTests(unittest.TestCase):
     def test_question_images_have_dimensions_matching_the_file(self):
         from PIL import Image

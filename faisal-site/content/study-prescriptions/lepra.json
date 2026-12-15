@@ -5,6 +5,7 @@
   "title": "Lepra (kusta)",
   "status": "published",
   "summary": "Regimen MDT dewasa: PB 6 dosis dalam 6–9 bulan, MB 12 dosis dalam 12–18 bulan.",
+  "definition": "Lepra atau kusta adalah penyakit infeksi kronis yang terutama menyerang kulit dan saraf tepi.",
   "diagnosis": "- Bercak putih atau kemerahan yang baal; tidak dapat merasakan panas maupun nyeri.\n- Tipe ditentukan menjadi **paucibasiler (PB)** atau **multibasiler (MB)** sebelum memilih regimen.\n- Contoh slide: Tn. Ardiansyah, 27 tahun, bercak sejak 10 bulan yang makin banyak dan sebagian baal, diagnosis morbus Hansen tipe MB.",
   "regimens": [
     {
@@ -73,6 +74,10 @@
     },
     {
       "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    },
+    {
+      "label": "WHO · Leprosy (gambaran klinis)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/leprosy"
     }
   ],
   "reviewed_on": "2026-12-13",

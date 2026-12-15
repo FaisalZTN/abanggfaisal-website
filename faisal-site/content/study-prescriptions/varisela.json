@@ -5,6 +5,7 @@
   "title": "Varisela",
   "status": "published",
   "summary": "Antivirus oral dosis dewasa untuk varisela, ditambah parasetamol bila demam.",
+  "definition": "Varisela atau cacar air adalah penyakit menular yang disebabkan oleh virus varisela-zoster (VZV).",
   "diagnosis": "- Prodromal: demam, nyeri kepala, lesu.\n- Ruam polimorfik yang menyebar sentrifugal, dimulai dari wajah dan kulit kepala lalu ke tubuh.\n- Makula eritematosa dengan vesikel “dewdrop on a rose petal”; lesi tampak dalam berbagai stadium sekaligus.",
   "regimens": [
     {
@@ -51,6 +52,10 @@
     },
     {
       "label": "Sediaan Fornas 2023 sebagaimana dicantumkan pada slide yang sama"
+    },
+    {
+      "label": "CDC · About Chickenpox (gambaran klinis)",
+      "url": "https://www.cdc.gov/chickenpox/about/index.html"
     }
   ],
   "reviewed_on": "2026-12-13",
