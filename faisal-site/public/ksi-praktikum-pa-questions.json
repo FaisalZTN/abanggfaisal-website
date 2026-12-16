@@ -1,0 +1,405 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "topic": "Melanoma Maligna",
+      "aspect": "Klinik & Makroskopik",
+      "question": "Seorang perempuan berusia 70 tahun mengeluh terdapat tahi lalat di wajah sejak 7 bulan yang lalu sebesar ujung ibu jari kaki. Tidak lama kemudian tahi lalat pecah menjadi luka dan membesar dengan warna kehitaman, keluar cairan mudah berdarah, dan berbau busuk seperti pada gambar. Diagnosis yang paling tepat adalah...",
+      "options": [
+        "Nevus pigmentosus intradermal",
+        "Melanoma maligna",
+        "Karsinoma sel basal (Basalioma)",
+        "Papilloma kutis",
+        "Keratosis seboroik"
+      ],
+      "explanation": "Lesi berpigmen gelap/kehitaman yang awalnya menyerupai tahi lalat lalu membesar cepat, mengalami ulserasi, mudah berdarah, dan berbau busuk pada usia lanjut merupakan gambaran klasik Melanoma Maligna (perubahan ABCDE).",
+      "source": "PPT Patologi Kulit — Slide 3 (Klinik & Makroskopik Melanoma Maligna)",
+      "image": "/quiz-images/ksi/pa-918e909030b0.jpg",
+      "imageCaption": "Gambaran makroskopik lesi berpigmen pada kulit",
+      "correct": 1,
+      "imageWidth": 864,
+      "imageHeight": 259
+    },
+    {
+      "id": 2,
+      "topic": "Melanoma Maligna",
+      "aspect": "Mikroskopik Perbesaran Lemah",
+      "question": "Pada pemeriksaan mikroskopik perbesaran lemah dari lesi kulit kehitaman seperti pada gambar, tampak epidermis dengan banyak pigmen coklat di lapisan basal serta massa tumor di dermis yang membentuk pola pertumbuhan pulau-pulau/lembaran/sarang-sarang. Pigmen coklat pada sediaan ini ditemukan di...",
+      "options": [
+        "Hanya di luar sel (ekstraseluler) pada stratum korneum",
+        "Hanya di dalam pembuluh darah kapiler dermis",
+        "Di dalam sel tumor (intrasel) maupun di luar sel (ekstrasel)",
+        "Hanya di dalam inti sel (intranuklear) keratinosit",
+        "Tidak ditemukan pigmen, melainkan mutiara keratin"
+      ],
+      "explanation": "Pada gambaran mikroskopik perbesaran lemah Melanoma Maligna, massa tumor di dermis tumbuh membentuk pulau-pulau, lembaran, atau sarang-sarang dengan pigmen melanin berwarna coklat yang tampak baik di dalam sel (intrasel) maupun di luar sel (ekstrasel).",
+      "source": "PPT Patologi Kulit — Slide 4 (Mikroskopik Melanoma Maligna)",
+      "image": "/quiz-images/ksi/pa-2609e9cca73b.jpg",
+      "imageCaption": "Sediaan histopatologi kulit perbesaran lemah",
+      "correct": 2,
+      "imageWidth": 826,
+      "imageHeight": 572
+    },
+    {
+      "id": 3,
+      "topic": "Melanoma Maligna",
+      "aspect": "Mikroskopik Perbesaran Kuat",
+      "question": "Perhatikan gambaran histopatologi perbesaran kuat pada gambar. Tampak sel-sel tumor berbentuk bervariasi (bulat, oval/pleomorfik), inti sel pleomorfik dengan kromatin hiperkromatik, disertai mitosis dan sitoplasma yang khas mengandung...",
+      "options": [
+        "Tetesan lemak jernih (vakuola lipid)",
+        "Pigmen coklat (melanin) pada sitoplasma dan kadang stroma sekitarnya",
+        "Lamelasi konsentris keratin berwarna merah muda",
+        "Granula basofilik berisi mukin",
+        "Kristal kolesterol ekstraseluler"
+      ],
+      "explanation": "Ciri khas mikroskopik perbesaran kuat Melanoma Maligna adalah sel tumor dan inti yang pleomorfik, kromatin hiperkromatik, adanya mitosis, serta sitoplasma yang khas mengandung pigmen coklat (melanin), yang kadang juga dijumpai pada stroma di sekitar sel tumor.",
+      "source": "PPT Patologi Kulit — Slide 4 & 5 (Mikroskopik Melanoma Maligna)",
+      "image": "/quiz-images/ksi/pa-b40c140b4462.jpg",
+      "imageCaption": "Sediaan histopatologi perbesaran kuat",
+      "correct": 1,
+      "imageWidth": 1229,
+      "imageHeight": 475
+    },
+    {
+      "id": 4,
+      "topic": "Karsinoma Sel Basal (BCC)",
+      "aspect": "Klinik & Makroskopik",
+      "question": "Seorang wanita datang dengan keluhan ulkus kronis pada dahi/wajah yang dasarnya kotor (tampak seperti gambar). Pada pemeriksaan makroskopik diterima jaringan kulit dengan tumor berdiameter 1,5 cm. Diagnosis yang paling sesuai adalah...",
+      "options": [
+        "Karsinoma sel basal / Basalioma",
+        "Papilloma kutis",
+        "Nevus compound",
+        "Lipoma subkutis",
+        "Moluskum kontagiosum"
+      ],
+      "explanation": "Ulkus kronis di daerah wajah (dahi/hidung) yang terpapar sinar matahari dengan dasar kotor dan tepi meninggi ('rodent ulcer') merupakan gambaran klinis dan makroskopik khas Karsinoma Sel Basal / Basalioma (BCC).",
+      "source": "PPT Patologi Kulit — Slide 6 (Klinik & Makroskopik BCC)",
+      "image": "/quiz-images/ksi/pa-73c005eca0fe.jpg",
+      "imageCaption": "Gambaran klinis dan makroskopik ulkus pada area wajah",
+      "correct": 0,
+      "imageWidth": 903,
+      "imageHeight": 206
+    },
+    {
+      "id": 5,
+      "topic": "Karsinoma Sel Basal (BCC)",
+      "aspect": "Mikroskopik Perbesaran Lemah",
+      "question": "Pada pemeriksaan histopatologi perbesaran lemah seperti pada gambar, tampak massa sel tumor basaloid tersusun dalam pulau/lembaran solid di dermis, disertai rongga kosong (retraksi space) di dekat membran basal yang disebut...",
+      "options": [
+        "Mutiara keratin (keratin pearl)",
+        "Fibrovaskular stalk",
+        "Peritumoral cleft",
+        "Jembatan antar sel (intercellular bridge)",
+        "Pautan dermo-epidermal (junctional nest)"
+      ],
+      "explanation": "Salah satu ciri khas histopatologi Karsinoma Sel Basal (Basalioma) adalah adanya artefak retraksi berupa rongga kosong antara sarang sel tumor dan stroma di sekitarnya yang disebut 'peritumoral cleft' (retraksi space).",
+      "source": "PPT Patologi Kulit — Slide 7 & 8 (Mikroskopik BCC)",
+      "image": "/quiz-images/ksi/pa-e604d6b34bbd.jpg",
+      "imageCaption": "Gambaran histopatologi tumor dermis perbesaran lemah",
+      "correct": 2,
+      "imageWidth": 903,
+      "imageHeight": 572
+    },
+    {
+      "id": 6,
+      "topic": "Karsinoma Sel Basal (BCC)",
+      "aspect": "Mikroskopik Perbesaran Kuat",
+      "question": "Perhatikan susunan sel-sel tumor di bagian tepi sarang pada gambar histopatologi perbesaran kuat ini. Inti sel tampak pleomorfik, hiperkromatik, anak inti mencolok, dan sel-sel di tepi tersusun berjejer rapi seperti pagar. Gambaran khas ini disebut...",
+      "options": [
+        "Keratinisasi individual",
+        "Peripheral palisading",
+        "Akantolisis suprabasal",
+        "Spongiosis epidermis",
+        "Papilomatosis"
+      ],
+      "explanation": "Pada Karsinoma Sel Basal, sel-sel tumor basaloid di tepi sarang/pulau tersusun berjejer tegak lurus menyerupai pagar yang disebut 'palisading' (peripheral palisading), berbatasan langsung dengan peritumoral cleft.",
+      "source": "PPT Patologi Kulit — Slide 7 & 8 (Mikroskopik BCC)",
+      "image": "/quiz-images/ksi/pa-668b9cf4a858.jpg",
+      "imageCaption": "Susunan sel tumor di bagian tepi sarang (perbesaran kuat)",
+      "correct": 1,
+      "imageWidth": 672,
+      "imageHeight": 572
+    },
+    {
+      "id": 7,
+      "topic": "Karsinoma Sel Skuamosa (SCC)",
+      "aspect": "Klinik & Makroskopik",
+      "question": "Seorang laki-laki berusia 50 tahun datang dengan ulkus di sudut mulut yang berpinggir keras, tidak rata, dasar berbenjol-benjol keras dan tertutup pus seperti pada gambar. Diagnosis klinis yang paling tepat adalah...",
+      "options": [
+        "Papilloma bertangkai",
+        "Nevus intradermal",
+        "Karsinoma sel skuamosa (SCC)",
+        "Veruka plana",
+        "Kista epidermal"
+      ],
+      "explanation": "Ulkus di sudut mulut/bibir atau kulit pada pria dewasa dengan pinggir keras, tidak rata, dasar berbenjol-benjol keras serta disertai pus/infeksi sekunder merupakan gambaran klasik Karsinoma Sel Skuamosa (SCC).",
+      "source": "PPT Patologi Kulit — Slide 9 (Klinik & Makroskopik SCC)",
+      "image": "/quiz-images/ksi/pa-29581e86b5f5.jpg",
+      "imageCaption": "Lesi ulkus/massa pada sudut mulut/kulit",
+      "correct": 2,
+      "imageWidth": 557,
+      "imageHeight": 162
+    },
+    {
+      "id": 8,
+      "topic": "Karsinoma Sel Skuamosa (SCC)",
+      "aspect": "Mikroskopik Perbesaran Lemah",
+      "question": "Pada gambar histopatologi perbesaran lemah berikut, epidermis tampak mengalami hiperplasia, hiperkeratosis, akantosis, dan parakeratosis, serta ditemukan area di mana membran basal tidak utuh lagi dengan sel-sel tumor pleomorfik tumbuh secara...",
+      "options": [
+        "Eksofitik bertangkai tanpa menembus membran basal",
+        "Infiltratif ke dalam dermis membentuk lembaran atau sarang-sarang",
+        "Terbatas hanya pada stratum korneum",
+        "Membentuk sarang nevus berpigmen di epidermis saja",
+        "Membentuk tepi palisading dengan peritumoral cleft"
+      ],
+      "explanation": "Karsinoma Sel Skuamosa invasif ditandai dengan rusaknya keutuhan membran basal dan pertumbuhan sel-sel tumor skuamosa pleomorfik secara infiltratif ke dalam dermis membentuk lembaran atau sarang-sarang.",
+      "source": "PPT Patologi Kulit — Slide 10 & 11 (Mikroskopik SCC)",
+      "image": "/quiz-images/ksi/pa-bfbca1a527b7.jpg",
+      "imageCaption": "Invasi sarang sel tumor menembus membran basal ke dermis",
+      "correct": 1,
+      "imageWidth": 576,
+      "imageHeight": 572
+    },
+    {
+      "id": 9,
+      "topic": "Karsinoma Sel Skuamosa (SCC)",
+      "aspect": "Mikroskopik Perbesaran Kuat",
+      "question": "Struktur konsentris berwarna merah muda/eosinofilik (menunjukkan proses keratinisasi) yang tampak di bagian tengah sarang sel tumor pada gambar histopatologi perbesaran kuat ini disebut...",
+      "options": [
+        "Badan psammoma",
+        "Mutiara keratin (keratin pearl)",
+        "Peritumoral cleft",
+        "Fibrovaskular stalk",
+        "Badan inklusi intrasitoplasmik"
+      ],
+      "explanation": "Gambaran khas diferensiasi sel pada Karsinoma Sel Skuamosa (SCC) adalah ditemukannya 'mutiara keratin' (keratin pearl) berupa massa keratin konsentris eosinofilik di tengah sarang sel tumor, disertai jembatan antar sel.",
+      "source": "PPT Patologi Kulit — Slide 10 & 11 (Mikroskopik SCC)",
+      "image": "/quiz-images/ksi/pa-9bd033e0c418.jpg",
+      "imageCaption": "Struktur konsentris eosinofilik pada perbesaran kuat",
+      "correct": 1,
+      "imageWidth": 672,
+      "imageHeight": 572
+    },
+    {
+      "id": 10,
+      "topic": "Papilloma",
+      "aspect": "Klinik & Makroskopik",
+      "question": "Seorang laki-laki berusia 40 tahun mengeluh benjolan di lengan sejak 1 tahun tanpa ulserasi. Pada pemeriksaan makroskopik didapatkan massa bertangkai berukuran 1 x 1 x 1 cm dengan bagian atas menyerupai kembang kol seperti pada gambar. Diagnosis yang paling sesuai adalah...",
+      "options": [
+        "Melanoma maligna",
+        "Karsinoma sel basal",
+        "Papilloma",
+        "Karsinoma sel skuamosa invasif",
+        "Ulkus rodent"
+      ],
+      "explanation": "Massa jinak pada kulit berbentuk papilar, bertangkai, tidak mengalami ulserasi, dan permukaannya berjonjot menyerupai kembang kol adalah ciri khas Papilloma.",
+      "source": "PPT Patologi Kulit — Slide 12 (Klinik & Makroskopik Papilloma)",
+      "image": "/quiz-images/ksi/pa-e08e871ef066.jpg",
+      "imageCaption": "Massa eksofitik bertangkai pada kulit",
+      "correct": 2,
+      "imageWidth": 634,
+      "imageHeight": 367
+    },
+    {
+      "id": 11,
+      "topic": "Papilloma",
+      "aspect": "Mikroskopik Perbesaran Lemah",
+      "question": "Pada sediaan mikroskopik perbesaran lemah seperti tampak pada gambar, tampak pola pertumbuhan papilar yang dilapisi epitel gepeng berlapis. Pernyataan yang BENAR mengenai sifat tumor ini adalah...",
+      "options": [
+        "Membrana basalis tertembus oleh sel tumor infiltratif",
+        "Terdapat perubahan polaritas dan maturitas inti yang berat",
+        "Membrana basalis utuh dan tidak ditemukan mitosis maupun pertumbuhan infiltratif",
+        "Ditemukan mutiara keratin invasif di subkutis",
+        "Sel tumor tepi tersusun palisading dengan peritumoral cleft"
+      ],
+      "explanation": "Papilloma merupakan tumor epitel jinak: epitel gepeng berlapis tidak menunjukkan perubahan polaritas/maturitas inti, mitosis tidak ditemukan, dan membrana basalis tetap utuh (tidak ada pertumbuhan infiltratif).",
+      "source": "PPT Patologi Kulit — Slide 13 & 14 (Mikroskopik Papilloma)",
+      "image": "/quiz-images/ksi/pa-b8985e867b29.jpg",
+      "imageCaption": "Pola pertumbuhan papilar pada sediaan kulit",
+      "correct": 2,
+      "imageWidth": 557,
+      "imageHeight": 572
+    },
+    {
+      "id": 12,
+      "topic": "Papilloma",
+      "aspect": "Mikroskopik Perbesaran Kuat",
+      "question": "Struktur inti tonjolan papil pada gambar mikroskopik perbesaran kuat yang berisi sel-sel fibroblas (jaringan ikat) dan pembuluh darah berisi eritrosit disebut...",
+      "options": [
+        "Peritumoral cleft",
+        "Fibrovaskular stalk",
+        "Keratin pearl",
+        "Sarang nevus intradermal",
+        "Spongiosis dermis"
+      ],
+      "explanation": "Ciri mikroskopik khusus pada perbesaran kuat Papilloma adalah adanya 'fibrovaskular stalk' (tangkai fibrovaskular) sebagai sumbu tonjolan papil yang berisi jaringan ikat fibroblas dan pembuluh darah dengan sel darah merah.",
+      "source": "PPT Patologi Kulit — Slide 13 & 14 (Mikroskopik Papilloma)",
+      "image": "/quiz-images/ksi/pa-cfc159290379.jpg",
+      "imageCaption": "Tangkai jaringan ikat dan pembuluh darah di tengah tonjolan papil",
+      "correct": 1,
+      "imageWidth": 788,
+      "imageHeight": 572
+    },
+    {
+      "id": 13,
+      "topic": "Nevus",
+      "aspect": "Klinik & Makroskopik",
+      "question": "Seorang wanita berusia 25 tahun datang dengan keluhan benjolan kecil papilar berwarna coklat kehitaman di lengan kanan bawah tanpa ulserasi atau perdarahan (seperti pada gambar). Pada pemotongan makroskopik tampak massa kehitaman berdiameter 1 cm berbatas tegas. Diagnosis yang paling mungkin adalah...",
+      "options": [
+        "Nevus pigmentosus",
+        "Karsinoma sel skuamosa",
+        "Karsinoma sel basal",
+        "Papilloma tidak berpigmen",
+        "Melanoma maligna stadium lanjut"
+      ],
+      "explanation": "Papul/benjolan kecil berbatas tegas, simetris, berwarna coklat kehitaman seragam tanpa perubahan ukuran cepat maupun ulserasi pada dewasa muda merupakan gambaran klasik Nevus pigmentosus jinak.",
+      "source": "PPT Patologi Kulit — Slide 15 (Klinik & Makroskopik Nevus)",
+      "image": "/quiz-images/ksi/pa-4a86fd6deeb4.jpg",
+      "imageCaption": "Benjolan kecil berbatas tegas berwarna coklat kehitaman",
+      "correct": 0,
+      "imageWidth": 864,
+      "imageHeight": 572
+    },
+    {
+      "id": 14,
+      "topic": "Nevus",
+      "aspect": "Mikroskopik Perbesaran Lemah",
+      "question": "Berdasarkan lokasi sarang-sarang sel melanosit/nevus pada kulit, jenis nevus di mana sarang sel nevus berada di perbatasan epidermis-dermis (dermo-epidermal junction) SEKALIGUS sudah turun ke dalam dermis disebut...",
+      "options": [
+        "Junctional nevus",
+        "Compound nevus",
+        "Intradermal nevus",
+        "Blue nevus",
+        "Melanoma in situ"
+      ],
+      "explanation": "Pada klasifikasi nevus: Junctional nevus hanya berada di dermo-epidermal junction; Compound nevus berada di dermo-epidermal junction sekaligus di dermis; sedangkan Intradermal nevus sarang selnya sudah seluruhnya berada di dalam dermis.",
+      "source": "PPT Patologi Kulit — Slide 16 & 17 (Jenis-jenis Nevus)",
+      "image": "/quiz-images/ksi/pa-9cff9af4862d.jpg",
+      "imageCaption": "Sarang-sarang sel berpigmen di bawah epidermis",
+      "correct": 1,
+      "imageWidth": 422,
+      "imageHeight": 583
+    },
+    {
+      "id": 15,
+      "topic": "Nevus",
+      "aspect": "Mikroskopik Perbesaran Kuat",
+      "question": "Pada gambar mikroskopik perbesaran kuat berikut, terlihat jelas sarang-sarang sel bulat dan poligonal yang berbatas nyata dengan jaringan di bawahnya, tanpa atipia ganas, serta mengandung pigmen coklat melanin di...",
+      "options": [
+        "Hanya di dalam pembuluh limfe dermis",
+        "Dalam sitoplasma sel nevus maupun di luar sel (ekstraseluler)",
+        "Hanya di dalam lapisan keratin (stratum korneum)",
+        "Dalam inti sel fibroblas stroma saja",
+        "Rongga peritumoral cleft"
+      ],
+      "explanation": "Pada gambaran mikroskopik Nevus, terlihat sarang-sarang sel nevus bulat dan poligonal berbatas tegas dengan jaringan di bawahnya, serta pigmen coklat melanin baik di dalam sitoplasma maupun di luar sel (ekstraseluler) tanpa tanda keganasan.",
+      "source": "PPT Patologi Kulit — Slide 17 & 18 (Mikroskopik Nevus)",
+      "image": "/quiz-images/ksi/pa-d5f325248c0f.jpg",
+      "imageCaption": "Sarang sel bulat-poligonal berpigmen coklat",
+      "correct": 1,
+      "imageWidth": 556,
+      "imageHeight": 572
+    },
+    {
+      "id": 16,
+      "topic": "Melanoma Maligna",
+      "aspect": "Mikroskopik Perbesaran Kuat",
+      "question": "Perhatikan sediaan mikroskopik pada gambar yang menunjukkan sel-sel tumor pleomorfik dengan kromatin inti hiperkromatik, mitosis (+), serta pigmen coklat intrasel dan ekstrasel. Temuan histopatologi utama yang membedakan lesi ganas ini dari nevus pigmentosus jinak adalah...",
+      "options": [
+        "Adanya pigmen coklat melanin di dalam sitoplasma",
+        "Adanya sarang-sarang sel bulat di dermis bagian atas",
+        "Pleomorfisme sel dan inti yang mencolok, kromatin hiperkromatik, serta ditemukannya mitosis",
+        "Terdapatnya lapisan epidermis di atas massa tumor",
+        "Adanya pigmen coklat di lapisan basal epidermis"
+      ],
+      "explanation": "Baik nevus maupun melanoma maligna sama-sama mengandung pigmen melanin coklat, namun Melanoma Maligna ditandai oleh tanda-tanda keganasan sitologis seperti sel dan inti pleomorfik, kromatin inti hiperkromatik, serta adanya aktivitas mitosis.",
+      "source": "PPT Patologi Kulit — Slide 4 & 5 (Mikroskopik Melanoma Maligna)",
+      "image": "/quiz-images/ksi/pa-040423b6c34a.jpg",
+      "imageCaption": "Sarang sel tumor berpigmen dengan pleomorfisme inti",
+      "correct": 2,
+      "imageWidth": 615,
+      "imageHeight": 453
+    },
+    {
+      "id": 17,
+      "topic": "Karsinoma Sel Basal (BCC)",
+      "aspect": "Klinik & Makroskopik",
+      "question": "Seorang pasien datang dengan ulkus kronis pada area hidung (seperti tampak pada gambar) yang berpinggir meninggi dan menggaung. Sifat biologis khas dari tumor kulit ganas yang paling sering ditemukan di wajah akibat paparan sinar UV ini adalah...",
+      "options": [
+        "Sangat cepat bermetastasis jauh ke paru dan hati melalui pembuluh darah",
+        "Tumbuh lambat dan bersifat invasif/destruktif lokal, tetapi sangat jarang bermetastasis jauh",
+        "Selalu diawali oleh nevus junctional sejak lahir",
+        "Merupakan tumor jinak epitel yang tidak pernah menginvasi dermis",
+        "Disebabkan langsung oleh infeksi virus HPV tipe 6 dan 11"
+      ],
+      "explanation": "Karsinoma Sel Basal / Basalioma (BCC) paling sering muncul di area wajah yang terpapar sinar matahari (dahi, hidung/ala nasi) sebagai ulkus rodent; tumor ini bersifat destruktif/invasif lokal namun sangat jarang bermetastasis jauh.",
+      "source": "PPT Patologi Kulit — Slide 6 (Klinik & Makroskopik BCC)",
+      "image": "/quiz-images/ksi/pa-6dcd58ebda03.jpg",
+      "imageCaption": "Lesi ulseratif kronis pada daerah hidung (ala nasi)",
+      "correct": 1,
+      "imageWidth": 231,
+      "imageHeight": 195
+    },
+    {
+      "id": 18,
+      "topic": "Karsinoma Sel Skuamosa (SCC)",
+      "aspect": "Mikroskopik Perbesaran Kuat",
+      "question": "Pada pemeriksaan mikroskopik perbesaran kuat dari tumor epitel ganas pada gambar, tampak sel tumor dengan sitoplasma banyak, batas sel jelas, sebagian eosinofilik (keratinisasi), dan di antara sel-sel tumor tersebut masih dapat dijumpai struktur khas berupa...",
+      "options": [
+        "Jembatan antar sel (intercellular bridge)",
+        "Peritumoral cleft dengan susunan palisading tepi",
+        "Fibrovaskular stalk yang dilapisi epitel normal",
+        "Sel nevus berpigmen yang seragam tanpa mitosis",
+        "Badan inklusi virus intranuklear"
+      ],
+      "explanation": "Pada Karsinoma Sel Skuamosa (SCC), sel-sel tumor berasal dari epitel skuamosa sehingga pada perbesaran kuat tampak batas sel jelas, sitoplasma eosinofilik akibat keratinisasi (serta mutiara keratin), dan di antara sel tumor masih tampak jembatan antar sel (intercellular bridge/desmosom).",
+      "source": "PPT Patologi Kulit — Slide 10 (Mikroskopik SCC)",
+      "image": "/quiz-images/ksi/pa-961ad102514c.jpg",
+      "imageCaption": "Sediaan histopatologi infiltrasi sarang sel tumor di dermis",
+      "correct": 0,
+      "imageWidth": 442,
+      "imageHeight": 561
+    },
+    {
+      "id": 19,
+      "topic": "Papilloma",
+      "aspect": "Mikroskopik Perbesaran Lemah",
+      "question": "Pada gambaran mikroskopik lesi kulit bertangkai di gambar, massa tumor memiliki pola pertumbuhan papilar yang dilapisi epitel gepeng berlapis normal tanpa invasi menembus membran basal. Kondisi stroma dermis di bawah epitel yang sering ditemukan pada sediaan ini adalah...",
+      "options": [
+        "Dermis tampak sembab (edema) dan bersebukan sel radang akut dan kronik",
+        "Dermis dipenuhi lembaran sel basaloid dengan peritumoral cleft",
+        "Dermis mengandung mutiara keratin yang menembus hingga subkutis",
+        "Dermis mengalami nekrosis kaseosa luas dengan sel datia Langhans",
+        "Dermis tidak memiliki pembuluh darah sama sekali"
+      ],
+      "explanation": "Pada slide mikroskopik Papilloma, selain pola papilar dengan fibrovaskular stalk dan membran basal yang utuh, stroma dermisnya tampak sembab disertai sebukan sel radang akut dan kronik.",
+      "source": "PPT Patologi Kulit — Slide 13 (Mikroskopik Papilloma)",
+      "image": "/quiz-images/ksi/pa-8a9c0a83599c.jpg",
+      "imageCaption": "Tonjolan papilar epitel gepeng berlapis dengan stroma di bawahnya",
+      "correct": 0,
+      "imageWidth": 326,
+      "imageHeight": 561
+    },
+    {
+      "id": 20,
+      "topic": "Nevus",
+      "aspect": "Mikroskopik Perbesaran Lemah",
+      "question": "Perhatikan sediaan histopatologi lesi berpigmen jinak pada gambar. Apabila sarang-sarang sel melanosit/nevus pada sediaan tersebut seluruhnya telah terletak di dalam lapisan dermis (tidak lagi menempel pada perbatasan epidermis-dermis), maka klasifikasinya disebut...",
+      "options": [
+        "Junctional nevus",
+        "Compound nevus",
+        "Intradermal nevus",
+        "Karsinoma sel basal berpigmen",
+        "Papilloma skuamosa"
+      ],
+      "explanation": "Berdasarkan letak sarang sel nevus: Junctional nevus hanya di perbatasan epidermis-dermis; Compound nevus di perbatasan epidermis-dermis dan dermis; sedangkan Intradermal nevus seluruh sarang selnya sudah berada di dalam dermis.",
+      "source": "PPT Patologi Kulit — Slide 16 & 18 (Jenis-jenis Nevus)",
+      "image": "/quiz-images/ksi/pa-0866370561db.jpg",
+      "imageCaption": "Sediaan histopatologi sarang-sarang sel berpigmen di kulit",
+      "correct": 2,
+      "imageWidth": 557,
+      "imageHeight": 572
+    }
+  ],
+  "quota": {}
+}

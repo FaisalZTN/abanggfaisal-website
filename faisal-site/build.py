@@ -596,6 +596,7 @@ quiz_banks = {
     'ksi_bank': 'ksi-farmakologi-questions.json',
     'ksi_mata_bank': 'ksi-mata-questions.json',
     'ksi_bedah_bank': 'ksi-bedah-questions.json',
+    'ksi_pa_bank': 'ksi-praktikum-pa-questions.json',
     'ksi_parasitologi_bank': 'ksi-parasitologi-questions.json',
     'ksi_parasitologi_teori_bank': 'ksi-parasitologi-teori-questions.json',
     'ksi_kulit_kelamin_bank': 'ksi-kulit-kelamin-questions.json',
