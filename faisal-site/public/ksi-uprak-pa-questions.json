@@ -1,0 +1,405 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "topic": "Melanoma Maligna",
+      "aspect": "Makroskopik",
+      "source": "UPRAK PA Integumentum, hlm. 3",
+      "question": "Seorang perempuan 70 tahun datang dengan lesi di wajah seperti pada gambar. Semula berupa tahi lalat sebesar ujung ibu jari kaki, 7 bulan kemudian pecah menjadi luka, makin besar, kehitaman, mudah berdarah, dan berbau busuk. Pada sediaan ditemukan pigmen coklat di dalam dan di luar sel. Temuan yang PALING membedakan lesi ini dari nevus adalah ...",
+      "options": [
+        "Pigmen melanin yang ditemukan intrasel maupun ekstrasel",
+        "Sel-sel tumor berkelompok dalam sarang di bawah epidermis",
+        "Sel tumor pleomorfik dengan inti hiperkromatik dan mitosis, tumbuh sebagai pulau/lembaran di dermis",
+        "Epidermis di atasnya normal dengan pigmen pada lapisan basal",
+        "Sitoplasma sel mengandung pigmen coklat"
+      ],
+      "correct": 2,
+      "explanation": "Pigmen melanin dapat ditemukan pada melanoma maupun nevus. Pada preparat ini, yang membedakan melanoma adalah sel tumor pleomorfik dengan inti hiperkromatik dan mitosis, disertai massa tumor berpola pulau atau lembaran di dermis.\nRujukan: PPT Patologi Kulit, slide 3–4 dan 17.",
+      "image": "/quiz-images/ksi/uprak-pa-84dc70137cb7.jpg",
+      "imageCaption": "Makroskopik",
+      "imageWidth": 576,
+      "imageHeight": 346
+    },
+    {
+      "id": 2,
+      "topic": "Melanoma Maligna",
+      "aspect": "Mikroskopik, perbesaran kuat",
+      "source": "UPRAK PA Integumentum, hlm. 4",
+      "question": "Pada perbesaran kuat, sediaan dari tumor wajah yang berasal dari tahi lalat yang pecah, membesar, kehitaman, dan berbau busuk (lihat gambar) menunjukkan sel dengan sitoplasma berpigmen coklat. Semua temuan berikut sesuai dengan tumor ini, KECUALI ...",
+      "options": [
+        "Sel tumor berbentuk bulat–oval dengan pleomorfisme",
+        "Kromatin inti hiperkromatik",
+        "Mitosis dapat ditemukan",
+        "Sel tumor di tepi tersusun palisading disertai retraksi space",
+        "Pigmen coklat pada sitoplasma sel tumor"
+      ],
+      "correct": 3,
+      "explanation": "Palisading perifer dengan ruang retraksi merupakan gambaran basalioma pada PPT. Preparat melanoma memperlihatkan pleomorfisme, hiperkromasia, mitosis, dan pigmen coklat pada sitoplasma.\nRujukan: PPT Patologi Kulit, slide 4 dan 7.",
+      "image": "/quiz-images/ksi/uprak-pa-743ecaf3e7a8.jpg",
+      "imageCaption": "Mikroskopik, perbesaran kuat",
+      "imageWidth": 892,
+      "imageHeight": 664
+    },
+    {
+      "id": 3,
+      "topic": "Melanoma Maligna",
+      "aspect": "Mikroskopik, perbesaran lemah",
+      "source": "UPRAK PA Integumentum, hlm. 5",
+      "question": "Pada perbesaran lemah, sediaan dari lesi tahi lalat yang pecah dan membesar pada perempuan 70 tahun (lihat gambar), distribusi pigmen coklat yang paling sesuai adalah ...",
+      "options": [
+        "Hanya di stratum korneum epidermis",
+        "Pada lapisan basal epidermis, serta di dalam dan di luar sel pada massa tumor di dermis",
+        "Hanya di sitoplasma sel lapisan basal, sedangkan dermis bebas pigmen",
+        "Hanya di dalam fibrovaskular stalk",
+        "Hanya di luar sel di sekitar rongga retraksi space"
+      ],
+      "correct": 1,
+      "explanation": "Pada perbesaran lemah tampak pigmen coklat pada lapisan basal epidermis. Massa tumor di dermis juga mengandung pigmen di dalam dan di luar sel.\nRujukan: PPT Patologi Kulit, slide 4.",
+      "image": "/quiz-images/ksi/uprak-pa-f269d276207e.jpg",
+      "imageCaption": "Mikroskopik, perbesaran lemah",
+      "imageWidth": 590,
+      "imageHeight": 838
+    },
+    {
+      "id": 4,
+      "topic": "Melanoma Maligna",
+      "aspect": "Mikroskopik, perbesaran kuat",
+      "source": "UPRAK PA Integumentum, hlm. 6",
+      "question": "Pada perbesaran kuat tampak sel-sel tumor dengan sitoplasma berpigmen coklat. Deskripsi inti sel yang paling tepat untuk preparat ini adalah ...",
+      "options": [
+        "Inti pleomorfik, anak inti mencolok, tersusun palisading di tepi massa",
+        "Inti seragam, kromatin halus, mitosis tidak ditemukan",
+        "Inti kecil bulat tanpa pleomorfisme, tersusun dalam sarang berbatas tegas",
+        "Inti basofilik di antara jembatan antarsel dengan mutiara keratin",
+        "Inti pleomorfik (bulat dan oval), kromatin hiperkromatik, mitosis ada"
+      ],
+      "correct": 4,
+      "explanation": "PPT menggambarkan inti melanoma yang bervariasi dari bulat hingga oval, dengan kromatin hiperkromatik dan mitosis.\nRujukan: PPT Patologi Kulit, slide 4.",
+      "image": "/quiz-images/ksi/uprak-pa-ebdc0d6775b3.jpg",
+      "imageCaption": "Mikroskopik, perbesaran kuat",
+      "imageWidth": 904,
+      "imageHeight": 664
+    },
+    {
+      "id": 5,
+      "topic": "Karsinoma Sel Basal",
+      "aspect": "Makroskopik",
+      "source": "UPRAK PA Integumentum, hlm. 7",
+      "question": "Seorang wanita datang dengan ulkus pada dahi. Spesimen kulit berukuran 5 x 3 x 2 cm dengan ulkus berdasar kotor, tampak tumor berdiameter 1,5 cm (lihat gambar). Gambaran mikroskopik yang paling mendukung diagnosis sekaligus membedakannya dari karsinoma sel skuamosa adalah ...",
+      "options": [
+        "Sel tumor di tepi tersusun palisading dengan retraksi space dekat membran basal",
+        "Mutiara keratin dengan jembatan antarsel",
+        "Epidermis hiperplastik dengan hiperkeratosis, akantosis, dan parakeratosis",
+        "Pertumbuhan papilar dengan fibrovaskular stalk",
+        "Sarang sel berpigmen dengan batas nyata"
+      ],
+      "correct": 0,
+      "explanation": "Pada contoh basalioma di dahi, sel tumor di tepi tersusun seperti pagar (palisading), dengan celah retraksi antara sarang tumor dan jaringan sekitarnya. Mutiara keratin dan jembatan antarsel mendukung diferensiasi skuamosa.\nRujukan: PPT Patologi Kulit, slide 6–7 dan 10.",
+      "image": "/quiz-images/ksi/uprak-pa-36b76ec13fbc.jpg",
+      "imageCaption": "Makroskopik",
+      "imageWidth": 536,
+      "imageHeight": 266
+    },
+    {
+      "id": 6,
+      "topic": "Karsinoma Sel Basal",
+      "aspect": "Mikroskopik, perbesaran lemah",
+      "source": "UPRAK PA Integumentum, hlm. 8",
+      "question": "Pada perbesaran lemah tampak epidermis relatif normal, dermis berisi massa sel tumor, dan rongga kosong di dekat membran basal (lihat gambar). Pasangan pola tumbuh dan rongga tersebut yang paling tepat adalah ...",
+      "options": [
+        "Pola papilar; rongga adalah fibrovaskular stalk",
+        "Pola pulau berpigmen; rongga adalah mutiara keratin",
+        "Pola infiltratif dengan membran basal tidak utuh; rongga adalah abses",
+        "Pola sarang nevus; rongga adalah retraksi space akibat pigmen",
+        "Pola solid/lembaran; rongga adalah retraksi space (peritumoral cleft)"
+      ],
+      "correct": 4,
+      "explanation": "Pada perbesaran lemah, dermis berisi massa tumor yang tumbuh solid atau membentuk lembaran. Rongga kosong di tepinya merupakan celah retraksi atau peritumoral cleft.\nRujukan: PPT Patologi Kulit, slide 7.",
+      "image": "/quiz-images/ksi/uprak-pa-2378e859ad5d.jpg",
+      "imageCaption": "Mikroskopik, perbesaran lemah",
+      "imageWidth": 1010,
+      "imageHeight": 642
+    },
+    {
+      "id": 7,
+      "topic": "Karsinoma Sel Basal",
+      "aspect": "Mikroskopik, perbesaran kuat",
+      "source": "UPRAK PA Integumentum, hlm. 9",
+      "question": "Pada perbesaran kuat tampak sel-sel di tepi massa berjajar seperti pagar, disertai rongga kosong di dekatnya (lihat gambar). Semua pernyataan berikut sesuai dengan sediaan ini, KECUALI ...",
+      "options": [
+        "Inti sel pleomorfik",
+        "Inti sel hiperkromatik",
+        "Anak inti mencolok",
+        "Mitosis dapat ditemukan",
+        "Sitoplasma eosinofilik akibat keratinisasi dengan jembatan antarsel"
+      ],
+      "correct": 4,
+      "explanation": "PPT mencatat pleomorfisme, hiperkromasia, anak inti mencolok, dan mitosis pada preparat basalioma. Keratinisasi dengan jembatan antarsel merupakan gambaran yang dijelaskan pada karsinoma sel skuamosa.\nRujukan: PPT Patologi Kulit, slide 7 dan 10.",
+      "image": "/quiz-images/ksi/uprak-pa-490b10d73d39.jpg",
+      "imageCaption": "Mikroskopik, perbesaran kuat",
+      "imageWidth": 980,
+      "imageHeight": 846
+    },
+    {
+      "id": 8,
+      "topic": "Karsinoma Sel Basal",
+      "aspect": "Makroskopik",
+      "source": "UPRAK PA Integumentum, hlm. 10",
+      "question": "Spesimen eksisi kulit dengan ulkus berdasar kotor dari seorang wanita dengan ulkus di dahi (lihat gambar). Kombinasi gambaran epidermis dan dermis pada pemeriksaan mikroskopik yang paling sesuai adalah ...",
+      "options": [
+        "Epidermis hiperplastik dengan parakeratosis; dermis berisi sarang berpigmen",
+        "Epidermis relatif normal; dermis berisi sel tumor berpola solid/lembaran",
+        "Epidermis berpola papilar dilapisi epitel gepeng berlapis; dermis sembab",
+        "Lapisan basal epidermis banyak pigmen; dermis berisi sarang poligonal tanpa pleomorfisme",
+        "Epidermis menebal dengan membran basal utuh; dermis tanpa sel tumor"
+      ],
+      "correct": 1,
+      "explanation": "Pada preparat basalioma, epidermis relatif normal dan sel tumor di dermis tersusun dalam pola solid atau lembaran.\nRujukan: PPT Patologi Kulit, slide 6–7.",
+      "image": "/quiz-images/ksi/uprak-pa-16dc7a21b1a6.jpg",
+      "imageCaption": "Makroskopik",
+      "imageWidth": 456,
+      "imageHeight": 266
+    },
+    {
+      "id": 9,
+      "topic": "Karsinoma Sel Skuamosa",
+      "aspect": "Makroskopik",
+      "source": "UPRAK PA Integumentum, hlm. 11",
+      "question": "Laki-laki 50 tahun datang dengan ulkus di sudut mulut, pinggir keras dan tidak rata, dasar berbenjol- benjol tertutup pus, disertai abses kecil-kecil yang mengeluarkan pus (lihat gambar). Temuan mikroskopik yang paling berguna untuk menegakkan diagnosis sekaligus menilai diferensiasi adalah ...",
+      "options": [
+        "Palisading dengan retraksi space",
+        "Fibrovaskular stalk berisi pembuluh darah",
+        "Mutiara keratin dan jembatan antarsel",
+        "Sarang sel berpigmen melanin",
+        "Pigmen coklat ekstrasel di dermis"
+      ],
+      "correct": 2,
+      "explanation": "Mutiara keratin dan jembatan antarsel mendukung diferensiasi skuamosa. PPT secara khusus menunjukkan mutiara keratin sebagai petunjuk diferensiasi pada karsinoma sel skuamosa.\nRujukan: PPT Patologi Kulit, slide 9–10.",
+      "image": "/quiz-images/ksi/uprak-pa-a750fe416f47.jpg",
+      "imageCaption": "Makroskopik",
+      "imageWidth": 456,
+      "imageHeight": 210
+    },
+    {
+      "id": 10,
+      "topic": "Karsinoma Sel Skuamosa",
+      "aspect": "Mikroskopik, perbesaran lemah",
+      "source": "UPRAK PA Integumentum, hlm. 12",
+      "question": "Seorang mahasiswa menilai preparat karsinoma sel skuamosa perbesaran lemah (lihat gambar) dan menyimpulkan bahwa epidermis yang menebal dengan hiperkeratosis, akantosis, dan parakeratosis, dengan membran basal utuh, adalah bagian yang ganas. Penilaian yang paling tepat adalah ...",
+      "options": [
+        "Benar, karena hiperkeratosis selalu menandakan invasi",
+        "Benar, karena parakeratosis menandakan pleomorfisme",
+        "Salah, karena area ganas hanya ditandai retraksi space",
+        "Salah, karena area ganas harus berpigmen melanin",
+        "Salah, karena bagian abnormal adalah area infiltratif dengan membran basal tidak utuh dan sel tumor pleomorfik berpola lembaran/sarang di dermis"
+      ],
+      "correct": 4,
+      "explanation": "Penebalan epidermis dengan membran basal utuh tidak membuktikan invasi. Area abnormal pada preparat menunjukkan sel pleomorfik yang menembus membran basal dan membentuk lembaran atau sarang di dermis.\nRujukan: PPT Patologi Kulit, slide 10.",
+      "image": "/quiz-images/ksi/uprak-pa-e2add9421bd4.jpg",
+      "imageCaption": "Mikroskopik, perbesaran lemah",
+      "imageWidth": 854,
+      "imageHeight": 846
+    },
+    {
+      "id": 11,
+      "topic": "Karsinoma Sel Skuamosa",
+      "aspect": "Mikroskopik, perbesaran kuat",
+      "source": "UPRAK PA Integumentum, hlm. 13",
+      "question": "Pada perbesaran kuat tampak struktur bulat berlapis berwarna merah muda (eosinofilik) di antara sel tumor. Temuan lain yang paling diharapkan menyertai struktur ini pada tumor yang sama adalah ...",
+      "options": [
+        "Jembatan antarsel serta sitoplasma luas berbatas jelas, kadang eosinofilik",
+        "Palisading sel di tepi dan retraksi space",
+        "Sarang sel poligonal berpigmen dengan batas nyata",
+        "Fibrovaskular stalk berisi eritrosit",
+        "Pigmen coklat intrasel dan ekstrasel"
+      ],
+      "correct": 0,
+      "explanation": "Struktur eosinofilik berlapis adalah mutiara keratin. Pada preparat yang sama, PPT menjelaskan adanya jembatan antarsel dan sel tumor dengan sitoplasma luas, batas jelas, serta keratinisasi eosinofilik pada sebagian sel.\nRujukan: PPT Patologi Kulit, slide 10.",
+      "image": "/quiz-images/ksi/uprak-pa-273471d4dbc7.jpg",
+      "imageCaption": "Mikroskopik, perbesaran kuat",
+      "imageWidth": 1008,
+      "imageHeight": 846
+    },
+    {
+      "id": 12,
+      "topic": "Karsinoma Sel Skuamosa",
+      "aspect": "Mikroskopik, perbesaran lemah",
+      "source": "UPRAK PA Integumentum, hlm. 14",
+      "question": "Pada perbesaran lemah sediaan karsinoma sel skuamosa (lihat gambar), dermis di bawah area epidermis yang tumbuh infiltratif menunjukkan ...",
+      "options": [
+        "Pertumbuhan papilar dengan membran basal utuh dan sel seragam",
+        "Sarang sel berpigmen berbatas nyata tanpa mitosis",
+        "Palisading di tepi dengan retraksi space",
+        "Sel tumor pleomorfik berpola lembaran/sarang dengan membran basal tidak utuh",
+        "Jaringan ikat sembab dengan sebukan radang tanpa sel tumor"
+      ],
+      "correct": 3,
+      "explanation": "Pada area invasif, membran basal tidak lagi utuh. Di dermis tampak sel tumor pleomorfik yang tersusun dalam lembaran atau sarang.\nRujukan: PPT Patologi Kulit, slide 10.",
+      "image": "/quiz-images/ksi/uprak-pa-33c3018341dd.jpg",
+      "imageCaption": "Mikroskopik, perbesaran lemah",
+      "imageWidth": 640,
+      "imageHeight": 860
+    },
+    {
+      "id": 13,
+      "topic": "Papilloma",
+      "aspect": "Makroskopik",
+      "source": "UPRAK PA Integumentum, hlm. 15",
+      "question": "Laki-laki 40 tahun dengan benjolan di lengan sejak 1 tahun, bertangkai berukuran 1x1x1 cm, permukaan seperti kembang kol, tanpa ulserasi, secara klinis tampak seperti andeng-andeng (lihat gambar). Kombinasi temuan mikroskopik yang paling mendukung bahwa lesi ini jinak adalah ...",
+      "options": [
+        "Melanin banyak di stratum basalis dan dermis sembab dengan sebukan radang",
+        "Epitel gepeng berlapis dengan polaritas dan maturitas inti normal, tanpa mitosis, membran basal tidak tertembus",
+        "Pola pertumbuhan papilar dengan stroma di bagian tengah massa",
+        "Sel tumor berpola lembaran di dermis dengan anak inti mencolok",
+        "Inti hiperkromatik dan mitosis ditemukan"
+      ],
+      "correct": 1,
+      "explanation": "Polaritas dan maturasi epitel terpelihara, mitosis tidak tampak pada preparat, dan membran basal tidak ditembus. Kombinasi ini mendukung papilloma jinak.\nRujukan: PPT Patologi Kulit, slide 12–13.",
+      "image": "/quiz-images/ksi/uprak-pa-6ef5678ad4ce.jpg",
+      "imageCaption": "Makroskopik",
+      "imageWidth": 944,
+      "imageHeight": 538
+    },
+    {
+      "id": 14,
+      "topic": "Papilloma",
+      "aspect": "Mikroskopik, perbesaran lemah",
+      "source": "UPRAK PA Integumentum, hlm. 16",
+      "question": "Seorang pengamat menilai preparat papilloma perbesaran lemah (lihat gambar), menemukan melanin banyak pada stratum basalis dan dermis sembab dengan sebukan radang akut dan kronik, lalu menyimpulkan lesi ganas. Kesalahan penalaran pengamat tersebut adalah ...",
+      "options": [
+        "Melanin pada stratum basalis merupakan tanda mutlak lesi jinak",
+        "Sebukan radang akut dan kronik hanya ditemukan pada lesi jinak",
+        "Melanin dan sebukan radang bukan kriteria keganasan; yang menentukan adalah polaritas/maturitas inti, mitosis, dan invasi melalui membran basal",
+        "Keganasan ditentukan dari pola pertumbuhan papilar",
+        "Dermis sembab menandakan membran basal telah rusak"
+      ],
+      "correct": 2,
+      "explanation": "Pigmen basal dan radang dapat terlihat pada papilloma di PPT. Penilaian pada preparat ini berfokus pada maturasi dan polaritas epitel, mitosis, serta ada tidaknya invasi.\nRujukan: PPT Patologi Kulit, slide 13.",
+      "image": "/quiz-images/ksi/uprak-pa-d999883e476d.jpg",
+      "imageCaption": "Mikroskopik, perbesaran lemah",
+      "imageWidth": 800,
+      "imageHeight": 846
+    },
+    {
+      "id": 15,
+      "topic": "Papilloma",
+      "aspect": "Mikroskopik, perbesaran kuat",
+      "source": "UPRAK PA Integumentum, hlm. 17",
+      "question": "Pada perbesaran kuat preparat papilloma tampak sel spindel dan celah kecil berisi sel darah merah di bagian pusat papil (lihat gambar). Struktur dan isinya yang paling tepat adalah ...",
+      "options": [
+        "Mutiara keratin berisi sel gepeng berlapis",
+        "Sarang nevus berisi melanosit poligonal",
+        "Zona palisading dengan retraksi space",
+        "Area infiltratif sel tumor pleomorfik",
+        "Fibrovaskular stalk berisi fibroblas/jaringan ikat dan pembuluh darah berisi sel darah merah"
+      ],
+      "correct": 4,
+      "explanation": "Bagian tengah papil berisi jaringan ikat dan fibroblas serta pembuluh kecil yang mengandung eritrosit. Struktur ini disebut fibrovaskular stalk.\nRujukan: PPT Patologi Kulit, slide 13.",
+      "image": "/quiz-images/ksi/uprak-pa-f09219bfb8b2.jpg",
+      "imageCaption": "Mikroskopik, perbesaran kuat",
+      "imageWidth": 1182,
+      "imageHeight": 846
+    },
+    {
+      "id": 16,
+      "topic": "Papilloma",
+      "aspect": "Mikroskopik, perbesaran lemah",
+      "source": "UPRAK PA Integumentum, hlm. 18",
+      "question": "Gambar perbesaran lemah menunjukkan massa berpola pertumbuhan papilar pada pasien dengan klinik andeng- andeng di lengan. Perbedaan gambaran mikroskopik lesi ini dengan nevus yang paling tepat adalah ...",
+      "options": [
+        "Papilloma: papilar dilapisi epitel gepeng berlapis beserta stroma; nevus: sarang sel bulat/poligonal berpigmen berbatas nyata di bawah epidermis",
+        "Papilloma: sarang sel berpigmen intra dan ekstrasel; nevus: papilar dengan fibrovaskular stalk",
+        "Papilloma: pulau tumor pleomorfik; nevus: epitel gepeng berlapis berpola papilar",
+        "Papilloma: palisading; nevus: mutiara keratin",
+        "Tidak ada perbedaan mikroskopik, hanya berbeda lokasi"
+      ],
+      "correct": 0,
+      "explanation": "Papilloma membentuk tonjolan papilar berlapis epitel gepeng dengan stroma. Nevus pada preparat PPT menunjukkan sarang sel berpigmen yang berbatas nyata di bawah epidermis.\nRujukan: PPT Patologi Kulit, slide 13 dan 17.",
+      "image": "/quiz-images/ksi/uprak-pa-0f1db6a8fd81.jpg",
+      "imageCaption": "Mikroskopik, perbesaran lemah",
+      "imageWidth": 598,
+      "imageHeight": 666
+    },
+    {
+      "id": 17,
+      "topic": "Nevus",
+      "aspect": "Makroskopik",
+      "source": "UPRAK PA Integumentum, hlm. 19",
+      "question": "Wanita 25 tahun dengan benjolan kecil papilar coklat kehitaman di lengan kanan bawah. Spesimen kulit 3x5x2 cm, pada pemotongan didapat massa kehitaman berdiameter 1 cm (lihat gambar). Gambaran mikroskopik perbesaran lemah yang paling sesuai adalah ...",
+      "options": [
+        "Massa di dermis berpola pulau/lembaran dari sel pleomorfik berpigmen dengan mitosis",
+        "Sel tumor di tepi tersusun palisading dengan retraksi space",
+        "Mutiara keratin dengan jembatan antarsel",
+        "Sarang sel bulat dan poligonal berpigmen di bawah epidermis dengan batas nyata terhadap jaringan di bawahnya",
+        "Pertumbuhan papilar epitel gepeng berlapis dengan fibrovaskular stalk"
+      ],
+      "correct": 3,
+      "explanation": "PPT menggambarkan nevus sebagai sarang sel bulat dan poligonal berpigmen di bawah epidermis, dengan batas nyata terhadap jaringan di bawahnya.\nRujukan: PPT Patologi Kulit, slide 15 dan 17.",
+      "image": "/quiz-images/ksi/uprak-pa-898a2d8de137.jpg",
+      "imageCaption": "Makroskopik",
+      "imageWidth": 919,
+      "imageHeight": 594
+    },
+    {
+      "id": 18,
+      "topic": "Nevus",
+      "aspect": "Skema junctional dan compound nevus",
+      "source": "UPRAK PA Integumentum, hlm. 20",
+      "question": "Gambar memperlihatkan skema junctional nevus dan compound nevus. Berdasarkan lokasi sarang melanosit, pernyataan yang paling tepat adalah ...",
+      "options": [
+        "Junctional: sarang di dermis saja; compound: sarang di epidermis saja",
+        "Junctional: sarang di stratum korneum; compound: di fibrovaskular stalk",
+        "Junctional: sarang di perbatasan epidermis-dermis; compound: di epidermis dan dermis; intradermal: seluruhnya di dermis",
+        "Junctional dan compound sama; intradermal berada di epidermis",
+        "Compound: hanya di epidermis; intradermal: di epidermis dan dermis"
+      ],
+      "correct": 2,
+      "explanation": "Pada skema PPT, sarang junctional berada di perbatasan epidermis–dermis. Compound memiliki komponen junctional dan dermal, sedangkan intradermal terbatas pada dermis.\nRujukan: PPT Patologi Kulit, slide 16.",
+      "image": "/quiz-images/ksi/uprak-pa-b169c42e8354.jpg",
+      "imageCaption": "Skema junctional dan compound nevus",
+      "imageWidth": 1134,
+      "imageHeight": 584
+    },
+    {
+      "id": 19,
+      "topic": "Nevus",
+      "aspect": "Mikroskopik, perbesaran kuat",
+      "source": "UPRAK PA Integumentum, hlm. 21",
+      "question": "Pada perbesaran kuat tampak sarang sel dengan pigmen coklat di sitoplasma dan di luar sel (lihat gambar). Seorang mahasiswa menduga melanoma maligna karena ada pigmen intrasel dan ekstrasel. Argumen yang paling tepat untuk menolak dugaan tersebut adalah ...",
+      "options": [
+        "Melanoma tidak pernah mengandung pigmen coklat",
+        "Pigmen pada gambar ini setara dengan melanoma; pembedanya adalah sarang berbatas nyata tanpa tanda keganasan (pleomorfisme inti, hiperkromatik, mitosis)",
+        "Pada nevus, pigmen hanya ada di dalam inti sel",
+        "Melanoma hanya terdiri dari sarang yang berbatas nyata",
+        "Pigmen ekstrasel hanya ditemukan pada papilloma"
+      ],
+      "correct": 1,
+      "explanation": "Pigmen intra- dan ekstraseluler juga tampak pada nevus. Pada preparat ini, sarang berbatas nyata tanpa atypia inti atau mitosis yang disebut pada contoh melanoma mendukung nevus.\nRujukan: PPT Patologi Kulit, slide 4 dan 17.",
+      "image": "/quiz-images/ksi/uprak-pa-17fc77638496.jpg",
+      "imageCaption": "Mikroskopik, perbesaran kuat",
+      "imageWidth": 802,
+      "imageHeight": 848
+    },
+    {
+      "id": 20,
+      "topic": "Nevus",
+      "aspect": "Mikroskopik, perbesaran lemah",
+      "source": "UPRAK PA Integumentum, hlm. 22",
+      "question": "Pada perbesaran lemah tampak jaringan kulit dengan pigmen coklat di bawah epidermis (lihat gambar). Semua temuan berikut sesuai dengan nevus, KECUALI ...",
+      "options": [
+        "Sarang sel bulat dan poligonal di bawah epidermis",
+        "Batas nyata antara sarang sel dengan jaringan di bawahnya",
+        "Melanin di dalam sitoplasma",
+        "Melanin di luar sel (ekstraseluler)",
+        "Pertumbuhan infiltratif dengan inti pleomorfik, hiperkromatik, dan mitosis"
+      ],
+      "correct": 4,
+      "explanation": "Sarang berpigmen yang berbatas nyata sesuai dengan gambaran nevus di PPT. Pertumbuhan infiltratif disertai pleomorfisme inti, hiperkromasia, dan mitosis menyimpang dari gambaran tersebut.\nRujukan: PPT Patologi Kulit, slide 4 dan 17.",
+      "image": "/quiz-images/ksi/uprak-pa-a3be8a958e9d.jpg",
+      "imageCaption": "Mikroskopik, perbesaran lemah",
+      "imageWidth": 602,
+      "imageHeight": 862
+    }
+  ],
+  "quota": {}
+}

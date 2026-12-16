@@ -635,7 +635,7 @@
     el('reanswer').hidden = state.mode !== 'practice' || !state.checked[index];
     el('reanswer').textContent = reanswering && !checked ? 'Batal ulang' : 'Ulang soal';
     el('position').textContent = `Soal ${index + 1} / ${state.ids.length}`;
-    el('topic').textContent = ['ksi-praktikum-pa', 'ksi-pretest-pa'].includes(key) ? q.aspect : `${q.topic} · ${q.source}`;
+    el('topic').textContent = ['ksi-praktikum-pa', 'ksi-pretest-pa', 'ksi-uprak-pa'].includes(key) ? q.aspect : `${q.topic} · ${q.source}`;
     el('question').textContent = q.question;
     const media = el('question-media');
     media.hidden = !q.image;
