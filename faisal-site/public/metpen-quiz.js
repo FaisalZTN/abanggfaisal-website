@@ -193,7 +193,7 @@
     const stats = practiceStats();
     if (!stats?.charges || !updateTimer()) return;
     el('reward-title').textContent = stats.combo && stats.combo % 5 === 0
-      ? 'Combo ' + stats.combo + '! Pilih superpower' : 'Pilih superpower';
+      ? 'Streak ' + stats.combo + '! Pilih superpower' : 'Pilih superpower';
     el('reward').showModal();
   }
   el('claim').addEventListener('click', choosePower);
@@ -308,10 +308,13 @@
     renderSound();
     if (!stats) return;
     const name = renderRank(panel);
-    el('combo').textContent = 'Combo ' + stats.combo;
+    el('combo').textContent = 'Streak ' + stats.combo;
+    const flame = panel.querySelector('.athena-flame');
+    flame.toggleAttribute('hidden', stats.combo < 5);
+    flame.classList.toggle('athena-flame-hot', stats.combo >= 10);
     if (!reward) return;
     const parts = ['+' + reward.gain + ' XP'];
-    if (reward.bonus) parts.push('Combo ' + stats.combo + ' · +1 kekuatan');
+    if (reward.bonus) parts.push('Streak ' + stats.combo + ' · +1 kekuatan');
     if (reward.promoted) parts.push('Naik level ke ' + name);
     const receipt = item('span', parts.join(' · '));
     receipt.className = 'athena-gain';
@@ -407,6 +410,59 @@
     return `${answered()} terjawab, ${state.ids.length - answered()} kosong, ${state.flags.filter(Boolean).length} ragu`;
   }
 
+  async function playFanfare() {
+    if (!sound || !window.AudioContext) return;
+    try {
+      audio ??= new AudioContext();
+      if (audio.state === 'suspended') await audio.resume();
+      const start = audio.currentTime;
+      [392, 523.25, 659.25, 783.99].forEach((frequency, index) => {
+        const at = start + index * .105;
+        const end = at + (index === 3 ? .48 : .15);
+        const tone = audio.createOscillator();
+        const filter = audio.createBiquadFilter();
+        const envelope = audio.createGain();
+        tone.type = 'sawtooth';
+        tone.frequency.value = frequency;
+        filter.frequency.value = 1750;
+        envelope.gain.setValueAtTime(.001, at);
+        envelope.gain.linearRampToValueAtTime(.15, at + .035);
+        envelope.gain.exponentialRampToValueAtTime(.001, end);
+        tone.connect(filter).connect(envelope).connect(audio.destination);
+        tone.start(at);
+        tone.stop(end);
+      });
+    } catch { /* Audio is optional. */ }
+  }
+
+  function celebrateFinish() {
+    void playFanfare();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const layer = item('div', '');
+    layer.className = 'metpen-confetti';
+    layer.setAttribute('aria-hidden', 'true');
+    const colors = ['#83b8ff', '#c0aeff', '#ffd36d', '#74ddcb', '#f594bc'];
+    document.body.append(layer);
+    for (let i = 0; i < 36; i++) {
+      const piece = item('span', '');
+      const fromRight = i % 2 === 0;
+      const x = fromRight ? innerWidth : innerWidth * (.3 + Math.random() * .6);
+      const y = fromRight ? innerHeight * (.3 + Math.random() * .55) : innerHeight;
+      const dx = fromRight ? -50 - Math.random() * Math.min(innerWidth * .65, 490) : (Math.random() - .5) * 200;
+      const dy = -60 - Math.random() * Math.min(innerHeight * .5, 350);
+      piece.style.backgroundColor = colors[i % colors.length];
+      piece.style.left = x + 'px';
+      piece.style.top = y + 'px';
+      layer.append(piece);
+      piece.animate([
+        { transform: 'translate(0, 0)', opacity: 0 },
+        { transform: `translate(${dx}px, ${dy}px) rotate(${180 + i * 17}deg)`, opacity: 1, offset: .45 },
+        { transform: `translate(${dx * 1.2}px, ${dy + 240}px) rotate(${450 + i * 17}deg)`, opacity: 0 },
+      ], { duration: 1150 + Math.random() * 350, easing: 'ease-out', fill: 'both' });
+    }
+    setTimeout(() => layer.remove(), 1550);
+  }
+
   function finish(expired = false) {
     if (state.finished) return;
     clearInterval(timerInterval);
@@ -415,7 +471,11 @@
     state.finishedAt = expired ? state.endTimestamp : Date.now();
     save();
     recordHistory();
-    if (!expired) return renderResults();
+    if (!expired) {
+      renderResults();
+      if (answered()) celebrateFinish();
+      return;
+    }
     for (const dialog of root.querySelectorAll('dialog[open]')) dialog.close('timeout');
     el('timeout-detail').textContent = countSummary();
     el('timeout').showModal();
@@ -551,20 +611,29 @@
     el('flag').textContent = flagged ? 'Ragu ⚑' : 'Tandai ragu';
   }
 
+  // This attempt is for recall only. The graded answer stays in the session.
+  let reanswer = null;
+
   function renderQuestion(reward) {
     const index = state.position;
     const q = questionsById.get(state.ids[index]);
-    const chosen = state.answers[index];
-    const checked = state.mode === 'practice' && state.checked[index];
+    const reanswering = reanswer !== null;
+    const chosen = reanswering ? reanswer.answer : state.answers[index];
+    const checked = reanswering ? chosen !== null : state.mode === 'practice' && state.checked[index];
     const wrong = checked && chosen !== q.correct;
     screen('quiz');
-    el('mode-note').hidden = checked;
+    el('mode-note').hidden = checked && !reanswering;
     el('mode-note').textContent = state.mode === 'practice'
       ? 'Latihan · Pilihan langsung dinilai.'
       : 'Simulasi CBT · Pembahasan tampil setelah sesi selesai.';
     if (practiceStats() && !checked) {
-      el('mode-note').textContent = 'Pilihan langsung dinilai. Benar +10 XP · Combo 3–9 +20 XP · Combo 10+ +30 XP. Setiap kelipatan 5 membuka satu kekuatan untuk sesi ini.';
+      el('mode-note').textContent = 'Pilihan langsung dinilai. Benar +10 XP · Streak 3–9 +20 XP · Streak 10+ +30 XP. Setiap kelipatan 5 membuka satu kekuatan untuk sesi ini.';
     }
+    if (reanswering) {
+      el('mode-note').textContent = 'Latihan ulang · Nilai, XP, dan streak tetap mengikuti jawaban pertama.';
+    }
+    el('reanswer').hidden = state.mode !== 'practice' || !state.checked[index];
+    el('reanswer').textContent = reanswering && !checked ? 'Batal ulang' : 'Ulang soal';
     el('position').textContent = `Soal ${index + 1} / ${state.ids.length}`;
     el('topic').textContent = ['ksi-praktikum-pa', 'ksi-pretest-pa'].includes(key) ? q.aspect : `${q.topic} · ${q.source}`;
     el('question').textContent = q.question;
@@ -585,7 +654,7 @@
       radio.name = 'metpen-answer';
       radio.value = optionIndex;
       radio.checked = optionIndex === chosen && (state.mode === 'exam' || checked);
-      if (!checked && practiceStats()?.used?.[index]?.removed?.includes(optionIndex)) {
+      if (!reanswering && !checked && practiceStats()?.used?.[index]?.removed?.includes(optionIndex)) {
         label.hidden = true;
         radio.disabled = true;
       }
@@ -625,6 +694,7 @@
 
   function move(index) {
     if (index < 0 || index >= state.ids.length || !updateTimer()) return;
+    reanswer = null;
     state.position = index;
     if (el('drawer').open) el('drawer').close('jump');
     if (!wideQuiz.matches) el('jump').open = false;
@@ -794,16 +864,21 @@
     el('athena-result').hidden = !stats;
     if (stats) {
       el('athena-total').textContent = levels[level()][1] + ' · ' + totalXP + ' XP total';
-      el('session-xp').textContent = '+' + stats.xp + ' XP sesi ini';
+      el('session-xp').textContent = '+' + stats.xp + ' XP';
       el('accuracy').textContent = responses
         ? 'Akurasi ' + Math.round(correct / responses * 100) + '% dari ' + responses + ' soal yang dijawab' : 'Belum ada soal yang dijawab';
-      el('best').textContent = 'Combo terbaik ' + stats.best;
+      el('best').textContent = String(stats.best);
     }
     el('page-title').textContent = state.mode === 'exam' ? 'Hasil simulasi' : 'Hasil latihan';
     el('expired').hidden = !state.expired;
     el('score').textContent = `${correct}/${total} · ${Math.round(correct / total * 100)}%`;
-    el('summary').textContent = `${correct} benar · ${answered() - correct} salah · ${blank} kosong · ${flagged} ragu` +
-      (state.finishedAt ? ' · Waktu ' + formatTime(elapsed) : '');
+    const metrics = [[correct, 'Benar'], [responses - correct, 'Salah'], [blank, 'Kosong'], [flagged, 'Ragu']];
+    if (state.finishedAt) metrics.push([formatTime(elapsed), 'Waktu']);
+    el('summary').replaceChildren(...metrics.map(([value, label]) => {
+      const metric = item('span', '');
+      metric.append(item('strong', String(value)), ' ' + label + ' ');
+      return metric;
+    }));
     el('topics').replaceChildren(...breakdown.map(({ topic, right, total, percent }) => {
       const li = item('li', '');
       const label = item('span', `${topic} · ${right}/${total} benar · ${Math.round(percent)}%`);
@@ -826,6 +901,7 @@
   }
 
   function resume() {
+    reanswer = null;
     if (state.finished) renderResults();
     else {
       previousSeconds = undefined;
@@ -1155,9 +1231,28 @@
       renderFlag();
       renderProgress();
     });
+    el('reanswer').addEventListener('click', () => {
+      if (!updateTimer() || state.mode !== 'practice' || !state.checked[state.position]) return;
+      reanswer = reanswer?.answer === null ? null : { answer: null };
+      renderQuestion();
+      if (reanswer) {
+        el('options').querySelector('input').focus();
+      } else {
+        el('reanswer').focus();
+      }
+    });
     el('options').addEventListener('change', event => {
       if (!event.target.matches('input[name="metpen-answer"]') || !updateTimer() ||
-          state.finished || state.checked[state.position]) return;
+          state.finished || event.target.disabled) return;
+      if (reanswer) {
+        if (reanswer.answer !== null) return;
+        reanswer.answer = Number(event.target.value);
+        renderQuestion();
+        void playAnswer(reanswer.answer === questionsById.get(state.ids[state.position]).correct);
+        el('reanswer').focus({ preventScroll: true });
+        return;
+      }
+      if (state.checked[state.position]) return;
       state.answers[state.position] = Number(event.target.value);
       if (state.mode !== 'practice') {
         save();
