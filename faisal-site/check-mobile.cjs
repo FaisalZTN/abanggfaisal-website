@@ -47,9 +47,10 @@ async function checkResponsivePages(browser) {
 
 
 async function checkExplanation(feedback, expected) {
-  const points = feedback.locator('.metpen-explanation-points');
+  const ksi = (await feedback.page().locator('#metpen-package').inputValue()).startsWith('ksi-');
+  const points = feedback.locator(ksi ? '.ksi-explanation' : '.metpen-explanation-points');
   await points.waitFor({ state: 'visible' });
-  const lines = await points.locator('li').allTextContents();
+  const lines = await points.locator(ksi ? ':scope > p, :scope > strong' : 'li').allTextContents();
   assert.ok(lines.length > 0);
   assert.equal(lines.join('').replace(/\s+/g, ''), expected.replace(/\s+/g, ''));
 }
