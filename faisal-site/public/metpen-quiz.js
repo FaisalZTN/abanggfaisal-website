@@ -376,6 +376,7 @@
   }
 
   function screen(name) {
+    if (name !== 'quiz') stopAutoNext();
     const changed = root.dataset.screen !== name;
     root.dataset.screen = name;
     if (name !== 'result') el('page-title').textContent = 'Latihan Soal & CBT';
@@ -392,6 +393,7 @@
   function ask(opener, title, description, action, accept, cancel = 'Batal') {
     const dialog = el('confirm');
     if (dialog.open) return;
+    stopAutoNext();
     el('confirm-title').textContent = title;
     el('confirm-description').textContent = description;
     el('confirm-cancel').textContent = cancel;
@@ -478,6 +480,7 @@
     }
     for (const dialog of root.querySelectorAll('dialog[open]')) dialog.close('timeout');
     el('timeout-detail').textContent = countSummary();
+    stopAutoNext();
     el('timeout').showModal();
   }
 
@@ -692,8 +695,36 @@
     renderProgress();
   }
 
+  let advanceTimer;
+  let questionMotion = [];
+
+  function stopAutoNext() {
+    clearTimeout(advanceTimer);
+    el('auto-next').hidden = true;
+  }
+
+  function scheduleAutoNext() {
+    if (el('next').disabled || document.hidden) return;
+    const session = state;
+    const index = state.position;
+    const start = () => {
+      if (state !== session || state.position !== index || state.finished || document.hidden ||
+          el('quiz').hidden || root.querySelector('dialog[open]')) return;
+      el('auto-next').hidden = false;
+      advanceTimer = setTimeout(() => {
+        stopAutoNext();
+        if (state === session && state.position === index && !state.finished &&
+            !document.hidden && !el('quiz').hidden && !root.querySelector('dialog[open]')) move(index + 1);
+      }, 5000);
+    };
+    if (el('reward').open) el('reward').addEventListener('close', start, { once: true });
+    else start();
+  }
+
   function move(index) {
     if (index < 0 || index >= state.ids.length || !updateTimer()) return;
+    stopAutoNext();
+    const direction = index >= state.position ? 1 : -1;
     reanswer = null;
     state.position = index;
     if (el('drawer').open) el('drawer').close('jump');
@@ -701,6 +732,14 @@
     save();
     renderQuestion();
     focus('question');
+    questionMotion.forEach(animation => animation.cancel());
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      questionMotion = ['question', 'question-media', 'options'].filter(name => !el(name).hidden).map(name =>
+        el(name).animate([
+          { opacity: .45, transform: `translateX(${8 * direction}px)` },
+          { opacity: 1, transform: 'translateX(0)' },
+        ], { duration: 250, easing: 'cubic-bezier(.22, 1, .36, 1)' }));
+    }
   }
 
   function handleQuizShortcut(event) {
@@ -797,6 +836,7 @@
       el('report-form').reset();
       el('report-error').textContent = '';
       el('report-question').textContent = question.question;
+      stopAutoNext();
       el('report').showModal();
     });
     return button;
@@ -1180,6 +1220,7 @@
     el('list-open').addEventListener('click', () => {
       el('drawer').returnValue = '';
       el('drawer-content').append(...el('jump').querySelectorAll('p, .metpen-numbers'));
+      stopAutoNext();
       el('drawer').showModal();
     });
     el('drawer').addEventListener('close', () => {
@@ -1219,6 +1260,7 @@
     });
     el('shortcuts').addEventListener('click', () => {
       shortcutToggle.checked = shortcutsEnabled();
+      stopAutoNext();
       el('help').showModal();
     });
     el('help').addEventListener('close', () => {
@@ -1231,8 +1273,13 @@
       renderFlag();
       renderProgress();
     });
+    el('stop-next').addEventListener('click', () => {
+      stopAutoNext();
+      focus('explanation');
+    });
     el('reanswer').addEventListener('click', () => {
       if (!updateTimer() || state.mode !== 'practice' || !state.checked[state.position]) return;
+      stopAutoNext();
       reanswer = reanswer?.answer === null ? null : { answer: null };
       renderQuestion();
       if (reanswer) {
@@ -1267,6 +1314,7 @@
       el('explanation').tabIndex = -1;
       focus('explanation');
       if (reward?.bonus) choosePower();
+      scheduleAutoNext();
     });
     el('finish').addEventListener('click', () => {
       if (updateTimer()) ask(el('finish'), 'Selesaikan sesi?', countSummary(), () => {
@@ -1276,7 +1324,8 @@
     el('jump').open = wideQuiz.matches;
     wideQuiz.addEventListener('change', event => { el('jump').open = event.matches; });
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && !el('quiz').hidden) updateTimer();
+      if (document.hidden) stopAutoNext();
+      else if (!el('quiz').hidden) updateTimer();
     });
     root.addEventListener('keydown', event => {
       const dialog = event.target.closest('dialog[open]');

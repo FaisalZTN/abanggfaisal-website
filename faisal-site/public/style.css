@@ -3672,3 +3672,14 @@ body:has([data-full-schedule], .study-tutorial)::before { content: none; }
   .metpen .metpen-session-actions { align-items: stretch; flex-direction: column; }
   .metpen #metpen-finish { margin-inline-start: 0; align-self: stretch; }
 }
+
+.metpen-auto-next {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  margin-block: .5rem .8rem;
+  color: var(--muted);
+  font-size: .8125rem;
+}
+.metpen-auto-next button { min-height: 44px; padding-inline: .65rem; }
