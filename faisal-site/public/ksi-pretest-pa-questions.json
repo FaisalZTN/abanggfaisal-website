@@ -1,0 +1,205 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "topic": "Melanoma maligna",
+      "aspect": "Mikroskopik, perbesaran kuat",
+      "source": "Pretest Praktikum Patologi Anatomi · PDF dengan sorotan kunci, hlm. 2",
+      "question": "Pada pemeriksaan mikroskopik perbesaran kuat tampak sel tumor yang pleomorfik dengan inti hiperkromatik, mitosis ditemukan, dan sitoplasma mengandung pigmen coklat. Diagnosis yang paling sesuai dengan gambaran tersebut adalah ...",
+      "options": [
+        "Papilloma",
+        "Karsinoma sel skuamosa",
+        "Melanoma maligna",
+        "Karsinoma sel basal",
+        "Nevus"
+      ],
+      "correct": 2,
+      "explanation": "Pigmen coklat mendukung asal melanositik. Pleomorfisme, hiperkromasia, dan mitosis pada sel berpigmen lebih mendukung melanoma dibandingkan nevus biasa.\nRujukan: Praktikum Patologi Anatomi, soal 3. DermNet, Melanoma pathology.",
+      "image": "/quiz-images/ksi/pretest-pa-4f9d860387c1.jpg",
+      "imageCaption": "Mikroskopik, perbesaran kuat",
+      "imageWidth": 627,
+      "imageHeight": 443
+    },
+    {
+      "id": 2,
+      "topic": "Melanoma maligna",
+      "aspect": "Makroskopik",
+      "source": "Pretest Praktikum Patologi Anatomi · PDF dengan sorotan kunci, hlm. 3",
+      "question": "Seorang perempuan berusia 70 tahun mengeluh tahi lalat di wajah sejak 7 bulan yang lalu. Tahi lalat tersebut pecah menjadi luka, membesar, berwarna kehitaman, mudah berdarah, dan berbau busuk. Gambaran mikroskopik perbesaran lemah yang paling sesuai adalah ...",
+      "options": [
+        "Massa tumor di dermis berpola pulau/lembaran/sarang dengan pigmen coklat intrasel dan ekstrasel",
+        "Sel tumor di tepi tersusun palisading disertai retraksi space",
+        "Mutiara keratin dengan jembatan antarsel",
+        "Pertumbuhan papilar dengan fibrovaskular stalk dan membran basal utuh",
+        "Sarang sel poligonal berbatas tegas tanpa pleomorfisme"
+      ],
+      "correct": 0,
+      "explanation": "Perubahan ukuran, warna gelap, dan ulserasi mengarah pada melanoma. Pada preparat di materi praktikum, sel tumor membentuk sarang di dermis dengan pigmen melanin di dalam dan di luar sel.\nRujukan: Praktikum Patologi Anatomi, soal 2. DermNet, Melanoma pathology.",
+      "image": "/quiz-images/ksi/pretest-pa-79608688a2a8.jpg",
+      "imageCaption": "Makroskopik",
+      "imageWidth": 536,
+      "imageHeight": 322
+    },
+    {
+      "id": 3,
+      "topic": "Karsinoma sel basal",
+      "aspect": "Mikroskopik, perbesaran kuat",
+      "source": "Pretest Praktikum Patologi Anatomi · PDF dengan sorotan kunci, hlm. 4",
+      "question": "Pada perbesaran kuat tampak sel-sel tumor di bagian tepi yang tersusun berjajar seperti pagar, disertai rongga kosong di dekat membran basal. Gambaran khas yang tampak pada preparat tersebut adalah ...",
+      "options": [
+        "Mutiara keratin dan jembatan antarsel",
+        "Palisading dan retraksi space",
+        "Fibrovaskular stalk berisi pembuluh darah",
+        "Sarang nevus berpigmen melanin",
+        "Pulau tumor dengan pigmen coklat intrasel dan ekstrasel"
+      ],
+      "correct": 1,
+      "explanation": "Susunan sel seperti pagar di tepi sarang tumor disebut palisading perifer. Celah antara sarang tumor dan stroma merupakan ruang retraksi.\nRujukan: Praktikum Patologi Anatomi, soal 6. DermNet, Basal cell carcinoma pathology.",
+      "image": "/quiz-images/ksi/pretest-pa-aebcf408bad8.jpg",
+      "imageCaption": "Mikroskopik, perbesaran kuat",
+      "imageWidth": 552,
+      "imageHeight": 465
+    },
+    {
+      "id": 4,
+      "topic": "Karsinoma sel basal",
+      "aspect": "Makroskopik",
+      "source": "Pretest Praktikum Patologi Anatomi · PDF dengan sorotan kunci, hlm. 5",
+      "question": "Seorang wanita datang dengan ulkus pada dahi. Jaringan kulit yang diterima berukuran 5 x 3 x 2 cm dengan ulkus berdasar kotor, dan tampak tumor berdiameter 1,5 cm. Diagnosis yang paling mungkin adalah ...",
+      "options": [
+        "Melanoma maligna",
+        "Nevus",
+        "Papilloma",
+        "Karsinoma sel basal (basalioma)",
+        "Karsinoma sel skuamosa"
+      ],
+      "correct": 3,
+      "explanation": "Foto ulkus di dahi dan deskripsi spesimen sesuai dengan contoh basalioma di materi praktikum. Gambaran klinis ini juga bisa menyerupai karsinoma sel skuamosa. Diagnosis pasti memerlukan pemeriksaan histopatologi.\nRujukan: Praktikum Patologi Anatomi, soal 4. DermNet, Basal cell carcinoma pathology.",
+      "image": "/quiz-images/ksi/pretest-pa-d4f8a6834899.jpg",
+      "imageCaption": "Makroskopik",
+      "imageWidth": 604,
+      "imageHeight": 304
+    },
+    {
+      "id": 5,
+      "topic": "Karsinoma sel skuamosa",
+      "aspect": "Mikroskopik, perbesaran kuat",
+      "source": "Pretest Praktikum Patologi Anatomi · PDF dengan sorotan kunci, hlm. 6",
+      "question": "Pada perbesaran kuat tampak struktur bulat berlapis-lapis berwarna merah muda (eosinofilik) di antara sel-sel tumor. Struktur tersebut adalah ... dan digunakan untuk menilai ...",
+      "options": [
+        "Retraksi space, invasi tumor",
+        "Fibrovaskular stalk, jaringan penyangga",
+        "Sarang nevus, pigmen melanin",
+        "Palisading, susunan sel di tepi tumor",
+        "Mutiara keratin, diferensiasi karsinoma sel skuamosa"
+      ],
+      "correct": 4,
+      "explanation": "Lapisan keratin konsentris yang tampak merah muda membentuk mutiara keratin. Struktur ini menunjukkan diferensiasi skuamosa pada sel tumor.\nRujukan: Praktikum Patologi Anatomi, soal 9. DermNet, Squamous cell carcinoma pathology.",
+      "image": "/quiz-images/ksi/pretest-pa-2e4edcac8db1.jpg",
+      "imageCaption": "Mikroskopik, perbesaran kuat",
+      "imageWidth": 455,
+      "imageHeight": 443
+    },
+    {
+      "id": 6,
+      "topic": "Karsinoma sel skuamosa",
+      "aspect": "Mikroskopik, perbesaran lemah",
+      "source": "Pretest Praktikum Patologi Anatomi · PDF dengan sorotan kunci, hlm. 7",
+      "question": "Pada preparat karsinoma sel skuamosa perbesaran lemah, sebagian epidermis tampak hiperplastik disertai hiperkeratosis, akantosis, dan parakeratosis. Gambaran yang menandakan area abnormal (ganas) pada preparat tersebut adalah ...",
+      "options": [
+        "Basal membran utuh dan sel tidak pleomorfik",
+        "Pertumbuhan infiltratif dengan basal membran yang tidak utuh lagi",
+        "Retraksi space di dekat basal membran",
+        "Banyak pigmen melanin pada stratum basalis",
+        "Fibrovaskular stalk di bagian tengah massa"
+      ],
+      "correct": 1,
+      "explanation": "Sel tumor yang menembus membran basal dan menyusup ke dermis menunjukkan invasi. Penebalan epidermis saja belum membuktikan invasi.\nRujukan: Praktikum Patologi Anatomi, soal 8. DermNet, Squamous cell carcinoma pathology.",
+      "image": "/quiz-images/ksi/pretest-pa-e072ac6f13a9.jpg",
+      "imageCaption": "Mikroskopik, perbesaran lemah",
+      "imageWidth": 455,
+      "imageHeight": 446
+    },
+    {
+      "id": 7,
+      "topic": "Papilloma",
+      "aspect": "Mikroskopik, perbesaran lemah",
+      "source": "Pretest Praktikum Patologi Anatomi · PDF dengan sorotan kunci, hlm. 8",
+      "question": "Pada perbesaran lemah tampak massa tumor berpola papilar yang dilapisi epitel gepeng berlapis beserta stromanya. Polaritas dan maturitas inti normal, mitosis tidak ditemukan, dan tidak ada pertumbuhan infiltratif. Kesimpulan yang paling tepat adalah ...",
+      "options": [
+        "Tumor jinak, karena membran basalis tidak ditembus",
+        "Tumor ganas, karena pola pertumbuhannya papilar",
+        "Tumor ganas, karena stroma disebuki sel radang",
+        "Tumor jinak, karena banyak ditemukan mitosis",
+        "Tumor ganas, karena stratum basalis mengandung melanin"
+      ],
+      "correct": 0,
+      "explanation": "Pola papilar dapat ditemukan pada lesi jinak. Maturasi dan polaritas yang terjaga serta tidak adanya invasi mendukung papilloma jinak pada preparat ini.\nRujukan: Praktikum Patologi Anatomi, soal 11. Libre Pathology, Squamous papilloma.",
+      "image": "/quiz-images/ksi/pretest-pa-511e2a8f3155.jpg",
+      "imageCaption": "Mikroskopik, perbesaran lemah",
+      "imageWidth": 559,
+      "imageHeight": 609
+    },
+    {
+      "id": 8,
+      "topic": "Papilloma",
+      "aspect": "Mikroskopik, perbesaran kuat",
+      "source": "Pretest Praktikum Patologi Anatomi · PDF dengan sorotan kunci, hlm. 9",
+      "question": "Pada perbesaran kuat preparat papilloma, perhatikan secara khusus gambaran fibrovaskular stalk. Isi dari fibrovaskular stalk tersebut adalah ...",
+      "options": [
+        "Melanosit berpigmen dan mutiara keratin",
+        "Sel tumor pleomorf dengan mitosis atipik",
+        "Sel fibroblas/jaringan ikat dan pembuluh darah berisi sel darah merah",
+        "Sel palisading dan retraksi space",
+        "Sarang sel nevus dan jembatan antarsel"
+      ],
+      "correct": 2,
+      "explanation": "Di tengah tonjolan papil terdapat jaringan ikat dengan fibroblas dan pembuluh darah kecil. Eritrosit tampak di dalam lumen pembuluh.\nRujukan: Praktikum Patologi Anatomi, soal 12. Libre Pathology, Squamous papilloma.",
+      "image": "/quiz-images/ksi/pretest-pa-1853a7d6dee5.jpg",
+      "imageCaption": "Mikroskopik, perbesaran kuat",
+      "imageWidth": 559,
+      "imageHeight": 407
+    },
+    {
+      "id": 9,
+      "topic": "Nevus",
+      "aspect": "Mikroskopik, perbesaran lemah",
+      "source": "Pretest Praktikum Patologi Anatomi · PDF dengan sorotan kunci, hlm. 10",
+      "question": "Seorang wanita berusia 25 tahun datang dengan benjolan kecil papilar berwarna coklat kehitaman pada lengan kanan bawah. Pada mikroskopik perbesaran lemah tampak sarang sel bulat dan poligonal berpigmen di bawah epidermis dengan batas tegas terhadap jaringan di bawahnya. Diagnosis yang paling sesuai adalah ...",
+      "options": [
+        "Melanoma maligna",
+        "Karsinoma sel basal",
+        "Karsinoma sel skuamosa",
+        "Nevus",
+        "Papilloma"
+      ],
+      "correct": 3,
+      "explanation": "Sarang sel berpigmen yang berbatas tegas di bawah epidermis sesuai dengan gambaran nevus melanositik pada materi praktikum.\nRujukan: Praktikum Patologi Anatomi, soal 13. DermNet, Melanocytic naevi pathology.",
+      "image": "/quiz-images/ksi/pretest-pa-6b9cb61f0e7e.jpg",
+      "imageCaption": "Mikroskopik, perbesaran lemah",
+      "imageWidth": 575,
+      "imageHeight": 632
+    },
+    {
+      "id": 10,
+      "topic": "Nevus",
+      "aspect": "Mikroskopik, perbesaran kuat",
+      "source": "Pretest Praktikum Patologi Anatomi · PDF dengan sorotan kunci, hlm. 11",
+      "question": "Pada perbesaran kuat preparat nevus, pigmen coklat (melanin) dapat ditemukan pada ...",
+      "options": [
+        "Hanya pada inti sel",
+        "Hanya pada stratum korneum",
+        "Hanya pada fibrovaskular stalk",
+        "Hanya di luar sel (ekstraseluler)",
+        "Sitoplasma dan di luar sel (ekstraseluler)"
+      ],
+      "correct": 4,
+      "explanation": "Pada preparat nevus yang dibahas dalam materi praktikum, pigmen coklat tampak di sitoplasma sel nevus dan di luar sel.\nRujukan: Praktikum Patologi Anatomi, soal 15. DermNet, Melanocytic naevi pathology.",
+      "image": "/quiz-images/ksi/pretest-pa-7eda49349c57.jpg",
+      "imageCaption": "Mikroskopik, perbesaran kuat",
+      "imageWidth": 589,
+      "imageHeight": 632
+    }
+  ],
+  "quota": {}
+}
