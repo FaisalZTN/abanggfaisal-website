@@ -566,7 +566,7 @@
       el('mode-note').textContent = 'Benar +10 XP · Combo 3–9 +20 XP · Combo 10+ +30 XP. Setiap kelipatan 5 membuka satu kekuatan untuk sesi ini.';
     }
     el('position').textContent = `Soal ${index + 1} / ${state.ids.length}`;
-    el('topic').textContent = key === 'ksi-praktikum-pa' ? q.aspect : `${q.topic} · ${q.source}`;
+    el('topic').textContent = ['ksi-praktikum-pa', 'ksi-pretest-pa'].includes(key) ? q.aspect : `${q.topic} · ${q.source}`;
     el('question').textContent = q.question;
     const media = el('question-media');
     media.hidden = !q.image;
