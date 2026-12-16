@@ -121,7 +121,13 @@
         <div class="athena-line">
           <strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .9-5.1 5 1.2 7.1-6.1-3.4-6.1 3.4 1.2-7.1L2 9.4l7-.9Z"/></svg><span id="metpen-level"></span></strong>
           <span id="metpen-xp"></span>
-          <strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg><span id="metpen-combo"></span></strong>
+          <strong class="athena-streak">
+            <svg class="athena-flame" aria-hidden="true" viewBox="0 0 24 24" hidden>
+              <path class="athena-flame-outer" d="M12 2c1 5 7 7 7 13a7 7 0 1 1-14 0c0-3 2-6 4-8 0 2 1 3 2 3 2-3 1-5 1-8Z"/>
+              <path class="athena-flame-inner" d="M12 13c1 2 3 3 3 5a3 3 0 1 1-6 0c0-2 2-3 3-5Z"/>
+            </svg>
+            <span id="metpen-combo"></span>
+          </strong>
           <button type="button" id="metpen-sound" aria-pressed="true">Suara</button>
         </div>
         <progress id="metpen-level-progress" aria-label="Progres level"></progress>
@@ -148,7 +154,10 @@
         </div>
       </div>
       <div class="metpen-session-actions">
-        <button class="metpen-text-action" id="metpen-setup-open" type="button">Ganti paket/mode</button>
+        <div class="metpen-session-secondary">
+          <button id="metpen-reanswer" type="button" hidden>Ulang soal</button>
+          <button class="metpen-text-action" id="metpen-setup-open" type="button">Ganti paket/mode</button>
+        </div>
         <button id="metpen-finish" type="button">Selesai &amp; lihat hasil</button>
       </div>
     </article>
@@ -158,7 +167,7 @@
       <h2 id="metpen-score" tabindex="-1"></h2><p id="metpen-summary"></p><p id="metpen-expired" hidden>Waktu habis. Jawabanmu sudah dinilai.</p>
       <div id="metpen-athena-result" class="athena" hidden>
         <strong id="metpen-athena-total"></strong>
-        <div class="athena-line"><span id="metpen-session-xp"></span><span id="metpen-best"></span></div>
+        <dl class="metpen-athena-stats"><div><dt>XP sesi</dt><dd id="metpen-session-xp"></dd></div><div><dt>Streak terbaik</dt><dd id="metpen-best"></dd></div></dl>
         <span id="metpen-accuracy"></span>
       </div>
       <h3>Hasil per topik</h3><ul id="metpen-topics"></ul>
