@@ -1490,7 +1490,7 @@ async function checkStudyDesign(browser, width) {
       ['ksi-kulit-kelamin', 'Ilmu Penyakit Kulit dan Kelamin', 40],
     ]) {
       await page.getByLabel('Paket ujian').selectOption(id);
-      await page.getByText(count + ' soal', { exact: true }).waitFor();
+      await page.locator('#metpen-session-count').filter({ hasText: new RegExp('^' + count + ' soal$') }).waitFor();
       assert.equal(await packageLabel(), label);
       bank = await (await page.request.get(new URL(await packageOption.getAttribute('data-bank'), base).href)).json();
       assert.equal(bank.questions.length, count);
