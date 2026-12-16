@@ -21,6 +21,14 @@
     <div id="metpen-saved-session" role="region" aria-label="Sesi tersimpan" hidden><p id="metpen-saved-detail"></p><button type="button" id="metpen-resume">Lanjutkan sesi</button> <button class="metpen-text-action" type="button" id="metpen-delete">Hapus sesi</button></div>
     <form class="metpen-card" id="metpen-config">
       <h2>Siapkan sesi</h2>
+      <section id="metpen-profile" class="athena" aria-label="Profil latihan di perangkat ini" hidden>
+        <div class="athena-line">
+          <strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .9-5.1 5 1.2 7.1-6.1-3.4-6.1 3.4 1.2-7.1L2 9.4l7-.9Z"/></svg><span id="metpen-profile-level"></span></strong>
+          <span id="metpen-profile-xp"></span>
+        </div>
+        <progress id="metpen-profile-level-progress"></progress>
+        <div class="athena-line"><span id="metpen-profile-next"></span><span>Profil lokal</span></div>
+      </section>
       <label for="metpen-block">Blok atau mata kuliah</label>
       <select id="metpen-block" name="block">
         <option value="metpen">Metodologi Penelitian II</option>
@@ -107,9 +115,24 @@
           <span id="metpen-time-notice" class="visually-hidden" aria-live="polite"></span>
         </div>
       </div>
+      <div id="metpen-athena" class="athena" hidden>
+        <div class="athena-line">
+          <strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .9-5.1 5 1.2 7.1-6.1-3.4-6.1 3.4 1.2-7.1L2 9.4l7-.9Z"/></svg><span id="metpen-level"></span></strong>
+          <span id="metpen-xp"></span>
+          <strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg><span id="metpen-combo"></span></strong>
+          <button type="button" id="metpen-sound" aria-pressed="true">Suara</button>
+        </div>
+        <progress id="metpen-level-progress" aria-label="Progres level"></progress>
+      </div>
       <h2 id="metpen-question" tabindex="-1"></h2>
       <div id="metpen-question-media" hidden></div>
       <div class="metpen-keyboard-hint"><button id="metpen-shortcuts" type="button" aria-label="Lihat pintasan keyboard" aria-haspopup="dialog">?</button> <span>Pintasan keyboard</span></div>
+      <div id="metpen-power" hidden>
+        <button type="button" id="metpen-claim">Pilih hadiah</button>
+        <button type="button" id="metpen-eliminate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16M4 12h8M4 19h8m4-8 6 8m0-8-6 8"/></svg><span></span></button>
+        <button type="button" id="metpen-boost"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 2-11 12h8l-1 8 11-13h-8Z"/></svg><span></span></button>
+        <strong id="metpen-power-status" role="status"></strong>
+      </div>
       <fieldset class="metpen-answer-field">
         <legend>Pilih satu jawaban</legend><div id="metpen-options"></div>
       </fieldset>
@@ -132,6 +155,11 @@
   <section id="metpen-result" class="metpen-result-layout" hidden>
     <div class="metpen-card">
       <h2 id="metpen-score" tabindex="-1"></h2><p id="metpen-summary"></p><p id="metpen-expired" hidden>Waktu habis. Jawabanmu sudah dinilai.</p>
+      <div id="metpen-athena-result" class="athena" hidden>
+        <strong id="metpen-athena-total"></strong>
+        <div class="athena-line"><span id="metpen-session-xp"></span><span id="metpen-best"></span></div>
+        <span id="metpen-accuracy"></span>
+      </div>
       <h3>Hasil per topik</h3><ul id="metpen-topics"></ul>
       <div class="metpen-actions">
         <button id="metpen-retry" class="btn" type="button">Ulangi soal salah dan kosong</button>
@@ -224,6 +252,13 @@
     <h2 id="metpen-timeout-title">Waktu habis</h2>
     <p id="metpen-timeout-detail"></p>
     <form method="dialog"><button class="btn" type="submit" autofocus>Lihat hasil</button></form>
+  </dialog>
+  <dialog id="metpen-reward" aria-labelledby="metpen-reward-title" aria-describedby="metpen-reward-help">
+    <h2 id="metpen-reward-title">Pilih superpower</h2>
+    <p id="metpen-reward-help">Simpan satu untuk soal pilihanmu di sesi ini.</p>
+    <button type="button" id="metpen-store-eliminate"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16M4 12h8M4 19h8m4-8 6 8m0-8-6 8"/></svg><span><strong>Eliminasi</strong>Sembunyikan dua pilihan yang salah.</span></button>
+    <button type="button" id="metpen-store-boost"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 2-11 12h8l-1 8 11-13h-8Z"/></svg><span><strong>XP Booster</strong>Dapatkan 50 XP jika benar, menggantikan XP biasa.</span></button>
+    <button type="button" id="metpen-later">Pilih nanti</button>
   </dialog>
   <dialog id="metpen-confirm" role="alertdialog" aria-labelledby="metpen-confirm-title" aria-describedby="metpen-confirm-description">
     <h2 id="metpen-confirm-title"></h2>
