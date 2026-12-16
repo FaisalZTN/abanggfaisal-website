@@ -25,6 +25,10 @@ Sumber visual adalah [Art Direction 8:2](https://www.figma.com/design/fd2dQ7tOXL
 
 Gunakan satu warna dasar dari navigasi hingga footer, Cloud pada tema terang dan Midnight Blue pada tema gelap. Bagian selebar halaman meneruskan latar ini. Kartu, formulir dan panel interaktif memakai `--surface`. Navigasi yang melekat saat digulir memakai latar dasar solid agar teks tidak bertumpuk. Pertahankan penanda teks untuk status, skor, dan tingkat kompetensi.
 
+## Brandmark Signum
+
+Pena, inisial A, orbit, dan bintang membentuk identitas abanggfaisal. Gunakan versi utama di About dan siluet dengan detail yang disederhanakan untuk favicon. Varian terang, gelap, dan monokrom tersedia di `faisal-site/public/signum/`. Kontur vektor menjadi sumber favicon ICO 16/32/48 px dan ikon PNG 180/192/512 px. Tagline identitas adalah “Learn · Create · Share”.
+
 ## Celestial Faded Grid
 
 Grid dekoratif memakai garis 1 px setiap 48 px. Garis vertikal tetap diam. Tema terang memakai biru #2B5C92 dengan opasitas 12% dan cahaya #6FB1FF 20%. Tema gelap memakai #7FAEDC 15% dan cahaya #316FDA 27%. Mask horizontal menurunkan intensitas hingga 14% dari nilai awal di kolom baca.

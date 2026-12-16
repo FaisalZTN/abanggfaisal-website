@@ -213,7 +213,7 @@ def write(path,title,desc,body,section='home',item=None):
     extra += structured_data(kind, canonical, title, desc, 'https://abanggfaisal.my.id' + image, item)
     nav=''.join(f'<a href="{url}"'+(' aria-current="page"' if section==key else '')+f'>{name}</a>' for key,url,name in [('home','/','Home'),('journal','/journal/','Journal'),('study','/ruang-belajar/','Ruang Belajar'),('shop','/shop/','Shop'),('about','/about/','About')])
     reading_mode = ' data-journal-reading="manuscript"' if section == 'journal' and item else ''
-    page=f'''<!doctype html><html lang="id"{reading_mode}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)} — {brand}.</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="{'article' if kind == 'Article' else 'website'}">{extra}<meta name="theme-color" content="#0c1446">{theme_bootstrap}<link rel="icon" href="/favicon.svg?v={favicon_revision}" type="image/svg+xml"><link rel="preload" href="{inter_url}" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{style_url}"><link rel="stylesheet" href="/celestial.css"><script src="{script_url}" defer></script>{'<meta name="robots" content="noindex,nofollow">' if noindex or path=='/404.html' else ''}</head><body><a class="skip" href="#main">Lewati ke konten</a><header><div class="container header-inner"><a class="brand" href="/">{brand}<span>.</span></a><button id="menu" aria-controls="nav" aria-expanded="false"><span class="site-menu-open visually-hidden">Menu</span><span class="site-menu-close"><span class="visually-hidden">Tutup</span><span aria-hidden="true">×</span></span> {site_icon("menu")}</button><nav id="nav" aria-label="Navigasi utama"><span class="site-nav-capsule" aria-hidden="true"></span><div class="site-nav-links">{nav}</div></nav><button id="theme" aria-label="Mode gelap" aria-pressed="false">{theme_icon}</button></div></header><div class="visually-hidden" id="site-route-status" role="status"></div><main id="main" class="container">{'<p class="notice">PRATINJAU · Termasuk konten draft untuk pemeriksaan.</p>' if preview else ''}{body}</main><footer class="container site-footer">
+    page=f'''<!doctype html><html lang="id"{reading_mode}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(title)} — {brand}.</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="{'article' if kind == 'Article' else 'website'}">{extra}<meta name="theme-color" content="#0c1446">{theme_bootstrap}<link rel="icon" href="/favicon.ico?v={favicon_revision}" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg?v={favicon_revision}" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/signum/icon-180.png?v={favicon_revision}"><link rel="preload" href="{inter_url}" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{style_url}"><link rel="stylesheet" href="/celestial.css"><script src="{script_url}" defer></script>{'<meta name="robots" content="noindex,nofollow">' if noindex or path=='/404.html' else ''}</head><body><a class="skip" href="#main">Lewati ke konten</a><header><div class="container header-inner"><a class="brand" href="/">{brand}<span>.</span></a><button id="menu" aria-controls="nav" aria-expanded="false"><span class="site-menu-open visually-hidden">Menu</span><span class="site-menu-close"><span class="visually-hidden">Tutup</span><span aria-hidden="true">×</span></span> {site_icon("menu")}</button><nav id="nav" aria-label="Navigasi utama"><span class="site-nav-capsule" aria-hidden="true"></span><div class="site-nav-links">{nav}</div></nav><button id="theme" aria-label="Mode gelap" aria-pressed="false">{theme_icon}</button></div></header><div class="visually-hidden" id="site-route-status" role="status"></div><main id="main" class="container">{'<p class="notice">PRATINJAU · Termasuk konten draft untuk pemeriksaan.</p>' if preview else ''}{body}</main><footer class="container site-footer">
       <blockquote class="site-footer-quote">“Jangan lupa berdoa, tanpa Tuhan kita bukan siapa-siapa.”</blockquote>
       <div class="site-footer-main">
         <div class="site-footer-brand">
@@ -570,6 +570,21 @@ about = f'''<div class="about-portfolio public-editorial public-about">
     </div>
     <figure>{tag('/uploads/banua-sunset.webp', 'Bulan sabit di atas awan saat senja di SMAN Banua', sizes='(max-width: 700px) 90vw, 460px')}</figure>
   </section>
+  <section class="editorial-inner signum" id="makna-ikon" lang="en" aria-labelledby="signum-heading">
+    <figure class="signum-mark">
+      <img src="/signum/main.svg" alt="Celestial Blue brandmark with a pen nib, the letter A, an orbit, and a star" width="256" height="256">
+      <figcaption>Learn · Create · Share</figcaption>
+    </figure>
+    <div>
+      <h2 id="signum-heading">Behind the Symbol<span>More than a mark.</span></h2>
+      <ul class="signum-elements" role="list">
+      <li><svg viewBox="80 142 98 91" aria-hidden="true"><path d="M87 185Q84 182 88 178L120 151Q129 143 137 151L170 180Q146 200 140 222Q137 228 132 226V187A10 10 0 1 0 125 187V226Q119 227 116 220 103 195 87 185Z"/></svg><div><h3>The Pen</h3><p>Knowledge, writing, and the act of sharing.</p></div></li>
+      <li><svg viewBox="53 42 146 150" aria-hidden="true"><path d="M58 188 122 52Q128 42 136 52L193 166 181 174 129 127Z"/></svg><div><h3>The Initial A</h3><p>A subtle expression of the abanggfaisal identity.</p></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8C2 12 0 17 4 19c4 2 14-2 18-7 4-5-1-8-8-6 6-1 8 1 6 4-3 4-11 8-15 7-3-1-1-5 3-9Z"/></svg><div><h3>The Orbit</h3><p>A continuous journey of learning, creating, and growing.</p></div></li>
+      <li><svg viewBox="168 49 51 51" aria-hidden="true"><path d="M193 52Q196 67 199 69 204 72 214 74 201 77 198 80 195 84 193 96 191 84 188 80 185 77 172 74 185 71 188 68 191 65 193 52Z"/></svg><div><h3>The Star</h3><p>Direction, hope, and a light worth sharing.</p></div></li>
+      </ul>
+    </div>
+  </section>
   <section class="editorial-inner editorial-band about-section about-education" id="pendidikan" aria-labelledby="about-education-title">
     <div><p class="about-kicker">01 / PENDIDIKAN</p><h2 id="about-education-title">Tempat saya belajar.</h2></div>
     <article><h3>{e(education['program'])}</h3><p>{e(education['campus'])}</p>
@@ -578,14 +593,6 @@ about = f'''<div class="about-portfolio public-editorial public-about">
   <section class="editorial-inner editorial-band about-section" id="pengalaman" aria-labelledby="about-experience-title">
     <div><p class="about-kicker">02 / PENGALAMAN</p><h2 id="about-experience-title">Organisasi & kegiatan.</h2></div>
     <ul class="about-experience">{experience}</ul>
-  </section>
-  <section class="editorial-inner editorial-band about-section about-education" id="makna-ikon" aria-labelledby="about-icon-title">
-    <h2 id="about-icon-title">Makna di balik ikon</h2>
-    <article>
-      <img src="/favicon.svg" width="56" height="56" alt="Ikon ujung pena di atas latar biru">
-      <p>Pena mengingatkan saya untuk terus mencari ilmu, mencatat apa yang saya pelajari, lalu membagikannya agar bermanfaat bagi orang lain.</p>
-      <p>Biru melambangkan kebaikan. Saya memilihnya sebagai pengingat untuk membawa niat baik dalam cara saya belajar, menulis, dan berbagi.</p>
-    </article>
   </section>
   {contact_section}
 </div>'''
