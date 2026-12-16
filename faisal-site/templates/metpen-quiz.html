@@ -58,7 +58,7 @@
         <legend>Mode pengerjaan</legend>
         <div class="metpen-mode-options">
           <label><input type="radio" name="mode" value="practice" checked>
-            <span><strong>Latihan</strong><small>Cek jawaban dan baca pembahasan saat mengerjakan.</small></span>
+            <span><strong>Latihan</strong><small>Pilih jawaban untuk langsung melihat hasil dan pembahasan.</small></span>
           </label>
           <label><input type="radio" name="mode" value="exam">
             <span><strong>Simulasi CBT</strong><small>Kunci dan pembahasan tampil setelah sesi selesai.</small></span>
@@ -141,7 +141,6 @@
       <div id="metpen-explanation" class="notice" role="status" hidden></div>
       <p class="metpen-mode-note" id="metpen-mode-note"></p>
       <div class="metpen-question-actions">
-        <button id="metpen-check" class="btn" type="button">Cek jawaban</button>
         <div class="metpen-actions metpen-step-bar">
         <button id="metpen-prev" class="metpen-step" type="button" aria-label="Soal sebelumnya">@@arrow-left@@ <span>Sebelumnya</span></button>
         <button id="metpen-list-open" type="button" aria-haspopup="dialog">Daftar soal</button>
@@ -226,7 +225,7 @@
   </dialog>
   <dialog id="metpen-help" aria-labelledby="metpen-help-title">
     <h2 id="metpen-help-title">Pintasan keyboard</h2>
-    <ul><li>A–E atau 1–5 untuk memilih jawaban</li><li>← / → untuk berpindah soal</li><li>R untuk menandai ragu</li><li>Enter untuk cek jawaban saat Latihan</li></ul>
+    <ul><li>A–E atau 1–5 untuk memilih jawaban</li><li>← / → untuk berpindah soal</li><li>R untuk menandai ragu</li></ul>
     <label class="metpen-setting"><input id="metpen-shortcuts-enabled" type="checkbox" checked> Aktifkan pintasan keyboard</label>
     <p class="meta">Pintasan hanya bekerja saat fokus ada di area soal, bukan di kolom isian.</p>
     <form method="dialog"><button type="submit" autofocus>Tutup</button></form>

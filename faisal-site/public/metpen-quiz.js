@@ -560,10 +560,10 @@
     screen('quiz');
     el('mode-note').hidden = checked;
     el('mode-note').textContent = state.mode === 'practice'
-      ? 'Latihan · Tekan Cek jawaban untuk melihat pembahasan soal ini.'
+      ? 'Latihan · Pilihan langsung dinilai.'
       : 'Simulasi CBT · Pembahasan tampil setelah sesi selesai.';
     if (practiceStats() && !checked) {
-      el('mode-note').textContent = 'Benar +10 XP · Combo 3–9 +20 XP · Combo 10+ +30 XP. Setiap kelipatan 5 membuka satu kekuatan untuk sesi ini.';
+      el('mode-note').textContent = 'Pilihan langsung dinilai. Benar +10 XP · Combo 3–9 +20 XP · Combo 10+ +30 XP. Setiap kelipatan 5 membuka satu kekuatan untuk sesi ini.';
     }
     el('position').textContent = `Soal ${index + 1} / ${state.ids.length}`;
     el('topic').textContent = ['ksi-praktikum-pa', 'ksi-pretest-pa'].includes(key) ? q.aspect : `${q.topic} · ${q.source}`;
@@ -584,7 +584,7 @@
       radio.type = 'radio';
       radio.name = 'metpen-answer';
       radio.value = optionIndex;
-      radio.checked = optionIndex === chosen;
+      radio.checked = optionIndex === chosen && (state.mode === 'exam' || checked);
       if (!checked && practiceStats()?.used?.[index]?.removed?.includes(optionIndex)) {
         label.hidden = true;
         radio.disabled = true;
@@ -603,8 +603,6 @@
       }
       return label;
     }));
-    el('check').hidden = state.mode === 'exam';
-    el('check').disabled = checked || chosen === null;
     const explanation = el('explanation');
     explanation.hidden = !checked;
     explanation.classList.toggle('metpen-explanation-wrong', wrong);
@@ -655,8 +653,7 @@
     } else {
       // Preserve native arrow navigation within the radio group.
       if (answerRadio && (key === 'ARROWLEFT' || key === 'ARROWRIGHT')) return;
-      if (key === 'ENTER' && (target.closest('button, a, summary') || state.mode !== 'practice')) return;
-      const action = { ARROWLEFT: 'prev', ARROWRIGHT: 'next', R: 'flag', ENTER: 'check' }[key];
+      const action = { ARROWLEFT: 'prev', ARROWRIGHT: 'next', R: 'flag' }[key];
       if (!action || el(action).disabled) return;
       event.preventDefault();
       el(action).click();
@@ -1159,15 +1156,14 @@
       renderProgress();
     });
     el('options').addEventListener('change', event => {
-      if (!event.target.matches('input[name="metpen-answer"]') || !updateTimer()) return;
+      if (!event.target.matches('input[name="metpen-answer"]') || !updateTimer() ||
+          state.finished || state.checked[state.position]) return;
       state.answers[state.position] = Number(event.target.value);
-      save();
-      el('check').disabled = false;
-      renderProgress();
-    });
-    el('check').addEventListener('click', () => {
-      if (!updateTimer()) return;
-      if (state.mode !== 'practice' || state.finished || state.checked[state.position] || state.answers[state.position] === null) return;
+      if (state.mode !== 'practice') {
+        save();
+        renderProgress();
+        return;
+      }
       state.checked[state.position] = true;
       const reward = awardAnswer();
       save();
