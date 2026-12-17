@@ -106,7 +106,7 @@
       <progress id="metpen-meter" aria-label="Soal terjawab" value="0" max="1"></progress>
       <details id="metpen-jump">
         <summary>Daftar nomor soal</summary>
-        <p class="meta">○ Kosong · ✓ Terjawab · ⚑ Ragu · ◎ Soal saat ini <span id="metpen-practice-legend">· ✓✓ Benar · ✓✗ Salah</span></p>
+        <p class="meta">○ Kosong <span id="metpen-exam-legend" hidden>· ✓ Terjawab </span>· ⚑ Ragu · ◎ Soal saat ini <span id="metpen-practice-legend">· <span class="metpen-grade-key metpen-grade-good">Benar</span> · <span class="metpen-grade-key metpen-grade-wrong">Salah</span></span></p>
         <div id="metpen-numbers" class="metpen-numbers"></div>
       </details>
     </aside>
@@ -265,6 +265,15 @@
         <button id="metpen-report-cancel" type="button">Batal</button>
         <button class="btn" type="submit">Buka formulir di tab baru</button>
       </div>
+    </form>
+  </dialog>
+  <dialog id="metpen-complete" aria-labelledby="metpen-complete-title" aria-describedby="metpen-complete-message metpen-complete-support">
+    <h2 id="metpen-complete-title">Keren, sesi selesai!</h2>
+    <p id="metpen-complete-message"><span id="metpen-complete-package">Kamu sudah menyelesaikan sesi </span><strong id="metpen-complete-name"></strong>.</p>
+    <p id="metpen-complete-support">Kalau Ruang Belajar membantumu, kamu bisa traktir admin kopi. Dukunganmu membantu kami merawat situs ini dan terus mengembangkan materi belajar.</p>
+    <form method="dialog" class="metpen-complete-actions">
+      <a class="metpen-complete-coffee" href="/ruang-belajar/#dukungan" target="_blank" rel="noopener">@@coffee@@ Traktir admin kopi<span class="visually-hidden"> (buka di tab baru)</span></a>
+      <button class="btn" type="submit" autofocus>Lihat hasil</button>
     </form>
   </dialog>
   <dialog id="metpen-timeout" role="alertdialog" aria-labelledby="metpen-timeout-title" aria-describedby="metpen-timeout-detail">
