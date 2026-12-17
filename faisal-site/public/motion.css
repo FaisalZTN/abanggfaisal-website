@@ -52,11 +52,6 @@
   .progress-fill { transition: width var(--motion-feedback); }
   details > summary::after { transition: background-size var(--motion-chevron), rotate var(--motion-chevron); }
   .section-header .chevron { transition: transform var(--motion-chevron); }
-  .study-material-disclosures > section > details { transition: padding-block-end var(--motion-panel); }
-  .study-material-disclosures > section > details[open] > summary { animation: panel-arrival var(--motion-panel); }
-  @keyframes panel-arrival {
-    from { translate: 0 .375rem; opacity: .75; }
-  }
   .section-header::after { transition: rotate var(--motion-chevron); }
   .section-header[aria-expanded="true"]::after,
   details[open] > :is(.section-header, .disease-name)::after { rotate: 180deg; }
@@ -94,6 +89,23 @@
                   content-visibility var(--motion) allow-discrete;
     }
     details[open]::details-content { block-size: auto; opacity: 1; }
+
+    /* Fade the content while its height stays at its natural size. */
+    :is(.study-material-disclosures > section > details, .study-module-chapters,
+        .study-schedule-disclosures > details, details.study-shortcuts-more,
+        details#sumber-belajar, details#beri-masukan, details#dukungan) {
+      &::details-content {
+        block-size: auto;
+        transition: opacity 200ms ease-in, content-visibility 200ms allow-discrete;
+      }
+      &[open]::details-content {
+        transition: none;
+        animation: study-panel-reveal 400ms ease-out;
+      }
+    }
+    @keyframes study-panel-reveal {
+      from { opacity: 0; }
+    }
 
     /* Fixed sheets must stay relative to the viewport. */
     .study-block-picker::details-content {
