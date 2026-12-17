@@ -361,7 +361,15 @@
   function accountReturn() {
     const url = new URL(location.href);
     url.searchParams.delete('login');
+    url.searchParams.delete('masuk');
     return encodeURIComponent(url.pathname + url.search);
+  }
+
+  function promptQuizSignIn() {
+    ask(el('start'), 'Masuk untuk mulai belajar',
+      'Masuk dengan akun Google agar kamu bisa mengerjakan soal dan melanjutkan progres di perangkat lain.',
+      () => location.assign(accountPath + '/login?return=' + accountReturn()),
+      'Lanjut dengan Google', 'Lihat paket dulu');
   }
 
   function queueAccountSave() {
@@ -1224,6 +1232,11 @@
   async function init() {
     await loadAccount();
     const params = new URLSearchParams(location.search);
+    if (params.has('masuk')) {
+      const current = new URL(location.href);
+      current.searchParams.delete('masuk');
+      history.replaceState(history.state, '', current);
+    }
     el('account-note').hidden = accountMode === 'local';
     el('account-note').textContent = accountMode === 'guest'
       ? (params.get('login') === 'failed' ? 'Login gagal atau dibatalkan. Coba masuk lagi.' :
@@ -1321,7 +1334,7 @@
       event.preventDefault();
       if ((el('start').getAttribute('aria-disabled') === 'true')) return;
       if (accountMode === 'guest') {
-        location.assign(accountPath + '/login?return=' + accountReturn());
+        promptQuizSignIn();
         return;
       }
       const deck = el('deck').value;
@@ -1507,7 +1520,8 @@
       observer.observe(toolbar);
       observer.observe(root.querySelector('.metpen-step-bar'));
     }
-    void loadPackage();
+    await loadPackage();
+    if (accountMode === 'guest' && params.get('masuk') === '1') promptQuizSignIn();
   }
 
   init();

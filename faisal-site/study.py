@@ -1258,7 +1258,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             ('belajar-osce/', 'stethoscope', 'Belajar OSCE', 'Pelajari materi keterampilan klinis dan persiapan OSCE.'),
             *([('#prioritas-ujian', 'target', 'Prioritas Ujian', 'Lihat topik dan distribusi soal dari blueprint ujian.')] if blueprint else []),
             *([('resep/', 'file-text', 'Resep Penyakit', 'Pelajari obat, dosis dewasa, dan contoh resep per penyakit.')] if prescriptions else []),
-            (practice_path, 'checklist', 'Latihan Soal / CBT', 'Kerjakan latihan soal atau simulasi CBT.'),
+            (practice_path + '?masuk=1', 'checklist', 'Latihan Soal / CBT', 'Kerjakan latihan soal atau simulasi CBT.'),
             ('skdi/', 'database', 'Database SKDI', 'Cari kompetensi dokter dan tandai progres belajar.'),
         )
         feature_rows = ''.join(
