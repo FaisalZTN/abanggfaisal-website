@@ -3047,6 +3047,7 @@ async function siteVisitors(request, db, url, ctx) {
   }
 }
 
+/* BUILD_QUIZ_ACCOUNT_WORKER */
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -3057,6 +3058,7 @@ export default {
         return workroomPage('<h1>Workroom</h1><p>Workroom sedang tidak tersedia.</p>', 503);
       }
     }
+    /* BUILD_QUIZ_ACCOUNT_DISPATCH */
     if (url.pathname === journalEngagementPath) {
       try {
         return await journalEngagement(request, env.COMMENTS_DB, url);

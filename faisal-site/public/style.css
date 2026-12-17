@@ -3683,3 +3683,6 @@ body:has([data-full-schedule], .study-tutorial)::before { content: none; }
   font-size: .8125rem;
 }
 .metpen-auto-next button { min-height: 44px; padding-inline: .65rem; }
+
+.metpen-account { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .35rem 1rem; }
+.metpen-account p { margin-block: .6rem; color: var(--muted); font-size: .875rem; }

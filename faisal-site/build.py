@@ -623,6 +623,21 @@ for bank_field, filename in quiz_banks.items():
 metpen_page = (P / 'templates/metpen-quiz.html').read_text(encoding='utf-8').format(
     **quiz_fields, script_url=asset('metpen-quiz.js'),
 )
+quiz_paths = [quiz_fields[field + '_url'] for field in quiz_banks]
+quiz_packages = re.findall(r'<option value="([^"]+)" data-block=', metpen_page)
+quiz_worker = (P / 'study_account_worker.js').read_text(encoding='utf-8')
+quiz_worker = quiz_worker.replace('/* BUILD_QUIZ_BANK_PATHS */ []', json.dumps(quiz_paths))
+quiz_worker = quiz_worker.replace('/* BUILD_QUIZ_PACKAGE_KEYS */ []', json.dumps(quiz_packages))
+quiz_dispatch = """if (quizBankPaths.has(url.pathname) || url.pathname === quizAccountPath || url.pathname.startsWith(quizAccountPath + '/')) {
+      try { return await handleQuizAccount(request, env, url); }
+      catch { return quizResponse({ error: 'unavailable' }, 503); }
+    }"""
+workroom_worker.write_text(workroom_source.replace('/* BUILD_QUIZ_ACCOUNT_WORKER */', quiz_worker)
+    .replace('/* BUILD_QUIZ_ACCOUNT_DISPATCH */', quiz_dispatch), encoding='utf-8')
+quiz_routes_path = D / '_routes.json'
+quiz_routes = json.loads(quiz_routes_path.read_text(encoding='utf-8'))
+quiz_routes['include'].extend(['/api/study-account', '/api/study-account/*', *quiz_paths])
+quiz_routes_path.write_text(json.dumps(quiz_routes, indent=2) + '\n', encoding='utf-8')
 write_quiz('/ruang-belajar/latihan-soal/',
       'Latihan Soal & CBT', 'Latihan soal dan simulasi CBT lintas mata kuliah: Metodologi Penelitian II, paket per departemen KSI, arsip ujian UB 2021–2023, dan pretest Skill Lab Neuropsikiatri.', metpen_page,
       cover=asset('metpen-social.jpg'))
