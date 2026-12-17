@@ -3686,3 +3686,24 @@ body:has([data-full-schedule], .study-tutorial)::before { content: none; }
 
 .metpen-account { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .35rem 1rem; }
 .metpen-account p { margin-block: .6rem; color: var(--muted); font-size: .875rem; }
+.metpen #metpen-account-choice {
+  box-sizing: border-box;
+  width: min(34rem, calc(100% - 2rem));
+  padding: clamp(1.5rem, 5vw, 2.75rem);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  box-shadow: 0 24px 72px rgb(8 19 52 / .24);
+}
+.metpen-account-brand { display: flex; gap: .6rem; align-items: center; font-weight: 700; }
+.metpen #metpen-account-choice-title {
+  margin: 1.5rem 0 .5rem;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+#metpen-account-choice-description { margin: 0; color: var(--muted); line-height: 1.6; }
+.metpen-account-options { display: grid; gap: .9rem; margin-block-start: 1.65rem; }
+.metpen #metpen-account-choice button { width: 100%; min-height: 3.125rem; border-radius: .65rem; justify-content: center; }
+.metpen-account-divider { display: flex; align-items: center; gap: .8rem; color: var(--muted); font-size: .875rem; }
+.metpen-account-divider::before, .metpen-account-divider::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+.metpen-account-options p { margin: -.35rem 0 0; text-align: center; color: var(--muted); font-size: .875rem; }

@@ -280,11 +280,14 @@
     <button type="button" id="metpen-later">Pilih nanti</button>
   </dialog>
   <dialog id="metpen-account-choice" aria-labelledby="metpen-account-choice-title" aria-describedby="metpen-account-choice-description">
-    <h2 id="metpen-account-choice-title">Mulai Latihan Soal / CBT</h2>
-    <p id="metpen-account-choice-description">Masuk dengan Google agar progres dan riwayat bisa dibuka di perangkat lain. Jika lanjut sebagai tamu, progres tersimpan di browser ini.</p>
-    <form method="dialog" class="metpen-actions">
-      <button type="submit" value="guest">Lanjut tanpa login</button>
+    <div class="metpen-account-brand"><img src="/favicon.svg" alt="" width="34" height="34"> Ruang Belajar</div>
+    <h2 id="metpen-account-choice-title">Siap latihan soal?</h2>
+    <p id="metpen-account-choice-description">Masuk dengan Google untuk melanjutkan sesi dan membuka riwayat hasil dari perangkat lain.</p>
+    <form method="dialog" class="metpen-account-options">
       <button class="btn" type="submit" value="google" autofocus>Masuk dengan Google</button>
+      <span class="metpen-account-divider" aria-hidden="true">atau</span>
+      <button type="submit" value="guest">Lanjut tanpa login</button>
+      <p>Progres tamu tersimpan di browser ini.</p>
     </form>
   </dialog>
   <dialog id="metpen-confirm" role="alertdialog" aria-labelledby="metpen-confirm-title" aria-describedby="metpen-confirm-description">
