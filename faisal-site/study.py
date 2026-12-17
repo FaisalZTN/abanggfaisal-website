@@ -661,7 +661,7 @@ def render_exam_priorities(blueprint, lectures, teachers, base, e, *, compact=Fa
     share = f'{combined / total:.0%}'
     title = 'Prioritas Ujian CBT KSI'
     heading = '' if compact else f'<h2 id="study-exam-heading">{title}</h2>'
-    summary = (f'<span id="study-exam-heading">{title}</span><small>Daftar prioritas ujian</small>' if compact else
+    summary = (f'<span id="study-exam-heading">{title}</span><small>Bobot soal dan fokus latihan</small>' if compact else
                '<span class="exam-panel-show">Tampilkan daftar prioritas</span>'
                '<span class="exam-panel-hide">Sembunyikan daftar prioritas</span>')
     return ('<section class="study-section study-agenda study-exam" id="prioritas-ujian" '
@@ -919,8 +919,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             <div>
               <h2 id="skill-lab-heading">Skill Lab 4</h2>
               <h3>{e(block_name)}</h3>
-              <p>FKIK Universitas Lambung Mangkurat · 2026</p>
-              <p>PDF · {file_size} MB</p>
+              <p>FKIK Universitas Lambung Mangkurat · 2026 · PDF {file_size} MB</p>
             </div>
             <div class="study-module-actions">
               <a class="btn" href="{pdf}" target="_blank" rel="noopener"
@@ -1166,7 +1165,8 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         ('Modul dan tutorial', module_results),
         *([('Resep Penyakit', list(prescriptions))] if editorial else []),
     ], e)
-    tutorial_section = (f'<section class="study-section" id="tutorial"><h2>Tutorial {e(block_name)}</h2>'
+    tutorial_title = 'Skenario tutorial' if editorial else f'Tutorial {e(block_name)}'
+    tutorial_section = (f'<section class="study-section" id="tutorial"><h2>{tutorial_title}</h2>'
                         + (f'<div class="grid">{tutorial_cards}</div>' if tutorial_cards else '<p>Belum ada tutorial.</p>')
                         + '</section>')
     comment_items = ''.join(
@@ -1282,7 +1282,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
     else:
         heading += selector + upcoming + unified_search + shortcuts + schedule_dashboard()
     catalogue_heading = '' if editorial else f'<h2>{study_title}</h2>'
-    catalogue_summary = (f'<span>{study_title}</span><small>{len(active)} {session_name}</small>' if editorial else
+    catalogue_summary = (f'<span>{study_title}</span><small>{len(active)} {session_name} · topik dan dosen</small>' if editorial else
                          f'<span class="catalogue-show">Tampilkan katalog · {len(active)} {session_name}</span>'
                          '<span class="catalogue-hide">Sembunyikan katalog</span>')
     catalogue_panel = (

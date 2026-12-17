@@ -71,9 +71,10 @@ workroom_source = workroom_worker.read_text(encoding='utf-8').replace('/gentlefa
 # Bundle the editor only for the Notes panel. Keep the existing Pages build command.
 editor_lock = hashlib.sha256((P / 'package-lock.json').read_bytes()).hexdigest()
 editor_stamp = P / 'node_modules/.workroom-editor-lock'
-editor_bundler = P / 'node_modules/.bin/esbuild'
+editor_bundler = P / 'node_modules/.bin' / ('esbuild.cmd' if os.name == 'nt' else 'esbuild')
 if not editor_bundler.exists() or not editor_stamp.exists() or editor_stamp.read_text() != editor_lock:
-    subprocess.run(['npm', 'ci', '--no-audit', '--no-fund'], cwd=P, check=True)
+    npm = 'npm.cmd' if os.name == 'nt' else 'npm'
+    subprocess.run([npm, 'ci', '--no-audit', '--no-fund'], cwd=P, check=True)
     editor_stamp.write_text(editor_lock)
 editor_bundle = subprocess.check_output([str(editor_bundler), 'workroom-block-editor.js', '--bundle', '--format=esm', '--minify'], cwd=P)
 editor_url = asset('workroom-block-editor.js', editor_bundle)
