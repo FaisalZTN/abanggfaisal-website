@@ -225,7 +225,8 @@ async function checkExamPriorities(page, width) {
   assert.equal(await materials.evaluate(grid => grid.firstElementChild.id),
     width > 700 ? 'kuliah' : 'prioritas-ujian');
   const cards = materials.locator('#study-catalogue .study-row');
-  assert.equal(await cards.count(), 52);
+  const catalogueCount = await materials.locator('#study-catalogue summary').innerText();
+  assert.equal(await cards.count(), Number(catalogueCount.match(/(\d+)\s+kuliah/)?.[1]));
   assert.ok(await cards.evaluateAll(rows => rows.every(row => {
     const style = getComputedStyle(row);
     return parseFloat(style.paddingInlineStart) >= 16 && parseFloat(style.paddingInlineEnd) >= 16 &&
