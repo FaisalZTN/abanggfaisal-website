@@ -1250,7 +1250,7 @@
     el('account-note').textContent = accountMode === 'guest'
       ? (params.get('login') === 'failed' ? 'Login gagal atau dibatalkan. Coba masuk lagi.' :
         'Masuk dengan Google untuk mulai dan menyimpan progres di akunmu.')
-      : accountMode === 'account' ? 'Masuk dengan Google · Progres tersinkron antarperangkat.'
+      : accountMode === 'account' ? 'Akun Google ' + accountProgress.accountHint + ' · Progres tersinkron antarperangkat.'
         : 'Login sedang tidak tersedia. Muat ulang untuk mencoba lagi.';
     el('account-logout').hidden = accountMode !== 'account';
     el('profile-storage').textContent = accountMode === 'account' ? 'Profil akun' : 'Profil lokal';

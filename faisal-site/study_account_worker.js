@@ -51,7 +51,7 @@ async function quizHash(value) {
 async function quizUser(request, db) {
   const cookie = quizCookie(request, quizSessionCookie);
   if (!/^[a-f0-9]{64}$/.test(cookie)) return null;
-  return db.prepare('SELECT user_id FROM quiz_login WHERE token_hash = ? AND expires > ?')
+  return db.prepare('SELECT user_id, account_hint FROM quiz_login WHERE token_hash = ? AND expires > ?')
     .bind(await quizHash(cookie), Date.now()).first();
 }
 
@@ -65,7 +65,7 @@ async function quizSignIn(request, env, url) {
     const target = new URL('https://accounts.google.com/o/oauth2/v2/auth');
     target.search = new URLSearchParams({
       client_id: env.STUDY_GOOGLE_CLIENT_ID, redirect_uri: redirectUri,
-      response_type: 'code', scope: 'openid', prompt: 'select_account',
+      response_type: 'code', scope: 'openid email', prompt: 'select_account',
       state, code_challenge: challenge, code_challenge_method: 'S256',
     });
     const back = quizReturn(url.searchParams.get('return'));
@@ -92,16 +92,21 @@ async function quizSignIn(request, env, url) {
       headers: { Authorization: 'Bearer ' + token.access_token }, signal: AbortSignal.timeout(8000),
     });
     if (!account.ok) return fail();
-    const { sub } = await account.json();
+    const { sub, email, email_verified } = await account.json();
     if (typeof sub !== 'string' || !/^[A-Za-z0-9_-]{1,255}$/.test(sub)) return fail();
     const user = await quizHash('google:' + sub);
+    const verifiedEmail = email_verified === true && typeof email === 'string' && email.length <= 254
+      ? /^([^@\s]+)@([^@\s]+)$/.exec(email) : null;
+    const hint = verifiedEmail
+      ? verifiedEmail[1].slice(0, 2) + '…@' + verifiedEmail[2] + ' · ' + user.slice(0, 8)
+      : user.slice(0, 8);
     const session = quizRandom();
     const db = env.STUDY_ACCOUNTS_DB;
     const previous = quizCookie(request, quizSessionCookie);
     await db.batch([
       db.prepare('DELETE FROM quiz_login WHERE expires <= ? OR token_hash = ?').bind(Date.now(), await quizHash(previous)),
-      db.prepare('INSERT INTO quiz_login (token_hash, user_id, expires) VALUES (?, ?, ?)')
-        .bind(await quizHash(session), user, Date.now() + quizTTL * 1000),
+      db.prepare('INSERT INTO quiz_login (token_hash, user_id, expires, account_hint) VALUES (?, ?, ?, ?)')
+        .bind(await quizHash(session), user, Date.now() + quizTTL * 1000, hint),
     ]);
     return quizRedirect(quizReturn(decodeURIComponent(returnTo ?? '')), [clear, quizCookieHeader(quizSessionCookie, session, quizTTL)]);
   } catch {
@@ -144,7 +149,8 @@ async function handleQuizAccount(request, env, url) {
   if (url.pathname === quizAccountPath && request.method === 'GET') {
     if (!account) return quizResponse({ mode: 'guest' });
     const row = await db.prepare('SELECT revision, payload FROM quiz_progress WHERE user_id = ?').bind(account.user_id).first();
-    return quizResponse({ mode: 'account', accountRef: account.user_id, revision: row?.revision ?? 0, ...(row ? JSON.parse(row.payload) : { sessions: {}, history: [] }) });
+    return quizResponse({ mode: 'account', accountRef: account.user_id, accountHint: account.account_hint ?? account.user_id.slice(0, 8),
+      revision: row?.revision ?? 0, ...(row ? JSON.parse(row.payload) : { sessions: {}, history: [] }) });
   }
   if (!account) return quizResponse({ error: 'sign_in_required' }, 401);
   if (request.headers.get('Origin') !== url.origin) return quizResponse({ error: 'origin' }, 403);
