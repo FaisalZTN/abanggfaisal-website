@@ -856,6 +856,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             <p class="meta">Berdasarkan waktu selesai di jadwal WITA. Untuk sesi yang hanya mencantumkan tanggal, entri muncul mulai hari berikutnya.</p>
             <p data-past-empty hidden>Belum ada kelas yang jadwalnya sudah lewat.</p>
             <div data-past-list></div>
+            <button class="btn" type="button" data-past-more hidden>Tampilkan kelas sebelumnya</button>
           </details>''' if not course else ''
         return f'''
         <section class="study-section study-agenda" id="jadwal-kuliah" aria-labelledby="study-agenda-heading">
