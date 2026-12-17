@@ -366,10 +366,7 @@
   }
 
   function promptQuizSignIn() {
-    ask(el('start'), 'Masuk untuk mulai belajar',
-      'Masuk dengan akun Google agar kamu bisa mengerjakan soal dan melanjutkan progres di perangkat lain.',
-      () => location.assign(accountPath + '/login?return=' + accountReturn()),
-      'Lanjut dengan Google', 'Lihat paket dulu');
+    el('account-choice').showModal();
   }
 
   function queueAccountSave() {
@@ -1232,6 +1229,18 @@
   async function init() {
     await loadAccount();
     const params = new URLSearchParams(location.search);
+    el('account-choice').addEventListener('close', async () => {
+      if (el('account-choice').returnValue === 'google') {
+        location.assign(accountPath + '/login?return=' + accountReturn());
+      } else if (el('account-choice').returnValue === 'guest') {
+        accountMode = 'local';
+        el('account-note').textContent = 'Mode tamu · Progres tersimpan di browser ini.';
+        renderHistory();
+        await loadPackage();
+        focus('start');
+      }
+      el('account-choice').returnValue = '';
+    });
     if (params.has('masuk')) {
       const current = new URL(location.href);
       current.searchParams.delete('masuk');

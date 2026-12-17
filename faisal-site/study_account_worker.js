@@ -126,8 +126,9 @@ function quizValidProgress(data) {
 
 async function handleQuizAccount(request, env, url) {
   const bank = quizBankPaths.has(url.pathname);
+  // Account authentication protects saved progress. Guests can use the public quiz banks.
+  if (bank) return env.ASSETS.fetch(request);
   if (env.STUDY_ACCOUNTS_ENABLED !== '1') {
-    if (bank) return env.ASSETS.fetch(request);
     return url.pathname === quizAccountPath && request.method === 'GET'
       ? quizResponse({ mode: 'local' }) : quizResponse({ error: 'unavailable' }, 404);
   }
@@ -140,14 +141,6 @@ async function handleQuizAccount(request, env, url) {
   }
   const db = env.STUDY_ACCOUNTS_DB;
   const account = await quizUser(request, db);
-  if (bank) {
-    if (!account) return quizResponse({ error: 'sign_in_required' }, 401);
-    const response = await env.ASSETS.fetch(request);
-    const headers = new Headers(response.headers);
-    headers.set('Cache-Control', 'private, no-store');
-    headers.delete('Access-Control-Allow-Origin');
-    return new Response(response.body, { status: response.status, headers });
-  }
   if (url.pathname === quizAccountPath && request.method === 'GET') {
     if (!account) return quizResponse({ mode: 'guest' });
     const row = await db.prepare('SELECT revision, payload FROM quiz_progress WHERE user_id = ?').bind(account.user_id).first();
