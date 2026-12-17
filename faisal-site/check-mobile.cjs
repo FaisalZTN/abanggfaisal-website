@@ -225,7 +225,8 @@ async function checkExamPriorities(page, width) {
   assert.equal(await materials.evaluate(grid => grid.firstElementChild.id),
     width > 700 ? 'kuliah' : 'prioritas-ujian');
   const cards = materials.locator('#study-catalogue .study-row');
-  assert.equal(await cards.count(), 52);
+  const catalogueCount = await materials.locator('#study-catalogue > summary').innerText();
+  assert.equal(await cards.count(), Number(catalogueCount.match(/(\d+)\s+kuliah/)?.[1]));
   assert.ok(await cards.evaluateAll(rows => rows.every(row => {
     const style = getComputedStyle(row);
     return parseFloat(style.paddingInlineStart) >= 16 && parseFloat(style.paddingInlineEnd) >= 16 &&
@@ -327,7 +328,7 @@ async function checkDashboardOverview(page, width) {
 
   const shortcuts = page.getByRole('navigation', { name: 'Pintasan Ruang Belajar' });
   const features = page.getByRole('region', { name: 'Fitur Ruang Belajar' });
-  const practiceUrl = '/ruang-belajar/latihan-soal/';
+  const practiceUrl = '/ruang-belajar/latihan-soal/?masuk=1';
   for (const [name, destination] of [
     ['Jadwal Kuliah', '/ruang-belajar/jadwal-lengkap/'],
     ['Belajar OSCE', '/ruang-belajar/belajar-osce/'],
@@ -776,7 +777,7 @@ async function checkAuditRepairs(browser) {
 
     await page.goto(base + '/ruang-belajar/');
     await page.getByRole('link', { name: 'Latihan Soal / CBT', exact: true }).click();
-    await page.waitForURL('**/ruang-belajar/latihan-soal/');
+    await page.waitForURL(url => url.pathname === '/ruang-belajar/latihan-soal/');
     await page.getByRole('heading', { name: 'Siapkan sesi' }).waitFor();
     await page.locator('#metpen-session-count').filter({ hasText: /^50 soal$/ }).waitFor();
     await page.locator('#metpen-deck').selectOption('new');

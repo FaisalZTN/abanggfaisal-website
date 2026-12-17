@@ -17,17 +17,21 @@
     <a href="/ruang-belajar/">Kembali ke Ruang Belajar</a>
   </div>
   <noscript><p>Aktifkan JavaScript untuk menggunakan latihan interaktif.</p></noscript>
+  <div class="metpen-account">
+    <p id="metpen-account-note" role="status" hidden></p>
+    <form id="metpen-account-logout" method="post" hidden><button type="submit">Keluar akun</button></form>
+  </div>
   <div id="metpen-setup" class="metpen-setup" aria-busy="true">
     <div id="metpen-saved-session" role="region" aria-label="Sesi tersimpan" hidden><p id="metpen-saved-detail"></p><button type="button" id="metpen-resume">Lanjutkan sesi</button> <button class="metpen-text-action" type="button" id="metpen-delete">Hapus sesi</button></div>
     <form class="metpen-card" id="metpen-config">
       <h2>Siapkan sesi</h2>
-      <section id="metpen-profile" class="athena" aria-label="Profil latihan di perangkat ini" hidden>
+      <section id="metpen-profile" class="athena" aria-label="Profil latihan" hidden>
         <div class="athena-line">
           <strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .9-5.1 5 1.2 7.1-6.1-3.4-6.1 3.4 1.2-7.1L2 9.4l7-.9Z"/></svg><span id="metpen-profile-level"></span></strong>
           <span id="metpen-profile-xp"></span>
         </div>
         <progress id="metpen-profile-level-progress"></progress>
-        <div class="athena-line"><span id="metpen-profile-next"></span><span>Profil lokal</span></div>
+        <div class="athena-line"><span id="metpen-profile-next"></span><span id="metpen-profile-storage">Profil lokal</span></div>
       </section>
       <label for="metpen-block">Blok atau mata kuliah</label>
       <select id="metpen-block" name="block">
@@ -196,7 +200,7 @@
   </section>
   <section id="metpen-history" aria-labelledby="metpen-history-title" hidden>
     <h2 id="metpen-history-title">Riwayat saya</h2>
-    <p>Data hanya tersimpan di perangkat ini.</p>
+    <p id="metpen-history-note">Data hanya tersimpan di perangkat ini.</p>
     <p id="metpen-history-empty">Belum ada sesi selesai.</p>
     <ol id="metpen-history-list"></ol>
     <button class="metpen-text-action" id="metpen-history-clear" type="button" hidden>Hapus riwayat</button>
@@ -275,6 +279,17 @@
     <button type="button" id="metpen-store-boost"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 2-11 12h8l-1 8 11-13h-8Z"/></svg><span><strong>XP Booster</strong>Dapatkan 50 XP jika benar, menggantikan XP biasa.</span></button>
     <button type="button" id="metpen-later">Pilih nanti</button>
   </dialog>
+  <dialog id="metpen-account-choice" aria-labelledby="metpen-account-choice-title" aria-describedby="metpen-account-choice-description">
+    <div class="metpen-account-brand"><img src="/favicon.svg" alt="" width="34" height="34"> Ruang Belajar</div>
+    <h2 id="metpen-account-choice-title">Siap latihan soal?</h2>
+    <p id="metpen-account-choice-description">Masuk dengan Google untuk melanjutkan sesi dan membuka riwayat hasil dari perangkat lain.</p>
+    <form method="dialog" class="metpen-account-options">
+      <button class="btn" type="submit" value="google" autofocus>Masuk dengan Google</button>
+      <span class="metpen-account-divider" aria-hidden="true">atau</span>
+      <button type="submit" value="guest">Lanjut tanpa login</button>
+      <p>Progres tamu tersimpan di browser ini.</p>
+    </form>
+  </dialog>
   <dialog id="metpen-confirm" role="alertdialog" aria-labelledby="metpen-confirm-title" aria-describedby="metpen-confirm-description">
     <h2 id="metpen-confirm-title"></h2>
     <p id="metpen-confirm-description"></p>
@@ -283,6 +298,6 @@
       <button class="btn" type="submit" value="accept" id="metpen-confirm-accept">Selesaikan</button>
     </form>
   </dialog>
-  <p id="metpen-save" class="meta" role="status"></p>
+  <p id="metpen-save" class="meta" role="status"></p><button id="metpen-sync-retry" type="button" hidden>Coba simpan lagi</button>
 </section>
 <script src="{script_url}" defer></script>

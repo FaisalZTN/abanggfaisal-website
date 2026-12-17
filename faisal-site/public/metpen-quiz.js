@@ -329,7 +329,101 @@
     }
   }
 
+  const accountPath = '/api/study-account';
+  let accountMode = 'loading';
+  let accountProgress;
+  let pendingSave = false;
+  let saveRequest;
+  let saveConflict = false;
+
+  async function loadAccount() {
+    try {
+      const response = await fetch(accountPath, { cache: 'no-store', signal: AbortSignal.timeout(7000) });
+      if (response.status === 404 && ['localhost', '127.0.0.1'].includes(location.hostname)) {
+        accountMode = 'local';
+        return;
+      }
+      if (!response.ok) throw new Error();
+      const info = await response.json();
+      if (!['local', 'guest', 'account'].includes(info.mode)) throw new Error();
+      accountMode = info.mode;
+      if (accountMode === 'account') {
+        accountProgress = info;
+        contributions.clear();
+        for (const option of packages) contributions.set(option.value, readXP(info.sessions[option.value]));
+        totalXP = combinedXP();
+      }
+    } catch {
+      accountMode = 'unavailable';
+    }
+  }
+
+  function accountReturn() {
+    const url = new URL(location.href);
+    url.searchParams.delete('login');
+    url.searchParams.delete('masuk');
+    return encodeURIComponent(url.pathname + url.search);
+  }
+
+  function promptQuizSignIn() {
+    el('account-choice').showModal();
+  }
+
+  function queueAccountSave() {
+    pendingSave = true;
+    if (saveConflict) return;
+    el('save').textContent = 'Menyimpan progres ke akun…';
+    queueMicrotask(() => void flushAccountSave());
+  }
+
+  async function flushAccountSave() {
+    if (saveRequest) return saveRequest;
+    if (!pendingSave || saveConflict) return !pendingSave;
+    saveRequest = (async () => {
+      try {
+        while (pendingSave) {
+          pendingSave = false;
+          const { accountRef, revision, sessions, history } = accountProgress;
+          const response = await fetch(accountPath, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ accountRef, revision, sessions, history }),
+            signal: AbortSignal.timeout(8000),
+          });
+          if (response.status === 409) {
+            saveConflict = true;
+            throw new Error('Progres akun berubah di tab atau perangkat lain. Muat ulang untuk mengambil versi terbaru.');
+          }
+          if (response.status === 401) {
+            saveConflict = true;
+            throw new Error('Sesi Google berakhir. Muat ulang lalu masuk kembali.');
+          }
+          if (!response.ok) throw new Error();
+          accountProgress.revision = (await response.json()).revision;
+        }
+        el('save').textContent = 'Progres tersimpan di akun.';
+        el('sync-retry').hidden = true;
+        return true;
+      } catch (error) {
+        pendingSave = true;
+        el('save').textContent = saveConflict ? error.message : 'Coba simpan lagi sebelum menutup halaman. Progres belum tersinkron.';
+        el('sync-retry').hidden = saveConflict;
+        return false;
+      } finally {
+        saveRequest = null;
+      }
+    })();
+    return saveRequest;
+  }
+
   function save() {
+    if (accountMode === 'account') {
+      accountProgress.sessions[key] = {
+        version, state: structuredClone(state), totalXP: contributions.get(key) || 0, updated: Date.now(),
+      };
+      queueAccountSave();
+      return;
+    }
     if (!storageFailed) {
       try {
         localStorage.setItem(key, JSON.stringify({ version, state, totalXP: contributions.get(key) || undefined }));
@@ -348,11 +442,11 @@
   function restore() {
     let saved;
     try {
-      saved = JSON.parse(localStorage.getItem(key));
+      saved = accountMode === 'account' ? accountProgress.sessions[key] : JSON.parse(localStorage.getItem(key));
     } catch {
       return null;
     }
-    if (!storageFailed) {
+    if (!storageFailed || accountMode === 'account') {
       contributions.set(key, readXP(saved));
       totalXP = combinedXP();
     }
@@ -843,6 +937,8 @@
   }
 
   function readHistory() {
+    if (accountMode === 'account') return accountProgress.history;
+    if (accountMode !== 'local') return [];
     try {
       const entries = JSON.parse(localStorage.getItem(historyKey));
       return Array.isArray(entries) ? entries.filter(entry => typeof entry?.packageLabel === 'string' &&
@@ -877,6 +973,12 @@
       mode: state.mode === 'practice' ? 'Latihan' : 'Simulasi CBT',
       score: Math.round(correct / total * 100), weakest: breakdown[0].topic,
     };
+    if (accountMode === 'account') {
+      accountProgress.history = [entry, ...accountProgress.history].slice(0, 10);
+      queueAccountSave();
+      renderHistory();
+      return;
+    }
     try {
       localStorage.setItem(historyKey, JSON.stringify([entry, ...readHistory()].slice(0, 10)));
     } catch {
@@ -995,14 +1097,16 @@
 
   async function readBank(url, signal) {
     const cacheKey = 'study-quiz-bank:' + url;
+    const local = accountMode === 'local';
     try {
       const cached = JSON.parse(localStorage.getItem(cacheKey));
-      if (Array.isArray(cached?.questions) && cached.questions.length) return cached;
+      if (local && Array.isArray(cached?.questions) && cached.questions.length) return cached;
     } catch {}
-    const response = await fetch(url, { signal });
+    const response = await fetch(url, { signal, cache: local ? 'default' : 'no-store' });
     if (!response.ok) throw new Error('Bank soal gagal dimuat');
     const data = await response.json();
     if (!Array.isArray(data.questions) || !data.questions.length) throw new Error('Bank soal kosong');
+    if (!local) return data;
     try {
       for (let i = localStorage.length - 1; i >= 0; i--) {
         const previous = localStorage.key(i);
@@ -1030,9 +1134,22 @@
     history.replaceState(history.state, '', url);
     el('crumb').textContent = label;
     el('share-status').textContent = '';
+    if (accountMode === 'guest') {
+      el('start').textContent = mode === 'exam' ? 'Masuk dengan Google untuk CBT' : 'Masuk dengan Google';
+    }
   }
 
   async function loadPackage() {
+    if (accountMode === 'guest' || accountMode === 'unavailable') {
+      syncPackageUrl();
+      el('setup').setAttribute('aria-busy', 'false');
+      el('load').hidden = true;
+      el('start').setAttribute('aria-disabled', String(accountMode !== 'guest'));
+      for (const name of ['session-count', 'session-time', 'session-review']) el(name).textContent = '—';
+      el('profile').hidden = true;
+      el('history').hidden = true;
+      return;
+    }
     bankRequest?.abort();
     clearInterval(timerInterval);
     const request = new AbortController();
@@ -1099,20 +1216,70 @@
       return row;
     }));
     state = restore();
-    if (state) save();
-    try { localStorage.setItem(packagePreference, key); } catch {}
+    if (state && accountMode === 'local') save();
+    if (accountMode === 'local') {
+      try { localStorage.setItem(packagePreference, key); } catch {}
+    }
     load.hidden = true;
     el('start').setAttribute('aria-disabled', 'false');
     el('deck').disabled = false;
     showSetup({ focusDeck: false });
   }
 
-  function init() {
+  async function init() {
+    await loadAccount();
+    const params = new URLSearchParams(location.search);
+    el('account-choice').addEventListener('close', async () => {
+      if (el('account-choice').returnValue === 'google') {
+        location.assign(accountPath + '/login?return=' + accountReturn());
+      } else if (el('account-choice').returnValue === 'guest') {
+        accountMode = 'local';
+        el('account-note').textContent = 'Mode tamu · Progres tersimpan di browser ini.';
+        renderHistory();
+        await loadPackage();
+        focus('start');
+      }
+      el('account-choice').returnValue = '';
+    });
+    if (params.has('masuk')) {
+      const current = new URL(location.href);
+      current.searchParams.delete('masuk');
+      history.replaceState(history.state, '', current);
+    }
+    el('account-note').hidden = accountMode === 'local';
+    el('account-note').textContent = accountMode === 'guest'
+      ? (params.get('login') === 'failed' ? 'Login gagal atau dibatalkan. Coba masuk lagi.' :
+        'Masuk dengan Google untuk mulai dan menyimpan progres di akunmu.')
+      : accountMode === 'account' ? 'Progres tersinkron antarperangkat'
+        : 'Login sedang tidak tersedia. Muat ulang untuk mencoba lagi.';
+    el('account-logout').hidden = accountMode !== 'account';
+    el('profile-storage').textContent = accountMode === 'account' ? 'Profil akun' : 'Profil lokal';
+    if (accountMode === 'account') {
+      el('history-note').textContent = 'Hingga 10 sesi terakhir tersimpan di akunmu.';
+      el('account-logout').addEventListener('submit', async event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (await flushAccountSave()) {
+          form.action = accountPath + '/logout?return=' + accountReturn();
+          form.submit();
+        }
+      });
+      el('sync-retry').addEventListener('click', () => void flushAccountSave());
+      window.addEventListener('online', () => void flushAccountSave());
+      window.addEventListener('beforeunload', event => {
+        if (!pendingSave && !saveRequest) return;
+        event.preventDefault();
+        event.returnValue = true;
+      });
+    }
     renderHistory();
     el('history-clear').addEventListener('click', () => {
-      ask(el('history-clear'), 'Hapus riwayat?', 'Riwayat belajar akan dihapus dari perangkat ini.', () => {
+      ask(el('history-clear'), 'Hapus riwayat?', accountMode === 'account' ? 'Riwayat belajar akan dihapus dari akunmu.' : 'Riwayat belajar akan dihapus dari perangkat ini.', () => {
         try {
-          localStorage.removeItem(historyKey);
+          if (accountMode === 'account') {
+            accountProgress.history = [];
+            queueAccountSave();
+          } else localStorage.removeItem(historyKey);
           renderHistory();
           el('history-status').textContent = 'Riwayat dihapus.';
         } catch {
@@ -1146,9 +1313,14 @@
       link.click();
       el('report').close();
     });
-    const params = new URLSearchParams(location.search);
     let preferred;
-    try { preferred = localStorage.getItem(packagePreference); } catch {}
+    if (accountMode === 'account') {
+      const recent = Object.entries(accountProgress.sessions).filter(([, entry]) => entry.state)
+        .sort(([, a], [, b]) => Number(a.state.finished) - Number(b.state.finished) || b.updated - a.updated);
+      preferred = recent[0]?.[0];
+    } else if (accountMode === 'local') {
+      try { preferred = localStorage.getItem(packagePreference); } catch {}
+    }
     const preset = packages.find(option => option.value === params.get('paket') &&
       (!params.has('blok') || option.dataset.block === params.get('blok')));
     const savedPackage = packages.find(option => option.value === preferred);
@@ -1164,12 +1336,16 @@
       } else if (event.target === el('package')) void loadPackage();
       else {
         if (event.target.name === 'mode') syncPackageUrl();
-        if (el('start').getAttribute('aria-disabled') === 'false') updateSetupSummary();
+        if (el('start').getAttribute('aria-disabled') === 'false' && accountMode !== 'guest') updateSetupSummary();
       }
     });
     setupForm.addEventListener('submit', event => {
       event.preventDefault();
       if ((el('start').getAttribute('aria-disabled') === 'true')) return;
+      if (accountMode === 'guest') {
+        promptQuizSignIn();
+        return;
+      }
       const deck = el('deck').value;
       const begin = () => {
         const pool = packageQuestions(deck);
@@ -1195,7 +1371,7 @@
     el('timeout').addEventListener('close', renderResults);
     el('resume').addEventListener('click', resume);
     el('delete').addEventListener('click', () => {
-      ask(el('delete'), 'Hapus sesi?', 'Progres sesi ini akan hilang dari perangkat.', () => {
+      ask(el('delete'), 'Hapus sesi?', accountMode === 'account' ? 'Progres sesi ini akan dihapus dari akunmu.' : 'Progres sesi ini akan hilang dari perangkat.', () => {
         discardSession();
         showSetup();
       }, 'Hapus sesi');
@@ -1353,7 +1529,8 @@
       observer.observe(toolbar);
       observer.observe(root.querySelector('.metpen-step-bar'));
     }
-    void loadPackage();
+    await loadPackage();
+    if (accountMode === 'guest' && params.get('masuk') === '1') promptQuizSignIn();
   }
 
   init();
