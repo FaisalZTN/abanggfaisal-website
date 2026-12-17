@@ -114,12 +114,21 @@ async function quizSignIn(request, env, url) {
   }
 }
 
+function quizValidPackageVersion(key, version) {
+  if (typeof version !== 'string') return false;
+  if (quizPackageKeys.has(key)) return /^\/[a-z0-9-]+\.[a-f0-9]{12}\.json$/.test(version);
+  const id = /^impor-([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/.exec(key)?.[1];
+  if (!id || !version.startsWith('/api/study-cbt/' + id + ':')) return false;
+  return /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(version.split(':')[1]) &&
+    version.split(':').length === 2;
+}
+
 function quizValidProgress(data) {
   if (!data || typeof data !== 'object' || !Number.isSafeInteger(data.revision) || data.revision < 0 ||
       !data.sessions || typeof data.sessions !== 'object' || Array.isArray(data.sessions) ||
       !Array.isArray(data.history) || data.history.length > 10) return false;
   return Object.entries(data.sessions).every(([key, entry]) =>
-    quizPackageKeys.has(key) && entry && typeof entry.version === 'string' && /^\/[a-z0-9-]+\.[a-f0-9]{12}\.json$/.test(entry.version) &&
+    entry && quizValidPackageVersion(key, entry.version) &&
     (entry.state === null || (typeof entry.state === 'object' && !Array.isArray(entry.state))) &&
     (entry.totalXP === undefined || (Number.isSafeInteger(entry.totalXP) && entry.totalXP >= 0)) &&
     Number.isSafeInteger(entry.updated)) &&

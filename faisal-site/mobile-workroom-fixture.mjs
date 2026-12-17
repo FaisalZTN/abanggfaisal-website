@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {resolve,sep,extname} from 'node:path';
 import worker from './dist/_worker.js';
 
-// Local GET-only fixture using the same signed dummy identity pattern as check-workroom.cjs.
+// Local fixture using the same signed dummy identity pattern as check-workroom.cjs.
 const root = resolve(import.meta.dirname,'dist');
 const port = Number(process.argv[2] || 18682);
 if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Invalid local port');
@@ -30,12 +30,35 @@ const unsigned = [{alg:'RS256',kid:publicKey.kid},{iss:issuer,aud:['lab-fixture'
   .map(part=>Buffer.from(JSON.stringify(part)).toString('base64url')).join('.');
 const signature = await crypto.subtle.sign('RSASSA-PKCS1-v1_5',pair.privateKey,Buffer.from(unsigned));
 const token=unsigned+'.'+Buffer.from(signature).toString('base64url');
-const types={'.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.svg':'image/svg+xml',
+const cbtDb = new DatabaseSync(':memory:');
+const cbtStatement = (sql, values=[]) => ({
+  bind: (...more) => cbtStatement(sql, more),
+  first: async () => cbtDb.prepare(sql).get(...values),
+  all: async () => ({results: cbtDb.prepare(sql).all(...values)}),
+  run: () => ({meta: cbtDb.prepare(sql).run(...values)}),
+});
+const cbtBinding = {
+  prepare: cbtStatement,
+  batch: async statements => {
+    cbtDb.exec('BEGIN');
+    try {
+      const result = statements.map(statement => statement.run());
+      cbtDb.exec('COMMIT');
+      return result;
+    } catch (error) {
+      cbtDb.exec('ROLLBACK');
+      throw error;
+    }
+  },
+};
+const types={'.mjs':'text/javascript','.html':'text/html','.wasm':'application/wasm',
+  '.bcmap':'application/octet-stream','.icc':'application/octet-stream','.pfb':'application/octet-stream',
+  '.ttf':'font/ttf','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.svg':'image/svg+xml',
   '.json':'application/json','.ico':'image/x-icon','.png':'image/png','.webp':'image/webp'};
 const assets = async request => {
   const path=new URL(request.url).pathname;
   if(path.startsWith('/study-schedule/')) return Response.json({});
-  const local=resolve(root,'.'+path);
+  const local=resolve(root,'.'+path+(path.endsWith('/')?'index.html':''));
   if(!local.startsWith(root+sep)||!types[extname(local)]) return new Response('Not found',{status:404});
   try {return new Response(await readFile(local),{headers:{'Content-Type':types[extname(local)]}});}
   catch{return new Response('Not found',{status:404});}
@@ -43,13 +66,23 @@ const assets = async request => {
 const env={WORKROOM_ACCESS_ISSUER:issuer,WORKROOM_ACCESS_AUD:'lab-fixture',WORKROOM_OWNER_EMAIL:'fixture@example.invalid',
   WORKROOM_DB:{prepare:adapt,batch:async stmts=>Promise.all(stmts.map(stmt=>stmt.all()))},ASSETS:{fetch:assets}};
 createServer(async (req,res) => {
-  if(req.method!=='GET'){res.writeHead(405).end();return;}
   const host = /^127\.0\.0\.1:[0-9]{1,5}$/.test(req.headers.host || '') ? req.headers.host : '127.0.0.1:'+port;
   const url = new URL(req.url, 'http://'+host);
   if (url.host !== host) {res.writeHead(400).end();return;}
   try {
-    const target=new Request(url,{headers:{'Cf-Access-Jwt-Assertion':token}});
-    const result=new Set(['/workroom/','/workroom/today/','/workroom/notes/','/workroom/tasks/','/workroom/review/','/workroom/goals/','/workroom/settings/','/workroom/drive/']).has(url.pathname) ? await worker.fetch(target,env) : await assets(target);
+    const privateCbt = url.pathname.startsWith('/workroom/cbt/');
+    const cbt = privateCbt || url.pathname.startsWith('/api/study-cbt');
+    if (req.method !== 'GET' && !(privateCbt && req.method === 'POST')) {
+      res.writeHead(405).end();
+      return;
+    }
+    const headers = new Headers(req.headers);
+    if (url.searchParams.get('tamu') !== '1') headers.set('Cf-Access-Jwt-Assertion', token);
+    const buffers = [];
+    if (req.method === 'POST') for await (const chunk of req) buffers.push(chunk);
+    const target = new Request(url, {method: req.method, headers,
+      body: req.method === 'POST' ? Buffer.concat(buffers) : undefined});
+    const result=cbt ? await worker.fetch(target, {...env, WORKROOM_DB: cbtBinding}) : new Set(['/workroom/','/workroom/today/','/workroom/notes/','/workroom/tasks/','/workroom/review/','/workroom/goals/','/workroom/settings/','/workroom/drive/']).has(url.pathname) ? await worker.fetch(target,env) : await assets(target);
     res.writeHead(result.status,Object.fromEntries(result.headers)).end(Buffer.from(await result.arrayBuffer()));
   }catch{res.writeHead(500).end();}
 }).listen(port,'127.0.0.1',()=>console.log('Workroom fixture listening on 127.0.0.1:'+port));

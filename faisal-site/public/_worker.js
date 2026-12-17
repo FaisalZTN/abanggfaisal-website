@@ -1,5 +1,7 @@
 import { notePreview, readBlockNote, noteBodyText } from './workroom-note-format.js';
 
+import { cbtAdmin, cbtPublic, serveCbt } from '../cbt-store.mjs';
+
 const WORKROOM = '/workroom/';
 const workroomOverviewUrl = WORKROOM + '?view=overview';
 const workroomKinds = {
@@ -3051,6 +3053,13 @@ async function siteVisitors(request, db, url, ctx) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === cbtPublic || url.pathname.startsWith(cbtPublic + '/') || url.pathname.startsWith(cbtAdmin)) {
+      try {
+        return await serveCbt(request, env, url, isWorkroomOwner);
+      } catch {
+        return json({error: 'Penyimpanan CBT sedang tidak tersedia.'}, 503);
+      }
+    }
     if (url.pathname === '/workroom' || url.pathname.startsWith(WORKROOM)) {
       try {
         return await handleWorkroom(request, env, url);

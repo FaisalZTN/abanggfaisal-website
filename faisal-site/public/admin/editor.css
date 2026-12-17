@@ -125,3 +125,6 @@
 .cms-journal-preview img { max-inline-size: 100%; height: auto; }
 .cms-journal-preview pre { overflow: auto; }
 .cms-preview-prose { margin-block-start: 1.5rem; }
+
+.cms-study-nav { position: relative; z-index: 1; padding: .65rem 1rem; background: #f7faff; }
+.cms-study-nav a { color: #1b2f7a; font-weight: 600; }

@@ -62,6 +62,12 @@ Setelah KYC disetujui: periksa checkout, harga dan biaya, metode dan estimasi ak
 - Untuk materi klinis, periksa PNPK atau Panduan Praktik Klinis Kementerian Kesehatan RI yang berlaku terlebih dahulu, lalu pedoman organisasi profesi Indonesia. Periksa apakah dokumen memang membahas kondisi dan keputusan klinis yang ditulis. Gunakan pedoman internasional atau tinjauan ilmiah untuk melengkapi bagian yang belum dicakup.
 - Cantumkan nomor sitasi Vancouver dalam kurung sesuai urutan kemunculan pertama. Gunakan kembali nomor yang sama untuk sumber yang sama. Susun panel Referensi sesuai nomor dan beri tautan ke dokumen atau DOI jika tersedia.
 
+## Impor PDF CBT
+
+Buka **Admin → Paket CBT / Impor PDF** dengan akun pemilik Workroom. Unggah PDF yang memiliki teks dan pilih blok paket. Buka halaman sumber dari tiap kandidat, lalu perbaiki soal atau keluarkan entri yang tidak dipakai. Simpan draf untuk melanjutkan pemeriksaan nanti. Pratinjau CBT memuat soal yang sudah lengkap. Setelah semua soal yang dipertahankan valid, pilih **Terbitkan** agar paket muncul di **Latihan Soal & CBT**.
+
+Penyimpanan menggunakan binding `WORKROOM_DB` dan autentikasi Cloudflare Access Workroom untuk `/workroom/cbt/*`. Sumber PDF, draf, dan pratinjau hanya tersedia melalui rute pemilik. Untuk mencoba secara lokal, jalankan `python3 build.py` lalu `node mobile-workroom-fixture.mjs`. Buka `http://127.0.0.1:18682/admin/`. Fixture memakai identitas dummy dan SQLite dalam memori. Perubahan lokal hilang saat proses berhenti.
+
 ## Jadwal Kuliah Ruang Belajar
 
 Isi tanggal dan halaman PDF Vorticosa pada koleksi Materi Kuliah KSI setelah memastikan padanan topiknya dengan katalog modul. Pilih pengajar sesuai jadwal Vorticosa. Masukkan jam berpasangan dalam format `HH:MM` WITA, dan isi Tempat kuliah jika lokasi diketahui. Lokasi seluruh sesi KSI ditetapkan ke RKB 4 sesuai pembaruan pemilik situs. Entri yang baru memiliki tanggal tetap dapat muncul pada dasbor dengan keterangan jam belum tercatat.
