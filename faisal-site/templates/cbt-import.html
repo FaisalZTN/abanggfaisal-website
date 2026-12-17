@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Impor PDF CBT | Ruang Belajar</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/admin/cbt-import.css">
+  <script type="module" src="/admin/cbt-import.mjs"></script>
+</head>
+<body>
+  <header class="top"><a href="/admin/">Admin</a><span>Ruang Belajar / Paket CBT</span></header>
+  <main>
+    <h1>Impor PDF CBT</h1>
+    <p id="status" role="status"></p>
+    <section id="packages">
+      <form id="upload">
+        <label for="pdf">Unggah satu paket dari PDF (maks. 10 MB)</label>
+        <div class="actions"><input id="pdf" name="pdf" type="file" accept="application/pdf,.pdf" required>
+          <button class="primary">Ekstrak PDF</button></div>
+      </form>
+      <section aria-labelledby="saved-title">
+        <h2 id="saved-title">Paket tersimpan</h2>
+        <ul id="saved"></ul>
+      </section>
+    </section>
+    <section id="draft" hidden>
+      <div id="package-fields" class="draft-fields">
+        <label>Judul paket <input id="title" maxlength="160" required></label>
+        <label>Blok atau mata kuliah
+          <select id="block">
+            <option value="metpen">Metodologi Penelitian II</option>
+            <option value="ksi" selected>Keluhan Sensoris dan Integumentum</option>
+            <option value="knp">Keluhan Neuropsikiatri</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions draft-actions">
+        <a href="/workroom/cbt/">Semua paket</a>
+        <button class="primary" id="save" type="button">Simpan draf</button>
+        <a id="preview" target="_blank" rel="noopener" hidden>Pratinjau CBT</a>
+        <button id="publish" type="button" hidden>Terbitkan</button>
+        <a id="public-link" hidden>Buka paket terbit</a>
+      </div>
+      <p id="preview-note" class="meta" hidden></p>
+      <div class="actions mobile-tabs" aria-label="Panel pemeriksaan">
+        <button id="show-source" aria-pressed="false" type="button">PDF sumber</button>
+        <button id="show-editor" aria-pressed="true" type="button">Editor soal</button>
+      </div>
+      <div id="panes" class="panes" data-mobile="editor">
+        <section class="pane source" aria-labelledby="source-heading">
+          <div class="pane-head">
+            <h2 id="source-heading">PDF sumber</h2>
+            <p id="source-name" class="meta"></p>
+            <div class="actions">
+              <button id="prev-page" type="button" aria-label="Halaman sebelumnya">Sebelumnya</button>
+              <label class="page-field">Hal. <input id="page" type="number" min="1" value="1"></label>
+              <span id="page-count"></span>
+              <button id="next-page" type="button" aria-label="Halaman berikutnya">Berikutnya</button>
+            </div>
+            <p id="page-status" class="meta" role="status"></p>
+          </div>
+          <div class="sheet"><canvas id="pdf-page" aria-label="Halaman PDF sumber"></canvas></div>
+          <div id="source-images" class="pane-head" hidden></div>
+        </section>
+        <section class="pane editor" aria-labelledby="editor-heading">
+          <div class="pane-head">
+            <h2 id="editor-heading">Editor soal</h2>
+            <p id="counts" class="meta" aria-live="polite"></p>
+            <div class="selection">
+              <label>Filter <select id="filter">
+                <option value="all">Semua entri</option>
+                <option value="review">Perlu diperiksa</option>
+                <option value="included">Dalam paket</option>
+                <option value="excluded">Di luar paket</option>
+              </select></label>
+              <label>Kandidat <select id="candidate"></select></label>
+            </div>
+            <button id="exclude-invalid" type="button">Keluarkan soal yang belum lengkap</button>
+          </div>
+          <p id="empty" class="pane-head" hidden>Tidak ada entri dalam filter ini.</p>
+          <article id="entry" class="entry">
+            <h3 id="entry-heading"></h3>
+            <div id="source-links" class="actions"></div>
+            <ul id="issues" class="issues" hidden></ul>
+            <fieldset id="entry-fields">
+              <label class="check"><input id="included" type="checkbox"> Masukkan ke paket</label>
+              <label class="check"><input id="reviewed" type="checkbox"> Tandai sudah diperiksa</label>
+              <label>Teks soal <textarea id="question" rows="5" maxlength="16000"></textarea></label>
+              <div id="options" class="options"></div>
+              <button id="add-option" type="button">Tambah opsi</button>
+              <label>Kunci <select id="correct"></select></label>
+              <label>Pembahasan <textarea id="explanation" rows="5" maxlength="16000"></textarea></label>
+              <div id="entry-image" hidden>
+                <p id="image-label"></p>
+                <img id="question-image" alt="Ilustrasi soal">
+                <button id="remove-image" type="button">Lepas gambar</button>
+              </div>
+            </fieldset>
+          </article>
+        </section>
+      </div>
+    </section>
+    <dialog id="confirm">
+      <form method="dialog">
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-detail"></p>
+        <div class="actions"><button value="cancel">Batal</button><button class="primary" value="yes" id="confirm-yes"></button></div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

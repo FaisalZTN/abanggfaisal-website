@@ -2,6 +2,8 @@
   "version": 1,
   "include": [
     "/api/study-comments",
+    "/api/study-cbt",
+    "/api/study-cbt/*",
     "/api/journal-engagement",
     "/api/site-visitors",
     "/workroom",

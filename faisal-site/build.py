@@ -109,6 +109,8 @@ workroom_source = workroom_source.replace('/* BUILD_COMMENT_SCHEMA */ []', json.
     [sql.strip() for sql in comment_migration.split(';') if sql.strip()]
 ))
 inter_url = asset('fonts/inter-latin.woff2')
+cbt_css = D / 'admin/cbt-import.css'
+cbt_css.write_text(cbt_css.read_text().replace('/fonts/inter-latin.woff2', inter_url))
 style_data = (P / 'public/style.css').read_bytes().replace(b'/fonts/inter-latin.woff2', inter_url.encode())
 style_data += b'\n' + (P / 'public/motion.css').read_bytes()
 style_url = asset('style.css', style_data)
@@ -159,7 +161,14 @@ def load(folder):
     return [x for x in items if preview or x['status']=='published']
 articles=load('journal');products=load('products'); paths=[]
 workroom_source = workroom_source.replace('/* BUILD_JOURNAL_SLUGS */ []', json.dumps([a['id'] for a in articles]))
-workroom_worker.write_text(workroom_source, encoding='utf-8')
+pdfjs = P / 'node_modules/pdfjs-dist'
+pdfjs_dist = D / 'admin/pdfjs'
+pdfjs_dist.mkdir()
+for name in ('pdf.min.mjs', 'pdf.worker.min.mjs'):
+    shutil.copyfile(pdfjs / 'build' / name, pdfjs_dist / name.replace('.min', ''))
+shutil.copyfile(pdfjs / 'LICENSE', pdfjs_dist / 'LICENSE')
+for name in ('cmaps', 'standard_fonts', 'wasm', 'iccs'):
+    shutil.copytree(pdfjs / name, pdfjs_dist / name)
 def art(n,label): return f'<div class="art tone-{int(n)%3}" aria-hidden="true"><span>{e(label)}</span><i></i></div>'
 def card(x,kind,heading=3,eager=False):
     url=f'/{kind}/{x["id"]}/'
@@ -633,8 +642,14 @@ quiz_dispatch = """if (quizBankPaths.has(url.pathname) || url.pathname === quizA
       try { return await handleQuizAccount(request, env, url); }
       catch { return quizResponse({ error: 'unavailable' }, 503); }
     }"""
-workroom_worker.write_text(workroom_source.replace('/* BUILD_QUIZ_ACCOUNT_WORKER */', quiz_worker)
-    .replace('/* BUILD_QUIZ_ACCOUNT_DISPATCH */', quiz_dispatch), encoding='utf-8')
+worker_source = workroom_source.replace('/* BUILD_QUIZ_ACCOUNT_WORKER */', quiz_worker)
+worker_source = worker_source.replace('/* BUILD_QUIZ_ACCOUNT_DISPATCH */', quiz_dispatch)
+# Keep the Pages advanced-mode Worker self-contained.
+worker_source = worker_source.replace("'../cbt-store.mjs'", "'./cbt-store.mjs'")
+workroom_worker.write_bytes(subprocess.check_output(
+    [str(editor_bundler), '--bundle', '--format=esm', '--sourcefile=_worker.js', '--loader=js', '--loader:.html=text'],
+    input=worker_source.encode(), cwd=P,
+))
 quiz_routes_path = D / '_routes.json'
 quiz_routes = json.loads(quiz_routes_path.read_text(encoding='utf-8'))
 quiz_routes['include'].extend(['/api/study-account', '/api/study-account/*', *quiz_paths])

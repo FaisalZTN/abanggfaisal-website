@@ -4,6 +4,10 @@
 
   const el = name => root.querySelector('#metpen-' + name);
   const letters = 'ABCDE';
+  const params = new URLSearchParams(location.search);
+  const previewId = params.get('pratinjau');
+  const cbtApi = '/api/study-cbt';
+  let previewBank;
   const packageLabels = {
     blueprint: 'Simulasi Blueprint', new: 'Materi Baru 2026',
     '2023': 'Hypothalamus 2023 (arsip)', '2022': 'Amygdala 2022 (arsip)', all: 'Semua Bank Soal',
@@ -424,6 +428,7 @@
   }
 
   function save() {
+    if (previewId) return;
     if (accountMode === 'account') {
       accountProgress.sessions[key] = {
         version, state: structuredClone(state), totalXP: contributions.get(key) || 0, updated: Date.now(),
@@ -447,6 +452,7 @@
   }
 
   function restore() {
+    if (previewId) return null;
     let saved;
     try {
       saved = accountMode === 'account' ? accountProgress.sessions[key] : JSON.parse(localStorage.getItem(key));
@@ -480,7 +486,7 @@
     if (name !== 'quiz') stopAutoNext();
     const changed = root.dataset.screen !== name;
     root.dataset.screen = name;
-    if (name !== 'result') el('page-title').textContent = 'Latihan Soal & CBT';
+    if (name !== 'result') el('page-title').textContent = previewId ? 'Pratinjau CBT' : 'Latihan Soal & CBT';
     if (changed) root.dispatchEvent(new Event('quiz-screen-change'));
     for (const view of ['setup', 'quiz', 'result']) el(view).hidden = view !== name;
     el('history').hidden = name === 'quiz';
@@ -814,7 +820,7 @@
       explanation.append(item('strong', 'Jawaban benar'),
         item('p', 'Kunci ' + letters[q.correct] + ' · ' + q.options[q.correct]), explanationPoints(q.explanation));
     }
-    if (checked) explanation.append(reportButton(q));
+    if (checked && !previewId) explanation.append(reportButton(q));
     renderAthena(reward);
     el('prev').disabled = index === 0;
     el('next').disabled = index + 1 === state.ids.length;
@@ -917,7 +923,8 @@
       const key = item('p', 'Kunci ' + letters[q.correct] + ' · ' + q.options[q.correct]);
       key.className = 'metpen-correct-key';
       feedback.append(answerBadge(label, correct), explanationPoints(q.explanation), key);
-      detail.append(feedback, reportButton(q));
+      detail.append(feedback);
+      if (!previewId) detail.append(reportButton(q));
       return [detail];
     });
     el('review').replaceChildren(...(breakdown.length ? breakdown : [item('p', filter === 'flag' ? 'Tidak ada soal yang ditandai ragu.' : 'Semua jawaban benar.')]));
@@ -999,9 +1006,10 @@
   }
 
   function recordHistory() {
+    if (previewId) return;
     const { correct, total, breakdown } = computeResults();
     const entry = {
-      date: state.finishedAt, packageLabel: el('package').selectedOptions[0].dataset.label,
+      date: state.finishedAt, packageLabel: el('package').selectedOptions[0].dataset.label.slice(0, 150),
       mode: state.mode === 'practice' ? 'Latihan' : 'Simulasi CBT',
       score: Math.round(correct / total * 100), weakest: breakdown[0].topic,
     };
@@ -1096,6 +1104,7 @@
       ['Arsip ujian (UB 2021–2023)', available.filter(option => option.value.startsWith('ksi-ub-')).reverse()],
       ['Pretest', available.filter(option => option.value.startsWith('knp-pretest-'))],
       ['Per departemen', available.filter(option => option.value.startsWith('ksi-') && !option.value.startsWith('ksi-ub-'))],
+      ['Paket impor', available.filter(option => option.hasAttribute('data-imported'))],
     ];
     selector.replaceChildren(...groups.flatMap(([label, options]) => {
       if (!label || !options.length) return options;
@@ -1104,7 +1113,7 @@
       group.append(...options);
       return [group];
     }));
-    selector.value = available.some(option => option.value === preferred) ? preferred : available[0].value;
+    selector.value = available.some(option => option.value === preferred) ? preferred : available[0]?.value ?? '';
     el('package-help').hidden = !selector.value.startsWith('ksi-ub-');
   }
 
@@ -1128,6 +1137,13 @@
   }
 
   async function readBank(url, signal) {
+    if (previewId || url.startsWith(cbtApi + '/')) {
+      const response = await fetch(url, { signal });
+      if (!response.ok) throw new Error('Bank soal gagal dimuat');
+      const data = await response.json();
+      if (!Array.isArray(data.questions) || !data.questions.length) throw new Error('Bank soal kosong');
+      return data;
+    }
     const cacheKey = 'study-quiz-bank:' + url;
     const local = accountMode === 'local';
     try {
@@ -1160,6 +1176,10 @@
     const { label, block } = selected.dataset;
     const mode = setupForm.elements.mode.value;
     const url = new URL(location.href);
+    if (previewId) {
+      el('crumb').textContent = label;
+      return;
+    }
     url.searchParams.set('blok', block);
     url.searchParams.set('paket', selected.value);
     url.searchParams.set('mode', mode);
@@ -1202,10 +1222,10 @@
     for (const name of ['session-count', 'session-time', 'session-review']) el(name).textContent = '';
     const deadline = setTimeout(() => request.abort(), 10_000);
     try {
-      const data = await readBank(url, request.signal);
+      const data = previewBank ?? await readBank(url, request.signal);
       if (request !== bankRequest) return;
       key = selected.value;
-      version = url;
+      version = data.version ? url + ':' + data.version : url;
       bank = data.questions;
       quota = data.quota ?? {};
       questionsById = new Map(bank.map(q => [q.id, q]));
@@ -1249,7 +1269,7 @@
     }));
     state = restore();
     if (state && accountMode === 'local') save();
-    if (accountMode === 'local') {
+    if (!previewId && accountMode === 'local') {
       try { localStorage.setItem(packagePreference, key); } catch {}
     }
     load.hidden = true;
@@ -1258,9 +1278,53 @@
     showSetup({ focusDeck: false });
   }
 
+  async function discoverPackages() {
+    const idPattern = /^[a-f0-9-]{36}$/;
+    if (previewId) {
+      if (!idPattern.test(previewId)) throw new Error('Pratinjau tidak tersedia.');
+      const url = '/workroom/cbt/packages/' + previewId + '/preview';
+      const data = await readBank(url, AbortSignal.timeout(10000));
+      previewBank = data;
+      const option = new Option(data.title, 'impor-' + previewId);
+      Object.assign(option.dataset, {block: data.block, bank: url, label: data.title, imported: ''});
+      packages.splice(0, packages.length, option);
+      el('block').value = data.block;
+      el('block').disabled = true;
+      el('package').disabled = true;
+      el('share').hidden = true;
+      return option;
+    }
+    try {
+      const response = await fetch(cbtApi, {signal: AbortSignal.timeout(2000)});
+      if (!response.ok) return;
+      const data = await response.json();
+      for (const pkg of data.packages) {
+        if (!idPattern.test(pkg.id) || ![...el('block').options].some(option => option.value === pkg.block)) continue;
+        const option = new Option(`${pkg.title} · ${pkg.count} soal`, 'impor-' + pkg.id);
+        Object.assign(option.dataset, {block: pkg.block, bank: cbtApi + '/' + pkg.id, label: pkg.title, imported: ''});
+        packages.push(option);
+        try { contributions.set(option.value, readXP(JSON.parse(localStorage.getItem(option.value)))); } catch {}
+      }
+      totalXP = combinedXP();
+    } catch {
+      // Static packages remain usable without the runtime catalog.
+    }
+  }
+
   async function init() {
-    await loadAccount();
-    const params = new URLSearchParams(location.search);
+    let preview;
+    try {
+      preview = await discoverPackages();
+    } catch {
+      el('load').hidden = true;
+      el('setup').hidden = true;
+      el('load-error').hidden = false;
+      el('load-error').querySelector('p').textContent = 'Pratinjau belum tersedia. Buka draf dengan akun pemilik Workroom.';
+      el('load-retry').addEventListener('click', () => location.reload());
+      return;
+    }
+    if (previewId) accountMode = 'local';
+    else await loadAccount();
     el('account-choice').addEventListener('close', async () => {
       if (el('account-choice').returnValue === 'google') {
         location.assign(accountPath + '/login?return=' + accountReturn());
@@ -1353,7 +1417,7 @@
     } else if (accountMode === 'local') {
       try { preferred = localStorage.getItem(packagePreference); } catch {}
     }
-    const preset = packages.find(option => option.value === params.get('paket') &&
+    const preset = preview ?? packages.find(option => option.value === params.get('paket') &&
       (!params.has('blok') || option.dataset.block === params.get('blok')));
     const savedPackage = packages.find(option => option.value === preferred);
     const requestedBlock = [...el('block').options].find(option => option.value === params.get('blok'))?.value;
@@ -1569,5 +1633,5 @@
     if (accountMode === 'guest' && params.get('masuk') === '1') promptQuizSignIn();
   }
 
-  init();
+  void init();
 })();
