@@ -1247,9 +1247,41 @@ async function checkStudyDesign(browser, width) {
     await checkWidth(page, 'Dukungan Ruang Belajar', width);
 
     const materials = page.getByRole('region', { name: 'Materi blok', exact: true });
-    const [prioritiesBox, catalogueBox] = await Promise.all(
-      ['.study-exam-panel > summary', '#study-catalogue > summary'].map(selector => materials.locator(selector).boundingBox()));
-    assert.ok(mobile ? catalogueBox.y >= prioritiesBox.y + prioritiesBox.height : Math.abs(catalogueBox.y - prioritiesBox.y) < 1);
+    const materialPanels = materials.locator('.study-material-disclosures');
+    const measurePanels = () => materialPanels.evaluate(container => {
+      const box = element => {
+        const { left, right, top, bottom } = element.getBoundingClientRect();
+        return { left, right, top, bottom };
+      };
+      return {
+        container: box(container),
+        priorities: box(container.querySelector('.study-exam-panel > summary')),
+        catalogue: box(container.querySelector('#study-catalogue > summary')),
+      };
+    });
+    const assertPanelLayout = async state => {
+      const { container, priorities, catalogue } = await measurePanels();
+      assert.ok(catalogue.top >= priorities.bottom - 1, state + ' keeps Prioritas Ujian above Katalog Kuliah');
+      for (const panel of [priorities, catalogue]) {
+        assert.ok(Math.abs(panel.left - container.left) < 1 && Math.abs(panel.right - container.right) < 1,
+          state + ' keeps both summaries full width');
+      }
+    };
+    await assertPanelLayout('Closed');
+    for (const selector of ['.study-exam-panel', '#study-catalogue']) {
+      const panel = materialPanels.locator(selector);
+      const summary = panel.locator(':scope > summary');
+      await summary.press('Enter');
+      assert.equal(await panel.evaluate(element => element.open), true);
+      await assertPanelLayout(selector + ' open');
+      await summary.press('Enter');
+      assert.equal(await panel.evaluate(element => element.open), false);
+      await assertPanelLayout(selector + ' closing');
+      await panel.evaluate(async element => {
+        await Promise.allSettled(element.getAnimations({ subtree: true }).map(animation => animation.finished));
+      });
+      await assertPanelLayout(selector + ' closed');
+    }
     const chapters = materials.locator('.study-module-chapters');
     await chapters.locator('summary').press('Enter');
     assert.ok(await chapters.locator('ol a').first().isVisible());
