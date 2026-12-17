@@ -294,6 +294,41 @@ function initializeStudyAgenda(agenda, schedule, signal) {
   }
 
   let shownPastCount = -1;
+  const pastList = pastClasses?.querySelector('[data-past-list]');
+  const pastMore = pastClasses?.querySelector('[data-past-more]');
+  const pastBatchSize = 12;
+  let pastDays = [];
+  let renderedPastDays = 0;
+
+  function appendPastClasses(moveFocus = false) {
+    const groups = [];
+    let classes = 0;
+    while (renderedPastDays < pastDays.length && classes < pastBatchSize) {
+      const [day, finished] = pastDays[renderedPastDays++];
+      classes += finished.length;
+      const group = document.createElement('div');
+      const heading = document.createElement('h3');
+      const date = document.createElement('time');
+      date.dateTime = day;
+      date.textContent = dateLabel.format(new Date(day));
+      heading.append(panels[0].querySelector('.study-agenda-day-head svg').cloneNode(true), date);
+      const list = document.createElement('ul');
+      list.className = 'study-agenda-list';
+      list.append(...finished.map(slot => cloneSlot(slot)));
+      group.append(heading, list);
+      groups.push(group);
+    }
+    pastList.append(...groups);
+    if (moveFocus && groups.length) {
+      const heading = groups[0].firstElementChild;
+      heading.tabIndex = -1;
+      heading.focus();
+    }
+    pastMore.hidden = renderedPastDays === pastDays.length;
+  }
+
+  pastMore?.addEventListener('click', () => appendPastClasses(true), { signal });
+
   function showPastClasses(today, time) {
     const days = [];
     let count = 0;
@@ -309,20 +344,10 @@ function initializeStudyAgenda(agenda, schedule, signal) {
     pastClasses.hidden = false;
     if (!pastClasses.open || count === shownPastCount) return;
 
-    const groups = days.reverse().map(([day, finished]) => {
-      const group = document.createElement('div');
-      const heading = document.createElement('h3');
-      const date = document.createElement('time');
-      date.dateTime = day;
-      date.textContent = dateLabel.format(new Date(day));
-      heading.append(panels[0].querySelector('.study-agenda-day-head svg').cloneNode(true), date);
-      const list = document.createElement('ul');
-      list.className = 'study-agenda-list';
-      list.append(...finished.map(slot => cloneSlot(slot)));
-      group.append(heading, list);
-      return group;
-    });
-    pastClasses.querySelector('[data-past-list]').replaceChildren(...groups);
+    pastDays = days.reverse();
+    renderedPastDays = 0;
+    pastList.replaceChildren();
+    appendPastClasses();
     pastClasses.querySelector('[data-past-empty]').hidden = count > 0;
     shownPastCount = count;
   }
