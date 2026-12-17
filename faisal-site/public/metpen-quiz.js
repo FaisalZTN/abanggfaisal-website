@@ -171,19 +171,26 @@
       audio ??= new AudioContext();
       if (audio.state === 'suspended') await audio.resume();
       const start = audio.currentTime;
-      const notes = correct ? [523, 659, 784] : [330, 247];
-      notes.forEach((hz, i) => {
+      const notes = correct
+        ? [[523.25, 0, .13], [659.25, .11, .14], [783.99, .23, .32]]
+        : [[330, 0, .12], [220, .19, .24]];
+      for (const [frequency, offset, duration] of notes) {
         const tone = audio.createOscillator();
+        const filter = audio.createBiquadFilter();
         const volume = audio.createGain();
-        const at = start + i * .085;
-        tone.frequency.value = hz;
-        volume.gain.setValueAtTime(0, at);
-        volume.gain.linearRampToValueAtTime(.19, at + .012);
-        volume.gain.exponentialRampToValueAtTime(.0001, at + .26);
-        tone.connect(volume).connect(audio.destination);
+        const at = start + offset;
+        const end = at + duration;
+        tone.type = correct ? 'sawtooth' : 'square';
+        tone.frequency.value = frequency;
+        filter.frequency.value = correct ? 2500 : 1650;
+        volume.gain.setValueAtTime(.001, at);
+        volume.gain.linearRampToValueAtTime(.31, at + .012);
+        volume.gain.setValueAtTime(.24, end - .055);
+        volume.gain.exponentialRampToValueAtTime(.001, end);
+        tone.connect(filter).connect(volume).connect(audio.destination);
         tone.start(at);
-        tone.stop(at + .27);
-      });
+        tone.stop(end);
+      }
     } catch { /* Audio is optional. */ }
   }
 
@@ -511,23 +518,36 @@
     try {
       audio ??= new AudioContext();
       if (audio.state === 'suspended') await audio.resume();
-      const start = audio.currentTime;
-      [392, 523.25, 659.25, 783.99].forEach((frequency, index) => {
-        const at = start + index * .105;
-        const end = at + (index === 3 ? .48 : .15);
-        const tone = audio.createOscillator();
-        const filter = audio.createBiquadFilter();
-        const envelope = audio.createGain();
-        tone.type = 'sawtooth';
-        tone.frequency.value = frequency;
-        filter.frequency.value = 1750;
-        envelope.gain.setValueAtTime(.001, at);
-        envelope.gain.linearRampToValueAtTime(.15, at + .035);
-        envelope.gain.exponentialRampToValueAtTime(.001, end);
-        tone.connect(filter).connect(envelope).connect(audio.destination);
-        tone.start(at);
-        tone.stop(end);
-      });
+      const start = audio.currentTime + .025;
+      const limiter = audio.createDynamicsCompressor();
+      limiter.threshold.value = -10;
+      limiter.connect(audio.destination);
+      const fanfare = [
+        [0, .17, [392]], [.18, .17, [392]], [.36, .23, [523.25, 659.25]],
+        [.64, .24, [659.25, 783.99]], [.93, .21, [587.33, 783.99]],
+        [1.2, .85, [523.25, 659.25, 783.99, 1046.5]],
+      ];
+      for (const [offset, duration, notes] of fanfare) {
+        const at = start + offset;
+        const end = at + duration;
+        for (const [index, frequency] of notes.entries()) {
+          const tone = audio.createOscillator();
+          const filter = audio.createBiquadFilter();
+          const envelope = audio.createGain();
+          const peak = index === 0 ? .29 : .14;
+          tone.type = 'sawtooth';
+          tone.frequency.value = frequency;
+          filter.frequency.value = 2300;
+          envelope.gain.setValueAtTime(.001, at);
+          envelope.gain.linearRampToValueAtTime(peak, at + .026);
+          envelope.gain.exponentialRampToValueAtTime(peak * .55, end - .08);
+          envelope.gain.exponentialRampToValueAtTime(.001, end);
+          tone.connect(filter).connect(envelope).connect(limiter);
+          tone.start(at);
+          tone.stop(end);
+        }
+      }
+      setTimeout(() => limiter.disconnect(), 2300);
     } catch { /* Audio is optional. */ }
   }
 
@@ -538,13 +558,15 @@
     layer.className = 'metpen-confetti';
     layer.setAttribute('aria-hidden', 'true');
     const colors = ['#83b8ff', '#c0aeff', '#ffd36d', '#74ddcb', '#f594bc'];
-    document.body.append(layer);
-    for (let i = 0; i < 36; i++) {
+    el('complete').append(layer);
+    for (let i = 0; i < 72; i++) {
       const piece = item('span', '');
-      const fromRight = i % 2 === 0;
-      const x = fromRight ? innerWidth : innerWidth * (.3 + Math.random() * .6);
-      const y = fromRight ? innerHeight * (.3 + Math.random() * .55) : innerHeight;
-      const dx = fromRight ? -50 - Math.random() * Math.min(innerWidth * .65, 490) : (Math.random() - .5) * 200;
+      const side = i % 3;
+      const delay = Math.floor(i / 24) * 210 + Math.random() * 85;
+      const x = side === 2 ? innerWidth * (.15 + Math.random() * .7) : side * innerWidth;
+      const y = side === 2 ? innerHeight : innerHeight * (.3 + Math.random() * .55);
+      const lateralDistance = 50 + Math.random() * Math.min(innerWidth * .65, 490);
+      const dx = side === 2 ? (Math.random() - .5) * 200 : (side === 0 ? lateralDistance : -lateralDistance);
       const dy = -60 - Math.random() * Math.min(innerHeight * .5, 350);
       piece.style.backgroundColor = colors[i % colors.length];
       piece.style.left = x + 'px';
@@ -554,9 +576,9 @@
         { transform: 'translate(0, 0)', opacity: 0 },
         { transform: `translate(${dx}px, ${dy}px) rotate(${180 + i * 17}deg)`, opacity: 1, offset: .45 },
         { transform: `translate(${dx * 1.2}px, ${dy + 240}px) rotate(${450 + i * 17}deg)`, opacity: 0 },
-      ], { duration: 1150 + Math.random() * 350, easing: 'ease-out', fill: 'both' });
+      ], { delay, duration: 1350 + Math.random() * 350, easing: 'ease-out', fill: 'both' });
     }
-    setTimeout(() => layer.remove(), 1550);
+    setTimeout(() => layer.remove(), 2250);
   }
 
   function finish(expired = false) {
@@ -569,7 +591,12 @@
     recordHistory();
     if (!expired) {
       renderResults();
-      if (answered()) celebrateFinish();
+      const hasAnswers = answered() > 0;
+      el('complete-title').textContent = hasAnswers ? 'Keren, sesi selesai!' : 'Sesi selesai';
+      el('complete-package').textContent = hasAnswers ? 'Kamu sudah menyelesaikan sesi ' : 'Kamu mengakhiri sesi ';
+      el('complete-name').textContent = el('package').selectedOptions[0].dataset.label;
+      el('complete').showModal();
+      if (hasAnswers) celebrateFinish();
       return;
     }
     for (const dialog of root.querySelectorAll('dialog[open]')) dialog.close('timeout');
@@ -679,6 +706,7 @@
     el('count').textContent = `${count} dari ${total} terjawab${ragu ? ' · ' + ragu + ' ragu' : ''}`;
     el('list-open').textContent = `Daftar soal (${count}/${total})`;
     el('practice-legend').hidden = state.mode !== 'practice';
+    el('exam-legend').hidden = state.mode !== 'exam';
     el('meter').max = total;
     el('meter').value = count;
     el('current-mode').textContent = state.mode === 'practice' ? 'Latihan' : 'Simulasi CBT';
@@ -688,9 +716,13 @@
       const graded = state.mode === 'practice' && state.checked[index];
       const correct = graded && state.answers[index] === questionsById.get(state.ids[index]).correct;
       const b = item('button', index + 1);
-      const symbol = item('span', (hasAnswer ? '✓' : '○') + (graded ? (correct ? ' ✓' : ' ✗') : '') + (flag ? ' ⚑' : ''));
-      symbol.setAttribute('aria-hidden', 'true');
-      b.append(symbol);
+      const answerSymbol = hasAnswer ? (state.mode === 'exam' ? '✓' : '') : '○';
+      const markers = [answerSymbol, flag ? '⚑' : ''].filter(Boolean).join(' ');
+      if (markers) {
+        const symbol = item('span', markers);
+        symbol.setAttribute('aria-hidden', 'true');
+        b.append(symbol);
+      }
       b.type = 'button';
       b.dataset.index = index;
       if (graded) b.dataset.grade = correct ? 'correct' : 'wrong';
@@ -1369,6 +1401,10 @@
       (el('load-error').hidden ? el('start') : el('load-retry')).focus();
     });
     el('timeout').addEventListener('close', renderResults);
+    el('complete').addEventListener('close', () => {
+      el('complete').querySelector('.metpen-confetti')?.remove();
+      focus('score');
+    });
     el('resume').addEventListener('click', resume);
     el('delete').addEventListener('click', () => {
       ask(el('delete'), 'Hapus sesi?', accountMode === 'account' ? 'Progres sesi ini akan dihapus dari akunmu.' : 'Progres sesi ini akan hilang dari perangkat.', () => {

@@ -3649,8 +3649,9 @@ body:has([data-full-schedule], .study-tutorial)::before { content: none; }
 .metpen-athena-stats dd { margin: 0; color: var(--ink); font-weight: 650; }
 #metpen-accuracy { color: var(--muted); font-size: .8125rem; }
 .metpen-confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 100; }
-.metpen-confetti span { position: absolute; width: 7px; height: 11px; border-radius: 2px; }
+.metpen-confetti span { position: absolute; width: 8px; height: 13px; border-radius: 2px; }
 .metpen-confetti span:nth-child(3n) { width: 7px; height: 7px; border-radius: 50%; }
+.metpen-confetti span:nth-child(5n) { width: 4px; height: 17px; }
 
 .metpen .metpen-session-actions {
   gap: .65rem 1rem;
@@ -3740,3 +3741,29 @@ body:has([data-full-schedule], .study-tutorial)::before { content: none; }
 .metpen-account-divider { display: flex; align-items: center; gap: .8rem; color: var(--muted); font-size: .875rem; }
 .metpen-account-divider::before, .metpen-account-divider::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 .metpen-account-options p { margin: -.35rem 0 0; text-align: center; color: var(--muted); font-size: .875rem; }
+.metpen #metpen-complete { padding: clamp(1rem, 5vw, 1.65rem); }
+#metpen-complete h2 { margin: .15rem 0 .7rem; }
+#metpen-complete-message strong { color: var(--ink); }
+#metpen-complete-support { font-size: .9rem; color: var(--muted); }
+.metpen-complete-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; margin-top: 1rem; }
+.metpen-complete-coffee {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .5rem .8rem;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--paper));
+  color: var(--accent);
+  font-size: .875rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.metpen-complete-coffee:hover { background: color-mix(in srgb, var(--accent) 23%, var(--paper)); }
+.metpen-complete-coffee svg { width: 1.15rem; height: 1.15rem; flex: none; }
+
+.metpen-grade-key { display: inline-block; border: 1px solid; border-radius: .25em; padding-inline: .25em; }
+.metpen-grade-good { color: var(--answer-good-ink); background: var(--answer-good-bg); border-color: var(--answer-good-line); }
+.metpen-grade-wrong { color: var(--answer-wrong-ink); background: var(--answer-wrong-bg); border-color: var(--answer-wrong-line); }
+.metpen .metpen-numbers button[data-grade="wrong"] { border-color: var(--answer-wrong-line); }

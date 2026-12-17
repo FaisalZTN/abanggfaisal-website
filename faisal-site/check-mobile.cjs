@@ -1473,6 +1473,7 @@ async function checkStudyDesign(browser, width) {
     assert.equal(await page.locator('#metpen-options [data-answer]').count(), 0);
         await page.getByRole('button', { name: 'Selesai & lihat hasil' }).click();
         await confirmAction();
+    await page.locator('#metpen-complete').getByRole('button', { name: 'Lihat hasil' }).click();
     await page.getByRole('button', { name: /^Semua \(/ }).click();
     await page.locator('#metpen-review summary').first().click();
     assert.ok(await page.locator('#metpen-review').getByText(/^Kunci /).first().isVisible());
@@ -1544,6 +1545,7 @@ async function checkStudyDesign(browser, width) {
         assert.equal(await media.locator('figcaption').count(), 0);
         await page.getByRole('button', { name: 'Selesai & lihat hasil' }).click();
         await confirmAction();
+        await page.locator('#metpen-complete').getByRole('button', { name: 'Lihat hasil' }).click();
         await page.getByRole('button', { name: /^Semua \(/ }).click();
         assert.equal(await page.locator('#metpen-review summary').count(), count);
         await page.locator('#metpen-review summary').first().click();
@@ -1572,6 +1574,7 @@ async function checkStudyDesign(browser, width) {
         assert.ok(await feedback.isHidden());
         await page.getByRole('button', { name: 'Selesai & lihat hasil' }).click();
         await confirmAction();
+        await page.locator('#metpen-complete').getByRole('button', { name: 'Lihat hasil' }).click();
         await page.getByRole('button', { name: /^Semua \(/ }).click();
         assert.equal(await page.locator('#metpen-review summary').count(), count);
         await page.getByRole('button', { name: 'Latihan baru' }).click();
