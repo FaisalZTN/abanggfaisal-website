@@ -235,6 +235,11 @@ async function showDrafts(change, selectedDraft, action = 'publish') {
         const data = await result.json().catch(() => null);
         throw Error('Publikasi dibatalkan. ' + (data?.error || 'Periksa log server lokal.'));
       }
+      if (result.status===503 && action==='publish') {
+        const failure=await result.json().catch(()=>({}));
+        if (failure.error==='hook_missing') throw Error('Pemilik perlu menghubungkan tombol Terbitkan ke Cloudflare.');
+        if (failure.error==='hook_failed') throw Error('Cloudflare belum mengonfirmasi permintaan. Periksa riwayat sebelum mencoba lagi.');
+      }
       if (!result.ok) throw Error(result.status===409 ? 'Draf berubah. Buka kembali daftar draf.' :
         result.status===403 ? 'Izin publish tidak tersedia.' : online?'Server belum bisa memproses penerbitan.':'Publikasi dibatalkan. Periksa log server lokal.');
       if(online && action==='publish'){
@@ -261,7 +266,12 @@ async function showDrafts(change, selectedDraft, action = 'publish') {
           JSON.stringify(data, null, 2);
         content.style.whiteSpace = 'pre-wrap';
         content.style.overflowWrap = 'anywhere';
-        if (queued) label.textContent += ' (menunggu hasil build)';
+        if (queued) {
+          label.textContent += ' (menunggu Cloudflare)';
+          const hint = document.createElement('p');
+          hint.textContent = 'Periksa lagi dalam beberapa menit. Jika proses gagal, perbaiki entri lalu simpan ulang.';
+          row.append(hint);
+        }
       }
       if (!canPublish) {
         const hint = document.createElement('p');
@@ -277,7 +287,7 @@ async function showDrafts(change, selectedDraft, action = 'publish') {
         edit.addEventListener('click', () => review.close());
         label.after(edit);
       }
-      if (canPublish) {
+      if (canPublish && !queued) {
         const button = document.createElement('button');
         button.textContent = online?`Terbitkan ke ${siteLabel}`:'Terbitkan lokal';
         button.onclick = () => showDrafts({id,revision}, row);

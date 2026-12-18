@@ -116,14 +116,16 @@ async function queueCollection(env,profile,allowed,id,revision) {
   const feature = collectionFor(id);
   if (!allowed(feature,'publish')) return quizResponse({error:'forbidden'},403);
   const row = (await collectionRows(db)).find(r=>r.path===id && r.revision===revision);
-  if (!row || appliedVersions[id]===revision) return quizResponse({error:'conflict'},409);
+  if (!row) return quizResponse({error:'conflict'},409);
+  if (appliedVersions[id]===revision) return quizResponse({state:'deployed'});
+  if (row.queued===revision) return quizResponse({state:'queued'},202);
   const hook = env.ADMIN_COLLECTION_HOOK;
   if (!hook) return quizResponse({error:'hook_missing'},503);
   const approved=JSON.parse(row.draft);
   if (approved && ['journal','products','study-osce-materials','study_lectures','study_tutorials'].includes(feature)) {
     approved.status='published';
   }
-  const result=await db.prepare(`UPDATE admin_collections SET queued=revision,snapshot=? WHERE path=? AND revision=?
+  const result=await db.prepare(`UPDATE admin_collections SET queued=revision,snapshot=? WHERE path=? AND revision=? AND queued IS NOT revision
     AND (? OR EXISTS(SELECT 1 FROM study_admin_access a,json_each(a.permissions,?) p
       WHERE email_hash=? AND p.value='publish'))`)
     .bind(JSON.stringify(approved),id,revision,Number(profile.owner),'$."'+feature+'"',profile.identity).run();

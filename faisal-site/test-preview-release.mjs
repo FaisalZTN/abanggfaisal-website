@@ -123,6 +123,9 @@ test('Collection grants allow lecture drafts but block direct publication and pr
  const queued=await send('member','/release',draft);
  assert.equal(queued.status,202);
  assert.deepEqual(await queued.json(),{state:'queued'});
+ assert.equal((await send('member','/release',draft)).status,202);
+ const submissions=sql.prepare("SELECT COUNT(*) AS total FROM admin_events WHERE action='queued'").get();
+ assert.equal(submissions.total,1);
  const exportUrl=new URL(path+'/collection-build',origin);
  assert.equal((await handleQuizAccount(new Request(exportUrl),env,exportUrl)).status,403);
  const headers={Authorization:'Bearer '+await quizHash(env.ADMIN_COLLECTION_HOOK)};
