@@ -645,7 +645,8 @@ metpen_page = (P / 'templates/metpen-quiz.html').read_text(encoding='utf-8').for
 )
 quiz_paths = [quiz_fields[field + '_url'] for field in quiz_banks]
 quiz_packages = re.findall(r'<option value="([^"]+)" data-block=', metpen_page)
-quiz_worker = (P / 'admin-packages.js').read_text(encoding='utf-8') + '\n'
+quiz_worker = (P / 'admin-changes.js').read_text(encoding='utf-8') + '\n'
+quiz_worker += (P / 'admin-packages.js').read_text(encoding='utf-8') + '\n'
 quiz_worker += (P / 'admin-collections.js').read_text(encoding='utf-8')
 quiz_worker = quiz_worker.replace('/* BUILD_MEDIA */ []', json.dumps([
     image.name for image in (P/'public/uploads').iterdir()

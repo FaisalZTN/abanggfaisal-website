@@ -42,7 +42,7 @@ async function saveCollection(db, profile, file, value, expected, action) {
         WHERE path=? AND revision=? AND ${guard}`).bind(JSON.stringify(value),title,file,expected,...args)
     : db.prepare(`INSERT OR IGNORE INTO admin_collections(path,feature,revision,title,draft)
         SELECT ?,?,1,?,? WHERE ${guard}`).bind(file,feature,title,JSON.stringify(value),...args);
-  const [saved] = await db.batch([change,collectionEvent(db,profile,feature,action,title)]);
+  const [saved] = await db.batch([change,collectionEvent(db,profile,feature,action,title),auditChange(db,profile,file,feature,action,title,collectionSources[file],value??{removed:true})]);
   return saved.meta.changes ? quizResponse({message:'Draf tersimpan'}) : quizResponse({error:'Muat ulang koleksi.'},409);
 }
 function collectionEvent(db,profile,feature,action,title) {
@@ -136,8 +136,10 @@ async function queueCollection(env,profile,allowed,id,revision) {
       .bind(row.queued,row.snapshot,id,revision).run();
     return quizResponse({error:'hook_failed'},503);
   }
-  await db.prepare('INSERT INTO admin_events VALUES(?,?,?,?,?)')
-    .bind(new Date().toISOString(),profile.actor,feature,'queued',row.title).run();
+  await db.batch([
+    db.prepare('INSERT INTO admin_events VALUES(?,?,?,?,?)').bind(new Date().toISOString(),profile.actor,feature,'queued',row.title),
+    auditChange(db,profile,id,feature,'queued',row.title,collectionSources[id],approved??{removed:true})
+  ]);
   return quizResponse({state:'queued'},202);
 }
 

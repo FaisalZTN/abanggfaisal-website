@@ -1,4 +1,4 @@
-export const features = {recipes:'Resep Penyakit', cbt:'Latihan Soal & CBT',
+export const features = {recipes:'Resep Penyakit', cbt:'Bank Soal Latihan & CBT',
   'study-osce-materials':'Materi OSCE',journal:'Journal',products:'Produk',
   about_archive:'A Life in Frames',settings:'Profil personal',study_blocks:'Blok',
   study_teachers:'Pengajar',study_lectures:'Materi dan Jadwal Kuliah',

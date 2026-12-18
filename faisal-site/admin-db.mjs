@@ -1,7 +1,7 @@
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 
-const source = readFileSync('admin-packages.js','utf8') + '\n' + readFileSync('admin-collections.js','utf8') + '\n' + readFileSync('admin-preview-content.js','utf8') + '\n' + readFileSync('study_account_worker.js','utf8');
+const source = readFileSync('admin-changes.js','utf8')+'\n'+readFileSync('admin-packages.js','utf8') + '\n' + readFileSync('admin-collections.js','utf8') + '\n' + readFileSync('admin-preview-content.js','utf8') + '\n' + readFileSync('study_account_worker.js','utf8');
 const fixtureSource = source.replace('/* BUILD_RECIPE_BLOCKS */ {}','{"ksi":"Keluhan Sensoris dan Integumentum"}');
 const {handleQuizAccount,quizHash,quizSignIn,adminAccess,quizCookie,servePreviewBank,publishedPreviewImage} = await import('data:text/javascript;base64,' +
   Buffer.from(fixtureSource + '\nexport {handleQuizAccount,quizHash,quizSignIn,adminAccess,quizCookie,servePreviewBank,publishedPreviewImage};').toString('base64'));

@@ -1,5 +1,5 @@
 const packagePrefix = 'faisal-site/public/';
-const packagePattern = /^(ksi|knp|metpen)-paket-[a-f0-9-]{36}$/;
+const packagePattern = /^[a-z0-9-]+-paket-[a-f0-9-]{36}$/;
 const packageApi = '/api/study-account/packages';
 
 async function profileName(db,identity,fallback) {
@@ -16,12 +16,17 @@ async function packageStore(db) {
 }
 
 async function publicPackages(env,path) {
-  const db=await packageStore(env.ADMIN_PREVIEW_DB);
+  const db=env.ADMIN_PREVIEW_DB;
+  await changeStore(db);
+  const names=(await db.prepare('SELECT id,live,hidden FROM admin_bank_names WHERE released>0').bind().all()).results;
   if (path===packageApi) {
     const rows=await db.prepare(`SELECT id,title,block,json_array_length(published) AS count
       FROM admin_packages WHERE published IS NOT NULL ORDER BY title`).bind().all();
-    return quizResponse({packages:rows.results});
+    const packages=rows.results.filter(r=>!names.some(n=>n.id===r.id&&n.hidden));
+    for (const pkg of packages) pkg.title=names.find(n=>n.id===pkg.id)?.live||pkg.title;
+    return quizResponse({blocks:liveBlocks(),names,packages});
   }
+  if(names.some(n=>n.hidden && path===packageApi+'/'+n.id)) return quizResponse({},404);
   const row=await db.prepare('SELECT published,version FROM admin_packages WHERE id=?')
     .bind(path.slice(packageApi.length+1)).first();
   if (!row?.published) return quizResponse({},404);
@@ -32,11 +37,11 @@ async function publicPackages(env,path) {
   return quizResponse({questions,version:row.version});
 }
 
-async function packageWrite(db,user,action,id,title,statement) {
+async function packageWrite(db,user,action,id,title,statement,before,after) {
   if (!user.allowed('cbt',action)) return quizResponse({error:'forbidden'},403);
   const activity=db.prepare('INSERT INTO study_admin_activity(time,actor,feature,action,title) SELECT ?,?,?,?,? WHERE changes()>0')
     .bind(new Date().toISOString(),user.actor,'cbt',action,title);
-  const [saved]=await db.batch([statement,activity]);
+  const [saved]=await db.batch([statement,activity,auditChange(db,user,id,"cbt",action,title,before,after||{title})]);
   return saved.meta.changes ? quizResponse({id,state:action==='publish'?'deployed':'draft'}) :
     quizResponse({error:'Muat ulang paket sebelum menyimpan.'},409);
 }
@@ -45,7 +50,10 @@ async function packageAction(request,env,user,input) {
   const db=await packageStore(env.ADMIN_PREVIEW_DB);
   if (input.action==='add') {
     const title=typeof input.title==='string'?input.title.trim():'';
-    if (!['ksi','knp','metpen'].includes(input.block) || !title || title.length>100 || /[\x00-\x1f]/.test(title)) return quizResponse({},422);
+    const block=liveBlocks().find(b=>b.code===input.block);
+    if (!block || !/^[a-z0-9-]{1,70}$/.test(input.block) || !title || title.length>100 || /[\x00-\x1f]/.test(title)) return quizResponse({},422);
+    const deleted=(await collectionRows(db)).find(r=>r.path===contentRoot+'study-blocks/'+block.id+'.json' && r.draft==='null');
+    if(deleted) return failChange('Blok sedang dihapus.');
     const id=input.block+'-paket-'+crypto.randomUUID();
     return packageWrite(db,user,'add',id,title,db.prepare(
       "INSERT INTO admin_packages(id,title,block,draft) VALUES(?,?,?,'[]')").bind(id,title,input.block));
@@ -68,7 +76,7 @@ async function packageAction(request,env,user,input) {
   }
   return packageWrite(db,user,'publish',row.id,row.title,db.prepare(
     'UPDATE admin_packages SET published=?,version=?,released=revision WHERE id=? AND revision=? AND released<>revision')
-    .bind(JSON.stringify(questions),crypto.randomUUID(),row.id,row.revision));
+    .bind(JSON.stringify(questions),crypto.randomUUID(),row.id,row.revision),{questions:JSON.parse(row.published||'[]')},{questions});
 }
 
 async function packageEntry(db,id,label) {
@@ -85,10 +93,12 @@ async function savePackage(db,user,id,value,revision) {
   const next=value.questions;
   if (!Array.isArray(next) || next.some(q=>!Number.isSafeInteger(q?.id)||q.id<1) ||
       new Set(next.map(q=>q.id)).size!==next.length) return quizResponse({},422);
-  const action=before.length?'edit':'add';
+  const old=new Map(before.map(q=>[q.id,q]));
+  const action=next.some(q=>old.has(q.id) && JSON.stringify(old.get(q.id))!==JSON.stringify(q))?'edit':
+    next.some(q=>!old.has(q.id))?'add':next.length<before.length?'delete':'edit';
   if (before.some(q=>!next.some(n=>n.id===q.id)) && !user.allowed('cbt','delete')) return quizResponse({},403);
   if (next.some(q=>!before.some(n=>n.id===q.id)) && !user.allowed('cbt','add')) return quizResponse({},403);
   return packageWrite(db,user,action,id,row.title,db.prepare(
     'UPDATE admin_packages SET draft=?,revision=revision+1 WHERE id=? AND revision=?')
-    .bind(JSON.stringify(next),id,row.revision));
+    .bind(JSON.stringify(next),id,row.revision),{questions:before},{questions:next});
 }

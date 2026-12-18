@@ -201,6 +201,8 @@ async function servePreviewRecipe(request, env, url) {
 
 async function servePreviewBank(request, env, url) {
   const bank = quizBankName(url.pathname);
+  await changeStore(env.ADMIN_PREVIEW_DB);
+  if(await env.ADMIN_PREVIEW_DB.prepare('SELECT 1 FROM admin_bank_names WHERE id=? AND hidden=1').bind(bank).first()) return quizResponse({},404);
   const assets = await env.ASSETS.fetch(new Request(new URL(url.pathname,url)));
   if (!assets.ok) return assets;
   const payload = await assets.json();
