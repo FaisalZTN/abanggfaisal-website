@@ -258,12 +258,15 @@ async function adminAccess(request, env, url) {
       const hours = new Map([['hour',1],['day',24],['week',168],['month',720]])
         .get(url.searchParams.get('range') ?? 'week');
       if (!hours) return quizResponse({error:'invalid_range'},400);
-      const visible = permissions ? Object.keys(permissions) : ['recipes','cbt'];
+      const visible = ['recipes','cbt'].filter(name=>!permissions || permissions[name]);
       const since = new Date(Date.now()-hours*3600000).toISOString();
       const entries = await db.prepare(
         'SELECT time,actor,feature,action,title FROM study_admin_activity WHERE feature IN (?,?) AND time>=? ORDER BY id DESC LIMIT 100'
-      ).bind(visible[0],visible[1] ?? null,since).all();
-      return quizResponse(entries.results);
+      ).bind(visible[0]??null,visible[1] ?? null,since).all();
+      await collectionRows(db);
+      const events=await db.prepare('SELECT * FROM admin_events WHERE time>=? AND feature IN (SELECT value FROM json_each(?)) ORDER BY time DESC LIMIT 100')
+        .bind(since,JSON.stringify(permissions?Object.keys(permissions):Object.keys(collectionPaths))).all();
+      return quizResponse(entries.results.concat(events.results).sort((a,b)=>b.time.localeCompare(a.time)).slice(0,100));
     }
     let actor;
     if (env.adminLoginPath) {
@@ -288,7 +291,7 @@ async function adminAccess(request, env, url) {
     const permissions = body?.permissions;
     if (!email || email === ownerEmail || !permissions || typeof permissions !== 'object' ||
         Array.isArray(permissions) || !Object.entries(permissions).every(([feature, actions]) =>
-          ['recipes','cbt'].includes(feature) && Array.isArray(actions) && actions.length &&
+          (['recipes','cbt'].includes(feature) || (env.adminLoginPath && Object.hasOwn(collectionPaths,feature))) && Array.isArray(actions) && actions.length &&
           actions.length <= 4 && new Set(actions).size === actions.length &&
           actions.every(action => ['add','edit','delete','publish'].includes(action)))) {
       return quizResponse({error:'invalid'}, 400);
@@ -311,9 +314,9 @@ async function adminAccess(request, env, url) {
 
 async function adminItems(request, url, db, permissions, identity, actor) {
   if (request.method === 'GET') {
-    const visible = permissions ? Object.keys(permissions) : ['recipes','cbt'];
+    const visible = ['recipes','cbt'].filter(name=>!permissions || permissions[name]);
     const rows = await db.prepare('SELECT * FROM study_admin_items WHERE feature IN (?,?) ORDER BY title')
-      .bind(visible[0], visible[1] ?? null).all();
+      .bind(visible[0]??null, visible[1] ?? null).all();
     return quizResponse({items:rows.results.map(row => ({...row,published:JSON.parse(row.published)}))});
   }
   if (request.method !== 'POST') return quizResponse({error:'method'},405);
@@ -389,7 +392,7 @@ function adminContentEnv(env, url) {
       env.STUDY_GOOGLE_CLIENT_ID && env.STUDY_GOOGLE_CLIENT_SECRET) {
     return {
       ASSETS: env.ASSETS,
-      adminLive: true,
+      adminLive: true, ADMIN_COLLECTION_HOOK:env.ADMIN_COLLECTION_HOOK,
       ADMIN_PREVIEW_DB: env.ADMIN_SITE_DB,
       ADMIN_PREVIEW_IMAGES: env.ADMIN_SITE_IMAGES,
       ADMIN_PREVIEW_OWNER: env.ADMIN_SITE_OWNER,
@@ -419,6 +422,28 @@ async function handleAdminPreviewAccount(request, env, url, path) {
   if (!env) return quizResponse({error:'admin_unavailable'},404);
   const settings = adminOAuthSettings(env, url, path);
   const operation = url.pathname.slice(path.length);
+  if (operation === '/collection-build') {
+    if (!env.ADMIN_COLLECTION_HOOK) return quizResponse({error:'hook_missing'},503);
+    if (request.headers.get('Authorization') !== 'Bearer '+await quizHash(env.ADMIN_COLLECTION_HOOK)) {
+      return quizResponse({error:'forbidden'},403);
+    }
+    const image=url.searchParams.get('image');
+    if (image && uploadName.test(image)) {
+      const object=await env.ADMIN_PREVIEW_IMAGES.get('collections/'+image);
+      return object ? new Response(object.body,{headers:{'Cache-Control':'no-store'}}) : quizResponse({},404);
+    }
+    const rows = await collectionRows(env.ADMIN_PREVIEW_DB);
+    return quizResponse(rows.filter(row=>row.queued).map(({path,queued,snapshot})=>({path,queued,snapshot})));
+  }
+  if (operation==='/release' && request.method==='POST') {
+    const input=await request.clone().json().catch(()=>null);
+    if (collectionFor(input?.id)) {
+      if (request.headers.get('Origin')!==url.origin) return quizResponse({error:'origin'},403);
+      const user=await collectionUser(request,settings,url,path);
+      if (user instanceof Response) return user;
+      return queueCollection(env,user,user.allowed,input.id,input.revision);
+    }
+  }
   if (request.method === 'GET' && (operation === '/login' || (operation === '/callback' && !env.adminLive))) {
     return quizSignIn(request, settings, url);
   }
@@ -456,19 +481,22 @@ async function handleAdminPreviewAccount(request, env, url, path) {
         .bind(url.searchParams.get('id')).first();
       return row && (owner || permissions[row.feature]) ? quizResponse({state:row.state}) : quizResponse({error:'not_found'},404);
     }
-    const visible=owner?['recipes','cbt']:Object.keys(permissions);
+    const allowed = collectionPermission(owner,permissions);
+    const other = pendingCollectionRows(await collectionRows(env.ADMIN_PREVIEW_DB),allowed);
+    const visible=['recipes','cbt'].filter(name=>allowed(name));
+    if (!visible.length) return quizResponse(other);
     const rows=await env.ADMIN_PREVIEW_DB.prepare(`SELECT i.id,i.feature,i.title,i.content,i.revision,r.state,r.id job
       FROM study_admin_items i LEFT JOIN study_admin_preview_release r ON r.item_id=i.id AND r.revision=i.revision
       WHERE i.feature IN (?,?) AND (i.published IS NULL OR json_extract(i.published,'$.content')<>i.content
-        OR json_extract(i.published,'$.title')<>i.title) ORDER BY i.title`).bind(visible[0],visible[1]??null).all();
-    return quizResponse(rows.results.map(({content,...row})=>({...row,data:JSON.parse(content),
-      canPublish:owner||permissions[row.feature].includes('publish')})));
+        OR json_extract(i.published,'$.title')<>i.title) ORDER BY i.title`).bind(visible[0]??null,visible[1]??null).all();
+    return quizResponse(other.concat(rows.results.map(({content,...row})=>({...row,data:JSON.parse(content),
+      canPublish:owner||permissions[row.feature].includes('publish')}))));
   }
   if (operation === '/release') {
     return publishAdminPreview(request, settings, env, url, path);
   }
   if (operation === '/decap' || operation === '/config.yml') {
-    return handleAdminPreviewDecap(request, settings, env.ASSETS, url, path);
+    return handleAdminPreviewDecap(request, settings, env, url, path);
   }
   if (operation === '/images' || operation.startsWith('/images/')) {
     return handleAdminPreviewImage(request, env.ADMIN_PREVIEW_IMAGES, settings, url, path);
@@ -565,12 +593,13 @@ async function handleAdminPreviewLanding(request, env, url) {
 }
 
 
-async function handleAdminPreviewDecap(request, settings, assets, url, apiPath) {
+async function handleAdminPreviewDecap(request, settings, env, url, apiPath) {
+  const assets=env.ASSETS;
   const api = new URL(apiPath, url);
   const profile = await adminAccess(new Request(api, {headers: request.headers}), settings, api);
   if (!profile.ok) return profile;
   const { owner, permissions } = await profile.json();
-  const allowed = feature => owner || Boolean(permissions[feature]);
+  const allowed = collectionPermission(owner,permissions);
 
   const configResponse = await assets.fetch(new Request(new URL('/admin/config.yml',url)));
   if (!configResponse.ok) return quizResponse({error:'configuration_unavailable'},503);
@@ -579,16 +608,29 @@ async function handleAdminPreviewDecap(request, settings, assets, url, apiPath) 
   const features = {'study-quiz-banks':'cbt','study-prescriptions':'recipes'};
   const sectionsForUser = sections.filter(section => {
     const feature = features[section.split('\n',1)[0]];
-    return feature && allowed(feature);
+    return allowed(feature ?? section.split('\n',1)[0]);
   });
   if (url.pathname.endsWith('/config.yml') && request.method === 'GET') {
     const cleaned = header.replace(/^locale: .+$/m,'locale: admin-local').replace(/^backend:\n(?:[ \t]+[^\n]*\n)+/m,
       'backend:\n  name: proxy\n  proxy_url: '+url.origin+apiPath+'/decap\n')
       .replace(/^site_url: .+$/m,'site_url: '+url.origin);
-    return new Response(cleaned+sectionsForUser.map(section=>'  - name: '+section
+    return new Response(cleaned+sectionsForUser.map(section=>{
+      const name=section.split('\n',1)[0];
+      if (Object.hasOwn(collectionPaths,name)) {
+        const configured=section.replace(/widget: relation\n +collection: (\w+)\n +search_fields: .*\n +display_fields: .*\n +value_field: id/g,
+          (original,related)=>{
+            if (allowed(related)) return original;
+            const options=Object.entries(collectionSources)
+              .filter(([path,item])=>collectionFor(path)===related && item.status!=='draft')
+              .map(([,item])=>({label:item.title,value:item.id}));
+            return 'widget: select\n        options: '+JSON.stringify(options);
+          });
+        return '  - name: '+configured.replace(/^    delete: (?:false|true)\n/m,'').replace('create: true','create: '+allowed(name,'add')+'\n    delete: '+allowed(name,'delete'));
+      }
+      return '  - name: '+section
       .replace(/(name: (?:questions|recall)\n)( +)widget: list/g,(_,name,indent)=>name+indent+'widget: quiz-questions\n'+indent+'allow_edit: '+(owner||permissions.cbt?.includes('edit')||false))
       .replace('create: true','create: false\n    delete: false')
-      .replace(/      - \{label: Status, name: status,.+/, '      - {name: status, widget: hidden, default: draft}')).join(''),{
+      .replace(/      - \{label: Status, name: status,.+/, '      - {name: status, widget: hidden, default: draft}'); }).join(''),{
       headers:{'Content-Type':'text/yaml; charset=utf-8','Cache-Control':'private, no-store'}
     });
   }
@@ -597,9 +639,23 @@ async function handleAdminPreviewDecap(request, settings, assets, url, apiPath) 
   const payload = await request.json().catch(()=>null);
   const {action,params={}} = payload ?? {};
   if (action === 'info') return quizResponse({repo:'Ruang admin',publish_modes:['simple'],type:'local_fs'});
-  if (action === 'getMedia') return quizResponse([]);
+  if (['getMedia','persistMedia','getMediaFile'].includes(action)) {
+    const mediaFeatures=['journal','products','about_archive'];
+    if (!mediaFeatures.some(name=>allowed(name))) return action==='getMedia'?quizResponse([]):quizResponse({},403);
+    if (action==='getMedia') return quizResponse(mediaNames.map(name=>({name,path:uploadPrefix+name,id:name})));
+    if (action==='persistMedia' && !mediaFeatures.some(name=>allowed(name,'edit')||allowed(name,'add'))) return quizResponse({},403);
+    const media = action==='persistMedia' ? await collectionMedia(env,params.asset) :
+      await readCollectionMedia(env,url,params.path);
+    return media?quizResponse(media):quizResponse({error:'Gunakan nama gambar baru dan ukuran maksimal 10 MB.'},422);
+  }
   if (action === 'getDeployPreview') return quizResponse(null);
 
+  const file=params.dataFiles?.[0]?.path ?? params.entry?.path ?? params.path ?? params.paths?.[0] ?? params.files?.[0]?.path;
+  if (collectionFor(file) || (params.folder && params.folder!==contentRoot+'study-prescriptions')) {
+    const user=await collectionUser(request,settings,url,apiPath);
+    if (user instanceof Response) return user;
+    return collectionDecap(env,user,user.allowed,action,params);
+  }
   const target = new URL(apiPath+'/items',url);
   const result = await adminAccess(new Request(target,{headers:request.headers}),settings,target);
   if (!result.ok) return result;

@@ -82,3 +82,56 @@ test('Guest refreshes published questions at the same URL and retains the latest
   assert.equal((await read(url)).questions[0].question,'Published');
   await assert.rejects(read('/another.json'), /offline/);
 });
+
+test('Collection grants allow lecture drafts but block direct publication and profile reads', async () => {
+ const {db,sql}=database();
+ const origin='https://test.invalid', path='/api/study-account/admin-preview';
+ const env={ADMIN_PREVIEW_ENABLED:'1',ADMIN_PREVIEW_ORIGIN:origin,ADMIN_PREVIEW_DB:db,
+ ADMIN_PREVIEW_GOOGLE_CLIENT_ID:'fixture',ADMIN_PREVIEW_GOOGLE_CLIENT_SECRET:'fixture',
+ ADMIN_PREVIEW_OWNER:'owner@gmail.com',ASSETS:{fetch:req=>new Response(readFileSync('public'+new URL(req.url).pathname))}};
+ for(const role of ['owner','member']){
+   sql.prepare('INSERT INTO quiz_login(token_hash,user_id,expires,admin_email_hash) VALUES(?,?,?,?)')
+    .run(await quizHash(role.repeat(16)),role,Date.now()+60000,await quizHash(role+'@gmail.com'));
+ }
+ function send(role,route,data){
+   const url=new URL(path+route,origin);
+   return handleQuizAccount(new Request(url,{method:data?'POST':'GET',body:JSON.stringify(data),
+    headers:{Origin:origin,'Content-Type':'application/json',Cookie:'__Host-study-session='+role.repeat(16)}}),env,url);
+ }
+ const grant=permissions=>send('owner','',{email:'member@gmail.com',permissions});
+ assert.ok((await grant({study_lectures:['add']})).ok);
+ const config=await (await send('member','/config.yml')).text();
+ assert.match(config,/name: study_lectures/);
+ assert.doesNotMatch(config,/name: settings/);
+ const decap=(action,params)=>send('member','/decap',{action,params});
+ assert.equal((await decap('getEntry',{path:'faisal-site/content/profile.json'})).status,403);
+ const file='faisal-site/content/study-lectures/demo.json';
+ const entry={path:file,raw:JSON.stringify({id:'demo',title:'Uji'})};
+ assert.ok((await decap('persistEntry',{entry})).ok);
+ const [draft]=await (await send('member','/pending')).json();
+ assert.equal(draft.canPublish,false);
+ assert.equal((await send('member','/release',draft)).status,403);
+ assert.equal((await decap('deleteFile',{path:file})).status,403);
+ await grant({study_lectures:['publish']});
+ assert.equal((await send('member','/release',draft)).status,503);
+ const ownerConfig=await (await send('owner','/config.yml')).text();
+ assert.equal(ownerConfig.match(/^  - name:/gm).length,13);
+ for (const section of ownerConfig.split(/^  - name: /m)) {
+   assert.ok((section.match(/^    delete:/gm) ?? []).length <= 1, section.split('\n')[0]);
+ }
+ env.ADMIN_COLLECTION_HOOK='data:text/plain,ok';
+ const queued=await send('member','/release',draft);
+ assert.equal(queued.status,202);
+ assert.deepEqual(await queued.json(),{state:'queued'});
+ assert.equal((await send('member','/release',draft)).status,202);
+ const submissions=sql.prepare("SELECT COUNT(*) AS total FROM admin_events WHERE action='queued'").get();
+ assert.equal(submissions.total,1);
+ const exportUrl=new URL(path+'/collection-build',origin);
+ assert.equal((await handleQuizAccount(new Request(exportUrl),env,exportUrl)).status,403);
+ const headers={Authorization:'Bearer '+await quizHash(env.ADMIN_COLLECTION_HOOK)};
+ const [change]=await (await handleQuizAccount(new Request(exportUrl,{headers}),env,exportUrl)).json();
+ assert.equal(change.path,file);
+ assert.equal(JSON.parse(change.snapshot).status,'published');
+ await grant({});
+ assert.equal((await decap('getEntry',{path:file})).status,403);
+});
