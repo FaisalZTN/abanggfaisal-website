@@ -1146,11 +1146,19 @@
     }
     const cacheKey = 'study-quiz-bank:' + url;
     const local = accountMode === 'local';
+    // Publishing changes the bank without changing its asset URL.
+    let response;
     try {
-      const cached = JSON.parse(localStorage.getItem(cacheKey));
-      if (local && Array.isArray(cached?.questions) && cached.questions.length) return cached;
-    } catch {}
-    const response = await fetch(url, { signal, cache: local ? 'default' : 'no-store' });
+      response = await fetch(url, { signal, cache: 'no-store' });
+    } catch (error) {
+      if (local && !signal?.aborted && error instanceof TypeError) {
+        try {
+          const cached = JSON.parse(localStorage.getItem(cacheKey));
+          if (Array.isArray(cached?.questions) && cached.questions.length) return cached;
+        } catch {}
+      }
+      throw error;
+    }
     if (!response.ok) throw new Error('Bank soal gagal dimuat');
     const data = await response.json();
     if (!Array.isArray(data.questions) || !data.questions.length) throw new Error('Bank soal kosong');
