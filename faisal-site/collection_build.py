@@ -32,7 +32,9 @@ def apply_collections(root):
     digest = hashlib.sha256(hook.encode()).hexdigest()
 
     def download(suffix=""):
-        request = Request(endpoint + suffix, headers={"Authorization": "Bearer " + digest})
+        request = Request(endpoint + suffix, headers={
+            "User-Agent": "AbanggfaisalPages/1.0", "Authorization": "Bearer " + digest,
+        })
         with urlopen(request, timeout=45) as response:
             return response.read()
 
