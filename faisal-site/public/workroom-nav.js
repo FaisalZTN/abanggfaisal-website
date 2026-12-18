@@ -49,8 +49,11 @@
   const sidebar = document.querySelector('.workroom-nav');
   let panel = document.querySelector('main');
   if (!sidebar || !panel) return;
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/workroom/offline-worker.js').catch(() => {});
+  try {
+    navigator.serviceWorker?.register('/workroom/offline-worker.js').catch(() => {});
+  } catch (error) {
+    // Some browser contexts expose the property but deny access to its getter.
+    if (error.name !== 'SecurityError') throw error;
   }
 
   const routes = new Map([

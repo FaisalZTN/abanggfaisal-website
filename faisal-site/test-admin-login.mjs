@@ -1,0 +1,320 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createAdmin} from './admin-local.mjs';
+
+const base = 'http://127.0.0.1:8202';
+const request = (path, cookie='', data, origin=base) => new Request(base+path,{
+  method:data?'POST':'GET', headers:{Cookie:cookie,Origin:origin,'Content-Type':'application/json'},
+  body:JSON.stringify(data)
+});
+const settings={owner:'owner@gmail.com',client:'test',secret:'test'};
+const api='/api/study-account/admin';
+const proxy='/api/v1';
+test('No fixture roles, forged cookies, direct access or foreign origin',async()=>{
+  const app=createAdmin(settings);
+  for(const path of [api,api+'/items',proxy,'/admin/config.yml','/owner','/editor']) {
+    const result=await app(request(path,'role=owner',path===proxy?{action:'info'}:undefined));
+    assert.ok([401,403,404].includes(result.status),path);
+  }
+  assert.equal((await app(request(proxy,'',{action:'info'},'https://other.invalid'))).status,403);
+  const login=await app(request('/api/study-account/login'));
+  const target=new URL(login.headers.get('location'));
+  assert.equal(target.searchParams.get('redirect_uri'),base+'/api/study-account/callback');
+  assert.equal(target.searchParams.get('code_challenge_method'),'S256');
+});
+
+async function login(app,email,verified=true) {
+  const start=await app(request('/api/study-account/login'));
+  const state=new URL(start.headers.get('location')).searchParams.get('state');
+  const cookie=start.headers.getSetCookie()[0].split(';')[0];
+  const callback=request('/api/study-account/callback?code=test&state='+state,cookie);
+  const real=globalThis.fetch;
+  try {
+    globalThis.fetch=async url=>{
+      if(url==='https://oauth2.googleapis.com/token') return Response.json({access_token:'test'});
+      if(url==='https://openidconnect.googleapis.com/v1/userinfo') return Response.json({sub:'test123',email,email_verified:verified});
+      throw Error('Unexpected fetch');
+    };
+    const result=await app(callback);
+    assert.equal((await app(callback)).status,403);
+    return result.headers.getSetCookie().at(-1).split(';')[0];
+  } finally { globalThis.fetch=real; }
+}
+
+test('Google email must be verified, logout invalidates the session',async()=>{
+  const app=createAdmin(settings);
+  const unverified=await login(app,settings.owner,false);
+  assert.equal((await app(request(api,unverified))).status,401);
+  const owner=await login(app,settings.owner);
+  assert.equal((await app(request(api,owner))).status,200);
+  assert.equal((await app(request('/api/study-account/logout',owner,{}))).status,303);
+  assert.equal((await app(request(api,owner))).status,401);
+});
+
+test('Decap checks server-side grants on reads, writes, publish and revocation',async()=>{
+  const releases=[];
+  const app=createAdmin(settings,undefined,snapshot=>releases.push(snapshot));
+  const owner=await login(app,settings.owner);
+  const email='member@gmail.com';
+  const member=await login(app,email);
+  const grant=async permissions=>assert.equal((await app(request(api,owner,{email,permissions}))).status,200);
+  const call=(action,params)=>app(request(proxy,member,{action,params}));
+  const path='faisal-site/public/ksi-bedah-questions.json';
+  await grant({cbt:['edit']});
+  assert.equal((await call('getEntry',{path:'faisal-site/content/profile.json'})).status,403);
+  assert.equal((await call('entriesByFolder',{folder:'faisal-site/content/study-prescriptions'})).status,403);
+  const current=await call('getEntry',{path});
+  assert.equal(current.status,200);
+  const bank=JSON.parse((await current.json()).data);
+  const save=()=>call('persistEntry',{entry:{path,raw:JSON.stringify(bank)},assets:[]});
+  bank.questions[0].question='Dummy';
+  const last=bank.questions.pop();
+  assert.equal((await save()).status,403);
+  bank.questions.push(last);
+  assert.equal((await save()).status,200);
+  assert.equal(releases.length,0);
+  const pending=async()=> (await app(request(api+'/pending',member))).json();
+  const [draft]=await pending();
+  const publish=()=>app(request(api+'/publish',member,draft));
+  assert.equal((await publish()).status,403);
+  await grant({cbt:['publish']});
+  bank.questions[0].question='Forbidden';
+  assert.equal((await save()).status,403);
+  assert.equal((await publish()).status,200);
+  assert.equal(releases[0].banks['ksi-bedah'].questions[0].question,'Dummy');
+  assert.equal((await publish()).status,409);
+  await grant({});
+  assert.equal((await call('getEntry',{path})).status,403);
+});
+
+test('Recipe drafts cannot publish by changing status. Live deletion needs both grants.',async()=>{
+  const releases=[];
+  const app=createAdmin(settings,undefined,data=>releases.push(data));
+  const owner=await login(app,settings.owner);
+  const email='recipes@gmail.com';
+  const member=await login(app,email);
+  const grant=async actions=>assert.equal((await app(request(api,owner,{email,permissions:{recipes:actions}}))).status,200);
+  const call=(action,params)=>app(request(proxy,member,{action,params}));
+  await grant(['add']);
+  const cfg=await (await app(request('/admin/config.yml',member))).text();
+  assert.match(cfg,/study-prescriptions/);
+  assert.doesNotMatch(cfg,/study-quiz-banks|journal|github/);
+  const path='faisal-site/content/study-prescriptions/dummy.json';
+  const recipe={title:'Test',id:'dummy',status:'published'};
+  const save=()=>call('persistEntry',{dataFiles:[{path,raw:JSON.stringify(recipe)}],assets:[]});
+  assert.equal((await save()).status,403);
+  recipe.status='draft';
+  assert.equal((await save()).status,200);
+  assert.equal((await save()).status,403);
+  assert.equal((await call('getEntry',{path:'faisal-site/public/ksi-bedah-questions.json'})).status,403);
+  assert.equal((await call('persistMedia',{asset:{path}})).status,403);
+  assert.equal((await app(request(api+'/items',member,{action:'publish'}))).status,403);
+  const draft=(await (await app(request(api+'/pending',member))).json()).find(d=>d.title==='Test');
+  await grant(['publish']);
+  assert.equal((await app(request(api+'/publish',member,draft))).status,200);
+  assert.equal(releases[0].recipes.dummy.status,'published');
+  await grant(['delete']);
+  assert.equal((await call('deleteFile',{path})).status,403);
+  await grant(['delete','publish']);
+  assert.equal((await call('deleteFiles',{paths:[path]})).status,200);
+  assert.equal(releases[1].recipes.dummy,undefined);
+});
+
+test('Recipe editor can save a draft without changing its ID or publishing',async()=>{
+  const app=createAdmin(settings);
+  const owner=await login(app,settings.owner);
+  const email='editor@gmail.com';
+  const member=await login(app,email);
+  assert.equal((await app(request(api,owner,{email,permissions:{recipes:['edit']}}))).status,200);
+  const path='faisal-site/content/study-prescriptions/blefaritis.json';
+  const call=(action,params)=>app(request(proxy,member,{action,params}));
+  const entry=await (await call('getEntry',{path})).json();
+  const recipe=JSON.parse(entry.data);
+  const save=(value,newPath)=>call('persistEntry',{dataFiles:[{path,newPath,raw:JSON.stringify(value)}],assets:[]});
+  const rename=await save({...recipe,id:'resep'},path.replace('blefaritis','resep'));
+  assert.equal(rename.status,422);
+  assert.match((await rename.json()).error,/blefaritis/);
+  assert.equal((await save({...recipe,summary:'Draf uji lokal'})).status,200);
+  const draft=(await (await app(request(api+'/pending',member))).json()).find(row=>row.id==='recipes:blefaritis');
+  assert.equal(draft.data.summary,'Draf uji lokal');
+  assert.equal((await app(request(api+'/publish',member,draft))).status,403);
+});
+
+test('An editor with both feature grants can open every configured CBT package', async () => {
+  const { readFileSync } = await import('node:fs');
+  const app = createAdmin(settings);
+  const owner = await login(app, settings.owner);
+  const email = 'member@gmail.com';
+  const member = await login(app, email);
+  const permissions = { recipes: ['edit'], cbt: ['add', 'edit', 'delete', 'publish'] };
+  assert.equal((await app(request(api, owner, { email, permissions }))).status, 200);
+  const config = readFileSync('public/admin/config.yml', 'utf8');
+  const files = [...config.matchAll(/^        file: (faisal-site\/public\/[\w-]+-questions\.json)$/gm)]
+    .map(([, path]) => ({ path }));
+  assert.equal(files.length, 14);
+  const media = await app(request(proxy, member, { action: 'getMedia', params: { mediaFolder: 'faisal-site/public/uploads' } }));
+  assert.equal(media.status, 200);
+  assert.deepEqual(await media.json(), []);
+  const list = await app(request(proxy, member, { action: 'entriesByFiles', params: { files } }));
+  assert.equal(list.status, 200);
+  assert.equal((await list.json()).length, files.length);
+  for (const { path } of files) {
+    const result = await app(request(proxy, member, { action: 'getEntry', params: { path } }));
+    assert.equal(result.status, 200, path);
+    assert.ok(JSON.parse((await result.json()).data).questions.length, path);
+  }
+});
+
+test('Editors can discard an edit and view activity only for their feature', async()=>{
+  const app=createAdmin(settings,undefined,()=>assert.fail('Discard must not publish'));
+  const owner=await login(app,settings.owner);
+  const email='member@gmail.com';
+  const member=await login(app,email);
+  await app(request(api,owner,{email,permissions:{cbt:['edit']}}));
+  const path='faisal-site/public/ksi-bedah-questions.json';
+  const call=(action,params)=>app(request(proxy,member,{action,params}));
+  const before=await (await call('getEntry',{path})).json();
+  const bank=JSON.parse(before.data);
+  bank.questions[0].question='Draf untuk dibuang';
+  assert.equal((await call('persistEntry',{entry:{path,raw:JSON.stringify(bank)}})).status,200);
+  const drafts=await (await app(request(api+'/pending',member))).json();
+  const draft=drafts.find(row=>row.title==='Draf untuk dibuang');
+  assert.equal((await app(request(api+'/discard',member,draft))).status,200);
+  const after=await (await call('getEntry',{path})).json();
+  assert.deepEqual(JSON.parse(after.data),JSON.parse(before.data));
+  assert.equal((await app(request(api+'/discard',member,draft))).status,409);
+  const logs=await (await app(request(api+'/activity',member))).json();
+  assert.deepEqual(logs.map(record=>[record.feature,record.action]),[['cbt','discard'],['cbt','edit']]);
+});
+
+test('Cloud admin preview OAuth only starts on its configured origin', async()=>{
+  const {handleQuizAccount}=await import('./admin-db.mjs');
+  const preview='https://admin-test.example.invalid';
+  const athena='https://athena-test.example.invalid';
+  const path='/api/study-account/admin-preview/login';
+  const env={ADMIN_PREVIEW_ENABLED:'1',ADMIN_PREVIEW_ORIGIN:preview,ADMIN_PREVIEW_DB:{},
+    ADMIN_PREVIEW_GOOGLE_CLIENT_ID:'\nadmin-test ',ADMIN_PREVIEW_GOOGLE_CLIENT_SECRET:'test',
+    ADMIN_PREVIEW_OWNER:'owner@gmail.com',STUDY_GOOGLE_ORIGIN:athena};
+  const open=(origin,settings)=>handleQuizAccount(new Request(origin+path),settings,new URL(origin+path));
+  assert.equal((await open(athena,env)).status,404);
+  assert.equal((await open(preview,{...env,ADMIN_PREVIEW_ENABLED:'0'})).status,404);
+  const studyAccount = new URL('/api/study-account',preview);
+  const studyEnv = {...env,STUDY_ACCOUNTS_ENABLED:'1'};
+  const guest = await handleQuizAccount(new Request(studyAccount),studyEnv,studyAccount);
+  assert.equal(guest.status,200);
+  assert.deepEqual(await guest.json(),{mode:'local'});
+  assert.equal((await handleQuizAccount(new Request(studyAccount),{...studyEnv,ADMIN_PREVIEW_ENABLED:'0'},studyAccount)).status,503);
+  const result=await open(preview,env);
+  assert.equal(result.status,303);
+  assert.equal(new URL(result.headers.get('location')).searchParams.get('client_id'),'admin-test');
+  assert.equal(new URL(result.headers.get('location')).searchParams.get('redirect_uri'),
+    preview+'/api/study-account/admin-preview/callback');
+});
+
+test('Cloud preview stores private question images for authorized CBT editors',async()=>{
+  const {database,handleQuizAccount,quizHash}=await import('./admin-db.mjs');
+  const {sql,db}=database();
+  const {readFileSync}=await import('node:fs');
+  sql.exec(readFileSync('migrations/study-accounts/0004_admin_preview_activity.sql','utf8'));
+  sql.exec(readFileSync('migrations/study-accounts/0005_admin_preview_release.sql','utf8'));
+  const origin='https://admin-test.example.invalid';
+  const path='/api/study-account/admin-preview/images';
+  const token='a'.repeat(64);
+  const email='member@gmail.com';
+  const identity=await quizHash(email);
+  sql.prepare('INSERT INTO quiz_login(token_hash,user_id,expires,admin_email_hash) VALUES(?,?,?,?)')
+    .run(await quizHash(token),'fixture',Date.now()+60000,identity);
+  const files=new Map();
+  const env={ADMIN_PREVIEW_ENABLED:'1',ADMIN_PREVIEW_ORIGIN:origin,ADMIN_PREVIEW_DB:db,
+    ADMIN_PREVIEW_GOOGLE_CLIENT_ID:'fixture',ADMIN_PREVIEW_GOOGLE_CLIENT_SECRET:'fixture',
+    ADMIN_PREVIEW_OWNER:'owner@gmail.com', ADMIN_PREVIEW_IMAGES:{
+      put:(key,body,options)=>files.set(key,{body,httpMetadata:options.httpMetadata}),
+      get:key=>files.get(key)
+    }};
+  const send=(target,body,cookie=token)=>{
+    const url=new URL(target,origin);
+    return handleQuizAccount(new Request(url,{method:body?'POST':'GET',body,
+      headers:{Origin:origin,Cookie:'__Host-study-session='+cookie}}),env,url);
+  };
+  const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+qWZ0AAAAASUVORK5CYII=','base64');
+  assert.equal((await send(path,png)).status,403);
+  sql.prepare('INSERT INTO study_admin_access VALUES(?,?,?)').run(identity,email,JSON.stringify({cbt:['edit']}));
+  assert.equal((await send(path,Buffer.from('not an image'))).status,422);
+  const uploaded=await send(path,png);
+  assert.equal(uploaded.status,200);
+  const file=(await uploaded.json()).path;
+  assert.equal((await send(file,undefined,'')).status,401);
+  const result=await send(file);
+  assert.equal(result.headers.get('Content-Type'),'image/png');
+  assert.deepEqual(Buffer.from(await result.arrayBuffer()),png);
+  const basePath=path.replace(/\/images$/,'');
+  const change={feature:'cbt',action:'add',title:'Draf uji',content:JSON.stringify({
+    id:1,bank:'ksi-bedah',section:'questions',topic:'Topik uji',options:['A','B'],correct:0,explanation:'Uji.'
+  })};
+  env.ASSETS={fetch:()=>Response.json({questions:[]})};
+  sql.exec(readFileSync('migrations/study-accounts/0006_admin_preview_finalize.sql','utf8'));
+  assert.equal((await send(basePath+'/items',JSON.stringify(change))).status,415);
+  sql.prepare('UPDATE study_admin_access SET permissions=? WHERE email_hash=?')
+    .run(JSON.stringify({cbt:['add','edit']}),identity);
+  const itemsUrl=new URL(basePath+'/items',origin);
+  const save=await handleQuizAccount(new Request(itemsUrl,{method:'POST',body:JSON.stringify(change),
+    headers:{Origin:origin,'Content-Type':'application/json',Cookie:'__Host-study-session='+token}}),env,itemsUrl);
+  assert.equal(save.status,200);
+  const {id}=await save.json();
+  const release=()=>send(basePath+'/release',JSON.stringify({id,revision:1}));
+  assert.equal((await release()).status,403);
+  sql.prepare('UPDATE study_admin_access SET permissions=? WHERE email_hash=?')
+    .run(JSON.stringify({cbt:['add','edit','publish']}),identity);
+  assert.equal((await release()).status,200);
+  assert.equal((await release()).status,409);
+  const history=await (await send(basePath+'/activity?range=hour')).json();
+  assert.deepEqual(history.map(({actor,action,title})=>({actor,action,title})),[{actor:'member',action:'publish',title:'Draf uji'},{actor:'member',action:'add',title:'Draf uji'}]);
+  sql.prepare('DELETE FROM study_admin_access WHERE email_hash=?').run(identity);
+  assert.equal((await send(file)).status,403);
+  assert.equal((await send(basePath+'/activity')).status,403);
+});
+
+
+test('Live admin reuses the registered Google callback and keeps study sessions separate', async()=>{
+  const { database, handleQuizAccount, quizHash } = await import('./admin-db.mjs');
+  const admin = database();
+  const study = database();
+  const origin = 'https://abanggfaisal.my.id', account = '/api/study-account', adminPath = account + '/admin-preview';
+  const adminToken = 'a'.repeat(64), studyToken = 'b'.repeat(64);
+  const ownerHash = await quizHash('owner@gmail.com');
+  admin.sql.prepare('INSERT INTO quiz_login(token_hash,user_id,expires,admin_email_hash) VALUES(?,?,?,?)')
+    .run(await quizHash(adminToken),'fixture-admin',Date.now()+60000,ownerHash);
+  study.sql.prepare('INSERT INTO quiz_login(token_hash,user_id,expires) VALUES(?,?,?)')
+    .run(await quizHash(studyToken),'fixture-study',Date.now()+60000);
+  const env = {
+    ADMIN_SITE_DB: admin.db, ADMIN_SITE_IMAGES: {}, ADMIN_SITE_OWNER: 'owner@gmail.com',
+    STUDY_ACCOUNTS_ENABLED: '1', STUDY_ACCOUNTS_DB: study.db, STUDY_GOOGLE_ORIGIN: origin,
+    STUDY_GOOGLE_CLIENT_ID: 'test', STUDY_GOOGLE_CLIENT_SECRET: 'fixture',
+  };
+  const studyCookie = '__Host-study-session=' + studyToken;
+  const adminCookie = '__Host-admin-session=' + adminToken;
+  const open = (path,cookie='',method='GET',settings=env) => {
+    const url = new URL(origin+path);
+    return handleQuizAccount(new Request(url,{method,headers:{Cookie:cookie,Origin:origin}}),settings,url);
+  };
+  const login = await open(adminPath+'/login');
+  assert.equal(login.status,303);
+  const google = new URL(login.headers.get('location'));
+  assert.equal(google.searchParams.get('redirect_uri'),origin+account+'/callback');
+  assert.match(login.headers.get('set-cookie'),/^__Host-admin-login=/);
+  const flowCookie = login.headers.get('set-cookie').split(';',1)[0];
+  const callback = await open(account+'/callback?state='+google.searchParams.get('state'), flowCookie);
+  assert.equal(callback.headers.get('location'),'/admin/?login=failed');
+  assert.match(callback.headers.get('set-cookie'),/^__Host-admin-login=/);
+  const studyLogin = await open(account+'/login');
+  assert.match(studyLogin.headers.get('set-cookie'),/^__Host-study-login=/);
+  assert.equal((await open(adminPath+'/session',studyCookie)).status,401);
+  assert.equal((await open(adminPath+'/session',adminCookie)).status,200);
+  assert.equal((await (await open(account,adminCookie)).json()).mode,'guest');
+  assert.equal((await (await open(account,studyCookie)).json()).mode,'account');
+  const logout = await open(adminPath+'/logout',adminCookie+'; '+studyCookie,'POST');
+  assert.match(logout.headers.get('set-cookie'),/^__Host-admin-session=/);
+  assert.equal((await open(adminPath+'/session',adminCookie)).status,401);
+  assert.equal((await (await open(account,studyCookie)).json()).mode,'account');
+  assert.equal((await open(adminPath+'/login','','GET',{...env,ADMIN_SITE_DB:undefined})).status,404);
+});

@@ -49,7 +49,15 @@ module.exports = async function checkWorkroom(browser, origin) {
     } }, WORKROOM_ACCESS_ISSUER:issuer, WORKROOM_ACCESS_AUD:'test',WORKROOM_OWNER_EMAIL:'test@example.com',
     WORKROOM_PRIVATE_NOTES_PASSWORD: 'local-test-password', WORKROOM_PRIVATE_NOTES_KEY: 'a'.repeat(64),
     WORKROOM_DB:{prepare:adapt,batch:async statements=>Promise.all(statements.map(statement => statement.all()))}};
-  const page = await browser.newPage({ serviceWorkers: 'block' });
+  const page = await browser.newPage();
+  // Simulate denied access without Playwright touching the getter inside PDF frames.
+  await page.addInitScript(() => {
+    if (window === window.top) {
+      Object.defineProperty(navigator, 'serviceWorker', {
+        get() { throw new DOMException('Service workers blocked', 'SecurityError'); },
+      });
+    }
+  });
   try {
     const commentsEnv = { ...env, COMMENTS_DB: env.WORKROOM_DB };
     const commentsUrl = origin + '/api/study-comments';

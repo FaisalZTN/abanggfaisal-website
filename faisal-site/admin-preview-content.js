@@ -1,0 +1,237 @@
+const previewRecipePath = '/ruang-belajar/resep/';
+const previewImagePath = '/quiz-images/admin-preview/';
+const adminImagePath = '/api/study-account/admin-preview/images/';
+const previewImageKey = /^[a-f0-9]{64}\.(?:jpg|png|webp)$/;
+const previewSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const previewRecipeSystems = {mata:'Mata',tht:'THT',kulit:'Kulit'};
+const previewRecipeReview = {
+  berlaku:'Sudah dicek dengan pedoman yang berlaku',
+  'perlu-dicek':'Perlu dicek ulang dengan pedoman terbaru',
+  digantikan:'Pedoman sudah berubah, jangan dipakai',
+};
+
+function previewText(value) {
+  return typeof value === 'string' && Boolean(value.trim());
+}
+
+function previewEscape(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
+  })[char]);
+}
+
+function previewSourceUrl(value) {
+  if (typeof value !== 'string' || !value.startsWith('https://') || /[\s\\]/.test(value)) return false;
+  try {
+    const url = new URL(value);
+    return Boolean(url.hostname && !url.username && !url.password);
+  } catch { return false; }
+}
+
+function previewRecipeError(recipe, blocks) {
+  if (!previewSlug.test(recipe.id ?? '') || !Object.hasOwn(blocks, recipe.block ?? 'ksi') ||
+      !Object.hasOwn(previewRecipeSystems, recipe.system) || !Object.hasOwn(previewRecipeReview, recipe.review_status) ||
+      (recipe.practice && !previewSlug.test(recipe.practice))) return 'Periksa ID, blok, sistem, status tinjauan, dan paket latihan.';
+  if (!previewText(recipe.summary) || !previewText(recipe.definition) || !previewText(recipe.diagnosis)) {
+    return 'Isi Ringkasan, Definisi penyakit, dan Manifestasi klinis.';
+  }
+  const date = recipe.reviewed_on ?? '';
+  const parsed = new Date(date);
+  if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date) || !Number.isFinite(+parsed) || parsed.toISOString().slice(0, 10) !== date) {
+    return 'Isi tanggal peninjauan yang valid.';
+  }
+  if (!Array.isArray(recipe.sources) || !recipe.sources.length) return 'Tambahkan minimal satu sumber.';
+  for (const source of recipe.sources) {
+    if (!previewText(source?.label)) return 'Isi label setiap sumber.';
+    if (/belum ada|belum diverifikasi|harus diverifikasi|perlu diverifikasi/i.test(source.label)) {
+      return 'Pindahkan catatan tentang sumber yang belum jelas ke bagian Catatan dan cantumkan rujukan yang mendukung resep.';
+    }
+    if (source.url && !previewSourceUrl(source.url)) return 'URL sumber harus menggunakan HTTPS.';
+  }
+  if (!Array.isArray(recipe.regimens) || !recipe.regimens.length) return 'Isi minimal satu regimen.';
+  for (const regimen of recipe.regimens) {
+    if (!previewText(regimen?.title) || !Array.isArray(regimen.drugs) || !regimen.drugs.length) return 'Isi judul dan obat setiap regimen.';
+    if (regimen.drugs.some(drug => !previewText(drug?.name) || !previewText(drug?.dose))) return 'Isi nama dan dosis setiap obat.';
+    if (regimen.prescriptions && (!Array.isArray(regimen.prescriptions) ||
+        regimen.prescriptions.some(row => !previewText(row?.r) || !previewText(row?.s)))) return 'Isi R/ dan S. pada setiap contoh resep.';
+  }
+  return '';
+}
+
+function previewRecipeProse(value) {
+  const inline = text => previewEscape(text)
+    .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(?<!\w)\*([^*\n]+)\*(?!\w)/g, '<em>$1</em>');
+  const lines = String(value ?? '').trim().split(/\r?\n/);
+  let html = '', list = '', paragraph = [];
+  const flushParagraph = () => {
+    if (paragraph.length) html += '<p>' + paragraph.map(inline).join('<br>') + '</p>';
+    paragraph = [];
+  };
+  const closeList = () => {
+    if (list) html += '</' + list + '>';
+    list = '';
+  };
+  for (const line of lines) {
+    const bullet = /^\s*(?:([-*+])|(\d+)\.)\s+(.+)$/.exec(line);
+    if (bullet) {
+      flushParagraph();
+      const tag = bullet[2] ? 'ol' : 'ul';
+      if (tag !== list) {
+        closeList();
+        list = tag;
+        html += '<' + tag + (bullet[2] && bullet[2] !== '1' ? ' start="' + bullet[2] + '"' : '') + '>';
+      }
+      html += '<li>' + inline(bullet[3]) + '</li>';
+    } else {
+      closeList();
+      if (line.trim()) paragraph.push(line);
+      else flushParagraph();
+    }
+  }
+  closeList();
+  flushParagraph();
+  return '<div class="prose">' + html + '</div>';
+}
+
+function previewRenderRecipe(recipe) {
+  const e = previewEscape;
+  const prose = previewRecipeProse;
+  const renderDrug = drug => {
+    const field = name => drug[name] ? '<span>' + e(drug[name]) + '</span>' : '';
+    return '<li><div><strong>' + e(drug.name) + '</strong>' + field('form') + '</div>' +
+      '<div class="resep-dose">' + field('dose') + field('rule') + '</div>' +
+      (drug.duration ? '<div class="resep-duration"><b>Durasi </b>' + field('duration') + '</div>' : '') +
+      (drug.fornas ? '<span class="resep-fornas">Fornas 2023: ' + e(drug.fornas) + '</span>' : '') +
+      (drug.note ? '<small>' + e(drug.note) + '</small>' : '') + '</li>';
+  };
+  const treatments = recipe.regimens.map(regimen =>
+    '<article class="resep-regimen"><h3>' + e(regimen.title) + '</h3>' +
+    (regimen.note ? '<p class="resep-note">' + e(regimen.note) + '</p>' : '') +
+    '<div class="resep-columns" aria-hidden="true"><span>Obat dan sediaan</span>' +
+    '<span>Dosis dan aturan pakai</span><span>Durasi</span></div><ul class="resep-drugs">' +
+    regimen.drugs.map(renderDrug).join('') + '</ul></article>').join('');
+  const examples = recipe.regimens.filter(regimen => regimen.prescriptions?.length).map(regimen =>
+    '<article class="resep-rx"><h3>' + e(regimen.title) + '</h3><ol role="list">' +
+    regimen.prescriptions.map(row => '<li><code>' + e(row.r) + '</code>\n<code>' + e(row.s) + '</code></li>').join('') +
+    '</ol></article>').join('');
+  const sources = recipe.sources.map(source => '<li>' + (previewSourceUrl(source.url)
+    ? '<a href="' + e(source.url) + '">' + e(source.label) + '</a>' : e(source.label)) + '</li>').join('');
+  const review = previewRecipeReview[recipe.review_status];
+  const banner = recipe.review_status === 'berlaku' ? '' :
+    '<p class="resep-review-banner" role="note"><strong>Status: ' + e(review) +
+    '.</strong> Cocokkan dosis dengan PNPK atau pedoman profesi sebelum dipakai belajar.</p>';
+  const practice = recipe.practice ? '<p><a class="btn" href="/ruang-belajar/latihan-soal/?blok=' +
+    e(recipe.block ?? 'ksi') + '&amp;paket=' + e(recipe.practice) + '">Latihan soal terkait</a></p>' :
+    '<p class="resep-note">Paket latihan soal untuk topik ini belum tersedia.</p>';
+  const reviewed = new Intl.DateTimeFormat('id-ID', {dateStyle:'long', timeZone:'UTC'}).format(new Date(recipe.reviewed_on));
+  return banner + '<div class="osce-material-layout"><div class="osce-material-body resep-body">' +
+    '<section><h2>Definisi penyakit</h2>' + prose(recipe.definition) + '</section>' +
+    '<section><h2>Manifestasi klinis</h2>' + prose(recipe.diagnosis) + '</section>' +
+    '<section><h2>Obat dan resep</h2>' + (recipe.non_drug ? '<h3>Terapi non-obat</h3>' + prose(recipe.non_drug) : '') + treatments +
+    '</section><section><h2>Contoh resep</h2>' + (examples || '<p class="resep-note">Materi ini belum memuat contoh resep.</p>') +
+    '</section><section><h2>Catatan</h2>' + (recipe.notes ? prose(recipe.notes) : '') +
+    '<p class="resep-note">' + e(review) + '.</p></section></div>' +
+    '<aside class="osce-material-source resep-source"><h2>Sumber</h2><ul>' + sources +
+    '</ul><p>Terakhir ditinjau ' + e(reviewed) + '.</p>' + practice + '</aside></div>';
+}
+
+function previewRenderRecipeIndex(recipes) {
+  const e = previewEscape;
+  const chips = [], sections = [];
+  for (const [system, label] of Object.entries(previewRecipeSystems)) {
+    const items = recipes.filter(recipe => recipe.system === system).sort((a, b) => a.title.localeCompare(b.title, 'id'));
+    if (!items.length) continue;
+    chips.push('<a href="#resep-' + system + '">' + label + ' <small>' + items.length + '</small></a>');
+    const cards = items.map(recipe =>
+      '<li><details><summary>' + e(recipe.title) + '</summary><div class="resep-panel"><p>' + e(recipe.summary) + '</p>' +
+      previewRenderRecipe(recipe) + '<a class="link-action" href="' + previewRecipePath + e(recipe.id) +
+      '/">Buka halaman ' + e(recipe.title) + '</a></div></details></li>').join('');
+    sections.push('<section id="resep-' + system + '" aria-labelledby="resep-' + system + '-title"><h2 id="resep-' +
+      system + '-title">' + label + '</h2><ul class="resep-list">' + cards + '</ul></section>');
+  }
+  return chips.length ? '<nav class="resep-chips" aria-label="Sistem organ">' + chips.join('') + '</nav>' + sections.join('') :
+    '<p>Belum ada resep yang diterbitkan.</p>';
+}
+
+async function servePreviewRecipe(request, env, url) {
+  const id = url.pathname.slice(previewRecipePath.length).replace(/\/$/, '');
+  if (id && !previewSlug.test(id)) return env.ASSETS.fetch(request);
+  const query = id
+    ? env.ADMIN_PREVIEW_DB.prepare("SELECT published FROM study_admin_items WHERE feature='recipes' AND published IS NOT NULL AND json_extract(json_extract(published,'$.content'),'$.id')=?").bind(id)
+    : env.ADMIN_PREVIEW_DB.prepare("SELECT published FROM study_admin_items WHERE feature='recipes' AND published IS NOT NULL");
+  const {results} = await query.all();
+  if (id && !results.length) return new Response('Resep belum tersedia.', {status:404});
+  const recipes = results.map(row => {
+    const {content,title} = JSON.parse(row.published);
+    return {...JSON.parse(content),title};
+  });
+  const shell = await env.ASSETS.fetch(new Request(new URL(previewRecipePath,url)));
+  if (!shell.ok) return shell;
+  const rewriter = new HTMLRewriter()
+    .on('.resep-chips', {element: el => el.remove()})
+    .on('.study-resep section[id^="resep-"]', {element: el => el.remove()});
+  if (id) {
+    const recipe = recipes[0];
+    rewriter
+      .on('title', {element: el => el.setInnerContent('Resep ' + recipe.title + ' — abanggfaisal.')})
+      .on('link[rel="canonical"]', {element: el => el.setAttribute('href',url.origin + previewRecipePath + id + '/')})
+      .on('.study-resep .link-action', {element: el => {
+        el.setAttribute('href',previewRecipePath);
+        el.setInnerContent('← Resep Penyakit');
+      }})
+      .on('.study-resep h1', {element: el => {
+        el.before('<p class="osce-material-block">' + previewEscape(previewRecipeSystems[recipe.system]) +
+          ' · ' + previewEscape(previewRecipeBlocks[recipe.block ?? 'ksi']) + '</p>', {html:true});
+        el.setInnerContent(recipe.title);
+      }})
+      .on('.study-resep .editorial-inner > p', {element: el => {
+        if (!el.hasAttribute('class')) el.setInnerContent(recipe.summary);
+      }})
+      .on('.resep-disclaimer', {element: el => el.after(previewRenderRecipe(recipe), {html:true})});
+  } else {
+    rewriter.on('.resep-disclaimer', {element: el => el.after(previewRenderRecipeIndex(recipes), {html:true})});
+  }
+  const headers = new Headers(shell.headers);
+  for (const name of ['ETag','Last-Modified','Content-Length','Content-Encoding']) headers.delete(name);
+  headers.set('Cache-Control','no-store');
+  if (!env.adminLive) headers.set('X-Robots-Tag','noindex, nofollow');
+  return rewriter.transform(new Response(shell.body,{headers}));
+}
+
+async function servePreviewBank(request, env, url) {
+  const bank = quizBankName(url.pathname);
+  const assets = await env.ASSETS.fetch(new Request(new URL(url.pathname,url)));
+  if (!assets.ok) return assets;
+  const payload = await assets.json();
+  const {results} = await env.ADMIN_PREVIEW_DB.prepare(`SELECT published FROM study_admin_items
+    WHERE feature='cbt' AND published IS NOT NULL
+      AND json_extract(json_extract(published,'$.content'),'$.bank')=? ORDER BY rowid`).bind(bank).all();
+  for (const section of ['questions','recall']) if (Array.isArray(payload[section])) payload[section] = [];
+  for (const row of results) {
+    const {title,content} = JSON.parse(row.published);
+    const {bank,section,...question} = JSON.parse(content);
+    if (question.image?.startsWith(adminImagePath)) question.image = previewImagePath + question.image.slice(adminImagePath.length);
+    payload[section].push({...question,question:title});
+  }
+  return Response.json(payload,{headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});
+}
+
+function quizBankName(path) {
+  return /^\/([a-z0-9-]+)-questions(?:\.[a-f0-9]+)?\.json$/.exec(path)?.[1];
+}
+
+async function publishedPreviewImage(env, key) {
+  if (!previewImageKey.test(key) || !env.ADMIN_PREVIEW_IMAGES) return new Response(null,{status:404});
+  const published = await env.ADMIN_PREVIEW_DB.prepare(`SELECT 1 FROM study_admin_items
+    WHERE feature='cbt' AND published IS NOT NULL
+      AND json_extract(json_extract(published,'$.content'),'$.image')=? LIMIT 1`).bind(adminImagePath + key).first();
+  if (!published) return new Response(null,{status:404});
+  const image = await env.ADMIN_PREVIEW_IMAGES.get(key);
+  if (!image) return new Response(null,{status:404});
+  return new Response(image.body,{headers:{
+    'Content-Type':image.httpMetadata.contentType,
+    'Cache-Control':'no-store',
+    'X-Content-Type-Options':'nosniff',
+  }});
+}

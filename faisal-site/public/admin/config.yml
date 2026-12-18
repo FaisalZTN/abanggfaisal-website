@@ -9,6 +9,147 @@ public_folder: /uploads
 site_url: https://abanggfaisal.my.id
 locale: id
 collections:
+  - name: study-quiz-banks
+    label: Bank Soal Latihan & CBT
+    format: json
+    delete: false
+    files:
+      - name: metpen
+        label: 'UAS Metodologi Penelitian II'
+        file: faisal-site/public/metpen-questions.json
+        fields:
+          - &quiz_questions
+            label: Soal pilihan ganda
+            name: questions
+            widget: list
+            collapsed: true
+            summary: '{{fields.id}} · {{fields.question}}'
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            fields:
+              - {label: ID soal, name: id, widget: hidden}
+              - {label: Topik, name: topic, widget: string}
+              - {label: Sumber, name: source, widget: string, required: false}
+              - {label: Pertanyaan, name: question, widget: text}
+              - label: Pilihan jawaban
+                name: options
+                widget: list
+                min: 2
+                max: 5
+                collapsed: false
+                field: {label: Pilihan, name: option, widget: text}
+              - label: Kunci jawaban
+                name: correct
+                widget: number
+                value_type: int
+                min: 0
+                max: 4
+                hint: 'A = 0, B = 1, C = 2, D = 3, E = 4. Pastikan angka menunjuk ke pilihan yang tersedia.'
+              - {label: Pembahasan, name: explanation, widget: text}
+              - {label: Aspek, name: aspect, widget: hidden, required: false}
+              - {label: Gambar, name: image, widget: hidden, required: false}
+              - {label: Keterangan gambar, name: imageCaption, widget: hidden, required: false}
+              - {label: Lebar gambar, name: imageWidth, widget: hidden, required: false}
+              - {label: Tinggi gambar, name: imageHeight, widget: hidden, required: false}
+              - {label: Penanda soal baru, name: isNew, widget: hidden, required: false}
+          - &quiz_quota {label: Kuota topik, name: quota, widget: hidden}
+      - name: ksi-farmakologi
+        label: 'KSI · Farmakologi'
+        file: faisal-site/public/ksi-farmakologi-questions.json
+        fields:
+          - *quiz_questions
+          - *quiz_quota
+      - name: ksi-mata
+        label: 'KSI · Ilmu Penyakit Mata'
+        file: faisal-site/public/ksi-mata-questions.json
+        fields:
+          - *quiz_questions
+          - *quiz_quota
+      - name: ksi-bedah
+        label: 'KSI · Ilmu Bedah'
+        file: faisal-site/public/ksi-bedah-questions.json
+        fields:
+          - *quiz_questions
+          - *quiz_quota
+      - name: ksi-kulit-kelamin
+        label: 'KSI · Ilmu Penyakit Kulit dan Kelamin'
+        file: faisal-site/public/ksi-kulit-kelamin-questions.json
+        fields:
+          - *quiz_questions
+          - *quiz_quota
+      - name: ksi-parasitologi
+        label: 'KSI · Praktikum Parasitologi'
+        file: faisal-site/public/ksi-parasitologi-questions.json
+        fields:
+          - *quiz_questions
+          - *quiz_quota
+      - name: ksi-parasitologi-teori
+        label: 'KSI · Parasitologi (Teori)'
+        file: faisal-site/public/ksi-parasitologi-teori-questions.json
+        fields:
+          - *quiz_questions
+          - *quiz_quota
+      - name: ksi-praktikum-pa
+        label: 'KSI · Ujian Praktikum Patologi Anatomi (Prediksi)'
+        file: faisal-site/public/ksi-praktikum-pa-questions.json
+        fields:
+          - *quiz_questions
+          - *quiz_quota
+      - name: ksi-pretest-pa
+        label: 'KSI · Pretest Praktikum Patologi Anatomi (Prediksi)'
+        file: faisal-site/public/ksi-pretest-pa-questions.json
+        fields:
+          - *quiz_questions
+          - *quiz_quota
+      - name: ksi-uprak-pa
+        label: 'KSI · Ujian Praktikum Patologi Anatomi (Mantap)'
+        file: faisal-site/public/ksi-uprak-pa-questions.json
+        fields:
+          - *quiz_questions
+          - *quiz_quota
+      - name: ksi-ub-2021
+        label: 'KSI · UB 2021'
+        file: faisal-site/public/ksi-ub-2021-questions.json
+        fields:
+          - *quiz_questions
+          - *quiz_quota
+          - &quiz_recall
+            label: Soal recall
+            name: recall
+            widget: list
+            collapsed: true
+            summary: '{{fields.id}} · {{fields.question}}'
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            fields:
+              - {label: ID soal, name: id, widget: hidden}
+              - {label: Topik, name: topic, widget: string}
+              - {label: Sumber, name: source, widget: string, required: false}
+              - {label: Pertanyaan, name: question, widget: text}
+              - {label: Jawaban, name: answer, widget: text}
+              - {label: Catatan, name: note, widget: text, required: false}
+      - name: ksi-ub-2022
+        label: 'KSI · UB 2022'
+        file: faisal-site/public/ksi-ub-2022-questions.json
+        fields:
+          - *quiz_questions
+          - *quiz_quota
+          - *quiz_recall
+      - name: ksi-ub-2023
+        label: 'KSI · UB 2023'
+        file: faisal-site/public/ksi-ub-2023-questions.json
+        fields:
+          - *quiz_questions
+          - *quiz_quota
+          - *quiz_recall
+      - name: knp-pretest-skill
+        label: 'KNP · Pretest Skill Lab'
+        file: faisal-site/public/knp-pretest-skill-questions.json
+        fields:
+          - *quiz_questions
+          - *quiz_quota
   - name: study-osce-materials
     label: Materi OSCE
     folder: faisal-site/content/study-osce-materials
