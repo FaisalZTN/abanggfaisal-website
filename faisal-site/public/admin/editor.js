@@ -19,7 +19,7 @@ if (!window.CMS) {
       app: {...lang.app, header: {...lang.app.header, content: 'Konten', media: 'Media', quickAdd: 'Tambah konten'}},
       editor: {...lang.editor, editorToolbar: {
         ...lang.editor.editorToolbar,
-        publish: 'Simpan', publishNow: 'Simpan sekarang', published: 'Tersimpan',
+        publish: 'Simpan draf', publishNow: 'Simpan sekarang', published: 'Simpan draf', viewLive:'Lihat situs ↗', writingIn:'Mengedit %{collectionLabel}',
         publishing: 'Menyimpan…', changesSaved: 'Tersimpan', unsavedChanges: 'Belum disimpan',
         publishAndCreateNew: 'Simpan dan buat baru', publishAndDuplicate: 'Simpan dan salin'
       }}
@@ -168,7 +168,7 @@ if (!window.CMS) {
             h('li', { key: i, className: i === key ? 'correct' : '' }, option))),
           h('strong', null, this.state.section === 'recall' ? 'Jawaban' : options[key] ? 'Kunci ' + String.fromCharCode(65 + key) : 'Periksa kunci jawaban'),
           h('p', null, q.explanation ?? q.answer),
-          q.source && h('small', null, q.source)
+          q.source && h('small', {style:{background:'#eff4fc',borderRadius:12,padding:'4px 9px',color:'#40567d'}}, q.source)
         );
       })
     );

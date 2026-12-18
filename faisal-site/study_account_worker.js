@@ -271,7 +271,10 @@ async function adminAccess(request, env, url) {
       await collectionRows(db);
       const events=await db.prepare('SELECT * FROM admin_events WHERE time>=? AND feature IN (SELECT value FROM json_each(?)) ORDER BY time DESC LIMIT 100')
         .bind(since,JSON.stringify(permissions?Object.keys(permissions):Object.keys(collectionPaths))).all();
-      return quizResponse(entries.results.concat(events.results).sort((a,b)=>b.time.localeCompare(a.time)).slice(0,100));
+      const changes=await db.prepare('SELECT * FROM admin_changes WHERE time>=? AND feature IN (SELECT value FROM json_each(?)) ORDER BY seq DESC LIMIT 100')
+        .bind(since,JSON.stringify(permissions?Object.keys(permissions):['cbt','recipes',...Object.keys(collectionPaths)])).all();
+      const legacy=entries.results.concat(events.results).filter(r=>!changes.results.some(c=>c.actor===r.actor && c.feature===r.feature && c.action===r.action && c.title===r.title && Math.abs(Date.parse(c.time)-Date.parse(r.time))<2000));
+      return quizResponse(changes.results.concat(legacy).sort((a,b)=>b.time.localeCompare(a.time)).slice(0,100));
     }
     let actor;
     if (env.adminLoginPath) {
@@ -339,6 +342,7 @@ async function adminItems(request, url, db, permissions, identity, actor) {
         (feature === 'recipes' ? !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(data.id ?? '') :
           typeof data.bank !== 'string' || !['questions','recall'].includes(data.section) ||
           !Number.isSafeInteger(data.id) || data.id < 1)) return quizResponse({error:'invalid'},400);
+    if(feature==='cbt' && data.removed!==undefined)return quizResponse({},403);
     if (action === 'edit') {
       const old = await db.prepare('SELECT content FROM study_admin_items WHERE id=? AND feature=?')
         .bind(id,feature).first();
@@ -350,18 +354,24 @@ async function adminItems(request, url, db, permissions, identity, actor) {
   // Check the current grant in the same statement that changes the record.
   const guard = permissions ? 'EXISTS (SELECT 1 FROM study_admin_access WHERE email_hash=? AND permissions=?)' : '1';
   const args = permissions ? [identity, JSON.stringify(permissions)] : [];
-  async function save(statement, label) {
+  async function save(statement, label, key=id) {
     if (!actor) return statement.run();
     const activity = db.prepare(
       'INSERT INTO study_admin_activity(time,actor,feature,action,title) SELECT ?,?,?,?,? WHERE changes()>0'
     ).bind(new Date().toISOString(),actor,feature,action,label);
-    const [result] = await db.batch([statement,activity]);
+    const log=[statement,activity];
+    if (feature==='recipes' && ['add','edit'].includes(action)) {
+      const prior=action==='edit'?await db.prepare('SELECT content,title FROM study_admin_items WHERE id=?').bind(id).first():null;
+      log.push(auditChange(db,{owner:!permissions,actor},key,feature,action,label,
+        prior?{...JSON.parse(prior.content),title:prior.title}:null,{...JSON.parse(content),title:label}));
+    }
+    const [result] = await db.batch(log);
     return result;
   }
   if (action === 'add') {
     const key = crypto.randomUUID();
     const result = await save(db.prepare('INSERT INTO study_admin_items(id,feature,title,content) SELECT ?,?,?,? WHERE '+guard)
-      .bind(key,feature,title.trim(),content,...args), title.trim());
+      .bind(key,feature,title.trim(),content,...args), title.trim(),key);
     return result.meta.changes ? quizResponse({id:key}) : quizResponse({error:'forbidden'},403);
   }
   if (typeof id !== 'string' || !Number.isSafeInteger(revision)) return quizResponse({error:'invalid'},400);
@@ -427,6 +437,41 @@ async function handleAdminPreviewAccount(request, env, url, path) {
   if (!env) return quizResponse({error:'admin_unavailable'},404);
   const settings = adminOAuthSettings(env, url, path);
   const operation = url.pathname.slice(path.length);
+  if (['/package','/bank','/discard','/catalog','/pending','/decap','/config.yml','/release','/activity','/links'].includes(operation)) {
+    const user=await collectionUser(request,settings,url,path);
+    if (user instanceof Response) return user;
+    const db=env.ADMIN_PREVIEW_DB;
+    await changeStore(db);
+    if(operation==='/catalog' && request.method==='GET') {
+      const blocks=liveBlocks();
+      const pending=await collectionRows(db);
+      for (const b of blocks) {
+        const edit=pending.find(r=>r.path===contentRoot+'study-blocks/'+b.id+'.json' && r.revision!==appliedVersions[r.path]);
+        if(edit) {
+          const value=JSON.parse(edit.draft);
+          b.draft=true;
+          if(value) b.title=value.title;
+          else b.removed=true;
+        }
+      }
+      for(const r of pending.filter(r=>r.feature==='study_blocks' && appliedVersions[r.path]!==r.revision)) {
+        const b=JSON.parse(r.draft);
+        if(b && !blocks.some(v=>v.id===b.id))blocks.push({id:b.id,title:b.title,code:blockCode(b.id),draft:true,newBlock:true});
+      }
+      const recipes=user.allowed('recipes')?(await db.prepare(`SELECT title,json_extract(content,'$.id') id,json_extract(content,'$.system') system,
+        published IS NULL OR content<>json_extract(published,'$.content') OR title<>json_extract(published,'$.title') AS draft FROM study_admin_items WHERE feature='recipes'`).bind().all()).results:[];
+      return quizResponse({blocks,recipes,banks:user.allowed('cbt')?await bankIndex(env,url):[]});
+    }
+    if(operation==='/links' && user.allowed('study_blocks','delete')) return quizResponse(await blockLinks(env,url,url.searchParams.get('id')));
+    if (['/bank','/discard'].includes(operation) || (operation==='/release' && request.method==='POST')) {
+      if(request.method!=='POST'||request.headers.get('Origin')!==url.origin) return quizResponse({},403);
+      const body=await request.clone().json().catch(()=>null);
+      if(typeof body?.id==='string' && body.id.startsWith('bank:')) return changeBank(env,url,user,{...body,
+        action:operation==='/bank'?(body.remove?'delete':'edit'):operation==='/discard'?'discard':'publish'});
+      if(operation==='/discard' && typeof body?.id==='string') return discardChange(db,user,body);
+      if(operation==='/bank'||operation==='/discard') return failChange('Pilih draf.');
+    }
+  }
   if (operation==='/profile' || operation==='/package') {
     if (request.method!=='POST' || request.headers.get('Origin')!==url.origin) return quizResponse({},403);
     const user=await collectionUser(request,settings,url,path);
@@ -462,6 +507,11 @@ async function handleAdminPreviewAccount(request, env, url, path) {
       if (request.headers.get('Origin')!==url.origin) return quizResponse({error:'origin'},403);
       const user=await collectionUser(request,settings,url,path);
       if (user instanceof Response) return user;
+      if(collectionFor(input.id)==='study_blocks') {
+        const row=(await collectionRows(env.ADMIN_PREVIEW_DB)).find(r=>r.path===input.id);
+        if(row?.draft==='null' && (await blockLinks(env,url,input.id.split('/').pop().slice(0,-5))).blocked)
+          return failChange('Blok masih terhubung dengan paket, materi, atau resep.');
+      }
       return queueCollection(env,user,user.allowed,input.id,input.revision);
     }
   }
@@ -481,10 +531,16 @@ async function handleAdminPreviewAccount(request, env, url, path) {
     if (!profile.ok) return profile;
     const input = await request.clone().json().catch(() => null);
     // Publication requires validation and a release record.
+    if(input?.feature==='cbt') {
+      let data;
+      try {data=JSON.parse(input.content);} catch {return quizResponse({},400);}
+      if(data?.removed!==undefined)return quizResponse({},403);
+    }
     if (input?.action === 'publish' || input?.action === 'delete') {
       return quizResponse({error:'preview_release_required'},409);
     }
   }
+  if (operation==='/items') await changeStore(env.ADMIN_PREVIEW_DB);
   if (operation === '' || operation === '/items' || operation === '/activity') return adminAccess(request, settings, url);
   if (operation === '/session' && request.method === 'GET') {
     const profile = await adminAccess(new Request(url,{headers:request.headers}),settings,url);
@@ -503,20 +559,26 @@ async function handleAdminPreviewAccount(request, env, url, path) {
       return row && (owner || permissions[row.feature]) ? quizResponse({state:row.state}) : quizResponse({error:'not_found'},404);
     }
     const allowed = collectionPermission(owner,permissions);
+    const history=await env.ADMIN_PREVIEW_DB.prepare('SELECT item,actor,time FROM admin_changes WHERE seq IN (SELECT max(seq) FROM admin_changes GROUP BY item)').bind().all();
+    const edits=new Map(history.results.map(row=>[row.item,row]));
+    const pendingResponse=rows=>quizResponse(rows.map(row=>({...row,...edits.get(row.id),canDiscard:!row.queued && allowed(row.feature,'delete')})));
     const other = pendingCollectionRows(await collectionRows(env.ADMIN_PREVIEW_DB),allowed);
     const visible=['recipes','cbt'].filter(name=>allowed(name));
     if (allowed('cbt')) {
       const db=await packageStore(env.ADMIN_PREVIEW_DB);
+      const names=await db.prepare('SELECT * FROM admin_bank_names WHERE revision<>released').bind().all();
+      for(const r of names.results) other.push({id:'bank:'+r.id,feature:'cbt',revision:r.revision,title:r.title,previous:{title:r.live},
+        data:{bank:r.id,title:r.title,removed:!!r.removed},canPublish:allowed('cbt','publish')});
       const pending=await db.prepare('SELECT * FROM admin_packages WHERE revision<>released').bind().all();
       for (const row of pending.results) other.push({id:row.id,feature:'cbt',revision:row.revision,title:row.title,
         previous:row.published?{questions:JSON.parse(row.published)}:null,data:{bank:row.id,questions:JSON.parse(row.draft)},canPublish:allowed('cbt','publish')});
     }
-    if (!visible.length) return quizResponse(other);
+    if (!visible.length) return pendingResponse(other);
     const rows=await env.ADMIN_PREVIEW_DB.prepare(`SELECT i.id,i.feature,i.title,i.content,i.published,i.revision,r.state,r.id job
       FROM study_admin_items i LEFT JOIN study_admin_preview_release r ON r.item_id=i.id AND r.revision=i.revision
       WHERE i.feature IN (?,?) AND (i.published IS NULL OR json_extract(i.published,'$.content')<>i.content
         OR json_extract(i.published,'$.title')<>i.title) ORDER BY i.title`).bind(visible[0]??null,visible[1]??null).all();
-    return quizResponse(other.concat(rows.results.map(({content,published,...row})=>({...row,previous:published?{...JSON.parse(JSON.parse(published).content),title:JSON.parse(published).title}:null,data:{...JSON.parse(content),title:row.title},
+    return pendingResponse(other.concat(rows.results.map(({content,published,...row})=>({...row,previous:published?{...JSON.parse(JSON.parse(published).content),title:JSON.parse(published).title}:null,data:{...JSON.parse(content),title:row.title},
       canPublish:owner||permissions[row.feature].includes('publish')}))));
   }
   if (operation === '/release') {
@@ -640,6 +702,7 @@ async function handleAdminPreviewDecap(request, settings, env, url, apiPath) {
   const packageIndex=sectionsForUser.findIndex(section=>section.startsWith('study-quiz-banks\n'));
   if (packageIndex>=0) {
     const db=await packageStore(env.ADMIN_PREVIEW_DB);
+
     const packages=await db.prepare('SELECT id,title,block FROM admin_packages ORDER BY title').bind().all();
     for (const pkg of packages.results) {
       const label=JSON.stringify(pkg.block.toUpperCase()+' · '+pkg.title);
@@ -656,6 +719,12 @@ async function handleAdminPreviewDecap(request, settings, env, url, apiPath) {
 `;
     }
   }
+  if(packageIndex>=0) {
+    const rows=await env.ADMIN_PREVIEW_DB.prepare('SELECT id,title FROM admin_bank_names').bind().all();
+    const names=new Map(rows.results.map(r=>[r.id,r.title]));
+    sectionsForUser[packageIndex]=sectionsForUser[packageIndex].replace(/(      - name: ([\w-]+)\n        label: ).+/g,
+      (line,start,id)=>names.has(id)?start+JSON.stringify(names.get(id)):line);
+  }
   if (url.pathname.endsWith('/config.yml') && request.method === 'GET') {
     const cleaned = header.replace(/^locale: .+$/m,'locale: admin-local').replace(/^backend:\n(?:[ \t]+[^\n]*\n)+/m,
       'backend:\n  name: proxy\n  proxy_url: '+url.origin+apiPath+'/decap\n')
@@ -671,10 +740,12 @@ async function handleAdminPreviewDecap(request, settings, env, url, apiPath) {
               .map(([,item])=>({label:item.title,value:item.id}));
             return 'widget: select\n        options: '+JSON.stringify(options);
           });
-        return '  - name: '+configured.replace(/^    delete: (?:false|true)\n/m,'').replace('create: true','create: '+allowed(name,'add')+'\n    delete: '+allowed(name,'delete'));
+        return '  - name: '+configured.replace(/^    delete: (?:false|true)\n/m,'').replace('create: true','create: '+allowed(name,'add')+'\n    delete: '+(name!=='study_blocks'&&allowed(name,'delete')));
       }
       return '  - name: '+section
       .replace(/(name: (?:questions|recall)\n)( +)widget: list/g,(_,name,indent)=>name+indent+'widget: quiz-questions\n'+indent+'allow_edit: '+(owner||permissions.cbt?.includes('edit')||false))
+      .replaceAll('allow_add: false','allow_add: '+allowed('cbt','add'))
+      .replaceAll('allow_remove: false','allow_remove: '+allowed('cbt','delete'))
       .replace('create: true','create: '+allowed('recipes','add')+'\n    delete: false')
       .replace(/      - \{label: Status, name: status,.+/, '      - {name: status, widget: hidden, default: draft}'); }).join(''),{
       headers:{'Content-Type':'text/yaml; charset=utf-8','Cache-Control':'private, no-store'}
@@ -700,6 +771,10 @@ async function handleAdminPreviewDecap(request, settings, env, url, apiPath) {
   if (collectionFor(file) || (params.folder && params.folder!==contentRoot+'study-prescriptions')) {
     const user=await collectionUser(request,settings,url,apiPath);
     if (user instanceof Response) return user;
+    if (collectionFor(file)==='study_blocks' && ['deleteFile','deleteFiles'].includes(action)) {
+      const links=await blockLinks(env,url,file.split('/').pop().slice(0,-5));
+      if(links.blocked) return failChange('Blok masih terhubung dengan paket, materi, atau resep.');
+    }
     return collectionDecap(env,user,user.allowed,action,params);
   }
   const target = new URL(apiPath+'/items',url);
@@ -714,16 +789,19 @@ async function handleAdminPreviewDecap(request, settings, env, url, apiPath) {
     let value;
     if (bankFiles.has(file)) {
       const bank = bankFiles.get(file);
+      if(await env.ADMIN_PREVIEW_DB.prepare('SELECT 1 FROM admin_bank_names WHERE id=? AND removed=1').bind(bank).first()) return null;
       if (packagePattern.test(bank)) return packageEntry(env.ADMIN_PREVIEW_DB,bank,label);
       const prefix = '/'+bank+'-questions';
       const bankAsset = [...quizBankPaths].find(assetPath => assetPath.startsWith(prefix+'.')) ?? prefix+'.json';
       const baseline = await assets.fetch(new Request(new URL(bankAsset,url)));
       if (!baseline.ok) return null;
       value = await baseline.json();
+      value._nextIds={};
       for (const section of ['questions','recall']) {
         if (!Object.hasOwn(value,section)) continue;
+        value._nextIds[section]=1+Math.max(0,...items.filter(r=>r.id.startsWith(bank+':'+section+':')).map(r=>Number(r.id.split(':').pop())));
         value[section] = items.filter(row=>row.feature==='cbt').map(row=>({...row,data:JSON.parse(row.content)}))
-          .filter(row=>row.data.bank===bank && row.data.section===section)
+          .filter(row=>row.data.bank===bank && row.data.section===section && !row.data.removed)
           .sort((a,b)=>a.data.id-b.data.id)
           .map(({data:{bank,section,...data},title})=>({...data,question:title}));
       }
@@ -739,7 +817,7 @@ async function handleAdminPreviewDecap(request, settings, env, url, apiPath) {
   if (action === 'entriesByFolder' && allowed('recipes') && params.folder === folder) {
     return quizResponse(await Promise.all(items.filter(row=>row.feature==='recipes').map(row=>entry(recipePath(row)))));
   }
-  if (action === 'entriesByFiles' && Array.isArray(params.files) && params.files.length<=50 &&
+  if (action === 'entriesByFiles' && Array.isArray(params.files) && params.files.length<=500 &&
       params.files.every(file=>bankFiles.has(file?.path))) {
     return quizResponse((await Promise.all(params.files.map(file=>entry(file.path,file.label)))).filter(Boolean));
   }
@@ -779,24 +857,8 @@ async function handleAdminPreviewDecap(request, settings, env, url, apiPath) {
         const user=await collectionUser(request,settings,url,apiPath);
         return user instanceof Response ? user : savePackage(env.ADMIN_PREVIEW_DB,user,bank,value,saved.file.id);
       }
-      const edits = [];
-      for (const section of ['questions','recall']) {
-        if (!previous[section] && !value[section]) continue;
-        if (!Array.isArray(previous[section]) || !Array.isArray(value[section]) ||
-            previous[section].length !== value[section].length) return quizResponse({error:'preview_requires_one_edit'},422);
-        for (const [index, next] of value[section].entries()) {
-          const before = previous[section][index];
-          if (JSON.stringify(before,sorted) === JSON.stringify(next,sorted)) continue;
-          if (!next || next.id !== before.id) return quizResponse({error:'invalid_question_id'},422);
-          const row = items.find(item=>item.feature==='cbt' && item.id===bank+':'+section+':'+next.id);
-          if (!row) return quizResponse({error:'entry_not_found'},404);
-          const {question,...fields} = next;
-          edits.push({feature:'cbt',id:row.id,revision:row.revision,title:question,
-            content:JSON.stringify({...fields,bank,section})});
-        }
-      }
-      if (edits.length!==1) return quizResponse({error:'preview_requires_one_edit'},422);
-      change = edits[0];
+      const user=await collectionUser(request,settings,url,apiPath);
+      return user instanceof Response ? user : saveLegacyBank(env.ADMIN_PREVIEW_DB,user,bank,items,previous,value,sorted);
     } else {
       const row = items.find(item=>item.feature==='recipes' && recipePath(item)===file);
       if (!row || value.id!==previous.id) return quizResponse({error:'invalid_recipe_id'},422);
@@ -832,7 +894,7 @@ async function publishAdminPreview(request, settings, env, url, path) {
   const authorized = owner ? ['recipes','cbt'] : ['recipes','cbt'].filter(feature=>permissions[feature]?.includes('publish'));
   if (!authorized.length) return quizResponse({error:'forbidden'},403);
 
-  const draft = await db.prepare('SELECT feature,content,published,revision FROM study_admin_items WHERE id=?')
+  const draft = await db.prepare('SELECT feature,title,content,published,revision FROM study_admin_items WHERE id=?')
     .bind(input.id).first();
   if (!draft || !authorized.includes(draft.feature)) return quizResponse({error:'forbidden'},403);
   if (draft.revision !== input.revision) return quizResponse({error:'release_conflict'},409);
@@ -853,6 +915,10 @@ async function publishAdminPreview(request, settings, env, url, path) {
     const file = await env.ASSETS.fetch(new Request(new URL(bankAsset ?? ('/'+data.bank+'-questions.json'),url)));
     if (!file.ok) return contentError('Paket soal tidak ditemukan.');
     const bank = await file.json();
+    if (data.removed===true) {
+      const user=await collectionUser(request,settings,url,path);
+      return user instanceof Response?user:publishRemoval(db,user,input,draft,data,bank);
+    }
     if (!Number.isSafeInteger(data.id) || !['questions','recall'].includes(data.section) ||
         !Array.isArray(bank[data.section]) || !previewText(data.topic)) {
       return contentError('Periksa paket, jenis soal, dan topik.');
@@ -910,7 +976,8 @@ async function publishAdminPreview(request, settings, env, url, path) {
       WHERE study_admin_preview_release.state IN ('queued','failed')`).bind(...params, await quizHash(token), Date.now(), ...uniqueParams, ...quotaParams);
   // The database trigger saves the exact revision and records the publication in the same transaction.
   const finish = db.prepare("UPDATE study_admin_preview_release SET state='deployed' WHERE id=? AND state='building'").bind(id);
-  const [, result] = await db.batch([prepare,finish]);
+  const [, result] = await db.batch([prepare,finish,auditChange(db,{owner,actor:params[1]},input.id,draft.feature,'publish',draft.title,
+    draft.published?JSON.parse(JSON.parse(draft.published).content):null,data)]);
   return result.meta.changes ? quizResponse({id,state:'deployed'}) :
     quota ? contentError('Kuota soal untuk topik sebelumnya belum terpenuhi, atau draf sudah berubah.') :
     quizResponse({error:'release_conflict'},409);

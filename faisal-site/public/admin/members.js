@@ -1,3 +1,4 @@
+import {dashboard,el,button,select,differences,confirmAction} from './dashboard.js';
 import { memberForm, features } from './access/permissions.js';
 
 const open = document.getElementById('members-open');
@@ -53,7 +54,7 @@ if (online || ['127.0.0.1','localhost'].includes(location.hostname)) {
   const preview = await fetch(online ? endpoint+'/session' : '/api/study-account').then(r => r.json()).catch(() => null);
   if (preview?.mode === 'local' && preview.memberStorage) {
     const profile=await fetch(endpoint).then(r=>r.json());
-    const canAdd = feature => online && (profile.owner || profile.permissions?.[feature]?.includes('add'));
+
     const modal=document.getElementById('admin-form');
     const form=modal.querySelector('form');
     const nameField=form.elements.namedItem('name');
@@ -101,7 +102,7 @@ if (online || ['127.0.0.1','localhost'].includes(location.hostname)) {
     const profileLink=document.createElement('button');
     profileLink.textContent='Profil saya';
     profileLink.onclick=()=>{profileLink.parentElement.hidePopover();entryForm(false);};
-    if (online) document.getElementById('workspace-menu').prepend(profileLink);
+
     const create=document.createElement('button');
     create.className='admin-create';
     const draftsLink = document.createElement('button');
@@ -134,10 +135,11 @@ if (online || ['127.0.0.1','localhost'].includes(location.hostname)) {
     let savedCollection, openAfterSave = false;
     const editorSaved = () => !!document.querySelector('[class*="-BackStatusUnchanged"]');
     function syncSavedAction() {
-      if (!saved.hidden) reviewSaved.disabled = !editorSaved();
+      if (!saved.hidden) reviewSaved.disabled = (location.hash.includes('/entries/') || location.hash.endsWith('/new')) && !editorSaved();
     }
     window.addEventListener('local-draft-saved', event => {
       savedCollection = event.detail;
+      window.dispatchEvent(new Event('admin-refresh'));
       refreshCount();
       review.dataset.saved=decodeURIComponent(location.hash.split("/").pop());
       saved.hidden = false;
@@ -145,7 +147,12 @@ if (online || ['127.0.0.1','localhost'].includes(location.hostname)) {
     });
     document.getElementById('dismiss-draft-saved').onclick = () => { saved.hidden = true; };
     reviewSaved.onclick = () => {
+      if (!location.hash.includes('/entries/') && !location.hash.endsWith('/new')) {
+        saved.hidden=true;
+        return draftsLink.click();
+      }
       if (!editorSaved()) return;
+      savedCollection=location.hash.split('/')[2];
       saved.hidden = true;
       openAfterSave = true;
       location.hash = '/collections/' + savedCollection;
@@ -165,6 +172,7 @@ if (online || ['127.0.0.1','localhost'].includes(location.hostname)) {
       document.getElementById('collections-toggle').setAttribute('aria-expanded','false');
       panel.querySelector('h2').tabIndex = -1;
       panel.querySelector('h2').focus();
+      document.getElementById('drafts-description').hidden=true;
       if (isActivity) showActivity();
       else showDrafts();
     }
@@ -174,20 +182,12 @@ if (online || ['127.0.0.1','localhost'].includes(location.hostname)) {
       if (event.target.closest('aside [class*="-SidebarNavLink"], [class*="-AppHeaderNavList"] a')) closeDrafts();
     }, true);
     window.addEventListener('hashchange', closeDrafts);
-    const filter = document.createElement('label');
-    filter.className = 'quiz-bank-filter';
-    const find=document.createElement('input');
-    find.type='search';
-    find.placeholder='Cari nama paket';
-    find.setAttribute('aria-label',find.placeholder);
-    find.oninput=updateHint;
-    filter.append(find,'Blok');
-    const category = document.createElement('select');
-    for (const [value, label] of [
-      ['', 'Semua paket'], ['ksi', 'Blok KSI'], ['knp', 'Blok KNP'], ['metpen', 'Metodologi Penelitian II'],
-    ]) category.add(new Option(label, value));
-    category.setAttribute('aria-label','Blok');
-    filter.append(category);
+    const category = select('Blok',[['','Semua blok']],null);
+    const logout = document.getElementById('admin-logout');
+    if (online) logout.action = endpoint+'/logout';
+    logout.hidden=false;
+    document.getElementById('cbt-import').hidden=!profile.owner;
+    const sync=online?dashboard(profile,preview,profileLink,create,category,refreshCount):()=>{};
     function updateHint() {
       const note = document.getElementById('local-draft-note');
       const sidebar = document.querySelector('aside[class*="-SidebarContainer"]');
@@ -211,26 +211,10 @@ if (online || ['127.0.0.1','localhost'].includes(location.hostname)) {
       note.hidden = !heading || !/^#\/collections\/study-(quiz-banks|prescriptions)\/?$/.test(location.hash);
       document.body.toggleAttribute('data-bank-list',bankList);
       const feature=bankList?'cbt':'recipes';
-      if (!note.hidden && canAdd(feature)) {
-        const text=bankList?'+ Tambah paket soal':'+ Tambah resep penyakit';
-        if (create.textContent!==text) create.textContent=text;
-        create.onclick=bankList?()=>entryForm(true):()=>{location.hash='/collections/study-prescriptions/new';};
-        if (create.parentElement!==heading) heading.append(create);
-      } else if (create.isConnected) create.remove();
-      if (bankList) for (const link of main?.querySelectorAll('a[href*="/study-quiz-banks/entries/"]') || []) {
-        const walker=document.createTreeWalker(link,NodeFilter.SHOW_TEXT);
-        let node;
-        while ((node=walker.nextNode())) {
-          if (!node.nodeValue.trim()) continue;
-          node.fullTitle ??= node.nodeValue;
-          node.nodeValue=category.value?node.fullTitle.replace(/^(KSI|KNP|METPEN)\s*·\s*/i,''):node.fullTitle;
-          link.closest('li')?.toggleAttribute('data-filtered',!node.fullTitle.toLowerCase().includes(find.value.trim().toLowerCase()));
-          break;
-        }
-      }
-      document.body.dataset.bankCategory = bankList ? category.value : '';
-      if (bankList && heading && filter.parentElement !== heading) heading.append(filter);
-      else if (!bankList && filter.isConnected) filter.remove();
+      const text=bankList?'+ Tambah paket soal':'+ Tambah resep penyakit';
+      if (create.textContent!==text) create.textContent=text;
+      create.onclick=bankList?()=>entryForm(true):()=>{location.hash='/collections/study-prescriptions/new';};
+      sync();
       if (!note.hidden && note.parentElement !== heading) heading.append(note);
       else if (note.hidden && note.parentElement !== document.body) document.body.append(note);
     }
@@ -242,14 +226,9 @@ if (online || ['127.0.0.1','localhost'].includes(location.hostname)) {
       syncSavedAction();
     });
     observer.observe(document.body, {childList:true,subtree:true,attributes:true,attributeFilter:['class']});
-    category.addEventListener('change', updateHint);
+
     window.addEventListener('hashchange',updateHint);
     updateHint();
-    const logout = document.getElementById('admin-logout');
-    if (online) logout.action = endpoint+'/logout';
-    logout.hidden=false;
-
-    document.getElementById('cbt-import').hidden=!profile.owner;
     if (profile.owner) open.hidden = false;
   }
 }
@@ -276,17 +255,30 @@ async function showActivity() {
     const actions = {queued:'Mengirim ke Cloudflare',add:'Membuat draf',edit:'Menyimpan perubahan',publish:online?`Menerbitkan ke ${siteLabel}`:'Menerbitkan lokal',discard:'Membuang draf',delete:'Menghapus entri'};
     const timeline = document.createElement('div');
     timeline.className = 'activity-timeline';
-    for (const {actor,time,feature,action,title} of records) {
-      const row = document.createElement('article');
+    const filters=el('div',null,'admin-toolbar');
+    const field=(key,name,names={})=>select(name,[['',name],...[...new Set(records.map(r=>r[key]))].map(v=>[v,names[v]||v])],draw);
+    const actorFilter=field('actor','Semua aktor'),actionFilter=field('action','Semua aksi',actions),collectionFilter=field('feature','Semua koleksi',features);
+    filters.append(actorFilter,actionFilter,collectionFilter);
+    list.append(filters);
+    function draw() {
+    timeline.replaceChildren();
+    for (const {actor,time,feature,action,title,role,item,before,after} of records) {
+      if(actorFilter.value && actor!==actorFilter.value || actionFilter.value && action!==actionFilter.value || collectionFilter.value && feature!==collectionFilter.value)continue;
+      const detail=el('details');
+      const row=el('summary');
+      row.dataset.action=action;
       const description = document.createElement('div');
       const heading = document.createElement('strong');
-      heading.textContent = title;
+      const [id,,number]=(item||'').replace(/^bank:/,'').split(':');
+      const pkg=feature==='cbt'&&window.adminCatalog?.banks.find(b=>b.id===id);
+      const block=feature==='study_blocks'&&window.adminCatalog?.blocks.find(b=>item?.endsWith('/'+b.id+'.json'));
+      heading.textContent=block?.title || (pkg && number?pkg.title+' · Soal #'+number+' — '+title:pkg?.title||title);
       const meta = document.createElement('small');
       meta.textContent = features[feature];
       description.append(heading,meta);
       const who = document.createElement('div');
       const person = document.createElement('strong');
-      person.textContent = actor;
+      person.textContent = actor+' · '+(role|| (actor==='Pemilik'?'Pemilik':'Peran belum tercatat'));
       const verb = document.createElement('small');
       verb.textContent = actions[action] ?? 'Memperbarui entri';
       who.append(person,verb);
@@ -298,8 +290,12 @@ async function showActivity() {
       clock.textContent = date.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',timeZoneName:'short'});
       timestamp.append(clock);
       row.append(who,description,timestamp);
-      timeline.append(row);
+      detail.append(row,differences(before?JSON.parse(before):null,after?JSON.parse(after):null));
+      timeline.append(detail);
     }
+    if(!timeline.children.length)timeline.append(el('p','Tidak ada aktivitas yang cocok.'));
+    }
+    draw();
     list.append(timeline);
   } catch (error) {
     if (current === viewRequest) notice.textContent = error.message;
@@ -350,36 +346,61 @@ async function showDrafts(change, selectedDraft, action = 'publish') {
       link.rel='noopener';
       notice.append(' ',link);
     }
+    if(change)window.dispatchEvent(new Event('admin-refresh'));
+    const selection=new Map();
+    const bulk=button('Terbitkan pilihan',async()=>{
+      if(!selection.size)return;
+      const selected=[...selection.values()];
+      if(!await confirmAction('Terbitkan '+selected.length+' perubahan?', 'Hanya draf yang dicentang akan diterbitkan ke '+siteLabel+'.','Terbitkan'))return;
+      list.inert=true;
+      review.dataset.publishing='true';
+      let done=0,queued=0;
+      try {
+        for(const draft of selected) {
+          notice.textContent='Menerbitkan '+(done+1)+' dari '+selected.length+'…';
+          const result=await fetch(endpoint+(online?'/release':'/publish'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(draft)});
+          const data=await result.json().catch(()=>({}));
+          if(!result.ok)throw Error(result.status===403?'Izin terbit telah berubah.':data.error||'Periksa draf yang tersisa.');
+          if(data.state==='queued')queued++;
+          done++;
+        }
+        await showDrafts();
+        notice.textContent=(done-queued)+' berhasil terbit.'+(queued?' '+queued+' sedang diproses Cloudflare.':'');
+      } catch(e) {
+        await showDrafts();
+        notice.textContent=done+' dari '+selected.length+' diproses. '+e.message;
+      } finally {
+        list.inert=false;review.dataset.publishing='false';window.dispatchEvent(new Event('admin-refresh'));
+      }
+    },'admin-create');
+    bulk.disabled=true;
+    if(drafts.some(d=>d.canPublish&&!d.queued))list.append(bulk);
     const target=review.dataset.saved;
     delete review.dataset.saved;
-    for (const {id,revision,title,feature,data,previous,canPublish,canDiscard,queued} of drafts) {
+    for (const {id,revision,title,feature,data,previous,actor,time,canPublish,canDiscard,queued} of drafts) {
       const row = document.createElement('details');
       const label = document.createElement('summary');
-      if (feature==='cbt') row.dataset.site='/ruang-belajar/latihan-soal/';
+      if (feature==='cbt') row.dataset.site='/ruang-belajar/latihan-soal/'+(data.removed?'':'?paket='+encodeURIComponent(data.bank==='metpen'?'metpen-uas-ii-2026':data.bank));
       if (feature==='recipes') row.dataset.site='/ruang-belajar/resep/'+encodeURIComponent(data.id)+'/';
       const pack=feature==='cbt' && Array.isArray(data.questions);
-      const prefix=pack?'Paket soal':feature==='cbt'?data.bank+' · '+data.id:features[feature];
-      label.textContent=prefix+' — '+title;
+      const pkg=window.adminCatalog?.banks.find(b=>b.id===data.bank);
+      const prefix=pack||id.startsWith('bank:')?'Paket soal':feature==='cbt'?(pkg?.title||data.bank)+' · Soal #'+data.id:features[feature];
+      label.textContent=prefix+' — '+(data.removed?'Hapus · ':'')+title;
+      label.append(el('small',actor?actor+' · '+new Date(time).toLocaleString('id-ID'):'Editor dan waktu belum tercatat'));
       row.open=!!target && (data.bank===target || data.id===target || id.endsWith('/'+target+'.json'));
-      const content=document.createElement('div');
-      const fields={title:'Judul',question:'Pertanyaan',correct:'Jawaban benar',options:'Pilihan',answer:'Jawaban',explanation:'Pembahasan',topic:'Topik',image:'Gambar',summary:'Ringkasan',questions:'Soal',source:'Sumber',notes:'Catatan',diagnosis:'Diagnosis',regimens:'Terapi',name:'Nama',date:'Tanggal',description:'Keterangan',removed:'Hapus dari situs'};
-      function diff(old,value,key='') {
-        if (old===value) return;
-        if ((value && typeof value==='object') || (old && typeof old==='object')) {
-          for (const field of new Set([...Object.keys(old||{}),...Object.keys(value||{})])) {
-            if (field.startsWith('_') || ['bank','id','section'].includes(field)) continue;
-            const part=Array.isArray(value||old)?String(Number(field)+1):fields[field]||field.replaceAll('_',' ');
-            diff(old?.[field],value?.[field],(key+' '+part).trim());
-          }
-          return;
-        }
-        const line=document.createElement('p');
-        line.className='change-line';
-        const format=v=>v==null?'Kosong':key.endsWith('Jawaban benar')?String.fromCharCode(65+v):String(v);
-        line.textContent=key+' · '+(old==null?'':format(old)+' → ')+format(value);
-        content.append(line);
+      const content=differences(previous,data);
+      if(canPublish&&!queued&&!(pack&&!data.questions.length)){
+        const tick=el('input');
+        tick.type='checkbox';
+        tick.setAttribute('aria-label','Pilih '+title);
+        tick.onclick=e=>e.stopPropagation();
+        tick.onchange=()=>{
+          if(tick.checked)selection.set(id,{id,revision});else selection.delete(id);
+          bulk.disabled=!selection.size;
+          bulk.textContent='Terbitkan pilihan ('+selection.size+')';
+        };
+        label.prepend(tick);
       }
-      diff(previous,data);
       if (pack && !data.questions.length) content.textContent='Paket kosong. Tambahkan minimal satu soal sebelum menerbitkan.';
       if (!['recipes','cbt'].includes(feature)) {
         if (queued) {
@@ -394,8 +415,8 @@ async function showDrafts(change, selectedDraft, action = 'publish') {
         hint.textContent = 'Draf ini dapat diterbitkan oleh pemilik atau editor yang punya izin Publish.';
         row.append(label, content, hint);
       }
-      if (canPublish) row.append(label, content);
-      if (feature === 'recipes' || feature === 'cbt') {
+      if (canPublish) row.prepend(label, content);
+      if (!data.removed && (feature === 'recipes' || feature === 'cbt')) {
         const edit = document.createElement('a');
         edit.className = 'draft-edit';
         edit.href = feature==='cbt'?'#/collections/study-quiz-banks/entries/'+encodeURIComponent(data.bank):'#/collections/study-prescriptions/entries/' + encodeURIComponent(data.id);
@@ -405,6 +426,7 @@ async function showDrafts(change, selectedDraft, action = 'publish') {
       }
       if (canPublish && !queued && !(pack && !data.questions.length)) {
         const button = document.createElement('button');
+        button.className='quiet';
         button.textContent = online?`Terbitkan ke ${siteLabel}`:'Terbitkan lokal';
         button.onclick = () => showDrafts({id,revision}, row);
         row.append(button);
@@ -414,8 +436,8 @@ async function showDrafts(change, selectedDraft, action = 'publish') {
         discard.type = 'button';
         discard.className = 'discard-draft';
         discard.textContent = 'Buang draf';
-        discard.onclick = () => {
-          if (confirm('Buang draf “'+title+'”? Versi yang sudah terbit tetap tersedia.')) {
+        discard.onclick = async () => {
+          if (await confirmAction('Buang draf “'+title+'”?','Versi yang sudah terbit tetap tersedia.','Buang draf')) {
             showDrafts({id,revision}, row, 'discard');
           }
         };

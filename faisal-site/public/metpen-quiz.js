@@ -1103,7 +1103,7 @@
       [null, available.filter(option => option.hasAttribute('data-blueprint'))],
       ['Arsip ujian (UB 2021–2023)', available.filter(option => option.value.startsWith('ksi-ub-')).reverse()],
       ['Pretest', available.filter(option => option.value.startsWith('knp-pretest-'))],
-      ['Per departemen', available.filter(option => option.value.startsWith('ksi-') && !option.value.startsWith('ksi-ub-'))],
+      ['Per departemen', available.filter(option => option.value.startsWith('ksi-') && !option.hasAttribute('data-imported') && !option.value.startsWith('ksi-ub-'))],
       ['Paket impor', available.filter(option => option.hasAttribute('data-imported'))],
     ];
     selector.replaceChildren(...groups.flatMap(([label, options]) => {
@@ -1307,12 +1307,32 @@
       const catalogs = await Promise.all(sources.map(async source => {
         try {
           const response = await fetch(source, {signal: AbortSignal.timeout(5000)});
-          return response.ok ? (await response.json()).packages : [];
+          if(!response.ok) return [];
+          const data=await response.json();
+          if(source!==cbtApi) {
+            for(const {code,title} of data.blocks||[]) {
+              const option=[...el('block').options].find(o=>o.value===code);
+              if(option) option.textContent=title;
+              else if(data.packages.some(pkg=>pkg.block===code)) el('block').add(new Option(title,code));
+            }
+            for(const {id,live,hidden} of data.names||[]) {
+              const i=packages.findIndex(o=>o.dataset.bank.startsWith('/'+id+'-questions.'));
+              if(i<0) continue;
+              if(hidden) packages.splice(i,1);
+              else {
+                const o=packages[i];
+                o.dataset.label=live;
+                o.textContent=live+(o.textContent.match(/ · \d+ soal$/)?.[0]||'');
+              }
+            }
+
+          }
+          return data.packages;
         } catch { return []; }
       }));
       for (const [index, catalog] of catalogs.entries()) for (const pkg of catalog) {
         const custom = index === 1;
-        if (!(custom ? /^(ksi|knp|metpen)-paket-[a-f0-9-]{36}$/.test(pkg.id) : idPattern.test(pkg.id)) || ![...el('block').options].some(option => option.value === pkg.block)) continue;
+        if (!(custom ? /^[a-z0-9-]+-paket-[a-f0-9-]{36}$/.test(pkg.id) : idPattern.test(pkg.id)) || ![...el('block').options].some(option => option.value === pkg.block)) continue;
         const option = new Option(`${pkg.title} · ${pkg.count} soal`, custom ? pkg.id : 'impor-' + pkg.id);
         Object.assign(option.dataset, {block: pkg.block, bank: sources[index] + '/' + pkg.id, label: pkg.title, imported: ''});
         packages.push(option);
