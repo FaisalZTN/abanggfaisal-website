@@ -116,6 +116,9 @@ test('Collection grants allow lecture drafts but block direct publication and pr
  assert.equal((await send('member','/release',draft)).status,503);
  const ownerConfig=await (await send('owner','/config.yml')).text();
  assert.equal(ownerConfig.match(/^  - name:/gm).length,13);
+ for (const section of ownerConfig.split(/^  - name: /m)) {
+   assert.ok((section.match(/^    delete:/gm) ?? []).length <= 1, section.split('\n')[0]);
+ }
  env.ADMIN_COLLECTION_HOOK='data:text/plain,ok';
  const queued=await send('member','/release',draft);
  assert.equal(queued.status,202);

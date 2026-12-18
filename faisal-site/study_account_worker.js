@@ -625,7 +625,7 @@ async function handleAdminPreviewDecap(request, settings, env, url, apiPath) {
               .map(([,item])=>({label:item.title,value:item.id}));
             return 'widget: select\n        options: '+JSON.stringify(options);
           });
-        return '  - name: '+configured.replace('create: true','create: '+allowed(name,'add')+'\n    delete: '+allowed(name,'delete'));
+        return '  - name: '+configured.replace(/^    delete: (?:false|true)\n/m,'').replace('create: true','create: '+allowed(name,'add')+'\n    delete: '+allowed(name,'delete'));
       }
       return '  - name: '+section
       .replace(/(name: (?:questions|recall)\n)( +)widget: list/g,(_,name,indent)=>name+indent+'widget: quiz-questions\n'+indent+'allow_edit: '+(owner||permissions.cbt?.includes('edit')||false))
