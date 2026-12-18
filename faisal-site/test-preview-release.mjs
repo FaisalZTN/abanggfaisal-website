@@ -57,3 +57,28 @@ test('Decap preview: editor saves, owner reviews, publish permission checked aga
  const log=await (await send('member','/activity')).json();
  assert.deepEqual(log.map(r=>[r.actor,r.action]),[['Pemilik','publish'],['member','edit']]);
 });
+
+test('Guest refreshes published questions at the same URL and retains the latest offline copy', async () => {
+  const source = readFileSync('public/metpen-quiz.js','utf8');
+  const url = '/demo-questions.123456789abc.json';
+  const storage = new Map();
+  const localStorage = {
+    getItem: key => storage.get(key), setItem: (key,value) => storage.set(key,value),
+    get length() { return storage.size; }, key: i => [...storage.keys()][i],
+    removeItem: key => storage.delete(key)
+  };
+  let title = 'Before';
+  const fetch = async () => {
+    if (!title) throw new TypeError('offline');
+    return Response.json({questions:[{question:title}]});
+  };
+  const read = Function('fetch','localStorage','previewId','cbtApi','accountMode',
+    source.slice(source.indexOf('async function readBank('), source.indexOf('const setupForm =')) + 'return readBank;'
+  )(fetch,localStorage,null,'/api/cbt','local');
+  assert.equal((await read(url)).questions[0].question,'Before');
+  title = 'Published';
+  assert.equal((await read(url)).questions[0].question,'Published');
+  title = null;
+  assert.equal((await read(url)).questions[0].question,'Published');
+  await assert.rejects(read('/another.json'), /offline/);
+});
