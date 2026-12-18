@@ -1,17 +1,90 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
   <meta name="robots" content="noindex, nofollow">
-  <title>Admin · abanggfaisal</title>
+
+  <title>Dashboard CMS | Abang Faisal</title>
+
+  <link rel="icon" href="/favicon.svg">
+  <link id="cms-editor-style" rel="stylesheet" href="/admin/editor.css">
 </head>
+
 <body>
-  <main>
-    <h1>CMS dinonaktifkan sementara</h1>
-    <p>Pengeditan konten dilakukan melalui editor lokal.</p>
-    <p><a href="/workroom/cbt/">Paket CBT / Impor PDF</a></p>
-    <p><a href="/">Kembali ke situs</a></p>
-  </main>
+  <nav class="workspace" aria-label="Ruang kerja">
+    <button popovertarget="workspace-menu">
+      <img src="/favicon.svg" width="34" height="34" alt="">
+      <span>abanggfaisal.<small>Ruang kerja</small></span>
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 6 3-3 3 3m-6 4 3 3 3-3" fill="none" stroke="currentColor" stroke-linecap="round"/></svg>
+    </button>
+    <div id="workspace-menu" popover>
+      <strong>Ruang kerja</strong>
+      <button type="button" id="members-open" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14q4 1 4 6"/></svg>
+        Kelola anggota
+      </button>
+      <a href="/">Buka situs ↗</a>
+      <a id="cbt-import" hidden href="/workroom/cbt/">Paket CBT / Impor PDF ↗</a>
+      <form method="post" action="/api/study-account/logout" id="admin-logout" hidden><button>Keluar akun</button></form>
+    </div>
+    <button id="collections-toggle" aria-expanded="false">Koleksi</button>
+  </nav>
+  <div id="draft-saved" hidden>
+    <div role="status"><strong>Draf tersimpan</strong><p>Periksa perubahan di Tinjau draf sebelum menerbitkan.</p></div>
+    <button type="button" id="review-saved-draft">Tinjau draf</button>
+    <button type="button" id="dismiss-draft-saved" aria-label="Tutup pemberitahuan">×</button>
+  </div>
+  <section id="drafts-dialog" aria-labelledby="drafts-title" hidden>
+    <div class="member-heading">
+      <h2 id="drafts-title">Tinjau draf</h2>
+    </div>
+    <p id="drafts-description">Publikasi hanya mengubah pratinjau lokal. Periksa isi draf sebelum menerbitkan.</p>
+    <p role="status"></p>
+    <label id="activity-filter" hidden>
+      Rentang waktu
+      <select>
+        <option value="hour">1 jam terakhir</option>
+        <option value="day">1 hari terakhir</option>
+        <option value="week" selected>1 minggu terakhir</option>
+        <option value="month">1 bulan terakhir</option>
+      </select>
+    </label>
+    <div id="draft-rows"></div>
+  </section>
+  <dialog id="members-dialog" aria-labelledby="members-title">
+    <div class="member-heading">
+      <h2 id="members-title">Kelola anggota</h2>
+      <button type="button" aria-label="Tutup" id="members-close">×</button>
+    </div>
+    <p>Gunakan Gmail yang sama saat login. Akses hanya berlaku di server lokal ini.</p>
+    <div id="members-panel" hidden>
+      <form id="grant">
+        <label for="email">Email Google</label>
+        <input id="email" type="email" autocomplete="off" placeholder="nama@gmail.com" required>
+        <div id="matrix"></div>
+        <div class="member-actions">
+          <button type="submit">Simpan izin</button>
+          <button type="reset">Anggota baru</button>
+        </div>
+      </form>
+      <p id="members-status" role="status"></p>
+      <h3>Anggota</h3>
+      <div id="accounts"></div>
+    </div>
+  </dialog>
+  <script type="module" src="/admin/members.js"></script>
+  <p id="local-draft-note" hidden>Simpan perubahan sebagai draf. Buka Tinjau draf untuk menerbitkannya secara lokal.</p>
+  <label class="mobile-preview"><input type="checkbox"> Pratinjau</label>
+  <p id="cms-status" role="status">Memuat CMS…</p>
+  <noscript><p>Aktifkan JavaScript untuk membuka CMS.</p></noscript>
+  <script src="/admin/journal-layout.js" defer></script>
+  <script src="https://unpkg.com/decap-cms@3.17.3/dist/decap-cms.js"
+    integrity="sha384-RWRzuHfiZSWCt3nEvG7B0v3cMgM1C2UuJmgBSL92GQh4uXmNSkbcthql/mNBqvjr"
+    crossorigin="anonymous" defer></script>
+  <script src="/admin/quiz-editor.js" defer></script>
+  <script src="/admin/editor.js" defer></script>
 </body>
 </html>

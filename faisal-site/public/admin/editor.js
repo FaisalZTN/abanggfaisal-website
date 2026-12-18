@@ -2,6 +2,29 @@ const cmsStatus = document.getElementById('cms-status');
 if (!window.CMS) {
   cmsStatus.textContent = 'CMS belum bisa dimuat. Periksa koneksi lalu muat ulang halaman.';
 } else {
+  if (location.origin === 'http://127.0.0.1:8202' || document.querySelector('meta[name="admin-preview"]')) {
+    CMS.registerEventListener({
+      name: 'postSave',
+      handler: ({entry}) => {
+        const collection = entry.get('collection');
+        if (['study-prescriptions','study-quiz-banks'].includes(collection)) {
+          window.dispatchEvent(new CustomEvent('local-draft-saved', {detail:collection}));
+        }
+      },
+    });
+    const lang = CMS.getLocale('en');
+    CMS.registerLocale('admin-local', {
+      ...lang,
+      auth: {...lang.auth, login: 'Buka ruang kerja'},
+      app: {...lang.app, header: {...lang.app.header, content: 'Konten', media: 'Media', quickAdd: 'Tambah konten'}},
+      editor: {...lang.editor, editorToolbar: {
+        ...lang.editor.editorToolbar,
+        publish: 'Simpan', publishNow: 'Simpan sekarang', published: 'Tersimpan',
+        publishing: 'Menyimpan…', changesSaved: 'Tersimpan', unsavedChanges: 'Belum disimpan',
+        publishAndCreateNew: 'Simpan dan buat baru', publishAndDuplicate: 'Simpan dan salin'
+      }}
+    });
+  }
   (() => {
     const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const cells = line => line.replace(/^\||\|$/g, '').split('|').map(s => s.trim());
@@ -121,5 +144,75 @@ if (!window.CMS) {
       ),
     );
   });
+  const quizPreview = window.createClass({
+    getInitialState() { return { index: 0, section: 'questions' }; },
+    componentDidMount() {
+      this.selectQuestion = event => this.setState(event.detail);
+      window.addEventListener('quiz-preview-selection', this.selectQuestion);
+    },
+    componentWillUnmount() { window.removeEventListener('quiz-preview-selection', this.selectQuestion); },
+    render() {
+    const { entry } = this.props;
+    const h = window.h;
+    const value = entry.getIn(['data', this.state.section]);
+    const questions = Array.isArray(value) ? value : (value?.toJS?.() ?? []);
+    return h('article', { className: 'quiz-preview', lang: 'id' },
+      ...questions.slice(this.state.index, this.state.index + 1).map(q => {
+        const options = q.options || [];
+        const key = q.correct == null || q.correct === '' ? -1 : Number(q.correct);
+        return h('section', { key: q.id },
+          h('h2', null, [q.id, q.topic].filter(Boolean).join(' · ')),
+          (q.image?.startsWith('/quiz-images/') || q.image?.startsWith('/api/study-account/admin-preview/images/')) && h('img', { src: q.image, alt: q.imageCaption || '', loading: 'lazy' }),
+          h('p', null, q.question),
+          h('ol', { type: 'A' }, ...options.map((option, i) =>
+            h('li', { key: i, className: i === key ? 'correct' : '' }, option))),
+          h('strong', null, this.state.section === 'recall' ? 'Jawaban' : options[key] ? 'Kunci ' + String.fromCharCode(65 + key) : 'Periksa kunci jawaban'),
+          h('p', null, q.explanation ?? q.answer),
+          q.source && h('small', null, q.source)
+        );
+      })
+    );
+    }
+  });
+  // Decap selects the preview by file name for file collections.
+  for (const file of [
+    'metpen',
+    'ksi-farmakologi',
+    'ksi-mata',
+    'ksi-bedah',
+    'ksi-kulit-kelamin',
+    'ksi-parasitologi',
+    'ksi-parasitologi-teori',
+    'ksi-praktikum-pa',
+    'ksi-pretest-pa',
+    'ksi-uprak-pa',
+    'ksi-ub-2021',
+    'ksi-ub-2022',
+    'ksi-ub-2023',
+    'knp-pretest-skill'
+  ]) CMS.registerPreviewTemplate(file, quizPreview);
+
   cmsStatus.hidden = true;
 }
+
+// Keep the native Decap collection list and its search in the mobile drawer.
+const collectionsToggle = document.getElementById('collections-toggle');
+function closeCollections() {
+  collectionsToggle.setAttribute('aria-expanded', 'false');
+}
+collectionsToggle.addEventListener('click', () => {
+  collectionsToggle.setAttribute('aria-expanded', collectionsToggle.getAttribute('aria-expanded') !== 'true');
+});
+window.addEventListener('hashchange', closeCollections);
+document.addEventListener('click', event => {
+  if (!event.target.closest('#collections-toggle, aside') || event.target.closest('aside a')) closeCollections();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && collectionsToggle.getAttribute('aria-expanded') === 'true') {
+    closeCollections();
+    collectionsToggle.focus();
+  }
+});
+window.addEventListener('hashchange', () => {
+  document.querySelector('.mobile-preview input').checked = false;
+});

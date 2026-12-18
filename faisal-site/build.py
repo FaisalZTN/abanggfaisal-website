@@ -136,7 +136,12 @@ admin_html = admin.read_text()
 for filename in ('editor.js', 'editor.css', 'journal-layout.js'):
     path = 'admin/' + filename
     admin_html = admin_html.replace('/' + path, asset(path))
-admin.write_text(admin_html)
+admin_preview = admin_html.replace('<meta charset="UTF-8">', '<meta charset="UTF-8"><meta name="admin-preview" content="1"><link rel="cms-config-url" type="text/yaml" href="/api/study-account/admin-preview/config.yml">')
+admin_preview = admin_preview.replace('pratinjau lokal', 'situs uji').replace('server lokal ini', 'situs uji ini').replace('secara lokal', 'ke situs uji')
+(D / 'admin/preview-editor.html').write_text(admin_preview, encoding='utf-8')
+admin_live = admin_preview.replace('ke situs uji','ke situs utama').replace('situs uji','situs utama')
+(D / 'admin/site-editor.html').write_text(admin_live, encoding='utf-8')
+admin.write_text((P / 'templates/admin-paused.html').read_text(encoding='utf-8'), encoding='utf-8')
 e=lambda x:html.escape(str(x),quote=True)
 preview=os.getenv('PREVIEW_CONTENT')=='1'
 noindex=preview or (bool(os.getenv('CF_PAGES_BRANCH')) and os.getenv('CF_PAGES_BRANCH')!='main')
@@ -635,10 +640,25 @@ metpen_page = (P / 'templates/metpen-quiz.html').read_text(encoding='utf-8').for
 )
 quiz_paths = [quiz_fields[field + '_url'] for field in quiz_banks]
 quiz_packages = re.findall(r'<option value="([^"]+)" data-block=', metpen_page)
-quiz_worker = (P / 'study_account_worker.js').read_text(encoding='utf-8')
+quiz_worker = (P / 'admin-preview-content.js').read_text(encoding='utf-8') + '\n'
+quiz_worker += (P / 'study_account_worker.js').read_text(encoding='utf-8')
+quiz_worker = quiz_worker.replace('/* BUILD_RECIPE_BLOCKS */ {}', json.dumps({
+    entry['id']: entry['title'] for source in (P / 'content/study-blocks').glob('*.json')
+    for entry in [json.loads(source.read_text(encoding='utf-8'))]
+}))
 quiz_worker = quiz_worker.replace('/* BUILD_QUIZ_BANK_PATHS */ []', json.dumps(quiz_paths))
 quiz_worker = quiz_worker.replace('/* BUILD_QUIZ_PACKAGE_KEYS */ []', json.dumps(quiz_packages))
-quiz_dispatch = """if (quizBankPaths.has(url.pathname) || url.pathname === quizAccountPath || url.pathname.startsWith(quizAccountPath + '/')) {
+quiz_dispatch = """if ((url.pathname === '/admin/' || url.pathname === '/admin/preview-editor.html' || url.pathname === '/admin/preview-editor' || url.pathname === '/admin/site-editor' || url.pathname === '/admin/site-editor.html') && request.method === 'GET') {
+      return handleAdminPreviewLanding(request, env, url);
+    }
+    const contentEnv = adminContentEnv(env, url);
+    if (contentEnv && ['GET','HEAD'].includes(request.method)) {
+      try {
+        if (url.pathname.startsWith(previewRecipePath)) return await servePreviewRecipe(request, contentEnv, url);
+        if (url.pathname.startsWith(previewImagePath)) return await publishedPreviewImage(contentEnv, url.pathname.slice(previewImagePath.length));
+      } catch { return quizResponse({error:'preview_content_unavailable'},503); }
+    }
+    if (quizBankPaths.has(url.pathname) || url.pathname === quizAccountPath || url.pathname.startsWith(quizAccountPath + '/')) {
       try { return await handleQuizAccount(request, env, url); }
       catch { return quizResponse({ error: 'unavailable' }, 503); }
     }"""
@@ -652,7 +672,7 @@ workroom_worker.write_bytes(subprocess.check_output(
 ))
 quiz_routes_path = D / '_routes.json'
 quiz_routes = json.loads(quiz_routes_path.read_text(encoding='utf-8'))
-quiz_routes['include'].extend(['/api/study-account', '/api/study-account/*', *quiz_paths])
+quiz_routes['include'].extend(['/admin/', '/admin/preview-editor.html', '/admin/preview-editor', '/admin/site-editor', '/admin/site-editor.html', '/api/study-account', '/api/study-account/*', '/ruang-belajar/resep/*', '/quiz-images/admin-preview/*', *quiz_paths])
 quiz_routes_path.write_text(json.dumps(quiz_routes, indent=2) + '\n', encoding='utf-8')
 write_quiz('/ruang-belajar/latihan-soal/',
       'Latihan Soal & CBT', 'Latihan soal dan simulasi CBT lintas mata kuliah: Metodologi Penelitian II, paket per departemen KSI, arsip ujian UB 2021–2023, dan pretest Skill Lab Neuropsikiatri.', metpen_page,

@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; background: #f0f3fa; color: #172647; }
+main { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: 100vh; }
+header { grid-column: 1 / -1; display: flex; justify-content: space-between; padding: 1rem clamp(1rem, 4vw, 3rem); background: #14254d; color: white; }
+header a { color: #d4e4ff; }
+aside { padding: 1.5rem 1rem; background: #e4ebf8; }
+aside h2 { margin: 0 0 .75rem; font-size: 1rem; }
+nav { display: grid; gap: .35rem; }
+nav button { text-align: left; }
+nav button[aria-pressed="true"] { background: #203a73; color: white; }
+.content { width: min(100%, 76rem); padding: clamp(1rem, 4vw, 3rem); }
+h1 { margin: 0; }
+#items { display: grid; gap: .75rem; margin-top: 1rem; }
+button, input, textarea, select { font: inherit; padding: .5rem .7rem; border: 1px solid #8292b2; border-radius: .35rem; max-width: 100%; }
+button { background: #f8faff; color: #182950; cursor: pointer; justify-self: start; }
+nav button { justify-self: stretch; }
+:focus-visible { outline: 3px solid #335db7; outline-offset: 2px; }
+article, #draft, #grant { padding: 1rem; background: white; border: 1px solid #d4deef; border-radius: .55rem; overflow-wrap: anywhere; }
+article button, form button { margin: .5rem .5rem 0 0; }
+summary { cursor: pointer; font-weight: 600; }
+#draft label { display: block; margin-bottom: .8rem; }
+#draft textarea, #draft select { display: block; width: 100%; }
+pre { white-space: pre-wrap; }
+[hidden] { display: none !important; }
+@media (max-width: 650px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  aside { padding: .75rem 1rem; }
+  nav { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
+}

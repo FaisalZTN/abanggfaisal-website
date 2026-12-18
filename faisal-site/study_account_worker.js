@@ -1,9 +1,13 @@
+const previewRecipeBlocks = /* BUILD_RECIPE_BLOCKS */ {};
 const quizAccountPath = '/api/study-account';
 const quizPagePath = '/ruang-belajar/latihan-soal/';
 const quizBankPaths = new Set(/* BUILD_QUIZ_BANK_PATHS */ []);
 const quizPackageKeys = new Set(/* BUILD_QUIZ_PACKAGE_KEYS */ []);
 const quizSessionCookie = '__Host-study-session';
 const quizFlowCookie = '__Host-study-login';
+const adminSiteOrigin = 'https://abanggfaisal.my.id';
+const adminSiteSessionCookie = '__Host-admin-session';
+const adminSiteFlowCookie = '__Host-admin-login';
 const quizTTL = 30 * 86400;
 
 function quizResponse(data, status = 200) {
@@ -26,6 +30,7 @@ function quizRedirect(target, cookies = []) {
 }
 
 function quizReturn(value) {
+  if (value === '/admin/access/') return value;
   if (!value || value.length > 1024 || !value.startsWith(quizPagePath + '?')) return quizPagePath;
   const input = new URL(value, 'https://return.invalid');
   const query = new URLSearchParams();
@@ -56,7 +61,10 @@ async function quizUser(request, db) {
 }
 
 async function quizSignIn(request, env, url) {
-  const redirectUri = env.STUDY_GOOGLE_ORIGIN + quizAccountPath + '/callback';
+  const loginPath = env.adminLoginPath ?? quizAccountPath;
+  const redirectUri = env.STUDY_GOOGLE_ORIGIN + (env.adminCallbackPath ?? (loginPath + '/callback'));
+  const flowCookie = env.flowCookieName ?? quizFlowCookie;
+  const sessionCookie = env.sessionCookieName ?? quizSessionCookie;
   if (url.pathname.endsWith('/login')) {
     const state = quizRandom();
     const verifier = quizRandom();
@@ -68,12 +76,12 @@ async function quizSignIn(request, env, url) {
       response_type: 'code', scope: 'openid email', prompt: 'select_account',
       state, code_challenge: challenge, code_challenge_method: 'S256',
     });
-    const back = quizReturn(url.searchParams.get('return'));
-    return quizRedirect(target.href, [quizCookieHeader(quizFlowCookie, state + '.' + verifier + '.' + encodeURIComponent(back), 600)]);
+    const back = env.adminLoginPath ? '/admin/' : quizReturn(url.searchParams.get('return'));
+    return quizRedirect(target.href, [quizCookieHeader(flowCookie, state + '.' + verifier + '.' + encodeURIComponent(back), 600)]);
   }
-  const clear = quizCookieHeader(quizFlowCookie, '', 0);
-  const fail = () => quizRedirect(quizPagePath + '?login=failed', [clear]);
-  const [state, verifier, returnTo] = quizCookie(request, quizFlowCookie).split('.');
+  const clear = quizCookieHeader(flowCookie, '', 0);
+  const fail = () => quizRedirect((env.adminLoginPath ? '/admin/' : quizPagePath) + '?login=failed', [clear]);
+  const [state, verifier, returnTo] = quizCookie(request, flowCookie).split('.');
   const code = url.searchParams.get('code');
   if (!state || state !== url.searchParams.get('state') || !/^[a-f0-9]{64}$/.test(verifier ?? '') || !code) return fail();
   try {
@@ -92,7 +100,7 @@ async function quizSignIn(request, env, url) {
       headers: { Authorization: 'Bearer ' + token.access_token }, signal: AbortSignal.timeout(8000),
     });
     if (!account.ok) return fail();
-    const { sub, email, email_verified } = await account.json();
+    const { sub, email, email_verified, name } = await account.json();
     if (typeof sub !== 'string' || !/^[A-Za-z0-9_-]{1,255}$/.test(sub)) return fail();
     const user = await quizHash('google:' + sub);
     const verifiedEmail = email_verified === true && typeof email === 'string' && email.length <= 254
@@ -102,13 +110,21 @@ async function quizSignIn(request, env, url) {
       : user.slice(0, 8);
     const session = quizRandom();
     const db = env.STUDY_ACCOUNTS_DB;
-    const previous = quizCookie(request, quizSessionCookie);
+    const previous = quizCookie(request, sessionCookie);
+    const identity = env.STUDY_ADMIN_OWNER && verifiedEmail && adminGmail(email)
+      ? await quizHash(adminGmail(email)) : null;
+    const insert = identity
+      ? db.prepare('INSERT INTO quiz_login (token_hash, user_id, expires, account_hint, admin_email_hash) VALUES (?, ?, ?, ?, ?)')
+        .bind(await quizHash(session), user, Date.now() + quizTTL * 1000, hint, identity)
+      : db.prepare('INSERT INTO quiz_login (token_hash, user_id, expires, account_hint) VALUES (?, ?, ?, ?)')
+        .bind(await quizHash(session), user, Date.now() + quizTTL * 1000, hint);
     await db.batch([
       db.prepare('DELETE FROM quiz_login WHERE expires <= ? OR token_hash = ?').bind(Date.now(), await quizHash(previous)),
-      db.prepare('INSERT INTO quiz_login (token_hash, user_id, expires, account_hint) VALUES (?, ?, ?, ?)')
-        .bind(await quizHash(session), user, Date.now() + quizTTL * 1000, hint),
+      insert,
     ]);
-    return quizRedirect(quizReturn(decodeURIComponent(returnTo ?? '')), [clear, quizCookieHeader(quizSessionCookie, session, quizTTL)]);
+    if (identity && env.recordLocalAdminName) await env.recordLocalAdminName(await quizHash(session),
+      typeof name === 'string' && name.trim() ? name.trim().slice(0, 120) : email.split('@')[0]);
+    return quizRedirect(env.adminLoginPath ? '/admin/' : quizReturn(decodeURIComponent(returnTo ?? '')), [clear, quizCookieHeader(sessionCookie, session, quizTTL)]);
   } catch {
     return fail();
   }
@@ -139,9 +155,24 @@ function quizValidProgress(data) {
 }
 
 async function handleQuizAccount(request, env, url) {
+  const adminPreviewPath = quizAccountPath + '/admin-preview';
+  if (url.pathname === adminPreviewPath || url.pathname.startsWith(adminPreviewPath + '/')) {
+    return handleAdminPreviewAccount(request, env, url, adminPreviewPath);
+  }
   const bank = quizBankPaths.has(url.pathname);
   // Account authentication protects saved progress. Guests can use the public quiz banks.
-  if (bank) return env.ASSETS.fetch(request);
+  const contentEnv = adminContentEnv(env, url);
+  if (bank) return contentEnv ? servePreviewBank(request, contentEnv, url) : env.ASSETS.fetch(request);
+  if (request.method === 'GET' && url.pathname === quizAccountPath + '/callback' && contentEnv?.adminLive) {
+    const state = url.searchParams.get('state');
+    if (state && state === quizCookie(request, adminSiteFlowCookie).split('.')[0]) {
+      return quizSignIn(request, adminOAuthSettings(contentEnv, url, adminPreviewPath), url);
+    }
+  }
+  // The admin preview has its own Google session. Visitors can try the published quiz as guests.
+  if (url.pathname === quizAccountPath && request.method === 'GET' && adminPreviewConfigured(env, url)) {
+    return quizResponse({mode:'local'});
+  }
   if (env.STUDY_ACCOUNTS_ENABLED !== '1') {
     return url.pathname === quizAccountPath && request.method === 'GET'
       ? quizResponse({ mode: 'local' }) : quizResponse({ error: 'unavailable' }, 404);
@@ -154,6 +185,7 @@ async function handleQuizAccount(request, env, url) {
     return quizSignIn(request, env, url);
   }
   const db = env.STUDY_ACCOUNTS_DB;
+  if ([quizAccountPath + '/admin', quizAccountPath + '/admin/items'].includes(url.pathname)) return adminAccess(request, env, url);
   const account = await quizUser(request, db);
   if (url.pathname === quizAccountPath && request.method === 'GET') {
     if (!account) return quizResponse({ mode: 'guest' });
@@ -198,4 +230,574 @@ async function handleQuizAccount(request, env, url) {
       .bind(payload, account.user_id, data.revision).run();
   if (!change.meta.changes) return quizResponse({ error: 'conflict' }, 409);
   return quizResponse({ revision: data.revision + 1 });
+}
+
+
+function adminGmail(input) {
+  const email = typeof input === 'string' ? input.trim().toLowerCase() : '';
+  return /^[a-z0-9][a-z0-9.]{0,62}[a-z0-9]@gmail\.com$/.test(email) ? email : '';
+}
+
+async function adminAccess(request, env, url) {
+  const ownerEmail = adminGmail(env.STUDY_ADMIN_OWNER);
+  if (!ownerEmail) return quizResponse({error:'not_configured'}, 503);
+  const db = env.STUDY_ACCOUNTS_DB;
+  const token = quizCookie(request, env.sessionCookieName ?? quizSessionCookie);
+  const session = token && await db.prepare(
+    'SELECT admin_email_hash FROM quiz_login WHERE token_hash=? AND expires>?'
+  ).bind(await quizHash(token), Date.now()).first();
+  if (!session?.admin_email_hash) return quizResponse({error:'login'}, 401);
+  const owner = session.admin_email_hash === await quizHash(ownerEmail);
+  if (url.pathname.endsWith('/items') || (env.adminLoginPath && url.pathname.endsWith('/activity'))) {
+    const row = !owner && await db.prepare('SELECT permissions FROM study_admin_access WHERE email_hash=?')
+      .bind(session.admin_email_hash).first();
+    if (!owner && !row) return quizResponse({error:'forbidden'}, 403);
+    const permissions = owner ? null : JSON.parse(row.permissions);
+    if (url.pathname.endsWith('/activity')) {
+      if (request.method !== 'GET') return quizResponse({error:'method'},405);
+      const hours = new Map([['hour',1],['day',24],['week',168],['month',720]])
+        .get(url.searchParams.get('range') ?? 'week');
+      if (!hours) return quizResponse({error:'invalid_range'},400);
+      const visible = permissions ? Object.keys(permissions) : ['recipes','cbt'];
+      const since = new Date(Date.now()-hours*3600000).toISOString();
+      const entries = await db.prepare(
+        'SELECT time,actor,feature,action,title FROM study_admin_activity WHERE feature IN (?,?) AND time>=? ORDER BY id DESC LIMIT 100'
+      ).bind(visible[0],visible[1] ?? null,since).all();
+      return quizResponse(entries.results);
+    }
+    let actor;
+    if (env.adminLoginPath) {
+      const member = owner ? null : await db.prepare('SELECT email FROM study_admin_access WHERE email_hash=?')
+        .bind(session.admin_email_hash).first();
+      actor = owner ? 'Pemilik' : member?.email?.split('@')[0] ?? 'Anggota';
+    }
+    return adminItems(request, url, db, permissions, session.admin_email_hash, actor);
+  }
+  if (!owner) {
+    if (request.method !== 'GET') return quizResponse({error:'forbidden'}, 403);
+    const row = await db.prepare('SELECT permissions FROM study_admin_access WHERE email_hash=?')
+      .bind(session.admin_email_hash).first();
+    return row ? quizResponse({owner, permissions:JSON.parse(row.permissions)})
+      : quizResponse({error:'forbidden'}, 403);
+  }
+  if (request.method === 'POST') {
+    if (request.headers.get('Origin') !== url.origin) return quizResponse({error:'origin'}, 403);
+    if (request.headers.get('Content-Type') !== 'application/json') return quizResponse({error:'format'}, 415);
+    const body = await request.json().catch(() => null);
+    const email = adminGmail(body?.email);
+    const permissions = body?.permissions;
+    if (!email || email === ownerEmail || !permissions || typeof permissions !== 'object' ||
+        Array.isArray(permissions) || !Object.entries(permissions).every(([feature, actions]) =>
+          ['recipes','cbt'].includes(feature) && Array.isArray(actions) && actions.length &&
+          actions.length <= 4 && new Set(actions).size === actions.length &&
+          actions.every(action => ['add','edit','delete','publish'].includes(action)))) {
+      return quizResponse({error:'invalid'}, 400);
+    }
+    const hash = await quizHash(email);
+    if (Object.keys(permissions).length) {
+      await db.prepare(`INSERT INTO study_admin_access(email_hash,email,permissions) VALUES (?,?,?)
+        ON CONFLICT(email_hash) DO UPDATE SET permissions=excluded.permissions`)
+        .bind(hash, email, JSON.stringify(permissions)).run();
+    } else {
+      await db.prepare('DELETE FROM study_admin_access WHERE email_hash=?').bind(hash).run();
+    }
+  } else if (request.method !== 'GET') return quizResponse({error:'method'}, 405);
+  const rows = await db.prepare('SELECT email, permissions FROM study_admin_access WHERE email<>? ORDER BY email')
+    .bind(ownerEmail).all();
+  return quizResponse({owner, accounts:rows.results.map(row => ({
+    email:row.email, permissions:JSON.parse(row.permissions)
+  }))});
+}
+
+async function adminItems(request, url, db, permissions, identity, actor) {
+  if (request.method === 'GET') {
+    const visible = permissions ? Object.keys(permissions) : ['recipes','cbt'];
+    const rows = await db.prepare('SELECT * FROM study_admin_items WHERE feature IN (?,?) ORDER BY title')
+      .bind(visible[0], visible[1] ?? null).all();
+    return quizResponse({items:rows.results.map(row => ({...row,published:JSON.parse(row.published)}))});
+  }
+  if (request.method !== 'POST') return quizResponse({error:'method'},405);
+  if (request.headers.get('Origin') !== url.origin) return quizResponse({error:'origin'},403);
+  if (request.headers.get('Content-Type') !== 'application/json') return quizResponse({error:'format'},415);
+  const {feature,action,id,revision,title,content} = await request.json().catch(() => null) ?? {};
+  if (!['recipes','cbt'].includes(feature) || !['add','edit','delete','publish'].includes(action) ||
+      (permissions && !permissions[feature]?.includes(action))) return quizResponse({error:'forbidden'},403);
+  if (['add','edit'].includes(action) && (typeof title !== 'string' || !title.trim() || title.length > (feature === 'cbt' ? 16000 : 160) ||
+      typeof content !== 'string' || !content.trim() || content.length > 64000)) return quizResponse({error:'invalid'},400);
+  if (action === 'add' || action === 'edit') {
+    let data;
+    try { data = JSON.parse(content); } catch { return quizResponse({error:'invalid'},400); }
+    if (!data || typeof data !== 'object' || Array.isArray(data) ||
+        (feature === 'recipes' ? !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(data.id ?? '') :
+          typeof data.bank !== 'string' || !['questions','recall'].includes(data.section) ||
+          !Number.isSafeInteger(data.id) || data.id < 1)) return quizResponse({error:'invalid'},400);
+    if (action === 'edit') {
+      const old = await db.prepare('SELECT content FROM study_admin_items WHERE id=? AND feature=?')
+        .bind(id,feature).first();
+      if (!old) return quizResponse({error:'conflict'},409);
+      const previous = JSON.parse(old.content);
+      if (['id','bank','section'].some(key => data[key] !== previous[key])) return quizResponse({error:'identity'},400);
+    }
+  }
+  // Check the current grant in the same statement that changes the record.
+  const guard = permissions ? 'EXISTS (SELECT 1 FROM study_admin_access WHERE email_hash=? AND permissions=?)' : '1';
+  const args = permissions ? [identity, JSON.stringify(permissions)] : [];
+  async function save(statement, label) {
+    if (!actor) return statement.run();
+    const activity = db.prepare(
+      'INSERT INTO study_admin_activity(time,actor,feature,action,title) SELECT ?,?,?,?,? WHERE changes()>0'
+    ).bind(new Date().toISOString(),actor,feature,action,label);
+    const [result] = await db.batch([statement,activity]);
+    return result;
+  }
+  if (action === 'add') {
+    const key = crypto.randomUUID();
+    const result = await save(db.prepare('INSERT INTO study_admin_items(id,feature,title,content) SELECT ?,?,?,? WHERE '+guard)
+      .bind(key,feature,title.trim(),content,...args), title.trim());
+    return result.meta.changes ? quizResponse({id:key}) : quizResponse({error:'forbidden'},403);
+  }
+  if (typeof id !== 'string' || !Number.isSafeInteger(revision)) return quizResponse({error:'invalid'},400);
+  if (action === 'delete' && permissions && !permissions[feature].includes('publish')) {
+    const row = await db.prepare('SELECT published FROM study_admin_items WHERE id=? AND feature=?')
+      .bind(id,feature).first();
+    if (row?.published) return quizResponse({error:'forbidden'},403);
+  }
+  const operation = {
+    edit:'UPDATE study_admin_items SET title=?, content=?, revision=revision+1',
+    publish:"UPDATE study_admin_items SET published=json_object('title',title,'content',content), revision=revision+1",
+    delete:'DELETE FROM study_admin_items'
+  }[action];
+  const fields = action === 'edit' ? [title.trim(),content] : [];
+  const previous = actor && action !== 'edit' && await db.prepare('SELECT title FROM study_admin_items WHERE id=? AND feature=?')
+    .bind(id,feature).first();
+  const result = await save(db.prepare(operation+' WHERE id=? AND feature=? AND revision=? AND '+guard)
+    .bind(...fields,id,feature,revision,...args), action === 'edit' ? title.trim() : previous?.title ?? id);
+  return result.meta.changes ? quizResponse({id}) : quizResponse({error:'conflict'},409);
+}
+
+
+function adminPreviewConfigured(env, url) {
+  return !((env.ADMIN_PREVIEW_ENABLED ?? (url.origin === 'https://codex-admin-access.abanggfaisall.pages.dev' ? '1' : '0')) !== '1' || env.ADMIN_PREVIEW_ORIGIN !== url.origin ||
+      url.protocol !== 'https:' || url.origin === env.STUDY_GOOGLE_ORIGIN ||
+      !env.ADMIN_PREVIEW_DB || !env.ADMIN_PREVIEW_GOOGLE_CLIENT_ID ||
+      !env.ADMIN_PREVIEW_GOOGLE_CLIENT_SECRET || !adminGmail(env.ADMIN_PREVIEW_OWNER));
+}
+
+function adminContentEnv(env, url) {
+  if (url.origin === adminSiteOrigin && env.STUDY_GOOGLE_ORIGIN === url.origin &&
+      env.ADMIN_SITE_DB && env.ADMIN_SITE_IMAGES && adminGmail(env.ADMIN_SITE_OWNER) &&
+      env.STUDY_GOOGLE_CLIENT_ID && env.STUDY_GOOGLE_CLIENT_SECRET) {
+    return {
+      ASSETS: env.ASSETS,
+      adminLive: true,
+      ADMIN_PREVIEW_DB: env.ADMIN_SITE_DB,
+      ADMIN_PREVIEW_IMAGES: env.ADMIN_SITE_IMAGES,
+      ADMIN_PREVIEW_OWNER: env.ADMIN_SITE_OWNER,
+      ADMIN_PREVIEW_GOOGLE_CLIENT_ID: env.STUDY_GOOGLE_CLIENT_ID,
+      ADMIN_PREVIEW_GOOGLE_CLIENT_SECRET: env.STUDY_GOOGLE_CLIENT_SECRET,
+    };
+  }
+  return adminPreviewConfigured(env, url) ? env : null;
+}
+
+function adminOAuthSettings(env, url, path) {
+  return {
+    adminLoginPath: path,
+    adminCallbackPath: env.adminLive ? quizAccountPath + '/callback' : undefined,
+    flowCookieName: env.adminLive ? adminSiteFlowCookie : quizFlowCookie,
+    sessionCookieName: env.adminLive ? adminSiteSessionCookie : quizSessionCookie,
+    STUDY_GOOGLE_ORIGIN: url.origin,
+    STUDY_GOOGLE_CLIENT_ID: env.ADMIN_PREVIEW_GOOGLE_CLIENT_ID.trim(),
+    STUDY_GOOGLE_CLIENT_SECRET: env.ADMIN_PREVIEW_GOOGLE_CLIENT_SECRET.trim(),
+    STUDY_ADMIN_OWNER: env.ADMIN_PREVIEW_OWNER,
+    STUDY_ACCOUNTS_DB: env.ADMIN_PREVIEW_DB
+  };
+}
+
+async function handleAdminPreviewAccount(request, env, url, path) {
+  env = adminContentEnv(env, url);
+  if (!env) return quizResponse({error:'admin_unavailable'},404);
+  const settings = adminOAuthSettings(env, url, path);
+  const operation = url.pathname.slice(path.length);
+  if (request.method === 'GET' && (operation === '/login' || (operation === '/callback' && !env.adminLive))) {
+    return quizSignIn(request, settings, url);
+  }
+  if (operation === '/logout' && request.method === 'POST') {
+    if (request.headers.get('Origin') !== url.origin) return quizResponse({error:'origin'}, 403);
+    const token = quizCookie(request, settings.sessionCookieName);
+    if (token) await env.ADMIN_PREVIEW_DB.prepare('DELETE FROM quiz_login WHERE token_hash = ?')
+      .bind(await quizHash(token)).run();
+    return quizRedirect('/admin/', [quizCookieHeader(settings.sessionCookieName, '', 0)]);
+  }
+  if (operation === '/items' && request.method === 'POST') {
+    if (request.headers.get('Origin') !== url.origin) return quizResponse({error:'origin'},403);
+    const profile = await adminAccess(new Request(url, {headers: request.headers}), settings, new URL(path,url));
+    if (!profile.ok) return profile;
+    const input = await request.clone().json().catch(() => null);
+    // Publication requires validation and a release record.
+    if (input?.action === 'publish' || input?.action === 'delete') {
+      return quizResponse({error:'preview_release_required'},409);
+    }
+  }
+  if (operation === '' || operation === '/items' || operation === '/activity') return adminAccess(request, settings, url);
+  if (operation === '/session' && request.method === 'GET') {
+    const profile = await adminAccess(new Request(url,{headers:request.headers}),settings,url);
+    if (!profile.ok) return profile;
+    const user = await profile.json();
+    return quizResponse({mode:'local',memberStorage:true,displayName:user.owner?'Pemilik':'Anggota'});
+  }
+  if (request.method==='GET' && ['/pending','/release'].includes(operation)) {
+    const profileUrl=new URL(path,url);
+    const profile=await adminAccess(new Request(profileUrl,{headers:request.headers}),settings,profileUrl);
+    if(!profile.ok) return profile;
+    const {owner,permissions}=await profile.json();
+    if(operation==='/release'){
+      const row=await env.ADMIN_PREVIEW_DB.prepare('SELECT feature,state FROM study_admin_preview_release WHERE id=?')
+        .bind(url.searchParams.get('id')).first();
+      return row && (owner || permissions[row.feature]) ? quizResponse({state:row.state}) : quizResponse({error:'not_found'},404);
+    }
+    const visible=owner?['recipes','cbt']:Object.keys(permissions);
+    const rows=await env.ADMIN_PREVIEW_DB.prepare(`SELECT i.id,i.feature,i.title,i.content,i.revision,r.state,r.id job
+      FROM study_admin_items i LEFT JOIN study_admin_preview_release r ON r.item_id=i.id AND r.revision=i.revision
+      WHERE i.feature IN (?,?) AND (i.published IS NULL OR json_extract(i.published,'$.content')<>i.content
+        OR json_extract(i.published,'$.title')<>i.title) ORDER BY i.title`).bind(visible[0],visible[1]??null).all();
+    return quizResponse(rows.results.map(({content,...row})=>({...row,data:JSON.parse(content),
+      canPublish:owner||permissions[row.feature].includes('publish')})));
+  }
+  if (operation === '/release') {
+    return publishAdminPreview(request, settings, env, url, path);
+  }
+  if (operation === '/decap' || operation === '/config.yml') {
+    return handleAdminPreviewDecap(request, settings, env.ASSETS, url, path);
+  }
+  if (operation === '/images' || operation.startsWith('/images/')) {
+    return handleAdminPreviewImage(request, env.ADMIN_PREVIEW_IMAGES, settings, url, path);
+  }
+  return quizResponse({error:'not_found'}, 404);
+}
+
+
+async function handleAdminPreviewImage(request, bucket, settings, url, path) {
+  if (!bucket) return quizResponse({error:'image_storage_unavailable'}, 503);
+  const profile = await adminAccess(new Request(url, {headers:request.headers}), settings, url);
+  if (!profile.ok) return profile;
+  const {owner, permissions} = await profile.json();
+  const grants = permissions?.cbt ?? [];
+  if (!owner && !grants.length) return quizResponse({error:'forbidden'}, 403);
+
+  const imagePath = path + '/images';
+  if (request.method === 'GET') {
+    const key = url.pathname.slice(imagePath.length + 1);
+    if (!/^[a-f0-9]{64}\.(?:jpg|png|webp)$/.test(key)) return quizResponse({error:'not_found'}, 404);
+    const image = await bucket.get(key);
+    if (!image) return quizResponse({error:'not_found'}, 404);
+    return new Response(image.body, {headers:{
+      'Content-Type': image.httpMetadata.contentType,
+      'X-Content-Type-Options': 'nosniff',
+      'Cache-Control': 'private, no-store'
+    }});
+  }
+  if (request.method !== 'POST' || url.pathname !== imagePath) return quizResponse({error:'method'}, 405);
+  if (request.headers.get('Origin') !== url.origin ||
+      (!owner && !grants.some(grant => grant === 'add' || grant === 'edit'))) {
+    return quizResponse({error:'forbidden'}, 403);
+  }
+
+  const max = 5 * 1024 * 1024;
+  const reader = request.body?.getReader();
+  if (!reader) return quizResponse({error:'invalid_image'}, 422);
+  let size = 0;
+  const chunks = [];
+  for (;;) {
+    const {done, value} = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel();
+      return quizResponse({error:'image_too_large'}, 413);
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  const hex = buffer => Array.from(new Uint8Array(buffer), byte => byte.toString(16).padStart(2,'0')).join('');
+  const signature = hex(bytes.slice(0,12));
+  let extension, contentType;
+  if (signature.startsWith('89504e470d0a1a0a')) [extension,contentType] = ['png','image/png'];
+  else if (signature.startsWith('ffd8ff')) [extension,contentType] = ['jpg','image/jpeg'];
+  else if (signature.startsWith('52494646') && signature.endsWith('57454250')) [extension,contentType] = ['webp','image/webp'];
+  else return quizResponse({error:'invalid_image'}, 422);
+
+  const hash = hex(await crypto.subtle.digest('SHA-256',bytes));
+  const key = hash + '.' + extension;
+  await bucket.put(key, bytes, {httpMetadata:{contentType}});
+  return quizResponse({path:imagePath+'/'+key});
+}
+
+
+async function handleAdminPreviewLanding(request, env, url) {
+  const contentEnv = adminContentEnv(env, url);
+  if (!contentEnv) {
+    return url.pathname === '/admin/' ? env.ASSETS.fetch(request) : quizResponse({error:'not_found'},404);
+  }
+  const path = quizAccountPath + '/admin-preview';
+  const profileUrl = new URL(path, url);
+  const profile = await handleAdminPreviewAccount(new Request(profileUrl, {headers:request.headers}), env, profileUrl, path);
+  if (profile.status >= 500) return quizResponse({error:'admin_preview_unavailable'},503);
+  if (profile.ok) {
+    const editor = await env.ASSETS.fetch(new Request(new URL(contentEnv.adminLive ? '/admin/site-editor' : '/admin/preview-editor',url)));
+    if (!editor.ok) return quizResponse({error:'preview_editor_missing'},503);
+    const headers = new Headers(editor.headers);
+    headers.set('Cache-Control','private, no-store');
+    return new Response(editor.body,{status:200,headers});
+  }
+  const message = profile.status === 403 ? 'Akun ini belum diberi izin. Hubungi pemilik admin.'
+    : url.searchParams.has('login') ? 'Login gagal. Coba masuk lagi.' : 'Masuk menggunakan akun Google yang diberi akses.';
+  return new Response(`<!doctype html><html lang="id"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Ruang admin · abanggfaisal</title><main><h1>Ruang admin</h1><p>${message}</p>
+<a href="${path}/login">${profile.ok ? 'Ganti akun Google' : 'Masuk dengan Google'}</a></main></html>`,
+    {headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store'}});
+}
+
+
+async function handleAdminPreviewDecap(request, settings, assets, url, apiPath) {
+  const api = new URL(apiPath, url);
+  const profile = await adminAccess(new Request(api, {headers: request.headers}), settings, api);
+  if (!profile.ok) return profile;
+  const { owner, permissions } = await profile.json();
+  const allowed = feature => owner || Boolean(permissions[feature]);
+
+  const configResponse = await assets.fetch(new Request(new URL('/admin/config.yml',url)));
+  if (!configResponse.ok) return quizResponse({error:'configuration_unavailable'},503);
+  const source = (await configResponse.text()).replaceAll('\r','');
+  const [header,...sections] = source.split(/^  - name: /m);
+  const features = {'study-quiz-banks':'cbt','study-prescriptions':'recipes'};
+  const sectionsForUser = sections.filter(section => {
+    const feature = features[section.split('\n',1)[0]];
+    return feature && allowed(feature);
+  });
+  if (url.pathname.endsWith('/config.yml') && request.method === 'GET') {
+    const cleaned = header.replace(/^locale: .+$/m,'locale: admin-local').replace(/^backend:\n(?:[ \t]+[^\n]*\n)+/m,
+      'backend:\n  name: proxy\n  proxy_url: '+url.origin+apiPath+'/decap\n')
+      .replace(/^site_url: .+$/m,'site_url: '+url.origin);
+    return new Response(cleaned+sectionsForUser.map(section=>'  - name: '+section
+      .replace(/(name: (?:questions|recall)\n)( +)widget: list/g,(_,name,indent)=>name+indent+'widget: quiz-questions\n'+indent+'allow_edit: '+(owner||permissions.cbt?.includes('edit')||false))
+      .replace('create: true','create: false\n    delete: false')
+      .replace(/      - \{label: Status, name: status,.+/, '      - {name: status, widget: hidden, default: draft}')).join(''),{
+      headers:{'Content-Type':'text/yaml; charset=utf-8','Cache-Control':'private, no-store'}
+    });
+  }
+  if (request.method !== 'POST' || !url.pathname.endsWith('/decap')) return quizResponse({error:'method'},405);
+  if (request.headers.get('Origin') !== url.origin) return quizResponse({error:'origin'},403);
+  const payload = await request.json().catch(()=>null);
+  const {action,params={}} = payload ?? {};
+  if (action === 'info') return quizResponse({repo:'Ruang admin',publish_modes:['simple'],type:'local_fs'});
+  if (action === 'getMedia') return quizResponse([]);
+  if (action === 'getDeployPreview') return quizResponse(null);
+
+  const target = new URL(apiPath+'/items',url);
+  const result = await adminAccess(new Request(target,{headers:request.headers}),settings,target);
+  if (!result.ok) return result;
+  const {items} = await result.json();
+  const bankFiles = new Map([...sectionsForUser.join('').matchAll(/^        file: faisal-site\/public\/([a-z0-9-]+)-questions\.json$/gm)]
+    .map(([,bank])=>['faisal-site/public/'+bank+'-questions.json',bank]));
+  const folder = 'faisal-site/content/study-prescriptions';
+  function recipePath(row) { return folder+'/'+JSON.parse(row.content).id+'.json'; }
+  async function entry(file,label) {
+    let value;
+    if (bankFiles.has(file)) {
+      const bank = bankFiles.get(file);
+      const prefix = '/'+bank+'-questions';
+      const bankAsset = [...quizBankPaths].find(assetPath => assetPath.startsWith(prefix+'.')) ?? prefix+'.json';
+      const baseline = await assets.fetch(new Request(new URL(bankAsset,url)));
+      if (!baseline.ok) return null;
+      value = await baseline.json();
+      for (const section of ['questions','recall']) {
+        if (!Object.hasOwn(value,section)) continue;
+        value[section] = items.filter(row=>row.feature==='cbt').map(row=>({...row,data:JSON.parse(row.content)}))
+          .filter(row=>row.data.bank===bank && row.data.section===section)
+          .sort((a,b)=>a.data.id-b.data.id)
+          .map(({data:{bank,section,...data},title})=>({...data,question:title}));
+      }
+    } else if (allowed('recipes')) {
+      const row = items.find(item=>item.feature==='recipes' && recipePath(item)===file);
+      if (row) value = {...JSON.parse(row.content),title:row.title,
+        status:row.published?.title===row.title && row.published?.content===row.content?'published':'draft'};
+    }
+    if (!value) return null;
+    const id = await quizHash(JSON.stringify(value));
+    return {data:JSON.stringify({...value,_previewRevision:id}),file:{path:file,label,id}};
+  }
+  if (action === 'entriesByFolder' && allowed('recipes') && params.folder === folder) {
+    return quizResponse(await Promise.all(items.filter(row=>row.feature==='recipes').map(row=>entry(recipePath(row)))));
+  }
+  if (action === 'entriesByFiles' && Array.isArray(params.files) && params.files.length<=50 &&
+      params.files.every(file=>bankFiles.has(file?.path))) {
+    return quizResponse((await Promise.all(params.files.map(file=>entry(file.path,file.label)))).filter(Boolean));
+  }
+  if (action === 'getEntry') {
+    const value = await entry(params.path);
+    return value ? quizResponse(value) : quizResponse({error:'entry_not_found'},404);
+  }
+  if (action === 'persistEntry') {
+    const batch = params.dataFiles ?? [params.entry];
+    if (!Array.isArray(batch) || batch.length !== 1 || params.assets?.length) return quizResponse({error:'invalid_entry'},422);
+    const {path:file,raw,newPath} = batch[0] ?? {};
+    if (typeof raw !== 'string' || raw.length > 500000 || (newPath && newPath !== file)) {
+      return quizResponse({error:'invalid_entry'},422);
+    }
+    let value;
+    try { value = JSON.parse(raw); } catch { return quizResponse({error:'invalid_entry'},422); }
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return quizResponse({error:'invalid_entry'},422);
+
+    const saved = await entry(file);
+    if (!saved) return quizResponse({error:'entry_not_found'},404);
+    const previous = JSON.parse(saved.data);
+    if (value._previewRevision !== saved.file.id) return quizResponse({error:'Muat ulang paket sebelum menyimpan perubahan baru.'},409);
+    delete value._previewRevision;
+    const sorted = (_,v)=>v && typeof v==='object' && !Array.isArray(v)
+      ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])) : v;
+    let change;
+    if (bankFiles.has(file)) {
+      const bank = bankFiles.get(file);
+      const edits = [];
+      for (const section of ['questions','recall']) {
+        if (!previous[section] && !value[section]) continue;
+        if (!Array.isArray(previous[section]) || !Array.isArray(value[section]) ||
+            previous[section].length !== value[section].length) return quizResponse({error:'preview_requires_one_edit'},422);
+        for (const [index, next] of value[section].entries()) {
+          const before = previous[section][index];
+          if (JSON.stringify(before,sorted) === JSON.stringify(next,sorted)) continue;
+          if (!next || next.id !== before.id) return quizResponse({error:'invalid_question_id'},422);
+          const row = items.find(item=>item.feature==='cbt' && item.id===bank+':'+section+':'+next.id);
+          if (!row) return quizResponse({error:'entry_not_found'},404);
+          const {question,...fields} = next;
+          edits.push({feature:'cbt',id:row.id,revision:row.revision,title:question,
+            content:JSON.stringify({...fields,bank,section})});
+        }
+      }
+      if (edits.length!==1) return quizResponse({error:'preview_requires_one_edit'},422);
+      change = edits[0];
+    } else {
+      const row = items.find(item=>item.feature==='recipes' && recipePath(item)===file);
+      if (!row || value.id!==previous.id) return quizResponse({error:'invalid_recipe_id'},422);
+      const {title,status,...fields} = value;
+      change = {feature:'recipes',id:row.id,revision:row.revision,title,content:JSON.stringify(fields)};
+    }
+    const headers = new Headers(request.headers);
+    headers.set('Content-Type','application/json');
+    const response = await adminAccess(new Request(target,{method:'POST',headers,
+      body:JSON.stringify({...change,action:'edit'})}),settings,target);
+    return response.ok ? quizResponse({message:'Draf tersimpan'}) : response;
+  }
+  return quizResponse({error:'preview_editor_write_unavailable'},409);
+}
+
+
+async function publishAdminPreview(request, settings, env, url, path) {
+  if (request.method !== 'POST') return quizResponse({error:'method'},405);
+  if (request.headers.get('Origin') !== url.origin) return quizResponse({error:'origin'},403);
+  const profileUrl = new URL(path,url);
+  const profile = await adminAccess(new Request(profileUrl,{headers:request.headers}),settings,profileUrl);
+  if (!profile.ok) return profile;
+  const {owner,permissions} = await profile.json();
+  const input = await request.json().catch(()=>null);
+  if (typeof input?.id !== 'string' || input.id.length > 200 || !Number.isSafeInteger(input.revision)) {
+    return quizResponse({error:'invalid_revision'},400);
+  }
+  const db = settings.STUDY_ACCOUNTS_DB;
+  const token = quizCookie(request,settings.sessionCookieName);
+  const session = await db.prepare('SELECT admin_email_hash FROM quiz_login WHERE token_hash=? AND expires>?')
+    .bind(await quizHash(token),Date.now()).first();
+  if (!session) return quizResponse({error:'login'},401);
+  const authorized = owner ? ['recipes','cbt'] : Object.keys(permissions).filter(feature=>permissions[feature].includes('publish'));
+  if (!authorized.length) return quizResponse({error:'forbidden'},403);
+
+  const draft = await db.prepare('SELECT feature,content,published,revision FROM study_admin_items WHERE id=?')
+    .bind(input.id).first();
+  if (!draft || !authorized.includes(draft.feature)) return quizResponse({error:'forbidden'},403);
+  if (draft.revision !== input.revision) return quizResponse({error:'release_conflict'},409);
+  const data = JSON.parse(draft.content);
+  const contentError = message => quizResponse({error:message},422);
+  let quota = '';
+  let uniqueDraft;
+  let uniqueParams;
+  const quotaParams = [];
+  if (draft.feature === 'recipes') {
+    const error = previewRecipeError(data, previewRecipeBlocks);
+    if (error) return contentError('Resep ' + data.id + '. ' + error);
+    uniqueDraft = "json_extract(json_extract(other.published,'$.content'),'$.id')=?";
+    uniqueParams = [data.id];
+  } else {
+    const bankAsset = [...quizBankPaths].find(asset => quizBankName(asset) === data.bank);
+    if (!bankAsset && quizBankPaths.size) return contentError('Paket soal tidak ditemukan.');
+    const file = await env.ASSETS.fetch(new Request(new URL(bankAsset ?? ('/'+data.bank+'-questions.json'),url)));
+    if (!file.ok) return contentError('Paket soal tidak ditemukan.');
+    const bank = await file.json();
+    if (!Number.isSafeInteger(data.id) || !['questions','recall'].includes(data.section) ||
+        !Array.isArray(bank[data.section]) || !previewText(data.topic)) {
+      return contentError('Periksa paket, jenis soal, dan topik.');
+    }
+    if (data.section === 'questions' && (!Array.isArray(data.options) || data.options.length < 2 ||
+        data.options.length > 5 || !data.options.every(previewText) || !Number.isInteger(data.correct) ||
+        data.correct < 0 || data.correct >= data.options.length || !previewText(data.explanation))) {
+      return contentError('Periksa pilihan jawaban, kunci, dan pembahasan.');
+    }
+    if (data.section === 'recall' && !previewText(data.answer)) return contentError('Isi jawaban singkat.');
+    if (typeof data.image === 'string' && data.image.startsWith(adminImagePath)) {
+      const key = data.image.slice(adminImagePath.length);
+      if (!previewImageKey.test(key) || !env.ADMIN_PREVIEW_IMAGES || !await env.ADMIN_PREVIEW_IMAGES.get(key)) {
+        return contentError('Gambar tidak ditemukan. Unggah ulang gambar soal.');
+      }
+    } else if (data.image && (typeof data.image !== 'string' ||
+        !/^\/quiz-images\/[A-Za-z0-9_./-]+\.(?:jpe?g|png|webp|gif|avif)$/i.test(data.image) ||
+        data.image.split('/').includes('..'))) {
+      return contentError('Unggah gambar soal dari editor.');
+    }
+    uniqueDraft = `json_extract(json_extract(other.published,'$.content'),'$.bank')=?
+      AND json_extract(json_extract(other.published,'$.content'),'$.section')=?
+      AND json_extract(json_extract(other.published,'$.content'),'$.id')=?`;
+    uniqueParams = [data.bank,data.section,data.id];
+    const previous = draft.published && JSON.parse(JSON.parse(draft.published).content);
+    const minimum = bank.quota?.[previous?.topic];
+    if (data.section === 'questions' && previous?.topic !== data.topic && Number.isInteger(minimum) && minimum > 0) {
+      quota = `AND (SELECT COUNT(*) FROM study_admin_items other
+        WHERE other.feature='cbt' AND other.id<>i.id AND other.published IS NOT NULL
+          AND json_extract(json_extract(other.published,'$.content'),'$.bank')=?
+          AND json_extract(json_extract(other.published,'$.content'),'$.section')='questions'
+          AND json_extract(json_extract(other.published,'$.content'),'$.topic')=?) >= ?`;
+      quotaParams.push(data.bank, previous.topic, minimum);
+    }
+  }
+  const member = owner ? null : await db.prepare('SELECT email FROM study_admin_access WHERE email_hash=?')
+    .bind(session.admin_email_hash).first();
+  const id = crypto.randomUUID();
+  const grantCheck = owner ? '1' : `EXISTS (
+    SELECT 1 FROM study_admin_access a, json_each(a.permissions, '$.' || i.feature) permission
+    WHERE a.email_hash=? AND permission.value='publish'
+  )`;
+  const params = [id, owner ? 'Pemilik' : member?.email?.split('@')[0] ?? 'Anggota',
+    new Date().toISOString(),input.id,input.revision,authorized[0],authorized[1] ?? null];
+  if (!owner) params.push(session.admin_email_hash);
+  const prepare = db.prepare(`INSERT INTO study_admin_preview_release(id,item_id,revision,feature,actor,title,content,created_at,state)
+    SELECT ?,i.id,i.revision,i.feature,?,i.title,i.content,?,'building' FROM study_admin_items i
+    WHERE i.id=? AND i.revision=? AND i.feature IN (?,?) AND ${grantCheck}
+      AND EXISTS (SELECT 1 FROM quiz_login WHERE token_hash=? AND expires>?)
+      AND (i.published IS NULL OR json_extract(i.published,'$.content') <> i.content OR json_extract(i.published,'$.title') <> i.title)
+      AND NOT EXISTS (SELECT 1 FROM study_admin_items other WHERE other.feature=i.feature
+        AND other.id<>i.id AND other.published IS NOT NULL AND ${uniqueDraft})
+      ${quota}
+    ON CONFLICT(item_id,revision) DO UPDATE SET id=excluded.id,actor=excluded.actor,created_at=excluded.created_at,state='building'
+      WHERE study_admin_preview_release.state IN ('queued','failed')`).bind(...params, await quizHash(token), Date.now(), ...uniqueParams, ...quotaParams);
+  // The database trigger saves the exact revision and records the publication in the same transaction.
+  const finish = db.prepare("UPDATE study_admin_preview_release SET state='deployed' WHERE id=? AND state='building'").bind(id);
+  const [, result] = await db.batch([prepare,finish]);
+  return result.meta.changes ? quizResponse({id,state:'deployed'}) :
+    quota ? contentError('Kuota soal untuk topik sebelumnya belum terpenuhi, atau draf sudah berubah.') :
+    quizResponse({error:'release_conflict'},409);
 }

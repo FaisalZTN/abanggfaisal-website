@@ -28,6 +28,7 @@ jobs:
           python3 -m unittest discover -p 'test_*.py' -v
           node --check public/app.js
           node --check public/metpen-quiz.js
+          node --test test-admin-access.mjs test-admin-login.mjs test-preview-release.mjs
       - name: Start local production build
         run: |
           python3 faisal-site/check-serve.py > /tmp/site-server.log 2>&1 &
