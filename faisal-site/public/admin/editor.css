@@ -469,7 +469,7 @@ aside [data-testid="study_tutorials"] { --collection-icon: url("data:image/svg+x
 .quiz-bank-filter select { font:inherit; color:inherit; background:white; border:1px solid #adbedb; border-radius:8px; padding:8px 12px; max-width:100%; }
 body[data-bank-category="ksi"] li:has(a[href*="/study-quiz-banks/entries/"]):not(:has(a[href*="/study-quiz-banks/entries/ksi-"])),
 body[data-bank-category="knp"] li:has(a[href*="/study-quiz-banks/entries/"]):not(:has(a[href*="/study-quiz-banks/entries/knp-"])),
-body[data-bank-category="metpen"] li:has(a[href*="/study-quiz-banks/entries/"]):not(:has(a[href$="/study-quiz-banks/entries/metpen"])) { display:none; }
+body[data-bank-category="metpen"] li:has(a[href*="/study-quiz-banks/entries/"]):not(:has(a[href*="/study-quiz-banks/entries/metpen"])) { display:none; }
 
 body:has([class*="-CollectionContainer"]) [class*="-AppHeaderSiteLink"] {
   color:var(--ink); font-size:13px; font-weight:600; max-width:180px;
@@ -540,3 +540,30 @@ body:has(#drafts-dialog:not([hidden])) aside a[aria-current="page"] { background
 aside .admin-tool-list { margin:8px 0 0; padding:0; list-style:none; }
 
 body:has([class*="-CollectionContainer"]) aside a[class*="-SidebarNavLink"][data-testid] { z-index:0; }
+
+body[data-bank-list] ul[class*="-CardsGrid"] { grid-template-columns: minmax(0,1fr) !important; }
+body[data-bank-list] li[data-filtered] {display:none !important}
+.quiz-bank-filter input, #admin-form input, #admin-form select {
+  border:1px solid #adbedb; color:#112651; background:white; padding:9px 12px; font:inherit; border-radius:8px; max-width:100%;
+}
+#admin-form {border:0;border-radius:16px;width:min(420px,92vw);padding:26px;color:#142348;box-shadow:0 12px 60px #101d4533}
+#admin-form::backdrop {background:#0f21494d}
+#admin-form label {margin:18px 0;font-weight:600;display:block}
+#admin-form input,#admin-form select {width:100%;display:block;margin-top:6px}
+#admin-form footer {display:flex;justify-content:flex-end;gap:10px}
+#admin-form button,.admin-create,.mobile-preview button {font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;background:#edf2fc;color:#163882}
+#admin-form button[type=submit],.admin-create,.mobile-preview button[aria-pressed=true] {background:#1b409c;color:white}
+#admin-form [role=alert] {color:#a12820}
+.admin-create {margin-top:12px}
+.quiz-choice .correct-label {grid-column:2;grid-row:2;color:#116646;font-weight:600}
+.quiz-choice button {grid-column:3;grid-row:1}
+#draft-rows .change-line {white-space:pre-wrap}
+@media(max-width:820px){
+  body [class*="-EditorContainer"] [class*="-ToolbarContainer"] {padding-right:150px}
+  .mobile-preview button {padding:7px 9px;font-size:13px}
+  .quiz-bank-filter input {width:100%}
+}
+
+#admin-form [hidden] {display:none}
+#workspace-menu > button:first-child {padding:10px;background:transparent;color:inherit;cursor:pointer;border:0;font:inherit}
+#draft-rows .change-line {overflow-wrap:anywhere}

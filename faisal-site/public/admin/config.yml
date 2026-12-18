@@ -308,7 +308,7 @@ collections:
       - {label: Deskripsi SEO, name: seo_description, widget: text, required: false, hint: "Kosong = ringkasan; usahakan sekitar 150–160 karakter."}
       - {label: Status, name: status, widget: select, options: [draft, published], default: draft}
   - name: about_archive
-    label: Arsip Home
+    label: A Life in Frames
     files:
       - name: frames
         label: A Life in Frames
@@ -406,7 +406,7 @@ collections:
       - {label: Catatan sumber, name: note, widget: text, required: false}
 
   - name: study_lectures
-    label: Materi Kuliah Ruang Belajar
+    label: Jadwal & Materi Kuliah
     folder: faisal-site/content/study-lectures
     create: true
     extension: json

@@ -26,7 +26,7 @@ function pendingCollectionRows(rows, allowed) {
   return rows.filter(row => allowed(row.feature) && appliedVersions[row.path] !== row.revision)
     .map(row => ({
       id:row.path, revision:row.revision, title:row.title, feature:row.feature,
-      data:JSON.parse(row.draft) ?? {removed:true}, canPublish:allowed(row.feature,'publish'),
+      previous:collectionSources[row.path], data:JSON.parse(row.draft) ?? {removed:true}, canPublish:allowed(row.feature,'publish'),
       queued:row.queued === row.revision
     }));
 }
@@ -155,7 +155,7 @@ async function collectionUser(request,settings,url,path) {
     'SELECT admin_email_hash AS identity,email FROM quiz_login LEFT JOIN study_admin_access ON email_hash=admin_email_hash WHERE token_hash=?')
     .bind(await quizHash(token)).first();
   if (!row || (!owner && !row.email)) return quizResponse({error:'forbidden'},403);
-  return {owner,identity:row.identity,actor:owner?'Pemilik':row.email.split('@')[0],
+  return {owner,identity:row.identity,actor:await profileName(settings.STUDY_ACCOUNTS_DB,row.identity,owner?'Pemilik':'Anggota'),
     allowed:collectionPermission(owner,permissions)};
 }
 

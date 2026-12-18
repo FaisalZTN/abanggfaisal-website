@@ -138,6 +138,9 @@ admin_html = admin.read_text()
 for filename in ('editor.js', 'editor.css', 'journal-layout.js'):
     path = 'admin/' + filename
     admin_html = admin_html.replace('/' + path, asset(path))
+for filename in ('members.js','quiz-editor.js'):
+    path = 'admin/' + filename
+    admin_html = admin_html.replace('/'+path, '/'+path+'?v='+hashlib.sha256((D/path).read_bytes()).hexdigest()[:12])
 admin_preview = admin_html.replace('<meta charset="UTF-8">', '<meta charset="UTF-8"><meta name="admin-preview" content="1"><link rel="cms-config-url" type="text/yaml" href="/api/study-account/admin-preview/config.yml">')
 admin_preview = admin_preview.replace('pratinjau lokal', 'situs uji').replace('server lokal ini', 'situs uji ini').replace('secara lokal', 'ke situs uji')
 (D / 'admin/preview-editor.html').write_text(admin_preview, encoding='utf-8')
@@ -642,7 +645,8 @@ metpen_page = (P / 'templates/metpen-quiz.html').read_text(encoding='utf-8').for
 )
 quiz_paths = [quiz_fields[field + '_url'] for field in quiz_banks]
 quiz_packages = re.findall(r'<option value="([^"]+)" data-block=', metpen_page)
-quiz_worker = (P / 'admin-collections.js').read_text(encoding='utf-8')
+quiz_worker = (P / 'admin-packages.js').read_text(encoding='utf-8') + '\n'
+quiz_worker += (P / 'admin-collections.js').read_text(encoding='utf-8')
 quiz_worker = quiz_worker.replace('/* BUILD_MEDIA */ []', json.dumps([
     image.name for image in (P/'public/uploads').iterdir()
     if image.suffix.lower() in {'.jpg','.jpeg','.png','.webp','.gif','.avif'}]))

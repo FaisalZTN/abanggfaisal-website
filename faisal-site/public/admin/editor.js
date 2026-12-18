@@ -192,6 +192,12 @@ if (!window.CMS) {
     'knp-pretest-skill'
   ]) CMS.registerPreviewTemplate(file, quizPreview);
 
+  const registerPackage = () => {
+    const id = location.hash.split('/entries/')[1];
+    if (id?.includes('-paket-')) CMS.registerPreviewTemplate(id, quizPreview);
+  };
+  registerPackage();
+  window.addEventListener('hashchange',registerPackage);
   cmsStatus.hidden = true;
 }
 
@@ -216,3 +222,11 @@ document.addEventListener('keydown', event => {
 window.addEventListener('hashchange', () => {
   document.querySelector('.mobile-preview input').checked = false;
 });
+
+const tabs=document.querySelector('.mobile-preview');
+function previewTab(active) {
+  tabs.querySelector('input').checked=active;
+  tabs.querySelectorAll('button').forEach((button,index)=>button.setAttribute('aria-pressed',String(index===Number(active))));
+}
+tabs.querySelectorAll('button').forEach((button,index)=>button.onclick=()=>previewTab(Boolean(index)));
+window.addEventListener('hashchange',()=>previewTab(false));
