@@ -151,6 +151,11 @@ export function dashboard(profile,preview,profileLink,create,category,refreshCou
   }
   async function change(item,remove,blocks=false) {
     try {
+      const editing=location.hash.includes('/entries/');
+      if(editing && !document.querySelector('[class*="-BackStatusUnchanged"]')) {
+        await confirmAction('Simpan perubahan dahulu','Simpan atau batalkan perubahan soal sebelum mengelola paket.','',null,true);
+        return;
+      }
       if(blocks) {
         const linked=remove?await request('/links?id='+encodeURIComponent(item.id)):null;
         const path='faisal-site/content/study-blocks/'+item.id+'.json';
@@ -171,6 +176,7 @@ export function dashboard(profile,preview,profileLink,create,category,refreshCou
         if(!name)return;
         await request('/bank',{id:'bank:'+item.id,revision:item.revision||0,title:name,remove});
       }
+      if(editing && remove)location.hash='/collections/study-quiz-banks';
       await refresh();
       refreshCount();
       document.getElementById('draft-saved').hidden=false;
@@ -183,7 +189,7 @@ export function dashboard(profile,preview,profileLink,create,category,refreshCou
     const choices=el('div',null,'account-pop');
     choices.popover='auto';
     for(const [permission,text] of [['edit','Ubah nama'],['delete','Hapus']]) if(can(feature,permission)) {
-      choices.append(button(text,()=>{choices.hidePopover();change(item,permission==='delete',blocks);}));
+      choices.append(button(text,()=>{choices.hidePopover();change(blocks?item:catalog.banks.find(b=>b.id===item.id)||item,permission==='delete',blocks);}));
     }
     if(!choices.childElementCount||item.removed)return more;
     const trigger=button('⋯',()=>{
@@ -259,7 +265,7 @@ export function dashboard(profile,preview,profileLink,create,category,refreshCou
       }
     }
     if(active && main && panel.parentElement!==main) {
-      if(panel.parentElement!==main)main.append(panel);
+      main.append(panel);
       heading.querySelector('[class*="-CollectionTopRow"]')?.append(actions);
       render();
     }
@@ -270,14 +276,10 @@ export function dashboard(profile,preview,profileLink,create,category,refreshCou
       const text='Bank Soal / '+pkg.title;
       if(back.textContent!==text)back.textContent=text;
       const area=back.closest('[class*="-ToolbarSectionBackLink"]')?.parentElement;
-      if(area && can('cbt','edit')&&!area.querySelector('.edit-package')) {
-        const rename=button('Ubah nama',()=>change(catalog.banks.find(b=>b.id===id),false),'quiet edit-package');
-        area.append(rename);
-        if(can('cbt','delete'))area.append(button('Hapus paket',async()=>{
-          if(!document.querySelector('[class*="-BackStatusUnchanged"]'))return confirmAction('Simpan perubahan dahulu','Simpan atau batalkan perubahan soal sebelum menghapus paket.','',null,true);
-          await change(catalog.banks.find(b=>b.id===id),true);
-          if(catalog.banks.find(b=>b.id===id)?.removed)location.hash='/collections/study-quiz-banks';
-        },'quiet remove-package'));
+      if(area && !area.querySelector('.editor-options')) {
+        const tools=options(pkg);
+        tools.classList.add('editor-options');
+        area.append(tools);
       }
     }
     for(const [i,b] of [...document.querySelectorAll('button[class*="ButtonRound"][class*="Editor"]')].entries()) {
