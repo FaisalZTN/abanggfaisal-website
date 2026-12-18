@@ -1,4 +1,8 @@
-export const features = {recipes:'Resep Penyakit', cbt:'Latihan Soal & CBT'};
+export const features = {recipes:'Resep Penyakit', cbt:'Latihan Soal & CBT',
+  'study-osce-materials':'Materi OSCE',journal:'Journal',products:'Produk',
+  about_archive:'A Life in Frames',settings:'Profil personal',study_blocks:'Blok',
+  study_teachers:'Pengajar',study_lectures:'Materi dan Jadwal Kuliah',
+  study_comments:'Komentar publik',study_guidelines:'Guideline',study_tutorials:'Tutorial'};
 export const actions = {add:'Tambah', edit:'Edit', delete:'Hapus', publish:'Publish'};
 
 

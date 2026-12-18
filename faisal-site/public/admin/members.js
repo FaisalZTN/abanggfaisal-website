@@ -1,4 +1,4 @@
-import { memberForm } from './access/permissions.js';
+import { memberForm, features } from './access/permissions.js';
 
 const open = document.getElementById('members-open');
 const dialog = document.getElementById('members-dialog');
@@ -186,7 +186,7 @@ async function showActivity() {
     const records = await result.json();
     if (current !== viewRequest) return;
     notice.textContent = records.length ? 'Menampilkan hingga 100 aktivitas terbaru.' : 'Belum ada aktivitas pada rentang ini.';
-    const actions = {add:'Membuat draf',edit:'Menyimpan perubahan',publish:online?`Menerbitkan ke ${siteLabel}`:'Menerbitkan lokal',discard:'Membuang draf',delete:'Menghapus entri'};
+    const actions = {queued:'Mengirim ke Cloudflare',add:'Membuat draf',edit:'Menyimpan perubahan',publish:online?`Menerbitkan ke ${siteLabel}`:'Menerbitkan lokal',discard:'Membuang draf',delete:'Menghapus entri'};
     const timeline = document.createElement('div');
     timeline.className = 'activity-timeline';
     for (const {actor,time,feature,action,title} of records) {
@@ -195,7 +195,7 @@ async function showActivity() {
       const heading = document.createElement('strong');
       heading.textContent = title;
       const meta = document.createElement('small');
-      meta.textContent = feature==='recipes'?'Resep Penyakit':'Bank Soal';
+      meta.textContent = features[feature];
       description.append(heading,meta);
       const who = document.createElement('div');
       const person = document.createElement('strong');
@@ -239,7 +239,8 @@ async function showDrafts(change, selectedDraft, action = 'publish') {
         result.status===403 ? 'Izin publish tidak tersedia.' : online?'Server belum bisa memproses penerbitan.':'Publikasi dibatalkan. Periksa log server lokal.');
       if(online && action==='publish'){
         const {state}=await result.json();
-        if (state !== 'deployed') throw Error('Penerbitan belum selesai. Buka ulang Tinjau draf.');
+        if (state === 'queued') change = 'queued';
+        else if (state !== 'deployed') throw Error('Penerbitan belum selesai. Buka ulang Tinjau draf.');
       }
     }
     const result = await fetch(endpoint+'/pending');
@@ -247,14 +248,21 @@ async function showDrafts(change, selectedDraft, action = 'publish') {
     const drafts = await result.json();
     if (current !== viewRequest) return;
     list.replaceChildren();
-    notice.textContent = change ? (action==='discard' ? 'Draf dibuang.' : online?`Sudah terbit di ${siteLabel}.`:'Terbit di pratinjau lokal.') : drafts.length ? online?`Draf tersimpan. Periksa sebelum menerbitkan ke ${siteLabel}.`:'Draf tersimpan. Situs lokal baru berubah setelah draf diterbitkan.' : 'Belum ada draf.';
-    for (const {id,revision,title,feature,data,canPublish,canDiscard} of drafts) {
+    notice.textContent = change === 'queued' ? 'Cloudflare sedang memperbarui situs. Buka lagi Tinjau draf untuk memeriksa hasilnya.' : change ? (action==='discard' ? 'Draf dibuang.' : online?`Sudah terbit di ${siteLabel}.`:'Terbit di pratinjau lokal.') : drafts.length ? online?`Draf tersimpan. Periksa sebelum menerbitkan ke ${siteLabel}.`:'Draf tersimpan. Situs lokal baru berubah setelah draf diterbitkan.' : 'Belum ada draf.';
+    for (const {id,revision,title,feature,data,canPublish,canDiscard,queued} of drafts) {
       const row = document.createElement('details');
       const label = document.createElement('summary');
-      label.textContent = (feature==='recipes'?'Resep Penyakit':data.bank+' · '+data.id)+' — '+title;
+      label.textContent = (feature==='cbt'?data.bank+' · '+data.id:features[feature])+' — '+title;
       const content = document.createElement('p');
       content.textContent = feature === 'recipes' ? (data.summary || 'Buka formulir untuk melihat isi resep.') :
         ([data.topic, data.explanation || data.answer].filter(Boolean).join(' · ') || 'Draf soal tersimpan.');
+      if (!['recipes','cbt'].includes(feature)) {
+        content.textContent = data.removed ? 'Hapus entri dari situs' :
+          JSON.stringify(data, null, 2);
+        content.style.whiteSpace = 'pre-wrap';
+        content.style.overflowWrap = 'anywhere';
+        if (queued) label.textContent += ' (menunggu hasil build)';
+      }
       if (!canPublish) {
         const hint = document.createElement('p');
         hint.textContent = 'Draf ini dapat diterbitkan oleh pemilik atau editor yang punya izin Publish.';

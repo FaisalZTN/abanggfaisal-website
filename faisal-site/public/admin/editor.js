@@ -7,7 +7,7 @@ if (!window.CMS) {
       name: 'postSave',
       handler: ({entry}) => {
         const collection = entry.get('collection');
-        if (['study-prescriptions','study-quiz-banks'].includes(collection)) {
+        if (document.querySelector('meta[name=admin-preview]') || ['study-prescriptions','study-quiz-banks'].includes(collection)) {
           window.dispatchEvent(new CustomEvent('local-draft-saved', {detail:collection}));
         }
       },

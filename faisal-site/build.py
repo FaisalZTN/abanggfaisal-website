@@ -1,5 +1,6 @@
 import base64, json, html, pathlib, shutil, os, re, hashlib, subprocess
 from urllib.parse import urlparse
+from collection_build import apply_collections, sources
 from build_deps import ensure
 ensure()
 from study import build_study
@@ -9,6 +10,7 @@ from foundation import structured_data
 from images import optimize, tag, ASSETS
 from editorial import normalize, media, render_article, available, label, https_url
 P=pathlib.Path(__file__).parent
+collection_versions = apply_collections(P)
 D=P/'dist'
 if D.exists(): shutil.rmtree(D)
 shutil.copytree(P/'public',D)
@@ -640,7 +642,13 @@ metpen_page = (P / 'templates/metpen-quiz.html').read_text(encoding='utf-8').for
 )
 quiz_paths = [quiz_fields[field + '_url'] for field in quiz_banks]
 quiz_packages = re.findall(r'<option value="([^"]+)" data-block=', metpen_page)
-quiz_worker = (P / 'admin-preview-content.js').read_text(encoding='utf-8') + '\n'
+quiz_worker = (P / 'admin-collections.js').read_text(encoding='utf-8')
+quiz_worker = quiz_worker.replace('/* BUILD_MEDIA */ []', json.dumps([
+    image.name for image in (P/'public/uploads').iterdir()
+    if image.suffix.lower() in {'.jpg','.jpeg','.png','.webp','.gif','.avif'}]))
+quiz_worker = quiz_worker.replace('/* BUILD_VERSIONS */ {}', json.dumps(collection_versions))
+quiz_worker = quiz_worker.replace('/* BUILD_COLLECTIONS */ {}', json.dumps(sources(P)))
+quiz_worker += '\n' + (P / 'admin-preview-content.js').read_text(encoding='utf-8') + '\n'
 quiz_worker += (P / 'study_account_worker.js').read_text(encoding='utf-8')
 quiz_worker = quiz_worker.replace('/* BUILD_RECIPE_BLOCKS */ {}', json.dumps({
     entry['id']: entry['title'] for source in (P / 'content/study-blocks').glob('*.json')
