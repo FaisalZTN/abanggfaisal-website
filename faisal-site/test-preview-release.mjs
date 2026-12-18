@@ -55,7 +55,7 @@ test('Decap preview: editor saves, owner reviews, publish permission checked aga
  assert.equal(JSON.parse(published).title,'Contoh uji');
  assert.deepEqual(await (await send('member','/pending')).json(),[]);
  const log=await (await send('member','/activity')).json();
- assert.deepEqual(log.map(r=>[r.actor,r.action]),[['Pemilik','publish'],['member','edit']]);
+ assert.deepEqual(log.map(r=>[r.actor,r.action]),[['Pemilik','publish'],['Anggota','edit']]);
 });
 
 test('Guest refreshes published questions at the same URL and retains the latest offline copy', async () => {
@@ -85,6 +85,8 @@ test('Guest refreshes published questions at the same URL and retains the latest
 
 test('Collection grants allow lecture drafts but block direct publication and profile reads', async () => {
  const {db,sql}=database();
+ for(const file of ['0004_admin_preview_activity','0005_admin_preview_release','0006_admin_preview_finalize'])
+   sql.exec(readFileSync('migrations/study-accounts/'+file+'.sql','utf8'));
  const origin='https://test.invalid', path='/api/study-account/admin-preview';
  const env={ADMIN_PREVIEW_ENABLED:'1',ADMIN_PREVIEW_ORIGIN:origin,ADMIN_PREVIEW_DB:db,
  ADMIN_PREVIEW_GOOGLE_CLIENT_ID:'fixture',ADMIN_PREVIEW_GOOGLE_CLIENT_SECRET:'fixture',
@@ -132,6 +134,38 @@ test('Collection grants allow lecture drafts but block direct publication and pr
  const [change]=await (await handleQuizAccount(new Request(exportUrl,{headers}),env,exportUrl)).json();
  assert.equal(change.path,file);
  assert.equal(JSON.parse(change.snapshot).status,'published');
+ const pkg={title:'Paket uji',block:'ksi'};
+ assert.equal((await send('member','/package',pkg)).status,403);
+ await grant({cbt:['add']});
+ assert.ok((await send('member','/profile',{name:'Nara'})).ok);
+ assert.equal((await (await send('member','/session')).json()).displayName,'Nara');
+ assert.equal((await (await send('owner','/session')).json()).displayName,'Pemilik');
+ const {id}=await (await send('member','/package',pkg)).json();
+ assert.match(id,/^ksi-paket-/);
+ const [empty]=await (await send('member','/pending')).json();
+ assert.equal((await send('owner','/release',empty)).status,422);
+ const bank='faisal-site/public/'+id+'-questions.json';
+ const getBank=()=>decap('getEntry',{path:bank});
+ const record=await (await getBank()).json();
+ const data=JSON.parse(record.data);
+ assert.deepEqual(data.questions,[]);
+ data.questions.push({id:1,question:'Uji?',options:['A','B'],correct:0,explanation:'Uji'});
+ const save=()=>decap('persistEntry',{entry:{path:bank,raw:JSON.stringify(data)}});
+ assert.equal((await save()).status,200);
+ assert.equal((await save()).status,409);
+ const [ready]=await (await send('member','/pending')).json();
+ assert.equal((await send('member','/release',ready)).status,403);
+ const publicUrl=new URL('/api/study-account/packages/'+id,origin);
+ const read=()=>handleQuizAccount(new Request(publicUrl),env,publicUrl);
+ assert.equal((await read()).status,404);
+ await grant({cbt:['publish']});
+ assert.equal((await send('member','/release',ready)).status,200);
+ assert.equal((await (await read()).json()).questions[0].question,'Uji?');
+ assert.equal((await (await send('member','/activity')).json())[0].actor,'Nara');
+ await grant({recipes:['add']});
+ const recipe={path:'faisal-site/content/study-prescriptions/contoh.json',raw:JSON.stringify({id:'contoh',title:'Contoh',summary:'Uji'})};
+ assert.equal((await decap('persistEntry',{entry:recipe})).status,200);
+ assert.equal((await (await send('member','/pending')).json())[0].title,'Contoh');
  await grant({});
  assert.equal((await decap('getEntry',{path:file})).status,403);
 });

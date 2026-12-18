@@ -1137,7 +1137,7 @@
   }
 
   async function readBank(url, signal) {
-    if (previewId || url.startsWith(cbtApi + '/')) {
+    if (previewId || url.startsWith(cbtApi + '/') || url.startsWith('/api/study-account/packages/')) {
       const response = await fetch(url, { signal });
       if (!response.ok) throw new Error('Bank soal gagal dimuat');
       const data = await response.json();
@@ -1303,13 +1303,18 @@
       return option;
     }
     try {
-      const response = await fetch(cbtApi, {signal: AbortSignal.timeout(2000)});
-      if (!response.ok) return;
-      const data = await response.json();
-      for (const pkg of data.packages) {
-        if (!idPattern.test(pkg.id) || ![...el('block').options].some(option => option.value === pkg.block)) continue;
-        const option = new Option(`${pkg.title} · ${pkg.count} soal`, 'impor-' + pkg.id);
-        Object.assign(option.dataset, {block: pkg.block, bank: cbtApi + '/' + pkg.id, label: pkg.title, imported: ''});
+      const sources = [cbtApi, '/api/study-account/packages'];
+      const catalogs = await Promise.all(sources.map(async source => {
+        try {
+          const response = await fetch(source, {signal: AbortSignal.timeout(5000)});
+          return response.ok ? (await response.json()).packages : [];
+        } catch { return []; }
+      }));
+      for (const [index, catalog] of catalogs.entries()) for (const pkg of catalog) {
+        const custom = index === 1;
+        if (!(custom ? /^(ksi|knp|metpen)-paket-[a-f0-9-]{36}$/.test(pkg.id) : idPattern.test(pkg.id)) || ![...el('block').options].some(option => option.value === pkg.block)) continue;
+        const option = new Option(`${pkg.title} · ${pkg.count} soal`, custom ? pkg.id : 'impor-' + pkg.id);
+        Object.assign(option.dataset, {block: pkg.block, bank: sources[index] + '/' + pkg.id, label: pkg.title, imported: ''});
         packages.push(option);
         try { contributions.set(option.value, readXP(JSON.parse(localStorage.getItem(option.value)))); } catch {}
       }

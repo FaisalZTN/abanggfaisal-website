@@ -268,7 +268,7 @@ test('Cloud preview stores private question images for authorized CBT editors',a
   assert.equal((await release()).status,200);
   assert.equal((await release()).status,409);
   const history=await (await send(basePath+'/activity?range=hour')).json();
-  assert.deepEqual(history.map(({actor,action,title})=>({actor,action,title})),[{actor:'member',action:'publish',title:'Draf uji'},{actor:'member',action:'add',title:'Draf uji'}]);
+  assert.deepEqual(history.map(({actor,action,title})=>({actor,action,title})),[{actor:'Anggota',action:'publish',title:'Draf uji'},{actor:'Anggota',action:'add',title:'Draf uji'}]);
   sql.prepare('DELETE FROM study_admin_access WHERE email_hash=?').run(identity);
   assert.equal((await send(file)).status,403);
   assert.equal((await send(basePath+'/activity')).status,403);

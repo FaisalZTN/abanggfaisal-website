@@ -226,7 +226,12 @@ async function publishedPreviewImage(env, key) {
   const published = await env.ADMIN_PREVIEW_DB.prepare(`SELECT 1 FROM study_admin_items
     WHERE feature='cbt' AND published IS NOT NULL
       AND json_extract(json_extract(published,'$.content'),'$.image')=? LIMIT 1`).bind(adminImagePath + key).first();
-  if (!published) return new Response(null,{status:404});
+  if (!published) {
+    const db=await packageStore(env.ADMIN_PREVIEW_DB);
+    const match=await db.prepare(`SELECT 1 FROM admin_packages p,json_each(p.published) q
+      WHERE json_extract(q.value,'$.image')=? LIMIT 1`).bind(adminImagePath+key).first();
+    if (!match) return new Response(null,{status:404});
+  }
   const image = await env.ADMIN_PREVIEW_IMAGES.get(key);
   if (!image) return new Response(null,{status:404});
   return new Response(image.body,{headers:{

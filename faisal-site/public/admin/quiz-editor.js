@@ -92,6 +92,7 @@
               return h('div',{className:'quiz-choice',key:i},
                 h('input',{type:'radio',name:forID+'-answer',checked:q.correct===i,disabled:!editable,'aria-label':'Pilihan '+letter+' benar',onChange:()=>patch({correct:i})}),
                 h('label',null,letter,h('textarea',{rows:2,value:option,readOnly:!editable,'aria-label':'Pilihan '+letter,onChange:event=>patch({options:q.options.map((text,j)=>i===j?event.target.value:text)})})),
+                q.correct===i && h('small',{className:'correct-label'},'Jawaban benar'),
                 editable && q.options.length>2 && h('button',{type:'button','aria-label':'Hapus pilihan '+letter,onClick:()=>patch({
                   options:q.options.filter((_,j)=>j!==i),
                   correct:q.correct===i?null:q.correct>i?q.correct-1:q.correct,

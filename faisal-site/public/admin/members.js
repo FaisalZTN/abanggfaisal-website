@@ -52,10 +52,68 @@ dialog.onclose = () => document.querySelector('[popovertarget="workspace-menu"]'
 if (online || ['127.0.0.1','localhost'].includes(location.hostname)) {
   const preview = await fetch(online ? endpoint+'/session' : '/api/study-account').then(r => r.json()).catch(() => null);
   if (preview?.mode === 'local' && preview.memberStorage) {
+    const profile=await fetch(endpoint).then(r=>r.json());
+    const canAdd = feature => online && (profile.owner || profile.permissions?.[feature]?.includes('add'));
+    const modal=document.getElementById('admin-form');
+    const form=modal.querySelector('form');
+    const nameField=form.elements.namedItem('name');
+    const block=form.elements.namedItem('block');
+    const warning=form.querySelector('[role=alert]');
+    const submit=form.querySelector('[type=submit]');
+    form.querySelector('[type=button]').onclick=()=>modal.close();
+    function entryForm(pkg) {
+      form.querySelector('h2').textContent=pkg?'Tambah paket soal':'Profil saya';
+      block.parentElement.hidden=!pkg;
+      block.disabled=!pkg;
+      block.value=category.value || 'ksi';
+      nameField.maxLength=pkg?100:40;
+      nameField.value=pkg?'':preview.displayName;
+      form.querySelector('span').textContent=pkg?'Nama paket':'Nama tampilan di Ruang Admin dan riwayat';
+      submit.textContent=pkg?'Simpan sebagai draf':'Simpan nama';
+      warning.textContent='';
+      modal.showModal();
+      nameField.focus();
+      form.onsubmit=async event=>{
+        event.preventDefault();
+        if (submit.disabled) return;
+        const name=nameField.value.trim();
+        if (!name) { warning.textContent='Isi nama terlebih dahulu.'; return; }
+        submit.disabled=true;
+        try {
+          const response=await fetch(endpoint+(pkg?'/package':'/profile'),{
+            method:'POST',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify(pkg?{title:name,block:block.value}:{name})
+          });
+          if (!response.ok) throw Error(response.status===403?'Izin berubah. Muat ulang halaman.':'Belum tersimpan. Periksa nama dan coba lagi.');
+          const data=await response.json();
+          modal.close();
+          if (pkg) {
+            location.hash='/collections/study-quiz-banks/entries/'+data.id;
+            location.reload();
+          } else {
+            preview.displayName=data.displayName;
+            updateHint();
+          }
+        } catch(error) { warning.textContent=error.message; }
+        finally { submit.disabled=false; }
+      };
+    }
+    const profileLink=document.createElement('button');
+    profileLink.textContent='Profil saya';
+    profileLink.onclick=()=>{profileLink.parentElement.hidePopover();entryForm(false);};
+    if (online) document.getElementById('workspace-menu').prepend(profileLink);
+    const create=document.createElement('button');
+    create.className='admin-create';
     const draftsLink = document.createElement('button');
     draftsLink.type = 'button';
     draftsLink.className = 'drafts-nav-link';
     draftsLink.textContent = 'Tinjau draf';
+    draftsLink.id='review-count';
+    async function refreshCount() {
+      const rows=await fetch(endpoint+'/pending').then(r=>r.json()).catch(()=>null);
+      if (Array.isArray(rows)) draftsLink.textContent='Tinjau draf ('+rows.length+')';
+    }
+    refreshCount();
     draftsLink.setAttribute('aria-expanded','false');
     const panel = document.getElementById('drafts-dialog');
     const activityLink = document.createElement('button');
@@ -80,6 +138,8 @@ if (online || ['127.0.0.1','localhost'].includes(location.hostname)) {
     }
     window.addEventListener('local-draft-saved', event => {
       savedCollection = event.detail;
+      refreshCount();
+      review.dataset.saved=decodeURIComponent(location.hash.split("/").pop());
       saved.hidden = false;
       syncSavedAction();
     });
@@ -116,17 +176,25 @@ if (online || ['127.0.0.1','localhost'].includes(location.hostname)) {
     window.addEventListener('hashchange', closeDrafts);
     const filter = document.createElement('label');
     filter.className = 'quiz-bank-filter';
-    filter.append('Kategori paket');
+    const find=document.createElement('input');
+    find.type='search';
+    find.placeholder='Cari nama paket';
+    find.setAttribute('aria-label',find.placeholder);
+    find.oninput=updateHint;
+    filter.append(find,'Blok');
     const category = document.createElement('select');
     for (const [value, label] of [
       ['', 'Semua paket'], ['ksi', 'Blok KSI'], ['knp', 'Blok KNP'], ['metpen', 'Metodologi Penelitian II'],
     ]) category.add(new Option(label, value));
+    category.setAttribute('aria-label','Blok');
     filter.append(category);
     function updateHint() {
       const note = document.getElementById('local-draft-note');
       const sidebar = document.querySelector('aside[class*="-SidebarContainer"]');
       const navigation = sidebar?.querySelector('[class*="-SidebarNavList"]');
-      if (navigation && navigation.nextElementSibling !== toolsList) navigation.after(toolsList);
+      if (navigation && navigation.previousElementSibling !== toolsList) navigation.before(toolsList);
+      const search=sidebar?.querySelector('input');
+      if (search) search.placeholder='Cari konten';
       const main = document.querySelector('main[class*="-CollectionMain"]');
       if (main && panel.parentElement !== main) main.prepend(panel);
       if (openAfterSave && main && location.hash === '#/collections/' + savedCollection) {
@@ -141,6 +209,25 @@ if (online || ['127.0.0.1','localhost'].includes(location.hostname)) {
       const bankList = /^#\/collections\/study-quiz-banks\/?$/.test(location.hash);
       const heading = document.querySelector('[class*="-CollectionTopContainer"]');
       note.hidden = !heading || !/^#\/collections\/study-(quiz-banks|prescriptions)\/?$/.test(location.hash);
+      document.body.toggleAttribute('data-bank-list',bankList);
+      const feature=bankList?'cbt':'recipes';
+      if (!note.hidden && canAdd(feature)) {
+        const text=bankList?'+ Tambah paket soal':'+ Tambah resep penyakit';
+        if (create.textContent!==text) create.textContent=text;
+        create.onclick=bankList?()=>entryForm(true):()=>{location.hash='/collections/study-prescriptions/new';};
+        if (create.parentElement!==heading) heading.append(create);
+      } else if (create.isConnected) create.remove();
+      if (bankList) for (const link of main?.querySelectorAll('a[href*="/study-quiz-banks/entries/"]') || []) {
+        const walker=document.createTreeWalker(link,NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node=walker.nextNode())) {
+          if (!node.nodeValue.trim()) continue;
+          node.fullTitle ??= node.nodeValue;
+          node.nodeValue=category.value?node.fullTitle.replace(/^(KSI|KNP|METPEN)\s*·\s*/i,''):node.fullTitle;
+          link.closest('li')?.toggleAttribute('data-filtered',!node.fullTitle.toLowerCase().includes(find.value.trim().toLowerCase()));
+          break;
+        }
+      }
       document.body.dataset.bankCategory = bankList ? category.value : '';
       if (bankList && heading && filter.parentElement !== heading) heading.append(filter);
       else if (!bankList && filter.isConnected) filter.remove();
@@ -161,7 +248,7 @@ if (online || ['127.0.0.1','localhost'].includes(location.hostname)) {
     const logout = document.getElementById('admin-logout');
     if (online) logout.action = endpoint+'/logout';
     logout.hidden=false;
-    const profile=await fetch(endpoint).then(r=>r.json());
+
     document.getElementById('cbt-import').hidden=!profile.owner;
     if (profile.owner) open.hidden = false;
   }
@@ -254,18 +341,47 @@ async function showDrafts(change, selectedDraft, action = 'publish') {
     if (current !== viewRequest) return;
     list.replaceChildren();
     notice.textContent = change === 'queued' ? 'Cloudflare sedang memperbarui situs. Buka lagi Tinjau draf untuk memeriksa hasilnya.' : change ? (action==='discard' ? 'Draf dibuang.' : online?`Sudah terbit di ${siteLabel}.`:'Terbit di pratinjau lokal.') : drafts.length ? online?`Draf tersimpan. Periksa sebelum menerbitkan ke ${siteLabel}.`:'Draf tersimpan. Situs lokal baru berubah setelah draf diterbitkan.' : 'Belum ada draf.';
-    for (const {id,revision,title,feature,data,canPublish,canDiscard,queued} of drafts) {
+    document.getElementById('review-count').textContent='Tinjau draf ('+drafts.length+')';
+    if (change && action==='publish' && change!=='queued' && selectedDraft?.dataset.site && online) {
+      const link=document.createElement('a');
+      link.href=selectedDraft.dataset.site;
+      link.textContent='Lihat di situs';
+      link.target='_blank';
+      link.rel='noopener';
+      notice.append(' ',link);
+    }
+    const target=review.dataset.saved;
+    delete review.dataset.saved;
+    for (const {id,revision,title,feature,data,previous,canPublish,canDiscard,queued} of drafts) {
       const row = document.createElement('details');
       const label = document.createElement('summary');
-      label.textContent = (feature==='cbt'?data.bank+' · '+data.id:features[feature])+' — '+title;
-      const content = document.createElement('p');
-      content.textContent = feature === 'recipes' ? (data.summary || 'Buka formulir untuk melihat isi resep.') :
-        ([data.topic, data.explanation || data.answer].filter(Boolean).join(' · ') || 'Draf soal tersimpan.');
+      if (feature==='cbt') row.dataset.site='/ruang-belajar/latihan-soal/';
+      if (feature==='recipes') row.dataset.site='/ruang-belajar/resep/'+encodeURIComponent(data.id)+'/';
+      const pack=feature==='cbt' && Array.isArray(data.questions);
+      const prefix=pack?'Paket soal':feature==='cbt'?data.bank+' · '+data.id:features[feature];
+      label.textContent=prefix+' — '+title;
+      row.open=!!target && (data.bank===target || data.id===target || id.endsWith('/'+target+'.json'));
+      const content=document.createElement('div');
+      const fields={title:'Judul',question:'Pertanyaan',correct:'Jawaban benar',options:'Pilihan',answer:'Jawaban',explanation:'Pembahasan',topic:'Topik',image:'Gambar',summary:'Ringkasan',questions:'Soal',source:'Sumber',notes:'Catatan',diagnosis:'Diagnosis',regimens:'Terapi',name:'Nama',date:'Tanggal',description:'Keterangan',removed:'Hapus dari situs'};
+      function diff(old,value,key='') {
+        if (old===value) return;
+        if ((value && typeof value==='object') || (old && typeof old==='object')) {
+          for (const field of new Set([...Object.keys(old||{}),...Object.keys(value||{})])) {
+            if (field.startsWith('_') || ['bank','id','section'].includes(field)) continue;
+            const part=Array.isArray(value||old)?String(Number(field)+1):fields[field]||field.replaceAll('_',' ');
+            diff(old?.[field],value?.[field],(key+' '+part).trim());
+          }
+          return;
+        }
+        const line=document.createElement('p');
+        line.className='change-line';
+        const format=v=>v==null?'Kosong':key.endsWith('Jawaban benar')?String.fromCharCode(65+v):String(v);
+        line.textContent=key+' · '+(old==null?'':format(old)+' → ')+format(value);
+        content.append(line);
+      }
+      diff(previous,data);
+      if (pack && !data.questions.length) content.textContent='Paket kosong. Tambahkan minimal satu soal sebelum menerbitkan.';
       if (!['recipes','cbt'].includes(feature)) {
-        content.textContent = data.removed ? 'Hapus entri dari situs' :
-          JSON.stringify(data, null, 2);
-        content.style.whiteSpace = 'pre-wrap';
-        content.style.overflowWrap = 'anywhere';
         if (queued) {
           label.textContent += ' (menunggu Cloudflare)';
           const hint = document.createElement('p');
@@ -279,15 +395,15 @@ async function showDrafts(change, selectedDraft, action = 'publish') {
         row.append(label, content, hint);
       }
       if (canPublish) row.append(label, content);
-      if (feature === 'recipes') {
+      if (feature === 'recipes' || feature === 'cbt') {
         const edit = document.createElement('a');
         edit.className = 'draft-edit';
-        edit.href = '#/collections/study-prescriptions/entries/' + encodeURIComponent(data.id);
-        edit.textContent = 'Revisi resep';
-        edit.addEventListener('click', () => review.close());
+        edit.href = feature==='cbt'?'#/collections/study-quiz-banks/entries/'+encodeURIComponent(data.bank):'#/collections/study-prescriptions/entries/' + encodeURIComponent(data.id);
+        edit.textContent = feature==='cbt'?'Buka paket':'Revisi resep';
+        edit.addEventListener('click', () => { review.hidden=true; });
         label.after(edit);
       }
-      if (canPublish && !queued) {
+      if (canPublish && !queued && !(pack && !data.questions.length)) {
         const button = document.createElement('button');
         button.textContent = online?`Terbitkan ke ${siteLabel}`:'Terbitkan lokal';
         button.onclick = () => showDrafts({id,revision}, row);
