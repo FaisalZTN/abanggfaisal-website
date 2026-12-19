@@ -145,7 +145,7 @@ export function dashboard(profile,preview,profileLink,create,category,refreshCou
   menu.popover='auto';
   const role=profile.owner?'Pemilik':'Anggota';
   menu.append(el('strong',role),profileLink);
-  if (profile.owner) menu.append(document.getElementById('members-open'));
+  if (profile.owner) menu.append(document.getElementById('members-open'), document.getElementById('study-access-open'));
   menu.append(document.getElementById('admin-logout'));
   account.append(toggle,menu);
   menu.querySelector('strong').textContent=role;

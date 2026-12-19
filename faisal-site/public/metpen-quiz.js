@@ -342,6 +342,7 @@
 
   const accountPath = '/api/study-account';
   let accountMode = 'loading';
+  let privateStudy = false;
   let accountProgress;
   let pendingSave = false;
   let saveRequest;
@@ -359,6 +360,15 @@
       if (!['local', 'guest', 'account'].includes(info.mode)) throw new Error();
       accountMode = info.mode;
       if (accountMode === 'account') {
+        privateStudy = info.privateStudy === true;
+        if (privateStudy && !Object.keys(info.sessions).length && !info.history.length) {
+          try {
+            if (localStorage.getItem(historyKey) || packages.some(option => localStorage.getItem(option.value))) {
+              accountMode = 'local';
+              return;
+            }
+          } catch {}
+        }
         accountProgress = info;
         contributions.clear();
         for (const option of packages) contributions.set(option.value, readXP(info.sessions[option.value]));
@@ -1147,7 +1157,7 @@
       return data;
     }
     const cacheKey = 'study-quiz-bank:' + url;
-    const local = accountMode === 'local';
+    const local = accountMode === 'local' && !privateStudy;
     // Publishing changes the bank without changing its asset URL.
     let response;
     try {
@@ -1383,7 +1393,10 @@
         'Masuk dengan Google untuk mulai dan menyimpan progres di akunmu.')
       : accountMode === 'account' ? 'Progres tersinkron antarperangkat'
         : 'Login sedang tidak tersedia. Muat ulang untuk mencoba lagi.';
-    el('account-logout').hidden = accountMode !== 'account';
+    el('account-logout').hidden = accountMode !== 'account' && !privateStudy;
+    if (privateStudy && accountMode === 'local') {
+      el('account-logout').action = accountPath + '/logout?return=' + accountReturn();
+    }
     el('profile-storage').textContent = accountMode === 'account' ? 'Profil akun' : 'Profil lokal';
     if (accountMode === 'account') {
       el('history-note').textContent = 'Hingga 10 sesi terakhir tersimpan di akunmu.';
