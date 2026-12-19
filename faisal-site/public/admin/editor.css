@@ -1272,6 +1272,53 @@ body[data-collection] [class*="-StyledListItemTopBar"][data-title] :is(button,[a
   flex: 0 0 42px; min-width: 42px; min-height: 42px; color: var(--admin-ink);
 }
 body[data-collection] [class*="-StyledListItemTopBar"][data-title] :is(button,[aria-roledescription="sortable"]):hover { background: var(--admin-wash); }
+/* Keep the documentation summary and its actions on one row. */
+body[data-collection="about_archive"] {
+  [class*="-ListItem-listControlItem"]:has(> [data-field="entries"] + [class*="-NestedObjectLabel"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    background: var(--admin-raised);
+
+    > [data-field="entries"] { grid-area: 1 / 2; }
+    > [data-field="entries"]::after { content: none; }
+    > [class*="-NestedObjectLabel"] {
+      grid-area: 1 / 1;
+      background: transparent;
+      padding: 8px 0 8px 12px;
+      max-height: none;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  [class*="-StyledListItemTopBar"][data-field="entries"] {
+    align-items: center;
+    padding: 4px;
+
+    &::after { padding-inline-start: 8px; }
+    & > :is(button, [aria-roledescription="sortable"]) {
+      display: grid;
+      place-items: center;
+      margin: 0;
+      padding: 0;
+      border-radius: 8px;
+    }
+    & > button[aria-expanded]:first-child::before { content: none; }
+    & > button[aria-expanded]:first-child svg { display: block; }
+    & > button[aria-expanded="false"]:first-child svg { transform: rotate(-90deg); }
+    & > [aria-roledescription="sortable"] > span {
+      position: static;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      transform: none;
+    }
+  }
+}
+.profile-pop #members-open svg { flex: none; margin: 0; }
 .editor-sections { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 24px; }
 .editor-sections button { background: var(--admin-raised); color: var(--admin-ink); border: 1px solid var(--admin-control); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
 

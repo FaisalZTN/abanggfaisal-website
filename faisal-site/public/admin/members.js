@@ -42,14 +42,19 @@ function deny() {
   dialog.close();
 }
 
+let membersTrigger;
 open.onclick = async () => {
-  document.getElementById('workspace-menu').hidePopover();
+  const menu = open.closest('[popover]');
+  membersTrigger = menu.matches('.profile-pop')
+    ? menu.previousElementSibling
+    : document.querySelector('[popovertarget="workspace-menu"]');
+  menu.hidePopover();
   dialog.showModal();
   await update();
   if (dialog.open) form.querySelector('input').focus();
 };
 document.getElementById('members-close').onclick = () => dialog.close();
-dialog.onclose = () => document.querySelector('[popovertarget="workspace-menu"]').focus();
+dialog.onclose = () => membersTrigger?.focus();
 if (online || ['127.0.0.1','localhost'].includes(location.hostname)) {
   const preview = await fetch(online ? endpoint+'/session' : '/api/study-account', {cache:'no-store'}).then(r => r.json()).catch(() => null);
   if (preview?.mode === 'local' && preview.memberStorage) {
