@@ -165,7 +165,8 @@ async function servePreviewRecipe(request, env, url) {
   const recipes = results.map(row => {
     const {content,title} = JSON.parse(row.published);
     return {...JSON.parse(content),title};
-  });
+  }).filter(recipe=>!recipe.archived);
+  if(id && !recipes.length)return new Response('Resep diarsipkan.',{status:404});
   const shell = await env.ASSETS.fetch(new Request(new URL(previewRecipePath,url)));
   if (!shell.ok) return shell;
   const rewriter = new HTMLRewriter()
@@ -202,7 +203,7 @@ async function servePreviewRecipe(request, env, url) {
 async function servePreviewBank(request, env, url) {
   const bank = quizBankName(url.pathname);
   await changeStore(env.ADMIN_PREVIEW_DB);
-  if(await env.ADMIN_PREVIEW_DB.prepare('SELECT 1 FROM admin_bank_names WHERE id=? AND hidden=1').bind(bank).first()) return quizResponse({},404);
+  if(await env.ADMIN_PREVIEW_DB.prepare('SELECT 1 FROM admin_bank_names WHERE id=? AND hidden<>0').bind(bank).first()) return quizResponse({},404);
   const assets = await env.ASSETS.fetch(new Request(new URL(url.pathname,url)));
   if (!assets.ok) return assets;
   const payload = await assets.json();

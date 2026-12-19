@@ -82,7 +82,7 @@ export function initArchive(root, signal) {
 
   function move(frame, x, y) {
     positions.set(frame, { x, y });
-    frame.style.translate = x + 'px ' + y + 'px';
+    frame.style.translate = `calc(var(--frame-x, 0%) + ${x}px) calc(var(--frame-y, 0%) + ${y}px)`;
   }
 
   function paintDrag() {

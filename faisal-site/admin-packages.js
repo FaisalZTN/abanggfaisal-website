@@ -2,6 +2,22 @@ const packagePrefix = 'faisal-site/public/';
 const packagePattern = /^[a-z0-9-]+-paket-[a-f0-9-]{36}$/;
 const packageApi = '/api/study-account/packages';
 
+async function avatarStore(db) {
+  await db.prepare('CREATE TABLE IF NOT EXISTS admin_avatars (identity TEXT PRIMARY KEY, image TEXT NOT NULL)').bind().run();
+}
+async function profileAvatar(db, identity) {
+  await avatarStore(db);
+  return (await db.prepare('SELECT image FROM admin_avatars WHERE identity=?').bind(identity).first())?.image ?? null;
+}
+async function adminLoginStore(db) {
+  await db.prepare('CREATE TABLE IF NOT EXISTS admin_last_login (identity TEXT PRIMARY KEY, time TEXT NOT NULL)').bind().run();
+}
+async function profileTheme(db, identity) {
+  await db.prepare(`CREATE TABLE IF NOT EXISTS admin_themes (
+    identity TEXT PRIMARY KEY, theme TEXT NOT NULL CHECK(theme IN ('light','dark','system'))
+  )`).bind().run();
+  return (await db.prepare('SELECT theme FROM admin_themes WHERE identity=?').bind(identity).first())?.theme ?? 'dark';
+}
 async function profileName(db,identity,fallback) {
   await db.prepare('CREATE TABLE IF NOT EXISTS admin_names (identity TEXT PRIMARY KEY,name TEXT NOT NULL)').bind().run();
   const row=await db.prepare('SELECT name FROM admin_names WHERE identity=?').bind(identity).first();
@@ -24,7 +40,7 @@ async function publicPackages(env,path) {
       FROM admin_packages WHERE published IS NOT NULL ORDER BY title`).bind().all();
     const packages=rows.results.filter(r=>!names.some(n=>n.id===r.id&&n.hidden));
     for (const pkg of packages) pkg.title=names.find(n=>n.id===pkg.id)?.live||pkg.title;
-    return quizResponse({blocks:liveBlocks(),names,packages});
+    return quizResponse({blocks:liveBlocks(),names:names.map(n=>n.hidden?{id:n.id,hidden:true}:n),packages});
   }
   if(names.some(n=>n.hidden && path===packageApi+'/'+n.id)) return quizResponse({},404);
   const row=await db.prepare('SELECT published,version FROM admin_packages WHERE id=?')
@@ -71,7 +87,7 @@ async function packageAction(request,env,user,input) {
     if (q.image && (typeof q.image!=='string' || !q.image.startsWith(adminImagePath) || !previewImageKey.test(q.image.slice(adminImagePath.length)) ||
         !await env.ADMIN_PREVIEW_IMAGES.head(q.image.slice(adminImagePath.length)))) return invalid('Unggah ulang gambar soal '+(i+1)+'.');
     questions[i]={id:q.id,question:q.question,options:q.options,correct:q.correct,explanation:q.explanation,
-      topic:typeof q.topic==='string' && q.topic.trim() || row.title};
+      topic:typeof q.topic==='string'?q.topic.trim():''};
     for (const key of ['image','imageCaption','source','note']) if (typeof q[key]==='string') questions[i][key]=q[key];
   }
   return packageWrite(db,user,'publish',row.id,row.title,db.prepare(

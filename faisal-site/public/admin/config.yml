@@ -189,19 +189,21 @@ collections:
       - {label: Sistem, name: system, widget: select, options: [{label: Mata, value: mata}, {label: THT, value: tht}, {label: Kulit, value: kulit}]}
       - {label: Judul, name: title, widget: string}
       - {label: Ringkasan, name: summary, widget: text}
-      - {label: Definisi penyakit, name: definition, widget: markdown, buttons: [bold, italic, bulleted-list, numbered-list]}
-      - {label: Manifestasi klinis, name: diagnosis, widget: markdown, buttons: [bold, italic, bulleted-list, numbered-list]}
-      - {label: Terapi non-obat, name: non_drug, widget: markdown, required: false, buttons: [bold, italic, bulleted-list, numbered-list]}
-      - label: Regimen
+      - {label: Definisi penyakit, name: definition, widget: markdown, editor_components: [], buttons: [bold, italic, bulleted-list, numbered-list]}
+      - {label: Manifestasi klinis, name: diagnosis, widget: markdown, editor_components: [], buttons: [bold, italic, bulleted-list, numbered-list]}
+      - {label: Terapi non-obat, name: non_drug, widget: markdown, editor_components: [], required: false, buttons: [bold, italic, bulleted-list, numbered-list]}
+      - label: Regimen terapi
         name: regimens
+        hint: 'Kelompokkan obat dan contoh resep berdasarkan regimen.'
         widget: list
         summary: "{{fields.title}}"
         fields:
           - {label: Judul regimen, name: title, widget: string}
           - {label: Catatan, name: note, widget: text, required: false}
-          - label: Obat
+          - label: Obat dalam regimen
             name: drugs
             widget: list
+            collapsed: true
             summary: "{{fields.name}} · {{fields.dose}}"
             fields:
               - {label: Nama obat, name: name, widget: string}
@@ -219,7 +221,7 @@ collections:
             fields:
               - {label: Baris R/, name: r, widget: string}
               - {label: Baris S., name: s, widget: string}
-      - {label: Catatan, name: notes, widget: markdown, required: false, buttons: [bold, italic, bulleted-list]}
+      - {label: Catatan, name: notes, widget: markdown, editor_components: [], required: false, buttons: [bold, italic, bulleted-list]}
       - {label: ID paket latihan soal, name: practice, widget: string, required: false, hint: "Contoh: ksi-kulit-kelamin atau ksi-mata. Kosongkan bila belum ada."}
       - label: Sumber
         name: sources
@@ -249,23 +251,20 @@ collections:
         required: false
         buttons: [bold, italic, strikethrough, code, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
         editor_components: [image, code-block, table, spotify]
-        hint: "Untuk artikel lama, kosongkan editor ini jika ingin tetap memakai Paragraf lama di Pengaturan lanjutan."
       - {label: Ringkasan, name: short, widget: text}
-      - label: Lagu Spotify
+      - label: Lagu Spotify untuk metadata
         name: spotify_url
         widget: string
         required: false
-        hint: 'Tempel tautan lagu dari Spotify. Kosongkan jika artikel tidak memakai musik.'
+        hint: 'Opsional. Dipakai untuk lagu pendamping artikel. Gunakan komponen Spotify di Isi tulisan untuk menyisipkan pemutar.'
         pattern: ['^https://open\.spotify\.com/(?:intl-[a-zA-Z-]+/)?track/[a-zA-Z0-9]{22}/?(?:\?[^\s#]*)?$', 'Gunakan tautan lagu dari open.spotify.com.']
       - {label: Kategori, name: category, widget: select, options: [Reflections, Opinion, Life, Learning]}
-      - {label: Cover tulisan, name: cover, widget: image, required: false, choose_url: false, hint: "JPG/PNG/WebP/AVIF/GIF; nama file tanpa spasi. Kompresi WebP otomatis saat build; gunakan nama tanpa spasi dan unggahan di bawah 10 MB. Disarankan rasio 3:2."}
+      - {label: Cover tulisan, name: cover, widget: journal-cover, required: false}
+      - {label: Deskripsi cover, name: cover_alt, widget: string, required: false, hint: 'Jelaskan isi gambar untuk pembaca yang tidak dapat melihatnya.'}
       - {label: Tanggal, name: date, widget: datetime, format: YYYY-MM-DD, time_format: false}
-      - {label: Slug URL, name: id, widget: string, pattern: ['^[a-z0-9-]+$', 'Gunakan huruf kecil, angka, dan tanda hubung']}
-      - {label: Status, name: status, widget: select, options: [draft, published], default: draft}
+      - {label: Slug URL, name: id, widget: journal-slug}
+      - {name: status, widget: hidden, default: draft}
       - {label: Menit baca lama (sekarang dihitung otomatis), name: minutes, widget: hidden, default: 3}
-      - {label: Deskripsi cover, name: cover_alt, widget: string, required: false, hint: "Jelaskan isi gambar bila informatif. Kosongkan untuk gambar dekoratif."}
-      - {label: Paragraf lama (dipakai jika editor baru kosong), name: body, widget: list, required: false, field: {label: Paragraf, name: paragraph, widget: text}}
-      - {label: Palet visual, name: art, widget: number, value_type: int, default: 1, min: 0, max: 6}
       - {label: Judul SEO, name: seo_title, widget: string, required: false, hint: "Kosong = judul konten; usahakan sekitar 60 karakter."}
       - {label: Deskripsi SEO, name: seo_description, widget: text, required: false, hint: "Kosong = ringkasan; usahakan sekitar 150–160 karakter."}
   - name: products
@@ -315,19 +314,21 @@ collections:
         file: faisal-site/content/about-archive.json
         format: json
         fields:
+          - {label: Tata letak foto, name: layout, widget: frames-layout, required: false}
           - label: Dokumentasi
             name: entries
+            hint: 'Isi judul dan kategori. Tambahkan foto dengan deskripsi, atau isi cerita untuk bingkai tanpa foto.'
             widget: list
             summary: '{{fields.title}} · {{fields.category}}'
             fields:
-              - {label: ID unik, name: id, widget: string, pattern: ['^[a-z0-9-]+$', 'Gunakan huruf kecil, angka, dan tanda hubung']}
-              - {label: Foto, name: image, widget: image, required: false, hint: 'Unggah foto asli; kosongkan bila belum ada dokumentasi foto.'}
-              - {label: Deskripsi foto, name: alt, widget: string, required: false, hint: 'Wajib bila foto diisi.'}
-              - {label: Judul, name: title, widget: string}
-              - {label: Tanggal atau keterangan waktu, name: date, widget: string, required: false}
+              - {label: Judul dokumentasi, name: title, widget: string}
               - {label: Kategori, name: category, widget: select, options: [Organisasi, Kepanitiaan, Pendidikan, Proyek, Pencapaian, Pribadi]}
+              - {label: Tanggal atau keterangan waktu, name: date, widget: string, required: false}
               - {label: Peran, name: role, widget: string, required: false}
+              - {label: Foto dokumentasi, name: image, widget: image, required: false, hint: 'Pilih atau unggah foto. Bila kosong, isi cerita.'}
+              - {label: Deskripsi foto, name: alt, widget: string, required: false, hint: 'Wajib bila foto diisi.'}
               - {label: Cerita, name: story, widget: text, required: false, hint: 'Isi cerita jika bingkai tanpa foto.'}
+              - {label: ID tautan, name: id, widget: string, required: false, hint: 'Dibuat dari judul jika kosong. Pertahankan ID yang sudah terbit.'}
               - {label: Tautan sumber, name: link, widget: string, required: false, hint: 'Tautan internal situs, bila ada.'}
   - name: settings
     label: Profil personal

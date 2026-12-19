@@ -240,6 +240,7 @@ test('Cloud preview stores private question images for authorized CBT editors',a
   assert.equal((await send(path,png)).status,403);
   sql.prepare('INSERT INTO study_admin_access VALUES(?,?,?)').run(identity,email,JSON.stringify({cbt:['edit']}));
   assert.equal((await send(path,Buffer.from('not an image'))).status,422);
+  assert.equal((await send(path,Buffer.alloc(1024*1024+1))).status,413);
   const uploaded=await send(path,png);
   assert.equal(uploaded.status,200);
   const file=(await uploaded.json()).path;

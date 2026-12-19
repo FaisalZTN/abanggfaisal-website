@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {database,quizHash,handleQuizAccount,servePreviewBank} from './admin-db.mjs';
+import {database,quizHash,handleQuizAccount,servePreviewBank,servePreviewRecipe} from './admin-db.mjs';
 import {readFileSync} from 'node:fs';
 import {seed} from './admin-content.mjs';
 
@@ -24,6 +24,12 @@ test('Decap preview: editor saves, owner reviews, publish permission checked aga
    return handleQuizAccount(new Request(url,{method:data?'POST':'GET',body:JSON.stringify(data),
     headers:{Origin:origin,'Content-Type':'application/json',Cookie:'__Host-study-session='+role.repeat(16)}}),env,url);
  }
+ const mediaList=async role=>(await send(role,'/decap',{action:'getMedia',params:{mediaFolder:'faisal-site/public/uploads'}})).json();
+ assert.deepEqual(await mediaList('member'),[]);
+ const [image]=await mediaList('owner');
+ assert.equal(image.encoding,'base64');
+ assert.equal(image.name,'ringkaspaham-logo.webp');
+ assert.deepEqual(Buffer.from(image.content,image.encoding),readFileSync('public/uploads/'+image.name));
  const file='faisal-site/public/ksi-bedah-questions.json';
  const decap=(action,params)=>send('member','/decap',{action,params});
  const entry=await (await decap('getEntry',{path:file})).json();
@@ -34,6 +40,7 @@ test('Decap preview: editor saves, owner reviews, publish permission checked aga
    return (await response.json()).questions.find(question=>question.id===data.questions[0].id);
  }
  const original=(await publicQuestion()).question;
+ data.questions[0].topic='';
  data.questions[0].question='Contoh uji';
  const save=()=>decap('persistEntry',{dataFiles:[{path:file,raw:JSON.stringify(data)}]});
  assert.equal((await save()).status,200);
@@ -49,6 +56,7 @@ test('Decap preview: editor saves, owner reviews, publish permission checked aga
  const job=await response.json();
  assert.equal(job.state,'deployed');
  assert.equal((await publicQuestion()).question,'Contoh uji');
+ assert.equal((await publicQuestion()).topic,'');
  assert.equal((await (await send('member','/release?id='+job.id)).json()).state,'deployed');
  assert.equal((await send('owner','/release',change)).status,409);
  const {published}=sql.prepare('SELECT published FROM study_admin_items WHERE id=?').get(change.id);
@@ -56,6 +64,20 @@ test('Decap preview: editor saves, owner reviews, publish permission checked aga
  assert.deepEqual(await (await send('member','/pending')).json(),[]);
  const log=await (await send('member','/activity')).json();
  assert.deepEqual(log.map(r=>[r.actor,r.action]),[['Pemilik','publish'],['Anggota','edit']]);
+ const recipeFile='faisal-site/content/study-prescriptions/glaukoma.json';
+ const ownerDecap=(action,params)=>send('owner','/decap',{action,params});
+ for(const archived of [true,false]){
+   const entry=JSON.parse((await (await ownerDecap('getEntry',{path:recipeFile})).json()).data);
+   entry.archived=archived;
+   assert.equal((await ownerDecap('persistEntry',{entry:{path:recipeFile,raw:JSON.stringify(entry)}})).status,200);
+   const draft=(await (await send('owner','/pending')).json()).find(d=>d.id==='recipes:glaukoma');
+   assert.equal((await send('owner','/release',draft)).status,200);
+   if(archived){
+     const url=new URL('/ruang-belajar/resep/glaukoma/',origin);
+     assert.equal((await servePreviewRecipe(new Request(url),env,url)).status,404);
+   }
+   assert.equal(!!(await (await send('owner','/catalog')).json()).recipes.find(r=>r.id==='glaukoma').archived,archived);
+ }
  const editBank=async (mutate)=>{
    const value=JSON.parse((await (await decap('getEntry',{path:file})).json()).data);
    mutate(value.questions);
@@ -78,6 +100,31 @@ test('Decap preview: editor saves, owner reviews, publish permission checked aga
  assert.ok((await editBank(qs=>qs.pop())).ok);
  const [again]=await (await send('member','/pending')).json();
  assert.equal((await send('owner','/release',again)).status,200);
+
+ // Removing a middle MCQ must not renumber IDs or alter short answers.
+ await grant(['add','edit','delete']);
+ const mixed='faisal-site/public/ksi-ub-2022-questions.json';
+ const readMixed=async()=>JSON.parse((await (await decap('getEntry',{path:mixed})).json()).data);
+ const legacyUrl=new URL('/ksi-ub-2022-questions.json',origin);
+ const legacy=()=>servePreviewBank(new Request(legacyUrl),env,legacyUrl);
+ const beforeArchive=await (await legacy()).json();
+ for(const [lifecycle,revision] of [['archive',0],['restore',1]]){
+   const id='bank:ksi-ub-2022';
+   assert.equal((await send('member','/bank',{id,lifecycle,revision})).status,200);
+   assert.equal((await send('owner','/release',{id,revision:revision+1})).status,200);
+   assert.equal((await legacy()).status,lifecycle==='archive'?404:200);
+ }
+ assert.deepEqual(await (await legacy()).json(),beforeArchive);
+ const mixedData=await readMixed();
+ assert.ok(mixedData.recall.length);
+ const recall=structuredClone(mixedData.recall);
+ mixedData.questions.splice(1,1);
+ add(mixedData.questions);
+ const saved=await decap('persistEntry',{entry:{path:mixed,raw:JSON.stringify(mixedData)}});
+ assert.equal(saved.status,200);
+ const reopened=await readMixed();
+ assert.deepEqual(reopened.recall,recall);
+ assert.deepEqual(reopened.questions.map(q=>q.id),mixedData.questions.map(q=>q.id));
 });
 
 test('Guest refreshes published questions at the same URL and retains the latest offline copy', async () => {
@@ -159,7 +206,39 @@ test('Collection grants allow lecture drafts but block direct publication and pr
  const pkg={title:'Paket uji',block:'ksi'};
  assert.equal((await send('member','/package',pkg)).status,403);
  await grant({cbt:['add']});
+ const themeOf=async role=>(await (await send(role,'/session')).json()).theme;
+ assert.equal(await themeOf('member'),'dark');
+ assert.ok((await send('member','/profile',{name:'Nara',theme:'light'})).ok);
+ assert.ok((await send('owner','/profile',{name:'Pemilik',theme:'system'})).ok);
+ assert.equal((await send('member','/profile',{name:'Wrong',theme:'invalid'})).status,422);
+ assert.equal(await themeOf('member'),'light');
+ assert.equal(await themeOf('owner'),'system');
+ assert.equal((await send('member','/account-activity')).status,403);
+ const logins=await (await send('owner','/account-activity')).json();
+ assert.deepEqual(logins.map(({role,time})=>[role,time]),[['Pemilik',null],['Anggota',null]]);
+ const start = await send('owner','/login');
+ const state = new URL(start.headers.get('location')).searchParams.get('state');
+ const cookie = start.headers.getSetCookie()[0].split(';')[0];
+ const callback = new URL(path+'/callback?code=fixture&state='+state,origin);
+ const realFetch = globalThis.fetch;
+ try {
+   globalThis.fetch = async url => {
+     if (url==='https://oauth2.googleapis.com/token') return Response.json({access_token:'fixture'});
+     if (url==='https://openidconnect.googleapis.com/v1/userinfo') {
+       return Response.json({sub:'fixture-owner',email:'owner@gmail.com',email_verified:true});
+     }
+     throw Error('Unexpected fetch');
+   };
+   const result=await handleQuizAccount(new Request(callback,{headers:{Cookie:cookie}}),env,callback);
+   assert.equal(result.headers.get('location'),'/admin/');
+ } finally { globalThis.fetch=realFetch; }
+ const latest=await (await send('owner','/account-activity')).json();
+ assert.ok(Number.isFinite(Date.parse(latest[0].time)));
+ sql.prepare('INSERT INTO quiz_login(token_hash,user_id,expires,admin_email_hash) VALUES(?,?,?,?)')
+   .run(await quizHash('secondDevice'.repeat(16)),'member',Date.now()+60000,await quizHash('member@gmail.com'));
+ assert.equal(await themeOf('secondDevice'),'light');
  assert.ok((await send('member','/profile',{name:'Nara'})).ok);
+ assert.equal(await themeOf('member'),'light');
  assert.equal((await (await send('member','/session')).json()).displayName,'Nara');
  assert.equal((await (await send('owner','/session')).json()).displayName,'Pemilik');
  const {id}=await (await send('member','/package',pkg)).json();
@@ -199,14 +278,26 @@ test('Collection grants allow lecture drafts but block direct publication and pr
  const root=new URL('/api/study-account/packages',origin);
  const publicNames=async()=> (await (await handleQuizAccount(new Request(root),env,root)).json()).names;
  assert.equal((await publicNames())[0].live,'Nama baru');
+ const originalBank=await (await read()).json();
+ for(const [lifecycle,revision] of [['archive',1],['restore',2]]){
+   assert.equal((await send('member','/bank',{id:meta.id,lifecycle,revision})).status,200);
+   assert.equal((await read()).status,lifecycle==='archive'?200:404);
+   const pending={id:meta.id,revision:revision+1};
+   assert.equal((await send('member','/release',pending)).status,403);
+   assert.equal((await send('owner','/release',pending)).status,200);
+   assert.equal((await read()).status,lifecycle==='archive'?404:200);
+   assert.equal((await catalog()).banks.find(b=>b.id===id).archived,lifecycle==='archive');
+ }
+ assert.deepEqual(await (await read()).json(),originalBank);
+ meta.revision=3;
  const removal={...meta,remove:true};
  assert.equal((await send('member','/bank',removal)).status,403);
  assert.ok((await send('owner','/bank',removal)).ok);
  assert.equal((await read()).status,200);
- assert.equal((await send('member','/discard',{...meta,revision:2})).status,403);
- assert.ok((await send('owner','/discard',{...meta,revision:2})).ok);
- assert.ok((await send('owner','/bank',{...removal,revision:3})).ok);
- assert.ok((await send('owner','/release',{...meta,revision:4})).ok);
+ assert.equal((await send('member','/discard',{...meta,revision:4})).status,403);
+ assert.ok((await send('owner','/discard',{...meta,revision:4})).ok);
+ assert.ok((await send('owner','/bank',{...removal,revision:5})).ok);
+ assert.ok((await send('owner','/release',{...meta,revision:6})).ok);
  assert.equal((await read()).status,404);
  assert.equal((await catalog()).banks.some(b=>b.id===id),false);
  await grant({recipes:['add']});

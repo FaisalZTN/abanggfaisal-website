@@ -118,10 +118,18 @@ async function quizSignIn(request, env, url) {
         .bind(await quizHash(session), user, Date.now() + quizTTL * 1000, hint, identity)
       : db.prepare('INSERT INTO quiz_login (token_hash, user_id, expires, account_hint) VALUES (?, ?, ?, ?)')
         .bind(await quizHash(session), user, Date.now() + quizTTL * 1000, hint);
-    await db.batch([
+    const changes = [
       db.prepare('DELETE FROM quiz_login WHERE expires <= ? OR token_hash = ?').bind(Date.now(), await quizHash(previous)),
       insert,
-    ]);
+    ];
+    if (identity && env.adminLoginPath) {
+      await adminLoginStore(db);
+      changes.push(db.prepare(`INSERT INTO admin_last_login(identity,time)
+        SELECT ?,? WHERE ? = ? OR EXISTS(SELECT 1 FROM study_admin_access WHERE email_hash=?)
+        ON CONFLICT(identity) DO UPDATE SET time=MAX(time,excluded.time)`).bind(
+        identity,new Date().toISOString(),identity,await quizHash(adminGmail(env.STUDY_ADMIN_OWNER)),identity));
+    }
+    await db.batch(changes);
     if (identity && env.recordLocalAdminName) await env.recordLocalAdminName(await quizHash(session),
       typeof name === 'string' && name.trim() ? name.trim().slice(0, 120) : email.split('@')[0]);
     return quizRedirect(env.adminLoginPath ? '/admin/' : quizReturn(decodeURIComponent(returnTo ?? '')), [clear, quizCookieHeader(sessionCookie, session, quizTTL)]);
@@ -271,9 +279,19 @@ async function adminAccess(request, env, url) {
       await collectionRows(db);
       const events=await db.prepare('SELECT * FROM admin_events WHERE time>=? AND feature IN (SELECT value FROM json_each(?)) ORDER BY time DESC LIMIT 100')
         .bind(since,JSON.stringify(permissions?Object.keys(permissions):Object.keys(collectionPaths))).all();
-      const changes=await db.prepare('SELECT * FROM admin_changes WHERE time>=? AND feature IN (SELECT value FROM json_each(?)) ORDER BY seq DESC LIMIT 100')
+      await avatarStore(db);
+      const changes=await db.prepare(`SELECT c.*, a.image AS avatar FROM admin_changes c
+        LEFT JOIN admin_avatars a ON a.identity=json_extract(c.after,'$._actorIdentity')
+        WHERE c.time>=? AND c.feature IN (SELECT value FROM json_each(?)) ORDER BY c.seq DESC LIMIT 100`)
         .bind(since,JSON.stringify(permissions?Object.keys(permissions):['cbt','recipes',...Object.keys(collectionPaths)])).all();
       const legacy=entries.results.concat(events.results).filter(r=>!changes.results.some(c=>c.actor===r.actor && c.feature===r.feature && c.action===r.action && c.title===r.title && Math.abs(Date.parse(c.time)-Date.parse(r.time))<2000));
+      for (const change of changes.results) {
+        const data = JSON.parse(change.after);
+        if (data && Object.hasOwn(data,'_actorIdentity')) {
+          delete data._actorIdentity;
+          change.after = JSON.stringify(data);
+        }
+      }
       return quizResponse(changes.results.concat(legacy).sort((a,b)=>b.time.localeCompare(a.time)).slice(0,100));
     }
     let actor;
@@ -362,7 +380,7 @@ async function adminItems(request, url, db, permissions, identity, actor) {
     const log=[statement,activity];
     if (feature==='recipes' && ['add','edit'].includes(action)) {
       const prior=action==='edit'?await db.prepare('SELECT content,title FROM study_admin_items WHERE id=?').bind(id).first():null;
-      log.push(auditChange(db,{owner:!permissions,actor},key,feature,action,label,
+      log.push(auditChange(db,{owner:!permissions,actor,identity},key,feature,action,label,
         prior?{...JSON.parse(prior.content),title:prior.title}:null,{...JSON.parse(content),title:label}));
     }
     const [result] = await db.batch(log);
@@ -458,16 +476,29 @@ async function handleAdminPreviewAccount(request, env, url, path) {
         const b=JSON.parse(r.draft);
         if(b && !blocks.some(v=>v.id===b.id))blocks.push({id:b.id,title:b.title,code:blockCode(b.id),draft:true,newBlock:true});
       }
-      const recipes=user.allowed('recipes')?(await db.prepare(`SELECT title,json_extract(content,'$.id') id,json_extract(content,'$.system') system,
+      const recipes=user.allowed('recipes')?(await db.prepare(`SELECT title,json_extract(content,'$.id') id,json_extract(content,'$.system') system,json_extract(content,'$.archived') archived,
         published IS NULL OR content<>json_extract(published,'$.content') OR title<>json_extract(published,'$.title') AS draft FROM study_admin_items WHERE feature='recipes'`).bind().all()).results:[];
-      return quizResponse({blocks,recipes,banks:user.allowed('cbt')?await bankIndex(env,url):[]});
+      const collections={};
+      for(const feature of ['journal','products','study-osce-materials','study_lectures','study_tutorials']){
+        if(!user.allowed(feature))continue;
+        const changes=new Map(pending.filter(row=>row.feature===feature && appliedVersions[row.path]!==row.revision).map(row=>[row.path,row]));
+        const paths=new Set([...Object.keys(collectionSources).filter(path=>collectionFor(path)===feature),...changes.keys()]);
+        collections[feature]=[...paths].flatMap(path=>{
+          const row=changes.get(path);
+          const item=row?JSON.parse(row.draft):collectionSources[path];
+          if(!item)return [];
+          return [{id:item.id,title:item.title||item.name||item.id,path,category:item.category,updated:item.date||item.lecture_date,
+            archived:item.status==='archived',draft:!!row||item.status==='draft',revision:String(row?.revision||appliedVersions[path]||0)}];
+        });
+      }
+      return quizResponse({blocks,recipes,collections,banks:user.allowed('cbt')?await bankIndex(env,url):[]});
     }
     if(operation==='/links' && user.allowed('study_blocks','delete')) return quizResponse(await blockLinks(env,url,url.searchParams.get('id')));
     if (['/bank','/discard'].includes(operation) || (operation==='/release' && request.method==='POST')) {
       if(request.method!=='POST'||request.headers.get('Origin')!==url.origin) return quizResponse({},403);
       const body=await request.clone().json().catch(()=>null);
       if(typeof body?.id==='string' && body.id.startsWith('bank:')) return changeBank(env,url,user,{...body,
-        action:operation==='/bank'?(body.remove?'delete':'edit'):operation==='/discard'?'discard':'publish'});
+        action:operation==='/bank'?(body.remove?'delete':['archive','restore'].includes(body.lifecycle)?body.lifecycle:'edit'):operation==='/discard'?'discard':'publish'});
       if(operation==='/discard' && typeof body?.id==='string') return discardChange(db,user,body);
       if(operation==='/bank'||operation==='/discard') return failChange('Pilih draf.');
     }
@@ -480,8 +511,22 @@ async function handleAdminPreviewAccount(request, env, url, path) {
     if (operation==='/package') return packageAction(request,env,user,{...body,action:'add'});
     const name=typeof body.name==='string'?body.name.trim():'';
     if (!name || name.length>40 || /[\x00-\x1f]/.test(name)) return quizResponse({},422);
-    await env.ADMIN_PREVIEW_DB.prepare('INSERT OR REPLACE INTO admin_names(identity,name) VALUES(?,?)').bind(user.identity,name).run();
-    return quizResponse({displayName:name});
+    const db = env.ADMIN_PREVIEW_DB;
+    if (body.theme !== undefined && !['light','dark','system'].includes(body.theme)) {
+      return quizResponse({error:'Tema tidak valid.'},422);
+    }
+    const theme = await profileTheme(db,user.identity);
+    const avatar = body.avatar;
+    if (avatar !== undefined && (typeof avatar !== 'string' || avatar.length > 24000 ||
+        !/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(avatar))) {
+      return quizResponse({error:'Foto profil tidak valid.'},422);
+    }
+    await avatarStore(db);
+    const updates = [db.prepare('INSERT OR REPLACE INTO admin_names(identity,name) VALUES(?,?)').bind(user.identity,name)];
+    if (body.theme !== undefined) updates.push(db.prepare('INSERT OR REPLACE INTO admin_themes(identity,theme) VALUES(?,?)').bind(user.identity,body.theme));
+    if (avatar) updates.push(db.prepare('INSERT OR REPLACE INTO admin_avatars(identity,image) VALUES(?,?)').bind(user.identity,avatar));
+    await db.batch(updates);
+    return quizResponse({displayName:name,theme:body.theme ?? theme,avatar:await profileAvatar(db,user.identity)});
   }
   if (operation === '/collection-build') {
     if (!env.ADMIN_COLLECTION_HOOK) return quizResponse({error:'hook_missing'},503);
@@ -542,11 +587,25 @@ async function handleAdminPreviewAccount(request, env, url, path) {
   }
   if (operation==='/items') await changeStore(env.ADMIN_PREVIEW_DB);
   if (operation === '' || operation === '/items' || operation === '/activity') return adminAccess(request, settings, url);
+  if (operation === '/account-activity' && request.method === 'GET') {
+    const user = await collectionUser(request,settings,url,path);
+    if (user instanceof Response) return user;
+    if (!user.owner) return quizResponse({},403);
+    const db = env.ADMIN_PREVIEW_DB;
+    await adminLoginStore(db);
+    const {results} = await db.prepare(`SELECT COALESCE(n.name,'Anggota') name, a.email, l.time
+      FROM study_admin_access a LEFT JOIN admin_names n ON n.identity=a.email_hash
+      LEFT JOIN admin_last_login l ON l.identity=a.email_hash ORDER BY a.email`).bind().all();
+    const ownerLogin = await db.prepare('SELECT time FROM admin_last_login WHERE identity=?').bind(user.identity).first();
+    return quizResponse([{name:user.actor,role:'Pemilik',time:ownerLogin?.time ?? null},
+      ...results.filter(member=>member.email!==user.email).map(member=>({...member,role:'Anggota'}))]);
+  }
   if (operation === '/session' && request.method === 'GET') {
     const profile = await adminAccess(new Request(url,{headers:request.headers}),settings,url);
     if (!profile.ok) return profile;
-    const user = await profile.json();
-    return quizResponse({mode:'local',memberStorage:true,displayName:(await collectionUser(request,settings,url,path)).actor});
+    const user = await collectionUser(request,settings,url,path);
+    if (user instanceof Response) return user;
+    return quizResponse({mode:'local',memberStorage:true,displayName:user.actor,email:user.email,theme:await profileTheme(env.ADMIN_PREVIEW_DB,user.identity),avatar:await profileAvatar(env.ADMIN_PREVIEW_DB,user.identity)});
   }
   if (request.method==='GET' && ['/pending','/release'].includes(operation)) {
     const profileUrl=new URL(path,url);
@@ -559,7 +618,7 @@ async function handleAdminPreviewAccount(request, env, url, path) {
       return row && (owner || permissions[row.feature]) ? quizResponse({state:row.state}) : quizResponse({error:'not_found'},404);
     }
     const allowed = collectionPermission(owner,permissions);
-    const history=await env.ADMIN_PREVIEW_DB.prepare('SELECT item,actor,time FROM admin_changes WHERE seq IN (SELECT max(seq) FROM admin_changes GROUP BY item)').bind().all();
+    const history=await env.ADMIN_PREVIEW_DB.prepare('SELECT item,actor,role,time FROM admin_changes WHERE seq IN (SELECT max(seq) FROM admin_changes GROUP BY item)').bind().all();
     const edits=new Map(history.results.map(row=>[row.item,row]));
     const pendingResponse=rows=>quizResponse(rows.map(row=>({...row,...edits.get(row.id),canDiscard:!row.queued && allowed(row.feature,'delete')})));
     const other = pendingCollectionRows(await collectionRows(env.ADMIN_PREVIEW_DB),allowed);
@@ -567,8 +626,8 @@ async function handleAdminPreviewAccount(request, env, url, path) {
     if (allowed('cbt')) {
       const db=await packageStore(env.ADMIN_PREVIEW_DB);
       const names=await db.prepare('SELECT * FROM admin_bank_names WHERE revision<>released').bind().all();
-      for(const r of names.results) other.push({id:'bank:'+r.id,feature:'cbt',revision:r.revision,title:r.title,previous:{title:r.live},
-        data:{bank:r.id,title:r.title,removed:!!r.removed},canPublish:allowed('cbt','publish')});
+      for(const r of names.results) other.push({id:'bank:'+r.id,feature:'cbt',revision:r.revision,title:r.title,previous:{title:r.live,status:r.hidden===2?'archived':'published'},
+        data:{bank:r.id,title:r.title,removed:r.removed===1,status:r.removed===2?'archived':'published'},canPublish:allowed('cbt','publish')});
       const pending=await db.prepare('SELECT * FROM admin_packages WHERE revision<>released').bind().all();
       for (const row of pending.results) other.push({id:row.id,feature:'cbt',revision:row.revision,title:row.title,
         previous:row.published?{questions:JSON.parse(row.published)}:null,data:{bank:row.id,questions:JSON.parse(row.draft)},canPublish:allowed('cbt','publish')});
@@ -620,7 +679,7 @@ async function handleAdminPreviewImage(request, bucket, settings, url, path) {
     return quizResponse({error:'forbidden'}, 403);
   }
 
-  const max = 5 * 1024 * 1024;
+  const max = 1024 * 1024;
   const reader = request.body?.getReader();
   if (!reader) return quizResponse({error:'invalid_image'}, 422);
   let size = 0;
@@ -676,7 +735,9 @@ async function handleAdminPreviewLanding(request, env, url) {
     : url.searchParams.has('login') ? 'Login gagal. Coba masuk lagi.' : 'Masuk menggunakan akun Google yang diberi akses.';
   return new Response(`<!doctype html><html lang="id"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Ruang admin · abanggfaisal</title><main><h1>Ruang admin</h1><p>${message}</p>
+<title>Ruang admin · abanggfaisal</title>
+<link rel="stylesheet" href="/design-tokens.css"><link rel="stylesheet" href="/admin/access/access.css">
+<body data-admin-foundation class="admin-login"><main><h1>Ruang admin</h1><p>${message}</p>
 <a href="${path}/login">${profile.ok ? 'Ganti akun Google' : 'Masuk dengan Google'}</a></main></html>`,
     {headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store'}});
 }
@@ -743,6 +804,7 @@ async function handleAdminPreviewDecap(request, settings, env, url, apiPath) {
         return '  - name: '+configured.replace(/^    delete: (?:false|true)\n/m,'').replace('create: true','create: '+allowed(name,'add')+'\n    delete: '+(name!=='study_blocks'&&allowed(name,'delete')));
       }
       return '  - name: '+section
+      .replace('name: block, widget: string, default: ksi','name: block, widget: select, default: ksi, options: '+JSON.stringify(liveBlocks().map(b=>({label:b.title,value:b.code}))))
       .replace(/(name: (?:questions|recall)\n)( +)widget: list/g,(_,name,indent)=>name+indent+'widget: quiz-questions\n'+indent+'allow_edit: '+(owner||permissions.cbt?.includes('edit')||false))
       .replaceAll('allow_add: false','allow_add: '+allowed('cbt','add'))
       .replaceAll('allow_remove: false','allow_remove: '+allowed('cbt','delete'))
@@ -759,11 +821,15 @@ async function handleAdminPreviewDecap(request, settings, env, url, apiPath) {
   if (['getMedia','persistMedia','getMediaFile'].includes(action)) {
     const mediaFeatures=['journal','products','about_archive'];
     if (!mediaFeatures.some(name=>allowed(name))) return action==='getMedia'?quizResponse([]):quizResponse({},403);
-    if (action==='getMedia') return quizResponse(mediaNames.map(name=>({name,path:uploadPrefix+name,id:name})));
+    if (action==='getMedia') {
+      // Decap proxy decodes each list item just like a getMediaFile response.
+      const files=await Promise.all(mediaNames.map(name=>readCollectionMedia(env,url,uploadPrefix+name)));
+      return quizResponse(files.filter(Boolean));
+    }
     if (action==='persistMedia' && !mediaFeatures.some(name=>allowed(name,'edit')||allowed(name,'add'))) return quizResponse({},403);
     const media = action==='persistMedia' ? await collectionMedia(env,params.asset) :
       await readCollectionMedia(env,url,params.path);
-    return media?quizResponse(media):quizResponse({error:'Gunakan nama gambar baru dan ukuran maksimal 10 MB.'},422);
+    return media?quizResponse(media):quizResponse({error:'Gunakan nama gambar baru dan ukuran maksimal 1 MB.'},422);
   }
   if (action === 'getDeployPreview') return quizResponse(null);
 
@@ -920,7 +986,7 @@ async function publishAdminPreview(request, settings, env, url, path) {
       return user instanceof Response?user:publishRemoval(db,user,input,draft,data,bank);
     }
     if (!Number.isSafeInteger(data.id) || !['questions','recall'].includes(data.section) ||
-        !Array.isArray(bank[data.section]) || !previewText(data.topic)) {
+        !Array.isArray(bank[data.section]) || (data.topic!=null && typeof data.topic!=='string')) {
       return contentError('Periksa paket, jenis soal, dan topik.');
     }
     if (data.section === 'questions' && (!Array.isArray(data.options) || data.options.length < 2 ||
@@ -944,14 +1010,15 @@ async function publishAdminPreview(request, settings, env, url, path) {
       AND json_extract(json_extract(other.published,'$.content'),'$.id')=?`;
     uniqueParams = [data.bank,data.section,data.id];
     const previous = draft.published && JSON.parse(JSON.parse(draft.published).content);
-    const minimum = bank.quota?.[previous?.topic];
-    if (data.section === 'questions' && previous?.topic !== data.topic && Number.isInteger(minimum) && minimum > 0) {
+    const priorTopic=previous?.topic||previous?.quotaTopic;
+    const minimum = bank.quota?.[priorTopic];
+    if (data.section === 'questions' && priorTopic !== (data.topic||data.quotaTopic) && Number.isInteger(minimum) && minimum > 0) {
       quota = `AND (SELECT COUNT(*) FROM study_admin_items other
         WHERE other.feature='cbt' AND other.id<>i.id AND other.published IS NOT NULL
           AND json_extract(json_extract(other.published,'$.content'),'$.bank')=?
           AND json_extract(json_extract(other.published,'$.content'),'$.section')='questions'
-          AND json_extract(json_extract(other.published,'$.content'),'$.topic')=?) >= ?`;
-      quotaParams.push(data.bank, previous.topic, minimum);
+          AND coalesce(nullif(json_extract(json_extract(other.published,'$.content'),'$.topic'),''),json_extract(json_extract(other.published,'$.content'),'$.quotaTopic'))=?) >= ?`;
+      quotaParams.push(data.bank, priorTopic, minimum);
     }
   }
   const member = owner ? null : await db.prepare('SELECT email FROM study_admin_access WHERE email_hash=?')
@@ -976,7 +1043,7 @@ async function publishAdminPreview(request, settings, env, url, path) {
       WHERE study_admin_preview_release.state IN ('queued','failed')`).bind(...params, await quizHash(token), Date.now(), ...uniqueParams, ...quotaParams);
   // The database trigger saves the exact revision and records the publication in the same transaction.
   const finish = db.prepare("UPDATE study_admin_preview_release SET state='deployed' WHERE id=? AND state='building'").bind(id);
-  const [, result] = await db.batch([prepare,finish,auditChange(db,{owner,actor:params[1]},input.id,draft.feature,'publish',draft.title,
+  const [, result] = await db.batch([prepare,finish,auditChange(db,{owner,actor:params[1],identity:session.admin_email_hash},input.id,draft.feature,'publish',draft.title,
     draft.published?JSON.parse(JSON.parse(draft.published).content):null,data)]);
   return result.meta.changes ? quizResponse({id,state:'deployed'}) :
     quota ? contentError('Kuota soal untuk topik sebelumnya belum terpenuhi, atau draf sudah berubah.') :

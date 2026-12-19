@@ -1,13 +1,22 @@
 // Decap 3.17.3 reads this preference when it mounts an entry editor.
 const panePreference = 'cms.right-pane';
 const journalEntryRoute = /^#\/collections\/journal\/(?:new\/?|entries\/[^/?]+)\/?(?:\?|$)/;
-const advancedFields = ['cover_alt', 'body', 'art', 'seo_title', 'seo_description'];
+const sharedEntryRoute = /^#\/collections\/(?:journal|study-quiz-banks|study-prescriptions|about_archive)\/(?:new\/?|entries\/[^/?]+\/?)(?:\?|$)/;
+const mobileLayout = matchMedia('(max-width: 820px)');
+let sharedRoute = '';
+const advancedFields = ['seo_title', 'seo_description'];
 let entryRoute = '';
 let previousPane;
 let advancedOpen = false;
 let resetPreview = false;
 
 function updateJournalRoute() {
+  const route = sharedEntryRoute.test(location.hash) ? location.hash.split('?')[0] : '';
+  if (sharedRoute !== route) {
+    sharedRoute = route;
+    document.body.classList.toggle('admin-entry-layout', Boolean(route));
+    document.body.classList.remove('admin-entry-preview-open');
+  }
   const next = journalEntryRoute.test(location.hash) ? location.hash.split('?')[0] : '';
   if (next === entryRoute) return;
   try {
@@ -27,29 +36,80 @@ function updateJournalRoute() {
 }
 
 function updateJournalEditor() {
-  if (!entryRoute) return;
+  if (!sharedRoute) return;
   // Use the roles and labels emitted by the pinned Decap build.
-  const preview = document.querySelector('[class*="-ViewControls"] button:is([title="Toggle preview"], [data-journal-preview])');
-  if (!preview) return;
+  const preview = document.querySelector('[class*="-ViewControls"] button[class*="-EditorToggle"]');
+  const toolbar = document.querySelector('[class*="-ToolbarSectionMain"]');
+  if (!preview || !toolbar) return;
 
   const frame = document.getElementById('preview-pane');
-  if (resetPreview) {
+  if (entryRoute && resetPreview) {
     resetPreview = false;
     if (frame) {
       preview.click();
       return;
     }
   }
-  if (!preview.hasAttribute('data-journal-preview')) {
-    preview.dataset.journalPreview = '';
-    const label = document.createElement('span');
-    preview.append(label);
+
+  let toggle = toolbar.querySelector('[data-entry-preview]');
+  if (!toggle) {
+    toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.dataset.entryPreview = '';
+    toggle.textContent = 'Pratinjau';
+    toggle.addEventListener('click', () => {
+      const nativeToggle = document.querySelector('[class*="-ViewControls"] button[class*="-EditorToggle"]');
+      if (mobileLayout.matches) {
+        const open = document.body.classList.toggle('admin-entry-preview-open');
+        if (open && !document.getElementById('preview-pane')) nativeToggle?.click();
+        updateJournalEditor();
+      } else {
+        const controlPane = () => document.querySelector('[class*="-PreviewPaneContainer-ControlPaneContainer"]');
+        const top = controlPane()?.scrollTop ?? 0;
+        nativeToggle?.click();
+        requestAnimationFrame(() => { if (controlPane()) controlPane().scrollTop = top; });
+      }
+    });
+    toolbar.prepend(toggle);
   }
-  const label = preview.lastElementChild;
-  const text = frame ? 'Tutup pratinjau' : 'Pratinjau';
-  if (label.textContent !== text) label.textContent = text;
-  preview.setAttribute('aria-label', text);
-  preview.setAttribute('aria-expanded', String(Boolean(frame)));
+  const visible = Boolean(frame && (!mobileLayout.matches || document.body.classList.contains('admin-entry-preview-open')));
+  const label = visible ? 'Tutup pratinjau' : 'Buka pratinjau';
+  toggle.title = label;
+  toggle.setAttribute('aria-label', label);
+  toggle.setAttribute('aria-pressed', String(visible));
+  const sections = location.hash.includes('/study-prescriptions/') ? [
+    ['definition','Definisi'], ['regimens','Regimen terapi'], ['sources','Sumber']
+  ] : location.hash.includes('/about_archive/') ? [
+    ['entries','Dokumentasi'], ['layout','Tata letak foto']
+  ] : [];
+  const pane = document.querySelector('[class*="-PreviewPaneContainer-ControlPaneContainer"] > [class*="-ControlPaneContainer"]');
+  const existing = pane?.querySelector('.editor-sections');
+  if (existing && existing.dataset.route !== sharedRoute) existing.remove();
+  if (sections.length && pane && !pane.querySelector('.editor-sections')) {
+    const nav = document.createElement('nav');
+    nav.className = 'editor-sections';
+    nav.dataset.route = sharedRoute;
+    nav.setAttribute('aria-label','Lompat ke bagian');
+    for (const [field, label] of sections) {
+      const jump = document.createElement('button');
+      jump.type = 'button';
+      jump.textContent = label;
+      jump.onclick = () => {
+        const target = pane.querySelector(`label[for^="${field}-field-"]`);
+        if (!target) return;
+        target.tabIndex = -1;
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'start'});
+        const previewId = {definition:'recipe-definition',regimens:'recipe-regimen-0',sources:'recipe-sources'}[field];
+        const preview = previewId && document.getElementById('preview-pane')?.contentDocument;
+        const section = preview?.getElementById(previewId);
+        if (section) preview.defaultView.scrollTo(0,section.getBoundingClientRect().top + preview.defaultView.scrollY);
+      };
+      nav.append(jump);
+    }
+    pane.prepend(nav);
+  }
+  if (!entryRoute) return;
   if (frame) frame.title = 'Pratinjau artikel Journal';
 
   const fields = advancedFields.map(name =>
@@ -79,4 +139,5 @@ window.addEventListener('hashchange', () => {
   updateJournalRoute();
   updateJournalEditor();
 });
+mobileLayout.addEventListener('change', updateJournalEditor);
 new MutationObserver(updateJournalEditor).observe(document.body, { childList: true, subtree: true });

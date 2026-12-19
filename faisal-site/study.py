@@ -72,6 +72,8 @@ def build_study(root, output, write, head, escape, render_article, preview=False
         items = {}
         for path in sorted((root / 'content' / collection).glob('*.json')):
             entry = json.loads(path.read_text(encoding='utf-8'))
+            if collection in ('study-tutorials','study-osce-materials') and entry.get('status')=='archived':
+                continue
             key = entry['id']
             if not SLUG_PATTERN.fullmatch(key) or key in items:
                 raise ValueError(f'ID Ruang Belajar tidak valid atau ganda: {path}')
@@ -125,6 +127,8 @@ def build_study(root, output, write, head, escape, render_article, preview=False
             grouped[entry_block(item)][key] = item
         return grouped
 
+    # Validate references before excluding archived material from public views.
+    lectures = {key: entry for key, entry in lectures.items() if entry.get('status') != 'archived'}
     lectures_by_block = block_entries(lectures)
     tutorials_by_block = block_entries(tutorials)
     teachers_by_block = block_entries(teachers)

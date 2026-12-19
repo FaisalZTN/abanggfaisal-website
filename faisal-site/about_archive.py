@@ -6,7 +6,9 @@ CATEGORIES = ('Organisasi', 'Kepanitiaan', 'Pendidikan', 'Proyek', 'Pencapaian',
 
 
 def render_archive(root, e, image_tag):
-    entries = json.loads((root / 'content/about-archive.json').read_text(encoding='utf-8'))['entries']
+    archive = json.loads((root / 'content/about-archive.json').read_text(encoding='utf-8'))
+    entries = archive['entries']
+    layout = archive.get('layout') or {}
     frames = []
     seen = set()
     for entry in entries:
@@ -27,7 +29,7 @@ def render_archive(root, e, image_tag):
         art = image_tag(image, entry['alt'], css='archive-image',
                         sizes='(max-width: 640px) 85vw, (max-width: 960px) 43vw, 265px') if image else (
             f'<span class="archive-document" aria-hidden="true"><span>Catatan arsip</span><strong>{e(entry["title"])}</strong></span>')
-        date = f'<span class="archive-date">{e(entry["date"])}</span>' if entry.get('date') else ''
+        date = f'<span class="archive-date">{e(entry["date"].removesuffix(" · tanggal publikasi"))}</span>' if entry.get('date') else ''
         link = f'<a class="link-action" href="{e(url)}">Buka sumber</a>' if url else ''
         story = (entry.get('story') or '').strip()
         role = (entry.get('role') or '').strip()
@@ -36,7 +38,11 @@ def render_archive(root, e, image_tag):
             details += f'<p>{e(story)}</p>'
         if not image and not details:
             raise ValueError(f'Foto atau cerita diperlukan: {key}')
-        frames.append(f'''<li class="archive-frame" data-category="{e(category)}">
+        offset = layout.get(key, [])
+        position = ''
+        if isinstance(offset, list) and len(offset) == 2 and all(type(n) is int and -12 <= n <= 12 for n in offset):
+            position = f' style="--frame-x:{offset[0]}%;--frame-y:{offset[1]}%"'
+        frames.append(f'''<li class="archive-frame" data-category="{e(category)}"{position}>
           <a class="archive-open" href="#arsip-{e(key)}" data-image="{e(image or '')}"
              aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home Enter">
             <span class="archive-pin" aria-hidden="true"></span>
@@ -59,7 +65,7 @@ def render_archive(root, e, image_tag):
       <div class="archive-heading">
         <div><h2 id="archive-title" lang="en">A Life in Frames</h2>
           <p>Potongan perjalanan belajar, kegiatan, dan karya yang saya simpan di sini.</p></div>
-        <button type="button" class="btn secondary" data-archive-reset hidden>Reset posisi</button>
+        <div class="archive-tools"><small>Geser foto untuk menata tampilanmu</small> <button type="button" class="btn secondary" data-archive-reset hidden>Reset posisi</button></div>
       </div>
       <p class="archive-thread-note">
         <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
