@@ -3050,7 +3050,7 @@ async function siteVisitors(request, db, url, ctx) {
 }
 
 /* BUILD_QUIZ_ACCOUNT_WORKER */
-export default {
+const siteWorker = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === cbtPublic || url.pathname.startsWith(cbtPublic + '/') || url.pathname.startsWith(cbtAdmin)) {
@@ -3094,5 +3094,12 @@ export default {
     } catch {
       return json({ error: 'Could not access the comments database' }, 503);
     }
+  },
+};
+
+export default {
+  async fetch(request, env, ctx) {
+    /* BUILD_STUDY_ACCESS_GATE */
+    return siteWorker.fetch(request, env, ctx);
   },
 };
