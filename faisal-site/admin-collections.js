@@ -91,6 +91,15 @@ async function collectionDecap(env,profile,allowed,action,params) {
     const before = JSON.parse(previous.data).entries ?? [];
     const after = Array.isArray(value.entries) ? value.entries : null;
     if (!after) return forbidden();
+    if (feature === 'about_archive' && value.layout !== undefined) {
+      const layout = value.layout;
+      const ids = new Set(after.map(item=>item?.id));
+      if (!layout || typeof layout!=='object' || Array.isArray(layout) ||
+          Object.entries(layout).some(([id,offset])=>!ids.has(id) || !Array.isArray(offset) ||
+            offset.length!==2 || offset.some(n=>!Number.isInteger(n) || n < -12 || n > 12))) {
+        return quizResponse({error:'Posisi foto tidak valid. Atur ulang tata letak.'},422);
+      }
+    }
     const missing = before.filter(old=>!after.some(item=>JSON.stringify(item)===JSON.stringify(old)));
     if (after.length>before.length) {
       operation='add';
@@ -100,13 +109,14 @@ async function collectionDecap(env,profile,allowed,action,params) {
       if (missing.length>before.length-after.length && !allowed(feature,'edit')) return forbidden();
     }
   }
+  if (feature==='journal' && previous && value._previewRevision==null) return quizResponse({error:'Alamat sudah digunakan. Ubah judul tulisan.'},409);
   if (!allowed(feature,operation)) return forbidden();
   if (previous && String(value._previewRevision)!==previous.file.id) return quizResponse({error:'Muat ulang koleksi.'},409);
   delete value._previewRevision;
   if (collectionPaths[feature].endsWith('/') && file!==contentRoot+collectionPaths[feature]+value.id+'.json') return forbidden();
   for (const asset of params.assets ?? []) {
     if (!['journal','products','about_archive'].includes(feature) || !await collectionMedia(env,asset)) {
-      return quizResponse({error:'Gunakan nama gambar baru dan ukuran maksimal 10 MB.'},422);
+      return quizResponse({error:'Gunakan nama gambar baru dan ukuran maksimal 1 MB.'},422);
     }
   }
   return saveCollection(db,profile,file,value,row?.revision,operation);
@@ -123,7 +133,7 @@ async function queueCollection(env,profile,allowed,id,revision) {
   if (!hook) return quizResponse({error:'hook_missing'},503);
   const approved=JSON.parse(row.draft);
   if (approved && ['journal','products','study-osce-materials','study_lectures','study_tutorials'].includes(feature)) {
-    approved.status='published';
+    if(approved.status!=='archived')approved.status='published';
   }
   const result=await db.prepare(`UPDATE admin_collections SET queued=revision,snapshot=? WHERE path=? AND revision=? AND queued IS NOT revision
     AND (? OR EXISTS(SELECT 1 FROM study_admin_access a,json_each(a.permissions,?) p
@@ -157,7 +167,7 @@ async function collectionUser(request,settings,url,path) {
     'SELECT admin_email_hash AS identity,email FROM quiz_login LEFT JOIN study_admin_access ON email_hash=admin_email_hash WHERE token_hash=?')
     .bind(await quizHash(token)).first();
   if (!row || (!owner && !row.email)) return quizResponse({error:'forbidden'},403);
-  return {owner,identity:row.identity,actor:await profileName(settings.STUDY_ACCOUNTS_DB,row.identity,owner?'Pemilik':'Anggota'),
+  return {owner,identity:row.identity,email:owner?adminGmail(settings.STUDY_ADMIN_OWNER):row.email,actor:await profileName(settings.STUDY_ACCOUNTS_DB,row.identity,owner?'Pemilik':'Anggota'),
     allowed:collectionPermission(owner,permissions)};
 }
 
@@ -168,7 +178,7 @@ async function collectionMedia(env,asset) {
   const name=asset?.path?.slice(uploadPrefix.length);
   if (!uploadName.test(name) || asset.path!==uploadPrefix+name || asset.encoding!=='base64') return null;
   const bytes=Uint8Array.from(atob(asset.content),c=>c.charCodeAt(0));
-  if (!bytes.length || bytes.length>10485760 || mediaNames.includes(name)) return null;
+  if (!bytes.length || bytes.length>1048576 || mediaNames.includes(name)) return null;
   const stored=await env.ADMIN_PREVIEW_IMAGES.put('collections/'+name,bytes,{onlyIf:{etagDoesNotMatch:'*'}});
   if (!stored) {
     const existing=await env.ADMIN_PREVIEW_IMAGES.head('collections/'+name);
@@ -187,7 +197,10 @@ async function readCollectionMedia(env,url,path) {
     : await env.ADMIN_PREVIEW_IMAGES.get('collections/'+name);
   if (!object || object.ok===false) return null;
   const bytes=new Uint8Array(await object.arrayBuffer());
-  let raw='';
-  for(let i=0;i<bytes.length;i+=16384) raw+=String.fromCharCode(...bytes.subarray(i,i+16384));
-  return {path,name,id:name,size:bytes.length,encoding:'base64',content:btoa(raw)};
+  // Multiples of three keep padding confined to the last base64 chunk.
+  const chunks=[];
+  for(let i=0;i<bytes.length;i+=12288){
+    chunks.push(btoa(String.fromCharCode(...bytes.subarray(i,i+12288))));
+  }
+  return {path,name,id:name,size:bytes.length,encoding:'base64',content:chunks.join('')};
 }

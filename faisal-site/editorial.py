@@ -36,7 +36,7 @@ def normalize(x,kind):
     for key in ['id','title','category','short','status']:
         if not isinstance(x.get(key),str) or not x[key].strip():raise ValueError(f'{key} wajib berupa teks')
     if not re.fullmatch(r'[a-z0-9-]+',x['id']):raise ValueError('Slug tidak valid')
-    if x['status'] not in ['draft','published']:raise ValueError('Status tidak valid')
+    if x['status'] not in ['draft','published','archived']:raise ValueError('Status tidak valid')
     x.setdefault('art',0)
     if type(x['art']) is not int or not 0<=x['art']<=6:raise ValueError('Palet harus 0–6')
     for key in ['cover','thumbnail']:

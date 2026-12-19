@@ -14,7 +14,7 @@ async function changeStore(db) {
 function auditChange(db,user,item,feature,action,title,before,after) {
   return db.prepare(`INSERT INTO admin_changes(item,feature,actor,role,time,action,title,before,after)
     SELECT ?,?,?,?,?,?,?,?,? WHERE changes()>0`).bind(item,feature,user.actor,user.owner?'Pemilik':'Anggota',
-    new Date().toISOString(),action,title,JSON.stringify(before??null),JSON.stringify(after??null));
+    new Date().toISOString(),action,title,JSON.stringify(before??null),JSON.stringify(user.identity ? { ...after, _actorIdentity:user.identity } : after??null));
 }
 async function bankIndex(env,url) {
   const db=env.ADMIN_PREVIEW_DB;
@@ -32,8 +32,8 @@ async function bankIndex(env,url) {
   for(const row of (await db.prepare('SELECT * FROM admin_bank_names').bind().all()).results) {
     const bank=banks.get(row.id);
     if (!bank) continue;
-    if(row.hidden) banks.delete(row.id);
-    else Object.assign(bank,{title:row.title,removed:!!row.removed,revision:row.revision,draft:!!bank.draft || row.revision!==row.released});
+    if(row.hidden===1) banks.delete(row.id);
+    else Object.assign(bank,{title:row.title,archived:row.hidden===2,removed:row.removed===1,revision:row.revision,draft:!!bank.draft || row.revision!==row.released});
   }
   const updates=await db.prepare("SELECT item,max(time) AS time FROM admin_changes WHERE feature='cbt' GROUP BY item").bind().all();
   for (const {item,time} of updates.results) {
@@ -58,8 +58,10 @@ async function blockLinks(env,url,id) {
 async function changeBank(env,url,user,input) {
   const db=env.ADMIN_PREVIEW_DB;
   const {action,id,revision}=input;
+  // Existing marker columns: 0 visible, 1 deleted, 2 archived (restorable).
+  const lifecycle=['archive','restore'].includes(action);
   const key=id.replace(/^bank:/,'');
-  if(!['edit','delete','publish','discard'].includes(action) || !user.allowed('cbt',action==='discard'?'delete':action)) return failChange('Izin tidak tersedia.',403);
+  if((!lifecycle&&!['edit','delete','publish','discard'].includes(action)) || !user.allowed('cbt',lifecycle?'edit':action==='discard'?'delete':action)) return failChange('Izin tidak tersedia.',403);
   const bank=(await bankIndex(env,url)).find(b=>b.id===key);
   if(!bank || (bank.revision||0)!==revision) return failChange('Paket berubah. Muat ulang halaman.',409);
   const current=await db.prepare('SELECT * FROM admin_bank_names WHERE id=?').bind(key).first();
@@ -74,18 +76,19 @@ async function changeBank(env,url,user,input) {
     if(!current || current.revision===current.released) return failChange('Draf sudah berubah.',409);
     statement=db.prepare(action==='publish'
       ? 'UPDATE admin_bank_names SET live=title,hidden=removed,released=revision WHERE id=? AND revision=? AND released<>revision'
-      : 'UPDATE admin_bank_names SET title=live,removed=0,revision=revision+1,released=revision+1 WHERE id=? AND revision=? AND released<>revision').bind(key,revision);
+      : 'UPDATE admin_bank_names SET title=live,removed=hidden,revision=revision+1,released=revision+1 WHERE id=? AND revision=? AND released<>revision').bind(key,revision);
   } else {
+    if((lifecycle&&bank.draft)||!!bank.archived!==(action==='restore'))return failChange('Periksa status dan draf paket terlebih dahulu.');
     if(bank.removed) return failChange('Buang draf penghapusan terlebih dahulu.');
     if(action==='delete' && bank.draft) return failChange('Terbitkan atau buang perubahan paket ini terlebih dahulu.');
     const title=action==='edit' && typeof input.title==='string'?input.title.trim():bank.title;
     if(!title || title.length>100 || /[\x00-\x1f]/.test(title)) return failChange('Isi nama paket yang valid.');
     statement=db.prepare(`INSERT INTO admin_bank_names(id,title,removed,revision,live) VALUES(?,?,?,1,?)
       ON CONFLICT(id) DO UPDATE SET title=excluded.title,removed=excluded.removed,revision=revision+1 WHERE revision=?`)
-      .bind(key,title,Number(action==='delete'),bank.title,revision);
+      .bind(key,title,action==='archive'?2:Number(action==='delete'),bank.title,revision);
   }
   const [saved]=await db.batch([statement,auditChange(db,user,'bank:'+key,'cbt',action,bank.title,
-    {title:current?.live||bank.title},action==='delete'||(action==='publish'&&bank.removed)?{removed:true}:{title:action==='discard'?current.live:input.title||bank.title})]);
+    {title:current?.live||bank.title,status:bank.archived?'archived':'published'},action==='delete'||(action==='publish'&&bank.removed)?{removed:true}:{status:action==='archive'||(action==='publish'&&current?.removed===2)||(action==='discard'&&bank.archived)?'archived':'published',title:action==='discard'?current.live:input.title||bank.title})]);
   return saved.meta.changes?quizResponse({state:action==='publish'?'deployed':'draft'}):failChange('Paket berubah.',409);
 }
 async function discardChange(db,user,{id,revision}) {
@@ -137,7 +140,10 @@ async function saveLegacyBank(db,user,bank,items,previous,value,sorted) {
       if(!from && row) return failChange('Nomor masih dipakai draf. Muat ulang.',409);
       const {question,...fields}=to||from;
       if(typeof question!=='string'||!question.trim()||question.length>4000||'removed' in fields) return failChange('Periksa pertanyaan.');
-      if(!from && !fields.topic) fields.topic='Umum';
+
+      // Preserve blueprint membership independently of the optional display label.
+      delete fields.quotaTopic;
+      if(!fields.topic && (from?.topic||from?.quotaTopic))fields.quotaTopic=from.topic||from.quotaTopic;
       const raw=JSON.stringify({...fields,bank,section,...(!to?{removed:true}:{})});
       if(raw.length>64000) return failChange('Soal terlalu panjang.');
       changes.push({key,action,question,raw,row,from,to});
@@ -159,13 +165,13 @@ async function saveLegacyBank(db,user,bank,items,previous,value,sorted) {
 }
 async function publishRemoval(db,user,input,row,data,bank) {
   if (!user.allowed('cbt','publish')) return failChange('Izin terbit diperlukan.',403);
-  const minimum=data.section==='questions'?bank.quota?.[data.topic]||0:0;
+  const minimum=data.section==='questions'?bank.quota?.[data.topic||data.quotaTopic]||0:0;
   const statement=db.prepare(`DELETE FROM study_admin_items WHERE id=? AND revision=? AND feature='cbt'
     AND (SELECT count(*) FROM study_admin_items WHERE id<>? AND feature='cbt'
     AND json_extract(json_extract(published,'$.content'),'$.bank')=?
     AND json_extract(json_extract(published,'$.content'),'$.section')=?
-    AND (?=0 OR json_extract(json_extract(published,'$.content'),'$.topic')=?))>=?`)
-    .bind(input.id,input.revision,input.id,data.bank,data.section,minimum,data.topic,Math.max(minimum,data.section==='questions'?1:0));
+    AND (?=0 OR coalesce(nullif(json_extract(json_extract(published,'$.content'),'$.topic'),''),json_extract(json_extract(published,'$.content'),'$.quotaTopic'))=?))>=?`)
+    .bind(input.id,input.revision,input.id,data.bank,data.section,minimum,data.topic||data.quotaTopic||'',Math.max(minimum,data.section==='questions'?1:0));
   const [saved]=await db.batch([statement,auditChange(db,user,input.id,'cbt','publish',row.title||input.id,data,{removed:true})]);
   return saved.meta.changes?quizResponse({state:'deployed'}):failChange('Sisakan minimal satu soal dan penuhi kuota topik sebelum menerbitkan.');
 }

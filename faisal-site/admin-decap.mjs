@@ -25,7 +25,7 @@ function media(path) {
 function upload(asset) {
   if(!image(asset.path)||asset.encoding!=='base64'||typeof asset.content!=='string') fail();
   const bytes=Buffer.from(asset.content,'base64');
-  if(bytes.length>10*1024*1024) fail(413);
+  if(bytes.length>1024*1024) fail(413);
   writeFileSync(asset.path.slice('faisal-site/'.length),bytes);
 }
 function settings(user,allowed,origin) {
@@ -67,13 +67,13 @@ export async function decap({req,p,sql,user,items,publish,actor}) {
   if (p === '/api/v1' && action === 'uploadQuizImage') {
     if (!allowed('cbt','add') && !allowed('cbt','edit')) return json({error:'Perlu izin tambah atau edit soal.'},{status:403});
     if (typeof params.content !== 'string' || params.content.length > 7_000_000 ||
-        !/^[A-Za-z0-9+/]+={0,2}$/.test(params.content)) return json({error:'Pilih gambar JPG, PNG, atau WebP maksimal 5 MB.'},{status:422});
+        !/^[A-Za-z0-9+/]+={0,2}$/.test(params.content)) return json({error:'Pilih gambar JPG, PNG, atau WebP maksimal 1 MB.'},{status:422});
     const bytes=Buffer.from(params.content,'base64');
     const signature=bytes.subarray(0,12).toString('hex');
     const extension=signature.startsWith('89504e470d0a1a0a') ? 'png' :
       signature.startsWith('ffd8ff') ? 'jpg' :
       signature.startsWith('52494646') && signature.endsWith('57454250') ? 'webp' : '';
-    if (!extension || bytes.length > 5*1024*1024) return json({error:'Pilih gambar JPG, PNG, atau WebP maksimal 5 MB.'},{status:422});
+    if (!extension || bytes.length > 1024*1024) return json({error:'Pilih gambar JPG, PNG, atau WebP maksimal 1 MB.'},{status:422});
     const path='/quiz-images/local/'+sha(bytes)+'.'+extension;
     mkdirSync('public/quiz-images/local',{recursive:true});
     writeFileSync('public'+path,bytes);

@@ -14,6 +14,7 @@ collection_versions = apply_collections(P)
 D=P/'dist'
 if D.exists(): shutil.rmtree(D)
 shutil.copytree(P/'public',D)
+shutil.copyfile(P/'design-tokens.css', D/'design-tokens.css')
 optimize(P/'public',D)
 versioned_assets = set()
 
@@ -138,7 +139,7 @@ admin_html = admin.read_text()
 for filename in ('editor.js', 'editor.css', 'journal-layout.js'):
     path = 'admin/' + filename
     admin_html = admin_html.replace('/' + path, asset(path))
-for filename in ('members.js','quiz-editor.js'):
+for filename in ('members.js','quiz-editor.js','image-input.js'):
     path = 'admin/' + filename
     admin_html = admin_html.replace('/'+path, '/'+path+'?v='+hashlib.sha256((D/path).read_bytes()).hexdigest()[:12])
 admin_preview = admin_html.replace('<meta charset="UTF-8">', '<meta charset="UTF-8"><meta name="admin-preview" content="1"><link rel="cms-config-url" type="text/yaml" href="/api/study-account/admin-preview/config.yml">')
@@ -168,7 +169,7 @@ def load(folder):
     if folder=='journal':items.sort(key=lambda x:(x['iso_date'],x['id']),reverse=True)
     else:items.sort(key=lambda x:(not x.get('featured',False),x['title']))
     assert len({x['id'] for x in items})==len(items),'Duplicate slug'
-    return [x for x in items if preview or x['status']=='published']
+    return [x for x in items if x['status']=='published' or (preview and x['status']=='draft')]
 articles=load('journal');products=load('products'); paths=[]
 workroom_source = workroom_source.replace('/* BUILD_JOURNAL_SLUGS */ []', json.dumps([a['id'] for a in articles]))
 pdfjs = P / 'node_modules/pdfjs-dist'
@@ -374,6 +375,7 @@ def journal_index_card(item, featured=False):
 
 write('/', 'Ruang untuk berpikir, menulis, dan berkarya', 'Saya Faisal, mahasiswa kedokteran yang tertarik pada anatomi, pendidikan kedokteran, dan desain digital. Temukan tulisan, bahan belajar, dan proyek saya.', f"""
   <div class="public-editorial public-home">
+  <link rel="stylesheet" href="/design-tokens.css">
   <link rel="stylesheet" href="/about-archive.css">
   <section class="faisal-intro" lang="en" aria-labelledby="home-title">
     <div class="faisal-byline">
@@ -580,6 +582,7 @@ if contact_email or (contact and profile.get('contact_approved') is True):
       <div><p>Untuk kolaborasi, pertanyaan tentang karya, atau sekadar menyapa.</p>{contact_action}</div>
     </section>'''
 about = f'''<div class="about-portfolio public-editorial public-about">
+  <link rel="stylesheet" href="/design-tokens.css">
   <link rel="stylesheet" href="/about-archive.css">
   <section class="editorial-inner journey-intro" aria-labelledby="about-title">
     <div>

@@ -138,7 +138,7 @@
     if (deck === '2023') return bank.filter(q => /2023|Hypo/.test(q.source));
     if (deck === '2022') return bank.filter(q => /2022|Amygdala/.test(q.source));
     return Object.entries(quota).flatMap(([topic, count]) => {
-      const pool = bank.filter(q => q.topic === topic);
+      const pool = bank.filter(q => (q.topic||q.quotaTopic) === topic);
       const recent = pool.filter(q => q.isNew).slice(0, count);
       return recent.concat(shuffle(pool.filter(q => !q.isNew)).slice(0, count - recent.length));
     });
@@ -770,7 +770,9 @@
     el('reanswer').hidden = state.mode !== 'practice' || !state.checked[index];
     el('reanswer').textContent = reanswering && !checked ? 'Batal ulang' : 'Ulang soal';
     el('position').textContent = `Soal ${index + 1} / ${state.ids.length}`;
-    el('topic').textContent = ['ksi-praktikum-pa', 'ksi-pretest-pa', 'ksi-uprak-pa'].includes(key) ? q.aspect : `${q.topic} · ${q.source}`;
+    const topicText = ['ksi-praktikum-pa', 'ksi-pretest-pa', 'ksi-uprak-pa'].includes(key) ? q.aspect : [q.topic,q.source].filter(Boolean).join(' · ');
+    el('topic').textContent=topicText||'';
+    el('topic').hidden=!topicText;
     el('question').textContent = q.question;
     const media = el('question-media');
     media.hidden = !q.image;
@@ -912,7 +914,7 @@
       const correct = answer === q.correct;
       if ((wrongOnly && correct) || (filter === 'flag' && !state.flags[index])) return [];
       const detail = item('details', '');
-      const summary = item('summary', `Soal ${index + 1} · ${q.topic} · ${correct ? 'Benar' : answer === null ? 'Kosong' : 'Salah'}`);
+      const summary = item('summary', `Soal ${index + 1}${q.topic?' · '+q.topic:''} · ${correct ? 'Benar' : answer === null ? 'Kosong' : 'Salah'}`);
       detail.append(summary, item('p', q.question));
       if (q.image) detail.append(questionFigure(q, true));
       detail.append(item('p', answer === null ? 'Belum dijawab' : 'Jawabanmu ' + letters[answer] + ' · ' + q.options[answer]));
@@ -941,13 +943,13 @@
     let correct = 0;
     state.ids.forEach((id, index) => {
       const { topic, correct: key } = questionsById.get(id);
-      const result = topics.get(topic) ?? { total: 0, right: 0 };
+      const result = topics.get(topic || "Tanpa topik") ?? { total: 0, right: 0 };
       result.total++;
       if (state.answers[index] === key) {
         correct++;
         result.right++;
       }
-      topics.set(topic, result);
+      topics.set(topic || "Tanpa topik", result);
     });
     const breakdown = [...topics].map(([topic, result]) => ({
       topic, ...result, percent: result.right / result.total * 100,

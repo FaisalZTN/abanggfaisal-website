@@ -37,6 +37,7 @@ export function snapshot(sql) {
     if (row.feature==='recipes') {
       if (typeof data.id!=='string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(data.id) || result.recipes[data.id] ||
           (row.id.startsWith('recipes:') && row.id!=='recipes:'+data.id)) throw Error('ID resep tidak valid atau duplikat.');
+      if(data.archived)continue;
       result.recipes[data.id] = {...data,title,status:'published'};
       continue;
     }
@@ -44,7 +45,7 @@ export function snapshot(sql) {
     const target = result.banks[bank];
     if (!target || !['questions','recall'].includes(section) || !Number.isSafeInteger(q.id) || q.id<1 ||
         (row.id.includes(':') && row.id!==[bank,section,q.id].join(':')) ||
-        target[section]?.some(item=>item.id===q.id) || !nonempty(q.topic)) throw Error('Periksa paket, topik, dan ID soal.');
+        target[section]?.some(item=>item.id===q.id) || (q.topic!=null && typeof q.topic!=='string')) throw Error('Periksa paket, topik, dan ID soal.');
     if (section==='questions' && (!Array.isArray(q.options) || q.options.length<2 || q.options.length>5 ||
         !q.options.every(nonempty) || !Number.isInteger(q.correct) || q.correct<0 ||
         q.correct>=q.options.length || !nonempty(q.explanation))) throw Error('Periksa opsi, kunci dan pembahasan.');
@@ -54,7 +55,7 @@ export function snapshot(sql) {
   for (const bank of Object.values(result.banks)) {
     if (!bank.questions.length) throw Error('Paket tidak boleh kosong.');
     for (const [topic,count] of Object.entries(bank.quota ?? {})) {
-      if (bank.questions.filter(q=>q.topic===topic).length<count) throw Error('Kuota topik belum terpenuhi.');
+      if (bank.questions.filter(q=>(q.topic||q.quotaTopic)===topic).length<count) throw Error('Kuota topik belum terpenuhi.');
     }
   }
   return result;
