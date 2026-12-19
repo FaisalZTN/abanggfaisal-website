@@ -69,7 +69,7 @@ function studyAccessPage(status, returnTo, httpStatus = 403) {
     <p><a href="/">Kembali ke beranda</a></p></main></body></html>`, {
     status: httpStatus, headers: {
       'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer',
+      'Cache-Control': 'private, no-store', 'Referrer-Policy': 'same-origin',
       'X-Robots-Tag': 'noindex, nofollow',
       'Content-Security-Policy': "default-src 'none'; style-src 'self'; script-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
     },
