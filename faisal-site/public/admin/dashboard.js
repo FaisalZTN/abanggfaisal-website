@@ -144,7 +144,9 @@ export function dashboard(profile,preview,profileLink,create,category,refreshCou
   const menu=el('div',null,'account-pop profile-pop');
   menu.popover='auto';
   const role=profile.owner?'Pemilik':'Anggota';
-  menu.append(el('strong',role),profileLink,document.getElementById('admin-logout'));
+  menu.append(el('strong',role),profileLink);
+  if (profile.owner) menu.append(document.getElementById('members-open'));
+  menu.append(document.getElementById('admin-logout'));
   account.append(toggle,menu);
   menu.querySelector('strong').textContent=role;
   const importer=document.getElementById('cbt-import');
