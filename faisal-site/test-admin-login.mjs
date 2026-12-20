@@ -151,7 +151,8 @@ test('An editor with both feature grants can open every configured CBT package',
   const config = readFileSync('public/admin/config.yml', 'utf8');
   const files = [...config.matchAll(/^        file: (faisal-site\/public\/[\w-]+-questions\.json)$/gm)]
     .map(([, path]) => ({ path }));
-  assert.equal(files.length, 14);
+  assert.equal(files.length, 15);
+  assert.ok(files.some(({ path }) => path === 'faisal-site/public/knp-ub-2024-questions.json'));
   const media = await app(request(proxy, member, { action: 'getMedia', params: { mediaFolder: 'faisal-site/public/uploads' } }));
   assert.equal(media.status, 200);
   assert.deepEqual(await media.json(), []);
