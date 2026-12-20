@@ -1648,7 +1648,7 @@ async function checkKnpPretest(browser) {
       await page.locator('#metpen-session-count').getByText('25 soal', { exact: true }).waitFor();
       assert.equal(await page.getByLabel('Blok atau mata kuliah').inputValue(), 'knp');
       assert.equal(await page.locator('#metpen-package option:checked').getAttribute('data-label'), 'Pretest Skill Lab Neuropsikiatri');
-      assert.deepEqual(await page.locator('#metpen-package option').evaluateAll(options => options.map(option => option.value)), ['knp-ub-2024', 'knp-pretest-skill']);
+      assert.deepEqual(await page.locator('#metpen-package option').evaluateAll(options => options.map(option => option.value)), ['knp-ub-2024', 'knp-ub-2022', 'knp-ub-2021', 'knp-pretest-skill']);
       assert.deepEqual(await page.locator('#metpen-package optgroup').evaluateAll(groups => groups.map(group => group.label)), ['Ujian blok', 'Pretest']);
       await page.selectOption('#metpen-package', 'knp-ub-2024');
       await page.getByText('118 soal', { exact: true }).first().waitFor();

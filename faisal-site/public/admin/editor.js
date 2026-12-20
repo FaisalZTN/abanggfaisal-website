@@ -338,6 +338,8 @@ if (!window.CMS) {
     'ksi-ub-2022',
     'ksi-ub-2023',
     'knp-ub-2024',
+    'knp-ub-2022',
+    'knp-ub-2021',
     'knp-pretest-skill'
   ]) CMS.registerPreviewTemplate(file, quizPreview);
 

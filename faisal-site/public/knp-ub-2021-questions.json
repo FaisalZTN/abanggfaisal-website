@@ -1,0 +1,2243 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang perempuan, berusia 24 tahun, dibawa ke IGD RS karena kejang 1 jam lalu. Kejang berlangsung selama 3 menit, bersifat ritmik, badan kaku, lidah tergigit, dan celana pasien basah akibat BAK. Pasien sudah mengalami hal yang sama sebanyak dua kali dalam setahun. Setelah kejang, pasien merasa sangat kelelahan. Apakah diagnosis yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 1 · hlm. 2",
+      "correct": 4,
+      "options": [
+        "Epilepsi tipe tonik",
+        "Epilepsi tipe atonik",
+        "Epilepsi tipe petit mal",
+        "Epilepsi tipe klonik",
+        "Epilepsi tipe grandmal"
+      ],
+      "explanation": "Dua kali bangkitan unprovoked dalam setahun dengan fase kaku (tonik) diikuti gerakan ritmik (klonik), lidah tergigit, inkontinensia urin, dan kelelahan pasca-kejang adalah epilepsi tipe grand mal (umum tonik-klonik)."
+    },
+    {
+      "id": 2,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang perempuan, berusia 65 tahun, dibawa ke IGD RS dengan keluhan tiba-tiba lemah separuh badan sebelah kanan. Menurut keluarga, pasien tidak dapat berbicara dengan lancar. Pasien memiliki riwayat hipertensi dan diabetes melitus sejak 7 tahun yang lalu dan rutin berobat. Hasil pemeriksaan fisik didapatkan kesadaran compos mentis, GCS 456, tekanan darah 160/100 mmHg, frekuensi nadi 98x/menit, frekuensi napas 19x/menit, suhu 36,8°C, pasien tidak dapat berbicara dengan lancar dan tidak dapat mengulang, tetapi dapat mengerti pembicaraan. Dari pemeriksaan neurologis, didapatkan rangsangan meningeal (-), hemiparese dextra, parese N VII kanan sentral. Apakah gangguan yang diderita pasien?",
+      "source": "UB Neuropsikiatri 2021 · No. 2 · hlm. 2",
+      "correct": 4,
+      "options": [
+        "Afasia sensori",
+        "Afasia transkortikal sensorik",
+        "Afasia global",
+        "Afasia transkortikal motorik",
+        "Afasia motorik"
+      ],
+      "explanation": "Bicara tidak lancar (-), tidak bisa mengulang (-), namun pemahaman baik (+) khas untuk Afasia Broca (motorik/ekspresif). Pembahasan dokumen sudah benar."
+    },
+    {
+      "id": 3,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang laki-laki, berusia 44 tahun, datang ke poliklinik jiwa dengan keluhan sulit tidur sejak 6 bulan terakhir, pasien mengatakan sudah beberapa kali berobat ke praktek dokter namun masih mengeluhkan sulit tidur, sehingga saat melakukan pekerjaan sehari-hari pasien jadi kesulitan berkonsentrasi. Pasien mengatakan tidak ada hal/peristiwa tidak menyenangkan yang terjadi pada dirinya sebelum ia mengalami kesulitan tidur ini. Selain diberikan psikofarmaka, hal apakah yang harus diajarkan kepada pasien agar kondisi pasien bisa membaik lagi?",
+      "source": "UB Neuropsikiatri 2021 · No. 3 · hlm. 3",
+      "correct": 1,
+      "options": [
+        "Minum banyak air putih sebelum tidur",
+        "Tidak memaksakan untuk tidur ketika mengalami kesulitan tidur",
+        "Menyalakan televisi di dalam kamar untuk menemani tidur",
+        "Melakukan olahraga menjelang tidur",
+        "Melalukan pekerjaan di dalam kamar agar bisa segera tertidur"
+      ],
+      "explanation": "Prinsip kontrol stimulus pada insomnia kronis: jangan memaksakan diri untuk tidur bila belum mengantuk (>20 menit terjaga, bangun dan lakukan aktivitas tenang)."
+    },
+    {
+      "id": 4,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Apakah hal yang berperan utama pada kejadian malaria cerebral?",
+      "source": "UB Neuropsikiatri 2021 · No. 4 · hlm. 3",
+      "correct": 1,
+      "options": [
+        "Kerusakan hemoglobin",
+        "Sekuestrasi",
+        "Rosete",
+        "Gangguan hemostasis",
+        "Sitoaderen"
+      ],
+      "explanation": "Pada malaria serebral (Plasmodium falciparum), patogenesis mekanis utama adalah sekuestrasi eritrosit terinfeksi yang menyumbat kapiler otak akibat sitoadherensi (PfEMP-1 pada knob) dan rosetting. Pembahasan dokumen sudah tepat (sitoadherensi memicu sekuestrasi)."
+    },
+    {
+      "id": 5,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 41 tahun, datang ke IGD RS dengan keluhan lemas sisi kanan tubuh sejak 3 jam yang lalu disertai dengan bicara pelo. Tidak ada muntah atau penurunan kesadaran. Pasien memiliki riwayat DM serta hipertensi dan hiperkolesterolemia yang tidak terkontrol sejak 10 tahun yang lalu. Riwayat trauma disangkal. Hasil pemeriksaan tanda vital didapatkan: tekanan darah 150/90 mmHg, frekuensi nadi 80x/menit, frekuensi napas 24x/menit, suhu afebris. Pada pemeriksaan neurologis didapatkan motorik: 3333/5555 dan parese CN VII dan XII dekstra tipe sentral. Pasien lalu mendapatkan terapi awal dan menjalani rawat inap. Setelah 6 jam perawatan, kekuatan motorik pasien menjadi 5555/5555, tekanan darah 140/90mmHg, frekuensi nadi 80x/menit, frekuensi napas 20x/menit dan suhu afebris. Belum dilakukan pemeriksaan penunjang apapun pada pasien. Apakah diagnosis yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 5 · hlm. 4",
+      "correct": 0,
+      "options": [
+        "Transient Ischemic Attack",
+        "Stroke hemoragik",
+        "Stroke iskemik",
+        "Reversible Ischemic",
+        "Neurology Deficit Gangguan elektrolit"
+      ],
+      "explanation": "Defisit neurologis fokal akut yang pulih sempurna dalam <24 jam (6 jam) adalah Transient Ischemic Attack (TIA / mini stroke). Pembahasan dokumen sudah benar."
+    },
+    {
+      "id": 6,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang anak laki-laki, berusia 10 bulan, dibawa ibunya ke IGD RS dengan keluhan kejang seluruh tubuh. Menurut ibu, pasien demam sejak 5 hari yang lalu disertai batuk pilek. Saat datang di IGD, pasien masih kejang. Hasil pemeriksaan fisik didapatkan, suhu: 40o C, frekuensi nadi: 146x/menit, frekuensi napas: 40x/menit. Hasil pemeriksaan neurologis: meningeal sign (-), Babinsky (+), UUB membonjol, pupil miosis, refleks pupil (+). Kejang berhenti dengan pemberian phenitoin injeksi. Post kejang: pasien membuka mata dengan rangsang nyeri, tidak bersuara saat dirangsang, menjauh dari nyeri. Manakah yang bukan tatalaksana selanjutnya pada pasien?",
+      "source": "UB Neuropsikiatri 2021 · No. 6 · hlm. 5",
+      "correct": 2,
+      "options": [
+        "Antipiretika",
+        "Phenobarbital dosis maintenance",
+        "Dilakukan lumbal pungsi",
+        "Oksigenasi",
+        "Phenitoin dosis maintenance"
+      ],
+      "explanation": "Koreksi catatan dokumen: meski meningeal sign (-), anak 10 bulan dengan UUB membonjol dan kejang demam tetap TIDAK boleh serta-merta disingkirkan meningitisnya tanpa evaluasi. Pada dokumen kunci C (dilakukan lumbal pungsi) dipilih dengan alasan meningeal sign (-), namun secara klinis bila UUB membonjol/curiga infeksi SSP tetap pertimbangkan LP setelah menyingkirkan herniasi (atau kontraindikasi peningkatan TIK/syok)."
+    },
+    {
+      "id": 7,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang laki-laki, berusia 30 tahun, datang ke poliklinik psikiatri dengan keluhan sering sakit kepala, nyeri lambung, keringat dingin, merasa takut akan hal yang ia sendiri tidak tahu apa. Pasien juga merasa bahwa ia dan keluarga berada dalam situasi yang membahayakan, sehingga jika malam hari pasien jadi sulit tidur karena terus menerus memikirkan hal tersebut. Hal ini terjadi sepanjang hari, dan kondisi ini sudah terjadi sekitar 4 bulan terakhir. Apakah psikofarmaka yang paling tepat diberikan pada pasien tersebut?",
+      "source": "UB Neuropsikiatri 2021 · No. 7 · hlm. 5",
+      "correct": 1,
+      "options": [
+        "Alprazolam",
+        "Diazepam",
+        "Klozapin",
+        "Fluoksetin",
+        "Haloperidol"
+      ],
+      "explanation": "Kecemasan mengambang bebas tentang berbagai hal selama 4 bulan disertai keluhan somatik otonom mengarah ke GAD. Benzodiazepin (diazepam) dapat meredakan gejala akut; untuk jangka panjang klinis terkini menganjurkan SSRI (seperti fluoksetin/sertralin) atau buspiron."
+    },
+    {
+      "id": 8,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang perempuan, berusia 31 tahun, ditemukan temannya di kamar kos dalam keadaan kejang. Sebelumnya pasien tiba tiba gelisah, bicara tidak jelas, jalan sempoyongan, saat dibawa ke RS. Teman pasien mengatakan banyak ditemukan botol minuman di kamar pasien. Hasil pemeriksaan didapatkan tekanan darah 80/50, frekuensi nadi 50x/menit. Apakah diagnosis yang tepat pada pasien ini?",
+      "source": "UB Neuropsikiatri 2021 · No. 10 · hlm. 7",
+      "correct": 2,
+      "options": [
+        "Intoksikasi ganja",
+        "Intoksikasi opioid",
+        "Intoksikasi alkohol",
+        "Withdrawal benzodiazepin",
+        "Withdrawal alkohol"
+      ],
+      "explanation": "Terdapat botol minuman keras, cadel, ataksia, hipotensi (80/50), bradikardi (50x/m), hingga kejang berat merupakan tanda intoksikasi alkohol. (Pada withdrawal alkohol justru terjadi hipertensi, takikardia, dan tremor.)"
+    },
+    {
+      "id": 9,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang perempuan, berusia 40 tahun, dibawa suaminya berobat ke poliklinik jiwa dengan keluhan berperilaku aneh sejak 1 bulan terakhir. Menurut suami, pasien mengurung diri di kamar, tampak lesu, tidak bersemangat, tidak mau melakukan pekerjaan rumah seperti yang biasanya dilakukan. Namun suami pasien bingung karena 4 bulan yang lalu, pasien sangat bersemangat, mengadakan acara bagi- bagi sembako dengan berjalan kaki ke seluruh warga di kampungnya, serta membeli 5 kalung emas hingga uang hampir habis. Hasil pemeriksaan tanda vital: tekanan darah 120/80 mmHg, frekuensi nadi 77x/menit, frekuensi napas 22x/menit, suhu 37°C. Pada pemeriksaan status mental, tidak ditemukan halusinasi, waham, maupun ide bunuh diri. Apakah tatalaksana yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 11 · hlm. 7",
+      "correct": 3,
+      "options": [
+        "Fluoksetin 1 x 20 mg PO",
+        "Sertralin 1 x 20 mg PO dan litium karbonat 2 x 90 mg PO",
+        "Haloperidol 2 x 5 mg PO dan fluoksetin 1 x 40 mg PO",
+        "Litium karbonat 3 x 600 mg PO",
+        "Haloperidol 2 x 5 mg PO dan litium karbonat 2 x 500 mg PO"
+      ],
+      "explanation": "Episode depresi saat ini dengan riwayat episode manik 4 bulan lalu adalah gangguan bipolar episode depresi. Terapi utamanya adalah mood stabilizer (litium karbonat 3×600 mg PO) untuk menghindari switch ke manik akibat antidepresan tunggal."
+    },
+    {
+      "id": 10,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang perempuan, berusia 56 tahun, datang ke poliklinik dengan keluhan nyeri pada kaki seperti kesemutan sampai ke ujung kaki. Tidak didapatkan luka dan pasien memiliki riwayat mengidap kencing manis sejak 10 tahun yang lalu namun jarang berobat. Apakah patogenesis yang dapat menjelaskan adanya komplikasi pada kasus tersebut?",
+      "source": "UB Neuropsikiatri 2021 · No. 12 · hlm. 8",
+      "correct": 0,
+      "options": [
+        "Peningkatan aktivitas jalur poliol",
+        "Peningkatan aliran darah ke serabut saraf",
+        "Penurunan aktivitas jalur poliol",
+        "Penurunan sintesis AGEs",
+        "Peningkatan mioinositol dalam darah"
+      ],
+      "explanation": "Hiperglikemia kronis mengaktifkan jalur poliol (enzim aldose reduktase) yang mengubah glukosa menjadi sorbitol; akumulasi sorbitol memicu stres osmotik/oksidatif dan deplesi glutation penyebab neuropati diabetik."
+    },
+    {
+      "id": 11,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 22 tahun, dibawa ke IGD RS dengan kejang, fokal dan hemiparesis kiri dalam 2-3 detik. Pada pemeriksaan CT scan kontras didapatkan “bag worm” appearance. Apakah diagnosis yang paling mungkin?",
+      "source": "UB Neuropsikiatri 2021 · No. 13 · hlm. 8",
+      "correct": 2,
+      "options": [
+        "Dural arteriovenous fistula (DAVF)",
+        "Capillary telangiectasia",
+        "Arteriovenous malformation (AVM)",
+        "Developmental venous anomaly (DVA)",
+        "Cavernous angioma (cavernoma)"
+      ],
+      "explanation": "Gambaran \"bag of worms\" appearance pada CT scan/angiografi kontras khas untuk Arteriovenous Malformation (AVM) yang terdiri atas arteri pengumpan, nidus, dan vena drainase melebar."
+    },
+    {
+      "id": 12,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang bayi perempuan, berusia 11 bulan, dibawa ibunya ke IGD RS dengan keluhan kejang, disertai penurunan kesadaran. Pasien sebelumnya menderita batuk dan pilek. Berdasarkan anamnesis dan pemeriksaan fisik, pasien didiagnosis mengalami encephalitis. Jika penyebab encephalitis adalah virus (encephalitis virus), apakah yang khas pada pemeriksaan secara mikroskopik?",
+      "source": "UB Neuropsikiatri 2021 · No. 14 · hlm. 9",
+      "correct": 0,
+      "options": [
+        "Perivascular inclusion bodies",
+        "Adanya telor cacing",
+        "Nekrosis hemoragika",
+        "Sel datia Langhans",
+        "Adanya gambaran kuman seperti pear"
+      ],
+      "explanation": "Pemeriksaan mikroskopik khas ensefalitis virus adalah perivascular cuffing (infiltrat limfosit perivaskular) dan inclusion bodies intraseluler."
+    },
+    {
+      "id": 13,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang perempuan, berusia 30 tahun, BB 50 kg, dengan diagnosis ca mammae dekstra akan menjalani operasi modified radical mastectomy (MRM). Saat dilakukan kunjungan (visite) preanestesi pasien tampak gelisah, cemas dan mengaku susah tidur. Hasil pemeriksaan tanda vital: TD 140/90 mmHg, frekuensi nadi 104x/menit, frekuensi napas 20x/menit, suhu 36,7oC. Apakah obat oral yang diberikan untuk mengatasi kecemasan pasien?",
+      "source": "UB Neuropsikiatri 2021 · No. 15 · hlm. 9",
+      "correct": 0,
+      "options": [
+        "Alprazolam",
+        "Ondansentron",
+        "Esilgan",
+        "Ranitidine",
+        "Paracetamol"
+      ],
+      "explanation": "Alprazolam oral adalah ansiolitik golongan benzodiazepin yang dapat diberikan untuk meredakan kecemasan dan sulit tidur saat visite preanestesi."
+    },
+    {
+      "id": 14,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang anak perempuan, berusia 3 tahun, dibawa ibunya ke poliklinik anak dengan keluhan belum bisa berjalan. Pada pemeriksaan fisik didapatkan lesi UMN, lingkar kepala: mikrosefali. Apakah faktor risiko di masa depan yang akan diderita pasien?",
+      "source": "UB Neuropsikiatri 2021 · No. 16 · hlm. 9",
+      "correct": 4,
+      "options": [
+        "Ensefalitis",
+        "Ensefalopati",
+        "Kejang demam",
+        "Meningitis",
+        "Epilepsi"
+      ],
+      "explanation": "Anak dengan lesi UMN dan mikrosefali memiliki risiko tinggi mengalami komplikasi epilepsi di masa depan."
+    },
+    {
+      "id": 15,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Apakah antihipertensi yang tidak dianjurkan pada tatalaksana ensefalopati hipertensi?",
+      "source": "UB Neuropsikiatri 2021 · No. 17 · hlm. 10",
+      "correct": 2,
+      "options": [
+        "Enalaprilat",
+        "Labetolol",
+        "Klonidin",
+        "Urapidil",
+        "Nikardipin"
+      ],
+      "explanation": "Sesuai sumber Medscape pada PDF: pada ensefalopati hipertensi, hindari antihipertensi kerja sentral seperti klonidin (juga metildopa, reserpin) karena efek samping sedasi SSP. Pilihan awal yang disarankan: labetalol, nikardipin, atau esmolol."
+    },
+    {
+      "id": 16,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang laki-laki, berusia 34 tahun, dibawa keluarganya ke IGD RS karena mengalami demam tinggi dan perubahan perilaku sejak dua hari yang lalu. Satu minggu sebelumnya pasien mengeluh sakit kepala ringan dan terlihat seperti orang bingung. Ada riwayat muntah dan kejang umum. Ibu pasien menyangkal adanya penyakit berat dan penyalahgunaan obat di masa lalu. Pada pemeriksaan fisik, keadaan umum tampak lesu dan cukup sakit. Suhu tubuh 38,5 ºC, tekanan darah 110/70 mmHg, frekuensi nadi 102x/ menit, frekuensi napas 22x/menit, saturasi oksigen 94%, dan kadar glukosa darah 98 mg/dl. Hasil pemeriksaan neurologis pasien tampak mengantuk dan ada disorientasi waktu, tempat dan orang, tidak ditemukan gangguan saraf kranial, dan tonus otot normal. Hasil pemeriksaan laboratorium menunjukkan IgG dan IgM anti Toxoplasma yang positif. Apakah obat yang tepat untuk pasien tersebut?",
+      "source": "UB Neuropsikiatri 2021 · No. 19 · hlm. 10",
+      "correct": 2,
+      "options": [
+        "Azitromisin",
+        "Amoksisilin dan gentamisin",
+        "Pirimetamin dan sulfadiazin",
+        "Cefixime",
+        "Clindamisin"
+      ],
+      "explanation": "IgG dan IgM anti-Toxoplasma positif disertai demam, perubahan perilaku, muntah, dan kejang mengarah ke toksoplasmosis serebral akut. Regimen pilihan pertama adalah pirimetamin dan sulfadiazin (ditambah asam folinat/leukovorin)."
+    },
+    {
+      "id": 17,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang anak laki-laki, berusia 9 bulan, BB 8 kg, dibawa ke IGD RS karena kejang. Kejang terjadi di rumah sekitar 1 jam yang lalu, selama 5 menit, sifat kejang seluruh badan. Menurut ibu, saat kejang pasien demam tinggi disertai BAB cair. BAB sudah sejak pagi hari ini, sebanyak 5 kali. Antara demam dan kejang sekitar 20 jam. Saat di IGD, anak kejang lagi, bersifat general, dengan demam 39,8o C, setelah kejang anak menangis. Perkembangan anak saat ini, bisa tengkurap. Apakah tatalaksana yang tepat untuk menghentikan kejang?",
+      "source": "UB Neuropsikiatri 2021 · No. 20 · hlm. 10",
+      "correct": 4,
+      "options": [
+        "Phenitoin 200 mg intravena",
+        "Phenobarbital 200 mg intravena",
+        "Midazolam 0,2 mg/bb",
+        "Diazepam intravena 5 mg",
+        "Diazepam 5 mg per rectal"
+      ],
+      "explanation": "Untuk menghentikan kejang segera pada anak BB 8 kg (<12 kg) bila akses IV belum tersedia/prehospital diberikan diazepam rektal 5 mg. (Catatan: bila sudah di IGD dan akses IV sudah terpasang, diazepam IV 0,2–0,5 mg/kgBB adalah pilihan tercepat.)"
+    },
+    {
+      "id": 18,
+      "topic": "Psikiatri Forensik",
+      "question": "Secara hukum, dibawah pengawasan siapakah penderita gangguan jiwa bisa ditahan?",
+      "source": "UB Neuropsikiatri 2021 · No. 22 · hlm. 12",
+      "correct": 1,
+      "options": [
+        "Jaksa",
+        "Petugas rumah sakit jiwa",
+        "Sipir Penjara",
+        "Polisi"
+      ],
+      "explanation": "Berdasarkan UU Kesehatan Jiwa (UU No. 18 Tahun 2014), penderita gangguan jiwa yang memerlukan penanganan/penahanan ditempatkan di bawah pengawasan tenaga/petugas rumah sakit jiwa."
+    },
+    {
+      "id": 19,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang laki-laki, berusia 57 tahun, pekerjaan pelaut, dibawa oleh saudaranya ke poli radiologi intervensional dengan keluhan nyeri kepala dan ada perubahan status mental. Tidak dapatkan riwayat penyakit sebelumnya. Hasil pemeriksaan CT scan kontras didapatkan tampak basilar enhancement, hydrocephalus, dan lesi iskemik disertai edema sekitarnya. Apakah diagnosis yang mungkin?",
+      "source": "UB Neuropsikiatri 2021 · No. 23 · hlm. 12",
+      "correct": 3,
+      "options": [
+        "Abses serebri",
+        "Toxoplasmosis",
+        "Ensefalitis",
+        "Meningitis TB",
+        "Emphyema subdural"
+      ],
+      "explanation": "Gambaran CT kontras basilar meningeal enhancement disertai hidrosefalus dan infark iskemik vaskulitis adalah ciri klasik Meningitis TB."
+    },
+    {
+      "id": 20,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang laki-laki, berusia 28 tahun, dirawat di RSJ. Pasien didiagnosis skizofrenia paraoid. Hari ini, saat dilakukan anamnesis oleh dokter, pasien merasa bahwa dokter tersebut mengetahui apa yang ada di pikirannya karena isi pikirannya memancar keluar sampai masuk ke dalam pikiran dokter tersebut. Apakah gangguan yang muncul pada pasien?",
+      "source": "UB Neuropsikiatri 2021 · No. 24 · hlm. 12",
+      "correct": 2,
+      "options": [
+        "Delusional perception",
+        "Delusion of control",
+        "Thought broadcasting",
+        "Thought echo",
+        "Delusion of passivity"
+      ],
+      "explanation": "Keyakinan bahwa isi pikiran sendiri memancar keluar sehingga diketahui orang lain disebut thought broadcasting (siar pikiran)."
+    },
+    {
+      "id": 21,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang perempuan, berusia 25 tahun, datang ke klinik dengan keluhan rasa tebal dan kesemutan pada jari 1, 2, 3 tangan kanan sejak 3 hari yang lalu. Hasil pemeriksaan fisik didapatkan tekanan darah 120/80 mmHg, frekuensi nadi 88x/menit, suhu 37°C, frekuensi napas 19x/menit, serta ditemukan atrofi otot-otot thenar dextra. Saat pasien memfleksikan pergelangan tangan sebesar 90 derajat, keluhan terasa semakin bertambah. Apakah saraf yang mengalami kelainan patologis pada pasien?",
+      "source": "UB Neuropsikiatri 2021 · No. 25 · hlm. 13",
+      "correct": 1,
+      "options": [
+        "N. peroneus",
+        "N. medianus",
+        "N. ulnaris",
+        "N. radialis",
+        "N. fasialis"
+      ],
+      "explanation": "Kesemutan jari 1–3, atrofi otot thenar, dan tes Phalen (+) (fleksi pergelangan tangan 90°) adalah khas Carpal Tunnel Syndrome akibat kompresi nervus medianus."
+    },
+    {
+      "id": 22,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Seorang laki-laki, berusia 28 tahun, datang ke Puskesmas dengan keluhan mata kanan berair, perih dan terasa mengganjal sejak 4 jam yang lalu. Keluhan disertai penurunan penglihatan. Pasien bekerja sebagai tukang las. Hasil pemeriksaan tanda vital didapatkan tekanan darah 130/80 mmHg, frekuensi nadi 87 x/menit, frekuensi napas 16 x/menit, suhu afebris. Pada pemeriksaan oftalmologi didapatkan pada serbuk besi pada kornea yang melewati limbus dengan edema kornea. Apakah tatalaksana yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 26 · hlm. 13",
+      "correct": 1,
+      "options": [
+        "Irigasi dengan NaCl 0,9%",
+        "Ekstraksi dengan lidi kapas lalu beri antibiotik topical",
+        "Rujuk spesialis mata",
+        "Edukasi pasien dan tutup mata dengan patch",
+        "Ekstraksi dengan jarum 25G"
+      ],
+      "explanation": "Benda asing superfisial di kornea tanpa tanda perforasi dapat diekstraksi dengan lidi kapas steril (atau jarum 25G untuk serpihan logam tertanam dalam) lalu diberi antibiotik topikal; bila melewati limbus dengan edema kornea berat sebaiknya segera dirujuk ke spesialis mata."
+    },
+    {
+      "id": 23,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang perempuan, berusia 30 tahun, BB 50 kg, dengan diagnosis ca mammae dekstra akan menjalani operasi modified radical mastectomy (MRM). Pasien memilik riwayat alergi obat. Untuk menjaga keselamatan pasien, maka sebelum melakukan tindakan anestesi, apakah yang harus disiapkan?",
+      "source": "UB Neuropsikiatri 2021 · No. 27 · hlm. 14",
+      "correct": 4,
+      "options": [
+        "Mengecek kelengkapan alat pembedahan",
+        "Mengecek dan mengkalibrasi mesin anestesi seminggu sekali",
+        "Menyiapkan obat emergensi seperti paracetamol, asam traneksamat, dan pehacaine",
+        "Menyiapkan obat sedasi yang membuat pasien menjadi lupa ingatan",
+        "Memastikan sumber oksigen tersedia dengan jumlah yang cukup dan tekanan oksigen yang sesuai"
+      ],
+      "explanation": "Sesuai slide persiapan mesin anestesi (dr. Kenanga): pastikan sambungan listrik, sumber oksigen cukup dengan tekanan sesuai, dan kalibrasi mesin tanpa kebocoran."
+    },
+    {
+      "id": 24,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang laki-laki, berusia 34 tahun, datang ke poliklinik jiwa dengan keluhan sering terbangun saat malam hari dan tidak bisa tertidur lagi, pasien juga merasa menjadi cemas dan khawatir sepanjang hari, saat mau memulai tidur pasien juga merasa pikirannya melayang-layang dan kadang jadi sedih tanpa sebab yang jelas. Karena kondisi tersebut saat bangun pagi hari pasien menjadi merasa lelah. Hal apakah yang harus didapatkan dari anamnesis untuk menunjang diagnosis yang tepat pada kasus ini?",
+      "source": "UB Neuropsikiatri 2021 · No. 28 · hlm. 15",
+      "correct": 4,
+      "options": [
+        "Hendaya pada fungsi pekerjaan",
+        "Gangguan mood yang menetap",
+        "Adanya keluhan fisik",
+        "Hendaya pada fungsi sosial",
+        "Ketidakpuasan akan kualitas dan kuantitas tidur"
+      ],
+      "explanation": "Keluhan sering terbangun dan sulit tidur kembali sehingga lelah di pagi hari memerlukan pendalaman anamnesis tentang ketidakpuasan kualitas dan kuantitas tidur (kriteria utama insomnia)."
+    },
+    {
+      "id": 25,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang perempuan, berusia 51 tahun, dibawa ke IGD RS dengan kelemahan anggota gerak atas dan bawah yang memberat sejak 3 hari yang lalu. Awalnya pasien mengeluhkan kesemutan di kedua telapak kakinya, lalu kelemahan mulai dirasakan dari tungkai bawah dan menyebar hingga ke lengan. Sekitar 1 bulan sebelumnya pasien sempat mengalami diare selama 2 minggu dan tidak mendapatkan terapi adekuat. Riwayat trauma disangkal. Riwayat keganasan dalam keluarga disangkal. Pada pemeriksaan fisik didapatkan keadaan umum tampak sakit sedang, tanda vital dalam batas normal. Pemeriksaan neurologis didapatkan kekuatan motorik tungkai bawah 2/2 dan lengan 3/3, hipotonus, dan refleks fisiologis menurun. Hasil pemeriksaan penunjang pungsi lumbal terdapat peningkatan protein tanpa peningkatan leukosit. Apakah tatalaksana yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 29 · hlm. 15",
+      "correct": 3,
+      "options": [
+        "Prednison 1 mg/ kgbb",
+        "Diazepam 3x2 mg",
+        "Kotrimoksazol 2x 960mg",
+        "IVIG 0,4 gram/ kg BB/ hari ( PPT dr. Lily Runtuwene materi Guillain-Barre syndrome )"
+      ],
+      "explanation": "Kelemahan ascending pasca-diare (Campylobacter jejuni), arefleksia, dan disosiasi sitoalbuminik (protein CSS meningkat tanpa leukositosis) khas untuk Sindrom Guillain-Barré (GBS). Terapi spesifik: IVIG 0,4 g/kgBB/hari selama 5 hari atau plasmaferesis."
+    },
+    {
+      "id": 26,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Manakah pernyataan berikut yang merupakan hal terkait dengan mekanisme pembelaan ego/mekanisme pertahanan?",
+      "source": "UB Neuropsikiatri 2021 · No. 30 · hlm. 16",
+      "correct": 1,
+      "options": [
+        "Komponen utama dari dinamika kepribadian",
+        "Upaya mengurangi kecemasan",
+        "Selalu menerima kenyataan",
+        "Membuat depresi menjadi berkurang",
+        "Terjadi secara disadar"
+      ],
+      "explanation": "Mekanisme pertahanan ego adalah proses psikologis tidak sadar yang digunakan individu untuk mengurangi kecemasan/stres dengan mendistorsi atau menolak kenyataan."
+    },
+    {
+      "id": 27,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang laki-laki, berusia 26 tahun, dibawa keluarga ke RS dengan keluhan tampak sering berbicara sendiri tanpa ada lawan bicara. Pasien juga sering tertawa sendiri dan juga kadang tampak ketakutan sehingga sering berada di dalam kamar saja. Hal ini sudah terjadi sekitar 1 bulan terakhir. Menurut keluarga, pasien seringkali tidak pulang ke rumah dan jika pulang sering dalam keadaan mabuk. Pasien juga pernah terlibat kasus hukum karena mencuri dan berkelahi. Pada kasus ini, apakah zat yang paling tepat dapat menimbulkan kondisi seperti itu?",
+      "source": "UB Neuropsikiatri 2021 · No. 31 · hlm. 17",
+      "correct": 2,
+      "options": [
+        "Opioid",
+        "Benzodiazepin",
+        "Alkohol",
+        "Ganja",
+        "Amfetamin"
+      ],
+      "explanation": "Riwayat sering pulang dalam keadaan mabuk dan perilaku antisosial disertai gejala psikotik mengarah ke gangguan mental dan perilaku akibat alkohol (catatan: stimulan/amfetamin juga sering memicu gejala psikotik paranoid akut)."
+    },
+    {
+      "id": 28,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Manakah dari keadaan berikut yang membedakan delirium dengan demensia?",
+      "source": "UB Neuropsikiatri 2021 · No. 32 · hlm. 17",
+      "correct": 1,
+      "options": [
+        "Iritabel",
+        "Berfluktuasi",
+        "Kekurangan perhatian",
+        "Pemikiran yang tidak teratur",
+        "Hilang ingatan"
+      ],
+      "explanation": "Pembeda paling utama delirium vs demensia adalah perjalanan klinis delirium yang akut dan berfluktuasi, sedangkan demensia bersifat perlahan (insidious) dan progresif."
+    },
+    {
+      "id": 29,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang perempuan, berusia 25 tahun, datang dengan keluhan utama penurunan kesadaran. Satu jam yang lalu pasien mengendarai sepeda motor tanpa helm, bertabrakan dengan sepeda motor lain dari arah berlawanan, setelah kejadian pasien pingsan dan sempat sadar, muntah (+), perdarahan dari hidung dan mulut (+), perdarahan telinga (-), kejang (-). Pasien tidak membuka mata, mengerang, ekstremitas masih bergerak melokalisir nyeri. Pada pemeriksaan fisik ditemukan A,B,C, clear dan memar di parietal kanan. Pupil anisokor pada mata kanan lebih lebar, hemiparese kiri. Berdasarkan pemeriksaan fisik pada pasien, dimanakah letak lesi/perdarahan?",
+      "source": "UB Neuropsikiatri 2021 · No. 33 · hlm. 17",
+      "correct": 2,
+      "options": [
+        "Serebelum kanan",
+        "Batang otak",
+        "Hemisfer serebri kanan",
+        "Hemisfer serebri kiri",
+        "Serebelum kiri"
+      ],
+      "explanation": "Pupil anisokor melebar di kanan (kompresi N. III ipsilateral akibat herniasi unkus) disertai hemiparesis kontralateral (kiri) dan memar parietal kanan menunjukkan lesi di hemisfer serebri kanan."
+    },
+    {
+      "id": 30,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang laki laki, berusia 56 tahun, datang ke poliklinik saraf, dengan keluhan mudah lupa, sering tersesat, berbicara kadang tidak jelas. Pada pemeriksaan status generalis normal, MMSE 20, pasien didiagnosis demensia Al-zheimer. Manakah tatalaksana farmakologi yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 34 · hlm. 18",
+      "correct": 0,
+      "options": [
+        "Donepezil 5 mg 1 x sehari",
+        "Diazepam 5 mg 3 dd I",
+        "Haloperidol 0,5 mg 1 x 1",
+        "Fenitoin 100 mg 2 dd I",
+        "Levodopa 100 mg 3 dd"
+      ],
+      "explanation": "Lini pertama terapi farmakologis demensia Alzheimer ringan–sedang adalah inhibitor asetilkolinesterase: Donepezil 5 mg 1× sehari."
+    },
+    {
+      "id": 31,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Seorang remaja perempuan, berusia 15 tahun, datang ke puskesmas dengan keluhan penglihatan kabur pada mata kanan sejak kurang lebih 3 bulan yang lalu. Keluhan disertai dengan sedikit rasa nyeri pada mata kanan. Hasil pemeriksaan oftalmologi didapatkan VOD 1/60, VOS 6/6. Pada mata kanan dilakukan koreksi S-10, visus menjadi 3/60. Apakah tatalaksana yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 36 · hlm. 19",
+      "correct": 3,
+      "options": [
+        "Roborantia",
+        "Midriatik",
+        "Operatif",
+        "Koreksi refraksi",
+        "Imunosupresan"
+      ],
+      "explanation": "Remaja 15 tahun dengan miopia tinggi (koreksi S-10 meningkatkan visus 1/60 → 3/60) ditatalaksana dengan koreksi refraksi (kacamata/lensa minus). Operasi refraktif (LASIK) tidak dianjurkan pada usia <18 tahun karena bola mata masih berkembang."
+    },
+    {
+      "id": 32,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 30 tahun, dibawa ke IGD RS, karena mengalami trauma kapitis. Pada lubang hidung mengalir cairan jernih, yang diduga cairan otak. Apakah pemeriksaan yang disarankan untuk memastikan cairan tersebut adalah cairan otak?)",
+      "source": "UB Neuropsikiatri 2021 · No. 37 · hlm. 19",
+      "correct": 2,
+      "options": [
+        "Hitung jumlah sel",
+        "Analisis sel",
+        "Transthyretin",
+        "Globulin",
+        "Albumin"
+      ],
+      "explanation": "Transthyretin (TTR/prealbumin) dan β2-transferrin adalah protein penanda spesifik cairan serebrospinal (CSS) untuk membedakan rinorea CSS dari sekret hidung biasa."
+    },
+    {
+      "id": 33,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 32 tahun, datang ke puskesmas dengan keluhan nyeri pinggang kiri yang menjalar ke tungkai bawah kiri. Nyeri disertai dengan rasa kesemutan hingga ke mata kaki sisi dalam, dan jari – jari kaki. Nyeri terjadi saat pasien sedang mengangkat beban. Pasien merupakan seorang atlit binaraga amatir, yang sedang berlatih keras. BAK dan BAB tidak ada keluhan. Hasil pemeriksaan tanda vital: tekanan darah 130/80mmHg, frekuensi nadi 90x/menit, frekuensi napas 23x/menit, suhu 37°C. Pada pemeriksaan neurologis didapatkan, Patrick dan contra-Patrick test (+). Tampak penurunan refleks fisiologis patella sinistra, refleks fisiologis achilles sinistra normal. Apakah pemeriksaan fisik lainnya yang dapat ditemukan positif pada pasien?",
+      "source": "UB Neuropsikiatri 2021 · No. 38 · hlm. 19",
+      "correct": 1,
+      "options": [
+        "Nafziger test",
+        "Straight leg test",
+        "Lhermite test",
+        "Brudzinski test",
+        "Chadock test"
+      ],
+      "explanation": "Nyeri pinggang kiri menjalar ke tungkai setelah mengangkat beban (HNP lumbal): pemeriksaan provokasi radikular klasik yang positif adalah Straight Leg Raising Test (SLRT / tes Lasègue)."
+    },
+    {
+      "id": 34,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Seorang laki-laki, berusia 27 tahun, pekerja pabrik, dibawa ke IGD RS, karena terpercik cairan kaustik pada mata kirinya saat sedang bekerja. Pasien mengeluh mata terasa perih terbakar, berair, sukar untuk membuka matanya, dan merah. Apakah tatalaksana awal yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 39 · hlm. 20",
+      "correct": 2,
+      "options": [
+        "Langsung dirujuk",
+        "Pemberian antibiotik topikal dosis tinggi",
+        "Irigasi >30 menit dengan air bersih mengalir",
+        "Tetes mata artificial",
+        "Steroid topikal+vitamin C"
+      ],
+      "explanation": "Pertolongan pertama trauma kimia (cairan kaustik/basa) pada mata adalah irigasi segera dengan air bersih mengalir atau normal saline minimal 15–30 menit sebelum dirujuk."
+    },
+    {
+      "id": 35,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Seorang laki-laki, berusia 60 tahun, datang ke poliklinik mata dengan keluhan mata kanan tidak bisa membuka. Pasien juga mengeluh mengalami penglihatan ganda. Hasil pemeriksaan didapatkan diplopia, eksotropia, pupil lebar (OD), dan refleks pupil direct negative (-). Apakah diagnosis yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 40 · hlm. 20",
+      "correct": 0,
+      "options": [
+        "Parese N III interen",
+        "Sindrom tonik pupil",
+        "Sindrom Horner",
+        "Parese N III rotalis",
+        "Sindrom pupil Argyl Robertson"
+      ],
+      "explanation": "Ptosis, diplopia, eksotropia (down and out), pupil midriasis, dan refleks cahaya direct negatif adalah ciri parese N. III komplet (karena melibatkan serabut parasimpatis interna)."
+    },
+    {
+      "id": 36,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang laki-laki, berusia 40 tahun, datang ke IGD RS dengan keluhan demam yang disertai sakit kepala, dan kaku kuduk. Sebelumnya pasien mengeluh nyeri tenggorokan, lemah dan nyeri seluruh badan. Hasil pemeriksaan LCS didapatkan kadar gula dan protein normal dan jumlah sel MN meningkat. Apakah diagnosis yang yang paling tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 41 · hlm. 21",
+      "correct": 3,
+      "options": [
+        "Meningitis TB",
+        "Ensefalitis",
+        "Meningoensefalitis",
+        "Aseptic meningitis",
+        "Meningitis bakterial"
+      ],
+      "explanation": "Trias meningitis dengan LCS glukosa normal, protein normal/sedikit meningkat, dan dominasi sel mononuklear (limfosit) adalah meningitis aseptik (viral)."
+    },
+    {
+      "id": 37,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang anak perempuan, berusia 5 tahun, dibawa ibunya ke klinik dengan keluhan demam serta kehilangan nafsu makan sejak 1 minggu yang lalu. Pasien menjadi lesu sejak 1 minggu setelah demam. Menurut orang tua, pasien memiliki batuk persisten sejak 20 hari terakhir dan sudah diberikan obat batuk tapi tak kunjung sembuh. Sehari-hari, pasien suka bermain dengan hewan peliharaan anjing. Apakah penyebab gangguan yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 42 · hlm. 21",
+      "correct": 4,
+      "options": [
+        "Ancylotoma caninum",
+        "Ancylostoma ceylanicum",
+        "Ancylostoma duodenale",
+        "Ascaris lumbricoides",
+        "Toxocara canis"
+      ],
+      "explanation": "Anak suka bermain dengan anjing disertai demam, lesu, dan batuk persisten (eosinofilia paru/Sindrom Loeffler) khas untuk Visceral Larva Migrans (VLM) akibat Toxocara canis."
+    },
+    {
+      "id": 38,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang bayi perempuan, berusia 3 bulan, dibawa ke poliklinik bedah karena terdapat benjolan di daerah belakang kepala. Hasil pemeriksaan didapatkan benjolan di occipital, diameter 5 cm, transiluminasi (-), lingkar kepala dan ubun-ubun normal. Pasien dilahirkan dari ibu, berusia 21 tahun, G2P0A1, dengan riwayat persalinan lama, bayi lahir spontan, menangis kuat. Apakah tanda dan gejala lain yang mungkin ditemukan pada pasien tersebut?",
+      "source": "UB Neuropsikiatri 2021 · No. 43 · hlm. 22",
+      "correct": 4,
+      "options": [
+        "Crack pot sound, peningkatan TIK, venektasi",
+        "Splacing, papil edema, sunset eyes",
+        "Muntah, venektasi dan papil edema",
+        "Splacing, muntah dan parese N VI",
+        "Venectasi, sunset eyes, dan Macewen sign Meningoencephalocele"
+      ],
+      "explanation": "Tanda khas peningkatan TIK/hidrosefalus pada bayi adalah venektasi kulit kepala, fenomena sunset eyes (matahari terbenam), dan Macewen sign (cracked-pot sound)."
+    },
+    {
+      "id": 39,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang anak laki-laki, berusia 3 tahun, dibawa ibunya ke puskesmas karena tiba-tiba tidak bisa berjalan. Sebelumnya pasien mengalami demam dan diare, namun sembuh sendiri. Pada pemeriksaan fisik ditemukan kedua kaki pasien lemah dan tidak dapat digerakkan, refleks fisiologis menurun dan tidak ditemukan refleks patologis. Pasien dirujuk ke rumah sakit untuk penanganan selanjutnya. Apakah family dari virus yang menjadi penyebab penyakit pasien berdasarkan riwayat dan gejalanya?",
+      "source": "UB Neuropsikiatri 2021 · No. 44 · hlm. 22",
+      "correct": 4,
+      "options": [
+        "Reoviridae",
+        "Paramyxoviridae",
+        "Adenovirus",
+        "Enterovirus",
+        "Picornaviridae"
+      ],
+      "explanation": "Acute flaccid paralysis (kelemahan asimetris/bilateral refleks menurun tanpa refleks patologis) pasca demam dan diare pada balita mengarah ke poliomielitis, disebabkan virus famili Picornaviridae (Enterovirus/Poliovirus)."
+    },
+    {
+      "id": 40,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang laki-laki, berusia 32 tahun, dibawa ke IGD RS dengan penurunan kesadaran sejak 4 jam yang lalu. Satu minggu sebelumnya, pasien dibawa ke dokter karena mengamuk di kampusnya, pasien yakin teman kuliah S3 nya berniat untuk mencelakai dirinya karena prestasi belajarnya yang sangat luar biasa. Pasien diberikan obat haloperidol yang sudah dikonsumsi selama 1 minggu. Hasil pemeriksaan fisik didapatkan kesadaran somnolen, tekan darah 60mmHg (palpasi), frekuensi nadi 140x/menit, frekuensi napas 30x/menit, suhu 39° C. Ditemukan rigiditas di seluruh tubuh pasien dan diaforesis. Apakah tatalaksana yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 45 · hlm. 23",
+      "correct": 4,
+      "options": [
+        "Metilfenidat",
+        "Risperidone",
+        "Parasetamol",
+        "Donepezil",
+        "Bromokriptin"
+      ],
+      "explanation": "Demam tinggi (39°C), rigiditas menyeluruh (lead-pipe rigidity), instabilitas otonom (TD 60 palpasi, nadi 140x/m, diaforesis), dan penurunan kesadaran setelah konsumsi haloperidol adalah Sindrom Neuroleptik Maligna (SNM). Terapi farmakologisnya adalah agonis dopamin (bromokriptin) atau dantrolen (plus stop antipsikotik segera)."
+    },
+    {
+      "id": 41,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Manakah gangguan disosiatif yang sering ditemukan?",
+      "source": "UB Neuropsikiatri 2021 · No. 47 · hlm. 24",
+      "correct": 3,
+      "options": [
+        "Depersonalisasi",
+        "Motorik disosiatif",
+        "Fugue disosiatif",
+        "Amnesia disosiatif",
+        "Gangguan identitas disosiatif"
+      ],
+      "explanation": "Gangguan disosiatif yang paling sering ditemukan adalah amnesia disosiatif (terutama amnesia terlokalisasi pascatrauma/stres berat)."
+    },
+    {
+      "id": 42,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang perempuan, berusia 25 tahun, datang ke poliklinik saraf dengan keluhan mulut merot sejak 1 hari yang lalu. Pasien tidak ada riwayat trauma atau penyakit lainnya sebelumnya. Hasil pemeriksaan tanda vital didapatkan tekanan darah: 120/80mmHg, frekuensi nadi: 80x/menit, frekuensi napas: 20x/menit, suhu 36.7°C. Pada pemeriksaan fisik didapatkan kelemahan otot orbicularis kiri, kerutan dahi sebelah kiri hilang, reflek pupil dan kornea normal, tidak ada kelemahan anggota gerak dan lidah. Rasa kecap 2/3 anterior lidah berkurang. Apakah diagnosis klinis dan topis pada pasien ini?",
+      "source": "UB Neuropsikiatri 2021 · No. 48 · hlm. 24",
+      "correct": 1,
+      "options": [
+        "Parase CN VII tipe UMN dextra",
+        "Parase CN VII tipe LMN sinistra",
+        "Parase CN VII tipe UMN sinistra",
+        "Stroke trombotik, hemisfer dextra",
+        "Parase CN VII tipe LMN dextra"
+      ],
+      "explanation": "Mulut merot dengan hilangnya kerutan dahi sisi kiri, kelemahan orbikularis kiri, dan gangguan pengecapan 2/3 anterior lidah adalah kelumpuhan N. VII tipe LMN sinistra (Bell's palsy)."
+    },
+    {
+      "id": 43,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang laki-laki, berusia 67 tahun, datang ke poliklinik saraf, dengan keluhan berjalan dengan langkah kecil-kecil, tangan gemetar, bicara pelan dan badan terasa kaku. Pasien didiagnosis menderita penyakit Parkinson. Manakah penulisan resep yang tepat untuk pasien ini?",
+      "source": "UB Neuropsikiatri 2021 · No. 49 · hlm. 25",
+      "correct": 1,
+      "options": [
+        "Diazepam 5 mg 3 dd I",
+        "Levodopa 100 mg 2 dd I",
+        "Haloperidol 1,5 mg 1 dd 1",
+        "Pramipexole 0,375 mg 1 dd I",
+        "Alprazolam 0,5 mg 1 dd I"
+      ],
+      "explanation": "Terapi simtomatik paling efektif untuk penyakit Parkinson (bradikinesia, rigiditas, tremor, langkah kecil-kecil) adalah levodopa 100 mg 2 dd I (umumnya dikombinasi carbidopa/benserazide)."
+    },
+    {
+      "id": 44,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang perempuan, berusia 33 tahun, datang ke poliklinik psikiatri dengan keluhan sering mengalami mimpi buruk, mudah terkejut jika mendengar bunyi nyaring, jika mendengar bunyi sirine seperti ambulan atau mobil pemadam pasien akan langsung ketakutan bahkan sampai pingsan, pasien juga jadi sering tidak mau bertemu dengan teman-temannya. Sekitar 8 bulan yang lalu pasien sempat mengalami kejadian yaitu rumahnya terbakar habis dan ada anggota keluarganya yang meninggal dunia karena peristiwa tersebut. Apakah tatalaksana yang paling sesuai pada kondisi pasien ini?",
+      "source": "UB Neuropsikiatri 2021 · No. 50 · hlm. 25",
+      "correct": 2,
+      "options": [
+        "Obat golongan benzodiazepin",
+        "Penstabil mood",
+        "Antidepresan dan psikoterapi",
+        "Benzodiazepin dan psikoterapi",
+        "Antipsikotik dan psikoterapi dxnya kan ptsd, terus kalo ngasih obat sesuai gejala ajaa"
+      ],
+      "explanation": "Mimpi buruk, kewaspadaan berlebihan (startle response), flashback/ketakutan pemicu sirine, dan penghindaran 8 bulan pascatrauma kebakaran adalah PTSD. Terapi utamanya adalah kombinasi antidepresan (SSRI) dan psikoterapi (trauma-focused CBT)."
+    },
+    {
+      "id": 45,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang laki-laki, berusia 40 tahun, datang ke poliklinik psikiatri dengan keluhan selalu harus menghitung jumlah garis jika ia melihat suatu objek yang berbentuk panjang/garis-garis, pasien tidak dapat menahan keinginannya tersebut, jika ia tidak melakukannya pasien akan merasa gelisah. Hal ini sudah terjadi sekitar 2 bulan terakhir. Akibat perilakunya ini pasien jadi terganggu dalam melaksanakan pekerjaan sehari-hari. Pasien juga mengeluhkan menjadi sulit tidur, dan emosi jadi mudah terganggu. Apakah diagnosis yang paling tepat pada pasien tersebut?",
+      "source": "UB Neuropsikiatri 2021 · No. 53 · hlm. 27",
+      "correct": 4,
+      "options": [
+        "Insomnia non organik",
+        "Gangguan stres pasca trauma",
+        "Reaksi stres akut",
+        "Gangguan penyesuaian",
+        "Gangguan obsesif kompulsif"
+      ],
+      "explanation": "Dorongan berulang untuk menghitung garis yang tidak dapat ditahan dan menimbulkan kecemasan bila tidak dilakukan selama 2 bulan adalah Gangguan Obsesif Kompulsif (OCD)."
+    },
+    {
+      "id": 46,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang anak laki-laki, berusia 9 bulan, BB 8 kg, dibawa ke IGD RS karena kejang. Kejang terjadi di rumah sekitar 1 jam yang lalu, selama 5 menit, sifat kejang seluruh badan. Menurut ibu, saat kejang pasien demam tinggi disertai BAB cair. BAB sudah sejak pagi hari ini, sebanyak 5 kali. Antara demam dan kejang sekitar 20 jam. Saat di IGD, anak kejang lagi, bersifat general, dengan demam 39,8o C, setelah kejang anak menangis. Perkembangan anak saat ini, bisa tengkurap. Apakah yang berhubungan dengan kondisi kejang demam pada pasien?",
+      "source": "UB Neuropsikiatri 2021 · No. 54 · hlm. 28",
+      "correct": 3,
+      "options": [
+        "KDK sebagai faktor risiko epilepsi",
+        "Ada kelainan neurologis setelah kejang",
+        "Ada riwayat kejang tanpa demam",
+        "Saat kejang suhu axila ≥ 38,5o C",
+        "Hasil EEG abnormal"
+      ],
+      "explanation": "Kejang demam ditandai suhu aksila tinggi (≥38°C/38,5°C). Karena kejang berulang dalam 24 jam (di rumah dan IGD), kasus ini tergolong kejang demam kompleks (KDK)."
+    },
+    {
+      "id": 47,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang anak perempuan, berusia 5 tahun, dibawa ibunya ke klinik dengan keluhan demam serta kehilangan nafsu makan sejak 1 minggu yang lalu. Pasien menjadi lesu sejak 1 minggu setelah demam. Menurut orang tua, pasien memiliki batuk persisten sejak 20 hari terakhir dan sudah diberikan obat batuk tapi tak kunjung sembuh. Sehari-hari, pasien suka bermain dengan hewan peliharaan anjing. Bagaimana cara penularan penyakit yang diderita pasien?",
+      "source": "UB Neuropsikiatri 2021 · No. 55 · hlm. 28",
+      "correct": 0,
+      "options": [
+        "Termakan telur cacing melalui makanan atau minuman",
+        "Makan ikan mentah yang mengadung larva cacing",
+        "Makan tanaman air yang mengandung stadium infektif cacing",
+        "Masuknya larva cacing melalui kulit"
+      ],
+      "explanation": "Penularan Visceral Larva Migrans (Toxocara canis) terjadi akibat tertelannya telur infektif dari tanah/lingkungan yang terkontaminasi feses anjing melalui makanan atau minuman."
+    },
+    {
+      "id": 48,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Apakah efek samping pemberian trihexilphenidyl pada pengobatan Parkinson?",
+      "source": "UB Neuropsikiatri 2021 · No. 56 · hlm. 29",
+      "correct": 0,
+      "options": [
+        "Penurunan fungsi kognitif",
+        "On/off fenomena",
+        "Hipersalivasi",
+        "Tremor",
+        "Diskinesia"
+      ],
+      "explanation": "Triheksifenidil (antikolinergik) memiliki efek samping penurunan fungsi kognitif/konfusi (terutama pada lansia), mulut kering (bukan hipersalivasi), penglihatan kabur, konstipasi, dan retensi urin."
+    },
+    {
+      "id": 49,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang remaja laki-laki, berusia 15 tahun, dibawa orangtuanya ke IGD karena mengalami muntah, wajah merah, dan kejang satu kali. Pasien mengatakan ada melihat perempuan yang selalu mengikuti dirinya. Menurut ayahnya, pasien sering pulang tengah malam dalam keadaan sering tidak sadarkan diri. Hasil pemeriksaan fisik didapatkan tekanan darah 200/100. Apakah diagnosis yang tepat pada pasien ini?",
+      "source": "UB Neuropsikiatri 2021 · No. 57 · hlm. 30",
+      "correct": 0,
+      "options": [
+        "Withdrawal alkohol",
+        "Intoksikasi alkohol",
+        "Intoksikasi ganja",
+        "Withdrawal benzodiazepin",
+        "Intoksikasi opioid"
+      ],
+      "explanation": "Muntah, wajah kemerahan (flushing), kejang, halusinasi visual, dan hipertensi berat (200/100) pada peminum alkohol berat adalah sindrom putus alkohol (withdrawal alkohol / delirium tremens)."
+    },
+    {
+      "id": 50,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang perempuan, berusia 44 tahun, dibawa ke IGD RS karena penurunan kesadaran sejak 2 hari yang lalu. Menurut keluarga, sudah 1 tahun terakhir pasien sering mengeluh nyeri kepala terutama di pagi hari dan makin lama makin bertambah berat. Sejak 3 bulan yang lalu mata pasien menjadi kabur dan jalan sempoyongan. Sejak 1 minggu yang lalu sering muntah dan bicara tidak nyambung. Pasien diketahui menggunakan kontrasepsi hormonal (injeksi). Apakah mekanisme keadaan yang dialami pasien?",
+      "source": "UB Neuropsikiatri 2021 · No. 58 · hlm. 30",
+      "correct": 2,
+      "options": [
+        "Proses desak ruang ke hemisphere kanan",
+        "Peningkatan TIK karena gangguan hormonal",
+        "Proses desak ruang ke cerebellum",
+        "Peningkatan TIK karena obstruksi likuor",
+        "Proses desak ruang ke hemisphere kiri"
+      ],
+      "explanation": "Nyeri kepala pagi hari makin berat, muntah, dan jalan sempoyongan (ataksia) menunjukkan proses desak ruang di serebelum."
+    },
+    {
+      "id": 51,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang remaja perempuan, berusia 18 tahun, dibawa keluarganya ke poliklinik psikiatri karena sering mengamuk sejak satu minggu yang lalu. Pasien merasa akan dibunuh oleh mantan pacarnya yang sudah meninggal. Pasien juga sering mendengar bisikan untuk menyuruhnya bunuh diri. Pasien tidak pernah mengalami hal serupa sebelumnya. Riwayat keluarga dengan keluhan seperti ini tidak diketahui. Pada saat pemeriksaan, pasien kooperatif, halusinasi (+). Hasil pemeriksaan tanda vital: tekanan darah 110/70 mmHg, frekuensi nadi 88x/menit, frekuensi napas 22x/menit suhu 37°C. Apakah diagnosis yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 59 · hlm. 31",
+      "correct": 1,
+      "options": [
+        "Gangguan skizoafektif",
+        "Gangguan psikotik akut",
+        "Gangguan waham",
+        "Gangguan bipolar episode mania dengan gangguan psikotik",
+        "Skizofrenia paranoid"
+      ],
+      "explanation": "Waham kejar dan halusinasi auditorik perintah dengan onset akut 1 minggu (<2 minggu/1 bulan) tanpa riwayat gangguan afektif sebelumnya adalah Gangguan Psikotik Akut."
+    },
+    {
+      "id": 52,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Manakah yang bukan pembeda meningitis TBC dan meningitis purulenta?",
+      "source": "UB Neuropsikiatri 2021 · No. 60 · hlm. 32",
+      "correct": 2,
+      "options": [
+        "Tingkat kesadaran",
+        "Lumbal pungsi",
+        "Meningeal sign",
+        "Masa inkubasi",
+        "Gejala klinis sama-sama meningitis → meningeal sign kalo pembedanya pake lumbal fungsi"
+      ],
+      "explanation": "Baik meningitis TB maupun meningitis purulenta sama-sama menunjukkan tanda rangsang meningeal (+), sehingga meningeal sign BUKAN pembeda utama keduanya."
+    },
+    {
+      "id": 53,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Seorang perempuan, berusia 55 tahun, dibawa ke IGD RS dengan penurunan kesadaran. Pasien memiliki riwayat mastektomi sekitar 1 tahun yang lalu. Dilakukan pemeriksaan CT scan kepala dengan kontras didapatkan multiple nodul difuse di lobus forntoparietal hemisfer kanan dan kiri dengan ukuran bervariasi. Apakah diagnosis yang mungkin?",
+      "source": "UB Neuropsikiatri 2021 · No. 61 · hlm. 32",
+      "correct": 0,
+      "options": [
+        "Metastasis intracerebral",
+        "Glioma",
+        "Lymphoma",
+        "Stroke hemoragis",
+        "Abses serebri"
+      ],
+      "explanation": "Riwayat mastektomi (kanker payudara) disertai nodul multipel difus di kedua hemisfer pada CT kontras adalah gambaran khas metastasis intraserebral."
+    },
+    {
+      "id": 54,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang laki-laki, berusia 36 tahun, dibawa ke IGD RS dengan keluhan utama susah membuka mulut dan kejang-kejang pada seluruh tubuh. Saat kejang pasien mengeluh kesakitan pada seluruh tubuh. Kejang dimulai sejak 3 hari yang lalu, pasien mengeluh susah membuka mulut, susah minum dan kejang bila diberi minum. Diketahui bahwa 10 hari yang lalu, pasien tertusuk paku pada telapak kaki dan tidak diberikan pengobatan. Pada pemeriksaan fisik didapatkan trismus dan opistotonus, pada regio abdomen dijumpai kaku perut dan defans muscular. Apakah diagnosis yang paling tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 63 · hlm. 33",
+      "correct": 4,
+      "options": [
+        "Gejala hysteria",
+        "Meningitis",
+        "Abses rongga mulut",
+        "Tetanus lokal",
+        "Tetanus generalisata"
+      ],
+      "explanation": "Riwayat luka tusuk paku 10 hari lalu disertai trismus, opistotonus, kejang umum, dan perut papan (defans muskular) adalah Tetanus Generalisata."
+    },
+    {
+      "id": 55,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang perempuan, berusia 50 tahun, datang ke dokter umum dengan keluhan lemas dan sering merasa tidak enak badan. Gejala ini dirasakan kumat-kumatan selama 5 tahun. Pasien juga mengeluh sering sakit kepala dan perut kembung. Dari hasil pemeriksaan penunjang (foto kepala dan laboraturium) tidak ditemukan kelainan. Apakah tatalaksana farmakoterapi yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 64 · hlm. 33",
+      "correct": 3,
+      "options": [
+        "Antasida",
+        "Antipsikotik",
+        "Analgetik",
+        "Antidepresan",
+        "Roborantia"
+      ],
+      "explanation": "Keluhan fisik multipel berulang selama 5 tahun dengan hasil pemeriksaan normal mengarah ke gangguan somatisasi. Terapi farmakologis umumnya menggunakan antidepresan (SSRI/TCA)."
+    },
+    {
+      "id": 56,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang laki-laki, berusia 28 tahun, datang ke puskesmas dengan keluhan jantung berdebar-debar. Pasien menyatakan bahwa ia sering merasa sakit jantung. Hasil pemeriksaan fisik dan laboratorium tidak ditemukan adanya kelainan. Akan tetapi pasien sangat yakin bahwa dia menderita penyakit jantung. Apakah diagnosis yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 65 · hlm. 35",
+      "correct": 0,
+      "options": [
+        "Hipokondriasis",
+        "Gangguan dismorfik tubuh",
+        "Gangguan konversi",
+        "Gangguan somatisasi",
+        "Gangguan somatoform tidak terinci"
+      ],
+      "explanation": "Keyakinan kuat menderita penyakit serius (penyakit jantung) padahal hasil pemeriksaan fisik dan laboratorium normal disebut Hipokondriasis (Illness Anxiety Disorder)."
+    },
+    {
+      "id": 57,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang anak laki-laki, berusia 10 tahun, berat badan 40 kg, dibawa ke poliklinik saraf karena dilaporkan gurunya sering melamun. Pada pemeriksaan EEG terdapat gelombang 3Hz spike and wave kompleks dan didiagnosis epilepsi tipe absence. Manakah penulisan resep yang tepat untuk pasien ini?",
+      "source": "UB Neuropsikiatri 2021 · No. 66 · hlm. 35",
+      "correct": 2,
+      "options": [
+        "Oxcarbazepin 300 mg 2 dd I",
+        "Carbamazepin 200 mg 2 dd I",
+        "Asam valproat 250 mg 2 dd I",
+        "Chlorpromazin 100 mg 2 dd I",
+        "Fenitoin 100 mg 3 dd I"
+      ],
+      "explanation": "Terapi lini pertama untuk epilepsi tipe absence (petit mal, EEG 3 Hz spike-and-wave) adalah Asam Valproat (250 mg 2 dd I untuk BB 40 kg). (Karbamazepin/fenitoin dapat memperburuk kejang absence.)"
+    },
+    {
+      "id": 58,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang perempuan, berusia 30 tahun, BB 50 kg, dengan diagnosis ca mammae dekstra akan menjalani operasi modified radical mastectomy (MRM). Hasil pemeriksaan laboratorium didapatkan kadar Hb 9,6 gr/dL, hasil pemeriksaan lain dalam batas normal. Manakah pesan yang tepat diberikan pada pasien sebagai persiapan operasi?",
+      "source": "UB Neuropsikiatri 2021 · No. 67 · hlm. 36",
+      "correct": 4,
+      "options": [
+        "Tidak perlu melepas gigi palsu",
+        "Boleh menggunakan kuteks",
+        "Boleh minum juice buah 2 jam sebelum operasi",
+        "Tidak perlu puasa",
+        "Tidak boleh menggunakan make up wajah dan lipstick"
+      ],
+      "explanation": "Persiapan pasien preoperasi meliputi melepas gigi palsu, membersihkan cat kuku (kuteks), riasan wajah, dan lipstik agar perfusi/sianosis dapat dipantau dengan baik."
+    },
+    {
+      "id": 59,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang laki-laki, berusia 36 tahun, dibawa ke IGD RS dengan keluhan utama susah membuka mulut dan kejang-kejang pada seluruh tubuh. Saat kejang pasien mengeluh kesakitan pada seluruh tubuh. Kejang dimulai sejak 3 hari yang lalu, pasien mengeluh susah membuka mulut, susah minum dan kejang bila diberi minum. Diketahui bahwa 10 hari yang lalu, pasien tertusuk paku pada telapak kaki dan tidak diberikan pengobatan. Pada pemeriksaan fisik didapatkan trismus dan opistotonus, pada regio abdomen dijumpai kaku perut dan defans muscular. Apakah patogenesis pada gangguan tersebut?",
+      "source": "UB Neuropsikiatri 2021 · No. 68 · hlm. 36",
+      "correct": 4,
+      "options": [
+        "Toksemia dan sporemia",
+        "Bakteriemia dan toksemia",
+        "Bakteriemia",
+        "Sporemia",
+        "Toksemia"
+      ],
+      "explanation": "Clostridium tetani tetap berada di luka lokal (tidak menyebar sebagai bakteremia) namun melepaskan eksotoksin (tetanospasmin) ke sirkulasi sehingga patogenesisnya adalah toksemia."
+    },
+    {
+      "id": 60,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang anak perempuan, berusia 3 tahun, dibawa ibunya ke poliklinik anak dengan keluhan belum bisa berjalan. Pada pemeriksaan fisik didapatkan lesi UMN, lingkar kepala: mikrosefali. Apakah pendekatan diagnosis yang paling penting pada anamnesis?",
+      "source": "UB Neuropsikiatri 2021 · No. 69 · hlm. 37",
+      "correct": 4,
+      "options": [
+        "Riwayat imunisasi",
+        "Riwayat penyakit keluarga",
+        "Riwayat makanan",
+        "Riwayat trauma",
+        "Riwayat lahir"
+      ],
+      "explanation": "Pada anak dengan mikrosefali dan lesi UMN (dugaan cerebral palsy), anamnesis terpenting adalah riwayat perinatal/kelahiran (asfiksia, prematuritas, trauma lahir, ikterus)."
+    },
+    {
+      "id": 61,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang laki-laki, berusia 40 tahun, dirawat di rumah karena dementia sejak 2 bulan lalu dan semakin memburuk dari hari ke hari. Sebelumnya pasien menunjukkan gejala-gejala cemas, kelelahan, disertai pusing dan sakit kepala. Berdasarkan hasil pemeriksaan penunjang, dokter mendiagnosis pasien tersebut menderita Creutzfeldt-Jacob Disease. Apakah karakteristik dari agen penyebab penyakit pada pasien?",
+      "source": "UB Neuropsikiatri 2021 · No. 72 · hlm. 38",
+      "correct": 0,
+      "options": [
+        "Merupakan suatu protein yang tahan terhadap pemanasan",
+        "Sangat infeksius namun terbatas pada satu spesies saja (tidak bersifat zoonotic)",
+        "Merupakan suatu protein yang mengandung asam nukleat DNA dan RNA",
+        "Menyerupai virus DNA",
+        "Merupakan suatu protein yang mudah dirusak oleh protease"
+      ],
+      "explanation": "Prion penyebab Creutzfeldt-Jakob Disease (CJD) adalah protein infeksius abnormal tanpa asam nukleat (DNA/RNA) yang sangat tahan terhadap pemanasan dan protease."
+    },
+    {
+      "id": 62,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Seorang perempuan, berusia 44 tahun, dibawa ke IGD RS karena penurunan kesadaran sejak 2 hari yang lalu. Menurut keluarga, sudah 1 tahun terakhir pasien sering mengeluh nyeri kepala terutama di pagi hari dan makin lama makin bertambah berat. Sejak 3 bulan yang lalu mata pasien menjadi kabur dan jalan sempoyongan. Sejak 1 minggu yang lalu sering muntah dan bicara tidak nyambung. Pasien diketahui menggunakan kontrasepsi hormonal (injeksi). Apakah kemungkinan diagnosis yang paling tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 73 · hlm. 38",
+      "correct": 2,
+      "options": [
+        "Ependimoma + astrocytoma",
+        "Astrocytoma + meningioma",
+        "Meningioma + hydrocephali",
+        "Choroid plexus papilloma + hydrochepalus",
+        "Neurinoma + hydrochepalus"
+      ],
+      "explanation": "Perempuan dengan riwayat kontrasepsi hormonal suntik jangka panjang, gejala peningkatan TIK kronis progresif, dan ataksia sangat mendukung Meningioma + Hidrosefalus."
+    },
+    {
+      "id": 63,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang anak perempuan, berusia 4 tahun, dibawa orang tuanya ke IGD RS dengan keluhan tidak sadar. Setelah dirawat di ICU selama 3 hari, pasien tidak tertolong. Pada otopsi tampak gambaran degenerasi luas sel neuron dan Negri bodies. Dokter mendiagnosis pasien dengan rabies. Apakah anamnesis yang perlu digali pada pasien?",
+      "source": "UB Neuropsikiatri 2021 · No. 74 · hlm. 39",
+      "correct": 3,
+      "options": [
+        "Apakah penderita pernah tertusuk kayu 1 minggu sebelumnya?",
+        "Apakah penderita pernah digigit monyet sekitar 1 bulan sebelumnya?",
+        "Apakah penderita pernah tertusuk paku sekitar 3 bulan sebelumnya?",
+        "Apakah penderita pernah digigit anjing sekitar 3 bulan sebelumnya?",
+        "Apakah penderita pernah sakit telinga 1 minggu sebelumnya?"
+      ],
+      "explanation": "Negri bodies pada otopsi otak adalah patognomonik untuk rabies; anamnesis terpenting adalah riwayat gigitan anjing (~3 bulan sebelumnya, sesuai masa inkubasi)."
+    },
+    {
+      "id": 64,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang perempuan, berusia 19 tahun, datang ke praktik dokter umum dengan keluhan pusing berputar sejak 1 jam yang lalu disertai mual dan muntah. Pusing awalnya dirasakan saat pasien sedang dalam perjalanan menggunakan kendaraan mobil dalam jarak jauh. Keluhan lain seperti telinga berdenging, penurunan pendengaran, nyeri pada telinga disangkal pasien. Hasil pemeriksaan tanda vital didapatkan tekanan darah 140/90 mmHg, frekuensi nadi 87x/menit, frekuensi napas 22x/menit, suhu 37°C, nystagmus (-). Apakah diagnosis yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 75 · hlm. 39",
+      "correct": 3,
+      "options": [
+        "Cluster headache",
+        "Primary headache",
+        "Meniere’s disease",
+        "Motion sickness",
+        "Benign paroxysmal positional vertigo"
+      ],
+      "explanation": "Vertigo, mual, dan muntah yang dipicu perjalanan kendaraan jarak jauh tanpa tinnitus/penurunan pendengaran atau nistagmus adalah Motion Sickness (mabuk perjalanan)."
+    },
+    {
+      "id": 65,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 24 tahun, dibawa ke RS karena jatuh dari ketinggian 4 m saat melakukan pekerjaan bangunan. Pasien mengeluh tidak dapat menggerakkan kedua kakinya. Hasil pemeriksaan fisik didapatkan GCS 15, sensasi nyeri setinggi pubis ke bawah, kedua kaki flaccid, tidak ada refleks sfingter ani. Dimanakah kemungkinan letak cedera yang dialami?",
+      "source": "UB Neuropsikiatri 2021 · No. 76 · hlm. 40",
+      "correct": 1,
+      "options": [
+        "Sacral",
+        "Lumbal",
+        "Cranium",
+        "Cervical",
+        "Thoracal"
+      ],
+      "explanation": "Paraplegia flaksid dengan hilangnya sensasi setinggi pubis ke bawah dan hilangnya refleks sfingter ani menunjukkan cedera setinggi segmen lumbal."
+    },
+    {
+      "id": 66,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang laki-laki,berusia 45 tahun, dibawa istrinya ke poliklinik jiwa dengan keluhan murung sepanjang hari dan tidak mau keluar kamar sejak 4 hari yang lalu. Keluhan disertai tidak mau makan dan mudah lelah. Menurut istri, pasien dipecat dari pekerjaan sejak 1 bulan yang lalu karena pasien tidak kompeten bekerja dengan komputer selama masa bekerja online akibat pandemi Covid-19. Pasien mengeluh sangat sulit untuk memulai tidur dan mengaku ingin bunuh diri karena merasa hidupnya sudah tidak ada gunanya lagi. Hasil pemeriksaan tanda vital: tekanan darah 110/70 mmHg, frekuensi nadi 89x/menit, frekuensi napas 19x/menit, suhu 36.9°C, hasil pemeriksaan fisik dalam batas normal, hasil pemeriksaan psikiatri didapatkan afek depresif. Apakah diagnosis yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 77 · hlm. 40",
+      "correct": 3,
+      "options": [
+        "Distimia",
+        "Depresi berat dengan gejala psikotik",
+        "Depresi ringan",
+        "Depresi berat tanpa gejala psikotik",
+        "Depresi sedang"
+      ],
+      "explanation": "Afek depresif, kehilangan minat/nafsu makan, insomnia, dan ide bunuh diri tanpa halusinasi maupun waham adalah Depresi Berat tanpa Gejala Psikotik."
+    },
+    {
+      "id": 67,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 68 tahun, dibawa ke poliklinik saraf dengan keluhan sering lupa untuk melakukan kegiatan sehari-hari, seperti makan dan memakai pakaian. Keluhan sudah dialami sejak 5 bulan yang lalu. Pasien memiliki riwayat hipertensi sejak 10 tahun yang lalu dan tidak rutin kontrol. Pasien juga memiliki riwayat stroke 4 tahun yang lalu. Apakah kemungkinan diagnosis yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 78 · hlm. 40",
+      "correct": 0,
+      "options": [
+        "Demensia vaskular",
+        "Demensia with Lewy bodies",
+        "Pick’s disease",
+        "Demensia Al-zheimer",
+        "Mild demensia Highlight : Riwayat Hipertensi"
+      ],
+      "explanation": "Kemunduran kognitif dan aktivitas harian yang disertai riwayat hipertensi tidak terkontrol dan riwayat stroke khas untuk Demensia Vaskular."
+    },
+    {
+      "id": 68,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Apakah terapi psikofarmaka yang sering digunakan dalam pengobatan gangguan disosiatif?",
+      "source": "UB Neuropsikiatri 2021 · No. 79 · hlm. 41",
+      "correct": 2,
+      "options": [
+        "Mood stabilizer",
+        "Anti depresan",
+        "Anti ansietas",
+        "Anti psikotik",
+        "Anti obsesif kompuls"
+      ],
+      "explanation": "Sesuai slide terapi gangguan disosiatif pada PDF: karena dasar psikodinamiknya adalah kecemasan berat, farmakoterapi yang sering diberikan adalah antiansietas."
+    },
+    {
+      "id": 69,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang perempuan, berusia 45tahun, pekerjaan petani penggarap sawah, dibawa ke IGD RS dengan penurunan kesadaran setelah sebelumnya kejang-kejang. Hasil alloanamnesis, pasien sebelumnya mengalami demam tinggi dan sakit kepala, pada kulit ditemukan bintik-bintik kemerahan. Setelah dilakukan pemeriksaan laboratorium dari sampel cairan serebrospinal (LCS), dokter yang merawat menyatakan bahwa pasien menderita ensefalitis viral. Apakah gambaran LCS pada pasien tersebut?",
+      "source": "UB Neuropsikiatri 2021 · No. 80 · hlm. 41",
+      "correct": 2,
+      "options": [
+        "LCS purulent, didapatkan leukosit rata-rata 800/mm3, protein lebihdari 100mg/dL, glukosa kurangdari 45mg/dL, dengan dominasi sel PMN",
+        "LCS purulent, didapatkan leukosit rata-rata 80/mm3, protein 15-50mg/dL, glukosa 45-100 mg/dL, dengan dominasi sel PMN",
+        "LCS jernih, didapatkan leukosit rata-rata 80/mm3, protein 15-50mg/dL, glukosa 45-100 mg/dL, dengan dominasi sel mononuclear",
+        "LCS jernih, didapatkan leukosit rata-rata 100/mm3, protein 50-100 mg/dL, glukosa 45-100 mg/dL, dengan dominasi sel mononuklear",
+        "LCS jernih, didapatkan leukosit 0-5/mm3, protein 15-50 mg/dL, glukosa 45-100 mg/dL, dengan dominasi sel mononuklear"
+      ],
+      "explanation": "Ensefalitis viral ditandai LCS jernih, pleositosis limfosit/mononuklear ringan–sedang (~80/mm³), protein normal/sedikit naik, dan glukosa normal (45–100 mg/dL)."
+    },
+    {
+      "id": 70,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang laki-laki, berusia 36 tahun, dibawa ke IGD RS dengan keluhan utama susah membuka mulut dan kejang-kejang pada seluruh tubuh. Saat kejang pasien mengeluh kesakitan pada seluruh tubuh. Kejang dimulai sejak 3 hari yang lalu, pasien mengeluh susah membuka mulut, susah minum dan kejang bila diberi minum. Diketahui bahwa 10 hari yang lalu, pasien tertusuk paku pada telapak kaki dan tidak diberikan pengobatan. Pada pemeriksaan fisik didapatkan trismus dan opistotonus, pada regio abdomen dijumpai kaku perut dan defans muscular. Toksin pada gangguan di atas menyerang saraf berikut ini: 1) N I; 2) N II; 3) N III; 4) N IV; 5) N V; 6) N VI. Manakah saraf yang dapat menimbulkan gejala klinis?",
+      "source": "UB Neuropsikiatri 2021 · No. 82 · hlm. 43",
+      "correct": 1,
+      "options": [
+        "1-3-4-5-6",
+        "3-4-5-6",
+        "1-2-3-4",
+        "1-2-3-4-5",
+        "2-3-4-5-6"
+      ],
+      "explanation": "Tetanospasmin tidak menyerang saraf olfaktorius (N. I) atau optikus (N. II) yang murni sensorik; ia menyerang saraf motorik kranial seperti N. III, IV, V (trismus/maseter), VI (opsi B)."
+    },
+    {
+      "id": 71,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang laki-laki, berusia 47 tahun, dibawa ke poliklinik jiwa karena setiap malam selalu melempar rumah tetangganya dengan batu. Pasien mengatakan bahwa ia mendengar tetangganya mengejek dirinya, padahal tidak. Saat ditanyakan apakah pasien merasa dirinya memang sedang sakit sehingga butuh perawatan medis pasien menyangkalnya, dan berkata bahwa ia baik-baik saja, dan tidak mengerti kenapa dibawa ke dokter. Apakah tilikan pada pasien?",
+      "source": "UB Neuropsikiatri 2021 · No. 83 · hlm. 43",
+      "correct": 0,
+      "options": [
+        "Tilikan derajat 1",
+        "Tilikan derajat 2",
+        "Tilikan derajat 4",
+        "Tilikan derajat 5",
+        "Tilikan derajat 6"
+      ],
+      "explanation": "Penyangkalan penuh bahwa dirinya sakit dan menolak pengobatan/tidak mengerti mengapa dibawa ke dokter adalah tilikan (insight) derajat 1."
+    },
+    {
+      "id": 72,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Seorang anak laki-laki, berusia 1,5 tahun dibawa ke poliklinik mata dengan keluhan kedua mata anaknya tampak putih jika terkena cahaya. Menurut ibunya, mata anaknya juga terlihat juling dan agak menonjol ke depan. Hasil pemeriksaan oftalmologi didapatkan strabismus (+), leukokoria (+). Saudara kandung ibu pasien juga memiliki keluhan seperti ini. Apakah diagnosis yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 84 · hlm. 44",
+      "correct": 2,
+      "options": [
+        "Glaukoma congenital",
+        "Katarak senile",
+        "Retinoblastoma",
+        "Glaukoma sekunder",
+        "Katarak congenital"
+      ],
+      "explanation": "Leukokoria (tampak putih di pupil), strabismus, dan riwayat keluarga positif pada anak 1,5 tahun adalah gambaran klasik Retinoblastoma."
+    },
+    {
+      "id": 73,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Seorang perempuan, berusia 60 tahun, datang ke poli bedah RS dengan keluhan benjolan pada kepala. Pasien dirujuk ke poli patologi anatomi untuk dilakukan aspirasi biopsi. Hasil aspirasi biopsi menunjukkan proliferasi sel-sel epitel folikel tersusun papilifer, dengan inti yang pleomorfik. Patolog menyimpulkan ini suatu metastasis adenocarcinoma papilifer thyroid. Apakah tindakan yang harus dilakukan?",
+      "source": "UB Neuropsikiatri 2021 · No. 85 · hlm. 44",
+      "correct": 2,
+      "options": [
+        "Dilakukan operasi pada benjolan di kepala",
+        "Mencari tumor primer pada semua organ",
+        "Mencari tumor primer pada daerah leher",
+        "Fokus pada benjolan di kepalanya yang merupakan massa primer",
+        "Mencari tumor primer pada daerah perut"
+      ],
+      "explanation": "Bila biopsi massa kepala menunjukkan metastasis adenokarsinoma papiler tiroid, langkah selanjutnya adalah mencari tumor primer di daerah leher (kelenjar tiroid)."
+    },
+    {
+      "id": 74,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang perempuan, berusia 28 tahun, datang ke dokter umum dengan keluhan nyeri di sekeliling kepala yang menjalar hingga leher seperti diikat dan ditimpa oleh beban berat. Keluhan diperingan dengan memejamkan mata dan berbaring. Keluhan tidak disertai mual dan muntah serta tidak diawali oleh melihat kilatan cahaya putih. Keluhan sering hilang timbul sejak 3 bulan lalu dan terjadi 2x serangan setiap bulannya terutama saat pasien sedang banyak pekerjaan di kantor. Keluhan nyeri hebat di belakang mata serta keluar ingus dari hidung saat nyeri kepala, disangkal. Riwayat trauma, DM, dan hipertensi disangkal. Riwayat merokok disangkal. Pada pemeriksaan fisik didapatkan keadaan umum tampak sakit sedang, kesadaran compos mentis, tekanan darah: 130/70 mmHg, frekuensi nadi: 99x/menit, frekuensi napas: 20x/menit, suhu: 37ºC. Pemeriksaan fungsi saraf kranial III, IV dan VI dalam batas normal. Apakah diagnosis yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 86 · hlm. 44",
+      "correct": 2,
+      "options": [
+        "Neuralgia trigeminal",
+        "Classic migraine",
+        "Tension type headache",
+        "Cluster headache",
+        "Common migraine"
+      ],
+      "explanation": "Nyeri kepala bilateral seperti diikat/ditimpa beban berat hingga leher tanpa mual/muntah, aura, maupun gejala otonom mata khas untuk Tension-Type Headache (TTH)."
+    },
+    {
+      "id": 75,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang perempuan, berusia 45 tahun, datang ke poliklinik psikiatri, karena mengalami rasa putus asa hebat akibat anaknya meninggal. Pasien selalu ingin bunuh diri, gelisah dan sudah 3 hari tidak tidur. Manakah penulisan resep antidepresan yang tepat untuk pasien ini?",
+      "source": "UB Neuropsikiatri 2021 · No. 88 · hlm. 46",
+      "correct": 3,
+      "options": [
+        "Asam valproat 250 mg 2 dd I",
+        "Galantamine 2 mg 1 dd 1",
+        "Haloperidol 0,5 mg 2 dd I",
+        "Amitriptilin 25 mg 1 dd 1",
+        "Carbamazepin 200 mg 2 dd I"
+      ],
+      "explanation": "Dari seluruh pilihan, satu-satunya obat golongan antidepresan adalah Amitriptilin (TCA) 25 mg 1 dd 1. (Asam valproat & karbamazepin adalah antikonvulsan, haloperidol antipsikotik, galantamin antidementia.)"
+    },
+    {
+      "id": 76,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Apakah trias peningkatan TIK?",
+      "source": "UB Neuropsikiatri 2021 · No. 89 · hlm. 46",
+      "correct": 3,
+      "options": [
+        "Papil edema, nyeri kepala, hemiparese",
+        "Hemiparese, muntah, nyeri kepala",
+        "Muntah, nyeri kepala, bicara tidak nyambung",
+        "Muntah, nyeri kepala, papil edema",
+        "Nyeri kepala, papil edema"
+      ],
+      "explanation": "Trias peningkatan tekanan intrakranial (TIK): nyeri kepala, muntah proyektil, dan papil edema."
+    },
+    {
+      "id": 77,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 75 tahun, dibawa ke poliklinik saraf dengan keluhan tangan gemetar sejak 6 bulan yang lalu. Bila berjalan langkahnya kecil dan lambat serta cenderung jatuh bila berjalan. Tampak wajah datar dan air liur sering keluar. Hasil pemeriksaan tanda vital dan status general dalam batas normal. Pemeriksaan neurologis didapatkan cogwell phenomenon, bradikinesia, dan pull test positif. Di manakah letak lesi pada kasus ini?",
+      "source": "UB Neuropsikiatri 2021 · No. 90 · hlm. 46",
+      "correct": 3,
+      "options": [
+        "Hipofisis",
+        "Serebelum",
+        "Pons",
+        "Substansia nigra",
+        "Frontotemporal lobe"
+      ],
+      "explanation": "Gejala penyakit Parkinson (tremor istirahat, cogwheel rigidity, bradikinesia, instabilitas postural) disebabkan degenerasi neuron dopaminergik di substansia nigra pars kompakta."
+    },
+    {
+      "id": 78,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang laki-laki, berusia 35 tahun, datang ke poliklinik psikiatri, pekerja professional, dengan keluhan mengalami kesulitan tidur. Pasien telah mengkonsumsi obat tidur dari seorang dokter, namun mengeluh saat pagi masih mengantuk dan sulit konsentrasi untuk bekerja. Apakah resep obat hipnotik yang tepat untuk pasien ini?",
+      "source": "UB Neuropsikiatri 2021 · No. 91 · hlm. 47",
+      "correct": 2,
+      "options": [
+        "Amitriptilin 25 mg 1 dd 1 prn",
+        "Nitrazepam 2 mg 1 dd I prn",
+        "Zolpidem 10 mg 1 dd 1 prn",
+        "Pramipexole 0,375 mg 1 dd 1 prn",
+        "Chlorpromazine 50 mg prn tb 1"
+      ],
+      "explanation": "Untuk pekerja profesional yang mengeluh kantuk pagi hari (hangover effect) akibat obat tidur kerja panjang, pilih hipnotik non-benzodiazepin kerja singkat seperti Zolpidem 10 mg prn."
+    },
+    {
+      "id": 79,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang laki-laki, berusia 35 tahun, datang ke praktek dokter umum dengan keluhan sering lupa dan kesulitan memusatkan perhatian sejak 2 bulan lalu yang memburuk bahkan sampai lupa nomor-nomor telepon klien penting. Pasien juga mulai mengeluhkan gejala-gejala cemas, gelisah, dan mudah marah. Pasien adalah seorang pekerja kantoran dengan gaya hidup bebas, termasuk mengonsumsi alhokol dan narkoba. Tidak ada riwayat trauma dan cedera otak sebelumnya. Dokter menjelaskan bahwa kemungkinan pasien mengalami demensia dini karena suatu infeksi virus yang menyerang otak pasien. Apakah agen infeksi yang paling memungkinkan pada kasus?",
+      "source": "UB Neuropsikiatri 2021 · No. 92 · hlm. 48",
+      "correct": 3,
+      "options": [
+        "Japanese encephalitis virus",
+        "HSV-1",
+        "Prion",
+        "HIV-1",
+        "CMV"
+      ],
+      "explanation": "Demensia progresif dini pada usia 35 tahun dengan gaya hidup risiko tinggi (alkohol/narkoba) mengarah ke AIDS Dementia Complex akibat infeksi HIV-1."
+    },
+    {
+      "id": 80,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 20 tahun, dibawa ke IGD RS karena mengalami kecelakaan lalu lintas sekitar 20 menit yang lalu. Hasil pemeriksaan fisik, pasien tampak somnolen, GCS 222, tekanan darah 100/60 mmHg, frekuensi nadi 88 x/menit, frekuensi napas 24x/menit, tampak hematom pada oksipital sinistra. Hasil pemeriksaan penunjang seperti berikut. Apakah diagnosis yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 93 · hlm. 49",
+      "correct": 0,
+      "options": [
+        "Intraserebral hematom",
+        "Subarachnoid hematom",
+        "Subdural hematom",
+        "Epidural hematom",
+        "Difus axonal injury"
+      ],
+      "explanation": "CT scan menunjukkan perdarahan di dalam parenkim jaringan otak (intraserebral hematom / ICH)."
+    },
+    {
+      "id": 81,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Apakah faktor yang tidak mempengaruhi keberhasilan tatalaksana anak autis?",
+      "source": "UB Neuropsikiatri 2021 · No. 94 · hlm. 49",
+      "correct": 2,
+      "options": [
+        "Tatalaksana komprehensif",
+        "Umur",
+        "Jenis kelamin",
+        "Cepatnya penanganan",
+        "Peran orang tua"
+      ],
+      "explanation": "Faktor yang memengaruhi keberhasilan terapi autisme meliputi usia saat mulai terapi, kecepatan/dini penanganan, terapi komprehensif, dan dukungan orang tua—bukan jenis kelamin."
+    },
+    {
+      "id": 82,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang perempuan, berusia 30 tahun, BB 50 kg, dengan diagnosis ca mammae dekstra, akan menjalani operasi modified radical mastectomy (MRM). Dari riwayat penyakit, pasien sudah menjalani tindakan kemoterapi sebanyak 3 kali. Hasil pemeriksaan laboratorium didapatkan kadar Hb 9,6 gr/dL, hasil pemeriksaan lain dalam batas normal. Apakah kategori pasien?",
+      "source": "UB Neuropsikiatri 2021 · No. 95 · hlm. 49",
+      "correct": 1,
+      "options": [
+        "ASA 1",
+        "ASA 2",
+        "ASA 3",
+        "ASA 4",
+        "ASA 5"
+      ],
+      "explanation": "Pasien dengan Ca mammae terkelola dan anemia ringan-sedang (Hb 9,6 g/dL) tanpa kegagalan fungsi organ berat masuk kategori ASA II."
+    },
+    {
+      "id": 83,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang laki-laki, berusia 40 tahun, BB 60 kg, direncanakan operasi parotidektomi akibat pembesaran kelenjar parotis di sebelah kanan. Hasil anamnesis didapatkan pasien tidak memiliki keluhan kesehatan selain penyakit yang akan dioperasi. Hasil pemeriksaan tanda vital: tekanan darah 120/70 mmHg, frekuensi nadi 68x/menit, frekuensi napas 16x/menit, suhu 36.6o C. Pasien direncanakan tindakan anestesi umum dengan pemasangan pipa endotrakeal (ETT). Apakah kategori pasien?",
+      "source": "UB Neuropsikiatri 2021 · No. 98 · hlm. 51",
+      "correct": 0,
+      "options": [
+        "ASA 1",
+        "ASA 2",
+        "ASA 3",
+        "ASA 4"
+      ],
+      "explanation": "Pasien bedah yang sehat secara umum tanpa penyakit sistemik lain (tanda vital normal) termasuk kategori ASA I."
+    },
+    {
+      "id": 84,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Apakah jenis anestesi regional yang disebut sebagai neuro axial blok?",
+      "source": "UB Neuropsikiatri 2021 · No. 99 · hlm. 51",
+      "correct": 1,
+      "options": [
+        "Bier’s block",
+        "Sub arachnoid blok",
+        "Paravertebral blok",
+        "Topical atau infiltrasi"
+      ],
+      "explanation": "Anestesi neuraksial mencakup subarachnoid block (spinal) dan epidural block."
+    },
+    {
+      "id": 85,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 55 tahun, dibawa keluarga ke poliklinik saraf dengan keluhan mudah marah, mengalami penurunan fungsi eksekusi dan emosi, namun tidak terdapat gangguan memori dan visual. Lateralisasi (-). Apakah diagnosis yang mungkin?",
+      "source": "UB Neuropsikiatri 2021 · No. 100 · hlm. 52",
+      "correct": 4,
+      "options": [
+        "Mild demensia",
+        "Demensia with Lewy bodies",
+        "Demensia Al-zheimer",
+        "Demensia vaskular",
+        "Demensia frontotemporal"
+      ],
+      "explanation": "Perubahan perilaku/mudah marah dan penurunan fungsi eksekutif tanpa gangguan memori maupun visuospasial adalah ciri khas Demensia Frontotemporal."
+    },
+    {
+      "id": 86,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Apakah jenis reseptor dopamin sebagai target utama obat antipsikotik?",
+      "source": "UB Neuropsikiatri 2021 · No. 101 · hlm. 52",
+      "correct": 1,
+      "options": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "explanation": "Target utama obat antipsikotik adalah blokade reseptor dopamin D2."
+    },
+    {
+      "id": 87,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang anak laki-laki, berusia 10 bulan, dibawa ibunya ke IGD RS dengan keluhan kejang seluruh tubuh. Menurut ibu, pasien demam sejak 5 hari yang lalu disertai batuk pilek. Saat datang di IGD, pasien masih kejang. Hasil pemeriksaan fisik didapatkan, suhu: 40o C, frekuensi nadi: 146x/menit, frekuensi napas: 40x/menit. Hasil pemeriksaan neurologis: meningeal sign (-), Babinsky (+), UUB membonjol, pupil miosis, refleks pupil (+). Kejang berhenti dengan pemberian phenitoin injeksi. Post kejang: pasien membuka mata dengan rangsang nyeri, tidak bersuara saat dirangsang, menjauh dari nyeri. Berapakah PCS pada pasien ini?",
+      "source": "UB Neuropsikiatri 2021 · No. 102 · hlm. 52",
+      "correct": 0,
+      "options": [
+        "E2V1M4",
+        "E2V2M4",
+        "E3V1M3",
+        "E2V2M3",
+        "E2V1M3"
+      ],
+      "explanation": "Skor GCS/PCS anak 10 bulan: membuka mata dengan nyeri (E2), tidak bersuara (V1), menjauh/withdraws dari nyeri (M4) → E2V1M4."
+    },
+    {
+      "id": 88,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang perempuan, berusia 45tahun, pekerjaan petani penggarap sawah, dibawa ke IGD RS dengan penurunan kesadaran setelah sebelumnya kejang-kejang. Hasil alloanamnesis, pasien sebelumnya mengalami demam tinggi dan sakit kepala, pada kulit ditemukan bintik-bintik kemerahan. Setelah dilakukan pemeriksaan laboratorium dari sampel cairan serebrospinal (LCS), dokter yang merawat menyatakan bahwa pasien menderita ensefalitis viral. Apakah virus penyebab yang paling memungkinkan pada kasus?",
+      "source": "UB Neuropsikiatri 2021 · No. 104 · hlm. 54",
+      "correct": 1,
+      "options": [
+        "Japanese encephalitis virus",
+        "West Nile virus",
+        "Dengue virus",
+        "Chikungunya virus",
+        "Eastern equine encephalitis virus Gejala demam, sakit kepala dan bintik kemerahan (rash) infeksi dari virus west nile"
+      ],
+      "explanation": "Sesuai pembahasan PDF: demam tinggi, sakit kepala, ruam kemerahan (rash), dan kejang/penurunan kesadaran mengarah ke ensefalitis virus West Nile (di daerah sawah Indonesia juga selalu bandingkan dengan Japanese Encephalitis)."
+    },
+    {
+      "id": 89,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang perempuan hamil 6 minggu, berusia 25 tahun, datang ke klinik untuk berkonsultasi tentang kehamilannya. Sebelumnya pasien memiliki riwayat keguguran sebanyak 2 kali. Pasien takut kalau- kalau dia keguguran lagi. Pasien memiliki kebiasaan memelihara kucing sejak masih remaja. Dokter kemudian menganjurkan melakukan pemeriksaan IgG dan IgM anti Toxoplasma gondii. Jika ternyata hasil pemeriksaan antibody terhadap T.gondii positif, apakah obat yang paling tepat untuk pasien tersebut?",
+      "source": "UB Neuropsikiatri 2021 · No. 105 · hlm. 55",
+      "correct": 1,
+      "options": [
+        "Cefixime",
+        "Spiramisin",
+        "Clindamisin",
+        "Azitromisin",
+        "Pirimetamin dan sulfadiazine"
+      ],
+      "explanation": "Pada ibu hamil trimester 1 (6 minggu) dengan serologi toksoplasmosis positif, obat pilihan adalah Spiramisin (mencegah transmisi transplasental tanpa teratogenik; pirimetamin dihindari pada trimester 1)."
+    },
+    {
+      "id": 90,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang perempuan, berusia 38 tahun, datang ke IGD RS dengan keluhan sakit kepala, riwayat pusing 5 hari, dan 2- hingga 3 hari riwayat mual / muntah. Pasien menyangkal demam, fotofobia, dan kekakuan leher. Riwayat medis sebelumnya pasien dinyatakan HIV (+) didiagnosis 7 tahun yang lalu dan onset AIDS 6 tahun yang lalu dengan pneumonia. Pada pemeriksaan NECT menunjukkan lesi yang menempati ruang di temporoparietal bilateral. CECT menunjukkan massa temporoparietal bilateral yang memberikan ring enhancement. Apakah diagnosis yang mungkin?",
+      "source": "UB Neuropsikiatri 2021 · No. 107 · hlm. 56",
+      "correct": 4,
+      "options": [
+        "Meningitis TB",
+        "Emphyema subdural",
+        "Ensefalitis",
+        "Abses serebri",
+        "Toxoplasmosis"
+      ],
+      "explanation": "Pasien HIV/AIDS dengan massa bilateral di temporoparietal yang memberikan ring enhancement pada CT kontras khas untuk Toksoplasmosis serebral."
+    },
+    {
+      "id": 91,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Seorang laki-laki, berusia 58 tahun, datang ke poliklinik mata dengan keluhan pandangan terasa sempit. Kedua mata tidak nyeri dan tidak merah.Tidak ada keluhan mual dan muntah.Tidak ada riwayat trauma sebelumnya. Hasil pemeriksaan oftalmologi didapatkan bitemporal hemianopsia. Dimanakah kemungkinan letak lesi yang terjadi pada pasien?",
+      "source": "UB Neuropsikiatri 2021 · No. 108 · hlm. 57",
+      "correct": 2,
+      "options": [
+        "Traktus optikus",
+        "Nervus optikus",
+        "Kiasma optikus",
+        "Korteks oksipital",
+        "Radiatio optika"
+      ],
+      "explanation": "Hemianopsia bitemporal (defek lapang pandang sisi luar kedua mata) disebabkan oleh lesi pada kiasma optikum (mis. adenoma hipofisis)."
+    },
+    {
+      "id": 92,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang anak perempuan, berusia 10 tahun, dibawa ke IGD RS karena mengalami kejang. Sebelumnya, pasien mengalami demam yang hilang timbul sejak 2 bulan yang lalu, disertai nyeri kepala dan saat berjalan seperti mau jatuh. Pasien memiliki riwayat OMSK. Apakah diagnosis yang paling tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 109 · hlm. 57",
+      "correct": 1,
+      "options": [
+        "Meningitis",
+        "Abses otak",
+        "Meningoenchephalitis",
+        "Epilepsi",
+        "Kejang demam"
+      ],
+      "explanation": "Anak 10 tahun dengan riwayat OMSK, demam hilang timbul 2 bulan, nyeri kepala, kejang, dan gangguan keseimbangan (ataksia) mengarah ke Abses Otak (serebelum)."
+    },
+    {
+      "id": 93,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang perempuan, berusia 29 tahun, datang ke poliklinik jiwa dengan keluhan kesulitan memulai tidur, ia biasanya baru bisa tidur sekitar menjelang subuh, hal ini sudah terjadi sekitar 1 tahun terakhir, hal ini menyebabkan pasien menjadi kelelahan sepanjang hari. Apakah farmakoterapi yang paling tepat diberikan pada pasien ini?",
+      "source": "UB Neuropsikiatri 2021 · No. 110 · hlm. 58",
+      "correct": 4,
+      "options": [
+        "Klozapin",
+        "Alprazolam",
+        "Diazepam",
+        "Klobazam",
+        "Estazolam"
+      ],
+      "explanation": "Kesulitan memulai tidur kronis dapat diterapi dengan benzodiazepin antiinsomnia masa kerja pendek/sedang seperti Estazolam."
+    },
+    {
+      "id": 94,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang laki-laki, berusia 67 tahun, ditemukan meninggal dunia. Selanjutnya dilakukan otopsi klinis untuk menentukan penyebab kematian. Dari hasil histopatologi otopsi otak, didapatkan gambaran tuberkel, histiosit epiteloid, nekrosis kaseosa dan sel datia Langhans. Apakah kemungkinan penyebab kematiannya?",
+      "source": "UB Neuropsikiatri 2021 · No. 112 · hlm. 59",
+      "correct": 3,
+      "options": [
+        "Candidiasis",
+        "Toxoplasmosis",
+        "Amubiasis",
+        "Tuberkulosis",
+        "Turolosis"
+      ],
+      "explanation": "Gambaran tuberkel, histiosit epiteloid, nekrosis kaseosa, dan sel datia Langhans pada otopsi otak adalah patognomonik untuk Tuberkulosis SSP."
+    },
+    {
+      "id": 95,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Seorang laki-laki, berusia 25 tahun, datang ke rumah sakit dengan keluhan nyeri kepala yang tidak sembuh-sembuh. Hasil pemeriksaan CT scan, didapatkan massa pada regio frontal, berbatas tegas yang berasal dari tepi dan mendesak parenkim otak. Hasil pemeriksaan mikroskopik didapatkan proliferasi sel2 spindel dengan inti relative uniform, sebagian membentuk gambaran whorls. Apakah jenis gangguan pada pada kasus ini?",
+      "source": "UB Neuropsikiatri 2021 · No. 114 · hlm. 60",
+      "correct": 3,
+      "options": [
+        "Mudah rekurent",
+        "Borderlain malignancy",
+        "Malignant",
+        "Benign dan rekurent",
+        "Benign"
+      ],
+      "explanation": "Proliferasi sel spindel dengan gambaran whorls yang berasal dari tepi (ekstraaksial) dan mendesak parenkim otak adalah Meningioma (umumnya jinak/benign namun dapat rekuren)."
+    },
+    {
+      "id": 96,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang anak perempuan, berusia 2 tahun, dibawa ibunya ke puskesmas dengan keluhan tampak garis merah berkelok-kelok dan gatal pada kaki kanan sejak 1 minggu yang lalu. Gatal dirasakan terutama pada malam hari. Menurut ibunya, pasien sebelumnya bermain di luar rumah tanpa alas kaki. Pasien tidak pernah mengalami sakit seperti ini sebelumnya dan tidak ada anggota keluarga yang menderita penyakit yang sama dengan pasien. Hasil pemeriksaan fisik: keadaan umum tampak sakit ringan, kesadaran: composmentis, frekuensi nadi:110x/menit, frekuensi napas: 26x/menit, suhu: 36,7, nampak garis merah semakin panjang pada kaki kanan. Apakah diagnosis yang paling mungkin?",
+      "source": "UB Neuropsikiatri 2021 · No. 115 · hlm. 61",
+      "correct": 3,
+      "options": [
+        "Scabies",
+        "Herpes zooster",
+        "Tinea corporis",
+        "Cutaneus larva migrans",
+        "Visceral larva migrans"
+      ],
+      "explanation": "Garis merah berkelok-kelok (serpiginosa) yang makin panjang dan sangat gatal di kaki pada anak yang bermain tanpa alas kaki khas untuk Cutaneous Larva Migrans (CLM)."
+    },
+    {
+      "id": 97,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Seorang laki-laki, berusia 36 tahun, datang ke IGD dengan keluhan mata kanan merah dan nyeri. Sebelumnya pasien bermain futsal dan kemudian mata kanan terkena bola. Keluhan disertai bengkak pada kelopak mata dan keluar banyak air mata. Hasil pemeriksaan tanda vital tekanan darah 110/70mmHg, frekuensi nadi 87x/menit, frekuensi napas 22x/menit, suhu 37°C. Pada pemeriksaan oftalmologi didapatkan visus OD 6/20, sedang OS 6/6. Tampak akumulasi darah pada COA. Dari pemeriksaan didapati hasil seperti gambar. Apakah tatalaksana yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 117 · hlm. 62",
+      "correct": 4,
+      "options": [
+        "Iridektomi",
+        "Antiglaukoma",
+        "Evakuasi surgikal",
+        "Analgetik",
+        "Tirah baring dengan elevasi kepala"
+      ],
+      "explanation": "Tatalaksana konservatif awal hifema traumatik tanpa peningkatan TIO berat/kornea terwarnai darah adalah tirah baring dengan elevasi kepala 30°–45°."
+    },
+    {
+      "id": 98,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 25 tahun, dibawa ke IGD RS setelah dibacok oleh begal di daerah punggung sekitar setengah jam yang lalu. Pasien mengeluhkan kaki kirinya tidak bisa digerakkan. Hasil pemeriksaan fisik, didapatkan tekanan darah 110/80mmHg, frekuensi nadi 90x/menit, frekuensi napas 22x/menit, suhu 36,5°C. Dari pemeriksaan neurologis didapatkan hemiplegi sinistra dan hilangnya sensasi nyeri serta suhu kontra lateral lesi. Apakah diagnosis yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 118 · hlm. 62",
+      "correct": 3,
+      "options": [
+        "Complete spinal transection",
+        "Posterior cord syndrome",
+        "Anterior cord syndrome",
+        "Brown sequard syndrome",
+        "Central cord syndrome"
+      ],
+      "explanation": "Hemiplegi sinistra (ipsilateral) dengan hilangnya sensasi nyeri dan suhu sisi kontralateral akibat luka bacok punggung adalah Brown-Séquard syndrome."
+    },
+    {
+      "id": 99,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Manakah gangguan disosiatif yang sering berkaitan dengan budaya setempat?",
+      "source": "UB Neuropsikiatri 2021 · No. 120 · hlm. 63",
+      "correct": 0,
+      "options": [
+        "Trance disosiatif",
+        "Depersonalisasi",
+        "Sindroma Ganser",
+        "Derealisasi",
+        "Fugue disosiatif"
+      ],
+      "explanation": "Gangguan disosiatif yang paling sering berkaitan dengan budaya setempat (mis. kesurupan) adalah Trance disosiatif (PDF turut menandai merah muda fugue disosiatif, namun yang terkait budaya adalah trance)."
+    },
+    {
+      "id": 100,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang anak laki-laki, berusia 3 tahun, dibawa ibunya ke puskesmas karena tiba-tiba tidak bisa berjalan. Sebelumnya pasien mengalami demam dan diare, namun sembuh sendiri. Pada pemeriksaan fisik ditemukan kedua kaki pasien lemah dan tidak dapat digerakkan, refleks fisiologis menurun dan tidak ditemukan refleks patologis. Pasien dirujuk ke rumah sakit untuk penanganan selanjutnya dan memastikan penyebab penyakit pada pasien. Apakah jenis sampel yang paling representative pada kasus?",
+      "source": "UB Neuropsikiatri 2021 · No. 122 · hlm. 63",
+      "correct": 0,
+      "options": [
+        "Feses",
+        "Darah",
+        "LCS",
+        "Swab naso-orofaring",
+        "Urine"
+      ],
+      "explanation": "Pada kasus Acute Flaccid Paralysis / kecurigaan poliomielitis, spesimen paling representatif untuk isolasi virus adalah tinja/feses (2 spesimen berjarak ≥24 jam dalam 14 hari onset)."
+    },
+    {
+      "id": 101,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Manakah yang bukan syarat kejang demam sederhana?",
+      "source": "UB Neuropsikiatri 2021 · No. 123 · hlm. 64",
+      "correct": 0,
+      "options": [
+        "Suhu lebih dari 39C",
+        "Kejang bersifat umum",
+        "Tidak berulang dalam 24 jam",
+        "Lama kejang kurang dari 15 menit",
+        "Tidak ada riwayat kejang tanpa demam sebelumnya"
+      ],
+      "explanation": "Syarat kejang demam sederhana: kejang umum, durasi <15 menit, tidak berulang dalam 24 jam, tanpa riwayat kejang tanpa demam. Suhu >39°C bukan syarat mutlak (demam mulai ≥38°C)."
+    },
+    {
+      "id": 102,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang anak laki-laki, berusia 9 bulan, BB 8 kg, dibawa ke IGD RS karena kejang. Kejang terjadi di rumah sekitar 1 jam yang lalu, selama 5 menit, sifat kejang seluruh badan. Menurut ibu, saat kejang pasien demam tinggi disertai BAB cair. BAB sudah sejak pagi hari ini, sebanyak 5 kali. Antara demam dan kejang sekitar 20 jam. Saat di IGD, anak kejang lagi, bersifat general, dengan demam 39,8o C, setelah kejang anak menangis. Perkembangan anak saat ini, bisa tengkurap. Apakah faktor risiko pada pasien yang menyebabkan kejang berulang?",
+      "source": "UB Neuropsikiatri 2021 · No. 124 · hlm. 65",
+      "correct": 3,
+      "options": [
+        "Temperatur",
+        "Gangguan perkembangan (faktor risiko terjadinya epilepsi)",
+        "Kejang demam kompleks (faktor risiko terjadinya epilepsi)",
+        "Usia",
+        "Cepatnya demam sebelum kejang (harusnya cepatnya kejang setelah demam)"
+      ],
+      "explanation": "Faktor risiko berulangnya kejang demam meliputi riwayat keluarga, usia <12 bulan (pasien 9 bulan), suhu rendah saat kejang, dan cepatnya kejang setelah demam. (Gangguan perkembangan dan KDK adalah faktor risiko epilepsi.)"
+    },
+    {
+      "id": 103,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang laki-laki, berusia 57 tahun, pekerjaan pelaut, dibawa oleh saudaranya ke poli radiologi intervensional dengan keluhan nyeri kepala dan ada perubahan status mental. Tidak dapatkan riwayat penyakit sebelumnya. Hasil pemeriksaan CT scan kontras didapatkan tampak basilar enhancement, hydrocephalus, dan lesi iskemik disertai edema sekitarnya. Apakah pemeriksaan radiologi selanjutnya yang dianjurkan?",
+      "source": "UB Neuropsikiatri 2021 · No. 125 · hlm. 66",
+      "correct": 2,
+      "options": [
+        "MRA",
+        "DSA",
+        "MRI + Kontras",
+        "CTA",
+        "USG cranial"
+      ],
+      "explanation": "Setelah CT scan kontras menunjukkan basilar enhancement dan hidrosefalus (dugaan meningitis TB), pemeriksaan lanjutan terbaik untuk melihat eksudat basal, tuberkuloma, dan infark adalah MRI + Kontras."
+    },
+    {
+      "id": 104,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang laki-laki, berusia 40 tahun, dibawa istrinya ke IGD RS karena kejang berulang sejak 1 hari yang lalu. Lama kejang sekitar 5–7 menit. Setelah kejang berhenti pasien terlihat bingung dan mengantuk. Terkadang pasien menggigit lidahnya saat kejang. Tidak ada keluhan lain selain kejang. Pasien merupakan seorang desain interior, dan memiliki kebiasaan memakan daging mentah atau setengah matang. Pasien juga diketahui sering membeli makanan kemasan salad dengan daging babi mentah. Dokter kemudian melakukan pemeriksaan MRI dan didapatkan hasil sebagai berikut:. Gambar menunjukkan lesi kistik pada lobus oksipitalis basal subkortikal. Apakah diagnosis kerja kasus tersebut?",
+      "source": "UB Neuropsikiatri 2021 · No. 126 · hlm. 66",
+      "correct": 1,
+      "options": [
+        "Malaria serebral",
+        "Neurocysticercosis",
+        "Toxoplasmosis ensefalitis",
+        "Meningitis Tuberculosis",
+        "Tumor otak"
+      ],
+      "explanation": "Kejang berulang dengan riwayat makan daging babi mentah/setengah matang dan gambaran lesi kistik pada MRI otak (terlihat skoleks) khas untuk Neurocysticercosis (Taenia solium)."
+    },
+    {
+      "id": 105,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang remaja laki-laki, berusia 17 tahun, dibawa ke IGD RS dengan keluhan nyeri kepala dan kesadaran menurun setelah mengalami kecelakaan lalu lintas. Pada pemeriksaan fisik vital sign stabil dan pemeriksaan skull X-ray tampak fraktur linier. Pada pemeriksaan CT scan didapatkan lesi hiperden biconvex parietal kanan. Apakah diagnosis yang paling mungkin?",
+      "source": "UB Neuropsikiatri 2021 · No. 127 · hlm. 68",
+      "correct": 3,
+      "options": [
+        "Hematoma subdural",
+        "Higroma subdural",
+        "Perdarahan subarakhnoid",
+        "Hematoma epidural",
+        "Perdarahan intraserebral"
+      ],
+      "explanation": "Fraktur linier tengkorak dengan lesi hiperdens biconvex pada CT scan kepala pascatrauma adalah Hematoma Epidural (EDH)."
+    },
+    {
+      "id": 106,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Dimanakah lokasi tindakan lumbal punksi yang paling aman dan sering dikerjakan?",
+      "source": "UB Neuropsikiatri 2021 · No. 129 · hlm. 69",
+      "correct": 2,
+      "options": [
+        "I dan II",
+        "II dan III",
+        "III dan IV",
+        "IV dan V",
+        "Semua benar untuk lokasi tindakan lumbal punksi terletak di VL3-VL4"
+      ],
+      "explanation": "Lokasi paling aman untuk tindakan lumbal pungsi adalah sela vertebra L3–L4 (opsi C: III dan IV), di bawah ujung konus medularis."
+    },
+    {
+      "id": 107,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Seorang laki-laki, berusia 18 tahun, datang ke puskesmas, dengan keluhan benjolan pada kelopak mata kanan atas sejak 3 hari yang lalu. Hasil pemeriksaan ophtalmologis didapatkan benjolan pada kelopak mata kanan atas, konsistensi keras, nyeri tekan dan hiperemis didaerah tarsus. Visus tidak menurun. Apakah diagnosis yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 130 · hlm. 69",
+      "correct": 0,
+      "options": [
+        "Hordeolum",
+        "Selulitis orbita",
+        "Dakriosistitis",
+        "Blefaritis",
+        "Pterigium"
+      ],
+      "explanation": "Benjolan keras, nyeri tekan, dan hiperemis di daerah tarsus kelopak mata atas tanpa penurunan visus adalah Hordeolum."
+    },
+    {
+      "id": 108,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang perempuan, berusia 73 tahun, dibawa ke IGD RS dengan keluhan nyeri kepala kronis, muntah, dan sering jatuh. Pada beberapa bulan terakhir, pasien mengalami kemunduran fungsi mentalnya yang progresif. Pada pemeriksaan fisik didapatkan papilledema. Pemeriksaan CT scan dilakukan dan didapatkan hasil lesi hiperdens, concave shaped di daerah konkavitas parietal kiri. Apakah diagnosis yang paling mungkin?",
+      "source": "UB Neuropsikiatri 2021 · No. 132 · hlm. 72",
+      "correct": 2,
+      "options": [
+        "Perdarahan subarakhnoid",
+        "Perdarahan intraserebral",
+        "Hematoma subdural",
+        "Hematoma epidural",
+        "Higroma subdural"
+      ],
+      "explanation": "Nyeri kepala kronis progresif, sering jatuh pada lansia, dan lesi hiperdens berbentuk konkaf (bulan sabit/crescent) yang melintasi sutura adalah Hematoma Subdural (SDH)."
+    },
+    {
+      "id": 109,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang anak laki-laki, berusia 10 bulan, dibawa ibunya ke IGD RS dengan keluhan kejang seluruh tubuh. Menurut ibu, pasien demam sejak 5 hari yang lalu disertai batuk pilek. Saat datang di IGD, pasien masih kejang. Hasil pemeriksaan fisik didapatkan, suhu: 40o C, frekuensi nadi: 146x/menit, frekuensi napas: 40x/menit. Hasil pemeriksaan neurologis: meningeal sign (-), Babinsky (+), UUB membonjol, pupil miosis, refleks pupil (+). Kejang berhenti dengan pemberian phenitoin injeksi. Post kejang: pasien membuka mata dengan rangsang nyeri, tidak bersuara saat dirangsang, menjauh dari nyeri. Apakah diagnosis yang mungkin?",
+      "source": "UB Neuropsikiatri 2021 · No. 134 · hlm. 73",
+      "correct": 1,
+      "options": [
+        "Perdarahan",
+        "Infeksi intrakranial",
+        "Kejang demam (salah karena talaknya bukan phenitoin, dan phenitoin itu obat untuk kejang yg bukan kejang demam)",
+        "Kelainan genetik",
+        "Trauma"
+      ],
+      "explanation": "Anak 10 bulan dengan demam 5 hari (40°C), kejang memanjang, UUB membonjol, dan kesadaran menurun pasca-kejang yang dihentikan dengan fenitoin mengarah ke Infeksi Intrakranial (meningitis/ensefalitis)."
+    },
+    {
+      "id": 110,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang laki-laki, berusia 20 tahun, dibawa ke poliklinik karena sering berbicara sendiri tidak jelas, sering mengamuk dan merusak barang-barang sekitar. Pasien didiagnosis menderita skizofrenia hebefrenik. Manakah penulisan resep yang tepat untuk pasien ini?",
+      "source": "UB Neuropsikiatri 2021 · No. 135 · hlm. 74",
+      "correct": 1,
+      "options": [
+        "Fenitoin 100 mg 2 dd I",
+        "Haloperidol 0,5 mg 2 dd I",
+        "Trihexylphenidyl 2 mg 2 dd I",
+        "Metilfenidat 10 mg 1 dd 1",
+        "Klozapin 25 mg 2 dd I"
+      ],
+      "explanation": "Penulisan resep antipsikotik untuk skizofrenia hebefrenik dengan gejala gaduh gelisah/mengamuk adalah Haloperidol 0,5 mg 2 dd I."
+    },
+    {
+      "id": 111,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Seorang laki-laki, berusia 52 tahun, selama 2 bulan terakhir ini merasakan nyeri kepala yang bertambah hebat apabila batuk atau bila mengejan. Pada pemeriksaan CT kepala didapatkan massa intraxial di lobus frontalis kanan meluas ke corpus callosum dan kontralateral lobus frontalis dengan edema luas yang menyebabkan midline shift 7.3 mm ke kiri disertai kompresi ventrikel lateral dan ventrikel III. Apakah pemeriksaan radiologi selanjutnya yang dianjurkan?",
+      "source": "UB Neuropsikiatri 2021 · No. 137 · hlm. 75",
+      "correct": 1,
+      "options": [
+        "MRA",
+        "MRI + Kontras",
+        "CTA",
+        "USG Cranial",
+        "DSA"
+      ],
+      "explanation": "Setelah CT scan menemukan massa intraaksial yang meluas ke korpus kalosum, pemeriksaan lanjutan paling sensitif untuk evaluasi parenkim tumor adalah MRI + Kontras."
+    },
+    {
+      "id": 112,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Apakah gejala klinis large fiber neuropathy diabetic?",
+      "source": "UB Neuropsikiatri 2021 · No. 138 · hlm. 75",
+      "correct": 3,
+      "options": [
+        "Burning atau lancinating",
+        "Dysautonomia",
+        "Late hypoalgesia",
+        "Arefleksia",
+        "Hypoesthesia"
+      ],
+      "explanation": "Sesuai tabel neuropati diabetik pada PDF: large-fiber neuropathy ditandai gangguan sensasi raba/getar, penurunan/hilangnya refleks tendon (arefleksia), dan kelemahan motorik. (Burning pain & disautonomia khas small-fiber.)"
+    },
+    {
+      "id": 113,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang perempuan, berusia 26 tahun, datang ke puskesmas dengan keluhan tangannya kasar dan lecet. Pasien mengatakan bahwa ia mencuci tangannya hingga puluhan kali sehari. Pasien tidak bisa menghentikan kebiasaannya tersebut karena takut terkontaminasi kuman. Apakah tatalaksana farmakoterapi yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 139 · hlm. 76",
+      "correct": 1,
+      "options": [
+        "Antiansietas non benzodiazepine",
+        "SSRI (selective serotonin reuptake inhibitor)",
+        "Antipsikotik",
+        "Antidepresan trisiklik",
+        "Mood stabilizer"
+      ],
+      "explanation": "Kebiasaan mencuci tangan berulang puluhan kali sehari karena takut terkontaminasi kuman adalah OCD; terapi farmakologis lini pertama adalah SSRI."
+    },
+    {
+      "id": 114,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Apakah perbedaan utama antara anestesi spinal dan anestesi epidural?",
+      "source": "UB Neuropsikiatri 2021 · No. 141 · hlm. 76",
+      "correct": 1,
+      "options": [
+        "Blokade simpatis yang dihasilkan",
+        "Anestesi epidural banyak digunakan untuk penanganan nyeri pasca bedah",
+        "Teknik pendekatan insersi jarum yang digunakan",
+        "Jenis obat anestetik lokal yang digunakan"
+      ],
+      "explanation": "Anestesi epidural unggul untuk penanganan nyeri pascabedah karena dapat menggunakan kateter guna memperpanjang durasi analgesia."
+    },
+    {
+      "id": 115,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang perempuan, berusia 50 tahun, datang ke poliklinik jiwa dengan keluhan sulit tidur. Pasien mengeluhkan sulit memulai tidur dan jika bangun tidur ia merasa lelah. saat siang hari ia merasakan cemas dan khawatir jika malam nanti ia tidak bisa tidur lagi. Kondisi ini sudah terjadi sekitar 2 bulan terakhir. Tidak ada riwayat penyakit fisik, tidak ada riwayat penyalahgunaan zat, tidak ada gangguan penilaian realiat dan gangguan suasan perasaan. Apakah diagnosis yang paling tepat pada pasien ini?",
+      "source": "UB Neuropsikiatri 2021 · No. 142 · hlm. 77",
+      "correct": 2,
+      "options": [
+        "Reaksi stres akut",
+        "Gangguan depresi mayor",
+        "Insomnia non organik",
+        "Gangguan campuran cemas depresi",
+        "Gangguan cemas menyeluruh"
+      ],
+      "explanation": "Kesulitan memulai tidur ≥3x/minggu selama 2 bulan disertai kekhawatiran saat siang hari tanpa penyebab fisik/zat/gangguan mood primer adalah Insomnia Non Organik."
+    },
+    {
+      "id": 116,
+      "topic": "Psikiatri Forensik",
+      "question": "Seorang laki-laki, berusia 33 tahun, terdakwa dalam kasus pembunuhan mengaku sama sekali tidak bisa mengingat kejadian yang didakwakan kepadanya.Menurutnya selama ini ia adalah orang yang taat hukum, bekerja dengan penuh pengabdian dan sangat mencintai keluarga.. “Saya tidak habis fikir kenapa orang sebaik saya malah dituduh membunuh, itu mustahil saya lakukan”, pungkas terdakwa. Sementara itu dalam persidangan jaksa menghadirkan saksi-saksi dan bukti yang cukup meyakinkan.Termasuk ruang lingkup psikiatri forensik apakah kasus ini?",
+      "source": "UB Neuropsikiatri 2021 · No. 143 · hlm. 77",
+      "correct": 1,
+      "options": [
+        "Militer",
+        "Kriminal",
+        "Administratif",
+        "Sipil"
+      ],
+      "explanation": "Kasus pembunuhan termasuk dalam ruang lingkup psikiatri forensik bidang kriminal/pidana."
+    },
+    {
+      "id": 117,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang perempuan, berusia 32 tahun , dibawa ke IGD RS dengan keluhan mata sukar membuka menjelang sore hari. Pasien sudah 1 tahun terakhir mengalami kelemahan keempat anggota gerak dan kedua kelopak mata terjatuh. Keluhan membaik di pagi hari setelah bangun tidur. Riwayat trauma, DM dan hipertensi disangkal. Riwayat keluhan serupa disangkal. Hasil pemeriksaan fisik didapatkan keadaan umum pasien tampak sakit sedang, kesadaran compos mentis, tekanan darah 140/90 mmHg, frekuensi nadi 97x/menit, frekuensi napas 20x/menit, dan suhu tubuh 37°C. Hasil pemeriksaan neurologis didapatkan ptosis (+) pada saat pasien diminta melihat ke suatu titik selama 30 detik. Refleks patologis (-). Hasil pemeriksaan lain dalam batas normal. Apakah farmakoterapi yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 144 · hlm. 78",
+      "correct": 4,
+      "options": [
+        "Imunoglobulin",
+        "Karbamazepin",
+        "Asam mefenamat",
+        "Diazepam",
+        "Piridostigmin"
+      ],
+      "explanation": "Ptosis yang memburuk menjelang sore hari (fatigabilitas), membaik saat bangun pagi, dan kelemahan 4 ekstremitas adalah Miastenia Gravis; terapi simtomatik lini pertamanya adalah Piridostigmin (inhibitor asetilkolinesterase)."
+    },
+    {
+      "id": 118,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang anak perempuan, berusia 10 tahun, dibawa ke IGD RS karena mengalami kejang. Sebelumnya, pasien mengalami demam yang hilang timbul sejak 2 bulan yang lalu, disertai nyeri kepala dan saat berjalan seperti mau jatuh. Pasien memiliki riwayat OMSK. Dimanakah kemungkinan lokasi lesi yang paling tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 146 · hlm. 79",
+      "correct": 1,
+      "options": [
+        "Ganglia basalis",
+        "Cerebellum",
+        "Sistem limbik",
+        "Cerebrum",
+        "Brain steam"
+      ],
+      "explanation": "Keluhan berjalan seperti mau jatuh (ataksia/gangguan keseimbangan) disertai riwayat OMSK menunjukkan lesi/abses di serebelum (pusat keseimbangan)."
+    },
+    {
+      "id": 119,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang anak perempuan, berusia 2 tahun, dibawa ibunya ke puskesmas dengan keluhan tampak garis merah berkelok-kelok dan gatal pada kaki kanan sejak 1 minggu yang lalu. Gatal dirasakan terutama pada malam hari. Menurut ibunya, pasien sebelumnya bermain di luar rumah tanpa alas kaki. Pasien tidak pernah mengalami sakit seperti ini sebelumnya dan tidak ada anggota keluarga yang menderita penyakit yang sama dengan pasien. Hasil pemeriksaan fisik: keadaan umum tampak sakit ringan, kesadaran: composmentis, frekuensi nadi:110x/menit, frekuensi napas: 26x/menit, suhu: 36,7?,nampak garis merah semakin panjang pada kaki kanan. Apakah penyebab gangguan pada pasien tersebut?",
+      "source": "UB Neuropsikiatri 2021 · No. 148 · hlm. 80",
+      "correct": 1,
+      "options": [
+        "Sarcoptes scabiei",
+        "Ancylostoma caninum",
+        "Toxocara canis",
+        "Necator americanus",
+        "Ancylostoma duodenale"
+      ],
+      "explanation": "Garis merah berkelok-kelok gatal di kaki anak (Cutaneous Larva Migrans) disebabkan oleh larva cacing tambang anjing/kucing Ancylostoma caninum atau A. braziliense."
+    },
+    {
+      "id": 120,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 24 tahun, dibawa ke RS karena jatuh dari ketinggian 4 m saat melakukan pekerjaan bangunan. Pasien mengeluh tidak dapat menggerakkan kedua kakinya. Hasil pemeriksaan fisik didapatkan GCS 15, sensasi nyeri setinggi pubis ke bawah, kedua kaki flaccid, tidak ada refleks sfingter ani. Apakah interpretasi dari hasil pemeriksaan fisik?",
+      "source": "UB Neuropsikiatri 2021 · No. 149 · hlm. 80",
+      "correct": 1,
+      "options": [
+        "Hipovolemic shock",
+        "Spinal shock",
+        "Neurogenic shock",
+        "Septic shock",
+        "Cardiogenic shock"
+      ],
+      "explanation": "GCS 15, paraplegia flaksid, hilangnya sensasi setinggi pubis ke bawah, dan hilangnya refleks sfingter ani pasca-jatuh adalah Spinal shock."
+    },
+    {
+      "id": 121,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Pemberian induksi secara intravena dalam tahap kedalaman anestesi akan melewati fase…",
+      "source": "UB Neuropsikiatri 2021 · No. 150 · hlm. 81",
+      "correct": 1,
+      "options": [
+        "Analgesia",
+        "Agitasi dan delirium",
+        "Medulary paralisis",
+        "Pembedahan"
+      ],
+      "explanation": "Dalam stadium kedalaman anestesi Guedel, pemberian induksi melewati stadium I (analgesia), stadium II (agitasi dan delirium/eksitasi), menuju stadium III (pembedahan)."
+    },
+    {
+      "id": 122,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang bayi perempuan, berusia 11 bulan, dibawa ibunya ke IGD RS dengan keluhan kejang, disertai penurunan kesadaran. Pasien sebelumnya menderita batuk dan pilek. Berdasarkan anamnesis dan pemeriksaan fisik, pasien didiagnosis mengalami encephalitis. Berdasarkan patofisiologinya, apakah kemungkinan penyebab gangguan pada pasien?",
+      "source": "UB Neuropsikiatri 2021 · No. 8 · hlm. 6",
+      "correct": 3,
+      "options": [
+        "Penjalaran limfogen",
+        "Penjalaran hematogen",
+        "Adanya trauma terbuka",
+        "Penjalaran infeksi sekitar",
+        "Faktor genetik"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menandai kuning D. Penjalaran infeksi sekitar & merah muda B. Penjalaran hematogen): Pada bayi dengan riwayat infeksi saluran napas atas (batuk pilek) lalu ensefalitis, penjalaran infeksi virus tersering ke otak adalah melalui hematogen (viremia menembus sawar darah otak), atau sekunder dari fokus sekitar (sinusitis/otitis). Catatan dokumen sempat menulis \"bakteri\" padahal kasus ISPA ke ensefalitis umumnya virus."
+    },
+    {
+      "id": 123,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang anak perempuan, berusia 3 tahun, dibawa ibunya ke poliklinik anak dengan keluhan belum bisa berjalan. Pada pemeriksaan fisik didapatkan lesi UMN, lingkar kepala: mikrosefali. Apakah kemungkinan yang didapatkan pada pemeriksaan fisik?",
+      "source": "UB Neuropsikiatri 2021 · No. 9 · hlm. 7",
+      "correct": 3,
+      "options": [
+        "Refleks fisiologis meningkat",
+        "Flaksid",
+        "Klonus negatif",
+        "Babinski negatif",
+        "Meningeal sign positif"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (Kunci asli dokumen: d. Babinski negatif): Lesi Upper Motor Neuron (UMN) klasik ditandai oleh refleks fisiologis meningkat (opsi A), spastisitas, klonus positif, dan Babinski positif. Catatan dokumen mengacu pada bayi <1 tahun (flaksid sementara), padahal pasien di soal berusia 3 tahun!"
+    },
+    {
+      "id": 124,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Apakah efek fenitoin pada kanal natrium?",
+      "source": "UB Neuropsikiatri 2021 · No. 18 · hlm. 10",
+      "correct": 4,
+      "options": [
+        "Kanal natrium dan kalium tertutup, sel saraf dalam keadaan hiperpolarisasi",
+        "Kanal natrium terbuka, ion natrium masuk, sel saraf mengalami depolarisasi",
+        "Fenitoin tidak bekerja pda kanal natrium",
+        "Kanal natrium tertutup kanal kalium terbuka, ion kalium keluar sel, sel saraf dalam keadaan depolarisasi",
+        "Kanal natrium terblokade, ion klorida masuk, sel saraf dalam keadaan hiperpolarisasi"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi/Catatan Anomali (PDF menandai merah A & E): Fenitoin bekerja dengan memblokade kanal natrium berpintu tegangan (voltage-gated Na+ channels) sehingga mencegah depolarisasi berulang. Kanal Cl- merupakan target benzodiazepin/barbiturat, bukan fenitoin."
+    },
+    {
+      "id": 125,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Jumlah sel dalam cairan otak sangat sedikit, normalnya < 5 sel/uL. Apakah cara yang paling disarankan untuk menghitung jumlah sel dalam cairan otak?",
+      "source": "UB Neuropsikiatri 2021 · No. 21 · hlm. 11",
+      "correct": 2,
+      "options": [
+        "Dihitung dengan membuat hapusan cairan otak",
+        "Dihitung menggunakan kamar hitung improve Neubauer",
+        "Dihitung menggunakan kamar hitung Fuchs Rosenthal",
+        "Rasio sel dicairan otak dan di dalam darah",
+        "Alat hematologi analyzer otomatis 3 diff"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menandai merah B. Improved Neubauer & kuning C. Fuchs Rosenthal): Menurut slide dr. FX Hendriyono, Sp.PK pada PDF sendiri, penghitungan sel CSF (<5 sel/uL) wajib dikerjakan manual menggunakan kamar hitung Fuchs-Rosenthal tanpa pengenceran."
+    },
+    {
+      "id": 126,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang anak laki-laki, berusia 10 bulan, dibawa ibunya ke IGD RS dengan keluhan kejang seluruh tubuh. Menurut ibu, pasien demam sejak 5 hari yang lalu disertai batuk pilek. Saat datang di IGD, pasien masih kejang. Hasil pemeriksaan fisik didapatkan, suhu: 40oC, frekuensi nadi: 146x/menit, frekuensi napas: 40x/menit. Hasil pemeriksaan neurologis: meningeal sign (-), Babinsky (+), UUB membonjol, pupil miosis, refleks pupil (+). Kejang berhenti dengan pemberian phenitoin injeksi. Post kejang: pasien membuka mata dengan rangsang nyeri, tidak bersuara saat dirangsang, menjauh dari nyeri. Apakah sifat lesi di korteks serebri?",
+      "source": "UB Neuropsikiatri 2021 · No. 35 · hlm. 18",
+      "correct": 0,
+      "options": [
+        "Pupil miosis",
+        "DEM negatif",
+        "Pinpoint",
+        "Pola nafas Kusmaul",
+        "Reaksi cahaya negatif"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi/Catatan Anomali (PDF menandai kuning B. DEM negatif & merah muda A. Pupil miosis): Pada pasien koma dengan lesi korteks serebri/diensefalon (belum mengenai batang otak), refleks pupil masih positif (pupil kecil/miosis reaktif) dan tidak terdapat pinpoint maupun pernapasan Kussmaul/batang otak. Catatan penulis PDF memang mengakui kebingungan pada istilah DEM."
+    },
+    {
+      "id": 127,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 32 tahun, datang ke IGD RS dengan keluhan nyeri kepala berat sebelah kanan yang terasa di sekitar mata sejak 1 minggu lalu. Keluhan nyeri kepala hilang timbul disertai dengan mata merah, berkeringat, pilek, dan keluar air mata. keluhan berlangsung sekitar 15 menit. Hasil pemeriksaan tanda vital tekanan darah 130/80 mmHg, frekuensi nadi 110x/menit, frekuensi napas 24x/menit, suhu 37°C. Pada pemeriksaan fisik ditemukan injeksi konjungtiva (+), miosis (+), ptosis (+). Apakah tatalaksana awal yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 46 · hlm. 23",
+      "correct": 1,
+      "options": [
+        "Sumatriptan 200mg/hari",
+        "Oksigen 8 liter/menit",
+        "Verapamil 160mg/hari",
+        "Parasetamol 1000mg/hari",
+        "Amitriptyline 25mg/hari"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menandai kuning A. Sumatriptan & merah muda B. Oksigen 8 L/menit): Nyeri kepala unilateral hebat periorbital singkat (~15 menit) dengan injeksi konjungtiva, lakrimasi, rinorea, miosis, dan ptosis (sindrom Horner parsial) adalah Cluster Headache. Terapi abortif lini pertama adalah inhalasi oksigen 100% aliran tinggi (8–12 L/menit via NRM). (Verapamil untuk profilaksis.)"
+    },
+    {
+      "id": 128,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Manakah gangguan pembentukan sulkus dan gyrus?",
+      "source": "UB Neuropsikiatri 2021 · No. 51 · hlm. 25",
+      "correct": 2,
+      "options": [
+        "Schizencephaly, holoprosencephaly, lissencephaly",
+        "Mikrogyria, lissencephaly, anencephaly",
+        "Holoprosencephaly, lissencephaly, microgyria",
+        "Macrogyria, microgyria, schizencephaly",
+        "Macrogyria, microgyria,issencephaly"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menandai merah A. Schizencephaly, holoprosencephaly, lissencephaly): Semua opsi mencampurkan kelainan migrasi/segmentasi; lissencephaly (agyria), microgyria (polymicrogyria), dan macrogyria (pachygyria) merupakan kelainan spesifik girus/sulkus otak (opsi C atau D)."
+    },
+    {
+      "id": 129,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 22 tahun, dibawa ke IGD RS dengan kejang, fokal dan hemiparesis kiri dalam 2-3 detik. Pada pemeriksaan CT scan kontras didapatkan “bag worm” appearance. Apakah pemeriksaan selanjutnya yang sangat dianjurkan untuk pasien?",
+      "source": "UB Neuropsikiatri 2021 · No. 52 · hlm. 26",
+      "correct": 0,
+      "options": [
+        "Angiografi",
+        "TCD",
+        "MRI",
+        "CTA",
+        "MR Angiography"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi/Catatan Anomali (PDF menandai merah D. CTA & E. MRA): Setelah CT scan kontras menunjukkan \"bag of worms\" appearance (AVM), baku emas (gold standard) untuk memetakan arteri pengumpan dan vena drainase sebelum intervensi adalah Angiografi konvensional/DSA (A), sedangkan MRA/CTA merupakan pilihan non-invasif."
+    },
+    {
+      "id": 130,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang perempuan, berusia 40 tahun, dengan riwayat trauma kepala 6 bulan yang lalu datang ke poli radiologi intervensional dengan keluhan mata sebelah kiri menonjol dan merah, penglihatan sedikit menurun. Pada pemeriksaan CT scan didapatkan proptosis bulbi dengan elongated dan dilatasi vena ophtalmika superior kanan. Apakah diagnosis yang paling mungkin?",
+      "source": "UB Neuropsikiatri 2021 · No. 62 · hlm. 32",
+      "correct": 4,
+      "options": [
+        "Venous-angioma",
+        "Pseudoaneurysma",
+        "Hemangioma",
+        "Aneurysma",
+        "Carotico-cavernous fistula"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menandai merah D. Aneurysma, padahal screenshot soal di bawahnya memilih E. Carotico-cavernous fistula!): Riwayat trauma kepala disertai proptosis pulsatil, mata merah, dan dilatasi vena oftalmika superior adalah khas Carotico-Cavernous Fistula (CCF)."
+    },
+    {
+      "id": 131,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 35 tahun, dibawa ke IGD RS dengan keluhan nyeri kepala hebat sejak 3 jam yang lalu. Satu hari sebelumnya, pasien jatuh dari sepeda motor. Hasil pemeriksaan tanda vital dalam batas normal. Hasil CT scan tampak perdarahan seperti bintang. Apakah temuan klinis lain yang mungkin didapatkan?",
+      "source": "UB Neuropsikiatri 2021 · No. 70 · hlm. 37",
+      "correct": 2,
+      "options": [
+        "Kernig sign (+)",
+        "Tanda Laseq (+)",
+        "Lucid interval",
+        "Paraplegia",
+        "Hofman sign (+)"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menandai merah A. Kernig sign & kuning C. Lucid interval): CT scan dengan gambaran \"perdarahan seperti bintang\" (stellate pattern di sisterna basalis) khas untuk Perdarahan Subarakhnoid (SAH), yang ditandai tanda rangsang meningeal seperti Kernig sign (+) (A)! (Lucid interval khas untuk EDH, bukan SAH.)"
+    },
+    {
+      "id": 132,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang bayi perempuan, berusia 3 bulan, dibawa ke poliklinik bedah karena terdapat benjolan di daerah belakang kepala. Hasil pemeriksaan didapatkan benjolan di occipital, diameter 5 cm, transiluminasi (-), lingkar kepala dan ubun-ubun normal. Pasien dilahirkan dari ibu, berusia 21 tahun, G2P0A1, dengan riwayat persalinan lama, bayi lahir spontan, menangis kuat. Apakah diagnosis yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 71 · hlm. 37",
+      "correct": 4,
+      "options": [
+        "Hidrocephalus",
+        "Meningocele",
+        "Meningomielocele",
+        "Microcephali",
+        "Meningoencephalocele"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi/Catatan Anomali (PDF menandai kuning B. Meningocele): Benjolan oksipital dengan transiluminasi (-) lebih mengarah pada isi jaringan padat otak (Meningoencephalocele, E), sedangkan Meningocele umumnya berisi CSS dengan transiluminasi (+)."
+    },
+    {
+      "id": 133,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 55 tahun, dibawa ke IGD karena penurunan kesadaran. Menurut keluarganya, pasien tiba-tiba terjatuh di kamar mandi. Hasil pemeriksaan fisik didapatkan tekanan darah 170/100 mmHg, frekuensi nadi 94x/menit, frekuensi napas 20x/menit, suhu 36,8°C. Hasil pemeriksaan neurologis didapatkan kelemahan ekstremitas kanan. Pada CT-scan, terdapat lesi hipodens pada hemisfer cerebri sinistra. Apakah diagnosis yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 81 · hlm. 42",
+      "correct": 0,
+      "options": [
+        "Stroke iskemik",
+        "Epidural hematom",
+        "Perdarahan subarachnoid",
+        "Meningitis",
+        "Abses otak"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menandai merah B. Epidural hematom, meski catatan sendiri bingung): Jatuh mendadak dengan hipertensi (170/100), hemiparesis kanan, dan lesi HIPODENS pada hemisfer serebri sinistra adalah ciri Stroke Iskemik (A)! (Perdarahan akut/EDH tampak hiperdens dan biconvex.)"
+    },
+    {
+      "id": 134,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang laki-laki, berusia 40 tahun, BB 60 kg, direncanakan operasi parotidektomi akibat pembesaran kelenjar parotis di sebelah kanan. Hasil anamnesis didapatkan pasien tidak memiliki keluhan kesehatan selain penyakit yang akan dioperasi. Hasil pemeriksaan tanda vital: TD 120/70 mmHg, frekuensi nadi 68x/menit, frekuensi napas 16x/menit, suhu 36.6 oC. Pasien direncanakan tindakan anestesi umum dengan pemasangan pipa endotrakeal (ETT). Apakah indikasi teknik anestesi umum pada pasien?",
+      "source": "UB Neuropsikiatri 2021 · No. 87 · hlm. 45",
+      "correct": 1,
+      "options": [
+        "Prosedur yang lama dan melelahkan",
+        "Prosedur di area kepala leher",
+        "Prosedur yang kompleks dan beresiko",
+        "Prosedur singkat dan tidak ada resiko kehilangan darah"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menandai merah A. Prosedur yang lama dan melelahkan): Indikasi utama anestesi umum dengan intubasi ETT pada operasi parotidektomi adalah prosedur di area kepala-leher (B) untuk perlindungan jalan napas (airway protection) dan akses bedah."
+    },
+    {
+      "id": 135,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Salah satu tahapan anestesi umum adalah induksi, yaitu suatu tindakan membuat pasien dari kondisi sadar menjadi tidak sadar atau tertidur yang ditandai dengan hilangnya refleks bulu mata. Apakah obat yang termasuk golongan induksi?",
+      "source": "UB Neuropsikiatri 2021 · No. 96 · hlm. 50",
+      "correct": 1,
+      "options": [
+        "Isoflurane",
+        "Propofol",
+        "Atracurium",
+        "Barbiturate"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi/Catatan Anomali (PDF menandai tebal D. Barbiturate & biru B. Propofol): Keduanya benar sebagai agen induksi intravena. Dalam praktik modern, propofol (B) adalah agen induksi IV paling umum dengan onset sangat cepat; barbiturat (tiopental) adalah agen induksi klasik."
+    },
+    {
+      "id": 136,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Apakah kontraindikasi ergotamine?",
+      "source": "UB Neuropsikiatri 2021 · No. 97 · hlm. 50",
+      "correct": 4,
+      "options": [
+        "Diabetes melitus",
+        "Dislipidemia",
+        "Ulcus pepticum",
+        "Hipotiroidism",
+        "Angina pectoris"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menandai kuning C. Ulcus pepticum & merah muda E. Angina pectoris): Ergotamin menyebabkan vasokonstriksi pembuluh darah kuat sehingga dikontraindikasikan mutlak pada penyakit vaskular koroner/angina pectoris (E), penyakit vaskular perifer, dan kehamilan."
+    },
+    {
+      "id": 137,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang laki-laki, berusia 35 tahun, datang ke praktek dokter umum dengan keluhan sering lupa dan kesulitan memusatkan perhatian sejak 2 bulan lalu yang memburuk bahkan sampai lupa nomor- nomor telepon klien penting. Pasien juga mulai mengeluhkan gejala-gejala cemas, gelisah, dan mudah marah. Pasien adalah seorang pekerja kantoran dengan gaya hidup bebas, termasuk mengonsumsi alkohol dan narkoba. Tidak ada riwayat trauma dan cedera otak sebelumnya. Dokter menjelaskan bahwa kemungkinan pasien mengalami demensia dini karena suatu infeksi virus yang menyerang otak pasien. Bagaimana mekanisme virus tersebut sampai ke jaringan otak pasien?",
+      "source": "UB Neuropsikiatri 2021 · No. 103 · hlm. 53",
+      "correct": 1,
+      "options": [
+        "Anterograde transport system",
+        "Hematogen dengan dibawa oleh monosit",
+        "Hematogen dengan dibawa oleh sel T CD4+",
+        "Perkontinuitatum",
+        "Retrograde transport system"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menandai merah A. Anterograde transport system & mencoret B. Hematogen dengan dibawa oleh monosit): Pada skenario pasien 35 tahun gaya hidup bebas/narkoba dengan demensia dini (identik dengan No. 49 & No. 92 tentang HIV-1), HIV masuk ke otak secara hematogen melalui monosit/makrofag (B). Catatan di bawah soal PDF keliru mengasumsikannya sebagai penyakit prion."
+    },
+    {
+      "id": 138,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Apakah farmakoterapi neuropati diabetik yang merupakan preparat anti oksidan?",
+      "source": "UB Neuropsikiatri 2021 · No. 106 · hlm. 56",
+      "correct": 0,
+      "options": [
+        "Alpha lipoic acid",
+        "Paroxetine",
+        "Ibuprofen",
+        "Amitriptilin",
+        "Aldose reductase inhibitor"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menandai oranye D. Amitriptilin & merah muda A. Alpha lipoic acid): Pertanyaan secara spesifik menanyakan preparat ANTIOKSIDAN untuk neuropati diabetik, yaitu Alpha lipoic acid (A). Amitriptilin adalah antidepresan trisiklik (TCA)."
+    },
+    {
+      "id": 139,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang perempuan hamil, berusia 28 tahun, BB 85 kg, direncanakan operasi section sesaria karena janin besar dengan perkiraan taksiran berat janin 3800 gram. Pada pasien dilakukan tindakan anestesi regional spinal (sub arachnoid block). Apakah alasan populernya anestesi spinal pada kasus section sesaria? (Shafira Aulia Islami)",
+      "source": "UB Neuropsikiatri 2021 · No. 111 · hlm. 59",
+      "correct": 0,
+      "options": [
+        "Aman untuk bayi",
+        "Teknik mudah dan cepat",
+        "Mengurangi bahaya aspirasi",
+        "Biaya murah penjelasan dr.pagan"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menandai kuning A. Aman untuk bayi & merah B. Teknik mudah dan cepat): Pada sectio caesarea, anestesi spinal paling populer karena kombinasi keamanan bagi janin/ibu (menghindari depresi obat anestesi umum & aspirasi) serta teknik yang mudah, cepat, dan andal."
+    },
+    {
+      "id": 140,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang perempuan, berusia 44 tahun, dibawa ke IGD RS oleh keluarga dengan penurunan kesadaran. Pasien memiliki riwayat nyeri kepala berulang. Pada pemeriksaan CT scan tanpa kontras didapatkan lesi hiperden yang mengisi sulci dan ruang sisterna. Apakah diagnosis yang paling mungkin?",
+      "source": "UB Neuropsikiatri 2021 · No. 113 · hlm. 59",
+      "correct": 1,
+      "options": [
+        "Arteriovenous malformation (AVM)",
+        "Aneurysma",
+        "Cavernous angioma (cavernoma)",
+        "Developmental venous anomaly (DVA)",
+        "Dural arteriovenous fistula (DAVF)"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menandai merah A. AVM): CT scan tanpa kontras yang menunjukkan lesi hiperdens mengisi sulkus dan ruang sisterna basalis adalah gambaran klasik perdarahan subarakhnoid akibat ruptur Aneurisma (B). (AVM khas \"bag of worms\" pada CT kontras.)"
+    },
+    {
+      "id": 141,
+      "topic": "Psikiatri Forensik",
+      "question": "Seorang laki-laki, berusia 33 tahun, terdakwa dalam kasus pembunuhan mengaku sama sekali tidak bisa mengingat kejadian yang didakwakan kepadanya. Menurutnya selama ini ia adalah orang yang taat hukum, bekerja dengan penuh pengabdian dan sangat mencintai keluarga.. “Saya tidak habis fikir kenapa orang sebaik saya malah dituduh membunuh, itu mustahil saya lakukan”, pungkas terdakwa. Sementara itu dalam persidangan jaksa menghadirkan saksi-saksi dan bukti yang cukup meyakinkan. Pemeriksaan psikiatri forensik bisa dimintakan untuk membuat terang perkara tersebut. Apakah tujuan hakim meminta pemeriksaan?",
+      "source": "UB Neuropsikiatri 2021 · No. 116 · hlm. 61",
+      "correct": 3,
+      "options": [
+        "Untuk menentukan vonis yang akan dijatuhkan pada terdakwa",
+        "Menentukan perlu tidaknya perawatan atas terdakwa",
+        "Menentukan gangguan jiwa yang diderita terdakwa",
+        "Menilai kompetensi terdakwa untuk menjalani persidangan"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menandai merah B. Menentukan perlu tidaknya perawatan atas terdakwa): Dalam kasus pidana saat terdakwa mengaku tidak ingat kejadian, tujuan utama psikiatri forensik bagi hakim adalah menilai kompetensi terdakwa menjalani sidang dan pertanggungjawaban hukumnya (D, atau perawatan bila terbukti gangguan jiwa)."
+    },
+    {
+      "id": 142,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Apakah penyebab koma yang terjadi secara tiba-tiba?",
+      "source": "UB Neuropsikiatri 2021 · No. 119 · hlm. 62",
+      "correct": 2,
+      "options": [
+        "Infeksi otak",
+        "Overdosis narkotika",
+        "Pendarahan intrakranial",
+        "Kejang demam",
+        "Gangguan metabolik"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menandai merah muda A. Infeksi otak & merah C. Perdarahan intrakranial): Penyebab koma mendadak/tiba-tiba paling klasik adalah Perdarahan Intrakranial (C) atau gangguan vaskular/hipoglikemia akut, bukan infeksi otak (yang umumnya subakut/didahului demam)."
+    },
+    {
+      "id": 143,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang perempuan, berusia 20 tahun, datang ke IGD dengan keluhan sesak napas mendadak, keringat dingin, jantung berdebar, dan merasa seperti akan mati. Pasien sudah beberapa kali mengalami hal seperti ini dalam satu bulan terakhir, pada pemeriksaan fisik dan pemeriksaan penunjang (laboratorium darah dan EKG) didapatkan hasil dalam batas normal. Kondisi ini juga menyebabkan pasien jadi takut untuk keluar rumah seorang diri, sehingga jika tidak ada yang menemani pasien akan berada di rumah saja, dan hal tersebut mengganggu hubungan sosial dan pekerjaan pasien. Apakah diagnosis yang paling tepat pada pasien tersebut?",
+      "source": "UB Neuropsikiatri 2021 · No. 121 · hlm. 63",
+      "correct": 0,
+      "options": [
+        "Gangguan panik dengan agorafobia",
+        "Gangguan cemas menyeluruh",
+        "Fobia sosial",
+        "Gangguan panik tanpa agorafobia",
+        "Gangguan obsesif kompulsif"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menebalkan B. Gangguan cemas menyeluruh): Episode sesak napas mendadak, berdebar, takut mati berulang (lab/EKG normal) diikuti ketakutan keluar rumah sendirian adalah Gangguan Panik dengan Agorafobia (A)! (Sesuai kunci Amygdala 2022 No. 93.)"
+    },
+    {
+      "id": 144,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Seorang laki-laki, berusia 52 tahun, selama 2 bulan terakhir ini merasakan nyeri kepala yang bertambah hebat apabila batuk atau bila mengejan. Pada pemeriksaan CT kepala didapatkan massa intraxial di lobus frontalis kanan meluas ke corpus callosum dan kontralateral lobus frontalis dengan edema luas yang menyebabkan midline shift 7.3 mm ke kiri disertai kompresi ventrikel lateral dan ventrikel III. Apakah diagnosis yang paling mungkin?",
+      "source": "UB Neuropsikiatri 2021 · No. 128 · hlm. 68",
+      "correct": 3,
+      "options": [
+        "Oligodendriglioma",
+        "Lymphoma",
+        "Meningioma",
+        "Glioblastoma multiforme",
+        "Ependymoma"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menyorot kuning A. Oligodendroglioma & merah D. Glioblastoma multiforme): Massa intraaksial frontal yang melintasi korpus kalosum (butterfly lesion) disertai edema luas dan midline shift 7,3 mm adalah ciri klasik Glioblastoma Multiforme (GBM, D)! (Identik dengan soal No. 57.)"
+    },
+    {
+      "id": 145,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Seorang laki-laki, berusia 25 tahun, datang ke rumah sakit dengan keluhan nyeri kepala yang tidak sembuh-sembuh. Hasil pemeriksaan CT scan, didapatkan massa pada regio frontal, berbatas tegas yang berasal dari tepi dan mendesak parenkim otak. Hasil pemeriksaan mikroskopik didapatkan proliferasi sel-sel spindel dengan inti relative uniform, sebagian membentuk gambaran whorls. Apakah kemungkinan diagnosisnya?",
+      "source": "UB Neuropsikiatri 2021 · No. 131 · hlm. 70",
+      "correct": 4,
+      "options": [
+        "Ependymoma",
+        "Medulloblastoma",
+        "Oligodendroglioma",
+        "Astrocytoma",
+        "Meningioma"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menandai merah C. Oligodendroglioma): Massa berbatas tegas yang berasal dari tepi (ekstraaksial) dengan gambaran sel spindel membentuk whorls adalah Meningioma (E)! (Sama persis dengan skenario No. 114; oligodendroglioma khas dengan fried-egg cells & chicken-wire vessels.)"
+    },
+    {
+      "id": 146,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang laki-laki, berusia 36 tahun, dibawa ke IGD RS dengan keluhan utama susah membuka mulut dan kejang-kejang pada seluruh tubuh. Saat kejang pasien mengeluh kesakitan pada seluruh tubuh. Kejang dimulai sejak 3 hari yang lalu, pasien mengeluh susah membuka mulut, susah minum dan kejang bila diberi minum. Diketahui bahwa 10 hari yang lalu, pasien tertusuk paku pada telapak kaki dan tidak diberikan pengobatan. Pada pemeriksaan fisik didapatkan trismus dan opistotonus, pada regio abdomen dijumpai kaku perut dan defans muscular. Untuk mengatasi dampak toksin yang telah terikat oleh saraf pada gangguan di atas, apakah farmakoterapi yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 133 · hlm. 73",
+      "correct": 4,
+      "options": [
+        "Penicilin",
+        "Serum anti tetanus",
+        "Tetanus toksoid",
+        "Metronidazol",
+        "Diazepam"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi/Catatan Anomali (PDF menandai hijau E. Diazepam): Serum anti-tetanus (HTIG/ATS) hanya menetralisir toksin BEBAS di sirkulasi, sedangkan untuk mengatasi dampak kejang/spasme akibat toksin yang SUDAH terikat di saraf diberikan relaksan otot/antikonvulsan seperti Diazepam (E)."
+    },
+    {
+      "id": 147,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 35 tahun, datang ke IGD RS bersama temannya karena mengalami kecelakaan lalu lintas. Pasien mengalami mimisan dan keluar darah dari telinga. Hasil pemeriksaan fisik didapatkan kesadaran composmentis, tekanan darah 130/80 mmHg, frekuensi nadi 88x/menit, frekuensi napas 24x/menit, tampak hematom pada retro auricular dan sekitar mata. Apakah pemeriksaan lanjutan untuk menyingkirkan diagnosis lain?",
+      "source": "UB Neuropsikiatri 2021 · No. 136 · hlm. 75",
+      "correct": 3,
+      "options": [
+        "Schimmer test",
+        "Nitrazin test",
+        "Foto waters",
+        "Halo test",
+        "Foto thoraks catatn : untuk singkirkan kemungkinan masalah berasal dari jantung."
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menyorot kuning E. Foto thoraks, penulis sendiri mengaku ragu): Pada trauma kepala dengan mimisan, otorea berdarah, hematom retroaurikular (Battle sign), dan periorbital (raccoon eyes), untuk menilai apakah cairan mengandung CSS digunakan Halo test (D) atau double ring sign (selain pemeriksaan transthyretin/β2-transferrin)."
+    },
+    {
+      "id": 148,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang laki-laki, berusia 30 tahun, dibawa ke IGD RS dengan penurunan kesadaran sejak 1 jam yang lalu. Sebelumnya pasien kejang. Pasien mempunyai riwayat batuk lebih dari 1 bulan, keringat dingin, dan penurunan berat badan. Hasil pemeriksaan fisik didapatkan tekanan darah 110/70 mmHg, frekuensi nadi 98x/menit, suhu 38°C, frekuensi napas 20x/menit, meningeal sign (+). Hasil pemeriksaan LCS didapatkan glukosa menurun, protein meningkat, dan sel dominasi MN. Apakah diagnosis yang mungkin pada pasien ini?",
+      "source": "UB Neuropsikiatri 2021 · No. 140 · hlm. 76",
+      "correct": 0,
+      "options": [
+        "Meningoensefalitis TB",
+        "Meningitis TB",
+        "Meningitis bakterialis",
+        "Meningoensefalitis bakterialis",
+        "Ensefalitis viral"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menyorot kuning E. Ensefalitis viral): Riwayat batuk >1 bulan, keringat dingin, penurunan BB, penurunan kesadaran, kejang, meningeal sign (+), dan LCS glukosa turun + protein naik + dominasi MN adalah Meningoensefalitis TB (A)!"
+    },
+    {
+      "id": 149,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Pada seseorang yang pernah menggunakan zat psikoaktif dan dirinya memiliki keinginan agar dirinya tidak lagi menggunakan zat psikoaktif, apakah tatalaksana yang bisa diberikan pada pasien dengan kondisi tersebut?",
+      "source": "UB Neuropsikiatri 2021 · No. 145 · hlm. 79",
+      "correct": 2,
+      "options": [
+        "Asessment klinis lengkap",
+        "Terapi detoksifikasi",
+        "Relapse prevention training",
+        "Abstinensia",
+        "Rawat inap"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi/Catatan Anomali (PDF menyorot kuning E. Rawat inap): Pada individu yang pernah memakai zat psikoaktif dan sudah memiliki motivasi kuat untuk berhenti, intervensi utama agar tidak kambuh kembali adalah Relapse prevention training (C) / abstinensia."
+    },
+    {
+      "id": 150,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Seorang remaja perempuan, berusia 15 tahun, datang ke puskesmas dengan keluhan penglihatan kabur pada mata kanan sejak kurang lebih 3 bulan yang lalu. Keluhan disertai dengan sedikit rasa nyeri pada mata kanan. Hasil pemeriksaan oftalmologi didapatkan VOD 1/60, VOS 6/6. Pada mata kanan dilakukan koreksi S-10, visus menjadi 3/60. Apakah diagnosis yang tepat?",
+      "source": "UB Neuropsikiatri 2021 · No. 147 · hlm. 79",
+      "correct": 1,
+      "options": [
+        "Eksotropia",
+        "Miopia",
+        "Hipermetropia",
+        "Glaukoma",
+        "Presbiopia"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nKoreksi Klinis (PDF menebalkan D. Glaukoma): Visus VOD 1/60 dengan koreksi lensa minus S-10 meningkat menjadi 3/60 adalah ciri khas Miopia (B) (miopia tinggi/patologis, kemungkinan dengan ambliopia)."
+    }
+  ],
+  "recall": []
+}

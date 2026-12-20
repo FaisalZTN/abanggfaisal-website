@@ -1,0 +1,1749 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Laki-laki 28 tahun dibawa ke RS dengan kejang dan riwayat gangguan jiwa seperti psikosis. Mengeluh sulit fokus dan pelupa sejak 1 tahun, menjadi pemurung dan menarik diri. Riwayat narkoba jarum suntik. Pemfis: kurus dan tampak hairy leukoplakia di lidah. Apa penyebab kasus?",
+      "source": "UB Neuropsikiatri 2022 · No. 3 · hlm. 2",
+      "correct": 1,
+      "options": [
+        "HTLV-1",
+        "HIV-1",
+        "HSV-2",
+        "VZV",
+        "Measles virus"
+      ],
+      "explanation": "HIV-1 paling sesuai dengan paparan jarum suntik dan tanda imunodefisiensi. Leukoplakia berambut sendiri berkaitan dengan EBV.\n\nPerubahan kognitif progresif dapat terkait HIV. Kejang baru juga menuntut evaluasi infeksi oportunistik atau massa otak.\n\nA terkait mielopati HTLV-1. C dan D lebih sering memberi gejala infeksi saraf akut, sedangkan E dapat menimbulkan SSPE setelah campak. Imunodefisiensi pada skenario paling menunjang B."
+    },
+    {
+      "id": 2,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang laki-laki 43 tahun datang dengan keluhan sulit memulai dan mempertahankan tidur. Setelah pemeriksaan lebih lanjut tidak ada tanda kecemasan maupun depresi. Apa diagnosa yang tepat?",
+      "source": "UB Neuropsikiatri 2022 · No. 4 · hlm. 2",
+      "correct": 0,
+      "options": [
+        "Insomnia non organik",
+        "Gangguan afektif bipolar",
+        "Psikotik akut lir skizofrenia",
+        "Gangguan afektif tipe manik",
+        "Hipomanik"
+      ],
+      "explanation": "Kesulitan memulai sekaligus mempertahankan tidur mengarah ke insomnia. Istilah nonorganik mengikuti klasifikasi soal.\n\nTidak adanya depresi atau cemas belum menyingkirkan pengaruh zat, penyakit fisik, atau gangguan ritme tidur. Tanyakan frekuensi dan dampak siang hari.\n\nB, D dan E memerlukan episode mood dengan perubahan energi atau aktivitas. Pada mania pasien dapat merasa cukup tidur dengan jam tidur sedikit. C memerlukan gejala psikotik."
+    },
+    {
+      "id": 3,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Bayi laki-laki usia 11 bulan dibawa ke IGD dengan keluhan kejang dan kesadaran koma. Dilakukan biopsi dan didiagnosis ensefalitis virus. Temuan apakah yang mendukung diagnosis tersebut?",
+      "source": "UB Neuropsikiatri 2022 · No. 5 · hlm. 3",
+      "correct": 3,
+      "options": [
+        "Terdapat gambaran tuberkel",
+        "Terdapat gambaran spora dan hifa",
+        "Terdapat sel datia Langhans dengan inti bulat",
+        "Terdapat perivaskular cuffing dan \"inclusion bodies\"",
+        "Perdarahan hebat mikroskopik"
+      ],
+      "explanation": "Pada ensefalitis virus, limfosit berkumpul di sekitar pembuluh kecil sehingga tampak seperti manset. Sebagian virus membentuk badan inklusi di sel terinfeksi.\n\nDominasi neutrofil dengan pus lebih mendukung infeksi bakteri. Tidak semua ensefalitis virus memperlihatkan inklusi.\n\nA dan C adalah petunjuk peradangan granulomatosa seperti TB. B mengarah ke jamur. E tidak spesifik untuk ensefalitis virus."
+    },
+    {
+      "id": 4,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang pria hendak menjalani operasi. Saat evaluasi jalan napas preanestesi, uvula dan kedua pilar faring terlihat penuh serta normal. Berapa skor Mallampati-nya?",
+      "source": "UB Neuropsikiatri 2022 · No. 6 · hlm. 3",
+      "correct": 0,
+      "options": [
+        "Mallampati 1",
+        "Mallampati 2",
+        "Mallampati 3",
+        "Mallampati 4",
+        "Mallampati 5"
+      ],
+      "explanation": "Pilar faring yang terlihat penuh bersama seluruh uvula menunjukkan Mallampati kelas I.\n\nPada kelas II pilar tidak terlihat lengkap. Skor ini menilai tampilan orofaring dan hanya satu komponen prediksi jalan napas sulit.\n\nKelas III memperlihatkan palatum lunak dan dasar uvula, sedangkan kelas IV hanya palatum keras. Modified Mallampati standar terdiri atas empat kelas."
+    },
+    {
+      "id": 5,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Manakah struktur berikut yang TIDAK melindungi sistem saraf pusat (SSP)?",
+      "source": "UB Neuropsikiatri 2022 · No. 7 · hlm. 3",
+      "correct": 4,
+      "options": [
+        "Duramater",
+        "Piamater",
+        "Subarachnoidea",
+        "Cranium",
+        "Cauda equina"
+      ],
+      "explanation": "Cauda equina adalah kumpulan akar saraf di bawah ujung medula spinalis. Struktur ini menghantarkan impuls ke dan dari tungkai serta organ panggul.\n\nTulang, selaput meningen dan cairan serebrospinal berperan sebagai pelindung mekanis. Akar saraf justru ikut dilindungi.\n\nDura merupakan pembungkus kuat, pia melekat pada permukaan SSP, ruang subaraknoid berisi cairan yang meredam benturan, dan kranium melindungi otak."
+    },
+    {
+      "id": 6,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Laki-laki 50 tahun kejang tiap 15 menit dalam keadaan sadar setelah tertusuk paku 3 hari lalu. TD 80/60 mmHg, nadi 124x/menit, napas 40x/menit, trismus (+), opistotonus (+), risus sardonicus (+). Diagnosis yang tepat?",
+      "source": "UB Neuropsikiatri 2022 · No. 8 · hlm. 3",
+      "correct": 3,
+      "options": [
+        "Tetanus derajat I",
+        "Tetanus derajat II",
+        "Tetanus derajat III",
+        "Tetanus derajat IV",
+        "Tetanus derajat V"
+      ],
+      "explanation": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nTrismus, senyum menyeringai dan spasme dengan kesadaran terjaga menunjang tetanus. Kunci menafsirkan hipotensi dan takikardia sebagai gangguan otonom berat, ciri Ablett IV.\n\nDerajat III juga dapat disertai takipnea dan takikardia. Satu pengukuran tekanan darah belum membuktikan labilitas otonom, sehingga penyebab syok lain harus dinilai.\n\nDerajat I umumnya tanpa spasme bermakna, II terdapat spasme ringan-sedang, III spasme berat dengan gangguan napas, IV disertai disfungsi otonom berat. Derajat V tidak termasuk skala Ablett.\n\nReferensi: CDC · Tetanus · https://www.cdc.gov/tetanus/about/index.html\n\nCatatan sumber awal: Klasifikasi Ablett derajat IV (sangat berat): ditandai disfungsi otonom berat (hipotensi/hipertensi bergantian, takikardia berat >120x/menit).\n\nKunci awal sebelum koreksi: D"
+    },
+    {
+      "id": 7,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang dokter anestesi menyiapkan pasien untuk operasi (durasi singkat/10 menit). Obat sedatif apakah yang dipakai?",
+      "source": "UB Neuropsikiatri 2022 · No. 9 · hlm. 3",
+      "correct": 3,
+      "options": [
+        "Diazepam",
+        "Phenobarbital",
+        "Lorazepam",
+        "Midazolam"
+      ],
+      "explanation": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nDi antara pilihan, midazolam bekerja cepat dan relatif singkat. Penguatan efek GABA pada reseptor GABA-A menghasilkan sedasi dan amnesia.\n\nDurasi tindakan tidak sama dengan waktu pulih. Midazolam tidak memberi analgesia memadai dan dapat menekan napas.\n\nDiazepam dan lorazepam memiliki profil durasi berbeda dan pemulihan bisa lebih lama. Fenobarbital merupakan barbiturat antikejang, bukan pilihan rutin untuk sedasi prosedur singkat.\n\nCatatan sumber awal: Midazolam adalah benzodiazepin ultra-short acting (onset cepat, durasi singkat) yang paling sering dipilih untuk sedasi prosedur singkat/premedikasi anestesi.\n\nKunci awal sebelum koreksi: D"
+    },
+    {
+      "id": 8,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Aneurisma tipe fusiform paling sering melibatkan pembuluh darah mana?",
+      "source": "UB Neuropsikiatri 2022 · No. 10 · hlm. 3",
+      "correct": 2,
+      "options": [
+        "ACOM",
+        "PCOM",
+        "Vertebrobasilar artery",
+        "AICA",
+        "PICA"
+      ],
+      "explanation": "Aneurisma fusiform melebarkan seluruh lingkar pembuluh sepanjang suatu segmen. Bentuk ini sering dijumpai pada sistem vertebrobasilar.\n\nAneurisma sakular membentuk kantong dengan leher yang sering berlokasi di percabangan sirkulasi anterior.\n\nACOM dan PCOM dikenal sebagai lokasi aneurisma sakular. AICA dan PICA ialah cabang sirkulasi posterior, tetapi istilah vertebrobasilar lebih sesuai dengan pola fusiform umum yang ditanyakan."
+    },
+    {
+      "id": 9,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Obat apakah yang dikonsumsi bersamaan dengan rifampisin dan isoniazid (OAT) untuk mencegah neuropati perifer?",
+      "source": "UB Neuropsikiatri 2022 · No. 12 · hlm. 4",
+      "correct": 2,
+      "options": [
+        "Vitamin B12",
+        "Tiamin (Vitamin B1)",
+        "Piridoksin (Vitamin B6)"
+      ],
+      "explanation": "Isoniazid mengganggu ketersediaan vitamin B6 aktif. Kekurangan kofaktor ini mengganggu fungsi saraf perifer dan dapat menimbulkan kesemutan distal.\n\nPiridoksin diberikan untuk mengurangi risiko tersebut. Petunjuk farmakologinya adalah isoniazid dalam kombinasi OAT.\n\nB12 berperan pada pemeliharaan mielin dan B1 pada metabolisme energi. Keduanya dapat menyebabkan manifestasi neurologis bila defisien, tetapi kaitan spesifik dengan INH adalah B6."
+    },
+    {
+      "id": 10,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Kadang marah-marah, menangis, dan tertawa tanpa sebab pada anak autisme menunjukkan gangguan di bidang apa?",
+      "source": "UB Neuropsikiatri 2022 · No. 14 · hlm. 6",
+      "correct": 0,
+      "options": [
+        "Perasaan/emosi",
+        "Verbal",
+        "Non verbal",
+        "Perilaku",
+        "Interaksi sosial"
+      ],
+      "explanation": "Marah, menangis, dan tertawa merupakan ekspresi afek. Perubahan yang tampak tidak sesuai konteks mengarahkan pertanyaan ke regulasi emosi.\n\nUntuk menilai komunikasi, cari masalah bahasa atau timbal balik sosial. Perilaku ini saja tidak menetapkan autisme.\n\nVerbal dan nonverbal mencakup bahasa serta isyarat. Interaksi sosial mencakup timbal balik hubungan. Ledakan afek dapat tampak sebagai perilaku, tetapi domain terdekat adalah emosi."
+    },
+    {
+      "id": 12,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Bayi berusia 5 hari mengalami demam, kejang, dan iritasi meningeal. Ibu mengonsumsi makanan tidak matang sempurna selama hamil. Kultur LCS menunjukkan bakteri Gram positif berbentuk batang yang tahan suhu rendah. Penyebab paling mungkin adalah:",
+      "source": "UB Neuropsikiatri 2022 · No. 16 · hlm. 6",
+      "correct": 4,
+      "options": [
+        "Neisseria meningitidis",
+        "Escherichia coli",
+        "Streptococcus agalactiae",
+        "Haemophilus influenzae",
+        "Listeria monocytogenes"
+      ],
+      "explanation": "Listeria monocytogenes berupa batang Gram positif yang mampu tumbuh pada suhu lemari pendingin. Infeksi makanan pada ibu dapat diteruskan ke janin.\n\nStreptokokus grup B juga menyebabkan meningitis neonatus, tetapi berbentuk kokus. E. coli merupakan batang Gram negatif.\n\nN. meningitidis berbentuk diplokokus Gram negatif, E. coli batang Gram negatif, GBS kokus Gram positif dan H. influenzae kokobasil Gram negatif.\n\nReferensi: Merck Manual · Meningitis neonatus · https://www.merckmanuals.com/professional/pediatrics/infections-in-neonates/neonatal-bacterial-meningitis"
+    },
+    {
+      "id": 13,
+      "topic": "Psikiatri Forensik",
+      "question": "Anak perempuan usia 6 tahun dibawa ke IGD dengan letargi, defans muskular abdomen (+), memar di perut/lengan/kaki, serta bekas sundutan rokok di punggung. Tindakan yang dilakukan dokter adalah:",
+      "source": "UB Neuropsikiatri 2022 · No. 17 · hlm. 6",
+      "correct": 4,
+      "options": [
+        "Menggali informasi apakah anak korban kekerasan dan melapor ke polisi",
+        "Menggali informasi kekerasan, mengobati korban, berkolaborasi dengan DPJP dan DP3A",
+        "Konsultasi bersama DPJP kepada forensik",
+        "Melaporkan orang tua sebagai pelaku ke polisi sesuai Permenkes No. 68 tahun 2009",
+        "Menggali informasi kekerasan, mengobati korban, berkolaborasi dengan DPJP dan DP3A, serta melapor ke polisi berdasarkan Permenkes No. 68 tahun 2013"
+      ],
+      "explanation": "Letargi dan defans abdomen menimbulkan kecurigaan cedera internal. Dahulukan stabilisasi dan pemeriksaan trauma sambil memastikan keselamatan anak.\n\nLuka berpola perlu dokumentasi objektif dan koordinasi perlindungan anak. Ikuti alur pelaporan yang berlaku dan hindari pertanyaan berulang yang menggiring.\n\nA–C hanya mencakup sebagian tindakan. D memakai tahun aturan berbeda dan langsung menyebut orang tua sebagai pelaku tanpa penilaian. E paling lengkap dalam konteks soal tahun 2022.\n\nReferensi: Permenkes 68/2013 · https://www.peraturan.go.id/files/bn1399-2013.pdf"
+    },
+    {
+      "id": 14,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Apakah jenis reseptor dopamin yang menjadi target utama obat antipsikotik?",
+      "source": "UB Neuropsikiatri 2022 · No. 18 · hlm. 7",
+      "correct": 1,
+      "options": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "explanation": "Penurunan sinyal dopamin D2 di jalur mesolimbik membantu mengurangi waham dan halusinasi. Banyak antipsikotik bekerja sebagai antagonis D2, sebagian sebagai agonis parsial.\n\nHambatan D2 di jalur nigrostriatal menjelaskan efek ekstrapiramidal, sedangkan di jalur tuberoinfundibular dapat meningkatkan prolaktin.\n\nD1 dan D5 termasuk keluarga reseptor D1-like. D2, D3 dan D4 masuk D2-like. Target yang paling konsisten dikaitkan dengan efek antipsikotik konvensional ialah D2."
+    },
+    {
+      "id": 15,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Perempuan 25 tahun dengan HIV (CD4 15) datang ke IGD dengan kelemahan anggota gerak kanan (hemiparesis dextra). Pemeriksaan radiologi yang paling dianjurkan adalah:",
+      "source": "UB Neuropsikiatri 2022 · No. 19 · hlm. 7",
+      "correct": 4,
+      "options": [
+        "CT angiografi",
+        "DSA kepala",
+        "CT scan kepala tanpa kontras",
+        "MRI kepala tanpa kontras",
+        "MRI kepala dengan kontras"
+      ],
+      "explanation": "CD4 sangat rendah dan hemiparesis mengarahkan pencarian lesi fokal seperti toksoplasmosis atau limfoma SSP. MRI kontras membantu melihat lesi kecil, edema dan pola penyangatan.\n\nJika defisit timbul mendadak, evaluasi stroke tetap mendesak. Pilihan pemeriksaan pertama bergantung pada kegawatan dan ketersediaan.\n\nCT tanpa kontras cepat mendeteksi perdarahan. CTA dan DSA berfokus pada pembuluh darah. MRI tanpa kontras masih dapat menunjukkan edema, tetapi kontras membantu mengidentifikasi lesi infeksi atau tumor.\n\nReferensi: Infeksi neurologis pada HIV · https://pmc.ncbi.nlm.nih.gov/articles/pmid/41788392/"
+    },
+    {
+      "id": 17,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Anak 2 tahun 6 bulan belum bisa berjalan, didapatkan lesi UMN dan mikrosefali. Kemungkinan temuan pemeriksaan fisik (versi opsi 1):",
+      "source": "UB Neuropsikiatri 2022 · No. 21.1a · hlm. 8",
+      "correct": 4,
+      "options": [
+        "Brudzinski positif",
+        "Klonus negatif",
+        "Fasikulasi positif",
+        "Atrofi",
+        "Tonus otot meningkat"
+      ],
+      "explanation": "Lesi neuron motorik atas kronis mengurangi kendali inhibisi dari otak ke sirkuit refleks spinal. Akibatnya tahanan terhadap gerak pasif meningkat, terutama bila digerakkan cepat.\n\nInilah spastisitas. Hipotonia dengan atrofi dan fasikulasi lebih mengarah ke lesi neuron motorik bawah.\n\nBrudzinski terkait iritasi meningen. Fasikulasi dan atrofi neurogenik nyata lebih mendukung lesi neuron motorik bawah. Klonus dapat muncul pada lesi UMN."
+    },
+    {
+      "id": 18,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Anak 2 tahun 6 bulan belum bisa berjalan, didapatkan lesi UMN dan mikrosefali. Kemungkinan temuan pemeriksaan fisik (versi opsi 2):",
+      "source": "UB Neuropsikiatri 2022 · No. 21.1b · hlm. 8",
+      "correct": 3,
+      "options": [
+        "Babinski negatif",
+        "Klonus negatif",
+        "Meningeal sign positif",
+        "Refleks fisiologis meningkat",
+        "Flaksid"
+      ],
+      "explanation": "Pada lesi neuron motorik atas, lengkung refleks tendon masih utuh tetapi kontrol desenden berkurang. Ketukan tendon dapat memicu respons berlebihan.\n\nBedakan hiperrefleksia yang diperiksa dengan palu refleks dari peningkatan tonus yang dinilai saat gerak pasif.\n\nBabinski ekstensor dan klonus merupakan tanda UMN yang mungkin menyertai hiperrefleksia. Tanda meningeal mengarah ke iritasi meningen, sedangkan flaksid lebih lazim pada LMN atau fase akut tertentu."
+    },
+    {
+      "id": 19,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Anak 2 tahun 6 bulan dengan lesi UMN dan mikrosefali. Apakah faktor risiko penyakit di masa depan yang dapat diderita pasien?",
+      "source": "UB Neuropsikiatri 2022 · No. 21.2 · hlm. 8",
+      "correct": 0,
+      "options": [
+        "Epilepsi",
+        "Kejang demam",
+        "Meningitis",
+        "Ensefalopati",
+        "Ensefalitis"
+      ],
+      "explanation": "Mikrosefali disertai gangguan motorik sentral mengisyaratkan gangguan perkembangan otak. Bila jaringan korteks juga terdampak, risiko kejang berulang meningkat.\n\nEpilepsi merupakan kemungkinan komorbid. Keterlambatan berjalan saja tidak membuktikan anak sudah mengalami epilepsi.\n\nMeningitis dan ensefalitis ialah infeksi, bukan akibat langsung mikrosefali. Kejang demam memerlukan konteks demam dan rentang usia yang sesuai; epilepsi adalah bangkitan tanpa provokasi berulang atau risiko kekambuhan tinggi."
+    },
+    {
+      "id": 21,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Terjadi pembentukan pus yang menyebabkan pembesaran pusat nekrotik, perbatasannya dikelilingi makrofag dan fibroblas, serta kapsul tipis fibroblas dan serat retikuler mulai berkembang. Stadium abses otak apakah ini?",
+      "source": "UB Neuropsikiatri 2022 · No. 23 · hlm. 8",
+      "correct": 1,
+      "options": [
+        "Cerebritis dini",
+        "Cerebritis lanjut",
+        "Kapsul dini",
+        "Kapsul lanjut"
+      ],
+      "explanation": "Pusat nekrosis yang makin besar dan berisi pus dengan fibroblas baru mulai menyusun batas mendukung serebritis lanjut.\n\nTahap ini beralih ke kapsul dini. Bila sudah terbentuk dinding kolagen yang jelas dan terorganisasi, fase kapsul lebih tepat.\n\nCerebritis awal dominan inflamasi dan edema, fase lanjut membentuk nekrosis yang lebih jelas. Kapsul dini dan lanjut ditandai pematangan dinding abses yang semakin terorganisasi.\n\nReferensi: Merck Manual · Abses otak · https://www.merckmanuals.com/professional/neurologic-disorders/brain-infections/brain-abscess"
+    },
+    {
+      "id": 22,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Apa nama obat yang digunakan untuk terapi substitusi opioid?",
+      "source": "UB Neuropsikiatri 2022 · No. 24 · hlm. 8",
+      "correct": 1,
+      "options": [
+        "Lorazepam",
+        "Metadon",
+        "Alprazolam",
+        "Diazepam"
+      ],
+      "explanation": "Metadon adalah agonis penuh reseptor μ dengan kerja panjang. Kadar yang lebih stabil membantu mengendalikan putus opioid dan dorongan memakai kembali.\n\nBuprenorfin juga digunakan sebagai terapi agonis. Nalokson bekerja sebagai antagonis untuk membalikkan overdosis.\n\nLorazepam, alprazolam dan diazepam merupakan benzodiazepin. Ketiganya tidak menggantikan efek agonis opioid pada terapi rumatan ketergantungan opioid."
+    },
+    {
+      "id": 23,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Refleks pupil pasien negatif. Saraf kranial mana yang terkena?",
+      "source": "UB Neuropsikiatri 2022 · No. 25 · hlm. 8",
+      "correct": 0,
+      "options": [
+        "N. II dan III",
+        "N. III, IV, VI, VIII",
+        "N. IX dan X",
+        "N. III, V, VI, VIII",
+        "N. I, II, III, IV"
+      ],
+      "explanation": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nCahaya diterima retina dan sinyal masuk lewat saraf II menuju area pretektal. Jalur parasimpatis saraf III kemudian mengaktifkan sfingter pupil.\n\nBandingkan refleks langsung dan konsensual pada kedua mata. Satu hasil negatif tidak membuktikan kedua saraf rusak sekaligus.\n\nN. IV dan VI menggerakkan bola mata. N. V dan VII terlibat refleks kornea, N. IX dan X terkait refleks faring. Jalur cahaya secara khusus berpusat pada II dan III.\n\nCatatan sumber awal: Aferen refleks cahaya pupil adalah N. II (optikus) dan eferen konstriksi pupil adalah N. III (okulomotorius).\n\nKunci awal sebelum koreksi: A"
+    },
+    {
+      "id": 26,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Laki-laki 32 tahun kecelakaan, hanya mengerang dan tidak membuka mata, total GCS 6. Termasuk trauma kepala kategori apa?",
+      "source": "UB Neuropsikiatri 2022 · No. 29 · hlm. 10",
+      "correct": 0,
+      "options": [
+        "Trauma kepala berat",
+        "Trauma kepala sedang",
+        "Trauma kepala ringan"
+      ],
+      "explanation": "GCS 6 masuk rentang cedera otak berat, yaitu 3–8 setelah stabilisasi awal. Nilai 9–12 tergolong sedang dan 13–15 ringan.\n\nMengerang bernilai V2 dan tidak membuka mata E1. Bila total benar 6, komponen motorik yang tersisa adalah M3.\n\nGCS total berasal dari E (4), V (5), M (6). Pasien dengan nilai 6 memerlukan perhatian segera terhadap proteksi jalan napas dan cedera penyerta.\n\nReferensi: NICE · Cedera kepala · https://www.nice.org.uk/guidance/ng232/chapter/Recommendations"
+    },
+    {
+      "id": 27,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Perempuan 29 tahun kesulitan memulai tidur (baru bisa tidur menjelang subuh) selama 1 tahun sehingga lelah sepanjang hari. Farmakoterapi yang tepat?",
+      "source": "UB Neuropsikiatri 2022 · No. 30 · hlm. 10",
+      "correct": 3,
+      "options": [
+        "Diazepam",
+        "Alprazolam",
+        "Klobazam",
+        "Estazolam",
+        "Klozapin"
+      ],
+      "explanation": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nEstazolam merupakan benzodiazepin hipnotik yang dapat memperpendek waktu menuju tidur. Ini menjelaskan pilihan dalam paket untuk terapi simptomatik jangka pendek.\n\nKeluhan setahun perlu penilaian ritme sirkadian dan terapi perilaku kognitif untuk insomnia (CBT-I). Pemakaian lama berisiko ketergantungan dan kantuk siang.\n\nEstazolam ditujukan sebagai hipnotik. Alprazolam, diazepam dan klobazam juga golongan benzodiazepin dengan indikasi dan durasi berbeda. Klozapin merupakan antipsikotik untuk indikasi khusus.\n\nReferensi: ACP · Insomnia kronis · https://www.acponline.org/acp-newsroom/acp-recommends-cognitive-behavioral-therapy-as-initial-treatment-for-chronic-insomnia\n\nCatatan sumber awal: Estazolam (D) adalah benzodiazepin hipnotik kerja sedang yang diindikasikan untuk insomnia (catatan: kolom jawaban PDF keliru mengetik huruf \"C. Estazolam\" meski sorotan kuning pada opsi D).\n\nKunci awal sebelum koreksi: D"
+    },
+    {
+      "id": 28,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Laki-laki 24 tahun jatuh dari ketinggian 4 m. GCS 15, sensasi nyeri hilang setinggi pubis ke bawah, kedua kaki flaccid, tidak ada refleks sfingter ani. Apa interpretasi hasil pemeriksaan fisik tersebut?",
+      "source": "UB Neuropsikiatri 2022 · No. 31.1 · hlm. 10",
+      "correct": 1,
+      "options": [
+        "Cardiogenic shock",
+        "Spinal shock",
+        "Neurogenic shock",
+        "Septic shock",
+        "Hipovolemic shock"
+      ],
+      "explanation": "Kelumpuhan lemas dan hilangnya refleks anal segera setelah trauma sesuai dengan penekanan sementara fungsi refleks di bawah cedera medula, yaitu syok spinal.\n\nSyok neurogenik adalah masalah hemodinamik dengan hipotensi dan sering disertai bradikardia. GCS 15 tidak menyingkirkan cedera medula.\n\nSyok kardiogenik, septik dan hipovolemik ditandai gangguan perfusi akibat penyebab berbeda. Syok spinal adalah hilangnya fungsi refleks saraf sementara, yang bisa terjadi dengan tekanan darah normal."
+    },
+    {
+      "id": 31,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Perempuan 32 tahun dengan terapi imunosupresif mengalami demam tinggi, sakit kepala hebat, kaku kuduk. Ditemukan spora Aspergillus di CSS. Ciri Aspergillus sp. penyebab meningitis adalah:",
+      "source": "UB Neuropsikiatri 2022 · No. 35 · hlm. 13",
+      "correct": 0,
+      "options": [
+        "Mampu membentuk konidia dan hifa septat",
+        "Tidak memiliki kemampuan membentuk spora",
+        "Hanya dapat tumbuh pada suhu tinggi",
+        "Merupakan jamur patogen non-invasif",
+        "Tidak berperan dalam infeksi sistem saraf pusat"
+      ],
+      "explanation": "Aspergillus menghasilkan konidia di lingkungan. Pada jaringan invasif biasanya terlihat hifa bersekat dengan percabangan sudut lancip.\n\nMucorales cenderung memiliki hifa lebih lebar, sedikit sekat dan sudut cabang lebih besar. Bentuk jaringan lebih informatif daripada kata spora saja.\n\nHifa bersekat dan konidia mendukung kapang Aspergillus. Jamur ini dapat menginvasi pembuluh pada pasien imunosupresi dan menyebabkan infark atau abses serebral."
+    },
+    {
+      "id": 32,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Laki-laki 44 tahun sulit tidur sejak 6 bulan terakhir sehingga sulit berkonsentrasi saat bekerja. Tidak ada stresor jelas. Selain psikofarmaka, edukasi sleep hygiene apakah yang tepat?",
+      "source": "UB Neuropsikiatri 2022 · No. 36 · hlm. 13",
+      "correct": 1,
+      "options": [
+        "Minum banyak air putih sebelum tidur",
+        "Tidak memaksakan untuk tidur ketika mengalami kesulitan tidur",
+        "Menyalakan televisi di dalam kamar untuk menemani tidur",
+        "Melakukan olahraga menjelang tidur",
+        "Melakukan pekerjaan di dalam kamar agar cepat tidur"
+      ],
+      "explanation": "Kontrol stimulus bertujuan mengaitkan tempat tidur dengan rasa mengantuk. Bila terus terjaga, lakukan aktivitas tenang di luar tempat tidur lalu kembali saat mengantuk.\n\nMemaksakan tidur dapat memperkuat kecemasan tentang tidur. Jadwal bangun yang konsisten membantu menjaga ritme.\n\nTelevisi dan bekerja di ranjang mengganggu asosiasi tidur. Minum banyak cairan dapat memicu nokturia. Olahraga teratur membantu, tetapi aktivitas berat tepat sebelum tidur dapat mengganggu pada sebagian orang.\n\nReferensi: ACP · Insomnia kronis · https://www.acponline.org/acp-newsroom/acp-recommends-cognitive-behavioral-therapy-as-initial-treatment-for-chronic-insomnia"
+    },
+    {
+      "id": 33,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Hasil histopatologi menunjukkan astrositoma grade 4 (glioblastoma multiforme). Apakah yang membedakannya dengan astrositoma grade 1–2?",
+      "source": "UB Neuropsikiatri 2022 · No. 37 · hlm. 13",
+      "correct": 4,
+      "options": [
+        "Adanya sel datia Langhans",
+        "Lokasi tumornya",
+        "Usia penderitanya",
+        "Jenis selnya",
+        "Adanya nekrosis dan perdarahan"
+      ],
+      "explanation": "Nekrosis berpola pseudopalisading dan proliferasi mikrovaskular merupakan ciri histologis penting glioma derajat tinggi. Pembuluh rapuh juga dapat berdarah.\n\nDari opsi yang tersedia, nekrosis paling membedakan. Perdarahan sendiri tidak spesifik dan klasifikasi modern juga memakai data molekuler.\n\nSel datia Langhans terkait granuloma. Lokasi, usia, dan jenis sel saja tidak menentukan derajat; nekrosis dan proliferasi mikrovaskular menjadi petunjuk utama."
+    },
+    {
+      "id": 34,
+      "topic": "Psikiatri Forensik",
+      "question": "Anak perempuan didapati banyak luka lebam dan bekas sundutan rokok. Dasar hukum manakah yang digunakan dokter untuk melaporkan/memperkarakan tindak kekerasan?",
+      "source": "UB Neuropsikiatri 2022 · No. 38 · hlm. 14",
+      "correct": 3,
+      "options": [
+        "KUHP Pasal 108",
+        "KUHP Pasal 184",
+        "KUHP Pasal 138",
+        "Permenkes No. 68 Tahun 2013"
+      ],
+      "explanation": "Permenkes 68 Tahun 2013 membahas kewajiban pemberi layanan kesehatan memberikan informasi atas dugaan kekerasan terhadap anak.\n\nKata kuncinya ialah dugaan kekerasan dalam pelayanan kesehatan. Pisahkan peran klinisi dalam merawat dan mencatat temuan dari penentuan kesalahan pidana.\n\nDasar soal adalah peraturan pelayanan kesehatan 2013. Jika menggunakan konteks saat ini, verifikasi aturan yang berlaku dan mekanisme koordinasi dengan perlindungan anak.\n\nReferensi: Permenkes 68/2013 · https://www.peraturan.go.id/files/bn1399-2013.pdf"
+    },
+    {
+      "id": 36,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Bayi 6 minggu (prematur 32 minggu, BBLR 1490 g) meninggal setelah kejang 12 jam, kaku kuduk (+), uji CAMP positif, resisten bacitracin. Agen penyebab paling mungkin:",
+      "source": "UB Neuropsikiatri 2022 · No. 40.1 · hlm. 14",
+      "correct": 1,
+      "options": [
+        "Escherichia coli",
+        "Streptococcus agalactiae",
+        "Streptococcus pneumoniae",
+        "Listeria monocytogenes",
+        "Neisseria meningitidis"
+      ],
+      "explanation": "Uji CAMP positif pada kokus streptokokus yang resisten terhadap basitrasin menunjang Streptococcus agalactiae (grup B). Usia enam minggu sesuai penyakit awitan lambat.\n\nPrematuritas meningkatkan risiko. Streptokokus grup A umumnya peka basitrasin dan CAMP negatif.\n\nE. coli ialah batang Gram negatif; pneumokokus diplokokus Gram positif; Listeria batang Gram positif; meningokokus diplokokus Gram negatif. CAMP positif khas GBS dalam konteks ini.\n\nReferensi: Merck Manual · Meningitis neonatus · https://www.merckmanuals.com/professional/pediatrics/infections-in-neonates/neonatal-bacterial-meningitis"
+    },
+    {
+      "id": 37,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Bagaimana mekanisme kerja rivastigmine?",
+      "source": "UB Neuropsikiatri 2022 · No. 40.2 · hlm. 14",
+      "correct": 4,
+      "options": [
+        "Agonis reseptor nikotinik asetilkolin",
+        "Memblokade kanal reuptake asetilkolin",
+        "Merupakan prekursor asetilkolin",
+        "Agonis reseptor muskarinik asetilkolin",
+        "Inhibitor enzim kolinesterase / menghambat kolinesterase"
+      ],
+      "explanation": "Rivastigmin menghambat asetilkolinesterase dan butirilkolinesterase sehingga asetilkolin bertahan lebih lama di sinaps.\n\nManfaatnya bersifat simptomatik. Memantin bekerja melalui reseptor NMDA dan memiliki mekanisme berbeda.\n\nA dan D menyebut aktivasi langsung reseptor. C menyediakan bahan pembentuk neurotransmiter. B mengacaukan konsep reuptake dengan pemecahan oleh enzim; rivastigmin menghambat hidrolisis asetilkolin."
+    },
+    {
+      "id": 38,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Laki-laki 52 tahun nyeri kepala hebat, kejang, lalu penurunan kesadaran (GCS E4V4M5). CT scan ulang: hiperdensitas di interhemispheric meluas ke right sylvian fissure, suprasellar cistern, dan interpeduncular cistern (SAH). Pembuluh darah paling sering terlibat:",
+      "source": "UB Neuropsikiatri 2022 · No. 41.1 · hlm. 15",
+      "correct": 0,
+      "options": [
+        "ACOM",
+        "PCOM",
+        "Vertebrobasilar artery",
+        "AICA",
+        "PICA"
+      ],
+      "explanation": "Darah di fisura interhemisfer anterior mengarahkan perhatian ke kompleks arteri komunikans anterior (ACOM), lokasi umum aneurisma ruptur.\n\nDarah dapat menyebar ke sisterna lain. Dominasi di fisura Sylvii juga dapat mengarah ke arteri serebri media, sehingga perlu angiografi.\n\nPCOM juga lokasi aneurisma sakular yang lazim. Vertebrobasilar dan cabangnya termasuk sirkulasi posterior. Pola distribusi SAH membantu mengarahkan lokasi tetapi tidak menentukan arteri secara pasti.\n\nReferensi: NICE · Perdarahan subaraknoid · https://www.nice.org.uk/guidance/ng228/chapter/Recommendations"
+    },
+    {
+      "id": 39,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Berdasarkan skenario CT scan hiperdensitas yang mengisi sisterna dan fisura Sylvii (soal No. 41), apakah diagnosis pasien tersebut?",
+      "source": "UB Neuropsikiatri 2022 · No. 41.2 · hlm. 15",
+      "correct": 1,
+      "options": [
+        "CCF",
+        "SAH",
+        "SDH",
+        "EDH",
+        "ICH"
+      ],
+      "explanation": "Darah akut tampak hiperdens pada CT tanpa kontras. Sebarannya mengikuti fisura dan sisterna tempat cairan serebrospinal mengalir, khas perdarahan subaraknoid (SAH).\n\nPerdarahan intraparenkim berpusat di jaringan otak, sedangkan hematoma subdural membentuk bulan sabit di permukaan.\n\nCCF merupakan hubungan abnormal arteri karotis dan sinus kavernosus. SDH berada di bawah dura, EDH di luar dura, dan ICH di parenkim otak.\n\nReferensi: NICE · Perdarahan subaraknoid · https://www.nice.org.uk/guidance/ng228/chapter/Recommendations"
+    },
+    {
+      "id": 40,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Pemeriksaan penunjang lanjutan yang diperlukan untuk kasus SAH/dugaan aneurisma (soal No. 41) adalah:",
+      "source": "UB Neuropsikiatri 2022 · No. 41.3 · hlm. 15",
+      "correct": 0,
+      "options": [
+        "CT angiography",
+        "DSA",
+        "MRA",
+        "Foto polos kepala"
+      ],
+      "explanation": "Setelah perdarahan subaraknoid terlihat, CTA memetakan lumen arteri dengan cepat untuk mencari sumber aneurisma dan merencanakan tindakan.\n\nBila CTA tidak menemukan penyebab tetapi kecurigaan tetap tinggi, angiografi kateter (DSA) dapat memperjelas anatomi.\n\nDSA lebih invasif tetapi dapat memberikan detail anatomi serta mendukung tindakan endovaskular. MRA berguna pada indikasi tertentu. Foto polos tidak memetakan aneurisma intrakranial.\n\nReferensi: NICE · Perdarahan subaraknoid · https://www.nice.org.uk/guidance/ng228/chapter/Recommendations"
+    },
+    {
+      "id": 41,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Pada spondilitis TB (Pott's disease), lesi umumnya berawal dari:",
+      "source": "UB Neuropsikiatri 2022 · No. 43 · hlm. 17",
+      "correct": 2,
+      "options": [
+        "Medulla spinalis",
+        "Facet joint",
+        "Corpus vertebra",
+        "Processus spinosus",
+        "Diskus intervertebralis"
+      ],
+      "explanation": "Basil TB yang menyebar lewat darah sering menetap di bagian korpus vertebra dekat lempeng ujung. Infeksi kemudian dapat melibatkan vertebra yang bersebelahan.\n\nDiskus relatif terpelihara pada fase awal TB. Kolaps bagian anterior kemudian dapat membentuk kifosis tajam.\n\nKompresi medula dapat terjadi sekunder akibat abses atau kolaps. Sendi faset dan prosesus spinosus bukan lokasi awal yang lazim; diskus dapat terlibat setelah infeksi korpus berkembang."
+    },
+    {
+      "id": 42,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Pasien usia 27 tahun mengeluhkan kelemahan tungkai hemisfer dextra dengan riwayat HIV (CD4 15). Pemeriksaan penunjang yang tepat?",
+      "source": "UB Neuropsikiatri 2022 · No. 45 · hlm. 17",
+      "correct": 2,
+      "options": [
+        "CT kepala",
+        "Angiography kepala",
+        "MRI dengan kontras",
+        "MRI tanpa kontras"
+      ],
+      "explanation": "Kelemahan satu sisi menunjukkan lesi fokal. Pada HIV dengan CD4 15, MRI kontras membantu membedakan pola lesi infeksi oportunistik dari massa lain.\n\nLesi hemisfer kiri dapat menyebabkan kelemahan kanan. Hasil MRI perlu dikaitkan dengan waktu awitan dan pemeriksaan lain.\n\nCT dapat menjadi pemeriksaan cepat terutama bila kondisi akut. MRI kontras lebih sensitif untuk lesi kecil dan pola penyangatan. Angiografi diprioritaskan bila dugaan utamanya vaskular.\n\nReferensi: Infeksi neurologis pada HIV · https://pmc.ncbi.nlm.nih.gov/articles/pmid/41788392/"
+    },
+    {
+      "id": 47,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Laki-laki 35 tahun sering lupa sejak 2 bulan, gelisah, riwayat alkohol/narkoba. Diduga demensia dini akibat infeksi virus (HIV) yang menyerang otak. Bagaimana mekanisme virus mencapai jaringan otak?",
+      "source": "UB Neuropsikiatri 2022 · No. 49 · hlm. 18",
+      "correct": 0,
+      "options": [
+        "Hematogen dengan dibawa oleh monosit",
+        "Perkontinuitatum",
+        "Retrograde transport system",
+        "Anterograde transport system",
+        "Hematogen dengan dibawa oleh sel T CD4+"
+      ],
+      "explanation": "Monosit terinfeksi HIV dapat melintasi sawar darah otak dan berdiferensiasi menjadi makrofag. Mekanisme ini dikenal sebagai Trojan horse.\n\nAktivasi makrofag dan mikroglia menghasilkan mediator inflamasi yang dapat mengganggu fungsi neuron secara tidak langsung.\n\nPenyebaran perkotinuitatum berasal dari jaringan sekitar, sedangkan transpor aksonal khas sebagian virus neurotropik seperti rabies. Monosit/makrofag berperan penting dalam invasi dan persistensi HIV di SSP."
+    },
+    {
+      "id": 48,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Manakah urutan depresi sistem saraf pusat yang benar pada pemberian benzodiazepin dan barbiturat?",
+      "source": "UB Neuropsikiatri 2022 · No. 51 · hlm. 18",
+      "correct": 1,
+      "options": [
+        "Anestesi → sedasi → hipnotik → koma",
+        "Sedasi → hipnotik → anestesi → koma",
+        "Hipnotik → sedasi → koma → anestesi",
+        "Anestesi → sedasi → koma → hipnotik"
+      ],
+      "explanation": "Dengan peningkatan efek depresan, pasien menjadi tenang, lalu tidur, kehilangan kesadaran lebih dalam dan akhirnya dapat mengalami koma.\n\nUrutan ini adalah model farmakologi. Barbiturat memiliki rentang keamanan lebih sempit, sedangkan risiko benzodiazepin meningkat bersama opioid atau alkohol.\n\nPada sedasi pasien lebih tenang, tahap hipnotik mempermudah tidur, anestesi berupa penekanan lebih dalam, dan koma merupakan depresi berat. Urutan pilihan lain menempatkan efek dalam tingkat yang terbalik."
+    },
+    {
+      "id": 49,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Pekerja konstruksi 33 tahun mengeluh kesemutan jari 1 dan 2 tangan kanan, penurunan sensasi ringan ibu jari, nyeri menjalar dari leher ke tangan kanan, tes konduksi saraf carpal tunnel normal. Apa yang terlewatkan pada diagnosis sebelumnya?",
+      "source": "UB Neuropsikiatri 2022 · No. 52 · hlm. 18",
+      "correct": 1,
+      "options": [
+        "Plexopati brakialis batang bawah",
+        "Radikulopati C6–C7",
+        "Radikulopati C8–T1",
+        "Gangguan sambungan neuromuskular",
+        "Neuropati median di pergelangan tangan"
+      ],
+      "explanation": "Nyeri yang menjalar dari leher dan baal ibu jari lebih mendukung radikulopati servikal, terutama akar C6. Jari telunjuk dapat masuk daerah tumpang tindih.\n\nPada radikulopati, pemeriksaan konduksi sensorik distal dapat normal. Periksa refleks brakioradialis dan kekuatan ekstensi pergelangan untuk membantu lokalisasi.\n\nC8–T1 lebih sering mengenai sisi ulnar tangan. Lesi neuromuskular tidak memberikan baal dermatomal. Neuropati median karpal memberi keluhan distal, tetapi nyeri leher yang menjalar mengarahkan ke akar saraf."
+    },
+    {
+      "id": 50,
+      "topic": "Psikiatri Forensik",
+      "question": "Terdakwa kasus pembunuhan mengaku tidak mengingat kejadian, sementara saksi dan bukti memberatkannya. Kasus ini termasuk ruang lingkup psikiatri forensik:",
+      "source": "UB Neuropsikiatri 2022 · No. 55 · hlm. 19",
+      "correct": 3,
+      "options": [
+        "Militer",
+        "Administratif",
+        "Sipil",
+        "Kriminal"
+      ],
+      "explanation": "Dugaan tindak pidana membuat penilaian ini masuk psikiatri forensik kriminal. Amnesia perlu dibandingkan dengan riwayat, pemeriksaan mental dan informasi saksi.\n\nTidak ingat peristiwa tidak otomatis berarti tidak mampu bertanggung jawab saat peristiwa terjadi.\n\nRanah administratif atau sipil dapat mencakup kapasitas kerja dan keputusan perdata. Di sini aspek yang ditanyakan muncul dari perkara pidana."
+    },
+    {
+      "id": 51,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Apakah tanda gangguan pada kiasma optikum?",
+      "source": "UB Neuropsikiatri 2022 · No. 58 · hlm. 20",
+      "correct": 2,
+      "options": [
+        "Skotoma binasal",
+        "Homonim hemianopsia kiri",
+        "Skotoma bitemporal",
+        "Right temporal crescent defect",
+        "Homonim hemianopsia kanan"
+      ],
+      "explanation": "Serabut retina nasal kedua mata menyilang di kiasma dan membawa lapang pandang temporal. Kerusakan di pusat kiasma menghilangkan sebagian atau seluruh lapang temporal bilateral.\n\nDefek parsial dapat berupa skotoma bitemporal. Defek lengkap disebut hemianopsia bitemporal, sedangkan lesi retrokiasma biasanya homonim.\n\nDefek bitemporal menunjukkan gangguan serabut yang menyilang. Defek homonim kanan atau kiri menunjukkan jalur setelah kiasma, seperti traktus optikus, radiasi optik atau korteks visual."
+    },
+    {
+      "id": 52,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Apakah trias klasik meningitis?",
+      "source": "UB Neuropsikiatri 2022 · No. 59 · hlm. 20",
+      "correct": 0,
+      "options": [
+        "Demam, kaku leher, sakit kepala",
+        "Demam, mual, muntah",
+        "Mual, muntah, sakit kepala",
+        "Kejang, mual, muntah",
+        "Kejang, demam, sakit kepala"
+      ],
+      "explanation": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nDemam, nyeri kepala dan kaku kuduk adalah kombinasi gejala meningeal paling sesuai di antara pilihan.\n\nDalam banyak rujukan meningitis bakteri dewasa, trias klasik ialah demam, kaku kuduk dan perubahan status mental. Tidak lengkapnya trias tidak menyingkirkan meningitis.\n\nMual, muntah dan kejang dapat muncul pada meningitis, tetapi tidak merepresentasikan kombinasi meningeal terbaik di antara opsi. Kaku kuduk mendukung iritasi meningen; status mental juga penting.\n\nReferensi: WHO · Meningitis · https://www.who.int/news-room/fact-sheets/detail/meningitis/\n\nCatatan sumber awal: Trias klasik meningitis: demam, nyeri kepala, dan kaku kuduk (nuchal rigidity).\n\nKunci awal sebelum koreksi: A"
+    },
+    {
+      "id": 53,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Pasien 50 tahun dengan asma yang rutin menggunakan inhaler budesonide akan menjalani laparotomi. Kriteria ASA berapa?",
+      "source": "UB Neuropsikiatri 2022 · No. 60.1 · hlm. 20",
+      "correct": 1,
+      "options": [
+        "ASA 1",
+        "ASA 2",
+        "ASA 3",
+        "ASA 4",
+        "ASA 5"
+      ],
+      "explanation": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nASA II sesuai bila asma terkontrol, ringan dan tidak membatasi aktivitas secara bermakna. Budesonid inhalasi merupakan obat pengendali.\n\nKlasifikasi ASA menggambarkan kondisi pasien sebelum anestesi. Jenis laparotomi tidak otomatis menaikkan kelas.\n\nASA I pasien sehat, II penyakit sistemik ringan, III penyakit sistemik berat, IV ancaman terhadap nyawa, V pasien moribund yang diperkirakan tidak bertahan tanpa operasi.\n\nCatatan sumber awal: Penyakit sistemik ringan yang terkontrol baik dengan pengobatan rutin (asma terkontrol) termasuk ASA II.\n\nKunci awal sebelum koreksi: B"
+    },
+    {
+      "id": 54,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Pasien operasi tiroid dengan riwayat asma yang rutin memakai inhaler termasuk kategori ASA berapa?",
+      "source": "UB Neuropsikiatri 2022 · No. 60.2 · hlm. 20",
+      "correct": 1,
+      "options": [
+        "ASA 1",
+        "ASA 2",
+        "ASA 3",
+        "ASA 4",
+        "ASA 5"
+      ],
+      "explanation": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nDengan asumsi asma stabil tanpa keterbatasan fungsional, penyakit sistemik ringan masuk ASA II.\n\nFrekuensi obat pelega, serangan terkini dan riwayat rawat inap lebih menentukan daripada sekadar memakai inhaler. Asma berat dapat masuk kelas lebih tinggi.\n\nPemakaian inhaler tidak otomatis berarti ASA III. Keterbatasan aktivitas, frekuensi eksaserbasi, kontrol asma dan kondisi akut menentukan derajat, sehingga kelas II menggunakan asumsi penyakit ringan.\n\nCatatan sumber awal: Asma terkontrol dengan obat rutin masuk kategori ASA II.\n\nKunci awal sebelum koreksi: B"
+    },
+    {
+      "id": 55,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Apa yang menandakan mati batang otak? 1) Tidak ada refleks terhadap rangsangan cahaya; 2) Tidak dapat merespon; 3) Tidak ada refleks batang otak/pupil dilatasi; 4) Mata pin point dan napas Kussmaul.",
+      "source": "UB Neuropsikiatri 2022 · No. 61 · hlm. 20",
+      "correct": 2,
+      "options": [
+        "1, 3",
+        "2, 4",
+        "1, 2, 3",
+        "4",
+        "1, 2, 3, 4"
+      ],
+      "explanation": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nKoma tanpa respons dan hilangnya refleks batang otak termasuk refleks cahaya mendukung pilihan 1–3. Napas Kussmaul berarti masih ada upaya napas spontan.\n\nPenetapan kematian neurologis memerlukan prasyarat ketat, penyingkiran efek obat dan hipotermia serta pengujian apnea sesuai protokol. Ukuran pupil saja tidak menentukan.\n\nPernyataan 4 menunjukkan fungsi napas spontan masih ada, sehingga kombinasi yang memasukkannya tidak sesuai. Pupil tidak harus dilatasi maksimal; yang dinilai adalah responsnya serta seluruh kriteria.\n\nReferensi: Konsensus kematian neurologis · https://pmc.ncbi.nlm.nih.gov/articles/PMC10791061/\n\nCatatan sumber awal: Mati batang otak ditandai tidak adanya refleks pupil/cahaya dan tidak adanya respons motorik/batang otak (1, 2, 3). Mata pin point & napas Kussmaul bukan tanda khas mati batang otak.\n\nKunci awal sebelum koreksi: C"
+    },
+    {
+      "id": 56,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Jika terjadi fraktur di segmen servikal C5, defisit motorik apakah yang akan terjadi pada pasien?",
+      "source": "UB Neuropsikiatri 2022 · No. 62 · hlm. 21",
+      "correct": 0,
+      "options": [
+        "Tetraplegia",
+        "Paraplegia",
+        "Hemiparese"
+      ],
+      "explanation": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nCedera medula lengkap setinggi C5 dapat memutus jalur motorik ke kedua tungkai dan sebagian kedua lengan sehingga terjadi tetraplegia.\n\nFleksi siku dapat tersisa. Fraktur tulang tanpa kerusakan medula tidak selalu menyebabkan kelumpuhan.\n\nParaplegia hanya melibatkan tungkai; hemiparesis menunjukkan kelemahan satu sisi tubuh. Cedera servikal dapat melibatkan anggota gerak atas dan bawah bilateral.\n\nCatatan sumber awal: Cedera medulla spinalis servikal (C5) mengenai keempat ekstremitas sehingga menyebabkan tetraplegia (kuadriplegia).\n\nKunci awal sebelum koreksi: A"
+    },
+    {
+      "id": 57,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Jika terjadi fraktur di segmen T11–L1 (sekitar pleksus lumbosakral), apakah yang akan terjadi pada pasien?",
+      "source": "UB Neuropsikiatri 2022 · No. 63 · hlm. 21",
+      "correct": 1,
+      "options": [
+        "Tetraplegia / Quadriplegia",
+        "Paraplegia",
+        "Hemiparese"
+      ],
+      "explanation": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nCedera saraf berat di peralihan torakolumbal dapat mengenai kedua tungkai sambil mempertahankan fungsi lengan, sesuai paraplegia.\n\nDaerah ini berdekatan dengan konus dan akar kauda equina. Pola refleks dan gangguan sfingter bergantung pada struktur yang terkena.\n\nTetraplegia terkait cedera servikal, sedangkan hemiparesis lazim pada kerusakan jalur motorik unilateral. Cedera medula torakolumbal berat dapat mengakibatkan kelumpuhan kedua tungkai.\n\nCatatan sumber awal: Cedera setinggi torakal bawah atau lumbal menyebabkan kelemahan kedua ekstremitas bawah (paraplegia).\n\nKunci awal sebelum koreksi: B"
+    },
+    {
+      "id": 59,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Laki-laki 25 tahun menghambur-hamburkan barang dan tidak tidur sejak 3 hari. Sejak 15 hari terakhir sering jalan tanpa tujuan. Mendengar suara yang membicarakan dirinya dan merasa ada yang mengendalikan dirinya. Diagnosis tepat?",
+      "source": "UB Neuropsikiatri 2022 · No. 68 · hlm. 22",
+      "correct": 4,
+      "options": [
+        "Skizofrenia paranoid",
+        "Skizofrenia hebefrenik",
+        "Skizoafektif tipe manik",
+        "Skizofrenia tak terinci",
+        "Gangguan psikotik akut lir skizofrenia"
+      ],
+      "explanation": "Suara yang mengomentari pasien dan pengalaman dikendalikan mendukung psikosis menyerupai skizofrenia. Awitan cepat dengan durasi kurang dari sebulan sesuai F23.2 bila syarat lain terpenuhi.\n\nBedakan dari mania dengan menilai peningkatan energi, perubahan suasana perasaan dan hubungan waktunya dengan psikosis. Singkirkan pengaruh zat.\n\nSkizofrenia pada ICD-10 memerlukan durasi khas minimal satu bulan. Skizoafektif mengharuskan gejala afektif dan skizofrenik yang menonjol selama episode. Insomnia dan pemborosan saja belum memastikan mania.\n\nReferensi: WHO · ICD-10 F23 · https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=F23"
+    },
+    {
+      "id": 60,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Anak laki-laki 5 tahun mengalami keterlambatan motorik, kelemahan otot proksimal, kesulitan bangkit dari lantai (Gowers' sign), pseudohipertrofi betis, kakak laki-laki menderita DMD. Pernyataan yang benar terkait DMD adalah:",
+      "source": "UB Neuropsikiatri 2022 · No. 70 · hlm. 22",
+      "correct": 2,
+      "options": [
+        "DMD adalah kelainan autosomal dominan akibat mutasi gen distrofin",
+        "DMD dan limb-girdle muscular dystrophy adalah kelainan alel akibat mutasi gen distrofin",
+        "DMD adalah kelainan akibat mutasi pada gen distrofin yang terletak pada kromosom X",
+        "DMD adalah kelainan resesif autosomal akibat mutasi gen distrofin",
+        "DMD dan Becker muscular dystrophy disebabkan mutasi gen distrofin pada kromosom 4"
+      ],
+      "explanation": "Anak laki-laki dengan tanda Gowers, kelemahan proksimal dan betis besar mengarah ke distrofi otot Duchenne. Gen DMD mengode distrofin pada kromosom X.\n\nTanpa distrofin, membran serat otot rentan rusak saat kontraksi. Pembesaran betis berasal dari penggantian otot oleh lemak dan jaringan ikat.\n\nDistrofi Duchenne diwariskan terkait-X, bukan autosomal. Becker juga berkaitan dengan mutasi distrofin pada kromosom X; limb-girdle mencakup berbagai kelainan genetik lain.\n\nReferensi: StatPearls · Duchenne · https://www.ncbi.nlm.nih.gov/sites/books/NBK482346/"
+    },
+    {
+      "id": 61,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Penyakit yang ditandai proses degenerasi/demielinisasi mielin di otak adalah:",
+      "source": "UB Neuropsikiatri 2022 · No. 71 · hlm. 23",
+      "correct": 0,
+      "options": [
+        "Multiple sclerosis",
+        "Parkinson",
+        "Demensia"
+      ],
+      "explanation": "Sklerosis multipel menyebabkan peradangan dan hilangnya mielin di sistem saraf pusat. Plak dapat muncul di otak, saraf optik atau medula spinalis.\n\nKata demielinisasi saja belum spesifik. Cari distribusi lesi khas dan bukti perjalanan penyakit yang mendukung.\n\nParkinson terutama melibatkan degenerasi neuron dopaminergik substantia nigra. Demensia adalah sindrom penurunan kognitif. MS merupakan penyakit demielinisasi autoimun SSP."
+    },
+    {
+      "id": 62,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Laki-laki 36 tahun terkena bola futsal di mata kanan. Akumulasi darah di COA mengisi 1/2 bilik mata depan. Termasuk klasifikasi hifema berapa?",
+      "source": "UB Neuropsikiatri 2022 · No. 72 · hlm. 23",
+      "correct": 1,
+      "options": [
+        "Hifema 1",
+        "Hifema 2",
+        "Hifema 3",
+        "Hifema 4",
+        "Microhifema"
+      ],
+      "explanation": "Darah yang mengisi setengah bilik mata depan masuk hifema derajat II, yaitu sepertiga sampai setengah bilik.\n\nDerajat III melebihi setengah tetapi belum memenuhi seluruh bilik. Darah di sini berada di depan iris, berbeda dari perdarahan vitreus.\n\nDerajat I kurang dari sepertiga, II sepertiga hingga setengah, III lebih dari setengah tetapi tidak penuh, IV memenuhi bilik depan. Mikrohifema hanya berupa sel darah tanpa lapisan darah nyata."
+    },
+    {
+      "id": 65,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Laki-laki 34 tahun sering terbangun malam hari, cemas sepanjang hari, pikiran melayang saat mau tidur, dan bangun pagi merasa lelah. Hal apakah yang harus didapatkan dari anamnesis untuk menunjang diagnosis insomnia?",
+      "source": "UB Neuropsikiatri 2022 · No. 75 · hlm. 24",
+      "correct": 4,
+      "options": [
+        "Gangguan mood yang menetap",
+        "Hendaya pada fungsi pekerjaan",
+        "Hendaya pada fungsi sosial",
+        "Adanya keluhan fisik",
+        "Ketidakpuasan akan kualitas dan kuantitas tidur"
+      ],
+      "explanation": "Keluhan subjektif tidak puas terhadap tidur menghubungkan sering terbangun dengan rasa tidak segar dan gangguan fungsi siang hari.\n\nPastikan kesempatan tidur cukup, lalu tanyakan frekuensi, lama keluhan, kecemasan dan kebiasaan memakai stimulan.\n\nGangguan fungsi pekerjaan dan sosial merupakan dampak penting insomnia. Mood menetap dan keluhan fisik bisa menjadi komorbid. Opsi E menangkap keluhan utama kualitas atau kuantitas tidur."
+    },
+    {
+      "id": 66,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Apakah farmakoterapi neuropati diabetik yang merupakan preparat antioksidan?",
+      "source": "UB Neuropsikiatri 2022 · No. 76 · hlm. 24",
+      "correct": 2,
+      "options": [
+        "Paroxetine",
+        "Aldose reductase inhibitor",
+        "Alpha lipoic acid",
+        "Amitriptilin",
+        "Ibuprofen"
+      ],
+      "explanation": "Asam alfa-lipoat berperan sebagai kofaktor metabolik dengan aktivitas antioksidan. Kata antioksidan membedakannya dari obat yang memodulasi transmisi nyeri.\n\nPertanyaan menguji golongan senyawa. Manfaat klinis untuk neuropati tidak konsisten dan pengendalian diabetes tetap penting.\n\nParoksetin menghambat reuptake serotonin, amitriptilin merupakan antidepresan trisiklik, ibuprofen adalah NSAID, dan inhibitor aldose reductase menarget jalur poliol. Asam alfa-lipoat dikenali melalui efek antioksidannya."
+    },
+    {
+      "id": 71,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Perempuan 24 tahun berkeyakinan wajahnya sangat jelek dan menjijikkan padahal penampilannya normal. Pernah mengalami depresi berat dan cemas. Diagnosis yang tepat?",
+      "source": "UB Neuropsikiatri 2022 · No. 85 · hlm. 26",
+      "correct": 2,
+      "options": [
+        "Gangguan konversi",
+        "Gangguan somatisasi",
+        "Body dysmorphic disorder",
+        "Gangguan cemas dengan depresi",
+        "Gangguan depresi berat dengan gejala psikotik"
+      ],
+      "explanation": "Perhatian berlebihan pada kekurangan penampilan yang hampir tidak terlihat oleh orang lain mengarah ke gangguan dismorfik tubuh.\n\nTanyakan kebiasaan berulang seperti mengecek cermin, membandingkan wajah atau mencari kepastian serta dampaknya pada fungsi sehari-hari.\n\nGangguan konversi melibatkan gejala neurologis fungsional, somatisasi berfokus gejala fisik, dan depresi psikotik membutuhkan episode depresi nyata. Pada BDD fokusnya cacat penampilan yang dirasakan."
+    },
+    {
+      "id": 72,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Laki-laki 25 tahun dibacok di punggung. Hemiplegi sinistra dan hilangnya sensasi nyeri serta suhu kontralateral lesi. Diagnosis?",
+      "source": "UB Neuropsikiatri 2022 · No. 87 · hlm. 26",
+      "correct": 0,
+      "options": [
+        "Brown-Séquard syndrome",
+        "Complete spinal transection",
+        "Central cord syndrome",
+        "Posterior cord syndrome",
+        "Anterior cord syndrome"
+      ],
+      "explanation": "Hemilesi medula kiri mengganggu traktus kortikospinal kiri yang sudah menyilang di medula oblongata. Kelemahan terjadi di sisi lesi.\n\nSerabut nyeri dan suhu menyilang di medula spinalis. Sensasi tersebut berkurang di sisi kanan mulai beberapa segmen di bawah cedera.\n\nPada transeksi komplet, motorik dan sensorik bilateral hilang. Sindrom sentral sering lebih memengaruhi lengan; posterior terutama propriosepsi; anterior memengaruhi motorik dan nyeri-suhu bilateral.\n\nReferensi: NLM · Brown-Séquard · https://www.ncbi.nlm.nih.gov/mesh/68018437"
+    },
+    {
+      "id": 73,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Perempuan 30 tahun akan menjalani MRM, tampak gelisah, cemas, susah tidur saat visite preanestesi. TD 140/90, nadi 104x/menit. Obat oral untuk mengatasi kecemasan pasien?",
+      "source": "UB Neuropsikiatri 2022 · No. 88 · hlm. 27",
+      "correct": 2,
+      "options": [
+        "Paracetamol",
+        "Ondansetron",
+        "Alprazolam",
+        "Ranitidin",
+        "Esilgan"
+      ],
+      "explanation": "Alprazolam dapat mengurangi kecemasan melalui penguatan transmisi GABA-A. Konteks soal adalah ansiolisis oral sebelum operasi.\n\nJelaskan prosedur dan nilai penyebab takikardia terlebih dahulu. Pemilihan premedikasi perlu mempertimbangkan obat lain, fungsi napas dan pemantauan anestesi.\n\nParasetamol analgesik, ondansetron antiemetik, ranitidin penghambat H2. Esilgan merupakan nama dagang estazolam, hipnotik benzodiazepin. Alprazolam adalah pilihan ansiolitik yang diharapkan soal."
+    },
+    {
+      "id": 75,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Laki-laki 60 tahun pasca stroke berbicara LANCAR namun tidak dapat menyebut nama benda, tidak mengerti perintah verbal, dan tidak mampu mengulang kata. Afasia jenis apa?",
+      "source": "UB Neuropsikiatri 2022 · No. 90 · hlm. 27",
+      "correct": 4,
+      "options": [
+        "Afasia konduksi",
+        "Afasia Broca",
+        "Afasia anomik",
+        "Afasia global",
+        "Afasia Wernicke"
+      ],
+      "explanation": "Bicara lancar dengan pemahaman dan pengulangan terganggu merupakan pola afasia Wernicke, biasanya akibat lesi temporal posterior hemisfer dominan.\n\nPada afasia konduksi, pengulangan buruk tetapi pemahaman relatif baik. Pada afasia Broca, bicara justru tidak lancar.\n\nAfasia anomik terutama penamaan terganggu dengan pemahaman relatif baik. Afasia global menimbulkan gangguan berat produksi dan pemahaman. Di sini kelancaran bicara disertai pemahaman buruk mengarah Wernicke."
+    },
+    {
+      "id": 77,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Pernyataan manakah yang TIDAK sesuai tentang kenaikan tekanan intrakranial (TIK)?",
+      "source": "UB Neuropsikiatri 2022 · No. 92 · hlm. 27",
+      "correct": 0,
+      "options": [
+        "Akumulasi CO₂ menyebabkan vasokonstriksi",
+        "Volume darah di pembuluh darah meningkat",
+        "Volume otak meningkat",
+        "Jaringan otak bergeser dari kompartemen tekanan tinggi ke rendah",
+        "Saat dekompensasi, TIK melonjak tinggi dan menyebabkan herniasi"
+      ],
+      "explanation": "Pernyataan yang keliru adalah CO₂ menyebabkan vasokonstriksi. Kenaikan CO₂ menurunkan pH di sekitar pembuluh otak sehingga terjadi vasodilatasi.\n\nVolume darah intrakranial dapat meningkat dan menaikkan tekanan bila ruang kompensasi terbatas. Penurunan CO₂ memberi efek sebaliknya.\n\nDoktrin Monro–Kellie menyatakan volume jaringan otak, darah dan LCS berada di ruang tengkorak terbatas. Peningkatan volume akhirnya menimbulkan penurunan perfusi dan risiko herniasi."
+    },
+    {
+      "id": 78,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Perempuan 20 tahun mengalami beberapa episode sesak napas mendadak, keringat dingin, berdebar, takut mati dalam 1 bulan terakhir (lab & EKG normal). Akibatnya ia takut keluar rumah sendirian sehingga mengganggu sosial/pekerjaan. Diagnosis?",
+      "source": "UB Neuropsikiatri 2022 · No. 93 · hlm. 27",
+      "correct": 0,
+      "options": [
+        "Gangguan panik dengan agorafobia",
+        "Gangguan cemas menyeluruh",
+        "Fobia sosial",
+        "Gangguan obsesif kompulsif",
+        "Gangguan panik tanpa agorafobia"
+      ],
+      "explanation": "Episode mendadak berupa berdebar, sesak dan takut mati menyerupai serangan panik. Penghindaran keluar rumah dapat mencerminkan takut sulit memperoleh bantuan saat serangan.\n\nPastikan serangan tak terduga, kekhawatiran menetap dan situasi yang dihindari. Kriteria durasi agorafobia bergantung pada klasifikasi.\n\nPada GAD kecemasan lebih menetap dalam banyak bidang. Fobia sosial berpusat pada evaluasi orang lain, OCD pada obsesi dan kompulsi. Penghindaran lokasi karena sulit mendapat bantuan mendukung unsur agorafobia."
+    },
+    {
+      "id": 79,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Laki-laki 34 tahun ditemukan dengan luka robek di leher memegang pisau. >1 bulan merasa dikejar/akan dibunuh dan mendengar suara menyuruh bunuh diri. Diagnosis?",
+      "source": "UB Neuropsikiatri 2022 · No. 94 · hlm. 28",
+      "correct": 1,
+      "options": [
+        "Depresi berat dengan gejala psikotik",
+        "Skizofrenia paranoid",
+        "Skizofrenia hebefrenik",
+        "Gangguan waham menetap",
+        "Gangguan psikotik akut lir skizofrenia"
+      ],
+      "explanation": "Waham kejar dan halusinasi perintah selama lebih dari sebulan mendukung psikosis dengan gejala paranoid dalam kerangka ICD-10 setelah penyebab lain disingkirkan.\n\nCedera aktual dan suara yang memerintah tindakan berbahaya menunjukkan risiko segera. Penanganan luka, pengawasan dan evaluasi psikiatri darurat menjadi prioritas.\n\nWaham dan halusinasi menonjol tanpa disorganisasi dominan mendukung istilah paranoid dalam konteks ujian. Gangguan waham biasanya tanpa gejala skizofrenik khas yang jelas; informasi mood tetap diperlukan."
+    },
+    {
+      "id": 80,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Pada CT scan kepala didapatkan gambaran lesi \"biconvex\" (lenticular). Jenis perdarahan intrakranial apakah itu?",
+      "source": "UB Neuropsikiatri 2022 · No. 95 · hlm. 28",
+      "correct": 3,
+      "options": [
+        "Perdarahan subarakhnoid",
+        "Perdarahan intraserebral",
+        "Hematoma subdural",
+        "Hematoma epidural",
+        "Higroma subdural"
+      ],
+      "explanation": "Darah di antara tulang tengkorak dan dura mendorong dura ke dalam. Perlekatan dura pada sutura membatasi sebaran sehingga tampak seperti lensa bikonveks.\n\nHematoma subdural menyusuri permukaan otak dan umumnya berbentuk bulan sabit.\n\nSAH tampak mengikuti sisterna dan sulkus, ICH berada di jaringan otak, SDH berbentuk bulan sabit, higroma adalah koleksi cairan subdural. Bikonveks sangat mendukung EDH.\n\nReferensi: NICE · Cedera kepala · https://www.nice.org.uk/guidance/ng232/chapter/Recommendations"
+    },
+    {
+      "id": 82,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Anak perempuan 6 tahun 3 bulan demam tidak tinggi 3 minggu, kejang fokal kanan, kelemahan anggota gerak kanan, muntah, nyeri kepala, riwayat keluar cairan kuning dari telinga. Diagnosis?",
+      "source": "UB Neuropsikiatri 2022 · No. 98 · hlm. 30",
+      "correct": 0,
+      "options": [
+        "Abses otak",
+        "Ensefalitis",
+        "Multiple sklerosis",
+        "Malaria serebral",
+        "Meningitis bakterial"
+      ],
+      "explanation": "Otorea kronis menunjukkan kemungkinan infeksi telinga yang menyebar ke intrakranial. Demam subakut disertai kejang fokal, hemiparesis dan muntah mendukung abses otak.\n\nDefisit kanan mengarah ke lesi jalur motorik kiri. Pencitraan otak diperlukan untuk membedakan abses dari tumor dan menilai efek massa.\n\nEnsefalitis dan meningitis dapat menimbulkan kejang serta demam, tetapi kombinasi sumber telinga dan defisit fokal subakut sangat mendukung lesi ruang berupa abses.\n\nReferensi: Merck Manual · Abses otak · https://www.merckmanuals.com/professional/neurologic-disorders/brain-infections/brain-abscess"
+    },
+    {
+      "id": 84,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Gambaran radiologi paling mungkin pada MRI kepala dengan kontras (skenario infeksi oportunistik/abses/toksoplasmosis SSP):",
+      "source": "UB Neuropsikiatri 2022 · No. 101 · hlm. 31",
+      "correct": 2,
+      "options": [
+        "Leptomeningeal enhancement",
+        "Pachymeningeal enhancement",
+        "Multiple ring / nodular enhancement lesion",
+        "Lesi hipointens dengan ring enhancement daerah epidural",
+        "Lesi hipointens intraserebral"
+      ],
+      "explanation": "Pada toksoplasmosis serebral, fokus nekrosis dapat dikelilingi jaringan radang yang menyangat setelah kontras. Lesi sering multipel dengan edema sekitar, termasuk di ganglia basalis.\n\nPola cincin juga dapat terlihat pada abses lain, tuberkuloma dan limfoma. Kaitkan dengan status imun dan pemeriksaan penunjang.\n\nLeptomeningeal enhancement mengikuti pia dan sulkus, pachymeningeal mengikuti dura. Lesi toksoplasma khas berada pada parenkim dengan penyangatan cincin atau nodul.\n\nReferensi: Infeksi neurologis pada HIV · https://pmc.ncbi.nlm.nih.gov/articles/pmid/41788392/"
+    },
+    {
+      "id": 85,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Manakah pernyataan berikut yang benar mengenai penyembuhan luka?",
+      "source": "UB Neuropsikiatri 2022 · No. 102 · hlm. 31",
+      "correct": 2,
+      "options": [
+        "Bekas jahitan dapat dikurangi dengan jahitan polifilamen",
+        "Kekuatan tarikan bekas luka mencapai kulit normal",
+        "Jaringan parut bekas luka terus mengalami maturasi selama 3 bulan",
+        "Keloid mengandung banyak kolagen tipe B",
+        "Parut hipertrofi meluas ke luar batas sayatan sebelumnya"
+      ],
+      "explanation": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nParut masih mengalami penataan kolagen selama tiga bulan pertama dan dapat terus berubah hingga setahun atau lebih. Tiga bulan bukan batas akhir mutlak.\n\nKekuatan tarik biasanya tidak kembali sepenuhnya. Parut hipertrofik tetap dalam batas luka, sedangkan keloid melampauinya.\n\nKekuatan parut tidak sepenuhnya kembali normal. Keloid tumbuh melampaui batas luka asal, sedangkan hipertrofik tetap terbatas. Pemilihan benang saja bukan penentu bentuk parut.\n\nReferensi: Maturasi parut · https://pmc.ncbi.nlm.nih.gov/articles/PMC13795995/\n\nCatatan sumber awal: Kunci dokumen memilih C (fase maturasi/remodeling jaringan parut berlangsung berbulan-bulan; parut hipertrofi tidak meluas ke luar batas luka).\n\nKunci awal sebelum koreksi: C"
+    },
+    {
+      "id": 86,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Anak 5 tahun sering terdiam tiba-tiba beberapa detik saat bermain lalu langsung kembali beraktivitas normal. Diagnosis?",
+      "source": "UB Neuropsikiatri 2022 · No. 103 · hlm. 31",
+      "correct": 2,
+      "options": [
+        "Kejang fokal",
+        "Kejang general tonik klonik",
+        "Kejang petit mal seizure (absence)",
+        "Kejang miotonik",
+        "Drop seizure in activity"
+      ],
+      "explanation": "Henti aktivitas selama beberapa detik dengan pemulihan langsung khas bangkitan absans. EEG pada absans tipikal sering menunjukkan kompleks gelombang paku sekitar 3 Hz yang menyeluruh.\n\nKejang fokal dengan gangguan kesadaran sering lebih lama dan dapat diikuti kebingungan. Melamun biasa lebih mudah diputus dengan panggilan.\n\nBangkitan tonik-klonik disertai kaku dan hentakan; atonik dapat membuat pasien jatuh. Pada absans, pasien dapat berhenti berbicara atau bermain sebentar dan segera kembali ke aktivitas."
+    },
+    {
+      "id": 87,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Laki-laki (pelaut) nyeri kepala, tidak muntah. CT scan menunjukkan tanda abses. Pemeriksaan radiologi lanjutan yang paling cocok?",
+      "source": "UB Neuropsikiatri 2022 · No. 104 · hlm. 31",
+      "correct": 1,
+      "options": [
+        "MRA",
+        "MRI + Kontras",
+        "DSA",
+        "CTA",
+        "USG"
+      ],
+      "explanation": "MRI kontras memperjelas kapsul abses, edema dan lesi kecil. Sekuens difusi dapat menunjukkan hambatan difusi di pusat berisi pus.\n\nHal ini membantu membedakan abses piogenik dari tumor nekrotik, meskipun interpretasi tetap memerlukan konteks klinis.\n\nAngiografi MR, CT atau DSA terutama menilai pembuluh. USG bukan pemeriksaan rutin parenkim otak dewasa; MRI kontras dapat menunjukkan lesi abses dan edema di sekitarnya.\n\nReferensi: Merck Manual · Abses otak · https://www.merckmanuals.com/professional/neurologic-disorders/brain-infections/brain-abscess"
+    },
+    {
+      "id": 88,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Apakah gangguan yang menyebabkan kelainan pada penyakit multiple sklerosis?",
+      "source": "UB Neuropsikiatri 2022 · No. 1 · hlm. 2",
+      "correct": 1,
+      "options": [
+        "Pelebaran ventrikel otak",
+        "Kerusakan mielin pada saraf",
+        "Terjadi gangguan pada pembuluh darah",
+        "Neurotoksin pada otak",
+        "Peradangan parenkim otak karena infeksi virus"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nPada sklerosis multipel, respons imun merusak mielin yang dibentuk oligodendrosit di sistem saraf pusat. Hantaran impuls menjadi lambat atau terblokir.\n\nSel Schwann membentuk mielin perifer. Lokasi kerusakan inilah yang membedakan penyakit ini dari neuropati demielinisasi perifer.\n\nPelebaran ventrikel bukan mekanisme utama MS. Gangguan vaskular dapat menyebabkan lesi substansia alba, namun MS adalah peradangan demielinisasi imun, bukan ensefalitis akibat virus.\n\nCatatan sumber awal: Koreksi Klinis (Kunci asli dokumen: e. Peradangan parenkim otak karena infeksi virus): Multiple sklerosis adalah penyakit autoimun demielinisasi SSP yang menyebabkan kerusakan mielin pada saraf (opsi b).\n\nKunci awal sebelum koreksi: B"
+    },
+    {
+      "id": 90,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang mahasiswa 21 tahun gugup di keramaian terutama saat menjadi pusat perhatian. Saat mengantre di poliklinik ia memilih duduk di dekat kamar kecil. Nilainya menurun karena menghindari presentasi di kelas; saat maju ia pusing, berdebar, gemetar, dan tidak bisa bicara. Diagnosis yang paling tepat adalah:",
+      "source": "UB Neuropsikiatri 2022 · No. 11 · hlm. 4",
+      "correct": 3,
+      "options": [
+        "Gangguan cemas pascatrauma (PTSD)",
+        "Gangguan panik",
+        "Gangguan campuran cemas-depresi",
+        "Sosial fobik (Social anxiety disorder)",
+        "Gangguan cemas menyeluruh"
+      ],
+      "explanation": "Catatan sumber: Koreksi Klinis.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nKeluhan terutama timbul saat diperhatikan dan dinilai orang lain. Penghindaran presentasi sampai prestasi terganggu mendukung gangguan kecemasan sosial.\n\nPada gangguan panik, serangan dapat terjadi tanpa pencetus sosial. Pada agorafobia, kekhawatiran berpusat pada sulit melarikan diri atau memperoleh bantuan.\n\nPTSD memerlukan riwayat trauma dan gejala terkait trauma. Gangguan campuran cemas-depresi membutuhkan gejala keduanya, GAD kecemasan luas, dan panik tidak khusus dipicu penilaian sosial.\n\nCatatan sumber awal: Koreksi Klinis (Kunci asli dokumen: b. Gangguan Panik): Ketakutan dan penghindaran spesifik pada situasi sosial/menjadi pusat perhatian (seperti presentasi) adalah Fobia Sosial (d. Sosial Fobik), bukan gangguan panik.\n\nKunci awal sebelum koreksi: D"
+    },
+    {
+      "id": 92,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Apakah perbedaan utama antara anestesi spinal dan anestesi epidural?",
+      "source": "UB Neuropsikiatri 2022 · No. 26 · hlm. 10",
+      "correct": 1,
+      "options": [
+        "Jenis obat anestetik lokal yang digunakan",
+        "Anestesi epidural banyak digunakan untuk penanganan nyeri pasca bedah"
+      ],
+      "explanation": "Catatan sumber: Opsi Tidak Lengkap.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nPerbedaan pokok adalah lokasi obat. Spinal masuk ke cairan subaraknoid, sedangkan epidural berada di luar dura dan dapat menggunakan kateter.\n\nKateter memungkinkan analgesia pascaoperasi berkelanjutan. Obat lokal serupa bisa digunakan pada kedua teknik sehingga jenis obat bukan pembeda utama.\n\nObat spinal disuntikkan ke cairan serebrospinal dan umumnya memiliki onset cepat. Epidural diberikan di ruang epidural dengan onset relatif bertahap dan dapat dititrasi melalui kateter.\n\nCatatan sumber awal: Anestesi epidural sering memakai kateter sehingga ideal untuk memperpanjang blok dan tatalaksana nyeri pascabedah.\n\nKunci awal sebelum koreksi: B"
+    },
+    {
+      "id": 113,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang anak tiba-tiba berteriak, kemudian seluruh tubuh kaku dan menghentak-hentak selama 2–3 menit. Tipe kejang apakah ini?",
+      "source": "UB Neuropsikiatri 2022 · No. 65 · hlm. 21",
+      "correct": 0,
+      "options": [
+        "General onset, generalized tonic-clonic epilepsy",
+        "Focal onset"
+      ],
+      "explanation": "Catatan sumber: Opsi Tidak Lengkap.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nKaku menyeluruh merupakan fase tonik dan hentakan berulang merupakan fase klonik. Urutan ini mendukung bangkitan tonik-klonik bilateral.\n\nAwitan fokal yang cepat menyebar belum tersingkir. Satu bangkitan saja tidak otomatis menetapkan epilepsi.\n\nFase tonik-klonik menggambarkan jenis bangkitan, tetapi tidak menentukan awitan. Tanpa informasi awal atau EEG, awitan umum dan fokal menjadi bilateral belum sepenuhnya dapat dipisahkan.\n\nCatatan sumber awal: Teriakan awal diikuti fase tonik (kaku) dan klonik (menghentak) bilateral khas untuk kejang umum tonik-klonik (grand mal).\n\nKunci awal sebelum koreksi: A"
+    },
+    {
+      "id": 120,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang anak sedang bermain, tiba-tiba terdiam beberapa saat lalu kembali beraktivitas normal. Apa nama kondisi tersebut?",
+      "source": "UB Neuropsikiatri 2022 · No. 67 · hlm. 22",
+      "correct": 0,
+      "options": [
+        "Epilepsy childhood absence type",
+        "Epilepsy general tonic clonic"
+      ],
+      "explanation": "Catatan sumber: Opsi Tidak Lengkap.\n\nEpisode singkat terputusnya aktivitas dengan pemulihan langsung mendukung bangkitan absans tipikal pada anak.\n\nTanyakan frekuensi, respons saat dipanggil dan kedipan kelopak. EEG membantu memastikan sindrom epilepsi absans anak.\n\nAbsans tidak selalu disertai gerakan motorik mencolok; kedipan atau gerakan kecil dapat muncul. Tonik-klonik biasanya berlangsung lebih lama dengan fase pascakejang."
+    },
+    {
+      "id": 129,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Laki-laki 30 tahun dengan riwayat poliomielitis masa kecil, kaki kanan lebih kecil dan lemah. Bagian mana yang mengalami kerusakan?",
+      "source": "UB Neuropsikiatri 2022 · No. 86 · hlm. 26",
+      "correct": 0,
+      "options": [
+        "Saraf di cornu anterior mengalami nekrosis (akson tidak berfungsi sehingga atrofi otot)",
+        "Kerusakan terletak pada saraf femur",
+        "Kerusakan terletak pada (lupa pilihannya)",
+        "Epifisis tulang femur tidak sempurna",
+        "Kerusakan terletak pada otot paha"
+      ],
+      "explanation": "Catatan sumber: Opsi Tidak Lengkap.\n\nPoliovirus dapat menghancurkan badan sel neuron motorik bawah di kornu anterior medula. Hilangnya persarafan menyebabkan kelemahan lemas dan atrofi asimetris.\n\nRefleks dapat berkurang sementara sensasi relatif terjaga. Ini membedakannya dari cedera traktus motorik atas.\n\nKornu anterior mengandung badan sel neuron motorik bawah; lesinya menyebabkan atrofi akibat denervasi. Kelainan otot primer dan saraf femoralis tidak menjelaskan riwayat khas poliomielitis sebaik kerusakan medula."
+    }
+  ],
+  "recall": [
+    {
+      "id": 11,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Perempuan 45 tahun (petani) datang dengan penurunan kesadaran, kejang, demam tinggi, dan bintik kemerahan di kulit. Didiagnosis ensefalitis viral. Apakah gambaran LCS yang sesuai?",
+      "source": "UB Neuropsikiatri 2022 · No. 15 · hlm. 6",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nPola yang dicari ialah peningkatan sel mononuklear, protein normal atau sedikit meningkat, dan glukosa relatif terjaga dibanding darah.\n\nPada infeksi bakteri piogenik biasanya neutrofil dominan dan glukosa turun. Ruam serta demam tinggi tetap perlu evaluasi segera untuk infeksi bakteri berat.\n\nA dan E sama-sama mungkin pada meningitis atau ensefalitis virus karena protein dapat normal atau meningkat ringan-sedang. B lebih khas bakteri piogenik, C mendekati LCS normal, D tidak menggambarkan pola viral tipikal. Soal tidak memiliki satu kunci yang memadai.\n\nReferensi: Merck Manual · Pola LCS pada meningitis · https://www.merckmanuals.com/professional/multimedia/table/cerebrospinal-fluid-findings-in-meningitis\n\nCatatan sumber awal: Ensefalitis/meningitis viral khas dengan LCS jernih, pleositosis sedang (dominasi sel mononuklear/limfosit), protein normal hingga sedikit meningkat, dan glukosa normal.\n\nKunci awal sebelum koreksi: A\n\nPilihan dalam sumber:\nA. LCS jernih, leukosit rata-rata 80/mm³, protein 15–50 mg/dL, glukosa 45–100 mg/dL, dominasi mononuklear\nB. LCS purulen, leukosit rata-rata 800/mm³, protein >100 mg/dL, glukosa <45 mg/dL, dominasi PMN\nC. LCS jernih, leukosit 0–5/mm³, protein 15–50 mg/dL, glukosa 45–100 mg/dL, dominasi mononuklear\nD. LCS purulen, leukosit rata-rata 80/mm³, protein 15–50 mg/dL, glukosa 45–100 mg/dL, dominasi PMN\nE. LCS jernih, leukosit rata-rata 100/mm³, protein 50–100 mg/dL, glukosa 45–100 mg/dL, dominasi mononuklear"
+    },
+    {
+      "id": 16,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Laki-laki 56 tahun mengalami resting tremor (pill-rolling tremor) tanpa rigiditas, akinesia/bradikinesia, maupun instabilitas postural. Termasuk kategori Parkinson disease yang mana?",
+      "source": "UB Neuropsikiatri 2022 · No. 20 · hlm. 7",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nTremor istirahat menyerupai gerakan menggulung pil mendukung kecurigaan Parkinson. Label possible mengikuti skema lama pada paket.\n\nKriteria MDS mensyaratkan bradikinesia disertai tremor istirahat atau rigiditas untuk menetapkan parkinsonisme. Tremor saja belum cukup.\n\nDalam konsep lama possible bisa dipertimbangkan pada satu tanda motorik kardinal. Probable dan definite perlu dukungan tambahan. Dalam praktik sekarang, evaluasi tremor esensial, efek obat dan sindrom parkinsonisme.\n\nReferensi: Gejala motorik Parkinson · https://pubmed.ncbi.nlm.nih.gov/40185522/\n\nCatatan sumber awal: Gejala TRAP (Tremor, Rigidity, Akinesia, Postural instability): Possible = 1 gejala TRAP, Probable = 2 gejala TRAP, Definite = ≥2 gejala TRAP + respons levodopa/gejala pendukung lain.\n\nKunci awal sebelum koreksi: A\n\nPilihan dalam sumber:\nA. Possible Parkinson disease\nB. Probable Parkinson disease\nC. Definite Parkinson disease"
+    },
+    {
+      "id": 20,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Efek samping dari penggunaan donepezil (inhibitor asetilkolinesterase) adalah:",
+      "source": "UB Neuropsikiatri 2022 · No. 22 · hlm. 8",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nDonepezil menghambat pemecahan asetilkolin. Peningkatan aktivitas muskarinik di saluran cerna merangsang kontraksi sehingga muncul kram, mual atau diare.\n\nEfek antikolinergik seperti mulut kering dan konstipasi justru berlawanan dengan mekanisme ini.\n\nA dan E sama-sama efek kolinergik yang dapat terjadi. B merupakan pengalaman perseptual; C dan D lebih khas gangguan motorik ekstrapiramidal. Soal tidak menyebut efek yang paling sering atau konteks untuk memilih A dibanding E.\n\nReferensi: DailyMed · Informasi donepezil · https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=98e451e1-e4d7-4439-a675-c5457ba20975\n\nCatatan sumber awal: Sesuai slide dr. Pagan: peningkatan aktivitas kolinergik akibat inhibitor kolinesterase menyebabkan diare, kram perut (abdominal cramps), bradikardia, dan mual.\n\nKunci awal sebelum koreksi: A\n\nPilihan dalam sumber:\nA. Abdominal cramp\nB. Deja vu\nC. Rigiditas\nD. Bradikinesia\nE. Mual muntah"
+    },
+    {
+      "id": 24,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Pria 30 tahun (pembalap) mengalami kecelakaan setelah mengebut dengan penglihatan terfokus ke satu titik. Saksi melihat ia mengonsumsi sesuatu sebelum berkendara. Kemungkinan zat tersebut adalah:",
+      "source": "UB Neuropsikiatri 2022 · No. 27 · hlm. 10",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nAmfetamin adalah hipotesis paket karena stimulan dapat meningkatkan kewaspadaan, impulsivitas dan perilaku berisiko.\n\nFokus menyempit dan mengebut tidak khas untuk satu zat. Riwayat paparan, pupil, suhu, nadi dan pemeriksaan lain diperlukan.\n\nSabu (metamfetamin) sendiri satu kelompok dengan amfetamin sehingga A dan E tumpang tindih. Opioid dan sedatif lebih sering menekan kesadaran; LSD dapat mengubah persepsi. Gejala tunggal tidak memastikan zat.\n\nCatatan sumber awal: Sesuai slide dr. Nila: amfetamin (stimulan SSP) dapat memicu euforia, perilaku mengebut/berisiko, dan gangguan persepsi visual (tunnel vision).\n\nKunci awal sebelum koreksi: E\n\nPilihan dalam sumber:\nA. Shabu\nB. Opioid\nC. Pil koplo\nD. LSD\nE. Amfetamin"
+    },
+    {
+      "id": 25,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Laki-laki 32 tahun datang dengan gejala tidak mau diam dan psikosis berat. Obat apakah yang tepat diberikan?",
+      "source": "UB Neuropsikiatri 2022 · No. 28 · hlm. 10",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nRisperidon memodulasi sinyal D2 dan serotonin 5-HT2A sehingga dapat mengurangi gejala psikotik. Sediaan oral masuk akal bila pasien kooperatif.\n\nAgitasi berat perlu pengamanan, deeskalasi dan evaluasi penyebab medis atau zat. Skenario tidak menetapkan satu obat atau rute terbaik.\n\nRisperidon, haloperidol dan olanzapin semuanya antipsikotik. Efek samping dan rute berbeda; pemilihan bergantung diagnosis, kondisi fisik, respons sebelumnya serta keamanan penanganan agitasi. Tidak ada satu opsi yang pasti.\n\nReferensi: NICE · Pemilihan antipsikotik · https://www.nice.org.uk/guidance/cg178\n\nCatatan sumber awal: Kunci dokumen memilih A. Risperidone (antipsikotik atipikal/generasi kedua dengan risiko efek ekstrapiramidal lebih rendah dibanding haloperidol).\n\nKunci awal sebelum koreksi: A\n\nPilihan dalam sumber:\nA. Risperidone\nB. Haloperidol\nC. Olanzapine"
+    },
+    {
+      "id": 29,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Pada kasus jatuh dari ketinggian 4 m (GCS 15, kedua kaki flaccid, defisit sensorik setinggi pubis ke bawah, refleks sfingter ani negatif), di mana letak cedera pasien?",
+      "source": "UB Neuropsikiatri 2022 · No. 31.2 · hlm. 11",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nDaerah pubis mendekati peralihan dermatom T12–L1. Kelumpuhan tungkai dengan lengan utuh mengarah ke cedera di bawah pembesaran servikal.\n\nSegmen medula dan nomor vertebra tidak sejajar. Pemeriksaan sensorik lengkap, fungsi sakral dan pencitraan diperlukan untuk menentukan lokasi tulang secara tepat.\n\nParaplegia dengan batas sensorik dekat pubis dapat berasal dari segmen torakolumbal atau cedera struktur sekitar konus. Cedera sakral cenderung lebih dominan gangguan sakral; lesi servikal dapat mengenai lengan.\n\nCatatan sumber awal: Cedera pada segmen lumbal menyebabkan paraplegia flaksid dan gangguan refleks sfingter ani.\n\nKunci awal sebelum koreksi: C\n\nPilihan dalam sumber:\nA. Cranial\nB. Sacral\nC. Lumbal\nD. Cervical\nE. Thoracal"
+    },
+    {
+      "id": 30,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Laki-laki mengalami meningitis berulang sebanyak 7 kali dalam setahun. Apa penyebab meningitis berulang?",
+      "source": "UB Neuropsikiatri 2022 · No. 34.5 · hlm. 11",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nKebocoran cairan serebrospinal dapat menghubungkan ruang subaraknoid dengan hidung atau telinga sehingga bakteri berulang kali masuk.\n\nCari riwayat trauma, operasi, rinorea atau otorea jernih. Defisiensi imun juga perlu dipertimbangkan, terutama bila patogennya berulang sama.\n\nA dan C adalah istilah sinonim sehingga keduanya benar. Otitis juga dapat memicu penyebaran infeksi ke SSP. Sklerosis bukan mekanisme umum meningitis bakterial berulang.\n\nCatatan sumber awal: Kebocoran cairan serebrospinal (CSF leak) pascatrauma atau defek tulang merupakan penyebab klasik meningitis bakterial berulang.\n\nKunci awal sebelum koreksi: A\n\nPilihan dalam sumber:\nA. CSF bocor (kebocoran LCS)\nB. Sklerosis\nC. Kebocoran LCS\nD. Otitis media"
+    },
+    {
+      "id": 35,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Perempuan 44 tahun penurunan kesadaran sejak 2 hari, riwayat nyeri kepala pagi hari memberat 1 tahun, mata kabur dan jalan sempoyongan 3 bulan, muntah proyektil 1 minggu. Pemakai kontrasepsi hormonal suntik. Mekanisme keadaan pasien adalah:",
+      "source": "UB Neuropsikiatri 2022 · No. 39 · hlm. 14",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nPerjalanan progresif, nyeri kepala pagi, muntah proyektil dan penglihatan kabur mendukung peningkatan tekanan intrakranial akibat massa. Gangguan keseimbangan mengarah ke jalur serebelar.\n\nMassa fosa posterior dapat menghambat aliran cairan serebrospinal. Lokasi dan jenis massa tetap perlu pencitraan, riwayat kontrasepsi saja tidak diagnostik.\n\nAtaksia memperkuat dugaan fosa posterior. Obstruksi aliran likuor juga dapat menyebabkan TIK meningkat pada massa fosa posterior, sehingga B dan C tidak bersifat saling meniadakan.\n\nCatatan sumber awal: Gejala ataksia/jalan sempoyongan disertai tanda peningkatan TIK (nyeri kepala pagi, muntah, kabur) khas untuk proses desak ruang di serebelum.\n\nKunci awal sebelum koreksi: C\n\nPilihan dalam sumber:\nA. Peningkatan TIK karena gangguan hormonal\nB. Peningkatan TIK karena obstruksi likuor\nC. Proses desak ruang ke cerebellum\nD. Proses desak ruang ke hemisfer kiri\nE. Proses desak ruang ke hemisfer kanan"
+    },
+    {
+      "id": 43,
+      "topic": "Psikiatri Forensik",
+      "question": "Seorang pasien kanker ingin mendonorkan organ tubuhnya (transplantasi organ jika meninggal). Kasus ini termasuk ruang lingkup psikiatri forensik bidang:",
+      "source": "UB Neuropsikiatri 2022 · No. 46 · hlm. 17",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nIsu psikiatri di sini adalah kemampuan memahami dan menyetujui keputusan donor secara sukarela. Dalam pembagian soal, kapasitas mengambil keputusan termasuk ranah perdata.\n\nKelayakan medis organ pada pasien kanker merupakan penilaian tim transplantasi yang terpisah dari kapasitas memberi persetujuan.\n\nPerdata dan sipil di pilihan ini tumpang tindih secara makna. Pidana menilai isu tindak pidana, sedangkan kasus donor berfokus pada persetujuan dan kapasitas hukum.\n\nCatatan sumber awal: Penilaian kapasitas mental untuk transplantasi organ, naturalisasi, dan penggantian identitas termasuk perkara perdata.\n\nKunci awal sebelum koreksi: B\n\nPilihan dalam sumber:\nA. Pidana\nB. Perdata\nC. Administrasi\nD. Negara\nE. Sipil"
+    },
+    {
+      "id": 44,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Bayi perempuan 3 bulan dengan benjolan di regio occipital diameter 5 cm, transiluminasi (-). Tanda dan gejala lain yang mungkin ditemukan pada pasien tersebut (hidrosefalus/peningkatan TIK):",
+      "source": "UB Neuropsikiatri 2022 · No. 47.1 · hlm. 17",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nHidrosefalus pada bayi dapat meregangkan sutura dan menonjolkan vena kulit kepala. Tatapan ke bawah menetap disebut sunset eyes, sedangkan bunyi retak saat perkusi dikenal sebagai tanda Macewen.\n\nBenjolan oksipital saja tidak membuktikan hidrosefalus. Periksa tren lingkar kepala, ubun-ubun dan pencitraan.\n\nMuntah, papiledema dan paresis N. VI juga dapat menyertai TIK meningkat. Tanda khas bayi adalah pelebaran sutura, vena kepala menonjol dan sunset eyes; beberapa kombinasi opsi dapat benar.\n\nCatatan sumber awal: Kunci dokumen memilih A. Venektasi, sunset eyes (fenomena matahari terbenam), dan Macewen sign (cracked-pot sound).\n\nKunci awal sebelum koreksi: A\n\nPilihan dalam sumber:\nA. Venektasi, sunset eyes, dan Macewen sign\nB. Cracked-pot sound, peningkatan TIK, venektasi\nC. Splacing, muntah, dan parese N. VI\nD. Splacing, papil edema, sunset eyes\nE. Muntah, venektasi, dan papil edema"
+    },
+    {
+      "id": 45,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Berdasarkan skenario bayi 3 bulan dengan benjolan occipital diameter 5 cm (soal No. 47), apakah diagnosis bayi tersebut?",
+      "source": "UB Neuropsikiatri 2022 · No. 47.2 · hlm. 17",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nMeningokel berisi meningen dan cairan, sedangkan meningoensefalokel juga berisi jaringan otak. Lokasi oksipital memungkinkan keduanya.\n\nTransiluminasi negatif menimbulkan kecurigaan isi padat, sehingga kunci meningokel belum pasti. MRI menilai isi kantong dan hubungannya dengan rongga kranium.\n\nHidrosefalus menyebabkan pembesaran ventrikel, mikrosefali ukuran kepala kecil. Meningomielokel terutama melibatkan struktur spinal; benjolan kranial berisi otak disebut meningoensefalokel.\n\nCatatan sumber awal: Kunci dokumen memilih e. Meningocele.\n\nKunci awal sebelum koreksi: E\n\nPilihan dalam sumber:\nA. Hidrocephalus\nB. Meningomielocele\nC. Meningoencephalocele\nD. Microcephali\nE. Meningocele"
+    },
+    {
+      "id": 46,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Laki-laki penurunan kesadaran (GCS 10). Pemeriksaan yang dapat digunakan: 1) CT Angiography; 2) USG Doppler; 3) DSA; 4) MRI.",
+      "source": "UB Neuropsikiatri 2022 · No. 48 · hlm. 18",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nGCS 10 memberi informasi tentang tingkat kesadaran saja. CTA dan DSA memetakan pembuluh, Doppler menilai aliran, sedangkan MRI merinci jaringan.\n\nKeempat modalitas punya indikasi masing-masing. Tanpa informasi trauma, stroke atau dugaan penyakit tertentu, tidak ada dasar memilih semuanya sekaligus.\n\nCT kepala nonkontras sering dipakai pada penurunan kesadaran akut sesuai konteks. Pemeriksaan pembuluh dipilih bila dicurigai kelainan vaskular, bukan hanya berdasarkan nilai GCS.\n\nCatatan sumber awal: Catatan kontributor: belum menemukan kunci pasti, menjawab A (1, 2, 3, dan 4).\n\nKunci awal sebelum koreksi: A\n\nPilihan dalam sumber:\nA. 1), 2), 3), dan 4)\nB. 1) dan 3)\nC. 2) dan 4)\nD. 1), 2), dan 3)"
+    },
+    {
+      "id": 58,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang mahasiswa kedokteran mengalami kecemasan tetapi masih ingin beraktivitas normal. Obat penenang minor apakah yang sebaiknya diberikan?",
+      "source": "UB Neuropsikiatri 2022 · No. 64 · hlm. 21",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nKlobazam merupakan benzodiazepin 1,5 dengan efek ansiolitik. Kunci mengacu pada sedasi yang relatif lebih ringan pada sebagian pasien.\n\nKantuk, gangguan konsentrasi dan ketergantungan tetap mungkin. Keinginan tetap aktif saja tidak cukup untuk memilih obat kecemasan.\n\nZolpidem merupakan hipnotik nonbenzodiazepin. Klobazam termasuk benzodiazepin; opsi C terlalu luas. Klaim sedasi lebih ringan tidak menetapkan obat terbaik untuk mahasiswa yang tetap aktif.\n\nCatatan sumber awal: Klobazam memiliki efek ansiolitik dengan sedasi minimal sehingga cocok untuk pasien cemas yang tetap perlu beraktivitas.\n\nKunci awal sebelum koreksi: B\n\nPilihan dalam sumber:\nA. Zolpidem\nB. Klobazam\nC. Benzodiazepin lainnya"
+    },
+    {
+      "id": 63,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Pasien mengeluh gatal-gatal dan pada pemeriksaan fisik tampak lesi seperti melepuh:",
+      "source": "UB Neuropsikiatri 2022 · No. 73 · hlm. 23",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nCutaneous larva migrans khas berupa jalur merah berkelok yang sangat gatal dan berpindah perlahan, sering setelah kontak kulit dengan pasir atau tanah tercemar.\n\nLepuh saja dapat terjadi pada banyak penyakit kulit. Tanpa riwayat pajanan atau jalur merayap, kunci belum dapat dipastikan.\n\nSkabies bisa menyebabkan gatal hebat terutama malam hari, zoster berupa vesikel dermatomal nyeri, tinea berupa plak anular berskuama, VLM melibatkan organ internal. Morfologi dan distribusi lesi diperlukan.\n\nCatatan sumber awal: Kunci dokumen memilih d. Cutaneous larva migrans (PPT Bu Lisda). Catatan: CLM klasik berupa terowongan eritematosa berkelok-kelok (serpiginosa), namun terkadang dapat muncul vesikel/bula akibat reaksi inflamasi lokal.\n\nKunci awal sebelum koreksi: D\n\nPilihan dalam sumber:\nA. Scabies\nB. Herpes zoster\nC. Tinea corporis\nD. Cutaneous larva migrans\nE. Visceral larva migrans"
+    },
+    {
+      "id": 64,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Anak 10 bulan kejang seluruh tubuh, demam 5 hari (40°C), meningeal sign (-), Babinski (+), UUB membonjol. Kejang berhenti dengan fenitoin injeksi. Manakah yang BUKAN tatalaksana selanjutnya?",
+      "source": "UB Neuropsikiatri 2022 · No. 74.1 · hlm. 23",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nKata BUKAN menguji perlunya profilaksis rutin. Setelah kejang berhenti, fenobarbital rumatan tidak otomatis diperlukan. Demam dan ubun-ubun membonjol justru menuntut evaluasi infeksi SSP segera.\n\nTanda meningeal dapat tidak jelas pada bayi. Babinski ekstensor pada usia ini masih dapat fisiologis.\n\nAntipiretik untuk kenyamanan dan oksigen bila diperlukan. Pungsi lumbal mempertimbangkan stabilitas dan kontraindikasi. Baik fenitoin maupun fenobarbital rumatan tidak bisa dipilih hanya dari data ini.\n\nReferensi: WHO · Meningitis · https://www.who.int/news-room/fact-sheets/detail/meningitis/\n\nCatatan sumber awal: Kunci dokumen memilih D. Phenobarbital dosis maintenance (catatan kontributor tidak sepenuhnya yakin karena setelah fenitoin injeksi, pemeliharaan biasanya fenitoin; evaluasi UUB membonjol perlu pertimbangan CT/LP hati-hati).\n\nKunci awal sebelum koreksi: D\n\nPilihan dalam sumber:\nA. Antipiretika\nB. Oksigenasi\nC. Dilakukan lumbal pungsi\nD. Phenobarbital dosis maintenance\nE. Phenitoin dosis maintenance"
+    },
+    {
+      "id": 67,
+      "topic": "Psikiatri Forensik",
+      "question": "Hal yang membuat dokter harus waspada terhadap kemungkinan kekerasan pada perempuan dan anak adalah:",
+      "source": "UB Neuropsikiatri 2022 · No. 78.1 · hlm. 24",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nLuka multipel yang berbeda pola atau tidak selaras dengan riwayat kejadian perlu menimbulkan kecurigaan kekerasan.\n\nGali riwayat secara aman dan privat serta catat temuan objektif. Warna memar saja tidak dapat menentukan umur luka secara akurat.\n\nKeputihan sendiri tidak membuktikan kekerasan seksual. Cerita anak tentang kekerasan juga harus ditanggapi dengan serius, sehingga opsi B dan C sama-sama alasan kewaspadaan.\n\nCatatan sumber awal: Multipel luka memar/jejas dengan tingkat penyembuhan (keparahan/warna) yang bervariasi merupakan tanda khas kekerasan berulang.\n\nKunci awal sebelum koreksi: B\n\nPilihan dalam sumber:\nA. Sering banyak keluar keputihan meskipun belum menikah\nB. Banyak luka di tubuh perempuan dan anak dengan keparahan bervariasi\nC. Anak aktif dan bercerita sendiri tentang kekerasannya"
+    },
+    {
+      "id": 68,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Yang TIDAK berhubungan dengan toksoariasis (toxocariasis) adalah:",
+      "source": "UB Neuropsikiatri 2022 · No. 79 · hlm. 25",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nSoal meminta pengecualian, tetapi semua pilihan dapat berhubungan dengan toksokariasis. Jalur utama ialah menelan telur dari lingkungan tercemar kotoran anjing atau kucing.\n\nLarva juga dapat tertelan melalui daging atau jeroan kurang matang. Eosinofilia darah atau cairan serebrospinal dapat ditemukan pada keterlibatan saraf.\n\nEosinofilia adalah respons yang dapat berkaitan dengan migrasi larva. Kontak tidak langsung melalui tanah serta konsumsi jeroan kurang matang dapat menjadi pajanan, sehingga C bukan pengecualian mutlak.\n\nReferensi: CDC · Penularan Toxocara · https://www.cdc.gov/toxocariasis/spreads/index.html\n\nCatatan sumber awal: Toxocara menular melalui tertelannya telur infektif dari tanah yang terkontaminasi feses anjing/kucing, bukan melalui daging mentah.\n\nKunci awal sebelum koreksi: C\n\nPilihan dalam sumber:\nA. Riwayat kontak dengan anjing\nB. Peningkatan eosinofil dalam darah\nC. Sering makan daging mentah\nD. Peningkatan eosinofil di CSF"
+    },
+    {
+      "id": 69,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Pasien hanya diam saja, tidak bergerak, dan tidak menjawab sama sekali saat ditanya (stupor/mutisme). Diagnosisnya?",
+      "source": "UB Neuropsikiatri 2022 · No. 82 · hlm. 25",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nStupor dan mutisme mengarahkan evaluasi ke sindrom katatonia. Cari tanda lain seperti negativisme, posturing atau fleksibilitas lilin.\n\nKatatonia dapat menyertai gangguan mood, psikosis atau penyakit medis. Dua tanda ini belum menetapkan skizofrenia katatonik.\n\nDepresi berat dan gangguan bipolar dapat disertai katatonia. Skizofrenia juga mungkin. Diagnosis sindrom lebih aman sebelum menentukan gangguan yang mendasarinya.\n\nCatatan sumber awal: Stupor, mutisme, negativisme, dan gangguan psikomotorik ekstrem adalah khas Skizofrenia Katatonik.\n\nKunci awal sebelum koreksi: A\n\nPilihan dalam sumber:\nA. Skizofrenia katatonik\nB. Skizofrenia hebefrenik\nC. Depresi\nD. Skizoafektif\nE. Gangguan bipolar"
+    },
+    {
+      "id": 70,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Pasien tidak bisa diam, bicara terus dan melantur (inkoherensi/asosiasi longgar). Diagnosisnya?",
+      "source": "UB Neuropsikiatri 2022 · No. 83 · hlm. 25",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nAsosiasi longgar dan ucapan sulit dipahami menunjukkan disorganisasi pikir. Istilah hebefrenik dalam klasifikasi lama menekankan disorganisasi perilaku, bicara dan afek.\n\nBicara cepat dengan perpindahan ide yang masih bisa diikuti lebih mengarah ke mania. Riwayat durasi dan gejala mood masih diperlukan.\n\nDisorganisasi bicara mengarah gangguan proses pikir. Mania juga dapat menyebabkan tekanan bicara dan flight of ideas; skizofrenia hebefrenik adalah istilah klasifikasi lama dan membutuhkan gejala serta durasi lain.\n\nCatatan sumber awal: Perilaku kacau, pembicaraan melantur/inkoheren, dan afek tidak sesuai khas untuk Skizofrenia Hebefrenik (disorganized).\n\nKunci awal sebelum koreksi: B\n\nPilihan dalam sumber:\nA. Skizofrenia katatonik\nB. Skizofrenia hebefrenik\nC. Depresi\nD. Skizoafektif\nE. Gangguan bipolar"
+    },
+    {
+      "id": 74,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Laki-laki 30 tahun pascatrauma kapitis, keluar cairan jernih dari hidung yang diduga cairan otak. Pemeriksaan yang disarankan untuk memastikan?",
+      "source": "UB Neuropsikiatri 2022 · No. 89 · hlm. 27",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nRinorea jernih pascatrauma menimbulkan dugaan kebocoran cairan serebrospinal. Uji cairan yang diutamakan ialah β2-transferrin, yang tidak tersedia di pilihan.\n\nTranstiretin juga ditemukan dalam serum sehingga tidak setara spesifisitasnya. Albumin dan hitung sel pun tidak memastikan asal cairan.\n\nAnalisis sel dan protein umum dapat menunjukkan proses inflamasi tetapi tidak memastikan cairan berasal dari SSP. Beta-2 transferrin merupakan uji yang lebih spesifik untuk kebocoran kranial.\n\nReferensi: ARUP · Kebocoran cairan serebrospinal · https://arupconsult.com/content/csf-leak-beta-2-transferrin\n\nCatatan sumber awal: Transthyretin (dan β2-transferrin) merupakan protein penanda spesifik cairan serebrospinal (CSS).\n\nKunci awal sebelum koreksi: D\n\nPilihan dalam sumber:\nA. Albumin\nB. Hitung jumlah sel\nC. Globulin dan analisis sel\nD. Transthyretin"
+    },
+    {
+      "id": 76,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Laki-laki 36 tahun riwayat skizofrenia lama putus obat, kini kambuh, mengamuk, terus bicara, dan 3 hari tidak tidur. Antipsikotik tepat?",
+      "source": "UB Neuropsikiatri 2022 · No. 91 · hlm. 27",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nPutus obat diikuti kekambuhan psikosis dan agitasi mendukung perlunya evaluasi antipsikotik. Haloperidol memblok D2 dan merupakan salah satu pilihan dalam pengawasan medis.\n\nPerhatikan risiko distonia dan pemanjangan QT. Singkirkan delirium atau intoksikasi dan utamakan keselamatan serta deeskalasi.\n\nKlorpromazin, aripiprazol dan risperidon juga antipsikotik; alprazolam adalah ansiolitik. Riwayat respons obat, efek samping, preferensi dan kebutuhan penanganan agitasi tidak disebut, sehingga A bukan satu-satunya pilihan.\n\nReferensi: NICE · Pemilihan antipsikotik · https://www.nice.org.uk/guidance/cg178\n\nCatatan sumber awal: Pada agitasi psikotik akut/mengamuk di IGD, haloperidol merupakan antipsikotik pilihan.\n\nKunci awal sebelum koreksi: A\n\nPilihan dalam sumber:\nA. Haloperidol\nB. Alprazolam\nC. Klorpromazin\nD. Aripiprazol\nE. Risperidone"
+    },
+    {
+      "id": 81,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Tatalaksana yang tepat untuk benda asing (serpihan besi) di kornea adalah:",
+      "source": "UB Neuropsikiatri 2022 · No. 96 · hlm. 28",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nJarum steril berukuran halus merupakan salah satu alat bagi klinisi terlatih untuk benda asing kornea superfisial yang melekat, dengan pembesaran adekuat.\n\nSerpihan logam berkecepatan tinggi dapat menembus bola mata. Bila dicurigai penetrasi, hindari manipulasi dan rujuk darurat ke dokter mata.\n\nIrigasi atau kapas steril dapat ditujukan untuk benda lepas di permukaan; jarum oleh klinisi terlatih dapat diperlukan bila tertanam superfisial. Jika cedera penetrasi dicurigai, rujukan darurat lebih sesuai. Kedalaman tidak disebut.\n\nReferensi: Merck Manual · Benda asing kornea · https://www.merckmanuals.com/professional/injuries-poisoning/eye-trauma/corneal-abrasions-and-corneal-foreign-bodies\n\nCatatan sumber awal: Serpihan besi yang tertancap di kornea diekstraksi menggunakan jarum 25G (bila tersedia kompetensi/alat) diikuti antibiotik topikal; bila tidak terjangkau segera rujuk spesialis mata.\n\nKunci awal sebelum koreksi: E\n\nPilihan dalam sumber:\nA. Edukasi pasien dan tutup mata dengan patch\nB. Ekstraksi dengan lidi kapas lalu beri antibiotik topikal\nC. Irigasi dengan NaCl 0,9%\nD. Rujuk spesialis mata\nE. Ekstraksi dengan jarum 25G"
+    },
+    {
+      "id": 83,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Wanita 18 tahun mengalami kecanduan dengan gejala murung dll. Kecanduan jenis obat apa?",
+      "source": "UB Neuropsikiatri 2022 · No. 99 · hlm. 31",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Jawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nSuasana hati murung dapat terjadi saat putus berbagai zat. Opioid hanya salah satu kemungkinan yang disebut paket.\n\nCari miosis dan napas melambat pada intoksikasi atau lakrimasi, menguap dan diare saat putus opioid. Tanpa informasi ini zat tidak dapat ditentukan.\n\nPutus stimulan juga dapat menyebabkan disforia, alkohol dapat memicu tremor dan hiperaktivitas otonom, ganja dapat menimbulkan iritabilitas, LSD mengganggu persepsi. Data terlalu sedikit untuk diferensiasi.\n\nCatatan sumber awal: Kunci dokumen: A. Opioid.\n\nKunci awal sebelum koreksi: A\n\nPilihan dalam sumber:\nA. Opioid\nB. Amfetamin\nC. Ganja\nD. LSD\nE. Alkohol"
+    },
+    {
+      "id": 89,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Perempuan 28 tahun mengalami serangan migrain, dokter merencanakan NSAID untuk obat pilihan pertama. Apa terapi yang tepat?",
+      "source": "UB Neuropsikiatri 2022 · No. 2 · hlm. 2",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Koreksi Klinis.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nIbuprofen menghambat siklooksigenase sehingga produksi prostaglandin berkurang. Obat ini dapat dipakai pada serangan migrain akut bila sesuai kondisi pasien.\n\nAsetosal dan kalium diklofenak juga NSAID dengan kegunaan pada migrain. Tanpa pembatas tambahan, lebih dari satu opsi dapat diterima.\n\nParacetamol merupakan analgesik-antipiretik nonopioid yang bukan NSAID; ergotamin termasuk turunan ergot. Ibuprofen, asetosal dan diklofenak termasuk NSAID, sehingga opsi B, D dan E memerlukan pembatas tambahan.\n\nReferensi: NHS · Terapi migrain · https://www.kentandmedwayformulary.nhs.uk/media/1881/km-management-of-adults-with-headaches-and-migraines-in-primary-care.pdf#page=10\n\nCatatan sumber awal: Koreksi Klinis (Kunci asli dokumen: A. Paracetamol): Paracetamol bukan golongan NSAID. Berdasarkan tabel analgesik migrain pada slide, opsi NSAID lini pertama adalah Ibuprofen (B) atau Asetosal/Aspirin (D).\n\nKunci awal sebelum koreksi: B\n\nPilihan dalam sumber:\nA. Paracetamol\nB. Ibuprofen\nC. Ergotamine\nD. Asetosal\nE. Kalium diklofenak"
+    },
+    {
+      "id": 91,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Remaja perempuan 15 tahun datang dengan penglihatan kabur mata kanan sejak 3 bulan lalu disertai sedikit nyeri. VOD 1/60, VOS 6/6. Koreksi S-10 pada mata kanan memberi visus 3/60. Tatalaksana yang tepat?",
+      "source": "UB Neuropsikiatri 2022 · No. 13 · hlm. 4",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Koreksi Klinis.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nPerbaikan dengan lensa minus menunjukkan komponen miopia. Namun visus terbaik yang dilaporkan masih 3/60 dan terdapat nyeri, sehingga koreksi refraksi saja tidak memadai.\n\nPerlu evaluasi mata segera untuk mencari penyebab lain, termasuk kelainan retina, saraf optik atau ambliopia. Data juga belum mendukung imunosupresi.\n\nKoreksi minus dapat memperbaiki miopia namun visus yang masih rendah menunjukkan kemungkinan kelainan tambahan. Imunosupresi, operasi, midriatik atau vitamin tidak dapat dipilih tanpa diagnosis yang mendasari.\n\nCatatan sumber awal: Koreksi Klinis (Kunci asli dokumen: B. Imunosupresan): Pada remaja 15 tahun dengan miopia tinggi (koreksi S-10 meningkatkan visus dari 1/60 ke 3/60), tatalaksana yang sesuai adalah koreksi refraksi (E), bukan imunosupresan.\n\nKunci awal sebelum koreksi: E\n\nPilihan dalam sumber:\nA. Roborantia\nB. Imunosupresan\nC. Operatif\nD. Midriatik\nE. Koreksi refraksi"
+    },
+    {
+      "id": 93,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Hernia nucleus pulposus (HNP) paling sering terjadi pada tulang belakang bagian lumbal, khususnya pada segmen:",
+      "source": "UB Neuropsikiatri 2022 · No. 32 · hlm. 11",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nHerniasi diskus lumbal paling sering mengenai L4–L5 dan L5–S1 karena beban serta mobilitas tinggi di peralihan lumbosakral.\n\nHerniasi posterolateral L4–L5 biasanya menekan akar L5 yang melintas, sedangkan L5–S1 mengenai akar S1.\n\nNyeri radikular L5 sering menjalar ke dorsum kaki dan ibu jari, sedangkan S1 ke sisi lateral atau telapak kaki. Lokalisasi perlu dicocokkan dengan kekuatan otot dan refleks."
+    },
+    {
+      "id": 94,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Intinya, jika ada pasien kejang demam di IGD, apa yang harus dilakukan?",
+      "source": "UB Neuropsikiatri 2022 · No. 33 · hlm. 11",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Opsi Tidak Lengkap.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nNilai jalan napas, pernapasan, sirkulasi dan lama bangkitan. Kejang konvulsif yang masih berlangsung saat mencapai lima menit perlu terapi emergensi dengan benzodiazepin sesuai protokol.\n\nJika sudah berlangsung lama sebelum tiba, jangan mengulang hitungan dari nol. Bila telah berhenti, obat penghenti kejang tidak rutin diberikan. Waktu awitan tidak tercantum.\n\nDurasi berpengaruh pada keputusan terapi. Benzodiazepin digunakan bila bangkitan konvulsif berkepanjangan atau sesuai protokol status epileptikus; jika sudah berhenti, evaluasi penyebab demam dan tanda bahaya.\n\nReferensi: NICE · Kejang berkepanjangan · https://www.nice.org.uk/guidance/ng217/chapter/treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures\n\nCatatan sumber awal: Kunci dokumen memilih A (segera beri diazepam IV/rektal bila pasien sedang kejang di IGD). Soal tidak lengkap; pada praktik klinis algoritma kejang demam di IGD dimulai dengan stabilisasi ABCDE lalu diazepam rektal/IV.\n\nKunci awal sebelum koreksi: A\n\nPilihan dalam sumber:\nA. Segera beri diazepam IV/rektal\nB. Beri diazepam IV/rektal jika kejang >5 menit"
+    },
+    {
+      "id": 95,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Laki-laki sering naik bus malam di samping jendela terbuka, kemudian muka terasa kaku dan bibir tertarik ke salah satu sisi (perot). Diagnosis?",
+      "source": "UB Neuropsikiatri 2022 · No. 34.1 · hlm. 11",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nBell palsy dapat menyebabkan kelemahan akut seluruh sisi wajah termasuk dahi dan penutupan mata. Sudut mulut biasanya tertarik ke sisi sehat.\n\nPaparan angin dan ketiadaan faktor risiko tidak menyingkirkan stroke. Wajah perot mendadak memerlukan penilaian segera, terutama bila ada defisit lain.\n\nPada lesi sentral, dahi sering relatif tersparing, terutama pada lesi kortikal unilateral; pada paresis perifer N. VII, dahi dan penutupan mata ikut terganggu. Riwayat angin bukan kriteria diagnosis.\n\nCatatan sumber awal: Kunci dokumen: Bell's palsy (tidak ada faktor risiko stroke)."
+    },
+    {
+      "id": 96,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Agen penyebab meningitis tersering pada neonatus?",
+      "source": "UB Neuropsikiatri 2022 · No. 34.2 · hlm. 11",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nStreptococcus grup B dan E. coli termasuk penyebab utama meningitis neonatus. Frekuensi relatif bervariasi menurut populasi dan usia gestasi.\n\nListeria juga penting tetapi tidak otomatis paling sering. Batang Gram positif dan riwayat makanan ibu akan lebih mendukung Listeria seperti pada soal 12.\n\nStreptococcus agalactiae berbentuk kokus Gram positif, E. coli batang Gram negatif, dan Listeria batang Gram positif. Kunci Listeria sebagai tersering perlu dibedakan dari soal kasus dengan petunjuk kultur Listeria.\n\nReferensi: Merck Manual · Meningitis neonatus · https://www.merckmanuals.com/professional/pediatrics/infections-in-neonates/neonatal-bacterial-meningitis\n\nCatatan sumber awal: Kunci dokumen: Listeria monocytogenes (selain Streptococcus agalactiae / GBS dan E. coli)."
+    },
+    {
+      "id": 97,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Instrumen untuk menilai fungsi kognitif orang dengan demensia?",
+      "source": "UB Neuropsikiatri 2022 · No. 34.3 · hlm. 11",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nMMSE menyaring orientasi, registrasi, atensi, ingatan kembali, bahasa dan konstruksi visual. Skor serial dapat membantu memantau perubahan.\n\nPendidikan, bahasa serta gangguan sensorik memengaruhi skor. Diagnosis demensia juga membutuhkan penilaian fungsi sehari-hari.\n\nMMSE membantu skrining kognitif; MoCA juga dapat digunakan untuk skrining terutama gangguan ringan. Penentuan etiologi memerlukan riwayat, pemeriksaan fisik dan informasi fungsi harian."
+    },
+    {
+      "id": 98,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Tes kematian batang otak (refleks batuk/muntah, refleks pupil, dll.):",
+      "source": "UB Neuropsikiatri 2022 · No. 34.4 · hlm. 11",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Opsi Tidak Lengkap.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nRefleks cahaya, kornea, vestibulo-okular, muntah dan batuk termasuk fungsi batang otak yang dinilai dalam pemeriksaan formal.\n\nDaftar pernyataan bernomor hilang sehingga kombinasi angka tidak dapat diverifikasi. Koma, prasyarat pemeriksaan dan penilaian apnea juga harus dipenuhi.\n\nPemeriksaan kesadaran, refleks batang otak dan apnea harus memenuhi protokol formal. Nilai 1–3 tidak dapat dipastikan karena daftar asli hilang.\n\nReferensi: Konsensus kematian neurologis · https://pmc.ncbi.nlm.nih.gov/articles/PMC10791061/\n\nCatatan sumber awal: Sesuai tabel pemeriksaan fungsi batang otak pada pasien koma: tidak ada refleks pupil (N. II/III), okulosefalik, kornea, okulovestibular, dan batuk/muntah (N. IX/X).\n\nKunci awal sebelum koreksi: A\n\nPilihan dalam sumber:\nA. Jika 1, 2, 3 benar\nB. Jika 2 dan 3 benar"
+    },
+    {
+      "id": 99,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Operasi apendisitis, setelah dibuka ternyata tidak ada infeksi, termasuk jenis luka apa?",
+      "source": "UB Neuropsikiatri 2022 · No. 34.6 · hlm. 11",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nApendektomi tanpa peradangan atau tumpahan bermakna termasuk bersih-terkontaminasi karena lumen saluran cerna dibuka secara terkontrol.\n\nLuka bersih tidak memasuki saluran cerna. Perforasi dengan infeksi yang telah ada mengarah ke luka kotor atau terinfeksi.\n\nPada luka bersih-terkontaminasi, saluran yang memiliki flora normal dibuka secara terkendali tanpa kontaminasi luar biasa. Pada luka terkontaminasi terjadi tumpahan atau pelanggaran teknik bermakna.\n\nCatatan sumber awal: Tidak ada kunci tercatat pada dokumen asli. Secara klasifikasi luka operasi, apendektomi non-inflamasi umumnya dikategorikan bersih-terkontaminasi (karena membuka saluran cerna)."
+    },
+    {
+      "id": 100,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Apa tujuan preoksigenasi sebelum induksi anestesi umum?",
+      "source": "UB Neuropsikiatri 2022 · No. 34.7 · hlm. 11",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nPreoksigenasi menggantikan nitrogen di paru dengan oksigen sehingga cadangan oksigen dalam kapasitas residu fungsional (FRC) bertambah dan desaturasi saat apnea tertunda.\n\nYang terutama berubah ialah fraksi oksigen dalam FRC. Volume FRC dan lama apnea yang dapat ditoleransi bervariasi menurut kondisi pasien.\n\nPrinsipnya denitrogenasi alveoli sebelum apnea. FRC yang kecil pada kondisi seperti obesitas dapat menyebabkan cadangan oksigen lebih rendah, sehingga waktu aman apnea berbeda antar pasien.\n\nReferensi: Preoksigenasi · https://pmc.ncbi.nlm.nih.gov/articles/PMC11237254/\n\nCatatan sumber awal: Kunci dokumen: (1) Meningkatkan safety of margin selama apnea (8–10 menit); (2) Meningkatkan FRC sekitar 2500 ml; (3) Beri O2 8–10 L/menit selama 2–3 menit atau 4 kali napas kapasitas vital."
+    },
+    {
+      "id": 101,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Contoh anestesi neuroaxial block adalah:",
+      "source": "UB Neuropsikiatri 2022 · No. 34.8 · hlm. 11",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nBlok neuraksial bekerja di sekitar sumbu saraf spinal. Contohnya spinal atau subaraknoid, epidural dan kaudal.\n\nBlok pleksus brakialis juga regional, tetapi targetnya jaringan saraf perifer sehingga bukan neuraksial.\n\nSpinal menembus dura dan araknoid; epidural berada di luar dura. Kaudal mengakses ruang epidural melalui hiatus sakralis. Perbedaan letak inilah yang perlu diingat."
+    },
+    {
+      "id": 102,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Spondilitis: letak infeksi awal dan deformitas gibbus...",
+      "source": "UB Neuropsikiatri 2022 · No. 34.9 · hlm. 11",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nPada TB tulang belakang, infeksi kerap bermula di korpus dekat endplate lalu meluas ke segmen sekitar. Kerusakan bagian anterior menyebabkan vertebra membaji.\n\nKolaps beberapa korpus menghasilkan kifosis bersudut tajam yang disebut gibbus. Lokasi awal perlu dibedakan dari deformitas lanjut.\n\nGibbus merupakan deformitas kifotik tajam akibat kolaps korpus anterior. Infeksi TB dapat menyebar di bawah ligamen longitudinal dan membentuk abses paravertebral.\n\nCatatan sumber awal: Kunci dokumen: inflamasi diskus intervertebralis / korpus vertebra (pada spondilitis TB biasanya dimulai di korpus vertebra anterior dan dapat menyebabkan kolaps/gibbus)."
+    },
+    {
+      "id": 103,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Kecanduan suatu zat dan efeknya ingin bunuh diri...",
+      "source": "UB Neuropsikiatri 2022 · No. 34.10 · hlm. 13",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Opsi Tidak Lengkap.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nPikiran bunuh diri dapat menyertai banyak gangguan, termasuk depresi dan kondisi terkait zat. Satu opsi ekstasi tidak cukup untuk menentukan zat penyebab.\n\nUtamakan penilaian keselamatan segera dan gali hubungan waktu gejala dengan pemakaian atau penghentian zat.\n\nEkstasi adalah MDMA, tetapi gejala mood tidak khas hanya untuk obat tersebut. Ketiadaan pilihan atau riwayat pajanan yang lengkap membuat pertanyaan tak dapat diberi kunci klinis.\n\nCatatan sumber awal: Catatan kontributor: opsi A adalah Ekstasi (opsi lainnya tidak tercatat lengkap).\n\nKunci awal sebelum koreksi: A\n\nPilihan dalam sumber:\nA. Ekstasi"
+    },
+    {
+      "id": 104,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Teknik konseling: Elicit change talk, Ask Open-ended questions, Affirmation, Reflective Listening, Summarize (OARS) adalah metode apa?",
+      "source": "UB Neuropsikiatri 2022 · No. 34.11 · hlm. 13",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nOARS merupakan keterampilan dasar wawancara motivasional. Pertanyaan terbuka, afirmasi, refleksi dan rangkuman membantu pasien mengutarakan alasan untuk berubah.\n\nMotivational Enhancement Therapy (MET) menerapkan prinsip ini secara terstruktur. OARS sendiri tidak khusus untuk MET.\n\nOpen questions mengeksplorasi perspektif; affirmations mengakui kekuatan; reflective listening mengembalikan makna pernyataan; summaries merangkum. Change talk menggali motivasi pasien sendiri.\n\nCatatan sumber awal: Kunci dokumen: MET (Motivational Enhancement Therapy)."
+    },
+    {
+      "id": 105,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang istri sering berkelahi karena meyakini suaminya selingkuh hanya karena suaminya berdandan rapi dan pulang telat 15 menit, padahal suami menyangkal dan tidak ada halusinasi pendengaran. Diagnosis pasien?",
+      "source": "UB Neuropsikiatri 2022 · No. 40.3 · hlm. 15",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Koreksi Klinis • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nKeyakinan pasangan tidak setia yang menetap meskipun bukti lemah mengarah ke waham cemburu bila keyakinan tidak dapat dikoreksi.\n\nNilai derajat keyakinan, durasi dan kemungkinan penyebab lain. Gangguan waham menetap belum dapat dipastikan karena durasi tidak diberikan dan opsi tidak sesuai.\n\nSkenario tidak memberi bukti episode mania atau depresi maupun gejala khas skizofrenia yang cukup. Gangguan waham tipe cemburu patut dipertimbangkan, tetapi durasi dan pilihan yang sesuai tidak tersedia.\n\nCatatan sumber awal: Anomali Opsi (Catatan dokumen: \"Ada 3 versi\"): Gejala waham cemburu (delusional disorder, jealous type) ≥3 bulan tanpa halusinasi sebenarnya adalah Gangguan waham menetap, namun pilihan tersebut tidak ada pada opsi A–E di lembar ini.\n\nPilihan dalam sumber:\nA. Skizoafektif tipe manik\nB. Cemas menyeluruh\nC. Skizofrenia paranoid\nD. Gangguan afektif bipolar\nE. Gangguan manik dengan gejala psikotik"
+    },
+    {
+      "id": 106,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Anak laki-laki 2 tahun datang dengan bulatan putih di mata (leukokoria) selama 1 tahun, sebelumnya mata merah dan bengkak. Tatalaksana kuratif untuk pasien?",
+      "source": "UB Neuropsikiatri 2022 · No. 42 · hlm. 15",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Opsi Tidak Lengkap.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nLeukokoria pada anak harus segera diperiksa untuk menyingkirkan retinoblastoma. Katarak kongenital dan penyakit retina juga dapat memunculkan refleks putih.\n\nOperasi dapat sesuai untuk diagnosis tertentu, tetapi terapi retinoblastoma bergantung pada stadium dan potensi penglihatan. Skenario belum menentukan satu terapi.\n\nLeukokoria juga dapat muncul pada katarak atau penyakit Coats. Antibiotik atau antiinflamasi tidak mengobati retinoblastoma. Penilaian dokter mata segera diperlukan untuk menentukan diagnosis dan terapi.\n\nReferensi: StatPearls · Leukokoria · https://www.ncbi.nlm.nih.gov/sites/books/NBK560794/\n\nCatatan sumber awal: Bulatan putih (leukokoria) kronis pada balita mengarah ke retinoblastoma dengan tatalaksana kuratif operatif (enukleasi/eksisi sesuai stadium).\n\nKunci awal sebelum koreksi: A\n\nPilihan dalam sumber:\nA. Terapi operasi ...\nB. Antibiotik\nC. Antiinflamasi"
+    },
+    {
+      "id": 107,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Pada hematoma epidural (EDH) dikenal istilah \"lucid interval\". Apa yang dimaksud dengan lucid interval?",
+      "source": "UB Neuropsikiatri 2022 · No. 44 · hlm. 17",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nLucid interval adalah fase sadar kembali setelah penurunan kesadaran awal akibat trauma, sebelum kondisi neurologis memburuk saat hematoma membesar.\n\nPada hematoma epidural, peningkatan tekanan dapat terjadi cepat. Tidak semua pasien mengalami fase sadar ini.\n\nFase lucid dapat terjadi ketika pasien sadar walaupun hematoma mulai berkembang. Penurunan kesadaran selanjutnya perlu dianggap tanda bahaya, tetapi ketiadaan lucid interval tidak menyingkirkan EDH.\n\nReferensi: NICE · Cedera kepala · https://www.nice.org.uk/guidance/ng232/chapter/Recommendations"
+    },
+    {
+      "id": 108,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Perempuan dibawa dengan sayatan di leher, memegang pisau di kamar, mengaku ada bisikan menyuruh bunuh diri (jika tidak anak dan istrinya dibunuh). Apa diagnosis pasien?",
+      "source": "UB Neuropsikiatri 2022 · No. 50 · hlm. 18",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nBisikan yang memerintahkan tindakan berbahaya adalah halusinasi perintah. Luka aktual memerlukan penanganan darurat dan pengawasan langsung.\n\nDiagnosis spesifik bergantung pada durasi psikosis, gejala mood dan paparan zat. Data tidak cukup untuk memilih antara psikosis akut dan skizofrenia.\n\nDurasi episode dan hubungan dengan mood, penyakit fisik atau zat menentukan diagnosis psikosis. Halusinasi perintah dengan cedera aktual mengharuskan evaluasi keselamatan segera terlepas label diagnostik.\n\nReferensi: WHO · ICD-10 F23 · https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=F23\n\nCatatan sumber awal: Catatan dokumen: tidak ada onset dan pilihan lain; jawaban kontributor \"psikotik lir skizofrenia\" (bila <1 bulan) atau skizofrenia paranoid (bila ≥1 bulan)."
+    },
+    {
+      "id": 109,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Pasien datang ke IGD karena mengalami distonia akut akibat konsumsi haloperidol. Terapi apakah yang dapat diberikan?",
+      "source": "UB Neuropsikiatri 2022 · No. 53 · hlm. 19",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Opsi Tidak Lengkap • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nBlokade D2 oleh haloperidol dapat menyebabkan kontraksi otot menetap seperti tortikolis atau krisis okulogirik. Antikolinergik atau difenhidramin parenteral dapat digunakan oleh klinisi.\n\nNilai jalan napas segera karena laring dapat terlibat. Bedakan dengan akatisia yang terutama berupa dorongan terus bergerak.\n\nDiazepam dapat dipertimbangkan pada kondisi tertentu bila terapi lini pertama gagal atau tidak tersedia; penghentian atau penggantian antipsikotik perlu evaluasi tetapi bukan satu-satunya terapi distonia akut. Definisi opsi B terpotong.\n\nCatatan sumber awal: Tidak ada kunci pada dokumen. Berdasarkan catatan slide di PDF: berikan difenhidramin (atau triheksifenidil/THD), dan pertimbangkan mengganti antipsikotik generasi 1 (haloperidol) ke generasi 2 (SGA).\n\nPilihan dalam sumber:\nA. Diazepam IV\nB. Mengganti obat haloperidol dengan ..."
+    },
+    {
+      "id": 110,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Manakah berikut ini yang TIDAK berhubungan dengan neurotoksokariasis?",
+      "source": "UB Neuropsikiatri 2022 · No. 54 · hlm. 19",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Koreksi Klinis.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nKontak dengan lingkungan tercemar tinja anjing relevan bagi Toxocara. Eosinofilia dan lesi substansia alba juga dapat menyertai keterlibatan SSP.\n\nMakanan mentah terlalu umum, tetapi jeroan kurang matang dapat membawa larva. Kunci yang mengecualikan anjing tidak dapat dipertahankan.\n\nNeurotoksokariasis dapat berdampak pada otak atau medula spinalis. Riwayat kontak anjing, eosinofilia dan lesi substansia alba dapat ditemukan. Pajanan makanan memerlukan jenis makanan yang jelas.\n\nReferensi: CDC · Penularan Toxocara · https://www.cdc.gov/toxocariasis/spreads/index.html\n\nCatatan sumber awal: Koreksi Klinis (Kunci asli dokumen: D. Riwayat kontak dengan anjing): Pada No. 79 dokumen yang sama, jawaban justru C (sering makan daging mentah) karena Toxocara menular lewat telur dari kotoran anjing/kucing!\n\nKunci awal sebelum koreksi: D\n\nPilihan dalam sumber:\nA. Eosinofil tinggi dalam darah\nB. Terlalu sering makan makanan mentah\nC. Eosinofil tinggi dalam lapisan otak\nD. Riwayat kontak dengan anjing\nE. Substantia alba di otak"
+    },
+    {
+      "id": 111,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Pasien dengan HIV dan dugaan hematoma epidural; pemeriksaan penunjang apakah yang dipilih dokumen?",
+      "source": "UB Neuropsikiatri 2022 · No. 56 · hlm. 19",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Koreksi Klinis.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nPertanyaan meminta isi dokumen, sehingga jawaban arsipnya MRI kontras. Untuk dugaan hematoma epidural intrakranial akut, pemeriksaan awal yang sesuai ialah CT kepala tanpa kontras.\n\nMRI kontras lebih cocok untuk menilai lesi oportunistik tertentu pada HIV. Bedakan tujuan kedua skenario sebelum memilih modalitas.\n\nCT nonkontras mendeteksi darah akut dengan cepat. MRA memetakan pembuluh; MRI kontras dapat lebih berguna untuk massa atau infeksi. Kunci arsip A perlu dipisahkan dari pilihan klinis B.\n\nReferensi: NICE · Cedera kepala · https://www.nice.org.uk/guidance/ng232/chapter/Recommendations\n\nCatatan sumber awal: Koreksi Klinis: Dokumen memilih A. MRI kontras (kemungkinan tertukar dengan soal HIV lesi fokal/toksoplasma). Untuk hematoma epidural akut, gold standard adalah CT scan kepala non-kontras.\n\nKunci awal sebelum koreksi: A\n\nPilihan dalam sumber:\nA. MRI kontras\nB. CT scan non kontras\nC. MRA"
+    },
+    {
+      "id": 112,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Laki-laki 57 tahun nyeri kepala memberat saat batuk/mengejan selama 2 bulan. CT scan: massa intraaksial lobus frontal kanan meluas ke korpus kalosum dan lobus frontal kontralateral (butterfly glioma), edema luas, midline shift 7,3 mm. Diagnosis?",
+      "source": "UB Neuropsikiatri 2022 · No. 57 · hlm. 19",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nMassa infiltratif yang menyeberangi korpus kalosum ke lobus frontal sisi lain membentuk pola kupu-kupu. Glioblastoma merupakan kemungkinan utama.\n\nLimfoma SSP juga dapat melintasi garis tengah. Edema dan pergeseran garis tengah menunjukkan efek massa, sedangkan diagnosis definitif memerlukan pemeriksaan jaringan.\n\nMassa yang menyebar melalui serabut komisural korpus kalosum menjelaskan tampilan kupu-kupu. Perlu korelasi MRI dan histopatologi serta pemeriksaan molekuler untuk menetapkan tipe glioma."
+    },
+    {
+      "id": 114,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Obat demensia untuk laki-laki usia tua yang sudah diberi donepezil oral tetapi tidak mau minum obat:",
+      "source": "UB Neuropsikiatri 2022 · No. 66.1 · hlm. 22",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nRivastigmin tersedia sebagai plester transdermal sehingga dapat dipertimbangkan ketika rute oral menjadi kendala pada demensia yang sesuai indikasi.\n\nCari alasan penolakan dan libatkan pasien. Perubahan dari donepezil perlu penilaian klinis untuk mencegah tumpang tindih efek kolinergik.\n\nPlester membantu mengurangi kesulitan pemberian obat oral dan memberi paparan yang lebih stabil. Pantau efek samping kolinergik, termasuk gangguan cerna, denyut lambat dan reaksi kulit."
+    },
+    {
+      "id": 115,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang perempuan kurang percaya diri dengan fisiknya lalu memeriksakan diri ke dokter dan dinyatakan normal semua. Diagnosis?",
+      "source": "UB Neuropsikiatri 2022 · No. 66.2 · hlm. 22",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nGangguan dismorfik tubuh mungkin bila perhatian terhadap cacat yang tidak nyata menyita waktu dan menyebabkan distres atau gangguan fungsi.\n\nRasa kurang percaya diri dan pemeriksaan normal saja tidak cukup. Cari perilaku mengecek, menyamarkan atau membandingkan penampilan secara berulang.\n\nPada BDD, perhatian terpusat pada penampilan. Depresi dapat memengaruhi penilaian diri, tetapi BDD memerlukan preokupasi serta perilaku atau proses mental berulang dan dampak bermakna.\n\nCatatan sumber awal: Kunci dokumen: Gangguan dismorfik tubuh (body dysmorphic disorder / kelompok gangguan somatoform)."
+    },
+    {
+      "id": 116,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Faktor risiko / ciri utama status epileptikus?",
+      "source": "UB Neuropsikiatri 2022 · No. 66.3 · hlm. 22",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nUntuk bangkitan konvulsif, durasi lima menit atau lebih atau bangkitan berulang tanpa pulih di antaranya merupakan ambang penanganan status epileptikus.\n\nItu adalah definisi operasional. Contoh faktor pencetus ialah penghentian obat antikejang, infeksi SSP atau gangguan metabolik.\n\nStatus epileptikus konvulsif merupakan kegawatan. Definisi operasional durasi berbeda untuk tipe nonkonvulsif. Faktor risiko tidak sama dengan definisi bangkitan berkepanjangan.\n\nReferensi: NICE · Kejang berkepanjangan · https://www.nice.org.uk/guidance/ng217/chapter/treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures\n\nCatatan sumber awal: Kunci dokumen: kejang berlangsung terus-menerus atau berulang tanpa pemulihan kesadaran di antara episode."
+    },
+    {
+      "id": 117,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Gambaran radiologi \"ice cream cone appearance\" ditemukan pada tumor apa?",
+      "source": "UB Neuropsikiatri 2022 · No. 66.4 · hlm. 22",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nSchwannoma vestibular tumbuh sepanjang saraf VIII. Bagian di kanalis auditorius internus menyerupai kerucut dan komponen yang melebar di sudut serebelopontin menyerupai es krim.\n\nGangguan dengar sensorineural unilateral dan tinnitus mendukung dugaan ini.\n\nSchwannoma umumnya menimbulkan penurunan pendengaran unilateral dan tinnitus; meningioma juga dapat berada di CPA tetapi biasanya memiliki basis dura, sedangkan epidermoid mempunyai karakter difusi khas."
+    },
+    {
+      "id": 118,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Gambaran histopatologi \"whorls\" ditemukan pada tumor apa?",
+      "source": "UB Neuropsikiatri 2022 · No. 66.5 · hlm. 22",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nPusaran konsentris sel meningotelial atau whorls khas meningioma. Kalsifikasi berlapis dapat menghasilkan badan psamoma.\n\nSchwannoma lebih dikenal dengan pola Antoni A dan B serta badan Verocay.\n\nWhorl mencerminkan susunan konsentris sel tumor. Nekrosis pseudopalisading dan proliferasi mikrovaskular lebih khas glioma derajat tinggi, bukan gambaran utama meningioma."
+    },
+    {
+      "id": 119,
+      "topic": "Psikiatri Forensik",
+      "question": "Seorang ibu membunuh suami dan anaknya, kemudian diperiksa kesehatan mentalnya untuk kelayakan mengikuti persidangan. Termasuk penilaian apa?",
+      "source": "UB Neuropsikiatri 2022 · No. 66.6 · hlm. 22",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nKelayakan menjalani sidang menilai apakah terdakwa saat ini memahami proses persidangan dan mampu berkomunikasi secara rasional dengan penasihat hukum.\n\nKemampuan saat sidang dapat berbeda dari kondisi mental saat tindak pidana berlangsung.\n\nPenilaian ini berfokus pada kemampuan mengikuti peradilan saat pemeriksaan. Evaluasi tanggung jawab pidana memerlukan informasi keadaan mental pada saat kejadian."
+    },
+    {
+      "id": 121,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Pasien mengalami kelemahan otot pernapasan / okular (mengarah ke miastenia gravis). Ciri klinis khasnya adalah:",
+      "source": "UB Neuropsikiatri 2022 · No. 69 · hlm. 22",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nPada miastenia gravis, transmisi di sambungan saraf-otot terganggu. Ptosis dan diplopia biasanya memburuk setelah aktivitas berulang dan membaik dengan istirahat.\n\nSensasi umumnya normal. Sesak atau kelemahan menelan dapat menandakan krisis dan perlu penilaian darurat.\n\nAntibodi terhadap reseptor asetilkolin atau protein terkait seperti MuSK dapat mengganggu transmisi. Berbeda dari neuropati sensorik, kekuatan pada MG bersifat fluktuatif dan sensasi biasanya utuh."
+    },
+    {
+      "id": 122,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Pada kasus anak 10 bulan dengan kejang demam/infeksi SSP (soal No. 74), tatalaksana selanjutnya yang dipilih dokumen:",
+      "source": "UB Neuropsikiatri 2022 · No. 74.2 · hlm. 23",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nPada bayi demam dengan kejang dan ubun-ubun membonjol, evaluasi infeksi SSP harus diprioritaskan setelah stabilisasi. Kejang berhenti tidak menghilangkan penyebabnya.\n\nNilai kesadaran, glukosa dan keamanan pungsi lumbal. Bila dicurigai meningitis bakteri, terapi empiris tidak boleh tertunda karena menunggu pemeriksaan.\n\nEEG menilai aktivitas bangkitan, pencitraan dipertimbangkan sesuai tanda bahaya, oksigen bila dibutuhkan, pungsi lumbal bila aman dan diperlukan. Tidak ada satu urutan universal berdasarkan opsi ini.\n\nReferensi: WHO · Meningitis · https://www.who.int/news-room/fact-sheets/detail/meningitis/\n\nCatatan sumber awal: Tidak ada kunci tunggal terkonfirmasi pada dokumen untuk sub-pertanyaan 74.2.\n\nPilihan dalam sumber:\nA. Pemeriksaan EEG\nB. Beri fenobarbital maintenance\nC. MRI / CT\nD. Oksigenasi\nE. Pungsi lumbal"
+    },
+    {
+      "id": 123,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Pasien mengatakan \"mobil kembang dulu, saya meja jauh\" (asosiasi longgar/inkoheren). Diagnosis?",
+      "source": "UB Neuropsikiatri 2022 · No. 77.1 · hlm. 24",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nRangkaian kata tanpa hubungan logis menggambarkan inkoherensi berat atau salad kata. Gejala ini menunjukkan gangguan bentuk pikir.\n\nSubtipe hebefrenik dalam klasifikasi lama mungkin dimaksud. Satu kalimat belum membedakan psikosis primer dari delirium, mania atau gangguan bahasa.\n\nSalad kata adalah gangguan bentuk atau organisasi bahasa/pikir. Hebefrenik merupakan kategori historis; diagnosis modern memerlukan pola gejala, dampak fungsi, durasi dan eksklusi medis.\n\nCatatan sumber awal: Kunci dokumen: Skizofrenia hebefrenik (ditandai pikiran/bicara tidak teratur dan perilaku tidak terorganisir)."
+    },
+    {
+      "id": 124,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Pasien sulit tidur karena baru saja pindah rumah. Tatalaksana awal?",
+      "source": "UB Neuropsikiatri 2022 · No. 77.2 · hlm. 24",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nHubungan waktu dengan pindah rumah mengarah ke gangguan tidur terkait penyesuaian. Tinjau kebisingan, cahaya dan perubahan jadwal sebelum mempertimbangkan obat.\n\nPertahankan waktu bangun teratur dan batasi kafein sore. Bila keluhan menetap, evaluasi insomnia kronis dan gangguan lain.\n\nSleep hygiene dapat membantu keluhan sementara. Jika insomnia menetap, CBT-I menggabungkan kontrol stimulus, pembatasan waktu di kasur yang sesuai dan strategi kognitif, setelah penilaian."
+    },
+    {
+      "id": 125,
+      "topic": "Psikiatri Forensik",
+      "question": "Pada suatu kejahatan, psikiater diminta memeriksa kejiwaan tersangka. Apakah korban juga perlu diperiksa kejiwaannya?",
+      "source": "UB Neuropsikiatri 2022 · No. 78.2 · hlm. 24",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Opsi Tidak Lengkap.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nKorban dapat memerlukan penilaian dampak psikologis dan perawatan oleh psikiater klinis. Kebutuhan itu ditentukan oleh kondisi korban dan tujuan pemeriksaan.\n\nPemeriksa forensik menjawab pertanyaan hukum secara independen. Penugasan memeriksa tersangka tidak otomatis mencakup terapi korban oleh orang yang sama.\n\nPeran assessing psychiatrist berkaitan dengan pemeriksaan independen untuk kebutuhan tertentu; treating psychiatrist fokus pada terapi. Korban dapat membutuhkan salah satu atau keduanya sesuai tujuan, dengan batas peran jelas.\n\nCatatan sumber awal: Korban tetap perlu mendapat pendampingan psikiater sebagai treating psychiatrist untuk menangani trauma psikologisnya.\n\nKunci awal sebelum koreksi: D\n\nPilihan dalam sumber:\nA. Ya, karena...\nB. Ya, psikiater sebagai assessing psychiatrist\nC. Tidak\nD. Ya, psikiater sebagai treating psychiatrist\nE. Ya, karena..."
+    },
+    {
+      "id": 126,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang anak mengalami gejala ensefalitis dan tinggal di dekat persawahan. Jenis ensefalitis yang paling mungkin adalah:",
+      "source": "UB Neuropsikiatri 2022 · No. 80 · hlm. 25",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nSawah beririgasi merupakan habitat nyamuk Culex, vektor ensefalitis Jepang. Virus bersirkulasi antara nyamuk dan hewan seperti burung air serta babi.\n\nLokasi tinggal meningkatkan kecurigaan di daerah endemis. Konfirmasi memerlukan konteks epidemiologi dan pemeriksaan seperti IgM spesifik.\n\nEnsefalitis Jepang ditularkan melalui gigitan nyamuk terinfeksi. Persawahan mendukung perkembangbiakan vektor; kedekatan sawah saja tidak membedakannya dari semua penyebab ensefalitis lain.\n\nReferensi: CDC · Ensefalitis Jepang · https://www.cdc.gov/japanese-encephalitis/causes-and-spread/index.html"
+    },
+    {
+      "id": 127,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang pengguna sabu dilarang oleh orang tuanya tetapi tetap terus menggunakan sabu. Istilah klinis yang sesuai?",
+      "source": "UB Neuropsikiatri 2022 · No. 81 · hlm. 25",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nTerus menggunakan sabu meski terjadi masalah sosial mengarah ke gangguan penggunaan stimulan bila dampaknya nyata dan berulang.\n\nLarangan orang tua saja belum membuktikan ketergantungan. Nilai hilang kendali, dorongan kuat, prioritas penggunaan dan konsekuensi fungsional.\n\nGangguan penggunaan zat ditandai pola penggunaan yang bermasalah dengan dampak klinis. Toleransi dan gejala putus zat dapat muncul tetapi bukan syarat tunggal diagnosis.\n\nCatatan sumber awal: Kunci dokumen: Gangguan perilaku disertai sindrom kecanduan (adiksi)."
+    },
+    {
+      "id": 128,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Intinya, dosis fenobarbital mana yang diberikan ketika ada kejang/epilepsi?",
+      "source": "UB Neuropsikiatri 2022 · No. 84 · hlm. 26",
+      "answer": "HTML sumber tidak menetapkan satu kunci penilaian. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Koreksi Klinis.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nPertanyaan mencampur dosis fenobarbital dengan penghentian kejang akut. Diazepam merupakan salah satu benzodiazepin untuk kejang konvulsif berkepanjangan sesuai protokol.\n\nOpsi tidak menyebut satuan lengkap, usia, berat badan atau tujuan dosis. Tidak ada regimen fenobarbital yang aman disimpulkan dari pilihan ini.\n\nFenobarbital digunakan dalam konteks tertentu sebagai antikejang dengan dosis spesifik. Tanpa satuan dan informasi usia/berat badan, A/B tidak bisa dinilai dan C menjawab tindakan awal yang berbeda.\n\nReferensi: NICE · Kejang berkepanjangan · https://www.nice.org.uk/guidance/ng217/chapter/treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures\n\nCatatan sumber awal: Koreksi/Catatan Anomali: Pertanyaan recall menanyakan dosis fenobarbital, tetapi kunci dokumen memilih C (memberikan diazepam terlebih dahulu pada fase akut kejang).\n\nKunci awal sebelum koreksi: C\n\nPilihan dalam sumber:\nA. Fenobarbital 5–8 PO dengan interval 3 kali 24 jam\nB. Fenobarbital IV 7–8 dengan pembagian 3 kali\nC. Langsung memberikan diazepam tanpa menunggu"
+    },
+    {
+      "id": 130,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Apa yang benar tentang penyembuhan luka (maturasi parut)?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.1 · hlm. 29",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nSelama maturasi, kolagen ditata ulang dan kekuatan tarik meningkat perlahan. Pada bulan ketiga proses tersebut masih dapat berlangsung.\n\nParut dapat memucat dan melunak selama 6–12 bulan atau lebih. Angka tiga bulan dalam catatan lama tidak berlaku sebagai batas selesai.\n\nFase hemostasis, inflamasi, proliferasi, dan remodeling saling tumpang tindih. Kolagen berubah komposisi dan susunannya selama maturasi, dengan perbaikan yang berlanjut berbulan-bulan.\n\nReferensi: Maturasi parut · https://pmc.ncbi.nlm.nih.gov/articles/PMC13795995/\n\nCatatan sumber awal: Kunci dokumen: Maturasi berlangsung hingga 3 bulan."
+    },
+    {
+      "id": 131,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Pembuluh darah yang paling sering terlibat pada ruptur aneurisma / SAH?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.2 · hlm. 29",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nKompleks arteri komunikans anterior sering menjadi lokasi aneurisma sakular ruptur. Pembuluh ini menghubungkan kedua arteri serebri anterior.\n\nFrekuensi populasi tidak memastikan sumber perdarahan pasien tertentu. Cocokkan distribusi darah dengan hasil angiografi.\n\nACOM berada di sirkulus Willis dan menjadi salah satu lokasi aneurisma intrakranial umum. PCOM dan arteri serebri media juga lokasi penting, dengan frekuensi tergantung populasi.\n\nReferensi: NICE · Perdarahan subaraknoid · https://www.nice.org.uk/guidance/ng228/chapter/Recommendations"
+    },
+    {
+      "id": 132,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Gold standard pemeriksaan untuk aneurisma / SAH?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.3 · hlm. 29",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nDSA menjadi pemeriksaan acuan untuk merinci anatomi aneurisma, termasuk leher dan cabang pembuluh. Pertanyaan ini perlu dibedakan dari deteksi darah akut.\n\nCT tanpa kontras umumnya langkah awal untuk perdarahan subaraknoid akut. CTA mencari aneurisma, disusul DSA bila diperlukan.\n\nBedakan identifikasi SAH akut dari identifikasi aneurisma penyebab. CT nonkontras mendeteksi darah, CTA menilai pembuluh secara noninvasif, dan DSA memberi detail angiografi tinggi.\n\nReferensi: NICE · Perdarahan subaraknoid · https://www.nice.org.uk/guidance/ng228/chapter/Recommendations\n\nCatatan sumber awal: Kunci dokumen: DSA (Digital Subtraction Angiography)."
+    },
+    {
+      "id": 133,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Tujuan visite preanestesi ke pasien?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.4 · hlm. 29",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nVisite preanestesi mengidentifikasi komorbiditas, riwayat komplikasi anestesi, penggunaan obat dan kemungkinan jalan napas sulit.\n\nHasilnya digunakan untuk optimasi, pemilihan teknik, diskusi risiko bersama pasien dan perencanaan pemantauan setelah operasi.\n\nEvaluasi preoperatif dapat menentukan kebutuhan optimasi, pemeriksaan tambahan yang relevan, instruksi puasa, dan teknik anestesi serta rencana pemulihan."
+    },
+    {
+      "id": 134,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Tujuan tidak boleh memakai makeup saat anestesi?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.5 · hlm. 29",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nRiasan dapat menyamarkan perubahan warna kulit atau bibir seperti pucat dan sianosis. Wajah bersih juga membantu perlekatan alat atau plester.\n\nWarna kulit hanya petunjuk tambahan. Oksigenasi, sirkulasi dan perdarahan harus dinilai dengan pemantauan objektif.\n\nPemantauan pulse oximetry, tekanan darah dan tanda vital jauh lebih penting untuk menilai fungsi fisiologis; warna kulit mendukung observasi tetapi dipengaruhi cahaya dan pigmentasi."
+    },
+    {
+      "id": 135,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Keuntungan anestesi regional?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.6 · hlm. 29",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nBlok regional yang memadai dapat memungkinkan operasi dengan napas spontan dan tanpa instrumentasi jalan napas rutin. Analgesia regional juga dapat mengurangi kebutuhan opioid.\n\nSedasi atau blok neuraksial tinggi tetap bisa mengganggu napas. Pemantauan dan kesiapan mengelola jalan napas tetap diperlukan.\n\nBlok regional memberikan anestesi atau analgesia pada daerah tertentu dan dapat mengurangi kebutuhan obat sistemik. Keuntungan ini bergantung pada jenis operasi, blok, pasien dan anestesi tambahan.\n\nCatatan sumber awal: Kunci dokumen: Tidak memanipulasi sistem respirasi."
+    },
+    {
+      "id": 136,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Jika ada cedera di servikal maka kelumpuhannya disebut?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.7 · hlm. 29",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nCedera medula servikal dapat mengganggu jalur ke kedua lengan dan kedua tungkai. Istilah tetraplegia merujuk pada keterlibatan keempat ekstremitas.\n\nDerajat fungsi tersisa bergantung pada level dan kelengkapan cedera. Cedera vertebra servikal tanpa kerusakan saraf belum tentu menyebabkan tetraplegia.\n\nLesi torakal atau lumbosakral dapat menyerang tungkai tanpa lengan (paraplegia), sedangkan lesi servikal bisa melibatkan keempat ekstremitas. Fraktur tidak identik dengan cedera neurologis lengkap.\n\nCatatan sumber awal: Kunci dokumen: Tetraplegia (bila T12–L5 disebut paraplegia)."
+    },
+    {
+      "id": 137,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Kaki kanan lemah motorik, kaki kiri respons nyeri dan suhu menurun. Sindrom apa?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.8 · hlm. 29",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Koreksi Klinis • Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nKelemahan kanan dengan berkurangnya nyeri dan suhu kiri menunjuk hemilesi medula kanan atau sindrom Brown-Séquard. Kedua jalur menyilang di tingkat berbeda.\n\nSindrom medula anterior biasanya menyebabkan defisit motorik dan nyeri-suhu bilateral dengan relatif terpeliharanya propriosepsi.\n\nTraktus kortikospinal ipsilateral menyebabkan kelemahan sisi lesi, sedangkan traktus spinotalamik lateral membawa nyeri-suhu dari sisi berlawanan. Propriosepsi sisi lesi juga dapat terganggu.\n\nReferensi: NLM · Brown-Séquard · https://www.ncbi.nlm.nih.gov/mesh/68018437\n\nCatatan sumber awal: Koreksi Klinis (Kunci dokumen menulis \"Anterior cord syndrome\"): Defisit motorik satu sisi + nyeri/suhu sisi kontralateral adalah Brown-Séquard syndrome (hemiseksi medula spinalis), bukan anterior cord syndrome."
+    },
+    {
+      "id": 138,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Ada lesi di sudut serebelopontin (cerebellopontine angle)?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.9 · hlm. 29",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nPada massa sudut serebelopontin, pertimbangkan schwannoma vestibular terutama bila kanalis auditorius internus melebar. Meningioma juga sering ditemukan.\n\nMeduloblastoma lebih khas berasal dari serebelum pada anak dan dapat menyumbat ventrikel IV. Lokasi saja tidak memastikan jenis tumor atau hidrosefalus.\n\nLokasi CPA lebih mendukung vestibular schwannoma, meningioma atau epidermoid sebagai pertimbangan umum. Meduloblastoma umumnya berasal dari serebelum; hidrosefalus mungkin komplikasi bila aliran LCS terganggu.\n\nCatatan sumber awal: Kunci dokumen: Medulloblastoma + hidrosefalus (catatan: tumor paling khas di CPA adalah schwannoma vestibular atau meningioma)."
+    },
+    {
+      "id": 139,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Terlihat lesi di frontal, kepala terasa penuh, tulang ikut terpengaruh?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.10 · hlm. 29",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nMassa frontal berbasis dura dengan penebalan tulang sekitar atau hiperostosis mendukung meningioma. Pertumbuhan perlahan dapat menimbulkan rasa penuh atau perubahan perilaku.\n\nKeterangan tulang terpengaruh belum membedakan penebalan dari destruksi. Pencitraan perlu memastikan letak ekstraaksial dan karakter tulang.\n\nMeningioma biasanya ekstraaksial dengan basis dura dan dapat menunjukkan penyangatan kuat. Perubahan tulang perlu dibedakan antara hiperostosis, erosi dan kelainan tulang primer."
+    },
+    {
+      "id": 140,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Lesi demielinisasi yang tersebar di otak?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.11 · hlm. 29",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nSklerosis multipel dipertimbangkan bila lesi demielinisasi tersebar pada lokasi khas seperti periventrikular, jukstakortikal, infratentorial atau medula spinalis.\n\nBercak substansia alba juga dapat berasal dari penyakit pembuluh kecil. Pola MRI, episode klinis dan pemeriksaan tambahan membedakan penyebabnya.\n\nCari diseminasi lesi dalam ruang dan waktu atau kriteria diagnostik lain yang relevan. Lesi tunggal atau bercak putih nonspesifik tidak menegakkan sklerosis multipel."
+    },
+    {
+      "id": 141,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Dosis NSAID untuk migrain (recall dokumen)?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.12 · hlm. 29",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Koreksi Klinis • Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nContoh NSAID untuk serangan migrain akut pada dewasa ialah ibuprofen 400 mg sebagai dosis awal bila sesuai indikasi. Parasetamol merupakan analgesik yang berbeda golongan.\n\nSoal tidak menyebut obat dan kondisi pasien. Dosis antarobat tidak setara dan perlu mempertimbangkan risiko ginjal, perdarahan saluran cerna serta kehamilan.\n\nDosis terapi tergantung obat, usia, penyakit penyerta dan interaksi. Jangan menerapkan angka dari obat berbeda seolah ekuivalen; ini hanya contoh pembelajaran farmakologi.\n\nReferensi: NHS · Terapi migrain · https://www.kentandmedwayformulary.nhs.uk/media/1881/km-management-of-adults-with-headaches-and-migraines-in-primary-care.pdf#page=10\n\nCatatan sumber awal: Koreksi Klinis (Kunci dokumen menulis \"Paracetamol 250–500 mg, 4x sehari\"): Paracetamol bukan NSAID dan dosis analgesik migrain lazimnya 1000 mg (atau ibuprofen 200–400 mg / aspirin 900 mg)."
+    },
+    {
+      "id": 142,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Obat sedasi untuk tindakan singkat ~10 menit?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.13 · hlm. 29",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nMidazolam sering dipilih untuk sedasi singkat karena onset cepat dan efek amnestik. Lama sedasi dipengaruhi rute, dosis, usia dan obat penyerta.\n\nTindakan sepuluh menit tidak menjamin pasien pulih dalam sepuluh menit. Nilai kebutuhan analgesia dan pemulihan napas secara terpisah.\n\nMidazolam adalah benzodiazepin yang memberikan ansiolitik, amnesia dan sedasi. Tidak memiliki analgesia yang dapat menggantikan analgesik pada prosedur nyeri.\n\nCatatan sumber awal: Kunci dokumen: Midazolam (ultra-short acting)."
+    },
+    {
+      "id": 143,
+      "topic": "Psikiatri Forensik",
+      "question": "Kategori kelayakan kerja bagi pekerja dengan penyesuaian tugas?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.14 · hlm. 29",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nFit subject to work modifications berarti pekerja dapat menjalankan pekerjaan bila tugas atau lingkungannya disesuaikan dengan kapasitas fungsional.\n\nContohnya pembatasan angkat beban disertai evaluasi ulang. Kelayakan ditentukan dengan membandingkan kemampuan pekerja dan tuntutan tugas.\n\nPenyesuaian dapat bersifat sementara ataupun jangka panjang berdasarkan risiko. Istilah fit with restrictions atau modified duties juga digunakan pada konteks kesehatan kerja."
+    },
+    {
+      "id": 144,
+      "topic": "Psikiatri Forensik",
+      "question": "Pemeriksaan apakah terdakwa dapat membela diri di persidangan dan memahami proses hukum?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.15 · hlm. 30",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nCompetency to stand trial menilai kemampuan saat ini untuk memahami dakwaan, mengenali peran pihak di pengadilan dan membantu penasihat hukum.\n\nFokus waktunya saat proses peradilan. Adanya diagnosis psikiatri saja tidak otomatis membuat seseorang tidak cakap.\n\nAspek yang diperiksa mencakup pemahaman dakwaan dan proses, kemampuan berkomunikasi dan membantu pembelaan. Kesimpulan tidak didasarkan pada diagnosis psikiatri saja."
+    },
+    {
+      "id": 145,
+      "topic": "Psikiatri Forensik",
+      "question": "Pemeriksaan apakah pelaku dapat bertanggung jawab/memahami tindakannya saat kejadian?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.16 · hlm. 30",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nPertanyaannya menyangkut kapasitas bertanggung jawab saat peristiwa. Pemeriksa merekonstruksi pengaruh gangguan mental terhadap pemahaman dan pengendalian tindakan ketika itu.\n\nInsanity defense adalah istilah pembelaan hukum dalam sistem tertentu. Pendapat klinis membantu pengadilan yang menentukan konsekuensi hukumnya.\n\nPertimbangkan kemampuan memahami makna serta mengontrol tindakan pada waktu kejadian. Pendapat klinis harus dibedakan dari putusan hukum berdasarkan yurisdiksi."
+    },
+    {
+      "id": 146,
+      "topic": "Psikiatri Forensik",
+      "question": "Dasar hukum pemeriksaan psikiatri forensik / jiwa di Indonesia?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.17 · hlm. 30",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nPermenkes 77 Tahun 2015 merupakan rujukan soal mengenai pedoman pemeriksaan kesehatan jiwa untuk kepentingan penegakan hukum.\n\nBedakan dari Permenkes 68 Tahun 2013 terkait dugaan kekerasan terhadap anak. Untuk penerapan aktual, periksa status aturan dan ketentuan terbaru.\n\nPeraturan dalam soal 2022 digunakan sebagai rujukan historis. Pemeriksaan forensik bertujuan menjawab pertanyaan hukum dengan metode profesional dan independen; cek status aturan bila digunakan saat ini.\n\nReferensi: Permenkes 77/2015 · https://www.peraturan.go.id/files/bn1861-2015.pdf"
+    },
+    {
+      "id": 147,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Kondisi kejang masa anak yang berisiko berkembang menjadi epilepsi?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.18 · hlm. 30",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nKejang demam kompleks bersifat fokal, berlangsung setidaknya 15 menit atau berulang dalam 24 jam. Salah satu ciri sudah cukup untuk klasifikasi kompleks.\n\nRisiko epilepsi berikutnya lebih tinggi dibanding kejang demam sederhana, tetapi kebanyakan anak tidak menjadi epilepsi. Singkirkan infeksi SSP terlebih dahulu.\n\nKejang demam sederhana umumnya general, kurang dari 15 menit dan tidak berulang dalam 24 jam. Faktor risiko epilepsi lain mencakup gangguan perkembangan dan riwayat keluarga."
+    },
+    {
+      "id": 148,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Pasien meningitis TB sudah diberi isoniazid & rifampisin, terapi tambahan untuk mencegah gejala neuropati?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.19 · hlm. 30",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nPiridoksin membantu mencegah neuropati karena isoniazid mengganggu metabolisme vitamin B6. Gejala yang diwaspadai berupa baal atau rasa terbakar simetris di ujung kaki.\n\nTujuan suplementasi ini berbeda dari terapi peradangan meningeal atau pemberantasan kuman TB.\n\nPiridoksin membantu memenuhi kebutuhan kofaktor metabolik yang terganggu oleh INH, terutama pada kelompok berisiko seperti malnutrisi atau kehamilan sesuai protokol klinis."
+    },
+    {
+      "id": 149,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Definisi singkat fugue disosiatif?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.20 · hlm. 30",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nFugue disosiatif berupa perjalanan atau pengembaraan yang tampak terarah disertai amnesia atas identitas atau informasi autobiografis penting.\n\nJarak perjalanan bukan penentu utama. Bedakan dari kebingungan akibat epilepsi, zat atau gangguan neurologis.\n\nPada fugue, individu dapat melakukan perjalanan disertai amnesia autobiografis. Dalam klasifikasi modern fugue dapat menjadi penentu tambahan pada amnesia disosiatif.\n\nCatatan sumber awal: Kunci dokumen: Berjalan kaki/bepergian jauh dari rumah secara tiba-tiba disertai ketidakmampuan mengingat masa lalu/identitas."
+    },
+    {
+      "id": 150,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Gejala somatoform, kecuali?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.21 · hlm. 30",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nNyeri yang terbatas di satu tempat tetap dapat muncul pada gangguan gejala somatik. Lokasi nyeri tidak dapat dijadikan satu-satunya pengecualian.\n\nTanpa opsi dan kategori diagnostik yang spesifik, tidak ada jawaban tunggal. Nilai penyebab medis serta pikiran dan perilaku berlebihan terkait keluhan.\n\nGangguan gejala somatik bisa disertai nyeri terlokalisasi atau multipel. Fokus klinis adalah respons pikiran, emosi atau perilaku terkait gejala, serta gangguan fungsi.\n\nCatatan sumber awal: Kunci dokumen: Nyeri hanya di tempat tertentu."
+    },
+    {
+      "id": 151,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Apa yang dimaksud amnesia disosiatif?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.22 · hlm. 30",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nAmnesia disosiatif adalah kesulitan mengingat informasi autobiografis penting, sering terkait trauma, yang melampaui lupa biasa.\n\nDapat terbatas pada periode tertentu. Singkirkan cedera otak, kejang dan pengaruh zat sebelum menyimpulkan penyebab disosiatif.\n\nAmnesia dapat bersifat terlokalisasi pada periode kejadian atau lebih luas. Pemeriksaan harus mempertimbangkan penyebab neurologis dan medis serta keamanan pasien."
+    },
+    {
+      "id": 152,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Laki-laki 55 tahun perubahan perilaku akut sejak 10 jam, gelisah, gaduh, bicara kacau, riwayat DM dengan GDS 540 mg/dL. Diagnosis?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.23 · hlm. 30",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nPerubahan perilaku dalam hitungan jam dengan hiperglikemia berat menimbulkan dugaan delirium akibat gangguan metabolik. Periksa atensi, tingkat kesadaran dan fluktuasi gejala.\n\nGula darah 540 mg/dL memerlukan evaluasi darurat krisis hiperglikemik, elektrolit dan pencetus lain. Satu nilai glukosa tidak menentukan jenis krisis.\n\nDelirium berkembang akut dan biasanya berfluktuasi dengan gangguan perhatian. Psikosis primer tidak lazim ditandai perubahan kesadaran dan perhatian yang jelas terkait krisis medis.\n\nCatatan sumber awal: Kunci dokumen: Delirium (gangguan mental organik akibat hiperglikemia)."
+    },
+    {
+      "id": 153,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Tatalaksana pasien sulit memulai tidur (baru tidur jam 3) sudah selama 1 tahun?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.24 · hlm. 30",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nTidur baru mulai pukul tiga selama setahun dapat mencerminkan insomnia kronis atau fase tidur tertunda. Tanyakan apakah tidur normal bila pasien bebas bangun lebih siang.\n\nCBT-I menjadi terapi awal insomnia kronis. Fluoksetin bukan terapi rutin insomnia tanpa indikasi lain dan pada sebagian orang dapat memperburuk sulit tidur.\n\nFluoksetin dapat digunakan pada gangguan tertentu seperti depresi, tetapi dapat memengaruhi pola tidur. Terapi fase tidur tertunda berbeda dari insomnia dan menyesuaikan ritme biologis.\n\nReferensi: ACP · Insomnia kronis · https://www.acponline.org/acp-newsroom/acp-recommends-cognitive-behavioral-therapy-as-initial-treatment-for-chronic-insomnia\n\nCatatan sumber awal: Catatan kontributor: Fluoxetine (diduga karena insomnia berat kronis)."
+    },
+    {
+      "id": 154,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Gejala seperti skizofrenia tetapi baru berlangsung 1 minggu. Diagnosis?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.25 · hlm. 30",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nDalam ICD-10, psikosis yang timbul akut dengan gejala khas skizofrenia selama kurang dari satu bulan dapat sesuai F23.2.\n\nDurasi satu minggu saja belum cukup. Periksa perubahan mood, zat, penyakit medis serta perjalanan gejala saat tindak lanjut.\n\nKlasifikasi historis F23.2 digunakan dalam soal ini. Diagnosis longitudinal perlu menilai apakah muncul episode mood, penyebab zat atau gejala menetap lebih lama yang mengubah klasifikasi.\n\nReferensi: WHO · ICD-10 F23 · https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=F23\n\nCatatan sumber awal: Kunci dokumen: Gangguan psikotik lir skizofrenia akut."
+    },
+    {
+      "id": 155,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Pasien 67 tahun kaki kesemutan dengan riwayat DM 10 tahun tidak terkontrol?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.26 · hlm. 30",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nDiabetes lama yang tidak terkontrol meningkatkan risiko polineuropati distal simetris. Gejala biasanya bermula dari jari kaki dan meluas seperti pola kaus kaki.\n\nPeriksa sensasi protektif, vibrasi dan refleks Achilles. Distribusi asimetris atau progresi cepat mendorong pencarian penyebab lain.\n\nNeuropati diabetik distal sering memberikan kesemutan, mati rasa atau nyeri terbakar simetris. Pemeriksaan kaki penting karena penurunan sensasi protektif meningkatkan risiko luka."
+    },
+    {
+      "id": 156,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Ciri khas nyeri HNP lumbal?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.27 · hlm. 30",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nHerniasi diskus dapat mengiritasi akar saraf sehingga nyeri menjalar dari punggung bawah atau bokong ke tungkai mengikuti dermatom. Batuk atau mengejan dapat memperberatnya.\n\nBaal daerah pelana, retensi urine atau kelemahan progresif memerlukan evaluasi darurat untuk kompresi kauda equina.\n\nNyeri mekanik punggung lokal tidak selalu radikulopati. Tes straight leg raise dapat membantu dalam konteks klinis, sedangkan lokasi baal dan refleks mendukung lokalisasi akar."
+    },
+    {
+      "id": 157,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Pekerja matanya terkena cairan kimia, tatalaksana awal?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.28 · hlm. 30",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nSegera bilas mata dengan cairan berlimpah. Gunakan saline bila tersedia atau air bersih bila itu yang paling cepat diperoleh. Jangan menunggu identifikasi bahan.\n\nLanjutkan penilaian darurat, termasuk pemeriksaan pH dan sisa partikel oleh tenaga kesehatan. Hindari mencoba menetralkan bahan dengan zat kimia lain.\n\nIrigasi segera merupakan tindakan awal sebelum pemeriksaan panjang. Kontak lensa dan partikel tersisa perlu ditangani profesional; larutan netralisasi kimia dapat menambah cedera.\n\nReferensi: MSD · Irigasi mata · https://www.msdmanuals.com/professional/eye-disorders/how-to-do-eye-procedures/how-to-irrigate-the-eye-and-do-eyelid-eversion"
+    },
+    {
+      "id": 158,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Infeksi parasit SSP pada soal cerita yang berkaitan dengan hewan babi?",
+      "source": "UB Neuropsikiatri 2022 · No. 97.29 · hlm. 30",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nNeurosistiserkosis terjadi ketika telur Taenia solium tertelan melalui kontaminasi fekal-oral lalu larva mencapai sistem saraf pusat. Kejang dapat menjadi manifestasi.\n\nMemakan daging babi kurang matang yang mengandung sistiserkus menyebabkan cacing dewasa di usus atau taeniasis. Hubungan dengan babi saja belum menentukan diagnosis.\n\nTelur merupakan sumber sistiserkosis pada manusia sebagai inang perantara aksidental. Daging babi dengan larva sistiserkus menyebabkan taeniasis intestinal ketika dikonsumsi kurang matang.\n\nReferensi: CDC · Sistiserkosis · https://www.cdc.gov/cysticercosis/about/\n\nCatatan sumber awal: Kunci dokumen: Cysticercosis / neurocysticercosis (bukan taeniasis solium)."
+    },
+    {
+      "id": 159,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Apa pernyataan yang benar tentang cerebral palsy?",
+      "source": "UB Neuropsikiatri 2022 · No. 100 · hlm. 31",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nCerebral palsy adalah kelompok gangguan gerak dan postur menetap akibat gangguan nonprogresif pada otak yang sedang berkembang.\n\nLesi dasarnya tidak progresif, tetapi manifestasi, kontraktur dan kebutuhan bantuan dapat berubah seiring pertumbuhan. Opsi asli tidak tersedia untuk dipilih.\n\nJenis CP antara lain spastik, diskinetik dan ataksik. Gejala motorik dapat disertai gangguan komunikasi, persepsi, kognisi atau epilepsi. Tidak tersedia pilihan untuk menentukan satu pernyataan.\n\nReferensi: CDC · Cerebral palsy · https://www.cdc.gov/cerebral-palsy/about/index.html\n\nCatatan sumber awal: Tidak ada opsi maupun kunci jawaban tercatat pada dokumen asli."
+    },
+    {
+      "id": 160,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Anak kecil mengalami kelumpuhan otot proksimal disertai otot betis membesar (pseudohipertrofi). Apa penyebabnya?",
+      "source": "UB Neuropsikiatri 2022 · No. 105 · hlm. 31",
+      "answer": "Sumber tidak memuat pilihan jawaban. Soal ini tidak dinilai.",
+      "note": "Catatan sumber: Koreksi Klinis • Tanpa Opsi • Tanpa Kunci.\n\nJawaban dan Pembahasan dikoreksi oleh AI, Harap cek kembali jawabannya jika menurutmu salah\n\nKelemahan otot panggul dan paha dengan pseudohipertrofi betis mengarah ke distrofinopati seperti Duchenne. Mutasi gen DMD pada kromosom X menyebabkan kekurangan distrofin.\n\nOtot yang rusak digantikan lemak dan jaringan ikat sehingga betis membesar meski lemah. Usia awitan, kreatin kinase dan uji genetik membantu konfirmasi.\n\nDuchenne umumnya muncul lebih dini dan berat dibanding Becker, keduanya terkait gen DMD. Pemeriksaan CK dan uji genetik membantu memastikan tipe distrofinopati.\n\nReferensi: StatPearls · Duchenne · https://www.ncbi.nlm.nih.gov/sites/books/NBK482346/\n\nCatatan sumber awal: Koreksi Klinis (Kunci dokumen menulis \"defek membran sel otot protein distrofin kromosom 4\"): Pada Duchenne Muscular Dystrophy (DMD), mutasi gen distrofin terletak pada kromosom X (sesuai No. 70), bukan kromosom 4."
+    }
+  ]
+}
