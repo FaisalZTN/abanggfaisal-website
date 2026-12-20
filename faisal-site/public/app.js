@@ -1337,9 +1337,10 @@ function navigationDestination(event) {
 }
 
 function requestPage(url) {
+  const revalidateStudy = url.pathname === '/ruang-belajar/';
   const cached = loadedPages.get(url.href);
-  if (cached && Date.now() < cached.expires) return cached.request;
-  const request = fetch(url, { headers: { Accept: 'text/html' } })
+  if (!revalidateStudy && cached && Date.now() < cached.expires) return cached.request;
+  const request = fetch(url, { headers: { Accept: 'text/html' }, cache: revalidateStudy ? 'no-store' : 'default' })
     .then(async response => {
       if (!response.ok || response.url !== url.href) throw new Error('Unexpected navigation response');
 
@@ -1354,7 +1355,7 @@ function requestPage(url) {
       throw error;
     });
 
-  loadedPages.set(url.href, { request, expires: Date.now() + navigationCacheLifetime });
+  if (!revalidateStudy) loadedPages.set(url.href, { request, expires: Date.now() + navigationCacheLifetime });
   return request;
 }
 

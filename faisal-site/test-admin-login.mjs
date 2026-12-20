@@ -209,6 +209,11 @@ test('Cloud admin preview OAuth only starts on its configured origin', async()=>
   assert.equal(new URL(result.headers.get('location')).searchParams.get('client_id'),'admin-test');
   assert.equal(new URL(result.headers.get('location')).searchParams.get('redirect_uri'),
     preview+'/api/study-account/admin-preview/callback');
+  const privatePreview = await open(preview, {
+    ...env, STUDY_GOOGLE_ORIGIN: preview, STUDY_PRIVATE_ENABLED: '1',
+  });
+  assert.equal(privatePreview.status, 303);
+  assert.match(privatePreview.headers.getSetCookie()[0], /^__Host-admin-login=/);
 });
 
 test('Cloud preview stores private question images for authorized CBT editors',async()=>{

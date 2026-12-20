@@ -141,15 +141,43 @@ test('Guest refreshes published questions at the same URL and retains the latest
     if (!title) throw new TypeError('offline');
     return Response.json({questions:[{question:title}]});
   };
-  const read = Function('fetch','localStorage','previewId','cbtApi','accountMode',
+  const makeReader = Function('fetch','localStorage','previewId','cbtApi','accountMode','privateStudy',
     source.slice(source.indexOf('async function readBank('), source.indexOf('const setupForm =')) + 'return readBank;'
-  )(fetch,localStorage,null,'/api/cbt','local');
+  );
+  const read = makeReader(fetch,localStorage,null,'/api/cbt','local',false);
   assert.equal((await read(url)).questions[0].question,'Before');
   title = 'Published';
   assert.equal((await read(url)).questions[0].question,'Published');
   title = null;
   assert.equal((await read(url)).questions[0].question,'Published');
   await assert.rejects(read('/another.json'), /offline/);
+  const privateRead = makeReader(fetch,localStorage,null,'/api/cbt','local',true);
+  await assert.rejects(privateRead(url), /offline/);
+  title = 'Private';
+  assert.equal((await privateRead(url)).questions[0].question,'Private');
+  assert.equal(JSON.parse(storage.get('study-quiz-bank:' + url)).questions[0].question,'Published');
+});
+
+test('First approved login preserves existing browser progress without uploading it', async () => {
+  const source = readFileSync('public/metpen-quiz.js','utf8');
+  const progress = JSON.stringify({ totalXP: 45, state: { current: 2 } });
+  const resolveMode = Function('fetch', 'localStorage', `
+    const accountPath = '/api/study-account', historyKey = 'history';
+    const packages = [{ value: 'fixture-quiz' }];
+    let accountMode = 'loading', accountProgress, privateStudy;
+    ${source.slice(source.indexOf('async function loadAccount('), source.indexOf('function accountReturn('))}
+    return async () => { await loadAccount(); return { accountMode, privateStudy }; };
+  `);
+  const stored = new Map([['fixture-quiz', progress]]);
+  const fetch = async (url, request) => {
+    assert.equal(url, '/api/study-account');
+    assert.equal(request.method, undefined);
+    return Response.json({ mode: 'account', privateStudy: true, sessions: {}, history: [] });
+  };
+  const load = resolveMode(fetch, { getItem: key => stored.get(key) });
+  assert.deepEqual(await load(), { accountMode: 'local', privateStudy: true });
+  assert.deepEqual(await load(), { accountMode: 'local', privateStudy: true });
+  assert.equal(stored.get('fixture-quiz'), progress);
 });
 
 test('Collection grants allow lecture drafts but block direct publication and profile reads', async () => {

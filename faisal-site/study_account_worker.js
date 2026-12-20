@@ -61,6 +61,8 @@ async function quizUser(request, db) {
 }
 
 async function quizSignIn(request, env, url) {
+  const privateStudy = env.STUDY_PRIVATE_ENABLED === '1' && !env.adminLoginPath;
+  const returnPath = privateStudy ? studyAccessReturn : quizReturn;
   const loginPath = env.adminLoginPath ?? quizAccountPath;
   const redirectUri = env.STUDY_GOOGLE_ORIGIN + (env.adminCallbackPath ?? (loginPath + '/callback'));
   const flowCookie = env.flowCookieName ?? quizFlowCookie;
@@ -76,12 +78,12 @@ async function quizSignIn(request, env, url) {
       response_type: 'code', scope: 'openid email', prompt: 'select_account',
       state, code_challenge: challenge, code_challenge_method: 'S256',
     });
-    const back = env.adminLoginPath ? '/admin/' : quizReturn(url.searchParams.get('return'));
+    const back = env.adminLoginPath ? '/admin/' : returnPath(url.searchParams.get('return'));
     return quizRedirect(target.href, [quizCookieHeader(flowCookie, state + '.' + verifier + '.' + encodeURIComponent(back), 600)]);
   }
   const clear = quizCookieHeader(flowCookie, '', 0);
-  const fail = () => quizRedirect((env.adminLoginPath ? '/admin/' : quizPagePath) + '?login=failed', [clear]);
-  const [state, verifier, returnTo] = quizCookie(request, flowCookie).split('.');
+  const fail = () => quizRedirect((env.adminLoginPath ? '/admin/' : privateStudy ? studyAccessPath : quizPagePath) + '?login=failed', [clear]);
+  const [state, verifier, ...returnParts] = quizCookie(request, flowCookie).split('.');
   const code = url.searchParams.get('code');
   if (!state || state !== url.searchParams.get('state') || !/^[a-f0-9]{64}$/.test(verifier ?? '') || !code) return fail();
   try {
@@ -111,13 +113,26 @@ async function quizSignIn(request, env, url) {
     const session = quizRandom();
     const db = env.STUDY_ACCOUNTS_DB;
     const previous = quizCookie(request, sessionCookie);
-    const identity = env.STUDY_ADMIN_OWNER && verifiedEmail && adminGmail(email)
+    if (privateStudy) {
+      if (!verifiedEmail) return fail();
+      const member = await db.prepare(`INSERT INTO study_membership (user_id, email, last_login_at, last_login_result)
+        VALUES (?, ?, ?, 'verified')
+        ON CONFLICT(user_id) DO UPDATE SET email = excluded.email, last_login_at = excluded.last_login_at,
+          last_login_result = CASE WHEN status = 'blocked' THEN 'blocked' ELSE 'verified' END
+        RETURNING status`).bind(user, email, new Date().toISOString()).first();
+      if (member?.status === 'blocked') return quizRedirect(studyAccessPath + '?login=blocked', [clear]);
+    }
+    const identity = !privateStudy && env.STUDY_ADMIN_OWNER && verifiedEmail && adminGmail(email)
       ? await quizHash(adminGmail(email)) : null;
     const insert = identity
       ? db.prepare('INSERT INTO quiz_login (token_hash, user_id, expires, account_hint, admin_email_hash) VALUES (?, ?, ?, ?, ?)')
         .bind(await quizHash(session), user, Date.now() + quizTTL * 1000, hint, identity)
-      : db.prepare('INSERT INTO quiz_login (token_hash, user_id, expires, account_hint) VALUES (?, ?, ?, ?)')
-        .bind(await quizHash(session), user, Date.now() + quizTTL * 1000, hint);
+      : privateStudy
+        ? db.prepare(`INSERT INTO quiz_login (token_hash, user_id, expires, account_hint, study_access)
+            SELECT ?, ?, ?, ?, 1 FROM study_membership WHERE user_id = ? AND status != 'blocked'`)
+          .bind(await quizHash(session), user, Date.now() + quizTTL * 1000, hint, user)
+        : db.prepare('INSERT INTO quiz_login (token_hash, user_id, expires, account_hint) VALUES (?, ?, ?, ?)')
+          .bind(await quizHash(session), user, Date.now() + quizTTL * 1000, hint);
     const changes = [
       db.prepare('DELETE FROM quiz_login WHERE expires <= ? OR token_hash = ?').bind(Date.now(), await quizHash(previous)),
       insert,
@@ -132,7 +147,7 @@ async function quizSignIn(request, env, url) {
     await db.batch(changes);
     if (identity && env.recordLocalAdminName) await env.recordLocalAdminName(await quizHash(session),
       typeof name === 'string' && name.trim() ? name.trim().slice(0, 120) : email.split('@')[0]);
-    return quizRedirect(env.adminLoginPath ? '/admin/' : quizReturn(decodeURIComponent(returnTo ?? '')), [clear, quizCookieHeader(sessionCookie, session, quizTTL)]);
+    return quizRedirect(env.adminLoginPath ? '/admin/' : returnPath(decodeURIComponent(returnParts.join('.'))), [clear, quizCookieHeader(sessionCookie, session, quizTTL)]);
   } catch {
     return fail();
   }
@@ -183,7 +198,7 @@ async function handleQuizAccount(request, env, url) {
     }
   }
   // The admin preview has its own Google session. Visitors can try the published quiz as guests.
-  if (url.pathname === quizAccountPath && request.method === 'GET' && adminPreviewConfigured(env, url)) {
+  if (env.STUDY_PRIVATE_ENABLED !== '1' && url.pathname === quizAccountPath && request.method === 'GET' && adminPreviewConfigured(env, url)) {
     return quizResponse({mode:'local'});
   }
   if (env.STUDY_ACCOUNTS_ENABLED !== '1') {
@@ -203,7 +218,8 @@ async function handleQuizAccount(request, env, url) {
   if (url.pathname === quizAccountPath && request.method === 'GET') {
     if (!account) return quizResponse({ mode: 'guest' });
     const row = await db.prepare('SELECT revision, payload FROM quiz_progress WHERE user_id = ?').bind(account.user_id).first();
-    return quizResponse({ mode: 'account', accountRef: account.user_id, accountHint: account.account_hint ?? account.user_id.slice(0, 8),
+    return quizResponse({ mode: 'account', ...(env.STUDY_PRIVATE_ENABLED === '1' ? { privateStudy: true } : {}),
+      accountRef: account.user_id, accountHint: account.account_hint ?? account.user_id.slice(0, 8),
       revision: row?.revision ?? 0, ...(row ? JSON.parse(row.payload) : { sessions: {}, history: [] }) });
   }
   if (!account) return quizResponse({ error: 'sign_in_required' }, 401);
@@ -414,7 +430,7 @@ async function adminItems(request, url, db, permissions, identity, actor) {
 
 function adminPreviewConfigured(env, url) {
   return !((env.ADMIN_PREVIEW_ENABLED ?? (url.origin === 'https://codex-admin-access.abanggfaisall.pages.dev' ? '1' : '0')) !== '1' || env.ADMIN_PREVIEW_ORIGIN !== url.origin ||
-      url.protocol !== 'https:' || url.origin === env.STUDY_GOOGLE_ORIGIN ||
+      url.protocol !== 'https:' || url.origin === adminSiteOrigin ||
       !env.ADMIN_PREVIEW_DB || !env.ADMIN_PREVIEW_GOOGLE_CLIENT_ID ||
       !env.ADMIN_PREVIEW_GOOGLE_CLIENT_SECRET || !adminGmail(env.ADMIN_PREVIEW_OWNER));
 }
@@ -437,11 +453,12 @@ function adminContentEnv(env, url) {
 }
 
 function adminOAuthSettings(env, url, path) {
+  const separateSession = env.adminLive || env.STUDY_PRIVATE_ENABLED === '1';
   return {
     adminLoginPath: path,
     adminCallbackPath: env.adminLive ? quizAccountPath + '/callback' : undefined,
-    flowCookieName: env.adminLive ? adminSiteFlowCookie : quizFlowCookie,
-    sessionCookieName: env.adminLive ? adminSiteSessionCookie : quizSessionCookie,
+    flowCookieName: separateSession ? adminSiteFlowCookie : quizFlowCookie,
+    sessionCookieName: separateSession ? adminSiteSessionCookie : quizSessionCookie,
     STUDY_GOOGLE_ORIGIN: url.origin,
     STUDY_GOOGLE_CLIENT_ID: env.ADMIN_PREVIEW_GOOGLE_CLIENT_ID.trim(),
     STUDY_GOOGLE_CLIENT_SECRET: env.ADMIN_PREVIEW_GOOGLE_CLIENT_SECRET.trim(),
@@ -450,11 +467,12 @@ function adminOAuthSettings(env, url, path) {
   };
 }
 
-async function handleAdminPreviewAccount(request, env, url, path) {
-  env = adminContentEnv(env, url);
+async function handleAdminPreviewAccount(request, originalEnv, url, path) {
+  const env = adminContentEnv(originalEnv, url);
   if (!env) return quizResponse({error:'admin_unavailable'},404);
   const settings = adminOAuthSettings(env, url, path);
   const operation = url.pathname.slice(path.length);
+  if (operation === '/study-access') return studyMemberAdmin(request, originalEnv, url, settings, path);
   if (['/package','/bank','/discard','/catalog','/pending','/decap','/config.yml','/release','/activity','/links'].includes(operation)) {
     const user=await collectionUser(request,settings,url,path);
     if (user instanceof Response) return user;

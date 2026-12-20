@@ -647,6 +647,11 @@ metpen_page = (P / 'templates/metpen-quiz.html').read_text(encoding='utf-8').for
     **quiz_fields, script_url=asset('metpen-quiz.js'),
 )
 quiz_paths = [quiz_fields[field + '_url'] for field in quiz_banks]
+study_asset_routes = sorted(
+    '/' + path.relative_to(D).as_posix()
+    for pattern in ('skdi-*.json', 'metpen-quiz.*.js', 'generated/study-agenda-*.json')
+    for path in D.glob(pattern)
+)
 quiz_packages = re.findall(r'<option value="([^"]+)" data-block=', metpen_page)
 quiz_worker = (P / 'admin-changes.js').read_text(encoding='utf-8') + '\n'
 quiz_worker += (P / 'admin-packages.js').read_text(encoding='utf-8') + '\n'
@@ -658,6 +663,7 @@ quiz_worker = quiz_worker.replace('/* BUILD_VERSIONS */ {}', json.dumps(collecti
 quiz_worker = quiz_worker.replace('/* BUILD_COLLECTIONS */ {}', json.dumps(sources(P)))
 quiz_worker += '\n' + (P / 'admin-preview-content.js').read_text(encoding='utf-8') + '\n'
 quiz_worker += (P / 'study_account_worker.js').read_text(encoding='utf-8')
+quiz_worker += '\n' + (P / 'study_access_worker.js').read_text(encoding='utf-8')
 quiz_worker = quiz_worker.replace('/* BUILD_RECIPE_BLOCKS */ {}', json.dumps({
     entry['id']: entry['title'] for source in (P / 'content/study-blocks').glob('*.json')
     for entry in [json.loads(source.read_text(encoding='utf-8'))]
@@ -680,6 +686,11 @@ quiz_dispatch = """if ((url.pathname === '/admin/' || url.pathname === '/admin/p
     }"""
 worker_source = workroom_source.replace('/* BUILD_QUIZ_ACCOUNT_WORKER */', quiz_worker)
 worker_source = worker_source.replace('/* BUILD_QUIZ_ACCOUNT_DISPATCH */', quiz_dispatch)
+worker_source = worker_source.replace('/* BUILD_STUDY_ACCESS_GATE */', """const url = new URL(request.url);
+    if (url.pathname === studyAccessPath || studyProtectedPath(url.pathname)) {
+      try { return await serveStudyAccess(request, env, url, () => siteWorker.fetch(request, env, ctx)); }
+      catch { return quizResponse({ error: 'unavailable' }, 503); }
+    }""")
 # Keep the Pages advanced-mode Worker self-contained.
 worker_source = worker_source.replace("'../cbt-store.mjs'", "'./cbt-store.mjs'")
 workroom_worker.write_bytes(subprocess.check_output(
@@ -688,7 +699,15 @@ workroom_worker.write_bytes(subprocess.check_output(
 ))
 quiz_routes_path = D / '_routes.json'
 quiz_routes = json.loads(quiz_routes_path.read_text(encoding='utf-8'))
-quiz_routes['include'].extend(['/admin/', '/admin/preview-editor.html', '/admin/preview-editor', '/admin/site-editor', '/admin/site-editor.html', '/api/study-account', '/api/study-account/*', '/ruang-belajar/resep/*', '/quiz-images/admin-preview/*', *quiz_paths])
+quiz_routes['include'].extend([
+    '/admin/', '/admin/preview-editor.html', '/admin/preview-editor', '/admin/site-editor', '/admin/site-editor.html',
+    '/api/study-account', '/api/study-account/*',
+    '/ruang-belajar', '/ruang-belajar/*', '/modul', '/modul/*', '/dokumen', '/dokumen/*',
+    '/quiz-images', '/quiz-images/*', '/study-schedule', '/study-schedule.json', '/study-schedule/*',
+    *study_asset_routes, *quiz_paths,
+])
+if len(quiz_routes['include']) + len(quiz_routes['exclude']) > 100:
+    raise ValueError('Pages routing exceeds 100 rules')
 quiz_routes_path.write_text(json.dumps(quiz_routes, indent=2) + '\n', encoding='utf-8')
 write_quiz('/ruang-belajar/latihan-soal/',
       'Latihan Soal & CBT', 'Latihan soal dan simulasi CBT lintas mata kuliah: Metodologi Penelitian II, paket per departemen KSI, arsip ujian UB 2021–2023, dan pretest Skill Lab Neuropsikiatri.', metpen_page,

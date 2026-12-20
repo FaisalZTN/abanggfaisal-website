@@ -32,6 +32,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14q4 1 4 6"/></svg>
         Kelola anggota
       </button>
+      <button type="button" id="study-access-open" hidden>Akses Ruang Belajar <span data-study-pending></span></button>
       <a href="/" target="_blank" rel="noopener">Buka situs ↗</a>
       <a id="cbt-import" hidden href="/workroom/cbt/">Paket CBT / Impor PDF ↗</a>
       <form method="post" action="/api/study-account/logout" id="admin-logout" hidden><button>Keluar akun</button></form>
@@ -83,7 +84,16 @@
       <div id="accounts"></div>
     </div>
   </dialog>
+  <dialog id="study-access-dialog" aria-labelledby="study-access-title">
+    <form method="dialog"><button>Tutup</button></form>
+    <h2 id="study-access-title">Akses Ruang Belajar</h2>
+    <p role="status"></p>
+    <label>Cari email <input type="search" autocomplete="off"></label>
+    <ul data-study-members></ul>
+    <details><summary>Riwayat keputusan</summary><ul data-study-decisions></ul></details>
+  </dialog>
   <script type="module" src="/admin/members.js"></script>
+  <script type="module" src="/admin/study-access.js"></script>
   <p id="local-draft-note" hidden>Simpan perubahan sebagai draf. Buka Tinjau draf untuk menerbitkannya secara lokal.</p>
   <div class="mobile-preview"><input type="checkbox" hidden><button type="button" aria-pressed="true">Edit</button><button type="button" aria-pressed="false">Pratinjau</button></div>
   <dialog id="admin-form">
