@@ -1,13 +1,13 @@
 # AGENTS.md
 
-Ikuti arsitektur, build, keamanan, dan aturan konten di [CLAUDE.md](CLAUDE.md). Untuk pengujian perangkat serta rute mobile, ikuti [MOBILE_TESTING.md](MOBILE_TESTING.md). Panduan ini memilih alur kerja; skill tidak diaktifkan hanya karena tersedia.
+Panduan kerja bersama untuk Codex dan Claude. Rujuk [CLAUDE.md](CLAUDE.md) untuk arsitektur, [panduan situs](faisal-site/README.md) untuk build dan pengelolaan konten, serta [DESIGN.md](DESIGN.md) untuk desain visual.
 
 ## Batas proyek
 
 - Situs publik adalah HTML/CSS/JavaScript vanilla hasil build Python. Pertahankan arsitektur dan pola yang ada; jangan menambah framework atau abstraksi tanpa kebutuhan.
 - Jaga integritas materi klinis: jangan mengarang atau mengubah fakta medis tanpa sumber berwenang dan konteks yang diminta. Pertahankan jadwal akademik serta data pengguna di luar cakupan tugas.
-- Workroom memakai identitas dan database dummy untuk uji lokal. Jangan membaca kredensial, mengakses atau mengubah data produksi, maupun membocorkan data pribadi.
-- Commit, push, merge, dan deploy memerlukan otorisasi eksplisit pemilik. Faysaru Android Toolkit tetap dipertahankan dan digunakan untuk uji perangkat bila tersedia.
+- Workroom memakai identitas dan database dummy untuk uji lokal. Jangan membaca atau menyimpan kredensial di repo. Jangan mengakses atau mengubah data produksi Workroom maupun membocorkan data pribadi.
+- Commit, push, merge, dan deploy memerlukan otorisasi eksplisit pemilik.
 
 ## Routing skill
 
@@ -44,9 +44,8 @@ Ikuti arsitektur, build, keamanan, dan aturan konten di [CLAUDE.md](CLAUDE.md). 
 - Gunakan Serena untuk navigasi simbol atau relasi lintas berkas bila MCP tersedia; untuk pencarian literal dan perubahan kecil gunakan `rg` serta editor native. Hormati `.serena/project.yml` dan `ignored_paths`; jangan arahkan Serena ke rahasia, database lokal, atau komentar pengguna.
 - Gunakan Playwright untuk interaksi browser dan regresi dengan build/fixture lokal serta data dummy. Satu pengendali browser per sesi. Jika namespace MCP tidak tersedia, gunakan CLI, server lokal, atau emulasi browser yang sesuai; sebutkan fallback dan keterbatasannya.
 - Keberhasilan uji MCP langsung melalui stdio **tidak membuktikan** tool termuat di sesi Codex. Laporkan terpisah: konfigurasi, startup/uji langsung, dan ketersediaan namespace pada runtime aktif. Bila belum termuat, minta pemuatan ulang Codex sebagai langkah operasional; jangan mengulang smoke test yang sudah lulus tanpa perubahan atau alasan.
-- Untuk perubahan signifikan UI/UX, CSS, JavaScript, navigasi, atau performa, lakukan build lokal dan audit sebelum/sesudah pada Samsung Galaxy A16 melalui Faysaru Android Toolkit jika perangkat tersedia. Desktop mobile emulation melengkapi uji perangkat. Jika perangkat tidak tersedia, lakukan fallback relevan dan nyatakan batasnya. Ikuti profil, CLI, dan penyimpanan bukti lokal di `MOBILE_TESTING.md`/`qa/`; jangan menimpa bukti lama.
-- Setelah deploy, cukup cek sekali di HP jika tersedia. Pastikan versi baru sudah aktif dan fitur yang diubah berfungsi. Ulangi benchmark hanya jika diminta pemilik.
-- Sesuaikan pemeriksaan dengan risiko: edit dokumen/config → cek format dan diff; perubahan kode → tes terarah lalu build/check repo yang relevan; alur browser → satu sesi Playwright dengan fixture lokal; perubahan mobile signifikan → perangkat nyata bila tersedia. Jangan menjalankan suite penuh, render, audit desain, atau sesi browser berulang tanpa alasan.
+- Ikuti [MOBILE_TESTING.md](MOBILE_TESTING.md) untuk audit perangkat sebelum rilis, cek setelah deploy, dan pengukuran performa.
+- Untuk edit dokumen atau konfigurasi, cek format dan diff. Untuk perubahan kode, jalankan tes terarah serta build atau pemeriksaan repo yang relevan. Untuk alur browser, gunakan satu sesi Playwright dengan fixture lokal. Jalankan suite penuh, render, atau audit desain bila dibutuhkan oleh tugas.
 - Jika skill, MCP, perangkat, atau dependency tidak tersedia, pakai fallback yang sudah ada. Jangan memasang, memperbarui, atau menghapus tool/dependency tanpa otorisasi; laporkan blocker bila fallback tidak cukup.
 
 ## Penyelesaian dan serah terima
