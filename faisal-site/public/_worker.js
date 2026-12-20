@@ -3061,22 +3061,10 @@ async function osceFeedback(request, env) {
     'X-Frame-Options': 'DENY',
     'Content-Security-Policy': "frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
   };
-  const gate = (status, message = '') => new Response(`<!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Feedback OSCE · Skill Lab 4</title>
-<style>
-body{margin:0;background:#0c1446;color:#f5f8ff;font:1rem/1.6 system-ui}
-main{max-width:26rem;margin:clamp(3rem,15vh,10rem) auto;padding:0 1.5rem}
-a,small{color:#b4dafa}small{display:block;margin-top:2rem}h1{margin:.5rem 0 1.5rem;font:2.5rem/1.15 Georgia,serif}
-input,button{display:block;box-sizing:border-box;width:100%;padding:.75rem 1rem;border:1px solid #b4dafa;border-radius:.5rem;font:inherit}
-input{margin:.5rem 0 1rem;background:#162454;color:inherit}button{background:#b4dafa;color:#0c1446;font-weight:700;cursor:pointer}
-[role=alert]{color:#ffcdab}
-</style></head><body><main><a href="/ruang-belajar/belajar-osce/?semester=5">← Belajar OSCE</a>
-<small>Skill Lab 4 · Angkatan 2023 · Hari 1 dan 2</small><h1>Feedback OSCE</h1>
-${message ? '<p role="alert">'+message+'</p>' : ''}
-<form method="post"><label for="phrase">Kalimat sandi</label>
-<input type="password" name="phrase" id="phrase" required autocomplete="off">
-<button>Buka feedback</button></form></main></body></html>`, {status, headers});
+  const gate = (status, message = '') => {
+    const page = /* BUILD_OSCE_FEEDBACK_GATE */ "";
+    return new Response(page.replace('<!-- FEEDBACK_ERROR -->', message), {status, headers});
+  };
 
   if (request.method === 'GET' || request.method === 'HEAD') return gate(200);
   if (request.method !== 'POST') return new Response(null, {status:405, headers});

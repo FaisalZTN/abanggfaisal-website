@@ -493,9 +493,11 @@ def render_osce(catalogue, e):
         content = (f'<ul class="osce-block-list" aria-label="Blok">{"".join(blocks)}</ul>'
                    if blocks else '<p class="osce-unavailable">Modul belum tersedia</p>')
         if semester == 5:
-            content += ('<p class="osce-module"><a class="link-action" href="/ruang-belajar/belajar-osce/feedback/">'
-                        'Feedback OSCE Skill Lab 4 · Angkatan 2023 @@arrow-right@@</a>'
-                        '<br><small>Hari 1 dan 2 · Perlu kalimat sandi</small></p>')
+            content += ('''<ul class="osce-block-list osce-feedback-link" aria-label="Feedback">
+                <li><a href="/ruang-belajar/belajar-osce/feedback/">
+                  <span>Feedback OSCE Skill Lab 4<small>Angkatan 2023 · Hari 1 dan 2</small></span>
+                  @@arrow-right@@
+                </a></li></ul>''')
         panels.append(f'<div id="{panel}" data-osce-semester{hidden}>'
                       f'<p class="osce-module">Modul Skill Lab {semester - 1}</p>{content}</div>')
 

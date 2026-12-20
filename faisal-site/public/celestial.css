@@ -267,6 +267,35 @@ body .site-footer .site-visitors dt { color: var(--muted); }
 .study-osce .osce-block-list a { min-height: 104px; padding: 20px; font-size: 1rem; }
 .study-osce .osce-block-list a:hover { background: var(--elevated); }
 .study-osce .osce-block-list small { font-size: .875rem; }
+.study-osce .osce-feedback-link {
+  grid-template-columns: 1fr;
+  margin-block-start: 24px;
+}
+.study-osce .osce-feedback-link a { min-height: 80px; }
+.osce-feedback .celestial-hero p { margin-block: 8px 0; color: var(--muted); }
+.osce-feedback-form {
+  display: grid;
+  gap: 12px;
+  max-width: 28rem;
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--osce-card);
+}
+.osce-feedback-form label { font-weight: 600; }
+.osce-feedback-form input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.osce-feedback-form #feedback-help { margin: 0; color: var(--muted); font-size: .875rem; }
+.osce-feedback-form .btn { justify-self: start; }
+.osce-feedback-form [role="alert"] { margin: 0; color: var(--feedback-error); }
+.osce-feedback-form [role="alert"]:empty { display: none; }
 .public-editorial.osce-material .editorial-forest h1, .public-editorial.ksi-atlas h1 {
   font: 400 clamp(2rem, 4vw, 3rem)/1.16 var(--journal-heading);
   margin-block: 16px;
