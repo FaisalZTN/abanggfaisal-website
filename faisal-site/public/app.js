@@ -584,7 +584,49 @@ async function initializeSkdiTracker(signal) {
   await loadEdition();
 }
 
+function initializeHomeMusic(signal) {
+  const player = new Audio();
+  player.preload = 'none';
+  player.loop = true;
+  player.volume = 0.2;
+  player.src = '/gentle-groove.mp3';
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'home-music';
+  toggle.setAttribute('aria-label', 'Musik latar');
+  toggle.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/><path class="music-off" d="M2 2l20 20"/></svg>';
+  document.body.append(toggle);
+
+  function syncMusic() {
+    toggle.setAttribute('aria-pressed', String(!player.paused));
+    toggle.title = player.paused ? 'Putar musik' : 'Matikan musik';
+  }
+  function playMusic() {
+    player.play().catch(syncMusic);
+  }
+  player.addEventListener('playing', syncMusic, { signal });
+  player.addEventListener('pause', syncMusic, { signal });
+  toggle.addEventListener('click', () => {
+    const start = player.paused;
+    if (start) playMusic();
+    else player.pause();
+    syncMusic();
+    try { localStorage.setItem('home-music', start ? 'on' : 'off'); } catch {}
+  });
+  signal.addEventListener('abort', () => {
+    player.pause();
+    toggle.remove();
+  }, { once: true });
+  window.addEventListener('pagehide', () => player.pause(), { signal });
+  syncMusic();
+  let enabled = true;
+  try { enabled = localStorage.getItem('home-music') !== 'off'; } catch {}
+  if (enabled) playMusic();
+}
+
 function initializePage(signal) {
+  if (document.querySelector('main .public-home')) initializeHomeMusic(signal);
   if (!/^\/(workroom|admin)(\/|$)/.test(location.pathname)) {
     import('/public-wheel.js').then(({ initWheel }) => initWheel(signal))
       .catch(() => {}); // Native scrolling remains available offline.
