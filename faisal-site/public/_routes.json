@@ -1,6 +1,7 @@
 {
   "version": 1,
   "include": [
+    "/ruang-belajar/belajar-osce/feedback/",
     "/api/study-comments",
     "/api/study-cbt",
     "/api/study-cbt/*",

@@ -525,6 +525,178 @@
       font-weight: 600;
     }
 
+
+    /* Panduan Inti Daftar Tilik (Tab 2 Neuro) */
+    .guide-wrap {
+      margin-top: 16px;
+    }
+    .guide-intro {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 4px 0 10px;
+      line-height: 1.5;
+    }
+    .guide-overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .guide-meta-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    .guide-meta-box h4 {
+      color: var(--accent-sage);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+    .guide-meta-box.warn h4 {
+      color: var(--accent-orange);
+    }
+    .guide-meta-box.edu {
+      background: var(--accent-sage-dim);
+      border-color: rgba(155, 209, 167, 0.35);
+    }
+    :root[data-theme="light"] .guide-meta-box.edu {
+      border-color: rgba(30, 107, 69, 0.25);
+    }
+    .guide-meta-box ul {
+      padding-left: 17px;
+      margin: 0;
+    }
+    .guide-meta-box li {
+      margin-bottom: 4px;
+    }
+    .guide-meta-box li:last-child {
+      margin-bottom: 0;
+    }
+    .guide-test-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .guide-test-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .guide-test-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .guide-test-head h5 {
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--text-primary);
+      line-height: 1.35;
+      margin: 0;
+    }
+    .guide-test-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--accent-sage);
+      background: var(--accent-sage-dim);
+      border: 1px solid rgba(155, 209, 167, 0.3);
+      border-radius: var(--radius-pill);
+      padding: 2px 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .guide-row {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    .guide-row strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .guide-row-pos {
+      background: var(--accent-sage-dim);
+      border-left: 3px solid var(--accent-sage);
+      padding: 6px 9px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+    .guide-row-pos strong {
+      color: var(--text-primary);
+    }
+    .guide-row-edu {
+      background: var(--accent-warn-bg);
+      border-left: 3px solid var(--accent-orange);
+      padding: 6px 9px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+    .guide-row-edu strong {
+      color: var(--accent-orange);
+    }
+    .guide-quote {
+      display: block;
+      font-style: italic;
+      color: var(--text-primary);
+      margin-top: 3px;
+    }
+    .guide-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-base);
+      border: 1px dashed var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px 11px;
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+    .guide-note strong {
+      color: var(--text-primary);
+    }
+    .guide-edu-box {
+      margin-top: 10px;
+    }
+    .guide-edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .guide-sync-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 4px 0 10px;
+    }
+    @media (max-width: 600px) {
+      .guide-overview,
+      .guide-test-grid,
+      .guide-edu-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .guide-test-head {
+        flex-wrap: wrap;
+      }
+    }
+
     /* Visual Reference Gallery & Lightbox */
     .visual-section-title {
       font-size: 12px;
@@ -880,5 +1052,218 @@
       }
       .score-panel {
         padding: 14px 16px;
+      }
+    }
+
+
+/* Penanda SKDI 2012 */
+    .disease-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .disease-card-head h5 {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .skdi-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.35;
+      vertical-align: middle;
+    }
+    .skdi-badge.inline {
+      margin-left: 6px;
+      font-size: 10.5px;
+      padding: 1px 6px;
+    }
+    .skdi-4a {
+      background: rgba(155, 209, 167, 0.18);
+      border-color: rgba(155, 209, 167, 0.5);
+      color: #c7ecd0;
+    }
+    .skdi-3b {
+      background: rgba(231, 130, 87, 0.2);
+      border-color: rgba(231, 130, 87, 0.55);
+      color: #ffd0bc;
+    }
+    .skdi-3a {
+      background: rgba(127, 174, 220, 0.18);
+      border-color: rgba(127, 174, 220, 0.5);
+      color: #cfe4fa;
+    }
+    .skdi-2,
+    .skdi-1 {
+      background: rgba(180, 196, 214, 0.12);
+      border-color: rgba(180, 196, 214, 0.35);
+      color: var(--text-secondary);
+    }
+    :root[data-theme="light"] .skdi-4a {
+      background: rgba(30, 107, 69, 0.12);
+      border-color: rgba(30, 107, 69, 0.4);
+      color: #145334;
+    }
+    :root[data-theme="light"] .skdi-3b {
+      background: rgba(185, 65, 25, 0.11);
+      border-color: rgba(185, 65, 25, 0.4);
+      color: #8b2d0d;
+    }
+    :root[data-theme="light"] .skdi-3a {
+      background: rgba(27, 47, 122, 0.1);
+      border-color: rgba(27, 47, 122, 0.35);
+      color: #1b2f7a;
+    }
+    :root[data-theme="light"] .skdi-2,
+    :root[data-theme="light"] .skdi-1 {
+      background: rgba(70, 97, 127, 0.1);
+      border-color: rgba(70, 97, 127, 0.32);
+      color: #364e68;
+    }
+    .skdi-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin: 8px 0 12px;
+      padding: 10px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+    .skdi-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Desktop lebih lebar & ukuran font lebih nyaman dibaca */
+    @media (min-width: 960px) {
+      body .osce-container {
+        max-width: min(1440px, 94vw);
+        grid-template-columns: minmax(0, 1fr) 316px;
+        gap: 18px 28px;
+      }
+      body {
+        font-size: 15.5px;
+        padding: 28px 20px 72px;
+      }
+      .osce-subtitle {
+        font-size: 15.5px;
+        max-width: 820px;
+      }
+      .topic-tab {
+        font-size: 14.5px;
+        padding: 11px 18px;
+      }
+      .sub-tab {
+        font-size: 13.5px;
+        padding: 7px 14px;
+      }
+      .section-body {
+        font-size: 15.5px;
+        line-height: 1.65;
+      }
+      .callout-warn {
+        font-size: 14.5px;
+        padding: 14px 16px;
+      }
+      .mini-box h4 {
+        font-size: 15px;
+      }
+      .mini-box ul,
+      .mini-box li {
+        font-size: 14.5px;
+        line-height: 1.55;
+      }
+      .gcs-card-title {
+        font-size: 14.5px;
+      }
+      .gcs-row {
+        font-size: 14px;
+      }
+      .disease-bank-wrap .disease-card {
+        padding: 14px 16px;
+        gap: 8px;
+      }
+      .disease-card h5,
+      .guide-test-head h5 {
+        font-size: 15px;
+      }
+      .patog-badge,
+      .anamnesis-khas,
+      .guide-meta-box,
+      .guide-row,
+      .guide-row-pos,
+      .guide-row-edu {
+        font-size: 14px;
+        line-height: 1.55;
+      }
+      .bank-list li {
+        font-size: 13.5px;
+        line-height: 1.5;
+      }
+      .bank-key-pill,
+      .bank-ask-pill {
+        font-size: 12px;
+      }
+      .guide-meta-box h4 {
+        font-size: 12.5px;
+      }
+      .guide-intro {
+        font-size: 14.5px;
+      }
+      .guide-note {
+        font-size: 13.5px;
+      }
+      .check-text {
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .check-sub {
+        font-size: 13.5px;
+        line-height: 1.45;
+      }
+      .case-box h4 {
+        font-size: 16px;
+      }
+      .case-box p,
+      .case-step-body {
+        font-size: 14.5px;
+        line-height: 1.55;
+      }
+      .visual-caption strong {
+        font-size: 14px;
+      }
+      .visual-caption span {
+        font-size: 13px;
+      }
+      .skdi-legend {
+        font-size: 13px;
+      }
+    }
+    @media (min-width: 1500px) {
+      body .osce-container {
+        max-width: min(1560px, 92vw);
+      }
+      body .disease-bank-wrap .disease-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      body .guide-test-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }

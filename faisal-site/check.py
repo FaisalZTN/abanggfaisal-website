@@ -56,6 +56,9 @@ for preview in [False,True]:
         for u in p.links:
             if not u.startswith('/') or u.startswith('//'):continue
             target=urlsplit(u)
+            if target.path == '/ruang-belajar/belajar-osce/feedback/':
+                assert target.path in json.loads((P/'dist/_routes.json').read_text())['include']
+                continue
             if target.path == '/workroom/':continue  # Served by the authenticated Worker.
             path=P/'dist'/target.path.lstrip('/')
             if path.is_dir():path=path/'index.html'
