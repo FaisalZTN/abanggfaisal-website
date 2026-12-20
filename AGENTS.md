@@ -30,6 +30,7 @@ Panduan kerja bersama untuk Codex dan Claude. Rujuk [CLAUDE.md](CLAUDE.md) untuk
 
 ## Aturan khusus skill
 
+- Sebelum mengubah UI, baca bagian yang relevan di [DESIGN.md](DESIGN.md) dan `SKILL.md` dari skill utama yang dipilih. Terapkan keduanya saat menentukan perubahan dan memeriksa hasil.
 - Untuk UI dan copy yang terlihat pengguna, gunakan Antislop dalam mode **During** selama implementasi sesuai preferensi pemilik; **After** hanya untuk audit khusus. Ikuti konfigurasi/preferensi yang berlaku dan jangan meminta pilihan yang sudah diberikan.
 - Impeccable wajib mengikuti prasyarat aktualnya: muat konteks sekali per sesi, baca playbook yang cocok, dan baca `craft-floor.md` sebelum edit UI (tidak untuk perencanaan saja). Periksa hasil pada ukuran yang relevan dan gabungkan perbaikan berdasarkan satu inspeksi.
 - Antislop Pixel hanya untuk referensi visual terukur atau ekstraksi spesifikasi yang diminta. Ikuti preflight-nya; jangan mengganti pohon komponen atau menjalankan audit screenshot tanpa kebutuhan.
