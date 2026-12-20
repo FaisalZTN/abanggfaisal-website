@@ -1104,6 +1104,7 @@
     const groups = [
       [null, available.filter(option => option.hasAttribute('data-blueprint'))],
       ['Arsip ujian (UB 2021–2023)', available.filter(option => option.value.startsWith('ksi-ub-')).reverse()],
+      ['Ujian blok', available.filter(option => option.value === 'knp-ub-2024')],
       ['Pretest', available.filter(option => option.value.startsWith('knp-pretest-'))],
       ['Per departemen', available.filter(option => option.value.startsWith('ksi-') && !option.hasAttribute('data-imported') && !option.value.startsWith('ksi-ub-'))],
       ['Paket impor', available.filter(option => option.hasAttribute('data-imported'))],
@@ -1116,24 +1117,34 @@
       return [group];
     }));
     selector.value = available.some(option => option.value === preferred) ? preferred : available[0]?.value ?? '';
-    el('package-help').hidden = !selector.value.startsWith('ksi-ub-');
   }
 
   let bankRequest;
 
-  function renderRecall(questions = []) {
+  const recallHelp = el('recall-help').textContent;
+  const packageHelp = el('package-help').textContent;
+
+  function renderRecall(questions = [], anomalies = false) {
+    el('package-help').textContent = anomalies
+      ? `${bank.length} soal untuk latihan dan CBT. Buka bagian “Soal anomali” di ringkasan sesi untuk membaca ${questions.length} soal lainnya.`
+      : packageHelp;
+    el('recall-help').textContent = anomalies
+      ? 'Sumber memuat pilihan yang tidak lengkap atau kunci yang perlu diperiksa. Soal ini tidak masuk skor atau durasi CBT.'
+      : recallHelp;
     const panel = el('recall');
     panel.open = false;
     panel.hidden = questions.length === 0;
-    el('recall-title').textContent = `Soal recall · ${questions.length}`;
+    el('recall-title').textContent = `Soal ${anomalies ? 'anomali' : 'recall'} · ${questions.length}`;
     el('recall-list').replaceChildren(...questions.map(q => {
       const row = item('li', '');
       const reference = item('p', q.source);
       reference.className = 'meta';
       const answer = item('details', '');
-      answer.append(item('summary', 'Lihat jawaban'), item('p', q.answer));
+      answer.append(item('summary', anomalies ? 'Lihat penjelasan' : 'Lihat jawaban'), item('p', q.answer));
       if (q.note && q.note !== 'Catatan sumber: ' + q.answer) answer.append(item('p', q.note));
-      row.append(reference, item('p', q.question), answer);
+      const prompt = item('p', q.question);
+      if (anomalies) prompt.style.whiteSpace = 'pre-line';
+      row.append(reference, prompt, answer);
       return row;
     }));
   }
@@ -1182,7 +1193,7 @@
 
   function syncPackageUrl() {
     const selected = el('package').selectedOptions[0];
-    el('package-help').hidden = !selected.value.startsWith('ksi-ub-');
+    el('package-help').hidden = !selected.value.startsWith('ksi-ub-') && selected.value !== 'knp-ub-2024';
     const { label, block } = selected.dataset;
     const mode = setupForm.elements.mode.value;
     const url = new URL(location.href);
@@ -1239,7 +1250,7 @@
       bank = data.questions;
       quota = data.quota ?? {};
       questionsById = new Map(bank.map(q => [q.id, q]));
-      renderRecall(data.recall);
+      renderRecall(data.recall, key === 'knp-ub-2024');
     } catch {
       if (request !== bankRequest) return;
       el('load-error').hidden = false;
