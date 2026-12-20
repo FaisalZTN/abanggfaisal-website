@@ -3,58 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ringkasan OSCE Blok KNP — Ruang Belajar</title>
+  <title>Ringkasan OSCE Blok KNP (Lengkap) - Ruang Belajar</title>
   <meta name="description" content="Ringkasan dan checklist latihan OSCE Keluhan Neuropsikiatri." />
   <link rel="canonical" href="https://abanggfaisal.my.id/modul/osce-knp.html" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; font-src 'self'; base-uri 'none'; form-action 'none'" />
   <script src="/modul/module-theme.js"></script>
-  <link rel="stylesheet" href="/modul/osce-knp.css" />
+  <link rel="stylesheet" href="/modul/osce-knp.css?v=sl4" />
   <link rel="stylesheet" href="/modul/osce-module.css" />
   <link rel="stylesheet" href="/motion.css" />
   <link rel="stylesheet" href="/celestial.css" />
+  <link rel="stylesheet" href="/modul/osce-sl4.css" />
   <script src="/reading-motion.js" defer></script>
   <script src="/modul/osce-module.js" defer></script>
-  <script src="/modul/osce-knp.js" defer></script>
-<script type="module" src="/public-wheel.js"></script>
+  <script src="/modul/osce-knp.js?v=sl4" defer></script>
+  <script src="/modul/osce-sl4.js" defer></script>
 </head>
 <body class="module-knp">
   <div class="osce-container">
     <header class="osce-header">
-      <a class="osce-back" href="/ruang-belajar/belajar-osce/?semester=5"><span aria-hidden="true">←</span> Belajar OSCE</a>
-      <button type="button" id="themeToggleBtn" class="theme-toggle-btn">Ganti tema</button>
-      <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        <span>Semester 5 · Modul Skill Lab 4</span>
+      <div class="header-top">
+        <div class="header-meta-group">
+          <a class="osce-back" href="/ruang-belajar/belajar-osce/?semester=5"><span aria-hidden="true">←</span> Belajar OSCE</a>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>Semester 5 · Blok KNP · Modul Skill Lab 4 · SKDI 2012</span>
+          </div>
+        </div>
+        <button type="button" id="themeToggleBtn" class="theme-btn" aria-label="Ganti Mode Tema">Mode Terang</button>
       </div>
       <h1 class="osce-title">Keluhan Neuropsikiatri</h1>
-      <p class="osce-subtitle">Ringkasan materi dan checklist latihan OSCE.</p>
+      <p class="osce-subtitle">Setiap bagian bisa dibuka-tutup agar nyaman dibaca tanpa lelah menggulir. Klik daftar isi bertitik di sisi kanan untuk langsung membuka dan melompat ke bagian yang dituju.</p>
     </header>
 
     <p class="topic-label" id="topicLabel">Pilih topik</p>
     <nav class="topic-tabs" aria-labelledby="topicLabel">
-      <button class="topic-tab active" aria-pressed="true" data-topic="anamnesis">1. Anamnesis Neurologi</button>
-      <button class="topic-tab" aria-pressed="false" data-topic="neuro">2. GCS, Refleks, Meningeal &amp; Cerebellum</button>
-      <button class="topic-tab" aria-pressed="false" data-topic="mse">3. Pemeriksaan Status Mental</button>
+      <button class="topic-tab active" aria-pressed="true" data-topic="anamnesis"><span>1. Anamnesis Neurologi</span><span class="tab-badge">Neurologi</span></button>
+      <button class="topic-tab" aria-pressed="false" data-topic="neuro"><span>2. GCS, Refleks, Meningeal &amp; Cerebellum</span><span class="tab-badge">5 tes</span></button>
+      <button class="topic-tab" aria-pressed="false" data-topic="mse"><span>3. Pemeriksaan Status Mental</span><span class="tab-badge">SKDI 2012</span></button>
     </nav>
 
-    <section id="skor" class="score-panel" aria-label="Skor Latihan Checklist">
-      <div class="score-info">
-        <div class="score-top">
-          <span class="score-label">Skor simulasi topik</span>
-          <span class="score-value" id="scorePercent" role="status">0%</span>
-          <span class="nbl-badge" id="nblBadge">Belum Lulus (NBL 70%)</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-      </div>
-      <div class="score-actions">
-        <button class="btn-ghost" id="btnAllTwo">Tandai Semua 2</button>
-        <button class="btn-ghost" id="btnReset">Reset Topik</button>
-      </div>
-    </section>
+    <div class="workspace-grid">
+      <main class="main-column" id="topicContent"></main>
 
-    <main id="topicContent"></main>
+      <aside id="skor" class="score-panel" aria-label="Skor Kesiapan dan Daftar Isi">
+        <div class="score-info">
+          <div class="score-top">
+            <span class="score-label">Skor simulasi topik</span>
+            <span class="score-value" id="scorePercent" role="status"><span data-score-percent>0%</span><span class="score-total"></span></span>
+          </div>
+          <span class="nbl-badge" id="nblBadge">Belum Capai NBL 70%</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="score-meta" id="scoreMeta">0 / 0 item dinilai · 0 / 0 poin</div>
+        </div>
+        <div class="score-actions">
+          <button type="button" class="btn-ghost" id="btnAllTwo">Tandai Semua 2</button>
+          <button type="button" class="btn-ghost" id="btnReset">Reset Topik</button>
+        </div>
+        <div class="score-jump" id="scoreJump"></div>
+      </aside>
+    </div>
+
+    <footer class="osce-footer">
+      <span>Sumber: Modul Skill Lab 4 Blok KNP 2026 &amp; SKDI 2012.</span>
+      <span>Ruang Belajar · OSCE Semester 5</span>
+    </footer>
   </div>
 
   <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Perbesar Gambar">

@@ -304,238 +304,718 @@ const TOPIC_DATA = {
 
 
     const DISEASE_BANK = {
-      lengan: {
-        label: "Lengan & Tangan",
-        items: [
+  "lengan": {
+    "label": "Lengan & Tangan",
+    "items": [
+      {
+        "name": "Carpal Tunnel Syndrome (CTS)",
+        "badges": [
           {
-            name: "Carpal Tunnel Syndrome (CTS)",
-            patog: "Kebas/kesemutan di 3 jari pertama (ibu jari, telunjuk, jari tengah), memburuk malam hari & membaik saat dikibaskan.",
-            anamnesis: "Gali pekerjaan repetitif pergelangan tangan (mengetik/menjahit), keluhan saat memegang benda lama, riwayat kehamilan atau hipotiroidisme."
-          },
-          {
-            name: "DeQuervain Tenosynovitis",
-            patog: "Nyeri di sisi ibu jari pergelangan tangan (tendon abduktor & ekstensor pollicis).",
-            anamnesis: "Tanyakan aktivitas memegang/memeras repetitif atau penggunaan palu, gergaji, dan obeng."
-          },
-          {
-            name: "Tennis Elbow vs Golfer's Elbow",
-            patog: "Nyeri siku lateral (epikondilitis lateral) atau medial (epikondilitis medial), muncul sehari setelah aktivitas.",
-            anamnesis: "Gali hobi/olahraga raket atau golf; bila sisi medial disertai kesemutan jari manis-kelingking, curigai keterlibatan N. ulnaris."
-          },
-          {
-            name: "Cubital Tunnel Syndrome",
-            patog: "Nyeri siku dan kesemutan di sisi ulnar tangan (kompresi N. ulnaris di siku).",
-            anamnesis: "Tanyakan kebiasaan fleksi siku repetitif (menarik engkol, mengangkat barang) atau aktivitas bermain alat musik seperti saksofon."
-          },
-          {
-            name: "Olecranon Bursitis (Drinker's Elbow)",
-            patog: "Pembengkakan berisi cairan di belakang siku.",
-            anamnesis: "Gali riwayat trauma lokal berulang (sering bersandar pada siku), gout, pseudogout, atau artritis rematoid."
-          },
-          {
-            name: "Thoracic Outlet Syndrome",
-            patog: "Nyeri/kesemutan menjalar sepanjang lengan akibat kompresi saraf-vaskular di bahu.",
-            anamnesis: "Tanyakan pekerjaan dengan gerakan lengan berulang di atas kepala (misalnya pekerja pabrik roda berjalan)."
-          },
-          {
-            name: "Raynaud's Phenomenon / Syndrome",
-            patog: "Nyeri dan perubahan warna di ujung jari tangan dipicu suhu dingin.",
-            anamnesis: "Gali pemicu paparan dingin atau paparan kronis alat bergetar (gergaji listrik, bor pneumatik)."
-          },
-          {
-            name: "OA Tangan vs Artritis Rematoid",
-            patog: "OA: nodul Bouchard (PIP) / Heberden (DIP) atau nyeri CMC-1 saat gerak; RA: bengkak sendi MCP/PIP simetris & nyeri saat istirahat.",
-            anamnesis: "Tanyakan apakah nyeri muncul saat istirahat vs digerakkan, serta kesulitan melepas cincin atau memakai jam tangan."
+            "label": "SKDI 3A",
+            "tier": "3a",
+            "title": "Carpal tunnel syndrome — PDF hal. 46"
           }
-        ]
+        ],
+        "patog": "Kebas/kesemutan di 3½ jari radial (ibu jari, telunjuk, jari tengah, sisi radial jari manis), memburuk malam hari & membaik saat dikibaskan (flick sign).",
+        "anamnesis": "Gali pekerjaan repetitif pergelangan tangan (mengetik/menjahit/memeras), gejala nokturnal, benda mudah jatuh dari genggaman, serta faktor risiko (kehamilan, DM, hipotiroidisme, obesitas).",
+        "pf": "Look: atrofi otot thenar (kasus kronis). Feel: hipoestesia distribusi N. medianus palmar. Tes provokasi: Phalen (+), Reverse Phalen (+), Tinel sign pergelangan tangan (+), tes kekuatan abduksi ibu jari.",
+        "penunjang": "EMG / Nerve Conduction Study (NCS) sebagai baku emas bila klinis meragukan atau rencana bedah; USG muskuloskeletal (luas penampang N. medianus); lab GDS/HbA1c atau TSH bila curiga sekunder."
       },
-      leher: {
-        label: "Leher",
-        items: [
+      {
+        "name": "DeQuervain Tenosynovitis",
+        "badges": [
           {
-            name: "Whiplash / Fraktur Servikal",
-            patog: "Nyeri leher hebat (skala ≥ 6) pascatrauma akselerasi/deselerasi cepat.",
-            anamnesis: "Pastikan stabilitas leher & ABC dulu; gali mekanisme trauma, kelemahan ekstremitas, atau gangguan napas."
-          },
-          {
-            name: "HNP & Radikulopati Servikal",
-            patog: "Nyeri leher posterior menjalar ke bahu/lengan disertai kesemutan/kelemahan saat leher fleksi atau ekstensi.",
-            anamnesis: "Minta pasien menunjuk penjalaran nyeri ke lengan/tangan dan tanyakan rasa baal atau kesemutan naik-turun tulang belakang."
-          },
-          {
-            name: "Neuralgia Oksipital",
-            patog: "Nyeri di basis kranii (pertemuan oksipital–atlas) menjalar ke belakang kepala, verteks, atau dahi.",
-            anamnesis: "Tanyakan lokasi awal nyeri di pangkal tengkorak dan pola penjalarannya ke puncak kepala."
-          },
-          {
-            name: "Chronic Neck Overuse / Artritis",
-            patog: "Nyeri leher intermiten berminggu-minggu, bertambah saat leher digerakkan.",
-            anamnesis: "Gali kebiasaan bekerja menengadah lama, posisi membaca, atau nyeri muncul setelah salah posisi tidur."
-          },
-          {
-            name: "Polimyalgia Rematik",
-            patog: "Nyeri dan kekakuan pada leher serta bahu terutama di pagi hari.",
-            anamnesis: "Tanyakan kekakuan pagi hari dan kesulitan menggerakkan leher maupun bahu secara bersamaan."
-          },
-          {
-            name: "Referred Pain / Non-MSK Leher",
-            patog: "Nyeri leher anterior yang sulit dilokalisasi atau dipicu aktivitas non-leher.",
-            anamnesis: "Tanyakan apakah nyeri dipicu mengunyah (TMJ/parotitis), menelan (faringitis), aktivitas fisik (angina), sesak, atau disertai ruam nyeri (herpes zoster)."
+            "label": "Tidak tercantum",
+            "tier": "unlisted",
+            "title": "SKDI 2012 hanya mencantumkan Tenosinovitis supuratif (3A)"
           }
-        ]
+        ],
+        "patog": "Nyeri di sisi ibu jari pergelangan tangan (kompartemen ekstensor ke-1: tendon APL & EPB).",
+        "anamnesis": "Tanyakan aktivitas memegang/memeras repetitif, menggendong bayi, atau penggunaan palu, gergaji, dan obeng. Gali apakah nyeri memicu kesulitan membuka tutup botol/memutar kunci.",
+        "pf": "Look: bengkak ringan di atas prosesus stiloideus radialis. Feel: nyeri tekan tepat di stiloideus radialis. Move/Khusus: tes Finkelstein (+) atau tes Eichhoff (+), nyeri saat abduksi-ekstensi ibu jari melawan tahanan.",
+        "penunjang": "Umumnya diagnosis klinis. Foto polos pergelangan tangan hanya untuk menyingkirkan OA CMC-1 atau fraktur skafoid; USG tendon menunjukkan penebalan selubung tendon dan efusi."
       },
-      bahu: {
-        label: "Bahu",
-        items: [
+      {
+        "name": "Tennis Elbow vs Golfer's Elbow",
+        "badges": [
           {
-            name: "Impingement Syndrome",
-            patog: "Nyeri deltoid lateral pada usia muda yang bertambah saat mengangkat tangan di atas kepala.",
-            anamnesis: "Tanyakan aktivitas repetitif mengangkat lengan di atas kepala dan bidang gerak spesifik mana yang memicu nyeri."
-          },
-          {
-            name: "Robekan Rotator Cuff",
-            patog: "Nyeri dan kelemahan bahu saat berusaha menggerakkan lengan, lebih sering pada usia tua atau pascajatuh.",
-            anamnesis: "Gali riwayat jatuh/trauma bahu, usia pasien, dan ketidakmampuan mengangkat atau mempertahankan posisi lengan."
-          },
-          {
-            name: "Frozen Shoulder (Kapsulitis Adhesiva)",
-            patog: "Kekakuan konstan dan restriksi ROM sendi glenohumeral di semua bidang gerak (aktif maupun pasif).",
-            anamnesis: "Wajib gali riwayat Diabetes Melitus serta konfirmasi bahwa bahu kaku/nyeri ke segala arah gerak."
-          },
-          {
-            name: "Polimyalgia Rematik / RA Bahu",
-            patog: "Kaku pagi hari > 60 menit (morning stiffness) yang membaik dengan aktivitas.",
-            anamnesis: "Tanyakan durasi kaku pagi hari dan apakah keluhan berkurang saat bergerak namun memburuk bila diistirahatkan."
-          },
-          {
-            name: "Dislokasi / Subluksasi & Referred Pain",
-            patog: "Bahu terasa tidak stabil pascatrauma (dislokasi) vs nyeri tidak berubah saat sendi digerakkan (referred pain).",
-            anamnesis: "Cek apakah nyeri dipengaruhi gerak sendi bahu; bila tidak, gali sesak napas, nyeri dada (angina), atau keluhan abdomen."
+            "label": "Tidak tercantum",
+            "tier": "unlisted",
+            "title": "Epikondilitis tidak tercantum tersendiri di SKDI 2012"
           }
-        ]
+        ],
+        "patog": "Nyeri siku lateral (epikondilitis lateral/Tennis Elbow) atau medial (epikondilitis medial/Golfer's Elbow), sering muncul sehari setelah aktivitas beban lengan bawah.",
+        "anamnesis": "Gali hobi/olahraga raket atau golf, pekerjaan memutar/mengangkat beban berat. Bila sisi medial disertai kesemutan jari manis-kelingking, curigai keterlibatan N. ulnaris.",
+        "pf": "Feel: nyeri tekan terlokalisir di epikondilus lateral (Tennis) atau medial (Golfer). Move/Khusus: Cozen test / Mill's test (+) untuk lateral; nyeri saat fleksi pergelangan tangan/pronasi melawan tahanan untuk medial.",
+        "penunjang": "Diagnosis klinis. Foto polos siku AP/lateral bila ada riwayat trauma atau kecurigaan kalsifikasi/OA; USG/MRI bila gejala refrakter > 6 minggu atau curiga robekan tendon."
       },
-      lbp: {
-        label: "Punggung Bawah",
-        items: [
+      {
+        "name": "Cubital Tunnel Syndrome",
+        "badges": [
           {
-            name: "Cauda Equina Syndrome (Emergensi)",
-            patog: "Nyeri punggung bawah hebat + inkontinensia urin/fekal + baal area selangkangan (saddle anesthesia).",
-            anamnesis: "Wajib tanyakan kontrol BAK/BAB, rasa baal di selangkangan/bokong dalam, dan kelemahan tungkai mendadak."
-          },
-          {
-            name: "Sciatica / Ischialgia (HNP Lumbal)",
-            patog: "Nyeri menjalar menuruni tungkai sampai melewati lutut (radiks L4–S1).",
-            anamnesis: "Tanyakan apakah nyeri menjalar hingga di bawah lutut dan memberat saat batuk, bersin, atau mengangkat kaki lurus."
-          },
-          {
-            name: "Stenosis Spinal",
-            patog: "Nyeri meningkat saat berjalan dan berkurang saat duduk atau membungkuk ke depan.",
-            anamnesis: "Gali usia pasien (sering lansia) dan apakah keluhan mereda saat membungkuk atau duduk."
-          },
-          {
-            name: "Spondiloartropati",
-            patog: "Nyeri dan kaku pinggang pagi hari minimal 3 bulan pada usia < 35 tahun, membaik dengan aktivitas fisik.",
-            anamnesis: "Tanyakan usia onset (< 35 tahun), durasi > 3 bulan, dan respons nyeri terhadap olahraga/aktivitas."
-          },
-          {
-            name: "Fraktur Kompresi & Non-Mekanis",
-            patog: "Fraktur osteoporotik (usia > 70 thn / steroid > 1 bln) vs Malignansi/Infeksi (nyeri konstan memburuk saat istirahat/malam).",
-            anamnesis: "Gali riwayat steroid jangka panjang, kanker, penurunan BB drastis, demam, atau riwayat injeksi/imunosupresan."
+            "label": "SKDI 3A (Neuropati)",
+            "tier": "3a",
+            "title": "Neuropati secara umum tercantum 3A (PDF hal. 46)"
           }
-        ]
+        ],
+        "patog": "Nyeri siku medial dan kesemutan/baal di jari manis-kelingking (kompresi N. ulnaris di sulkus ulnaris siku).",
+        "anamnesis": "Tanyakan kebiasaan fleksi siku lama (tidur dengan siku tertekuk, menelpon lama), menarik engkol, mengangkat barang, atau bermain alat musik tiup.",
+        "pf": "Look: atrofi otot interoseus/hipotenar dan claw hand pada kasus berat. Feel: nyeri tekan/Tinel sign (+) di sulkus ulnaris siku. Khusus: elbow flexion test (+) memicu kesemutan sisi ulnar, Froment sign (+).",
+        "penunjang": "NCS/EMG untuk melokalisasi kompresi di siku dan menilai derajat kerusakan saraf; USG resolusi tinggi untuk menilai subluksasi N. ulnaris; foto polos siku bila ada riwayat fraktur/osteofit."
       },
-      bokong: {
-        label: "Bokong & Paha",
-        items: [
+      {
+        "name": "Olecranon Bursitis (Drinker's Elbow)",
+        "badges": [
           {
-            name: "Sindrom Piriformis",
-            patog: "Nyeri di bokong akibat terperangkapnya N. ischiadicus, terasa saat duduk atau naik tangga di malam hari.",
-            anamnesis: "Tanyakan kelainan cara berjalan, kehamilan, serta aktivitas duduk lama atau naik tangga."
-          },
-          {
-            name: "Meralgia Parestetika",
-            patog: "Nyeri tajam/terbakar/baal di paha bagian depan-lateral (kompresi N. kutaneus femoralis lateralis).",
-            anamnesis: "Gali penggunaan sabuk pengangkat berat, sabuk penyokong lumbal, pakaian ketat, atau riwayat operasi panggul/abdomen."
-          },
-          {
-            name: "Bursitis Trochanterica",
-            patog: "Nyeri terlokalisir di paha bagian lateral, memberat saat naik tangga di malam hari.",
-            anamnesis: "Minta pasien menunjuk sisi lateral paha (trochanter mayor) dan tanyakan nyeri saat berbaring miring atau naik tangga."
-          },
-          {
-            name: "Hamstring Strain vs Hip Adductor Strain",
-            patog: "Nyeri paha posterior saat lari/akselerasi mendadak (hamstring) vs nyeri selangkangan pagi hari mereda setelah pemanasan (aduktor).",
-            anamnesis: "Tanyakan jenis olahraga (sepak bola, lari, bela diri), kecukupan pemanasan, dan waktu munculnya nyeri saat berolahraga."
-          },
-          {
-            name: "Trombosis Vena Profunda (DVT) Paha",
-            patog: "Nyeri berdenyut + kemerahan + bengkak di paha medial (atas v. femoralis).",
-            anamnesis: "Gali riwayat perjalanan jauh (mobil/pesawat berjam-jam) atau imobilisasi lama."
+            "label": "Tidak tercantum",
+            "tier": "unlisted",
+            "title": "Bursitis tidak tercantum tersendiri di SKDI 2012"
           }
-        ]
+        ],
+        "patog": "Pembengkakan berisi cairan yang berfluktuasi di permukaan posterior siku (di atas olekranon).",
+        "anamnesis": "Gali riwayat trauma/gesekan lokal berulang (sering bersandar di siku), demam/merah/hangat (Curiga septik!), serta riwayat gout, pseudogout, atau artritis rematoid.",
+        "pf": "Look: massa kistik berbatas tegas di posterior siku, periksa eritema atau luka pintu masuk infeksi. Feel: fluktuasi (+), bandingkan suhu lokal. Move: ROM fleksi-ekstensi siku biasanya masih bebas nyeri (berbeda dari artritis septik sendi siku).",
+        "penunjang": "Aspirasi cairan bursa (analisis sel, pewarnaan Gram, kultur, dan pemeriksaan kristal monosodium urat/CPPD) bila dicurigai infeksi atau gout; lab darah rutin/CRP bila demam; foto polos bila curiga taji olekranon/trauma."
       },
-      lutut: {
-        label: "Lutut & Betis",
-        items: [
+      {
+        "name": "Thoracic Outlet Syndrome",
+        "badges": [
           {
-            name: "Trauma Ligamen Lutut",
-            patog: "Lutut terpuntir disertai bunyi meletup ('pop') dan pembengkakan yang muncul cepat.",
-            anamnesis: "Tanyakan mekanisme terpuntir, sensasi/suara 'pop' saat kejadian, dan seberapa cepat lutut membengkak."
-          },
-          {
-            name: "Trauma Meniskus",
-            patog: "Lutut terkunci (locking) saat posisi fleksi + bunyi 'klik' saat berjalan, bengkak muncul beberapa jam/hari.",
-            anamnesis: "Tanyakan apakah lutut pernah macet tidak bisa diluruskan, bunyi klik, dan jeda waktu munculnya bengkak."
-          },
-          {
-            name: "Osteoartritis vs Artritis Septik / Reaktif",
-            patog: "OA: kaku pagi < 15 menit & memburuk saat aktivitas; Septik: nyeri hebat, hangat, demam; Reaktif: bengkak tanpa trauma + riwayat seksual berisiko.",
-            anamnesis: "Gali durasi kaku pagi, adanya demam, serta riwayat infeksi/aktivitas seksual berisiko bila tanpa trauma."
-          },
-          {
-            name: "Klaudikasio Intermitten vs DVT Betis",
-            patog: "Klaudikasio: nyeri betis saat berjalan & membaik saat istirahat; DVT: nyeri betis unilateral + merah/hangat.",
-            anamnesis: "Tanyakan jarak jalan pemicu nyeri vs riwayat tirah baring > 3 hari, pascaoperasi, kontrasepsi oral, atau perjalanan jauh."
+            "label": "Tidak tercantum",
+            "tier": "unlisted",
+            "title": "Tidak tercantum tersendiri di SKDI 2012"
           }
-        ]
+        ],
+        "patog": "Nyeri/kesemutan menjalar sepanjang lengan (sering sisi ulnar) akibat kompresi pleksus brakhialis atau pembuluh subklavia di celah bahu-leher.",
+        "anamnesis": "Tanyakan pekerjaan dengan gerakan lengan berulang di atas kepala, riwayat trauma leher/klavikula, rasa berat/dingin/bengkak lengan (tanda vaskular), atau keluhan memburuk saat membawa tas berat.",
+        "pf": "Inspeksi warna/suhu/bengkak ekstremitas dan bandingkan nadi radialis kiri-kanan. Tes provokasi: Adson test, Wright's hyperabduction test, dan Roos (EAST) test selama 3 menit.",
+        "penunjang": "Foto polos servikal & toraks (mencari cervical rib atau kelainan klavikula); USG Doppler vaskular atau CT/MR angiografi bila curiga kompresi arteri/vena; EMG/NCS untuk tipe neurogenik."
       },
-      kaki: {
-        label: "Kaki",
-        items: [
+      {
+        "name": "Raynaud's Phenomenon / Syndrome",
+        "badges": [
           {
-            name: "Gout",
-            patog: "Nyeri jari kaki sangat hebat bahkan hanya karena selimut diletakkan di atasnya.",
-            anamnesis: "Tanyakan onset mendadak, lokasi di sendi jari kaki (terutama ibu jari), dan sensitivitas ekstrem terhadap sentuhan ringan."
-          },
-          {
-            name: "Ruptur Tendon Achilles",
-            patog: "Rasa seperti ditembak atau ditendang di belakang tumit/pergelangan kaki + bunyi 'pop' mendadak.",
-            anamnesis: "Gali riwayat olahraga mendadak, sensasi terpukul dari belakang, dan ketidakmampuan jinjit/menumpu."
-          },
-          {
-            name: "Fasciitis Plantaris",
-            patog: "Nyeri tumit sangat hebat saat berdiri dan berkurang bila beban dihilangkan.",
-            anamnesis: "Tanyakan apakah nyeri paling berat saat langkah pertama berdiri/menapak dan mereda saat duduk."
-          },
-          {
-            name: "Tarsal Tunnel Syndrome & Morton Neuroma",
-            patog: "Tarsal tunnel: kesemutan/terbakar telapak kaki + kram arkus; Morton neuroma: kebas/nyeri di antara jari kaki saat pakai sepatu ketat.",
-            anamnesis: "Gali sensasi terbakar di telapak kaki serta jenis alas kaki yang dipakai (sepatu sempit/ketat)."
-          },
-          {
-            name: "Fraktur vs Sprain Pergelangan Kaki",
-            patog: "Terpuntir + ketidakmampuan berjalan > 4 langkah segera sesudah trauma.",
-            anamnesis: "Tanyakan arah puntiran kaki dan apakah pasien masih mampu berjalan lebih dari 4 langkah setelah cedera."
+            "label": "SKDI 2",
+            "tier": "2",
+            "title": "Penyakit Raynaud — PDF hal. 53"
           }
-        ]
+        ],
+        "patog": "Serangan nyeri dan perubahan warna trifasik di ujung jari (pucat → biru/sianosis → merah) yang dipicu suhu dingin atau stres.",
+        "anamnesis": "Gali pemicu dingin/stres, paparan alat bergetar (gergaji listrik, bor pneumatik), serta gejala penyakit jaringan ikat (kaku sendi, ruam kulit, ulkus ujung jari, disfagia).",
+        "pf": "Inspeksi kulit jari (sklerodaktili, ulkus/nekrosis digital, teleangiektasia). Palpasi suhu distal, CRT, dan pulsasi arteri radialis/ulnaris. Lakukan Allen test bila perlu.",
+        "penunjang": "Darah rutin, LED/CRP, ANA (skrining skleroderma/SLE bila curiga Raynaud sekunder), dan nailfold capillaroscopy oleh spesialis bila indikasi; rujuk penyakit dalam/reumatologi."
+      },
+      {
+        "name": "OA Tangan vs Artritis Rematoid",
+        "badges": [
+          {
+            "label": "OA: 3A",
+            "tier": "3a",
+            "title": "Artritis, osteoarthritis — PDF hal. 63"
+          },
+          {
+            "label": "RA: 3A",
+            "tier": "3a",
+            "title": "Artritis reumatoid — PDF hal. 62"
+          }
+        ],
+        "patog": "OA: nodul Bouchard (PIP) / Heberden (DIP) atau nyeri CMC-1 saat dipakai, kaku pagi < 30 mnt. RA: bengkak sendi MCP/PIP simetris (hemat DIP), nyeri saat istirahat, kaku pagi > 60 mnt.",
+        "anamnesis": "Bedakan nyeri mekanik (OA) vs inflamasi (RA), durasi kaku pagi, distribusi sendi simetris, riwayat kesulitan melepas cincin/memakai jam tangan, dan gejala sistemik (lemas, demam ringan).",
+        "pf": "Look: nodul Heberden/Bouchard (OA) vs sinovitis simetris MCP/PIP, deviasi ulnar, swan-neck/boutonnière (RA). Feel: keras tulang (OA) vs empuk/hangat/spongy (RA). Move: nyeri & krepitasi pada gerak (OA) vs keterbatasan fungsional genggaman (RA).",
+        "penunjang": "Foto polos tangan AP/oblik (OA: penyempitan celah sendi asimetris, osteofit, sklerosis; RA: erosi marginal, osteopenia periartikular). Lab untuk RA: LED, CRP, Rheumatoid Factor (RF), dan anti-CCP."
       }
-    };
+    ]
+  },
+  "leher": {
+    "label": "Leher",
+    "items": [
+      {
+        "name": "Whiplash / Fraktur Servikal",
+        "badges": [
+          {
+            "label": "SKDI 2",
+            "tier": "2",
+            "title": "Fraktur dan dislokasi tulang belakang — PDF hal. 63"
+          }
+        ],
+        "patog": "Nyeri leher hebat (skala ≥ 6) pascatrauma akselerasi/deselerasi cepat (kecelakaan kendaraan, jatuh dari ketinggian).",
+        "anamnesis": "Amankan ABC dan imobilisasi servikal terlebih dahulu! Gali mekanisme trauma kecepatan tinggi, nyeri di garis tengah leher, kesemutan/kelemahan keempat ekstremitas, atau gangguan napas.",
+        "pf": "JANGAN melakukan ROM aktif/pasif sebelum fraktur disingkirkan! Periksa stabilitas jalan napas, nyeri tekan garis tengah vertebra servikal (melalui log-roll/palpasi hati-hati), serta status neurologis motorik-sensorik ekstremitas & refleks.",
+        "penunjang": "Pasang collar neck terlebih dahulu. Foto polos servikal AP/lateral/open-mouth (bila ringan) atau CT-scan servikal sebagai baku emas pada trauma sedang-berat; MRI bila ada defisit neurologis (curiga cedera medula spinalis)."
+      },
+      {
+        "name": "HNP & Radikulopati Servikal",
+        "badges": [
+          {
+            "label": "SKDI 3A",
+            "tier": "3a",
+            "title": "Hernia nucleus pulposus / Radicular syndrome — PDF hal. 46"
+          }
+        ],
+        "patog": "Nyeri leher posterior menjalar ke bahu/lengan sesuai dermatom disertai kesemutan/kelemahan yang memberat saat leher fleksi/ekstensi.",
+        "anamnesis": "Minta pasien menunjuk penjalaran nyeri ke lengan/jari, tanyakan baal/kesemutan, kelemahan genggaman, serta faktor perberat (batuk/bersin/menoleh ke sisi sakit) dan tanda mielopati (gangguan jalan/BAK).",
+        "pf": "Pemeriksaan motorik (miotom C5–T1), sensorik (dermatom), refleks biseps (C5-C6)/brakhioradialis (C6)/triseps (C7). Tes provokasi: Spurling test (+), Shoulder abduction relief sign (Bakody), dan distraction test.",
+        "penunjang": "Foto polos servikal AP/lateral/oblik (menilai spondilosis/penyempitan foramen) dan MRI servikal tanpa kontras sebagai baku emas bila nyeri > 6 minggu, ada defisit neurologis, atau red flags."
+      },
+      {
+        "name": "Neuralgia Oksipital",
+        "badges": [
+          {
+            "label": "Tidak tercantum",
+            "tier": "unlisted",
+            "title": "Tidak tercantum tersendiri di SKDI 2012"
+          }
+        ],
+        "patog": "Nyeri menusuk/seperti tersengat listrik di basis kranii (pertemuan oksipital–atlas) yang menjalar ke belakang kepala, verteks, atau belakang mata/dahi.",
+        "anamnesis": "Tanyakan lokasi awal nyeri di pangkal tengkorak, kualitas nyeri tajam paroksismal, pemicu gerakan leher atau sentuhan ringan kulit kepala/menyisir rambut.",
+        "pf": "Palpasi sepanjang jalur N. oksipitalis mayor/minor (area suboksipital) memicu nyeri tajam yang menjalar; Tinel sign (+) di pangkal tengkorak; periksa ROM leher dan singkirkan defisit neurologis.",
+        "penunjang": "Umumnya diagnosis klinis. CT/MRI kepala-leher hanya bila ditemukan red flags (demam, defisit neurologis, riwayat trauma/kanker, nyeri progresif baru usia tua) untuk menyingkirkan massa atau patologi servikal atas."
+      },
+      {
+        "name": "Chronic Neck Overuse / Artritis",
+        "badges": [
+          {
+            "label": "OA: 3A",
+            "tier": "3a",
+            "title": "Artritis, osteoarthritis — PDF hal. 63"
+          }
+        ],
+        "patog": "Nyeri leher intermiten berminggu-minggu, kaku, dan bertambah saat leher digerakkan atau setelah postur statis lama.",
+        "anamnesis": "Gali kebiasaan bekerja menunduk/menengadah lama, posisi layar komputer, posisi membaca, atau nyeri pascasalah posisi tidur. Pastikan tidak ada red flags (demam, turun BB, nyeri malam menetap).",
+        "pf": "Look: postur kepala maju (forward head posture). Feel: spasme dan nyeri tekan otot trapezius/paravertebral servikal. Move: nyeri ringan-sedang saat ROM aktif tanpa tanda defisit neurologis distal.",
+        "penunjang": "Tidak perlu pencitraan rutin bila tidak ada red flags atau gejala radikular. Foto polos servikal dipertimbangkan bila nyeri menetap > 6 minggu atau usia lanjut dengan kecurigaan spondilosis."
+      },
+      {
+        "name": "Polimyalgia Rematik",
+        "badges": [
+          {
+            "label": "SKDI 3A",
+            "tier": "3a",
+            "title": "Polimialgia reumatik — PDF hal. 62"
+          }
+        ],
+        "patog": "Nyeri dan kekakuan simetris pada leher, bahu, serta panggul terutama di pagi hari (> 45–60 menit) pada usia > 50 tahun.",
+        "anamnesis": "Tanyakan kekakuan pagi hari, kesulitan mengangkat lengan untuk menyisir/memakai baju, gejala konstitusional (demam ringan, lemas, turun BB), dan skrining gejala Giant Cell Arteritis (nyeri kepala temporal, nyeri rahang saat mengunyah, gangguan penglihatan).",
+        "pf": "Nyeri tekan otot proksimal bahu/panggul dan nyeri saat gerakan aktif; kekuatan otot sejati biasanya normal (berbeda dari polimiositis) bila nyeri dikurangi.",
+        "penunjang": "LED (ESR) dan CRP meningkat tajam; cek darah rutin (anemia ringan penyakit kronis), CK normal (untuk menyingkirkan miositis), RF/anti-CCP bila curiga RA awitan lambat."
+      },
+      {
+        "name": "Referred Pain / Non-MSK Leher",
+        "badges": [
+          {
+            "label": "Tergantung penyebab",
+            "tier": "unlisted",
+            "title": "Tentukan level SKDI sesuai diagnosis etiologi"
+          }
+        ],
+        "patog": "Nyeri leher anterior yang sulit dilokalisasi, tidak berubah dengan gerak leher, atau dipicu aktivitas organ non-muskuloskeletal.",
+        "anamnesis": "Tanyakan apakah nyeri dipicu mengunyah (TMJ/parotitis), menelan (faringitis/tiroiditis), aktivitas fisik/keringat dingin (angina/SKP), sesak, atau disertai ruam vesikel nyeri unilateral (herpes zoster).",
+        "pf": "Tanda vital lengkap, pemeriksaan jantung-paru, leher anterior (tiroid, KGB), orofaring, sendi TMJ, dan inspeksi kulit untuk mencari ruam dermatomal. Pastikan gerak leher tidak mereproduksi nyeri utama.",
+        "penunjang": "Sesuai kecurigaan etiologi: EKG + troponin bila curiga nyeri jantung/SKP; foto toraks bila sesak; TSH/USG tiroid bila curiga tiroiditis."
+      }
+    ]
+  },
+  "bahu": {
+    "label": "Bahu",
+    "items": [
+      {
+        "name": "Impingement Syndrome",
+        "badges": [
+          {
+            "label": "Tidak tercantum",
+            "tier": "unlisted",
+            "title": "Tidak tercantum tersendiri di SKDI 2012"
+          }
+        ],
+        "patog": "Nyeri deltoid lateral pada usia muda–paruh baya yang bertambah saat mengangkat lengan di atas kepala (painful arc 60°–120°).",
+        "anamnesis": "Tanyakan aktivitas repetitif overhead (atlet voli/renang, tukang cat, pekerja gudang), nyeri saat meraih rak tinggi atau tidur miring ke sisi bahu yang sakit.",
+        "pf": "Look: postur skapula. Move: painful arc (+) pada abduksi aktif 60°–120°. Khusus: Neer test (+), Hawkins-Kennedy test (+), dan Empty Can (Jobe) test untuk skrining tendon supraspinatus.",
+        "penunjang": "Foto polos bahu AP/outlet view (menilai bentuk akromion/spur tulang atau tendinitis kalsifik); USG bahu bila nyeri tidak membaik dengan terapi konservatif 4–6 minggu."
+      },
+      {
+        "name": "Robekan Rotator Cuff",
+        "badges": [
+          {
+            "label": "Tidak tercantum",
+            "tier": "unlisted",
+            "title": "Tidak tercantum tersendiri di SKDI 2012"
+          }
+        ],
+        "patog": "Nyeri dan kelemahan bahu saat abduksi/rotasi eksternal, sering pada usia > 40–50 tahun atau pascajatuh bertumpu pada lengan.",
+        "anamnesis": "Gali riwayat jatuh/trauma bahu, usia pasien, nyeri malam hari yang membangunkan tidur, dan ketidakmampuan mengangkat atau menahan posisi lengan di udara.",
+        "pf": "Look: atrofi fossa supraspinata/infraspinata (robekan kronis). Move: kelemahan abduksi aktif sementara ROM pasif biasanya masih relatif lebih baik. Khusus: Drop Arm test (+), Empty Can (Jobe) test (+), lag sign rotasi eksternal.",
+        "penunjang": "Foto polos bahu (menyingkirkan fraktur/OA); USG muskuloskeletal atau MRI bahu tanpa kontras (baku emas untuk menilai ukuran & retraksi robekan tendon)."
+      },
+      {
+        "name": "Frozen Shoulder (Kapsulitis Adhesiva)",
+        "badges": [
+          {
+            "label": "Tidak tercantum",
+            "tier": "unlisted",
+            "title": "Tidak tercantum tersendiri di SKDI 2012"
+          }
+        ],
+        "patog": "Kekakuan konstan dan restriksi ROM sendi glenohumeral di semua bidang gerak (baik AKTIF maupun PASIF), terutama rotasi eksternal dan abduksi.",
+        "anamnesis": "Wajib gali riwayat Diabetes Melitus, gangguan tiroid, imobilisasi bahu lama pascatrauma/stroke, serta fase nyeri-kaku yang progresif selama beberapa bulan.",
+        "pf": "Ciri khas utama: penurunan ROM aktif DAN pasif secara bermakna (paling mencolok pada rotasi eksternal), sering tidak ada nyeri tekan fokal tunggal atau kelemahan fokal sejati.",
+        "penunjang": "Foto polos bahu AP/lateral umumnya normal (penting untuk menyingkirkan OA glenohumeral atau dislokasi posterior tersembunyi). Lab GDS/HbA1c dan TSH untuk skrining faktor risiko sistemik."
+      },
+      {
+        "name": "Polimyalgia Rematik / RA Bahu",
+        "badges": [
+          {
+            "label": "PMR: 3A",
+            "tier": "3a",
+            "title": "Polimialgia reumatik — PDF hal. 62"
+          },
+          {
+            "label": "RA: 3A",
+            "tier": "3a",
+            "title": "Artritis reumatoid — PDF hal. 62"
+          }
+        ],
+        "patog": "Kaku pagi hari > 60 menit (morning stiffness) bilateral/simetris yang membaik dengan aktivitas ringan.",
+        "anamnesis": "Tanyakan durasi kaku pagi, keterlibatan sendi lain (MCP/PIP tangan pada RA atau gelang panggul pada PMR), gejala sistemik, serta nyeri kepala temporal/gangguan penglihatan (skrining GCA).",
+        "pf": "Look/Feel: pembengkakan/efusi sendi bahu (RA) atau nyeri tekan difus otot bahu proksimal (PMR). Move: nyeri berkurang bertahap setelah sendi digerakkan.",
+        "penunjang": "Lab LED/CRP (meningkat tajam), darah rutin, RF & anti-CCP bila curiga RA; foto polos bahu untuk menilai erosi sendi pada RA kronis."
+      },
+      {
+        "name": "Dislokasi / Subluksasi & Referred Pain",
+        "badges": [
+          {
+            "label": "Dislokasi: 2",
+            "tier": "2",
+            "title": "Dislokasi pada sendi ekstremitas — PDF hal. 63"
+          }
+        ],
+        "patog": "Dislokasi: bahu tidak stabil/deformitas persegi (squared-off shoulder) pascatrauma. Referred pain: nyeri tidak berubah saat sendi bahu digerakkan.",
+        "anamnesis": "Untuk trauma, gali arah jatuh (abduksi-rotasi eksternal), sensasi 'lepas', dan riwayat dislokasi berulang. Bila nyeri tidak dipicu gerak bahu, gali sesak, nyeri dada (angina), atau nyeri kuadran kanan atas abdomen (iritasi diafragma).",
+        "pf": "Dislokasi: inspeksi kontur bahu datar, lengan sedikit abduksi/terputar, tes sensasi area badge N. aksilaris (deltoid lateral) & pulsasi radialis sebelum/sesudah tindakan. Referred pain: pemeriksaan toraks/kardiovaskular/abdomen.",
+        "penunjang": "Dislokasi: foto polos bahu AP & Y-scapular/axillary view wajib sebelum dan sesudah reduksi untuk menyingkirkan fraktur penyerta. Referred pain: EKG/troponin atau USG abdomen sesuai kecurigaan."
+      }
+    ]
+  },
+  "lbp": {
+    "label": "Punggung Bawah",
+    "items": [
+      {
+        "name": "Cauda Equina Syndrome (Emergensi)",
+        "badges": [
+          {
+            "label": "SKDI 2",
+            "tier": "2",
+            "title": "Sindrom kauda equine — PDF hal. 46 (rujuk emergensi segera)"
+          }
+        ],
+        "patog": "Nyeri punggung bawah hebat + retensi/inkontinensia urin atau fekal + baal area pelana/selangkangan (saddle anesthesia) + kelemahan tungkai progresif.",
+        "anamnesis": "RED FLAG! Wajib tanyakan kemampuan menahan/mengosongkan BAK/BAB, rasa baal di selangkangan/bokong dalam, disfungsi seksual baru, dan kelemahan bilateral kaki mendadak.",
+        "pf": "Sensorik area perianal/selangkangan (S2–S4), kekuatan motorik bilateral (L2–S1), refleks patella/Achilles menurun, dan colok dubur (menilai tonus sfingter ani menurun).",
+        "penunjang": "EMERGENSI: MRI lumbosakral cito (tanpa menunggu lama) dan rujuk segera ke bedah saraf/ortopedi untuk dekompresi bedah."
+      },
+      {
+        "name": "Sciatica / Ischialgia (HNP Lumbal)",
+        "badges": [
+          {
+            "label": "SKDI 3A",
+            "tier": "3a",
+            "title": "Hernia nucleus pulposus / Radicular syndrome — PDF hal. 46"
+          }
+        ],
+        "patog": "Nyeri tajam/menjalar menuruni bokong ke paha belakang hingga di bawah lutut sesuai dermatom radiks L4–S1.",
+        "anamnesis": "Tanyakan batas distal penjalaran nyeri, rasa baal/kesemutan, pemicu batuk/bersin/mengejan (Valsalva), serta kelemahan dorsofleksi (L4-L5/foot drop) atau plantarfleksi (S1).",
+        "pf": "Tes Straight Leg Raise (Lasègue) (+) pada sudut 30°–70°, Crossed SLR (+), Bragard/Sicard (+), evaluasi motorik-sensorik-refleks (KPR L4, APR S1).",
+        "penunjang": "Bila tanpa red flags, terapi konservatif awal 4–6 minggu. MRI lumbosakral tanpa kontras bila nyeri refrakter, kelemahan progresif, atau persiapan intervensi; foto polos lumbal AP/lateral bila curiga instabilitas/spondilolistesis."
+      },
+      {
+        "name": "Stenosis Spinal",
+        "badges": [
+          {
+            "label": "Tidak tercantum",
+            "tier": "unlisted",
+            "title": "Tidak tercantum tersendiri di SKDI 2012"
+          }
+        ],
+        "patog": "Klaudikasio neurogenik: nyeri/berat/kram tungkai saat berjalan atau berdiri tegak, membaik saat duduk atau membungkuk ke depan (shopping cart sign).",
+        "anamnesis": "Gali usia pasien (umumnya lansia > 60 tahun), jarak jalan pemicu gejala, dan bedakan dari klaudikasio vaskular (stenosis membaik dengan membungkuk/duduk, bukan hanya berhenti berdiri).",
+        "pf": "Nyeri sering muncul saat ekstensi lumbal; pemeriksaan pulsasi arteri dorsalis pedis/tibialis posterior (biasanya normal, untuk membedakan dari PAD); evaluasi motorik-sensorik-refleks tungkai.",
+        "penunjang": "Foto polos lumbal AP/lateral (menilai degenerasi diskus/spondilolistesis) dan MRI lumbosakral untuk menilai penyempitan kanalis spinalis dan kompresi akar saraf."
+      },
+      {
+        "name": "Spondiloartropati",
+        "badges": [
+          {
+            "label": "Spondilitis: 2",
+            "tier": "2",
+            "title": "Spondilitis, spondilodisitis — PDF hal. 63"
+          }
+        ],
+        "patog": "Nyeri pinggang inflamasi: awitan usia < 40 tahun (sering < 35 thn), durasi > 3 bulan, kaku pagi hari > 30 menit, membaik dengan olahraga dan tidak membaik dengan istirahat.",
+        "anamnesis": "Tanyakan onset perlahan, nyeri membangunkan dini hari (paruh kedua malam), respons baik terhadap OAINS, riwayat uveitis, psoriasis, diare kronis/IBD, atau riwayat keluarga.",
+        "pf": "Ukur mobilitas lumbal dengan tes Schober (< 5 cm penurunan ekspansi), nyeri tekan sendi sakroiliaka (tes FABER/Gaenslen/kompresi pelvis), dan ekspansi dinding dada bila curiga ankylosing spondylitis.",
+        "penunjang": "Foto polos pelvis/sendi sakroiliaka (sakroilitis) dan vertebra lumbal; MRI sendi sakroiliaka (bila foto normal tetapi kecurigaan tinggi); lab LED/CRP dan HLA-B27 (bila diindikasikan spesialis)."
+      },
+      {
+        "name": "Fraktur Kompresi & Non-Mekanis",
+        "badges": [
+          {
+            "label": "Fr. patologis: 2",
+            "tier": "2",
+            "title": "Fraktur patologis — PDF hal. 63"
+          },
+          {
+            "label": "Osteomielitis: 3B",
+            "tier": "3b",
+            "title": "Osteomielitis — PDF hal. 63"
+          }
+        ],
+        "patog": "Fraktur osteoporotik (usia > 70 thn / steroid lama / trauma ringan) vs Malignansi/Infeksi (nyeri konstan memburuk saat istirahat/malam, tidak terkait gerak).",
+        "anamnesis": "RED FLAGS! Gali penggunaan kortikosteroid > 1 bulan, riwayat kanker, penurunan BB drastis tanpa sebab, demam/menggigil, riwayat injeksi IV/imunosupresi, atau infeksi saluran kemih/paru baru.",
+        "pf": "Nyeri ketok/tekan fokal tajam pada prosesus spinosus vertebra terkait, deformitas kifosis baru, tanda vital (demam/takikardia bila infeksi), dan pemeriksaan neurologis lengkap ekstremitas bawah.",
+        "penunjang": "Foto polos lumbal AP/lateral segera sebagai skrining awal; lab darah rutin, LED, CRP (skrining infeksi/keganasan); CT-scan untuk detail fraktur atau MRI vertebra dengan kontras bila curiga infeksi/metastasis."
+      }
+    ]
+  },
+  "bokong": {
+    "label": "Bokong & Paha",
+    "items": [
+      {
+        "name": "Sindrom Piriformis",
+        "badges": [
+          {
+            "label": "Tidak tercantum",
+            "tier": "unlisted",
+            "title": "Tidak tercantum tersendiri di SKDI 2012"
+          }
+        ],
+        "patog": "Nyeri dalam di bokong yang kadang menjalar ke paha posterior (iritasi N. ischiadicus oleh m. piriformis), memberat saat duduk lama atau naik tangga.",
+        "anamnesis": "Tanyakan kebiasaan duduk lama di permukaan keras/dompet tebal di saku belakang, riwayat lari/naik tangga, kehamilan, atau kelainan cara berjalan. Pastikan tidak ada gejala cauda equina.",
+        "pf": "Nyeri tekan fokal di titik tengah bokong (area sciatic notch). Tes provokasi: FAIR test (Flexion, Adduction, Internal Rotation), Pace sign, dan Freiberg sign. SLR lumbal biasanya negatif atau ringan.",
+        "penunjang": "Diagnosis eksklusi klinis. Pencitraan (MRI lumbal atau pelvis) hanya dilakukan untuk menyingkirkan HNP lumbal atau massa pelvis bila gejala refrakter atau ada defisit neurologis."
+      },
+      {
+        "name": "Meralgia Parestetika",
+        "badges": [
+          {
+            "label": "SKDI 3A (Neuropati)",
+            "tier": "3a",
+            "title": "Neuropati secara umum tercantum 3A (PDF hal. 46)"
+          }
+        ],
+        "patog": "Nyeri tajam, terbakar, kesemutan, atau baal murni di paha bagian depan-lateral (kompresi N. kutaneus femoralis lateralis tanpa kelemahan otot).",
+        "anamnesis": "Gali penggunaan sabuk pengangkat berat, sabuk penyokong lumbal, pakaian/celana ketat, kehamilan, obesitas, DM, atau riwayat operasi panggul/abdomen bawah.",
+        "pf": "Hipoestesia/hiperestesia berbatas tegas di anterolateral paha. Kekuatan motorik kuadriseps dan refleks patella HARUS normal (pembeda penting dari radikulopati L2–L4). Pelvic compression test (+).",
+        "penunjang": "Umumnya diagnosis klinis. NCS/EMG bila meragukan untuk menyingkirkan radikulopati lumbal atas; USG saraf di sekitar ligamentum inguinale bila perlu konfirmasi."
+      },
+      {
+        "name": "Bursitis Trochanterica",
+        "badges": [
+          {
+            "label": "Tidak tercantum",
+            "tier": "unlisted",
+            "title": "Tidak tercantum tersendiri di SKDI 2012"
+          }
+        ],
+        "patog": "Nyeri terlokalisir di sisi luar/lateral pinggul-paha (di atas trochanter mayor), memberat saat berbaring miring di sisi sakit atau naik tangga.",
+        "anamnesis": "Minta pasien menunjuk tepat lokasi nyeri (lateral vs selangkangan — nyeri selangkangan lebih ke sendi panggul/OA). Gali aktivitas naik tangga, lari, atau perubahan alas kaki.",
+        "pf": "Nyeri tekan tajam tepat di atas trochanter mayor. ROM pasif sendi panggul biasanya bebas nyeri (pembeda dari OA panggul). Nyeri dapat dipicu abduksi panggul melawan tahanan atau berdiri satu kaki (single-leg stance).",
+        "penunjang": "Diagnosis klinis. Foto polos panggul AP bila nyeri kronis atau curiga OA/kalsifikasi tendon gluteal; USG/MRI panggul hanya bila refrakter terhadap terapi konservatif."
+      },
+      {
+        "name": "Hamstring Strain vs Hip Adductor Strain",
+        "badges": [
+          {
+            "label": "Tidak tercantum",
+            "tier": "unlisted",
+            "title": "Cedera otot/strain tidak tercantum tersendiri di SKDI 2012"
+          }
+        ],
+        "patog": "Hamstring: nyeri tajam paha posterior saat sprint/akselerasi mendadak. Adductor: nyeri selangkangan/paha dalam saat menendang/bergerak ke samping, pagi hari kaku.",
+        "anamnesis": "Tanyakan jenis olahraga (sepak bola, lari, bela diri), kecukupan pemanasan, sensasi robek/'pop' saat akselerasi, serta kemampuan menumpu berat badan.",
+        "pf": "Look: ekimosis/bengkak/defek teraba pada robekan grade II–III. Feel: nyeri tekan di belly otot atau insersi tendon. Move: nyeri saat peregangan pasif dan kontraksi melawan tahanan (fleksi lutut untuk hamstring; aduksi paha untuk adduktor).",
+        "penunjang": "Umumnya klinis untuk strain ringan (grade I). USG muskuloskeletal atau MRI paha bila dicurigai robekan total/avulsi tendon dari tuber iskiadikum."
+      },
+      {
+        "name": "Trombosis Vena Profunda (DVT) Paha",
+        "badges": [
+          {
+            "label": "SKDI 2",
+            "tier": "2",
+            "title": "Trombosis vena dalam — PDF hal. 53"
+          }
+        ],
+        "patog": "Nyeri berdenyut unilateral + bengkak + hangat + kemerahan pada paha medial/tungkai (di atas jalur v. femoralis).",
+        "anamnesis": "Gali faktor risiko trias Virchow: tirah baring > 3 hari, perjalanan jauh berjam-jam (pesawat/mobil), pascaoperasi, keganasan, kehamilan/nifas, kontrasepsi oral. Skrining gejala emboli paru (sesak napas, nyeri dada pleuritik, batuk darah)!",
+        "pf": "Ukur lingkar paha/betis kiri vs kanan (selisih > 3 cm bermakna), inspeksi eritema/pelebaran vena superfisial, palpasi hangat & nyeri tekan sepanjang vena dalam, pitting edema unilateral. Hitung skor Wells DVT.",
+        "penunjang": "USG Doppler vena kompresi (baku emas diagnosis), pemeriksaan D-dimer (jika probabilitas pretest/Wells rendah–sedang), serta rujuk segera ke penyakit dalam/vaskular/IGD."
+      }
+    ]
+  },
+  "lutut": {
+    "label": "Lutut & Betis",
+    "items": [
+      {
+        "name": "Trauma Ligamen Lutut",
+        "badges": [
+          {
+            "label": "Trauma sendi: 3A",
+            "tier": "3a",
+            "title": "Trauma sendi — PDF hal. 63"
+          }
+        ],
+        "patog": "Lutut terpuntir disertai suara/sensasi meletup ('pop'), rasa tidak stabil (giving way), dan pembengkakan cepat dalam 2–6 jam (hemartrosis).",
+        "anamnesis": "Gali mekanisme cedera (kontak vs non-kontak, arah valgus/varus/hiperesktensi), bunyi 'pop', kecepatan munculnya bengkak, dan apakah pasien masih bisa lanjut beraktivitas.",
+        "pf": "Look/Feel: efusi cepat, uji patellar tap/ballottement. Stabilitas ligamen: Anterior Drawer & Lachman test (ACL), Posterior Drawer & sag sign (PCL), Valgus stress test 0°/30° (MCL), Varus stress test 0°/30° (LCL).",
+        "penunjang": "Foto polos lutut AP/lateral (terapkan Ottawa Knee Rules untuk menyingkirkan fraktur/avulsi tulang); MRI lutut sebagai baku emas untuk menilai robekan ligamen dan cedera penyerta."
+      },
+      {
+        "name": "Trauma Meniskus",
+        "badges": [
+          {
+            "label": "SKDI 3A",
+            "tier": "3a",
+            "title": "Lesi meniskus, medial, dan lateral — PDF hal. 63"
+          }
+        ],
+        "patog": "Lutut terkunci (locking/tidak bisa diluruskan penuh) + bunyi 'klik' saat berjalan, bengkak muncul lebih lambat (beberapa jam–hari).",
+        "anamnesis": "Tanyakan riwayat gerak memutar dengan lutut sedikit menekuk, sensasi macet/terkunci, bunyi klik, lokasi nyeri di celah sendi medial atau lateral, dan jeda waktu munculnya bengkak.",
+        "pf": "Look/Feel: nyeri tekan tepat di garis sendi (joint line tenderness) medial/lateral. Khusus (SKDI keterampilan p.85): McMurray test (+), Thessaly test (+), Apley grind/compression test (+).",
+        "penunjang": "Foto polos lutut AP/lateral (menyingkirkan fraktur/OA); MRI lutut sebagai baku emas untuk memastikan jenis dan lokasi robekan meniskus sebelum rujukan ortopedi."
+      },
+      {
+        "name": "Osteoartritis vs Artritis Septik / Reaktif",
+        "badges": [
+          {
+            "label": "OA/Artritis: 3A",
+            "tier": "3a",
+            "title": "Artritis, osteoarthritis — PDF hal. 63"
+          }
+        ],
+        "patog": "OA: nyeri mekanik, kaku pagi < 30 mnt, krepitasi. Artritis Septik (EMERGENSI!): nyeri hebat saat gerak minimal, lutut sangat hangat/merah, demam. Reaktif: bengkak tanpa trauma + riwayat uretritis/konjungtivitis/diare.",
+        "anamnesis": "Gali durasi kaku pagi, riwayat demam/menggigil, luka di sekitar lutut/imunosupresi (curiga septik), atau riwayat infeksi saluran cerna/seksual berisiko 1–4 minggu sebelumnya (reaktif).",
+        "pf": "OA: krepitasi, pembesaran tulang, genu varum. Septik: lutut eritema, panas, nyeri luar biasa bahkan pada goyangan ringan, pseudoparalisis. Reaktif: efusi sendi asimetris, periksa tanda konjungtivitis/enthesitis.",
+        "penunjang": "OA: foto polos lutut standing AP/lateral (osteofit, penyempitan celah sendi, sklerosis, kista subkondral). Septik: artrosentesis segera (hitung sel > 50.000/mm³, Gram, kultur), darah rutin, LED, CRP."
+      },
+      {
+        "name": "Klaudikasio Intermitten vs DVT Betis",
+        "badges": [
+          {
+            "label": "Klaudikasio: 2",
+            "tier": "2",
+            "title": "Klaudikasio — PDF hal. 53"
+          },
+          {
+            "label": "DVT: 2",
+            "tier": "2",
+            "title": "Trombosis vena dalam — PDF hal. 53"
+          }
+        ],
+        "patog": "Klaudikasio (PAD): kram/nyeri betis terukur saat berjalan & cepat reda saat berhenti istirahat. DVT: nyeri betis unilateral menetap + bengkak + hangat/kemerahan.",
+        "anamnesis": "Klaudikasio: gali faktor risiko vaskular (rokok, DM, hipertensi, dislipidemia) dan jarak jalan pemicu nyeri. DVT: gali tirah baring > 3 hari, pascaoperasi, kontrasepsi oral, perjalanan jauh, atau sesak napas mendadak.",
+        "pf": "Klaudikasio: kulit pucat/dingin/kering/kurang rambut, penurunan/hilangnya nadi dorsalis pedis & tibialis posterior, CRT memanjang. DVT: selisih lingkar betis > 3 cm, nyeri tekan lokal, pitting edema unilateral (hitung skor Wells).",
+        "penunjang": "Klaudikasio: ukur Ankle-Brachial Index (ABI < 0,9 mendukung PAD), profil lipid/HbA1c, USG Doppler arteri. DVT: D-dimer (bila risiko rendah-sedang) dan USG Doppler vena kompresi."
+      }
+    ]
+  },
+  "kaki": {
+    "label": "Kaki",
+    "items": [
+      {
+        "name": "Gout",
+        "badges": [
+          {
+            "label": "Artritis: 3A",
+            "tier": "3a",
+            "title": "Dalam SKDI 2012 tercakup pada kategori Artritis, osteoarthritis (3A, hal. 63)"
+          }
+        ],
+        "patog": "Monoartritis akut nyeri luar biasa (sering MTP-1 / podagra) yang mencapai puncak < 24 jam, bengkak merah mengilap, nyeri bahkan tersentuh selimut.",
+        "anamnesis": "Gali pemicu makanan tinggi purin/alkohol/dehidrasi/obat diuretik, serangan berulang serupa, riwayat batu ginjal/hipertensi, atau benjolan tofus di telinga/jari/siku.",
+        "pf": "Look: sendi bengkak, merah keunguan mengilap, tofus pada kronis. Feel: sangat hangat dan nyeri tekan ekstrem (allodynia ringan). Move: gerak pasif sangat terbatas akibat nyeri.",
+        "penunjang": "Baku emas: aspirasi cairan sendi (kristal MSU berbentuk jarum birefringence negatif di bawah mikroskop polarisasi & singkirkan artritis septik!). Asam urat serum (catatan: bisa normal saat serangan akut), LED/CRP, fungsi ginjal (ureum/kreatinin)."
+      },
+      {
+        "name": "Ruptur Tendon Achilles",
+        "badges": [
+          {
+            "label": "Ruptur: 3A",
+            "tier": "3a",
+            "title": "Ruptur tendon Achilles — PDF hal. 63"
+          },
+          {
+            "label": "Tendinitis: 1",
+            "tier": "1",
+            "title": "Tendinitis Achilles — PDF hal. 63"
+          }
+        ],
+        "patog": "Sensasi seperti ditembak/ditendang keras di belakang tumit + bunyi 'pop' mendadak saat dorongan lari/lompat, diikuti ketidakmampuan jinjit.",
+        "anamnesis": "Gali mekanisme dorongan mendadak, usia (puncak 30–50 thn), riwayat nyeri tendon sebelumnya, atau paparan faktor risiko (antibiotik fluorokuinolon, suntikan steroid lokal).",
+        "pf": "Look: bengkak/ekimosis posterior pergelangan kaki. Feel: celah/gap teraba pada 2–6 cm proksimal insersi kalkaneus. Khusus: Thompson test (+) — remasan betis gagal menghasilkan plantarfleksi kaki; tidak mampu jinjit satu kaki.",
+        "penunjang": "Diagnosis umumnya jelas secara klinis. USG muskuloskeletal atau MRI pergelangan kaki dapat digunakan untuk menilai jarak antarujung tendon dan perencanaan operasi; foto polos bila curiga avulsi tulang kalkaneus."
+      },
+      {
+        "name": "Fasciitis Plantaris",
+        "badges": [
+          {
+            "label": "Tidak tercantum",
+            "tier": "unlisted",
+            "title": "Tidak tercantum tersendiri di SKDI 2012"
+          }
+        ],
+        "patog": "Nyeri tumit tajam pada sisi medial-bawah yang paling hebat saat langkah pertama bangun tidur pagi hari (first-step pain) dan berkurang setelah berjalan ringan.",
+        "anamnesis": "Gali pekerjaan berdiri lama, kenaikan aktivitas lari/jalan jauh, jenis alas kaki datar tanpa bantalan, obesitas, atau nyeri berulang setelah lama duduk lalu berdiri.",
+        "pf": "Feel: nyeri tekan terlokalisir di tuberositas medial kalkaneus. Move: nyeri dipicu dorsofleksi pasif ibu jari kaki (Windlass test) dan sering disertai kekencangan otot betis/gastroknemius.",
+        "penunjang": "Diagnosis klinis. Foto polos kalkaneus hanya bila gejala kronis/refrakter untuk menyingkirkan fraktur stres kalkaneus (heel spur sering ditemukan namun bukan selalu penyebab nyeri)."
+      },
+      {
+        "name": "Tarsal Tunnel Syndrome & Morton Neuroma",
+        "badges": [
+          {
+            "label": "Tarsal tunnel: 3A",
+            "tier": "3a",
+            "title": "Tarsal tunnel syndrome — PDF hal. 46"
+          }
+        ],
+        "patog": "Tarsal tunnel: kesemutan/terbakar telapak kaki + kram arkus (kompresi N. tibialis di maleolus medial). Morton neuroma: kebas/nyeri tajam di sela jari ke-3–4 saat pakai sepatu ketat.",
+        "anamnesis": "Gali lokasi spesifik rasa terbakar/kesemutan, riwayat trauma pergelangan kaki/flat foot (tarsal tunnel), serta kebiasaan memakai sepatu sempit atau berhak tinggi (Morton neuroma).",
+        "pf": "Tarsal tunnel: Tinel sign (+) di belakang maleolus medial. Morton neuroma: Mulder's click (+) dan nyeri saat meremas metatarsal secara lateral (squeeze test).",
+        "penunjang": "Tarsal tunnel: NCS/EMG dan USG pergelangan kaki. Morton neuroma: umumnya klinis; USG atau MRI forefoot bila meragukan atau rencana injeksi/operasi."
+      },
+      {
+        "name": "Fraktur vs Sprain Pergelangan Kaki",
+        "badges": [
+          {
+            "label": "Fraktur: 3B",
+            "tier": "3b",
+            "title": "Fraktur terbuka, tertutup — PDF hal. 63"
+          },
+          {
+            "label": "Trauma sendi: 3A",
+            "tier": "3a",
+            "title": "Trauma sendi — PDF hal. 63"
+          },
+          {
+            "label": "Instabilitas: 2",
+            "tier": "2",
+            "title": "Instabilitas sendi tumit — PDF hal. 63"
+          }
+        ],
+        "patog": "Terpuntir (sering inversi) diikuti nyeri, bengkak lateral/medial, dan ketidakmampuan menumpu > 4 langkah segera setelah cedera.",
+        "anamnesis": "Gali arah puntiran, bunyi 'pop/crack', kemampuan menumpu 4 langkah setelah cedera, serta lokasi bengkak/nyeri. Cek faktor risiko osteoporosis atau cedera berulang.",
+        "pf": "Gunakan OTTAWA ANKLE RULES: palpasi nyeri tekan tepi posterior/ujung maleolus lateral & medial (6 cm distal), basis metatarsal ke-5, dan tulang navikular. Cek stabilitas dengan Anterior Drawer ankle & status neurovaskular distal (pulsasi, CRT, sensasi).",
+        "penunjang": "Foto polos ankle AP/lateral/mortise (atau foot view) bila memenuhi Ottawa Ankle Rules! Bila tidak memenuhi, foto polos rutin tidak diindikasikan (sprain ringan → prinsip PRICE)."
+      }
+    ]
+  }
+};
+
+    const BALUT_GUIDE = {
+  "sendi": {
+    "title": "Panduan & Edukasi: Trauma Persendian (Non-Fraktur)",
+    "skdi": "Trauma sendi: SKDI 3A",
+    "skdiTier": "3a",
+    "fungsi": "Memberi kompresi ringan dan stabilisasi sendi pasca-sprain/memar (non-fraktur) guna mengurangi edema, membatasi nyeri gerak berlebih, dan mencegah perburukan cedera jaringan lunak.",
+    "cara": [
+      "Pastikan bukan fraktur/dislokasi terlebih dahulu (Look–Feel–Move & Ottawa Rules untuk ankle).",
+      "Bersihkan luka lecet bila ada, lalu bebat dengan perban elastis (figure-of-eight untuk sendi) dari <strong>distal ke proksimal</strong> dengan tarikan merata.",
+      "Sisipkan 1–2 jari di bawah tepi perban untuk memastikan tidak terlalu kencang maupun kendor.",
+      "Wajib cek vaskular distal segera setelah selesai (pulsasi, suhu hangat, warna, CRT &lt; 2 detik)."
+    ],
+    "edukasi": [
+      "<strong>PRICE 72 jam pertama:</strong> Protection (lindungi sendi), Rest (istirahat dari olahraga/beban berat), Ice (kompres es terbungkus kain 15–20 menit tiap 2 jam), Compression (tetap pakai perban elastis saat aktivitas), Elevation (tinggikan di atas level jantung saat istirahat).",
+      "Lepas atau longgarkan perban bila hendak tidur malam atau jika terasa makin sesak/berdenyut karena bengkak bertambah.",
+      "Hindari memijat area cedera akut (HARM: Heat, Alcohol, Running, Massage) pada 72 jam pertama."
+    ],
+    "danger": [
+      "Jari/kaki bagian distal berubah pucat, biru, dingin, kebas, atau kesemutan.",
+      "Nyeri bertambah hebat dan tidak membaik dengan istirahat/analgetik.",
+      "Bengkak cepat membesar atau sendi tampak berubah bentuk/tidak stabil (curiga fraktur/robekan ligamen berat)."
+    ]
+  },
+  "antebrachii": {
+    "title": "Panduan & Edukasi: Fraktur Lengan Bawah (Antebrachii)",
+    "skdi": "Fraktur terbuka/tertutup: SKDI 3B · Stabilisasi tanpa gips: Keterampilan 4A",
+    "skdiTier": "3b",
+    "fungsi": "Mencegah pergerakan fragmen tulang radius/ulna agar nyeri berkurang, perdarahan dalam terkendali, serta melindungi saraf dan pembuluh darah distal (N. medianus/ulnaris/radialis &amp; A. radialis/ulnaris) selama transportasi ke IGD/ortopedi.",
+    "cara": [
+      "Bila fraktur terbuka: hentikan perdarahan aktif dan tutup luka dengan kasa steril lembab sebelum pembidaian.",
+      "Ukur panjang bidai pada <strong>lengan yang sehat</strong> — wajib melewati 2 sendi (sendi siku dan pergelangan tangan).",
+      "Pasang 2 bidai empuk di dua sisi lengan bawah (volar dan dorsal atau lateral-medial), ikat dari bagian proksimal dan distal fraktur (<strong>simpul tidak tepat di atas lokasi patah</strong>).",
+      "Gendong lengan dengan mitela (arm sling), posisi siku ±90°, simpul mitela di sisi leher yang sehat, lalu cek nadi radialis &amp; CRT distal."
+    ],
+    "edukasi": [
+      "Pertahankan posisi lengan yang terbidai lebih tinggi dari jantung bila memungkinkan untuk mengurangi bengkak.",
+      "<strong>Jangan melepas/mengubah ikatan bidai</strong> atau mencoba mengurut/mengembalikan posisi tulang sendiri.",
+      "Kompres dingin dari luar perban (terbungkus kain, tidak menempel langsung di kulit) 15–20 menit berkala saat perjalanan.",
+      "Segera menuju IGD/spesialis ortopedi untuk pemeriksaan foto polos AP/lateral dan tata laksana definitif."
+    ],
+    "danger": [
+      "<strong>Waspada Sindrom Kompartemen (5P):</strong> Pain out of proportion (nyeri hebat terutama saat jari digerakkan pasif), Pallor, Paresthesia, Pulselessness, Paralysis.",
+      "Ujung jari membiru/dingin, CRT &gt; 2 detik, atau tidak bisa merasakan sentuhan.",
+      "Perdarahan merembes terus pada fraktur terbuka atau demam pascatrauma."
+    ]
+  },
+  "humerus": {
+    "title": "Panduan & Edukasi: Fraktur Lengan Atas (Humerus)",
+    "skdi": "Fraktur terbuka/tertutup: SKDI 3B · Stabilisasi tanpa gips: Keterampilan 4A",
+    "skdiTier": "3b",
+    "fungsi": "Mengimobilisasi batang humerus sekaligus mencegah tarikan otot dada/bahu yang dapat mencederai <strong>N. radialis</strong> (risiko wrist drop) maupun <strong>A. brakhialis</strong> saat pasien dipindahkan ke fasilitas kesehatan.",
+    "cara": [
+      "Lakukan Look–Feel–Move dan cek khusus <strong>fungsi N. radialis</strong> (ekstensi pergelangan tangan/ibu jari &amp; sensasi punggung sela jari 1–2) sebelum tindakan.",
+      "Ukur bidai di sisi sehat (melewati sendi bahu hingga siku), pasang 2 bidai berlapis kasa/kapas pada sisi lateral dan medial humerus.",
+      "Gunakan <strong>1 mitela gendong (arm sling)</strong> untuk menopang lengan bawah.",
+      "Tambahkan <strong>1 mitela pita lebar (swathe)</strong> melintang dari lengan atas ke dada, diikat di bawah aksila kontralateral agar lengan tidak bergoyang."
+    ],
+    "edukasi": [
+      "Usahakan pasien tetap duduk/setengah duduk saat transportasi bila hemodinamik stabil agar posisi gravitasi membantu menjaga kesejajaran lengan.",
+      "Jangan mengangkat benda, membuka mitela, atau melakukan gerak bahu sebelum diperiksa dokter ortopedi.",
+      "Jelaskan bahwa evaluasi radiologis (foto polos humerus AP/lateral) dan penilaian saraf ulang sangat penting setelah sampai di IGD."
+    ],
+    "danger": [
+      "Lengan bawah/tangan mendadak terkulai (<strong>wrist drop</strong>) atau kebas di punggung tangan antara ibu jari dan telunjuk (cedera N. radialis).",
+      "Nadi radialis melemah/hilang, jari pucat/dingin, atau nyeri hebat saat jari digerakkan pasif.",
+      "Bengkak sangat cepat dan keras di lengan atas (curiga hematoma besar/cedera arteri brakhialis)."
+    ]
+  },
+  "tungkai": {
+    "title": "Panduan & Edukasi: Fraktur Paha / Tungkai Bawah",
+    "skdi": "Fraktur terbuka/tertutup: SKDI 3B · Stabilisasi tanpa gips: Keterampilan 4A",
+    "skdiTier": "3b",
+    "fungsi": "Menstabilkan tulang panjang ekstremitas bawah (femur/tibia-fibula) yang memiliki risiko kehilangan darah besar (femur bisa 1–1,5 liter) dan syok hipovolemik, sekaligus mencegah cedera A. poplitea/N. peroneus.",
+    "cara": [
+      "Pastikan jalan napas, pernapasan, dan sirkulasi (ABC) stabil — siaga tanda syok bila curiga fraktur femur.",
+      "Rawat luka/hentikan perdarahan terlebih dahulu bila fraktur terbuka.",
+      "Ukur panjang bidai pada tungkai yang sehat: untuk tungkai bawah lewati lutut &amp; pergelangan kaki; untuk paha lewati panggul (atau aksila sisi sakit) hingga tumit.",
+      "Gunakan <strong>3 buah bidai</strong> (1 di belakang/bawah tumit–pinggul, 2 di sisi medial &amp; lateral). Ikat di atas dan bawah fraktur (hindari simpul di atas lokasi patah/patela). Cek pulsasi dorsalis pedis/tibialis posterior &amp; CRT."
+    ],
+    "edukasi": [
+      "Pasien <strong>dilarang menumpu berat badan</strong> atau berjalan dengan tungkai yang cedera.",
+      "Saat transportasi, jaga posisi tubuh dan tungkai lurus di atas alas datar/tandu; jangan menggeser tungkai tanpa fiksasi.",
+      "Puasakan pasien sementara bila ada kemungkinan perlu tindakan reduksi/operasi segera di rumah sakit."
+    ],
+    "danger": [
+      "Tanda syok: pucat, keringat dingin, pusing, nadi cepat &amp; lemah, atau penurunan kesadaran (khususnya fraktur femur/pelvis).",
+      "Kaki/jari kaki pucat, biru, dingin, kebas, atau tidak terasa nadi dorsalis pedis/tibialis posterior.",
+      "Nyeri betis/paha sangat hebat yang makin keras dan tegang (sindrom kompartemen)."
+    ]
+  }
+};
+
 
     let currentDiseaseRegion = "lengan";
 
     function renderDiseaseBank() {
       const mount = document.getElementById("diseaseBankContainer");
       if (!mount) return;
+      const legendHtml = `
+        <div class="skdi-legend" aria-label="Keterangan tingkat kompetensi SKDI 2012">
+          <strong>SKDI 2012:</strong>
+          <span class="skdi-legend-item"><span class="skdi-badge skdi-4a">4A</span> Tuntas mandiri</span>
+          <span class="skdi-legend-item"><span class="skdi-badge skdi-3b">3B</span> Gawat darurat, awal + rujuk</span>
+          <span class="skdi-legend-item"><span class="skdi-badge skdi-3a">3A</span> Non-darurat, awal + rujuk</span>
+          <span class="skdi-legend-item"><span class="skdi-badge skdi-2">2</span> Diagnosis + rujuk</span>
+          <span class="skdi-legend-item"><span class="skdi-badge skdi-1">1</span> Kenali + jelaskan</span>
+        </div>
+      `;
       const tabsHtml = Object.entries(DISEASE_BANK)
         .map(
           ([key, val]) =>
@@ -543,18 +1023,29 @@ const TOPIC_DATA = {
         )
         .join("");
       const cardsHtml = DISEASE_BANK[currentDiseaseRegion].items
-        .map(
-          (d) => `
+        .map((d) => {
+          const badgesHtml = (d.badges || [])
+            .map(
+              (b) =>
+                `<span class="skdi-badge skdi-${b.tier}" title="${b.title || ""}">${b.label}</span>`
+            )
+            .join("");
+          return `
             <div class="disease-card">
-              <h5>${d.name}</h5>
+              <div class="disease-card-head">
+                <h5>${d.name}</h5>
+                <div class="skdi-badge-group">${badgesHtml}</div>
+              </div>
               <div class="patog-badge"><strong>Patognomonik:</strong> ${d.patog}</div>
               <div class="anamnesis-khas"><strong>Anamnesis Khas:</strong> ${d.anamnesis}</div>
+              <div class="pf-khas"><strong>Pemeriksaan Fisik:</strong> ${d.pf}</div>
+              <div class="penunjang-khas"><strong>Saran Penunjang:</strong> ${d.penunjang}</div>
             </div>
-          `
-        )
+          `;
+        })
         .join("");
       const hadFocus = mount.contains(document.activeElement);
-      mount.innerHTML = `<div class="sub-tabs">${tabsHtml}</div><div class="disease-grid">${cardsHtml}</div>`;
+      mount.innerHTML = `${legendHtml}<div class="sub-tabs">${tabsHtml}</div><div class="disease-grid">${cardsHtml}</div>`;
       if (hadFocus) mount.querySelector(".sub-tab.active").focus({ preventScroll: true });
     }
 
@@ -636,9 +1127,37 @@ const TOPIC_DATA = {
               `<button class="sub-tab ${key === currentBalutSub ? "active" : ""}" data-sub="${key}">${val.label}</button>`
           )
           .join("");
+        const guide = BALUT_GUIDE[currentBalutSub];
+        const guideHtml = guide ? `
+          <div class="balut-guide-panel" aria-label="Panduan dan edukasi balut bidai">
+            <div class="balut-guide-head">
+              <h4>${guide.title}</h4>
+              <span class="skdi-badge skdi-${guide.skdiTier}">${guide.skdi}</span>
+            </div>
+            <div class="balut-guide-grid">
+              <div class="balut-guide-box">
+                <strong class="box-label">Fungsi &amp; Indikasi</strong>
+                <p style="margin:0;">${guide.fungsi}</p>
+              </div>
+              <div class="balut-guide-box">
+                <strong class="box-label">Teknik &amp; Pemeriksaan Inti</strong>
+                <ul>${guide.cara.map((x) => `<li>${x}</li>`).join("")}</ul>
+              </div>
+              <div class="balut-guide-box">
+                <strong class="box-label">Edukasi Pasien &amp; Perawatan</strong>
+                <ul>${guide.edukasi.map((x) => `<li>${x}</li>`).join("")}</ul>
+              </div>
+              <div class="balut-guide-box box-danger">
+                <strong class="box-label">Tanda Bahaya (Segera ke IGD)</strong>
+                <ul>${guide.danger.map((x) => `<li>${x}</li>`).join("")}</ul>
+              </div>
+            </div>
+          </div>
+        ` : "";
         const itemsHtml = topic.subChecklists[currentBalutSub].items.map(renderChecklistItem).join("");
         checklistHtml = `
           <div class="sub-tabs">${subTabsHtml}</div>
+          ${guideHtml}
           ${itemsHtml}
         `;
       } else {

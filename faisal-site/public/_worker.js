@@ -3050,9 +3050,64 @@ async function siteVisitors(request, db, url, ctx) {
 }
 
 /* BUILD_QUIZ_ACCOUNT_WORKER */
+const osceFeedbackPath = '/ruang-belajar/belajar-osce/feedback/';
+
+async function osceFeedback(request, env) {
+  const headers = {
+    'Content-Type': 'text/html; charset=utf-8',
+    'Cache-Control': 'private, no-store',
+    'Referrer-Policy': 'same-origin',
+    'X-Robots-Tag': 'noindex, nofollow',
+    'X-Frame-Options': 'DENY',
+    'Content-Security-Policy': "frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+  };
+  const gate = (status, message = '') => new Response(`<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback OSCE · Skill Lab 4</title>
+<style>
+body{margin:0;background:#0c1446;color:#f5f8ff;font:1rem/1.6 system-ui}
+main{max-width:26rem;margin:clamp(3rem,15vh,10rem) auto;padding:0 1.5rem}
+a,small{color:#b4dafa}small{display:block;margin-top:2rem}h1{margin:.5rem 0 1.5rem;font:2.5rem/1.15 Georgia,serif}
+input,button{display:block;box-sizing:border-box;width:100%;padding:.75rem 1rem;border:1px solid #b4dafa;border-radius:.5rem;font:inherit}
+input{margin:.5rem 0 1rem;background:#162454;color:inherit}button{background:#b4dafa;color:#0c1446;font-weight:700;cursor:pointer}
+[role=alert]{color:#ffcdab}
+</style></head><body><main><a href="/ruang-belajar/belajar-osce/?semester=5">← Belajar OSCE</a>
+<small>Skill Lab 4 · Angkatan 2023 · Hari 1 dan 2</small><h1>Feedback OSCE</h1>
+${message ? '<p role="alert">'+message+'</p>' : ''}
+<form method="post"><label for="phrase">Kalimat sandi</label>
+<input type="password" name="phrase" id="phrase" required autocomplete="off">
+<button>Buka feedback</button></form></main></body></html>`, {status, headers});
+
+  if (request.method === 'GET' || request.method === 'HEAD') return gate(200);
+  if (request.method !== 'POST') return new Response(null, {status:405, headers});
+  const url = new URL(request.url);
+  if (request.headers.get('Origin') !== url.origin ||
+      request.headers.get('Content-Type')?.split(';')[0] !== 'application/x-www-form-urlencoded') {
+    return gate(403, 'Silakan buka kembali dari Belajar OSCE.');
+  }
+  const unavailable = () => gate(503, 'Feedback belum tersedia. Coba lagi nanti.');
+  if (!env.OSCE_FEEDBACK_PASSWORD?.trim() || !env.OSCE_FEEDBACK) return unavailable();
+  try {
+    const ip = request.headers.get('CF-Connecting-IP');
+    const cooldown = new Request(url.origin + '/_feedback-limit/' + encodeURIComponent(ip));
+    if (ip && await caches.default.match(cooldown)) return gate(429, 'Tunggu 5 detik sebelum mencoba lagi.');
+    const phrase = (await request.formData()).get('phrase');
+    const digest = value => crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+    if (!phrase || !crypto.subtle.timingSafeEqual(await digest(phrase), await digest(env.OSCE_FEEDBACK_PASSWORD))) {
+      if (ip) await caches.default.put(cooldown, new Response('wait', {headers:{'Cache-Control':'max-age=5'}}));
+      return gate(403, 'Kalimat sandi salah. Coba lagi dalam 5 detik.');
+    }
+    const file = await env.OSCE_FEEDBACK.get('skill-lab-4-2023.html');
+    return file ? new Response(file.body, {headers}) : unavailable();
+  } catch {
+    return unavailable();
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === osceFeedbackPath) return osceFeedback(request, env);
     if (url.pathname === cbtPublic || url.pathname.startsWith(cbtPublic + '/') || url.pathname.startsWith(cbtAdmin)) {
       try {
         return await serveCbt(request, env, url, isWorkroomOwner);

@@ -1361,7 +1361,7 @@ async function checkStudyDesign(browser, width) {
         const dialog = page.getByRole('dialog', { name: 'Perbesar Gambar' });
         await dialog.waitFor();
         await page.keyboard.press('Escape');
-        assert.ok(await dialog.isHidden());
+        await dialog.waitFor({ state: 'hidden' });
         await tabs.first().press('Enter');
       }
       if (id === 'ksi') {
@@ -1370,13 +1370,10 @@ async function checkStudyDesign(browser, width) {
         assert.ok(await atlasButton.isHidden());
         await tabs.first().press('Enter');
         assert.ok(await atlasButton.isVisible());
-        const galleryLink = page.getByRole('link', { name: 'Lihat atlas efloresensi', exact: true });
-        if (mobile) {
-          assert.ok(await galleryLink.isHidden());
-          await page.locator('summary', { hasText: 'Referensi Visual Modul' }).click();
-        }
-        assert.equal(await atlasButton.getAttribute('href'), await galleryLink.getAttribute('href'));
-        await page.locator('.visual-grid').waitFor();
+        assert.equal(await page.locator('.ukk-card').count(), 20);
+        await page.locator('[data-ukk-filter="primer"]').click();
+        assert.equal(await page.locator('.ukk-card').count(), 12);
+        await page.locator('[data-ukk-filter="all"]').click();
         await page.getByRole('link', { name: 'Buka atlas efloresensi' }).press('Enter');
         await page.getByRole('heading', { name: 'Atlas efloresensi', exact: true }).waitFor();
         await page.waitForLoadState('load');
@@ -1392,7 +1389,7 @@ async function checkStudyDesign(browser, width) {
         await page.waitForFunction(() => [...document.querySelectorAll('.ksi-atlas-grid use')].every(use => use.getBBox().width > 0));
         await page.getByRole('link', { name: 'Anamnesis kulit dan interpretasi UKK' }).click();
         await tabs.first().waitFor();
-        await page.locator('.visual-grid').waitFor({ state: 'attached' });
+        await page.locator('.ukk-grid').first().waitFor({ state: 'attached' });
       }
       await page.getByRole('button', { name: 'Reset Topik' }).click();
       await page.locator('#scorePercent').getByText('0%', { exact: true }).waitFor();

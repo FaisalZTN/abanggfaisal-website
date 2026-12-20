@@ -4,31 +4,43 @@ const NEURO_BANK = {
         items: [
           {
             name: "Perdarahan Subarachnoid (SAH)",
+            skdi: "3B",
+            skdiTier: "3B",
             patog: "Thunderclap headache: nyeri kepala sangat hebat mendadak sejak detik pertama, memberat saat batuk/bersin.",
             anamnesis: "Gali onset detik pertama, skala nyeri ekstrem, kaku kuduk, mual-muntah, dan penurunan kesadaran."
           },
           {
             name: "Migren (Dengan / Tanpa Aura)",
+            skdi: "4A",
+            skdiTier: "4A",
             patog: "Nyeri berdenyut unilateral (bisa berpindah sisi), durasi 4 jam–3 hari, didahului aura visual (kilatan cahaya zigzag ±20 menit).",
             anamnesis: "Tanyakan fotofobia, fonofobia, mual-muntah, pemicu (coklat, keju, haid, kurang kafein), dan riwayat migren keluarga."
           },
           {
             name: "Tension Headache",
+            skdi: "4A",
+            skdiTier: "4A",
             patog: "Rasa terikat/ditekan di kedua sisi kepala (temporal/dahi), durasi 30 menit–1 minggu, sering muncul sore hari.",
             anamnesis: "Gali intensitas nyeri ringan–sedang, hubungan dengan stres/kelelahan sore hari, dan tidak ada aura."
           },
           {
             name: "Cluster Headache",
+            skdi: "3A",
+            skdiTier: "3A",
             patog: "Nyeri tajam/ditusuk di retroorbital unilateral, muncul 1–4x/hari (khas jam 2–3 pagi), disertai gejala otonom.",
             anamnesis: "Tanyakan mata berair, mata merah, hidung tersumbat/rinore, ptosis, miosis pada sisi sakit, serta pemicu alkohol."
           },
           {
             name: "Tumor / Abses Otak",
+            skdi: "2",
+            skdiTier: "2",
             patog: "Nyeri kepala kronis progresif, memberat di pagi hari saat bangun tidur atau saat manuver Valsalva.",
             anamnesis: "Gali muntah proyektil, kejang baru, defisit fokal (hemiparesis/afasia), penurunan berat badan, atau riwayat keganasan."
           },
           {
             name: "Meningitis / Ensefalitis",
+            skdi: "3B",
+            skdiTier: "3B",
             patog: "Nyeri kepala hebat disertai demam, kaku kuduk, fotofobia, dan konfusio/letargi.",
             anamnesis: "Tanyakan riwayat demam, infeksi sebelumnya, perubahan kesadaran, dan riwayat bedah otak/shunt."
           }
@@ -39,21 +51,29 @@ const NEURO_BANK = {
         items: [
           {
             name: "BPPV (Benign Paroxysmal Positional Vertigo)",
+            skdi: "4A",
+            skdiTier: "4A",
             patog: "Sensasi berputar berat berdurasi sangat pendek (beberapa detik), kambuhan, dipicu perubahan posisi kepala.",
             anamnesis: "Tanyakan apakah pusing memburuk saat membungkuk lalu tegak, mendongakkan kepala, atau berguling di tempat tidur."
           },
           {
             name: "Meniere's Disease",
+            skdi: "3A",
+            skdiTier: "3A",
             patog: "Vertigo berat berlangsung berjam-jam + rasa penuh di telinga + tinnitus + tuli fluktuatif unilateral.",
             anamnesis: "Gali trias telinga (tinnitus, penuh di telinga, gangguan dengar fluktuatif) serta mual-muntah hebat."
           },
           {
             name: "Neuronitis Vestibular / Labirintitis",
+            skdi: "Labirintitis: 2",
+            skdiTier: "2",
             patog: "Vertigo berat memuncak setelah 1 hari dan berlangsung > 1 hari, sering didahului infeksi virus.",
             anamnesis: "Tanyakan riwayat ISPA/penyakit virus sebelumnya, apakah lebih berat di pagi hari, dan ada/tidaknya gangguan pendengaran."
           },
           {
             name: "TIA / Insufisiensi Vertebrobasilar",
+            skdi: "3B",
+            skdiTier: "3B",
             patog: "Vertigo akut berdurasi < 30 menit disertai gejala batang otak (diplopia, disartria, kebas/lemah sesisi).",
             anamnesis: "Wajib gali diplopia, bicara pelo, kelemahan/kebas sesisi tubuh, serta faktor risiko vaskular."
           },
@@ -74,6 +94,8 @@ const NEURO_BANK = {
           },
           {
             name: "Sinkop Kardiak (Aritmia)",
+            skdi: "Aritmia: 2 / Takikardi: 3B",
+            skdiTier: "3B",
             patog: "Onset mendadak tanpa warning pada lansia dan cepat bangun kembali, sering disertai palpitasi/nyeri dada.",
             anamnesis: "Tanyakan riwayat penyakit jantung, kematian mendadak di keluarga, nyeri dada, sesak napas, atau berdebar."
           },
@@ -84,6 +106,8 @@ const NEURO_BANK = {
           },
           {
             name: "Epilepsi Generalisata (vs Sinkop)",
+            skdi: "Epilepsi: 3A",
+            skdiTier: "3A",
             patog: "Aktivitas motorik tonik-klonik, lidah tergigit, mengompol/BAB, dan kondisi bingung/somnolen postiktal.",
             anamnesis: "Tanyakan kepada saksi (heteroanamnesis) apakah ada kejang, sianosis, ngompol, dan kebingungan setelah sadar."
           },
@@ -99,26 +123,36 @@ const NEURO_BANK = {
         items: [
           {
             name: "Stroke / TIA",
+            skdi: "3B",
+            skdiTier: "3B",
             patog: "Kelemahan fokal (hemiparesis/wajah sesisi) muncul mendadak dan terus konstan.",
             anamnesis: "Gali onset mendadak, afasia/diplopia, serta faktor risiko: hipertensi, diabetes, hiperkolesterolemia, dan merokok."
           },
           {
             name: "Myasthenia Gravis",
+            skdi: "3B",
+            skdiTier: "3B",
             patog: "Kelemahan episodik (hilang-timbul) yang bertambah berat dengan aktivitas berulang dan membaik saat istirahat.",
             anamnesis: "Tanyakan kelemahan otot proksimal (menyisir rambut, naik tangga), gejala memburuk sore hari, serta riwayat hipertiroid atau obat pemicu."
           },
           {
             name: "Neuropati Perifer / Mononeuropati",
+            skdi: "3A",
+            skdiTier: "3A",
             patog: "Pola distal simetris (polineuropati DM) atau defisit 1 saraf spesifik: wrist drop (N. radialis) / foot drop (N. peroneus).",
             anamnesis: "Gali riwayat diabetes melitus, posisi duduk/menekan saraf terlalu lama, atau kesulitan membuka tutup kaleng/memakai gunting."
           },
           {
             name: "Amyotrophic Lateral Sclerosis (ALS)",
+            skdi: "1",
+            skdiTier: "1",
             patog: "Kelemahan otot progresif mengenai UMN dan LMN disertai kedutan otot (fasikulasi).",
             anamnesis: "Tanyakan progresivitas kelemahan yang terus memberat serta adanya twitching/kedutan otot."
           },
           {
             name: "Myopati / Paralisis Periodik",
+            skdi: "Polimiositis: 1",
+            skdiTier: "1",
             patog: "Kelemahan bilateral proksimal (sulit bangun dari duduk/angkat kepala) atau paralisis kedua sisi tubuh bersamaan.",
             anamnesis: "Gali riwayat konsumsi obat penurun kolesterol (statin/rhabdomiolisis), steroid, obat penurun kalium, atau penyakit ginjal/tiroid."
           }
@@ -129,21 +163,29 @@ const NEURO_BANK = {
         items: [
           {
             name: "Epilepsi Generalisata Tonik-Klonik",
+            skdi: "Epilepsi: 3A / Kejang: 3B",
+            skdiTier: "3A",
             patog: "Mendadak tidak sadar → kaku ekstensi & sianotik (tonik) → kelojotan (klonik) + hipersalivasi/ngompol + amnesia postiktal.",
             anamnesis: "Gali dari saksi mata fase kaku-kelojotan, luka gigitan lidah, ngompol, dan nyeri otot/kantuk setelah sadar."
           },
           {
             name: "Petit Mal / Absence",
+            skdi: "3A",
+            skdiTier: "3A",
             patog: "Hilang kesadaran sesaat (menatap kosong/mengejap mata) tanpa jatuh, langsung kembali normal setelah episode.",
             anamnesis: "Tanyakan episode bengong singkat berulang, kedipan mata atau gerakan bibir tanpa jatuh."
           },
           {
             name: "Epilepsi Parsial Kompleks",
+            skdi: "3A",
+            skdiTier: "3A",
             patog: "Kesadaran terganggu saat kejang disertai otomatism (mengunyah, mengecap bibir, berjalan, membuka kancing baju).",
             anamnesis: "Tanyakan adanya aura (deja vu/jamais vu), gerakan berulang tanpa sadar, serta amnesia/sakit kepala postiktal."
           },
           {
             name: "Epilepsi Parsial Sederhana (Jacksonian)",
+            skdi: "3A",
+            skdiTier: "3A",
             patog: "Kesadaran tetap baik saat kejang; gerakan tonik-klonik menyebar bertahap di satu sisi tubuh (tangan → kaki → wajah).",
             anamnesis: "Pastikan pasien sadar penuh selama serangan dan catat pola penjalaran kejang unilateral atau halusinasi sensorik."
           }
@@ -154,11 +196,15 @@ const NEURO_BANK = {
         items: [
           {
             name: "Penyakit Parkinson",
+            skdi: "3A",
+            skdiTier: "3A",
             patog: "Resting tremor frekuensi rendah (3–6 Hz) dimulai unilateral + bradikinesia + rigiditas + instabilitas postural.",
             anamnesis: "Tanyakan apakah gemetar muncul saat diam/istirahat, kesulitan menyikat gigi/memutar gagang pintu, atau sulit berdiri dari sofa dalam."
           },
           {
             name: "Tremor Esensial (Familial)",
+            skdi: "Ggn Gerak Lain: 1",
+            skdiTier: "1",
             patog: "Action/postural tremor bilateral frekuensi 6–14 Hz mengenai tangan, kadang kepala dan suara, tanpa defisit neurologis lain.",
             anamnesis: "Gali munculnya tremor saat menulis/makan/minum atau memegang benda, serta riwayat tremor serupa di keluarga."
           },
@@ -197,6 +243,8 @@ const NEURO_BANK = {
         items: [
           {
             name: "Halusinasi vs Ilusi",
+            skdi: "Skizofrenia / Psikotik: 3A",
+            skdiTier: "3A",
             patog: "Halusinasi: persepsi tanpa rangsang nyata (mendengar suara perintah/melihat naga); Ilusi: salah menafsirkan rangsang nyata (bantal dikira naga).",
             anamnesis: "Tanyakan: 'Apakah Anda mendengar suara saat tidak ada orang lain?' atau 'Melihat hal yang tidak dilihat orang lain?'"
           },
@@ -232,11 +280,15 @@ const NEURO_BANK = {
         items: [
           {
             name: "Waham (Keyakinan Salah Tak Terkoreksi)",
+            skdi: "Ggn Waham: 3A",
+            skdiTier: "3A",
             patog: "Waham kejar (dimata-matai), kebesaran (punya kekuatan khusus), somatik (otak mencair), dosa, nihilistik (dunia hancur/sudah mati), pengaruh/penyisipan pikiran.",
             anamnesis: "Tanyakan: 'Apakah Anda merasa memiliki kekuasaan khusus?' atau 'Apakah TV/radio memberi pesan khusus untuk Anda?'"
           },
           {
             name: "Preokupasi, Obsesi & Pikiran Hubungan",
+            skdi: "OCD: 2",
+            skdiTier: "2",
             patog: "Obsesi: pikiran persisten tak dikehendaki yang memicu kompulsi; Ideas of reference: mengaitkan pembicaraan orang/kejadian dengan dirinya.",
             anamnesis: "Gali adanya pikiran berulang yang mengganggu, tindakan kompulsif (cek lemari berulang), atau ide bunuh diri."
           }
@@ -247,11 +299,15 @@ const NEURO_BANK = {
         items: [
           {
             name: "6 Tingkat Kesadaran",
+            skdi: "Delirium: 3A / Koma: 3B",
+            skdiTier: "3B",
             patog: "Compos mentis → Apatis (acuh) → Delirium (gelisah/disorientasi) → Somnolen (mudah dibangunkan lalu tidur lagi) → Stupor (respons nyeri) → Coma.",
             anamnesis: "Nilai respons pasien terhadap panggilan, rangsang suara, dan rangsang nyeri sejak awal pertemuan."
           },
           {
             name: "Uji Kognitif Khas (MSE)",
+            skdi: "Demensia: 3A",
+            skdiTier: "3A",
             patog: "Orientasi (waktu, tempat, orang), Memori (segera–panjang), Konsentrasi (Serial 7 dalam 1,5 menit ≤ 4 salah; eja mundur D-U-N-I-A), Visuospasial & Abstrak.",
             anamnesis: "Minta pasien menyebut beda/persamaan apel dan jeruk, menggambar bangun datar, serta menyentuh telinga kiri dengan tangan kanan."
           },
@@ -261,6 +317,456 @@ const NEURO_BANK = {
             anamnesis: "Uji daya nilai dengan skenario surat berperangko di jalan, lalu nilai sejauh mana pasien sadar dirinya sakit dan butuh terapi."
           }
         ]
+      },
+      psiko_organik: {
+        label: "Organik, Zat & Psikosis",
+        items: [
+          {
+            name: "Delirium (Non-alkohol/zat & akibat zat)",
+            skdi: "3A",
+            skdiTier: "3A",
+            patog: "Kesadaran berkabut yang berfluktuasi (memburuk malam hari); disorientasi waktu, tempat, orang; gangguan perhatian dan siklus tidur-bangun akibat penyakit fisik, alkohol, atau zat psikoaktif.",
+            anamnesis: "Tanya onset akut dalam hitungan jam-hari; riwayat demam, infeksi, gangguan metabolik, obat, atau konsumsi alkohol/zat psikoaktif."
+          },
+          {
+            name: "Intoksikasi Akut Zat Psikoaktif",
+            skdi: "3B",
+            skdiTier: "3B",
+            patog: "Kegawatdaruratan psikiatri akibat paparan zat akut; perubahan kesadaran, persepsi, afek, dan perilaku; tanda vital dapat tidak stabil (takikardia, hipertensi, depresi napas).",
+            anamnesis: "Stabilisasi jalan napas, pernapasan, sirkulasi terlebih dahulu; gali jenis zat, dosis, waktu pemakaian terakhir dari pasien atau pengantar."
+          },
+          {
+            name: "Adiksi / Ketergantungan Narkoba",
+            skdi: "3A",
+            skdiTier: "3A",
+            patog: "Keinginan kuat (craving) menggunakan zat berulang; toleransi dosis meningkat; gejala putus zat (withdrawal); mengabaikan fungsi kerja, studi, dan sosial.",
+            anamnesis: "Gali pola pemakaian (jenis, frekuensi, lama), usaha berhenti sebelumnya, serta gejala putus zat yang dirasakan."
+          },
+          {
+            name: "Skizofrenia",
+            skdi: "3A",
+            skdiTier: "3A",
+            patog: "Gejala positif (halusinasi auditorik, waham, inkoherensi, perilaku kacau); gejala negatif (afek tumpul, alogia, avolition, anhedonia); penurunan fungsi sosial dan pekerjaan.",
+            anamnesis: "Gali isi waham, jenis halusinasi, tilikan (sering derajat 1-2), riwayat pengobatan, kepatuhan minum obat, dan faktor pencetus."
+          },
+          {
+            name: "Gangguan Waham & Psikotik",
+            skdi: "3A",
+            skdiTier: "3A",
+            patog: "Gangguan waham: keyakinan salah menetap non-bizar tanpa halusinasi menonjol dan fungsi relatif terjaga; Gangguan psikotik: gejala psikotik akut/sementara (halusinasi, waham, disorganized).",
+            anamnesis: "Bedakan durasi gejala dan ada tidaknya hendaya fungsi harian; singkirkan penyebab organik atau zat psikoaktif."
+          },
+          {
+            name: "Gangguan Skizoafektif",
+            skdi: "3A",
+            skdiTier: "3A",
+            patog: "Kombinasi gejala skizofrenia (waham/halusinasi) dan episode mood mayor (mania atau depresi) yang muncul bersamaan secara menonjol dalam periode penyakit yang sama.",
+            anamnesis: "Tanya urutan munculnya gejala mood dibanding waham/halusinasi, serta riwayat episode serupa sebelumnya."
+          }
+        ]
+      },
+      mood_afektif: {
+        label: "Bipolar & Depresi",
+        items: [
+          {
+            name: "Gangguan Bipolar, Episode Manik",
+            skdi: "3A",
+            skdiTier: "3A",
+            patog: "Mood elevasi/ekspansif atau iritabel; energi berlebih dan kebutuhan tidur menurun; logorrhea dan flight of ideas; grandiositas serta perilaku impulsif/berisiko.",
+            anamnesis: "Gali lama peningkatan energi, pengurangan jam tidur, belanja/keputusan berisiko, dan riwayat episode depresi sebelumnya."
+          },
+          {
+            name: "Gangguan Bipolar, Episode Depresif",
+            skdi: "3A",
+            skdiTier: "3A",
+            patog: "Mood sedih atau hampa hampir sepanjang hari; anhedonia (hilang minat); mudah lelah, gangguan tidur/makan, rasa bersalah, hingga ide bunuh diri; dengan riwayat episode manik/hipomanik.",
+            anamnesis: "Wajib skrin risiko bunuh diri (ide, rencana, percobaan sebelumnya) dan pastikan ada tidaknya riwayat episode mania di masa lalu."
+          },
+          {
+            name: "Depresi Endogen (Tunggal & Rekuran)",
+            skdi: "2",
+            skdiTier: "2",
+            patog: "Gejala depresif berat (afek depresif, anhedonia, kehilangan energi, perlambatan psikomotor) yang muncul tanpa pencetus psikososial yang jelas atau berulang secara periodik.",
+            anamnesis: "Nilai keparahan, durasi, gangguan fungsi harian, serta risiko menyakiti diri sendiri untuk menentukan urgensi rujukan."
+          },
+          {
+            name: "Gangguan Siklotimia & Distimia",
+            skdi: "2",
+            skdiTier: "2",
+            patog: "Siklotimia: fluktuasi kronis gejala hipomanik ringan dan depresif ringan; Distimia (depresi neurosis): mood depresif kronis derajat ringan namun menetap lama.",
+            anamnesis: "Gali kronisitas suasana hati selama bertahun-tahun dan dampaknya pada relasi maupun produktivitas harian."
+          },
+          {
+            name: "Baby Blues (Post-partum Depression)",
+            skdi: "3A",
+            skdiTier: "3A",
+            patog: "Mood sedih, mudah menangis, cemas, mudah tersinggung, dan kelelahan emosional setelah melahirkan; waspadai ide menyakiti diri atau bayi.",
+            anamnesis: "Tanyakan waktu timbul pascapersalinan, dukungan pasangan/keluarga, pola tidur ibu, serta ikatan dengan bayi."
+          }
+        ]
+      },
+      cemas_somatoform: {
+        label: "Cemas, Stres & Somatoform",
+        items: [
+          {
+            name: "Gangguan Somatoform",
+            skdi: "4A",
+            skdiTier: "4A",
+            patog: "Keluhan fisik berulang dan beragam tanpa temuan organik yang memadai; pasien tetap cemas dan meminta pemeriksaan berulang meski hasil normal.",
+            anamnesis: "Tunjukkan empati bahwa keluhan dirasakan nyata; gali stresor psikososial tanpa langsung menyanggah keluhan fisik pasien."
+          },
+          {
+            name: "Gangguan Panik",
+            skdi: "3A",
+            skdiTier: "3A",
+            patog: "Serangan cemas hebat mendadak yang memuncak dalam beberapa menit; palpitasi, sesak napas, pusing, berkeringat, dan rasa takut mati atau kehilangan kendali.",
+            anamnesis: "Gali frekuensi serangan, pemicu, serta rasa takut menetap akan terjadinya serangan berikutnya (anticipatory anxiety)."
+          },
+          {
+            name: "Gangguan Cemas Menyeluruh",
+            skdi: "3A",
+            skdiTier: "3A",
+            patog: "Kecemasan dan kekhawatiran berlebihan yang sulit dikendalikan tentang berbagai hal; disertai tegang otot, gelisah, mudah lelah, sulit konsentrasi, dan gangguan tidur.",
+            anamnesis: "Tanyakan isi kekhawatiran utama, lama gejala, gejala otonom, serta gangguan aktivitas sehari-hari."
+          },
+          {
+            name: "Gangguan Campuran Cemas Depresi",
+            skdi: "3A",
+            skdiTier: "3A",
+            patog: "Gejala cemas dan gejala depresi sama-sama ada secara bermakna, namun masing-masing tidak cukup berat untuk memenuhi diagnosis tunggal tersendiri.",
+            anamnesis: "Gali mana gejala yang paling mengganggu (khawatir, sedih, sulit tidur, mudah lelah) serta stresor pekerjaan atau keluarga."
+          },
+          {
+            name: "Post Traumatic Stress Disorder (PTSD)",
+            skdi: "3A",
+            skdiTier: "3A",
+            patog: "Riwayat paparan trauma berat; gejala intrusi (flashback, mimpi buruk), penghindaran pemicu trauma, dan kewaspadaan berlebih (mudah kaget, sulit tidur).",
+            anamnesis: "Gali peristiwa traumatik dengan hati-hati tanpa memaksa detail yang menyakitkan; periksa gangguan tidur dan fungsi sosial."
+          },
+          {
+            name: "Gangguan Obsesif-Kompulsif (OCD)",
+            skdi: "2",
+            skdiTier: "2",
+            patog: "Obsesi: pikiran atau bayangan berulang yang intrusif dan menimbulkan cemas; Kompulsi: perilaku berulang (mencuci tangan, mengecek kunci) untuk meredakan cemas tersebut.",
+            anamnesis: "Tanyakan berapa lama waktu yang habis untuk ritual harian dan apakah pasien menyadari pikiran tersebut berlebihan."
+          },
+          {
+            name: "Fobia (Agorafobia, Sosial, Spesifik)",
+            skdi: "2",
+            skdiTier: "2",
+            patog: "Ketakutan irasional dan menetap terhadap objek atau situasi tertentu (ruang terbuka/keramaian, situasi sosial, benda/hewan spesifik) sehingga pasien menghindarinya.",
+            anamnesis: "Tanyakan objek/situasi pemicu, reaksi fisik saat terpapar, serta sejauh mana perilaku menghindar membatasi kehidupan pasien."
+          },
+          {
+            name: "Reaksi Stres Berat & Penyesuaian",
+            skdi: "2",
+            skdiTier: "2",
+            patog: "Gejala emosional atau perilaku (sedih, cemas, mudah marah) yang muncul sebagai respons terhadap stresor kehidupan nyata (kehilangan, konflik, perubahan besar).",
+            anamnesis: "Identifikasi peristiwa pencetus dan waktu mulai gejala dibanding terjadinya stresor tersebut."
+          },
+          {
+            name: "Gangguan Disosiasi (Konversi)",
+            skdi: "2",
+            skdiTier: "2",
+            patog: "Defisit neurologis (lemas anggota gerak, kejang semu, hilang suara/sensasi) atau gangguan memori/identitas tanpa kelainan organik yang sesuai pada pemeriksaan.",
+            anamnesis: "Lakukan pemeriksaan neurologis cermat untuk menyingkirkan kelainan organik; gali stresor emosional mendahului gejala."
+          },
+          {
+            name: "Trikotilomania",
+            skdi: "3A",
+            skdiTier: "3A",
+            patog: "Dorongan berulang untuk mencabut rambut sendiri (kepala, alis, bulu mata) hingga tampak kebotakan tidak merata; diikuti rasa lega setelah mencabut.",
+            anamnesis: "Tanyakan rasa tegang sebelum mencabut rambut, situasi pemicu (bosan/cemas), dan dampak terhadap kepercayaan diri pasien."
+          }
+        ]
+      },
+      tidur_lain: {
+        label: "Tidur, Makan & Lainnya",
+        items: [
+          {
+            name: "Insomnia",
+            skdi: "4A",
+            skdiTier: "4A",
+            patog: "Kesulitan memulai tidur, mempertahankan tidur, atau bangun terlalu dini sehingga kualitas tidur tidak memulihkan; disertai lelah atau sulit fokus di siang hari.",
+            anamnesis: "Gali sleep hygiene (kafein, gawai, jadwal tidur), durasi keluhan, serta kemungkinan kecemasan atau depresi penyerta."
+          },
+          {
+            name: "Hipersomnia",
+            skdi: "3A",
+            skdiTier: "3A",
+            patog: "Kantuk berlebihan di siang hari atau durasi tidur sangat panjang meski sudah tidur malam cukup, yang mengganggu fungsi kerja maupun akademik.",
+            anamnesis: "Tanyakan riwayat mendengkur/henti napas saat tidur, konsumsi obat sedatif, dan gangguan mood."
+          },
+          {
+            name: "Gangguan Tidur Lainnya",
+            skdi: "2",
+            skdiTier: "2",
+            patog: "Meliputi sleep-wake cycle disturbance (gangguan jadwal tidur-bangun), nightmare (mimpi buruk berulang), dan sleep walking (berjalan saat tidur).",
+            anamnesis: "Gali waktu kejadian selama tidur, kesadaran pasien saat bangun, serta risiko cedera bila berjalan dalam tidur."
+          },
+          {
+            name: "Anoreksia Nervosa, Bulimia & Pica",
+            skdi: "2",
+            skdiTier: "2",
+            patog: "Anoreksia: pembatasan makan ekstrem dan takut gemuk; Bulimia: makan berlebih (binge) diikuti kompensasi (muntah/laksatif); Pica: konsumsi zat non-makanan berulang.",
+            anamnesis: "Nilai status gizi, citra tubuh, tanda vital, serta riwayat muntah sengaja atau penggunaan pencahar."
+          },
+          {
+            name: "Retardasi Mental",
+            skdi: "3A",
+            skdiTier: "3A",
+            patog: "Keterbatasan fungsi intelektual dan kemampuan adaptif (komunikasi, perawatan diri, sosial) yang bermula pada masa perkembangan.",
+            anamnesis: "Gali riwayat kehamilan, persalinan, tumbuh kembang anak, serta tingkat kemandirian aktivitas sehari-hari dari orang tua/pengasuh."
+          },
+          {
+            name: "Gangguan Anak & Remaja Lainnya",
+            skdi: "2",
+            skdiTier: "2",
+            patog: "Meliputi ADHD (termasuk autisme dalam daftar SKDI 2012), gangguan perkembangan pervasif, dan gangguan tingkah laku (conduct disorder).",
+            anamnesis: "Tanyakan perilaku di dua lingkungan (rumah dan sekolah), interaksi sosial, komunikasi, dan riwayat perkembangan bahasa."
+          },
+          {
+            name: "Gangguan Kepribadian",
+            skdi: "2",
+            skdiTier: "2",
+            patog: "Pola pikir, emosi, dan perilaku yang kaku serta bertahan lama lintas situasi, menyimpang dari norma budaya, dan menimbulkan distress atau konflik sosial.",
+            anamnesis: "Gali pola hubungan interpersonal sejak remaja, kestabilan emosi, kontrol impuls, dan respons terhadap kritik."
+          },
+          {
+            name: "Disfungsi Seksual (Gairah, Orgasmus, Nyeri)",
+            skdi: "3A",
+            skdiTier: "3A",
+            patog: "Meliputi gangguan keinginan dan gairah seksual, gangguan orgasmus (termasuk ejakulasi dini), dan sexual pain disorder (vaginismus, dispareunia).",
+            anamnesis: "Jaga privasi dan gunakan bahasa netral tidak menghakimi; gali durasi, kondisi pasangan, penyakit fisik, dan efek obat."
+          }
+        ]
+      }
+    };
+
+    const NEURO_GUIDE = {
+      gcs: {
+        label: "1. Kesadaran (GCS)",
+        fungsi: "Menilai tingkat kesadaran secara objektif (fungsi serebral umum) pada kesempatan pertama, memantau perbaikan atau perburukan pasien, serta menentukan kategori cedera kepala (Ringan 13-15, Sedang 9-12, Berat <= 8).",
+        caraSingkat: "Nilai 3 komponen secara berurutan: Respons Mata (E1-E4), Percakapan/Verbal (V1-V5), dan Gerak/Motorik (M1-M6), lalu jumlahkan skor total (rentang 3-15) dan sebutkan rinciannya (misal: E2 V2 M4 = 8).",
+        kasus: [
+          "Cedera kepala (trauma kapitis) akibat kecelakaan lalu lintas atau jatuh",
+          "Penurunan kesadaran akibat stroke, perdarahan otak, atau tumor/abses otak",
+          "Infeksi sistem saraf pusat (meningitis, ensefalitis)",
+          "Gangguan metabolik atau intoksikasi (hipoglikemia, keracunan, uremia)"
+        ],
+        edukasiPeriksa: "Minta izin terlebih dahulu kepada pasien atau anggota keluarga sebelum memberikan rangsang suara maupun nyeri. Jelaskan secara singkat tujuan pemeriksaan (\"Permisi Pak/Bu, saya akan memeriksa tingkat kesadaran dengan memanggil nama dan memberi sedikit tekanan bila belum merespons\").",
+        edukasiHasil: "Sampaikan skor dan artinya kepada keluarga dengan bahasa sederhana. Pada GCS <= 8 (Severe Head Injury), jelaskan bahwa pasien memerlukan penanganan gawat darurat segera untuk menjaga jalan napas (airway) dan pemantauan ketat di IGD/ICU. Pada GCS 13-15 pascacedera kepala, edukasi tanda bahaya pulang (muntah berulang, mengantuk berat, nyeri kepala makin hebat, kejang, bingung).",
+        tests: [
+          {
+            name: "Eye (E1-E4)",
+            tag: "Mata",
+            fungsi: "Menilai kesiagaan membuka mata terhadap lingkungan, panggilan suara, atau rangsang nyeri.",
+            cara: "Amati apakah mata terbuka spontan (4). Jika tertutup, panggil dengan suara jelas (3). Jika belum membuka, beri rangsang nyeri terukur (2). Bila tetap tidak bereaksi terhadap stimulus apapun, nilai (1).",
+            positif: "Catat respons terbaik yang berhasil muncul (bukan respons terburuk).",
+            kasus: "Koma/cedera kepala berat sering menunjukkan E1-E2; somnolen umumnya E3.",
+            edukasi: "Beritahu keluarga saat akan memberi rangsang nyeri agar keluarga tidak kaget atau mengira tindakan menyakiti pasien."
+          },
+          {
+            name: "Verbal (V1-V5)",
+            tag: "Percakapan",
+            fungsi: "Menilai orientasi (orang, tempat, waktu) dan koherensi jawaban verbal pasien.",
+            cara: "Tanyakan nama, lokasi sekarang, dan waktu/hari. Nilai: berorientasi baik (5), percakapan kacau/bingung (4), kata-kata tidak tepat konteks/tidak pantas (3), hanya mengerang/merintih (2), tidak ada suara (1).",
+            positif: "Selalu catat faktor penghambat bicara bila ada (misal afasia atau intubasi).",
+            kasus: "Delirium/ensefalopati metabolik sering V4; gangguan kesadaran berat V1-V2.",
+            edukasi: "Gunakan pertanyaan sederhana dan beri jeda waktu bagi pasien untuk menjawab sebelum menyimpulkan skor."
+          },
+          {
+            name: "Motorik (M1-M6)",
+            tag: "Gerak",
+            fungsi: "Menilai respons gerak tertinggi sekaligus memberi gambaran beratnya gangguan fungsi otak.",
+            cara: "Minta pasien melakukan perintah sederhana seperti mengangkat tangan/menggenggam jari (6). Jika tidak ikut perintah, beri rangsang nyeri: melokalisasi nyeri (5), menghindar/withdrawal (4), fleksi abnormal/dekortikasi (3), ekstensi abnormal/deserebrasi (2), tidak ada gerak (1).",
+            positif: "Fleksi abnormal (M3) dan ekstensi abnormal (M2) menandakan lesi otak yang serius.",
+            kasus: "Herniasi/cedera batang otak dapat tampak sebagai M2 (deserebrasi).",
+            edukasi: "Catat sisi gerak terbaik; jelaskan kepada keluarga bahwa evaluasi gerak akan diulang berkala untuk memantau perkembangan."
+          }
+        ],
+        catatan: "Tips OSCE: Selalu mulai dengan meminta izin kepada pasien/keluarga, dan saat melaporkan hasil GCS sebutkan komponen sekaligus jumlahnya (misal: \"GCS 14, E4 V4 M6, kategori mild head injury\")."
+      },
+      patologis: {
+        label: "2. Refleks Patologis",
+        fungsi: "Mendeteksi adanya gangguan atau lesi pada traktus piramidalis (Upper Motor Neuron / UMN). Secara normal refleks patologis tidak ditemukan pada orang dewasa sehat.",
+        caraSingkat: "Di modul ini ada 3 pemeriksaan inti: Hoffmann dan Tromner (untuk ekstremitas atas/tangan), serta Babinski (untuk ekstremitas bawah/telapak kaki).",
+        kasus: [
+          "Stroke iskemik (infark serebral) / hemoragik (hematom intraserebral) (SKDI 3B)",
+          "Tumor otak (SKDI 2), abses otak (SKDI 2), atau cedera kepala dengan gangguan jalur motorik",
+          "Mielopati (SKDI 2) atau trauma medula spinalis (SKDI 2)",
+          "Multiple sclerosis (SKDI 1) dan ALS (SKDI 1)"
+        ],
+        edukasiPeriksa: "Jelaskan bahwa pemeriksaan dilakukan dengan ketukan/petikan ringan pada jari tangan dan goresan lembut di telapak kaki menggunakan ujung palu refleks. Minta pasien rileks dan tidak menahan jari atau menarik kaki secara sengaja.",
+        edukasiHasil: "Jika positif pada orang dewasa (terutama bila hanya satu sisi tangan pada Hoffmann-Tromner), jelaskan dengan tenang bahwa temuan ini memberi petunjuk adanya gangguan pada jalur saraf pusat (otak atau tulang belakang), bukan sekadar pegal otot biasa. Edukasi perlunya pemeriksaan neurologis lanjutan, pencitraan (misal CT scan/MRI sesuai indikasi dokter), dan rujukan/kontrol dokter spesialis saraf. Jika ada tanda bahaya stroke (FAST: wajah mencong, lengan lemah, bicara pelo), segera ke IGD.",
+        tests: [
+          {
+            name: "Refleks Hoffmann",
+            tag: "Tangan (UMN)",
+            fungsi: "Menilai adanya lesi traktus piramidalis pada ekstremitas atas (lesi di atas level servikal bawah).",
+            cara: "Pegang tangan pasien dalam posisi rileks, lakukan ekstensi pada jari tengah pasien, lalu petik kuku jari tengah pasien dengan ibu jari pemeriksa (ke arah bawah/lepas cepat).",
+            positif: "Positif bila timbul gerakan fleksi spontan pada jari jempol, telunjuk, atau jari-jari lain pada tangan tersebut. Bila hanya timbul pada satu tangan saja, dinyatakan patologis.",
+            kasus: "Stroke hemisfer (SKDI 3B), mielopati servikal (SKDI 2), tumor otak (SKDI 2).",
+            edukasi: "Instruksi: \"Lemaskan tangan dan jari-jarinya ya Pak/Bu, saya hanya memetik ringan kuku jari tengah.\""
+          },
+          {
+            name: "Refleks Tromner",
+            tag: "Tangan (UMN)",
+            fungsi: "Pemeriksaan pasangan Hoffmann untuk mengonfirmasi lesi traktus piramidalis ekstremitas atas.",
+            cara: "Tangan pasien dalam posisi rileks, lalu ujung jari telunjuk (sesuai daftar tilik modul) sisi dalam pasien dipetik ke atas dengan ujung jari pemeriksa.",
+            positif: "Positif bila timbul gerakan fleksi involunter pada ibu jari, telunjuk, atau jari-jari lain di tangan tersebut. Temuan satu sisi saja bermakna patologis.",
+            kasus: "Stroke (SKDI 3B), mielopati servikal (SKDI 2), multiple sclerosis (SKDI 1), ALS (SKDI 1).",
+            edukasi: "Beritahu pasien bahwa sensasinya hanya jentikan ringan tanpa menimbulkan nyeri; minta pasien membandingkan bila dirasa berbeda antara kanan dan kiri."
+          },
+          {
+            name: "Refleks Babinski",
+            tag: "Kaki (UMN)",
+            fungsi: "Tanda paling khas untuk lesi traktus piramidalis (UMN) pada ekstremitas bawah. Fisiologis hanya pada bayi usia < 1 tahun karena mielinisasi traktus piramidalis belum sempurna.",
+            cara: "Minta pasien tidur telentang dengan kaki rileks. Goreskan ujung palu refleks pada telapak kaki pasien mulai dari tumit, menyusuri sisi lateral ke atas hingga pangkal kelingking, lalu belokkan ke medial sampai pangkal ibu jari kaki.",
+            positif: "Positif bila tampak dorsofleksi ibu jari kaki disertai pemekaran jari-jari kaki lainnya (extensor plantar response). Normal pada dewasa: fleksi plantar semua jari atau tidak bergerak.",
+            kasus: "Stroke (SKDI 3B), trauma medula spinalis (SKDI 2), tumor otak (SKDI 2), ensefalopati (SKDI 3B), multiple sclerosis (SKDI 1).",
+            edukasi: "Instruksi: \"Saya akan menggores pelan telapak kaki dari tumit ke depan. Mungkin terasa geli, tolong usahakan kaki tetap rileks.\" Ingatkan orang tua bahwa pada bayi < 1 tahun respons ini masih normal."
+          }
+        ],
+        catatan: "Catatan modul: Pada neonatus dan bayi usia < 1 tahun, refleks Babinski selalu positif karena proses mielinisasi traktus piramidalis belum sempurna. Pada daftar tilik modul hal. 29, Tromner ditulis memetik ujung jari telunjuk sisi dalam dengan ujung jari pemeriksa; ikuti langkah daftar tilik saat OSCE."
+      },
+      meningeal: {
+        label: "3. Rangsang Meningeal",
+        fungsi: "Mendeteksi iritasi selaput otak (meningen) yang timbul karena tertariknya radiks saraf tepi yang hipersensitif akibat peradangan (meningitis) atau perdarahan di ruang subarakhnoid (SAH).",
+        caraSingkat: "Terdapat 3 pemeriksaan inti dalam modul: Tes Brudzinski I (Kaku Kuduk), Tanda Kernig, dan Tanda Tungkai Kontralateral (Brudzinski II).",
+        kasus: [
+          "Meningitis bakterial, viral, TB, atau jamur (SKDI 3B)",
+          "Meningitis / Ensefalitis (SKDI 3B)",
+          "Perdarahan Subarakhnoid / SAH (SKDI 3B), khas thunderclap headache",
+          "Iritasi meningen akibat penyebaran keganasan atau perdarahan intrakranial lain"
+        ],
+        edukasiPeriksa: "Minta pasien berbaring telentang dengan rileks tanpa bantal tinggi bila memungkinkan. Jelaskan bahwa pemeriksa akan menggerakkan leher atau tungkai secara perlahan, dan minta pasien tidak menahan gerakan maupun langsung memberi tahu bila terasa nyeri.",
+        edukasiHasil: "Bila ditemukan tanda rangsang meningeal positif, jelaskan kepada pasien/keluarga bahwa ini mengarah ke iritasi atau peradangan pada selaput otak yang merupakan kondisi serius dan perlu penanganan segera di rumah sakit (evaluasi dokter, pemeriksaan pencitraan otak/CT scan atau pungsi lumbal sesuai indikasi). Edukasi tanda bahaya: demam tinggi, nyeri kepala hebat mendadak, muntah proyektil, silau melihat cahaya (fotofobia), kejang, atau penurunan kesadaran.",
+        tests: [
+          {
+            name: "Brudzinski I (Kaku Kuduk)",
+            tag: "Leher",
+            fungsi: "Menilai kekakuan otot leher dan iritasi selaput otak (positif pada sekitar 80% kasus iritasi meningen).",
+            cara: "Pasien berbaring telentang. Letakkan tangan pemeriksa di belakang kepala (oksiput) pasien, lalu fleksikan kepala secara pasif ke arah dada.",
+            positif: "Positif bila terdapat tahanan saat fleksi, keluhan nyeri leher, atau timbul fleksi involunter (spontan) pada sendi pinggul dan lutut. Kaku kuduk sangat keras dapat menimbulkan opistotonus.",
+            kasus: "Meningitis (SKDI 3B), perdarahan subarakhnoid/SAH (SKDI 3B), tetanus (opistotonus, SKDI 4A).",
+            edukasi: "Instruksi: \"Lehernya rileks saja ya Pak/Bu, saya bantu tekuk kepala perlahan ke arah dada. Bila terasa kaku atau nyeri langsung bilang.\" (Pastikan tidak ada kecurigaan fraktur servikal sebelum fleksi leher!)"
+          },
+          {
+            name: "Tanda Kernig",
+            tag: "Tungkai",
+            fungsi: "Menilai iritasi meningen melalui peregangan radiks saraf lumbosakral dengan fleksi panggul dan ekstensi lutut.",
+            cara: "Pasien berbaring telentang. Fleksikan sendi panggul dan sendi lutut hingga paha berdiri tegak lurus (90 derajat) terhadap tubuh. Setelah itu, lakukan ekstensi pasif pada sendi lutut hingga kaki menjadi lurus.",
+            positif: "Positif bila ekstensi pasif mendapat tahanan sekaligus membangkitkan nyeri di otot biseps femoris (hamstring), disertai gerakan fleksi reflektoris di lutut dan panggul pada tungkai sisi kontralateral.",
+            kasus: "Meningitis akut/kronis (SKDI 3B) dan perdarahan subarakhnoid (SKDI 3B).",
+            edukasi: "Instruksi: \"Tungkai saya tekuk dulu lalu diluruskan perlahan. Tolong lemaskan kaki dan beri tahu jika terasa nyeri menarik di paha belakang.\""
+          },
+          {
+            name: "Brudzinski II (Kontralateral)",
+            tag: "Kontralateral",
+            fungsi: "Menilai iritasi meningen melalui respons reflektoris tungkai sisi berlawanan saat satu tungkai diangkat lurus.",
+            cara: "Pasien berbaring telentang. Angkat salah satu tungkai pasien dalam sikap lurus (ekstensi di sendi lutut), lalu fleksikan secara pasif pada sendi panggul.",
+            positif: "Positif bila saat tungkai tersebut diangkat lurus, tungkai kontralateral secara involunter ikut menekuk (fleksi reflektoris) di sendi lutut dan sendi panggul.",
+            kasus: "Meningitis (SKDI 3B) dan perdarahan subarakhnoid (SKDI 3B).",
+            edukasi: "Bandingkan dengan Lasegue: pada Brudzinski II pemeriksa terutama mengamati kaki sebelahnya (ikut menekuk atau tidak), bukan sekadar nyeri menjalar di kaki yang diangkat."
+          }
+        ],
+        catatan: "Peringatan keamanan klinis: Sebelum melakukan fleksi pasif leher (kaku kuduk/Brudzinski I), pastikan tidak ada riwayat atau kecurigaan trauma tulang leher (servikal)."
+      },
+      lbp: {
+        label: "4. Nyeri Punggung Bawah",
+        fungsi: "Menilai adanya regangan, iritasi, atau penekanan pada radiks saraf lumbosakral (terutama L4-S1 / nervus iskiadikus) pada pasien dengan keluhan nyeri punggung bawah (LBP).",
+        caraSingkat: "Modul menetapkan 2 pemeriksaan inti: Tanda Lasegue (Straight Leg Raising Test / SLRT) dan Tes Bragard-Sicard sebagai manuver konfirmasi.",
+        kasus: [
+          "Hernia Nukleus Pulposus (HNP) lumbal (SKDI 3A) dengan nyeri menjalar (skiatika)",
+          "Radikulopati lumbosakral / radicular syndrome (SKDI 3A)",
+          "Stenosis kanal spinalis atau spondilolistesis yang menjepit akar saraf",
+          "Nyeri punggung bawah mekanik/otot biasa (sebagai pembanding: Lasegue biasanya negatif)"
+        ],
+        edukasiPeriksa: "Minta pasien berbaring telentang dan melemaskan tungkai. Jelaskan bahwa tungkai akan diangkat perlahan dalam keadaan lurus; pasien diminta segera memberi tahu bila muncul rasa nyeri, kesemutan, atau rasa tertarik menjalar dari bokong ke tungkai.",
+        edukasiHasil: "Edukasi perawatan awal & ergonomi tulang belakang: hindari mengangkat beban berat dengan membungkuk (tekuk lutut, punggung tetap lurus), hindari duduk terlalu lama tanpa jeda peregangan, tidur di alas yang menopang tulang belakang, dan kompres hangat/dingin sesuai keluhan. Sampaikan red flags sindrom cauda equina (harus segera ke IGD): kelemahan tungkai/kaki berat atau progresif (foot drop), mati rasa di area pelana/selangkangan, serta gangguan menahan BAK atau BAB.",
+        tests: [
+          {
+            name: "Tanda Lasegue (SLRT)",
+            tag: "Utama (< 60°)",
+            fungsi: "Menarik nervus iskiadikus dan radiks saraf lumbosakral untuk membedakan nyeri otot lokal dari radikulopati/HNP.",
+            cara: "Pasien berbaring telentang. Angkat tungkai pasien secara perlahan tanpa fleksi di sendi lutut. Pada sudut kurang dari 60 derajat, amati mimik wajah pasien atau tanyakan adanya rasa sakit menjalar.",
+            positif: "Positif bila pada sudut < 60 derajat timbul nyeri menjalar mulai dari bokong sampai ke ujung kaki (distribusi dermatom radiks saraf). Catat sudut munculnya nyeri dan sisi tungkai.",
+            kasus: "HNP lumbal (SKDI 3A), radikulopati L5/S1 (SKDI 3A), skiatika.",
+            edukasi: "Instruksi: \"Lututnya tetap lurus ya Pak/Bu, saya angkat perlahan. Kalau mulai terasa nyeri menjalar dari bokong ke kaki, langsung bilang berhenti.\""
+          },
+          {
+            name: "Tes Bragard-Sicard",
+            tag: "Konfirmasi",
+            fungsi: "Memperkuat temuan Lasegue untuk memastikan nyeri benar berasal dari tarikan radiks saraf, bukan sekadar ketegangan otot hamstring.",
+            cara: "Dilakukan sama seperti Tanda Lasegue (angkat tungkai lurus tanpa fleksi lutut pada sudut < 60 derajat), lalu dilanjutkan dengan dorsofleksi telapak kaki (Bragard) atau dorsofleksi ibu jari kaki (Sicard).",
+            positif: "Positif bila manuver dorsofleksi memicu atau memperberat nyeri menjalar dari bokong ke tungkai. Amati mimik wajah pasien dan tanyakan langsung.",
+            kasus: "Konfirmasi HNP lumbal (SKDI 3A) dan radikulopati lumbosakral (SKDI 3A).",
+            edukasi: "Jelaskan bahwa penekukan telapak/jempol kaki ke atas mungkin sedikit memicu nyeri sesaat untuk memastikan apakah saraf tulang belakang ikut terjepit."
+          }
+        ],
+        catatan: "Pembeda wajib OSCE: Brudzinski II vs Lasegue/Bragard-Sicard sama-sama mengangkat tungkai lurus saat pasien telentang. Brudzinski II menilai fleksi tungkai kontralateral (iritasi meningen), sedangkan Lasegue/Bragard-Sicard menilai nyeri menjalar dari bokong ke ujung kaki pada sudut < 60° (radikulopati/HNP)."
+      },
+      cerebellum: {
+        label: "5. Fungsi Cerebellum",
+        fungsi: "Menilai koordinasi gerakan yang cepat, akurat, dan simetris (melibatkan pengaturan motorik, sensasi posisi/proprioseptif, dan serebelum) serta keseimbangan tubuh saat berdiri maupun berjalan.",
+        caraSingkat: "Terdapat 5 tes berurutan: Sentuhan jari tangan, Tepukan tangan pada paha, Jari ke hidung ke jari, Romberg test, dan Tes gaya berjalan (+ tandem walking & lompat satu kaki).",
+        kasus: [
+          "Stroke/infark serebelum (SKDI 3B) atau tumor/abses otak (SKDI 2)",
+          "Multiple sclerosis (SKDI 1), khas intention tremor dan gangguan koordinasi",
+          "Intoksikasi akut zat psikoaktif / alkohol (SKDI 3B)",
+          "Neuropati perifer DM / defisiensi B12 (SKDI 3A) atau vestibulopati (pada Tes Romberg positif)"
+        ],
+        edukasiPeriksa: "Berikan contoh gerakan terlebih dahulu agar pasien paham. Untuk Tes Gaya Berjalan, minta pasien melepas alas kaki dan kaus kaki. Untuk Tes Romberg dan tandem walking, pastikan area aman dan berdiri cukup dekat di samping pasien untuk menopang bila pasien goyah atau jatuh.",
+        edukasiHasil: "Jika ditemukan gangguan koordinasi, ataksia, atau goyah saat mata tertutup (Romberg positif), edukasi pasien dan keluarga mengenai pencegahan risiko jatuh: pasang pegangan di kamar mandi, singkirkan karpet licin/kabel di lantai, pastikan pencahayaan cukup saat malam hari, gunakan alas kaki tidak licin, hindari mengemudi atau bekerja di ketinggian sementara waktu, serta segera periksa lanjut ke dokter/spesialis saraf untuk mencari penyebabnya.",
+        tests: [
+          {
+            name: "1. Sentuhan Jari Tangan",
+            tag: "Koordinasi",
+            fungsi: "Menilai kelancaran, irama, dan kecepatan gerakan motorik halus berurutan pada tangan.",
+            cara: "Minta pasien menyentuh secara berurutan ujung dari keempat jari tangannya dengan ibu jari pada tangan yang sama. Amati tingkat kecepatan dan keteraturannya.",
+            positif: "Terganggu bila gerakan lambat, tidak beraturan, atau tidak akurat pada satu/kedua sisi.",
+            kasus: "Lesi serebelum ipsilateral, bradikinesia (pembanding: penyakit Parkinson).",
+            edukasi: "Instruksi: \"Sentuh ujung keempat jari secara berurutan memakai jempol ya Pak/Bu, makin lama sedikit lebih cepat. Saya contohkan dulu.\""
+          },
+          {
+            name: "2. Tepukan Tangan pada Paha",
+            tag: "Disdiadokokinesis",
+            fungsi: "Menilai kemampuan melakukan gerakan cepat bergantian (diadokokinesia); kelainannya disebut disdiadokokinesis.",
+            cara: "Minta pasien menepuk punggung tangan pada paha, lalu melakukan supinasi dan pronasi telapak kedua tangan bergantian terhadap paha dekat lutut. Tingkatkan kecepatan progresif sampai maksimal.",
+            positif: "Disdiadokokinesis: gerakan menjadi lambat, canggung, tidak ritmis, atau tidak mampu bergantian cepat pada sisi lesi.",
+            kasus: "Stroke serebelum (SKDI 3B), tumor serebelum (SKDI 2), intoksikasi alkohol akut (SKDI 3B), multiple sclerosis (SKDI 1).",
+            edukasi: "Instruksi: \"Tepuk paha memakai telapak lalu punggung tangan bergantian, mulai pelan lalu dipercepat sampai semampunya.\""
+          },
+          {
+            name: "3. Jari ke Hidung ke Jari",
+            tag: "Dismetria",
+            fungsi: "Menilai ketepatan dan kesimetrisan koordinasi lengan (mendeteksi dismetria dan intention tremor).",
+            cara: "Minta pasien menyentuh hidungnya dengan ujung jari telunjuk, lalu menunjuk ujung jari pemeriksa. Lakukan berulang sambil menggerakkan jari pemeriksa ke berbagai arah.",
+            positif: "Terganggu bila pasien melewati/kurang mencapai target (dismetria) atau tremor makin hebat saat mendekati target (intention tremor).",
+            kasus: "Stroke serebelum (SKDI 3B), multiple sclerosis (SKDI 1), tremor serebelar akibat obat/toksin.",
+            edukasi: "Instruksi: \"Sentuh ujung hidung Bapak/Ibu lalu sentuh ujung jari saya ya. Tidak perlu terburu-buru, fokus pada ketepatan.\""
+          },
+          {
+            name: "4. Romberg Test",
+            tag: "Keseimbangan",
+            fungsi: "Menilai keseimbangan tubuh saat informasi visual dihilangkan (membedakan ketergantungan pada propriosepsi/vestibular).",
+            cara: "Minta pasien berdiri tegak dengan kedua kaki rapat dan kedua lengan di samping badan. Awalnya mata terbuka, lalu minta menutup mata. Pemeriksa berdiri dekat untuk menopang bila jatuh. Amati selama 30 detik.",
+            positif: "Romberg positif bila pasien stabil saat mata terbuka tetapi kehilangan keseimbangan dan mengayun/mau jatuh saat mata tertutup (menunjukkan defisit proprioseptif/vestibular). Jika sudah goyah sejak mata terbuka, pikirkan ataksia serebelum.",
+            kasus: "Neuropati perifer diabetik/defisiensi vitamin B12, gangguan labirin/vestibular, lesi serebelum (goyah bahkan saat mata terbuka).",
+            edukasi: "Instruksi: \"Rapatkan kaki, tangan di samping badan. Awalnya buka mata dulu, lalu pejamkan mata selama 30 detik. Jangan khawatir, saya berdiri di dekat Bapak/Ibu untuk menjaga.\""
+          },
+          {
+            name: "5. Gaya Berjalan & Tandem Walking",
+            tag: "Gait & Ataksia",
+            fungsi: "Menilai kelancaran, simetri, keseimbangan dinamis, dan tanda kelemahan satu sisi saat berjalan.",
+            cara: "Pasien melepas alas kaki dan kaus kaki. Amati kelancaran, lebar langkah, kesimetrisan gerak tungkai-lengan, langkah diseret/tinggi, sempoyongan, serta jumlah langkah saat berputar. Bila curiga kelainan, minta tandem walking (tumit ke jari kaki) atau melompat satu kaki (sesuai catatan modul bila curiga hemiparesis).",
+            positif: "Ataksia serebelar (langkah melebar, sempoyongan), tidak mampu tandem walking, atau tidak kuat melompat pada satu tungkai (curiga hemiparesis/kelemahan).",
+            kasus: "Stroke serebelum (SKDI 3B), tumor serebelum (SKDI 2), neuropati (SKDI 3A), intoksikasi alkohol (SKDI 3B).",
+            edukasi: "Pastikan lantai kering dan tidak licin sebelum berjalan tanpa alas kaki. Bila pasien sangat goyah, dampingi di samping agar aman dan edukasi penggunaan alat bantu jalan di rumah bila diperlukan."
+          }
+        ],
+        catatan: "Catatan tambahan dari PDF Modul Skill Lab 4 (hal. 31 & 36): Manuver tepukan tangan pada paha menilai disdiadokokinesis, sedangkan loncat satu kaki bermanfaat khususnya bila mencurigai hemiparesis."
       }
     };
 
@@ -297,6 +803,14 @@ const NEURO_BANK = {
           </div>
           <div class="disease-bank-wrap">
             <div class="visual-section-title" style="margin-top:14px;">Bank Penyakit, Tanda Patognomonik &amp; Anamnesis Khas (Sesuai Modul)</div>
+            <div class="skdi-legend" aria-label="Keterangan Tingkat Kemampuan SKDI 2012">
+              <strong>SKDI 2012:</strong>
+              <span class="skdi-legend-item"><span class="skdi-badge skdi-4a">4A</span> Tuntas mandiri</span>
+              <span class="skdi-legend-item"><span class="skdi-badge skdi-3b">3B</span> Gawat darurat, tata laksana awal + rujuk</span>
+              <span class="skdi-legend-item"><span class="skdi-badge skdi-3a">3A</span> Non-darurat, tata laksana awal + rujuk</span>
+              <span class="skdi-legend-item"><span class="skdi-badge skdi-2">2</span> Diagnosis + rujuk</span>
+              <span class="skdi-legend-item"><span class="skdi-badge skdi-1">1</span> Kenali + rujuk</span>
+            </div>
             <div id="neuroBankContainer"></div>
           </div>
         `,
@@ -329,7 +843,7 @@ const NEURO_BANK = {
           {
             title: "Kasus 1: Sakit Kepala Mendadak Hebat (Thunderclap)",
             prompt: "Laki-laki 52 tahun dibawa ke IGD karena sakit kepala hebat mendadak sejak 1 jam lalu saat mengangkat beban berat, disertai muntah dan kaku di leher.",
-            focus: "Dugaan Utama: Perdarahan Subarachnoid (SAH) vs Meningitis",
+            focus: "Dugaan Utama: SAH (SKDI 3B) vs Meningitis (SKDI 3B)",
             steps: [
               { label: "Konfirmasi Onset & Karakteristik Nyeri", detail: "Pastikan nyeri mencapai puncak sangat hebat dalam detik pertama (thunderclap headache), skala nyeri 9–10, dan memberat saat mengejan/batuk." },
               { label: "Gali Gejala Penyerta Iritasi Meningeal", detail: "Tanyakan kaku kuduk, fotofobia, mual-muntah, demam (singkirkan meningitis), kejang baru, atau penurunan kesadaran." },
@@ -340,7 +854,7 @@ const NEURO_BANK = {
           {
             title: "Kasus 2: Pusing Berputar Saat Bangun Tidur",
             prompt: "Perempuan 45 tahun mengeluh pusing berputar setiap kali bangun dari tempat tidur atau menoleh ke kanan sejak 3 hari terakhir.",
-            focus: "Dugaan Utama: BPPV vs Meniere's Disease vs TIA Vertebrobasilar",
+            focus: "Dugaan Utama: BPPV (SKDI 4A) vs Meniere's Disease (SKDI 3A) vs TIA (SKDI 3B)",
             steps: [
               { label: "Bedakan Subtipe Pusing", detail: "Pastikan pasien merasakan sensasi dunia/dirinya berputar (vertigo sejati), bukan rasa mau pingsan (presinkop) atau sekadar goyah (disekuilibrium)." },
               { label: "Gali Durasi & Pencetus Posisi", detail: "Konfirmasi durasi serangan sangat singkat (beberapa detik) dan dipicu oleh perubahan posisi kepala." },
@@ -354,11 +868,11 @@ const NEURO_BANK = {
         title: "GCS, Refleks Patologis, Rangsang Meningeal & Cerebellum",
         summaryHtml: `
           <div class="callout-warn">
-            <strong>Batas Interpretasi Kunci:</strong> GCS 13–15 (<em>Mild</em>), 9–12 (<em>Moderate</em>), ≤ 8 (<em>Severe Head Injury</em>). Refleks Babinski fisiologis hanya pada bayi usia &lt; 1 tahun; pada orang dewasa menandakan lesi traktus piramidalis (UMN).
+            <strong>Batas Interpretasi Kunci:</strong> GCS 13-15 (<em>Mild</em>), 9-12 (<em>Moderate</em>), &le; 8 (<em>Severe Head Injury</em>). Refleks Babinski fisiologis hanya pada bayi usia &lt; 1 tahun; pada orang dewasa menandakan lesi traktus piramidalis (UMN).
           </div>
           <div class="gcs-grid">
             <div class="gcs-card">
-              <div class="gcs-card-title">Eye (E1–E4)</div>
+              <div class="gcs-card-title">Eye (E1-E4)</div>
               <ul class="gcs-list">
                 <li class="gcs-row"><span class="gcs-pill">4</span><span>Spontan</span></li>
                 <li class="gcs-row"><span class="gcs-pill">3</span><span>Terhadap suara / panggilan</span></li>
@@ -367,7 +881,7 @@ const NEURO_BANK = {
               </ul>
             </div>
             <div class="gcs-card">
-              <div class="gcs-card-title">Verbal (V1–V5)</div>
+              <div class="gcs-card-title">Verbal (V1-V5)</div>
               <ul class="gcs-list">
                 <li class="gcs-row"><span class="gcs-pill">5</span><span>Berorientasi baik (orang, tempat, waktu)</span></li>
                 <li class="gcs-row"><span class="gcs-pill">4</span><span>Kacau / bingung</span></li>
@@ -377,7 +891,7 @@ const NEURO_BANK = {
               </ul>
             </div>
             <div class="gcs-card">
-              <div class="gcs-card-title">Motorik (M1–M6)</div>
+              <div class="gcs-card-title">Motorik (M1-M6)</div>
               <ul class="gcs-list">
                 <li class="gcs-row"><span class="gcs-pill">6</span><span>Ikut perintah</span></li>
                 <li class="gcs-row"><span class="gcs-pill">5</span><span>Melokalisasi nyeri</span></li>
@@ -388,26 +902,11 @@ const NEURO_BANK = {
               </ul>
             </div>
           </div>
-          <div class="grid-2" style="margin-top:14px;">
-            <div class="mini-box">
-              <h4>Rangsang Meningeal vs Nyeri LBP</h4>
-              <ul>
-                <li><strong>Kaku Kuduk / Brudzinski I:</strong> Fleksi pasif leher → tahanan/nyeri atau fleksi involunter pinggul-lutut.</li>
-                <li><strong>Kernig:</strong> Fleksi panggul-lutut 90°, lalu ekstensi lutut → tahanan + nyeri hamstring + fleksi kontralateral.</li>
-                <li><strong>Brudzinski II:</strong> Angkat 1 tungkai lurus → tungkai kontralateral ikut fleksi.</li>
-                <li><strong>Lasegue (&lt;60°) &amp; Bragard-Sicard:</strong> Nyeri menjalar bokong ke kaki (radikulopati/HNP).</li>
-              </ul>
-            </div>
-            <div class="mini-box">
-              <h4>5 Tes Fungsi Cerebellum</h4>
-              <ul>
-                <li>Sentuhan 4 jari berurutan dengan ibu jari</li>
-                <li>Tepukan punggung-telapak tangan di paha (pronasi-supinasi cepat)</li>
-                <li>Jari ke hidung ke jari pemeriksa (bergerak ke berbagai arah)</li>
-                <li><strong>Romberg:</strong> Kaki rapat, mata terbuka lalu tertutup 30 detik</li>
-                <li><strong>Gaya berjalan &amp; Tandem walking:</strong> Tumit ke jari kaki, plus lompat 1 kaki</li>
-              </ul>
-            </div>
+
+          <div class="guide-wrap">
+            <div class="visual-section-title" style="margin-top:18px;">Panduan Inti Masing-Masing Daftar Tilik (Fungsi, Cara Tes, Kasus &amp; Edukasi)</div>
+            <p class="guide-intro">Pilih sub-topik di bawah ini untuk melihat daftar tes, fungsi klinis, cara pemeriksaan, interpretasi positif, contoh kasus, serta edukasi ke pasien. Pilihan tab di sini otomatis terhubung dengan Checklist Penilaian OSCE di bawah.</p>
+            <div id="neuroGuideContainer"></div>
           </div>
           <div class="visual-section-title">Galeri Visual Pemeriksaan Neurologis (Klik untuk perbesar)</div>
           <div class="visual-grid">
@@ -461,96 +960,130 @@ const NEURO_BANK = {
           gcs: {
             label: "1. Kesadaran (GCS)",
             items: [
-              { id: "g1", text: "Meminta izin kepada pasien / anggota keluarga" },
-              { id: "g2", text: "Melakukan pemeriksaan terhadap respons mata (E1–E4)" },
-              { id: "g3", text: "Melakukan pemeriksaan terhadap respons verbal (V1–V5)" },
-              { id: "g4", text: "Melakukan pemeriksaan terhadap respons motorik (M1–M6)" },
-              { id: "g5", text: "Memberikan dan menjumlahkan nilai GCS dengan tepat" }
+              { id: "g1", text: "Meminta izin kepada pasien / anggota keluarga", sub: "Jelaskan tujuan pemeriksaan dan bila perlu akan memberi rangsang nyeri ringan." },
+              { id: "g2", text: "Melakukan pemeriksaan terhadap respons mata (E1-E4)", sub: "4 spontan, 3 suara, 2 nyeri, 1 tidak bereaksi." },
+              { id: "g3", text: "Melakukan pemeriksaan terhadap respons verbal (V1-V5)", sub: "5 orientasi baik, 4 bingung, 3 kata tak tepat, 2 mengerang, 1 tak ada suara." },
+              { id: "g4", text: "Melakukan pemeriksaan terhadap respons motorik (M1-M6)", sub: "6 perintah, 5 lokalisasi nyeri, 4 withdrawal, 3 dekortikasi, 2 deserebrasi, 1 tak bergerak." },
+              { id: "g5", text: "Memberikan dan menjumlahkan nilai GCS dengan tepat", sub: "Sebutkan rincian E-V-M, total, kategori (13-15 mild, 9-12 moderate, <=8 severe), dan edukasi keluarga." }
             ]
           },
           patologis: {
             label: "2. Refleks Patologis",
             items: [
-              { id: "rp1", text: "Melakukan ekstensi pada jari tengah penderita (Hoffmann)" },
-              { id: "rp2", text: "Memetik kuku jari tengah penderita dengan ibu jari pemeriksa" },
-              { id: "rp3", text: "Memetik ujung jari telunjuk penderita sisi dalam dengan ujung jari pemeriksa (Tromner)" },
-              { id: "rp4", text: "Mengamati gerakan fleksi pada jari jempol, telunjuk, atau jari lainnya" },
-              { id: "rp5", text: "Meminta pasien untuk tidur terlentang (Babinski)" },
-              { id: "rp6", text: "Menggoreskan ujung palu refleks pada telapak kaki (tumit → lateral → medial)" },
-              { id: "rp7", text: "Mengamati dorsofleksi ibu jari disertai pemekaran jari-jari kaki" }
+              { id: "rp1", text: "Melakukan ekstensi pada jari tengah penderita (Hoffmann)", sub: "Tangan pasien rileks; bertujuan menilai lesi traktus piramidalis (UMN) ekstremitas atas." },
+              { id: "rp2", text: "Memetik kuku jari tengah penderita dengan ibu jari pemeriksa", sub: "Petikan cepat ke bawah pada kuku jari tengah." },
+              { id: "rp3", text: "Memetik ujung jari telunjuk penderita sisi dalam dengan ujung jari pemeriksa (Tromner)", sub: "Pasangan uji Hoffmann sesuai daftar tilik modul." },
+              { id: "rp4", text: "Mengamati gerakan fleksi pada jari jempol, telunjuk, atau jari lainnya", sub: "Positif bila muncul fleksi involunter; satu sisi saja sudah bermakna patologis." },
+              { id: "rp5", text: "Meminta pasien untuk tidur terlentang (Babinski)", sub: "Edukasi: kaki rileks, goresan terasa geli ringan dan tidak melukai." },
+              { id: "rp6", text: "Menggoreskan ujung palu refleks pada telapak kaki penderita (tumit ke lateral ke medial)", sub: "Dari tumit menyusuri sisi lateral ke pangkal kelingking lalu belok ke pangkal jempol." },
+              { id: "rp7", text: "Mengamati dorsofleksi ibu jari disertai pemekaran jari-jari kaki", sub: "Positif pada dewasa = lesi UMN (stroke, tumor, mielopati); fisiologis pada bayi < 1 tahun." }
             ]
           },
           meningeal: {
             label: "3. Rangsang Meningeal",
             items: [
-              { id: "rm1", text: "Meminta penderita berbaring telentang di tempat tidur (Brudzinski I)" },
-              { id: "rm2", text: "Memfleksikan kepala pasif ke arah dada dengan memegang oksiput" },
-              { id: "rm3", text: "Mengamati tahanan, nyeri leher, serta fleksi sendi pinggul dan lutut" },
-              { id: "rm4", text: "Memastikan pasien masih berbaring telentang (Kernig)" },
-              { id: "rm5", text: "Memfleksikan sendi panggul dan lutut hingga paha tegak lurus 90°" },
-              { id: "rm6", text: "Melakukan ekstensi pada sendi lutut hingga kaki lurus" },
-              { id: "rm7", text: "Mengamati gerakan fleksi tungkai sisi kontralateral" },
-              { id: "rm8", text: "Mengangkat salah satu tungkai lurus ekstensi di lutut (Brudzinski II)" },
-              { id: "rm9", text: "Mengamati gerakan fleksi involunter pada tungkai kontralateral" }
+              { id: "rm1", text: "Meminta penderita berbaring telentang di tempat tidur (Brudzinski I)", sub: "Pastikan tidak ada kecurigaan trauma servikal; minta pasien rileks." },
+              { id: "rm2", text: "Memfleksikan kepala pasif ke arah dada dengan memegang oksiput", sub: "Lakukan perlahan sambil menanyakan apakah terasa nyeri leher." },
+              { id: "rm3", text: "Mengamati tahanan, nyeri leher, serta fleksi sendi pinggul dan lutut", sub: "Positif pada ~80% kasus iritasi meningen; kasus berat dapat opistotonus." },
+              { id: "rm4", text: "Memastikan pasien masih berbaring telentang (Kernig)", sub: "Minta tungkai rileks sebelum ditekuk." },
+              { id: "rm5", text: "Memfleksikan sendi panggul dan lutut hingga paha tegak lurus 90 derajat", sub: "Paha membentuk sudut 90° terhadap batang tubuh." },
+              { id: "rm6", text: "Melakukan ekstensi pada sendi lutut hingga kaki lurus", sub: "Amati tahanan dan nyeri pada otot biseps femoris (hamstring)." },
+              { id: "rm7", text: "Mengamati gerakan fleksi tungkai sisi kontralateral", sub: "Positif bila terdapat tahanan/nyeri disertai fleksi reflektoris tungkai kontralateral." },
+              { id: "rm8", text: "Mengangkat salah satu tungkai lurus ekstensi di lutut (Brudzinski II)", sub: "Fleksikan sendi panggul secara pasif dengan lutut tetap lurus." },
+              { id: "rm9", text: "Mengamati gerakan fleksi involunter pada tungkai kontralateral", sub: "Positif bila kaki sebelahnya ikut menekuk di lutut dan panggul." }
             ]
           },
           lbp: {
             label: "4. Nyeri Punggung Bawah",
             items: [
-              { id: "nl1", text: "Mengangkat tungkai perlahan tanpa fleksi di lutut (Lasegue)" },
-              { id: "nl2", text: "Pada sudut &lt; 60°, amati mimik/tanyakan adanya nyeri menjalar" },
-              { id: "nl3", text: "Mencatat hasil pemeriksaan Lasegue" },
-              { id: "nl4", text: "Mengangkat tungkai perlahan tanpa fleksi di lutut (Bragard–Sicard)" },
-              { id: "nl5", text: "Pada sudut &lt; 60°, lanjutkan dorsofleksi telapak kaki / ibu jari kaki" },
-              { id: "nl6", text: "Mengamati mimik/menanyakan rasa sakit menjalar" }
+              { id: "nl1", text: "Mengangkat tungkai perlahan tanpa fleksi di lutut (Lasegue)", sub: "Jelaskan agar pasien rileks dan segera beri tahu jika nyeri menjalar." },
+              { id: "nl2", text: "Pada sudut < 60°, amati mimik/tanyakan adanya nyeri menjalar", sub: "Positif bila nyeri menjalar dari bokong sampai ke ujung kaki (radikulopati/HNP)." },
+              { id: "nl3", text: "Mencatat hasil pemeriksaan Lasegue", sub: "Catat sisi tungkai dan sudut munculnya nyeri." },
+              { id: "nl4", text: "Mengangkat tungkai perlahan tanpa fleksi di lutut (Bragard-Sicard)", sub: "Konfirmasi apakah nyeri berasal dari radiks saraf." },
+              { id: "nl5", text: "Pada sudut < 60°, lanjutkan dorsofleksi telapak kaki / ibu jari kaki", sub: "Bragard: dorsofleksi telapak kaki; Sicard: dorsofleksi ibu jari kaki." },
+              { id: "nl6", text: "Mengamati mimik/menanyakan rasa sakit menjalar", sub: "Sertakan edukasi ergonomi dan red flags cauda equina bila positif." }
             ]
           },
           cerebellum: {
             label: "5. Fungsi Cerebellum",
             items: [
-              { id: "cb1", text: "Meminta pasien menyentuh berurutan ujung 4 jari dengan ibu jari" },
-              { id: "cb2", text: "Mengamati tingkat kecepatan sentuhan jari" },
-              { id: "cb3", text: "Meminta pasien menepuk punggung tangan pada paha" },
-              { id: "cb4", text: "Meminta pasien pronasi-supinasi telapak kedua tangan bergantian di paha" },
-              { id: "cb5", text: "Meminta meningkatkan kecepatan progresif sampai kecepatan maksimal" },
-              { id: "cb6", text: "Meminta pasien menyentuh hidungnya dengan ujung jari telunjuk" },
-              { id: "cb7", text: "Melanjutkan dengan menunjuk ujung jari pemeriksa" },
-              { id: "cb8", text: "Menggerakkan jari pemeriksa ke berbagai arah secara bergantian" },
-              { id: "cb9", text: "Mengamati ketepatan dan kesimetrisan manuver jari–hidung" },
-              { id: "cb10", text: "Meminta pasien berdiri tegak dengan kedua kaki dirapatkan (Romberg)" },
-              { id: "cb11", text: "Memposisikan lengan di samping badan dengan mata terbuka" },
-              { id: "cb12", text: "Meminta pasien menutup mata (pemeriksa bersiap menopang)" },
-              { id: "cb13", text: "Mengamati keseimbangan selama 30 detik" },
-              { id: "cb14", text: "Mencatat dan melaporkan hasil Tes Romberg" },
-              { id: "cb15", text: "Meminta pasien melepas alas kaki dan kaus kaki (Gaya Berjalan)" },
-              { id: "cb16", text: "Mengamati kelancaran, lebar langkah, kesimetrisan, dan sempoyongan" },
-              { id: "cb17", text: "Mengamati saat berputar dan jumlah langkah untuk berputar" },
-              { id: "cb18", text: "Meminta pasien melakukan tandem walking (tumit ke jari kaki)" },
-              { id: "cb19", text: "Meminta pasien melompat dengan satu kaki" },
-              { id: "cb20", text: "Mencatat hasil dan melaporkannya" }
+              { id: "cb1", text: "Meminta pasien menyentuh berurutan ujung 4 jari dengan ibu jari", sub: "Beri contoh gerakan terlebih dahulu." },
+              { id: "cb2", text: "Mengamati tingkat kecepatan sentuhan jari", sub: "Nilai keteraturan, kelancaran, dan kesimetrisan kanan-kiri." },
+              { id: "cb3", text: "Meminta pasien menepuk punggung tangan pada paha", sub: "Bagian dari uji disdiadokokinesis." },
+              { id: "cb4", text: "Meminta pasien pronasi-supinasi telapak kedua tangan bergantian di paha", sub: "Pastikan kedua tangan aktif bergerak bergantian." },
+              { id: "cb5", text: "Meminta meningkatkan kecepatan progresif sampai kecepatan maksimal", sub: "Terganggu (disdiadokokinesis) bila gerakan lambat, canggung, atau tak ritmis." },
+              { id: "cb6", text: "Meminta pasien menyentuh hidungnya dengan ujung jari telunjuk", sub: "Minta fokus pada ketepatan gerakan." },
+              { id: "cb7", text: "Melanjutkan dengan menunjuk ujung jari pemeriksa", sub: "Amati apakah muncul tremor saat mendekati target (intention tremor)." },
+              { id: "cb8", text: "Menggerakkan jari pemeriksa ke berbagai arah secara bergantian", sub: "Uji jangkauan dan adaptasi koordinasi." },
+              { id: "cb9", text: "Mengamati ketepatan dan kesimetrisan manuver jari-hidung", sub: "Deteksi dismetria (lewat/kurang target)." },
+              { id: "cb10", text: "Meminta pasien berdiri tegak dengan kedua kaki dirapatkan (Romberg)", sub: "Pastikan area sekitar aman dari benda tajam." },
+              { id: "cb11", text: "Memposisikan lengan di samping badan dengan mata terbuka", sub: "Amati apakah pasien sudah goyah sejak mata terbuka (serebelar)." },
+              { id: "cb12", text: "Meminta pasien menutup mata (pemeriksa bersiap menopang)", sub: "Berdiri dekat di samping pasien untuk mencegah jatuh." },
+              { id: "cb13", text: "Mengamati keseimbangan selama 30 detik", sub: "Positif bila goyah/kehilangan keseimbangan hanya saat mata tertutup." },
+              { id: "cb14", text: "Mencatat dan melaporkan hasil Tes Romberg", sub: "Laporkan apakah positif saat mata tertutup atau tidak stabil sejak terbuka." },
+              { id: "cb15", text: "Meminta pasien melepas alas kaki dan kaus kaki (Gaya Berjalan)", sub: "Pastikan lantai tidak licin." },
+              { id: "cb16", text: "Mengamati kelancaran, lebar langkah, kesimetrisan, dan sempoyongan", sub: "Termasuk penempatan kaki dan langkah tinggi/diseret." },
+              { id: "cb17", text: "Mengamati saat berputar dan jumlah langkah untuk berputar", sub: "Langkah berputar banyak/goyah menandakan gangguan keseimbangan." },
+              { id: "cb18", text: "Meminta pasien melakukan tandem walking (tumit ke jari kaki)", sub: "Dampingi di dekat pasien agar aman." },
+              { id: "cb19", text: "Meminta pasien melompat dengan satu kaki", sub: "Terutama bila curiga hemiparesis (catatan modul)." },
+              { id: "cb20", text: "Mencatat hasil dan melaporkannya", sub: "Edukasi risiko jatuh di rumah dan perlunya evaluasi lanjut bila abnormal." }
             ]
           }
         },
         cases: [
           {
-            title: "Kasus 1: Penilaian GCS Pasien Cedera Kepala",
-            prompt: "Pasien kecelakaan membuka mata hanya saat dicubit, mengeluarkan suara mengerang tanpa kata jelas, dan menarik tangannya menjauhi rangsang nyeri (withdrawal). Berapa skor GCS dan kategorinya?",
+            title: "Kasus 1 (GCS): Pasien Cedera Kepala",
+            prompt: "Pasien kecelakaan membuka mata hanya saat dicubit, mengeluarkan suara mengerang tanpa kata jelas, dan menarik tangannya menjauhi rangsang nyeri (withdrawal). Berapa skor GCS, kategorinya, dan apa edukasi awalnya?",
             focus: "Skor GCS: E2 V2 M4 = 8 (Severe Head Injury)",
             steps: [
-              { label: "Respons Mata (E2)", detail: "Membuka mata hanya sebagai tanggapan terhadap rangsangan nyeri." },
-              { label: "Respons Verbal (V2)", detail: "Hanya mengeluarkan suara mengerang atau merintih tanpa kata-kata bermakna." },
-              { label: "Respons Motorik (M4)", detail: "Melakukan gerakan menghindar (withdrawal) menjauhi rangsangan nyeri." },
-              { label: "Interpretasi Total", detail: "Total GCS = 8, masuk kategori Severe Head Injury (GCS ≤ 8); prioritaskan stabilisasi jalan napas." }
+              { label: "Minta Izin & Jelaskan Prosedur", detail: "Sampaikan kepada keluarga bahwa pemeriksaan melibatkan rangsang suara dan tekanan nyeri ringan untuk menilai kesadaran secara objektif." },
+              { label: "Hitung E, V, M", detail: "Mata E2 (terhadap nyeri), Verbal V2 (mengerang/merintih), Motorik M4 (menghindar/withdrawal)." },
+              { label: "Interpretasi Total", detail: "Total GCS = 8, termasuk Severe Head Injury (GCS <= 8)." },
+              { label: "Edukasi & Tindak Lanjut", detail: "Jelaskan kepada keluarga bahwa pasien dalam kondisi gawat darurat dan membutuhkan pengamanan jalan napas (airway) serta pemantauan ketat/pencitraan segera." }
             ]
           },
           {
-            title: "Kasus 2: Membedakan Iritasi Meningeal vs HNP Lumbal",
-            prompt: "Keduanya dilakukan pada pasien terlentang dengan mengangkat tungkai. Bagaimana membedakan hasil Brudzinski II vs Lasegue/Bragard-Sicard?",
-            focus: "Target Utama: Respons Kontralateral (Meningeal) vs Nyeri Menjalar (Radiks)",
+            title: "Kasus 2 (Refleks Patologis): Kelemahan Tubuh Sesisi",
+            prompt: "Laki-laki 60 tahun dengan riwayat hipertensi tiba-tiba mengalami kelemahan tangan dan kaki kanan. Pemeriksaan refleks patologis apa yang dilakukan, bagaimana interpretasinya, dan apa edukasinya?",
+            focus: "Target: Hoffmann-Tromner (tangan) & Babinski (kaki) untuk lesi UMN",
             steps: [
-              { label: "Brudzinski II (Rangsang Meningeal)", detail: "Tungkai diangkat lurus → fokus amati apakah tungkai kontralateral ikut fleksi secara reflektoris di lutut dan panggul." },
-              { label: "Tanda Lasegue / SLRT (Nyeri LBP)", detail: "Tungkai diangkat lurus &lt; 60° → fokus tanyakan/amati apakah timbul nyeri menjalar dari bokong ke ujung kaki." },
-              { label: "Konfirmasi Bragard–Sicard", detail: "Pada sudut positif Lasegue (&lt; 60°), tambahkan dorsofleksi telapak kaki (Bragard) atau ibu jari kaki (Sicard) untuk memperkuat tarikan radiks saraf." }
+              { label: "Lakukan Hoffmann & Tromner (Tangan)", detail: "Ekstensi jari tengah lalu petik kuku (Hoffmann), serta petik ujung jari telunjuk sisi dalam (Tromner). Positif bila timbul fleksi jempol/jari lain, apalagi bila hanya satu sisi." },
+              { label: "Lakukan Babinski (Kaki)", detail: "Gores telapak kaki dari tumit ke lateral lalu belok ke pangkal jempol. Positif bila ibu jari dorsofleksi disertai jari lain mekar." },
+              { label: "Interpretasi Kasus", detail: "Hasil positif pada sisi kanan menguatkan dugaan lesi traktus piramidalis (UMN), misalnya stroke iskemik atau hemoragik." },
+              { label: "Edukasi Pasien & Keluarga", detail: "Jelaskan bahwa temuan ini menunjukkan gangguan jalur saraf pusat, sehingga pasien memerlukan evaluasi pencitraan otak (CT scan) dan penanganan segera di rumah sakit." }
+            ]
+          },
+          {
+            title: "Kasus 3 (Rangsang Meningeal): Demam & Sakit Kepala Hebat",
+            prompt: "Perempuan 24 tahun datang dengan demam tinggi, nyeri kepala hebat, silau melihat cahaya, dan leher terasa kaku sejak 2 hari lalu. Tes apa saja yang dipilih dan apa edukasinya?",
+            focus: "Target: Brudzinski I (Kaku Kuduk), Kernig & Brudzinski II",
+            steps: [
+              { label: "Pastikan Keamanan & Posisi", detail: "Pastikan tidak ada trauma leher, baringkan pasien telentang, dan minta leher/tungkai rileks." },
+              { label: "Brudzinski I (Kaku Kuduk)", detail: "Fleksi pasif kepala ke dada; positif bila ada tahanan, nyeri leher, atau fleksi spontan panggul dan lutut." },
+              { label: "Kernig & Brudzinski II", detail: "Kernig: fleksi panggul-lutut 90° lalu ekstensi lutut (tahanan/nyeri hamstring + fleksi kontralateral). Brudzinski II: angkat 1 tungkai lurus (tungkai sebelahnya ikut fleksi)." },
+              { label: "Edukasi & Tanda Bahaya", detail: "Sampaikan kecurigaan radang/iritasi selaput otak (meningitis) atau perdarahan subarakhnoid bila onset mendadak hebat; pasien perlu segera dirawat untuk pemeriksaan lanjut (misal CT scan/pungsi lumbal sesuai indikasi)." }
+            ]
+          },
+          {
+            title: "Kasus 4 (Nyeri Punggung Bawah): Nyeri Menjalar Setelah Angkat Berat",
+            prompt: "Laki-laki 42 tahun mengeluh nyeri pinggang bawah yang menjalar ke bokong, paha belakang, hingga betis kanan setelah mengangkat galon air. Apa tesnya, bagaimana membedakannya dari Brudzinski II, dan apa edukasinya?",
+            focus: "Target: Lasegue & Bragard-Sicard (Radicular syndrome / HNP, SKDI 3A)",
+            steps: [
+              { label: "Tanda Lasegue (SLRT)", detail: "Angkat tungkai kanan lurus perlahan; positif bila nyeri menjalar dari bokong ke ujung kaki pada sudut < 60° (berbeda dari Brudzinski II yang mengamati fleksi tungkai kontralateral)." },
+              { label: "Konfirmasi Bragard-Sicard", detail: "Pada sudut < 60°, tambahkan dorsofleksi telapak kaki (Bragard) atau ibu jari kaki (Sicard) untuk memperkuat tarikan radiks saraf." },
+              { label: "Edukasi Ergonomi", detail: "Anjurkan hindari mengangkat beban sambil membungkuk (tekuk lutut), jaga postur duduk, selingi peregangan, dan evaluasi nyeri lebih lanjut bila tidak membaik." },
+              { label: "Edukasi Red Flags (Cauda Equina)", detail: "Wajib segera ke IGD bila muncul kelemahan kaki progresif (foot drop), kebas area pelana/selangkangan, atau gangguan menahan BAK/BAB." }
+            ]
+          },
+          {
+            title: "Kasus 5 (Cerebellum): Berjalan Sempoyongan",
+            prompt: "Laki-laki 58 tahun mengeluh sering goyah dan sempoyongan saat berjalan sejak 1 minggu terakhir, terutama ketika berbalik arah. Urutkan 5 tes cerebellum dan edukasinya!",
+            focus: "Target: 5 Tes Koordinasi, Romberg & Gaya Berjalan",
+            steps: [
+              { label: "Sentuhan Jari & Tepukan Paha", detail: "Uji ketangkasan ibu jari menyentuh 4 jari berurutan, lalu pronasi-supinasi cepat di paha untuk menilai disdiadokokinesis." },
+              { label: "Jari ke Hidung ke Jari", detail: "Minta sentuh hidung lalu jari pemeriksa yang berpindah arah untuk mendeteksi dismetria atau intention tremor." },
+              { label: "Romberg Test (Aman 30 Detik)", detail: "Kaki rapat, lengan di samping, mata terbuka lalu tutup 30 detik sambil pemeriksa berdiri dekat siap menopang." },
+              { label: "Gaya Berjalan, Tandem Walking & Edukasi", detail: "Lepas alas kaki, amati lebar langkah, berputar, tandem walking, dan lompat satu kaki (bila curiga hemiparesis). Edukasi pencegahan risiko jatuh di rumah dan konsultasi lanjut ke dokter saraf." }
             ]
           }
         ]
@@ -589,6 +1122,14 @@ const NEURO_BANK = {
           </div>
           <div class="disease-bank-wrap">
             <div class="visual-section-title" style="margin-top:14px;">Bank Konsep, Tanda Patognomonik &amp; Pertanyaan Khas MSE (Sesuai Modul)</div>
+            <div class="skdi-legend" aria-label="Keterangan Tingkat Kemampuan SKDI 2012">
+              <strong>SKDI 2012:</strong>
+              <span class="skdi-legend-item"><span class="skdi-badge skdi-4a">4A</span> Tuntas mandiri</span>
+              <span class="skdi-legend-item"><span class="skdi-badge skdi-3b">3B</span> Gawat darurat, tata laksana awal + rujuk</span>
+              <span class="skdi-legend-item"><span class="skdi-badge skdi-3a">3A</span> Non-darurat, tata laksana awal + rujuk</span>
+              <span class="skdi-legend-item"><span class="skdi-badge skdi-2">2</span> Diagnosis + rujuk</span>
+              <span class="skdi-legend-item"><span class="skdi-badge skdi-1">1</span> Kenali + rujuk</span>
+            </div>
             <div id="mseBankContainer"></div>
           </div>
         `,
@@ -622,7 +1163,7 @@ const NEURO_BANK = {
           {
             title: "Kasus 1: Pasien Mendengar Suara &amp; Merasa Dimata-matai",
             prompt: "Laki-laki 26 tahun dibawa keluarga karena sering marah-marah dan bicara sendiri. Saat ditanya, ia yakin tetangga memasang kamera untuk mencelakainya dan menolak berobat karena merasa sehat.",
-            focus: "Identifikasi MSE: Halusinasi Auditorik + Waham Kejar + Tilikan Derajat 1",
+            focus: "MSE: Halusinasi + Waham Kejar (Skizofrenia / Ggn Waham, SKDI 3A) + Tilikan 1",
             steps: [
               { label: "Gali Gangguan Persepsi", detail: "Tanyakan apakah mendengar suara-suara saat tidak ada orang lain (halusinasi auditorik) serta apakah ada isi perintah dari suara tersebut." },
               { label: "Identifikasi Isi Pikir (Waham)", detail: "Keyakinan salah yang tak dapat dikoreksi bahwa tetangga memata-matai dan mencelakainya termasuk Waham Kejar / Penganiayaan." },
@@ -674,7 +1215,7 @@ const NEURO_BANK = {
       const total = items.reduce((acc, item) => acc + (scores[item.id] ?? 0), 0);
       const pct = maxScore > 0 ? Math.round((total / maxScore) * 100) : 0;
 
-      document.getElementById("scorePercent").textContent = `${pct}%`;
+      document.querySelector("[data-score-percent]").textContent = `${pct}%`;
       document.getElementById("scorePercent").title = `${total}/${maxScore}`;
       document.getElementById("progressFill").style.width = `${pct}%`;
 
@@ -719,7 +1260,10 @@ const NEURO_BANK = {
         .map(
           (d) => `
             <div class="disease-card">
-              <h5>${d.name}</h5>
+              <div class="disease-card-head">
+                <h5>${d.name}</h5>
+                ${d.skdi ? `<span class="skdi-badge skdi-${d.skdiTier.toLowerCase()}" title="Tingkat Kemampuan SKDI 2012">SKDI ${d.skdi}</span>` : ""}
+              </div>
               <div class="patog-badge">
                 <strong>Patognomonik / Kunci:</strong>
                 ${formatPoints(d.patog, "bank-key-pill")}
@@ -753,6 +1297,64 @@ const NEURO_BANK = {
           </div>
         </div>
       `;
+    }
+
+    function renderNeuroGuide() {
+      const mount = document.getElementById("neuroGuideContainer");
+      if (!mount) return;
+      const g = NEURO_GUIDE[currentNeuroSub];
+      const tabsHtml = Object.entries(NEURO_GUIDE)
+        .map(
+          ([key, val]) =>
+            `<button class="sub-tab neuro-guide-tab ${key === currentNeuroSub ? "active" : ""}" aria-pressed="${key === currentNeuroSub}" data-sub="${key}" type="button">${val.label}</button>`
+        )
+        .join("");
+      const kasusHtml = g.kasus.map((k) => `<li>${k}</li>`).join("");
+      const testsHtml = g.tests
+        .map(
+          (t) => `
+            <div class="guide-test-card">
+              <div class="guide-test-head">
+                <h5>${t.name}</h5>
+                <span class="guide-test-tag">${t.tag}</span>
+              </div>
+              <div class="guide-row"><strong>Fungsi:</strong> ${t.fungsi}</div>
+              <div class="guide-row"><strong>Cara tes:</strong> ${t.cara}</div>
+              <div class="guide-row-pos"><strong>Interpretasi / Positif bila:</strong> ${t.positif}</div>
+              <div class="guide-row"><strong>Contoh kasus:</strong> ${t.kasus}</div>
+              <div class="guide-row-edu"><strong>Edukasi / Instruksi:</strong> ${t.edukasi}</div>
+            </div>
+          `
+        )
+        .join("");
+      const hadFocus = mount.contains(document.activeElement);
+      mount.innerHTML = `
+        <div class="sub-tabs" role="tablist" aria-label="Panduan inti daftar tilik neurologi">${tabsHtml}</div>
+        <div class="guide-overview">
+          <div class="guide-meta-box">
+            <h4>Fungsi &amp; Tujuan</h4>
+            <p>${g.fungsi}</p>
+            <p style="margin-top:6px;"><strong>Ringkasan tes:</strong> ${g.caraSingkat}</p>
+          </div>
+          <div class="guide-meta-box warn">
+            <h4>Kasus Klinis yang Sering Ditemukan</h4>
+            <ul>${kasusHtml}</ul>
+          </div>
+        </div>
+        <div class="guide-test-grid">${testsHtml}</div>
+        <div class="guide-edu-grid">
+          <div class="guide-meta-box edu">
+            <h4>Edukasi Saat Pemeriksaan</h4>
+            <p>${g.edukasiPeriksa}</p>
+          </div>
+          <div class="guide-meta-box warn">
+            <h4>Edukasi Pasca-Temuan &amp; Tindak Lanjut</h4>
+            <p>${g.edukasiHasil}</p>
+          </div>
+        </div>
+        ${g.catatan ? `<div class="guide-note"><strong>Catatan Penting Modul:</strong> ${g.catatan}</div>` : ""}
+      `;
+      if (hadFocus) mount.querySelector(".neuro-guide-tab.active")?.focus({ preventScroll: true });
     }
 
     function renderTopic(preserve = false) {
@@ -861,6 +1463,8 @@ const NEURO_BANK = {
 
       if (currentTopic === "anamnesis") {
         renderBank("neuroBankContainer", NEURO_BANK, currentNeuroCat, "neuro-cat-tab");
+      } else if (currentTopic === "neuro") {
+        renderNeuroGuide();
       } else if (currentTopic === "mse") {
         renderBank("mseBankContainer", MSE_BANK, currentMseCat, "mse-cat-tab");
       }
@@ -900,6 +1504,14 @@ const NEURO_BANK = {
       if (mseCatBtn) {
         currentMseCat = mseCatBtn.dataset.key;
         renderBank("mseBankContainer", MSE_BANK, currentMseCat, "mse-cat-tab");
+        return;
+      }
+
+      const guideTabBtn = e.target.closest(".neuro-guide-tab");
+      if (guideTabBtn) {
+        currentNeuroSub = guideTabBtn.dataset.sub;
+        renderTopic(true);
+        document.querySelector(`.neuro-guide-tab[data-sub="${currentNeuroSub}"]`)?.focus({ preventScroll: true });
         return;
       }
 
