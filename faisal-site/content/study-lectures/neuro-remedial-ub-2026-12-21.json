@@ -1,0 +1,20 @@
+{
+  "id": "neuro-remedial-ub-2026-12-21",
+  "block": "neuropsikiatri",
+  "title": "Remedial UB Keluhan Neuropsikiatri",
+  "department": "Ujian",
+  "number": 58,
+  "teachers": [
+    "neuro-dr-dona-marisa"
+  ],
+  "status": "published",
+  "lecture_date": "2026-12-21",
+  "lecture_start": "09:00",
+  "lecture_end": "11:30",
+  "lecture_location": "Lab. Komputer",
+  "schedule_source": "Pengumuman Perkuliahan Vorticosa · 21 Desember 2026",
+  "schedule_confirmation": "confirmed",
+  "show_on_main_schedule": true,
+  "schedule_note": "Jadwal bisa berubah. Disarankan hadir 30 menit lebih awal.",
+  "notes": "- Isi presensi fisik melalui koti mata kuliah.\n- Jika berhalangan, hubungi koti paling lambat H-1 dan siapkan bukti yang sah dalam bentuk digital dan fisik.\n- Kenakan pakaian sesuai ketentuan FKIK ULM. Jaga kebersihan dan kerapian diri, termasuk kuku."
+}

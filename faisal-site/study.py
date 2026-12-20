@@ -142,7 +142,8 @@ def build_study(root, output, write, head, escape, render_article, preview=False
     published = sorted(
         (item for item in lectures.values()
          if item['status'] == 'published' and item.get('lecture_date')
-         and blocks[entry_block(item)]['status'] == 'active'),
+         and (blocks[entry_block(item)]['status'] == 'active'
+              or item.get('show_on_main_schedule') is True)),
         key=lambda item: (item['lecture_date'], item.get('lecture_start') or '99:99', item['number']),
     )
     for item in published:
