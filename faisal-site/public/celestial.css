@@ -517,3 +517,36 @@ body:has(.study-block)::before { content: none; }
 :root[data-theme="dark"] .module-pbl [class*="bg-rose-50/"] { background-color: #3d252d; }
 :root[data-theme="dark"] .module-pbl [class*="bg-emerald-50/"] { background-color: #193a36; }
 :root[data-theme="dark"] .module-pbl [class*="bg-amber-50/"] { background-color: #3b2b19; }
+
+body > header .header-inner a.brand {
+  display: inline-flex;
+  align-items: center;
+}
+.header-inner .brand img {
+  width: 1.2em;
+  height: 1.2em;
+  margin-inline-end: .32em;
+}
+.home-music {
+  position: fixed;
+  inset-inline-end: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 3px 14px rgb(0 0 0 / 16%);
+}
+.home-music[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.home-music[aria-pressed="true"] .music-off { display: none; }
+body:has(.home-music) .site-footer-bottom { padding-inline-end: 66px; }
