@@ -1714,6 +1714,7 @@ main.container:has(.skdi-tracker) { width: var(--content-width); max-width: none
 .metpen-option:has(input:checked) { border-color: var(--accent); background: var(--wash); }
 .metpen-option:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .metpen-option:has(input:disabled) { cursor: default; }
+.metpen #metpen-discussion[aria-expanded="true"] + #metpen-explanation p, .metpen .metpen-discussion-text { white-space: pre-line; overflow-wrap: anywhere; }
 .metpen #metpen-explanation p { margin: .4rem 0 0; }
 .metpen .ksi-explanation { margin-block: .75rem; overflow-wrap: anywhere; }
 .metpen .ksi-explanation p { color: inherit; margin: .4rem 0 0; line-height: 1.7; }

@@ -235,6 +235,7 @@
     const i = state.position;
     if (!stats[type] || stats.used?.[i] || state.checked[i]) return;
     const q = questionsById.get(state.ids[i]);
+    if (q.discussion) return;
     const wrong = q.options.map((_, n) => n).filter(n => n !== q.correct);
     if (!boost && wrong.length < 3) return;
     stats.used ??= {};
@@ -300,7 +301,7 @@
     const panel = el('athena');
     panel.hidden = !stats;
     const active = stats?.used?.[state.position];
-    el('power').hidden = !stats || !(active || stats.charges || stats.boost || stats.eliminate);
+    el('power').hidden = questionsById.get(state.ids[state.position]).discussion || !stats || !(active || stats.charges || stats.boost || stats.eliminate);
     if (!el('power').hidden) {
       el('claim').hidden = !stats.charges;
       el('claim').textContent = 'Pilih hadiah (' + (stats.charges || 0) + ')';
@@ -516,7 +517,7 @@
   }
 
   function countSummary() {
-    return `${answered()} terjawab, ${state.ids.length - answered()} kosong, ${state.flags.filter(Boolean).length} ragu`;
+    return `${answered()} terjawab, ${scoredCount() - answered()} kosong, ${state.flags.filter(Boolean).length} ragu`;
   }
 
   async function playFanfare() {
@@ -646,7 +647,7 @@
     const startedAt = Date.now();
     state = {
       ids: rows.map(q => q.id), deck, mode, position: 0, finished: false, startedAt,
-      endTimestamp: untimed ? null : startedAt + rows.length * minute,
+      endTimestamp: untimed ? null : startedAt + rows.filter(q => !q.discussion).length * minute,
       answers: rows.map(() => null), flags: rows.map(() => false), checked: rows.map(() => false),
     };
     el('jump').open = wideQuiz.matches;
@@ -685,6 +686,15 @@
     const exam = el('setup').querySelector('form').elements.mode.value === 'exam';
     el('profile').hidden = exam;
     if (!exam) renderRank(el('profile'), 'profile-');
+    let scored = count;
+    if (bank.some(q => q.discussion)) {
+      const pool = el('shuffle').checked ? shuffle(bank) : bank;
+      mixedSession = pool.slice(0, count);
+      if (mixedSession.every(q => q.discussion)) mixedSession[0] = bank.find(q => !q.discussion);
+      scored = mixedSession.filter(q => !q.discussion).length;
+      el('package-help').hidden = false;
+      el('package-help').textContent = `${scored} soal dinilai dan ${count - scored} soal diskusi tanpa skor. Durasi mengikuti jumlah soal yang dinilai.`;
+    }
     el('session-count').textContent = count + ' soal';
     const untimed = el('untimed');
     if (exam && !untimed.disabled) untimed.dataset.previous = untimed.checked;
@@ -696,9 +706,13 @@
     }
     el('untimed-help').hidden = !exam;
     el('untimed-setting').classList.toggle('metpen-setting-disabled', exam);
-    el('session-time').textContent = !exam && el('untimed').checked ? 'Tanpa batas waktu' : count + ' menit';
+    el('session-time').textContent = !exam && el('untimed').checked ? 'Tanpa batas waktu' : scored + ' menit';
     el('session-review').textContent = exam ? 'Setelah sesi' : 'Saat latihan';
     el('start').textContent = exam ? 'Mulai Simulasi CBT' : 'Mulai Latihan';
+  }
+
+  function scoredCount() {
+    return state.ids.filter(id => !questionsById.get(id).discussion).length;
   }
 
   function answered() {
@@ -706,23 +720,26 @@
   }
 
   function renderProgress() {
-    const total = state.ids.length;
+    const total = scoredCount();
     const ragu = state.flags.filter(Boolean).length;
     const count = answered();
     el('count').textContent = `${count} dari ${total} terjawab${ragu ? ' · ' + ragu + ' ragu' : ''}`;
-    el('list-open').textContent = `Daftar soal (${count}/${total})`;
+    el('list-open').textContent = total === state.ids.length
+      ? `Daftar soal (${count}/${total})` : `Daftar soal (${state.ids.length})`;
+    el('discussion-legend').hidden = total === state.ids.length;
     el('practice-legend').hidden = state.mode !== 'practice';
     el('exam-legend').hidden = state.mode !== 'exam';
     el('meter').max = total;
     el('meter').value = count;
     el('current-mode').textContent = state.mode === 'practice' ? 'Latihan' : 'Simulasi CBT';
     el('numbers').replaceChildren(...state.ids.map((_, index) => {
+      const discussion = questionsById.get(state.ids[index]).discussion;
       const hasAnswer = state.answers[index] !== null;
       const flag = state.flags[index];
       const graded = state.mode === 'practice' && state.checked[index];
       const correct = graded && state.answers[index] === questionsById.get(state.ids[index]).correct;
       const b = item('button', index + 1);
-      const answerSymbol = hasAnswer ? (state.mode === 'exam' ? '✓' : '') : '○';
+      const answerSymbol = discussion ? 'D' : hasAnswer ? (state.mode === 'exam' ? '✓' : '') : '○';
       const markers = [answerSymbol, flag ? '⚑' : ''].filter(Boolean).join(' ');
       if (markers) {
         const symbol = item('span', markers);
@@ -734,7 +751,7 @@
       if (graded) b.dataset.grade = correct ? 'correct' : 'wrong';
       b.classList.toggle('is-answered', hasAnswer);
       b.classList.toggle('is-flagged', flag);
-      b.setAttribute('aria-label', 'Soal ' + (index + 1) + (hasAnswer ? ', terjawab' : ', kosong') + (flag ? ', ragu' : '') + (graded ? (correct ? ', benar' : ', salah') : ''));
+      b.setAttribute('aria-label', 'Soal ' + (index + 1) + (discussion ? ', diskusi tanpa skor' : hasAnswer ? ', terjawab' : ', kosong') + (flag ? ', ragu' : '') + (graded ? (correct ? ', benar' : ', salah') : ''));
       if (index === state.position) b.setAttribute('aria-current', 'step');
       return b;
     }));
@@ -773,6 +790,7 @@
     const topicText = ['ksi-praktikum-pa', 'ksi-pretest-pa', 'ksi-uprak-pa'].includes(key) ? q.aspect : [q.topic,q.source].filter(Boolean).join(' · ');
     el('topic').textContent=topicText||'';
     el('topic').hidden=!topicText;
+    el('question').classList.toggle('metpen-discussion-text', !!q.discussion);
     el('question').textContent = q.question;
     const media = el('question-media');
     media.hidden = !q.image;
@@ -783,7 +801,12 @@
       if (next?.image) new Image().src = next.image;
     }
     renderFlag();
+    el('options').closest('fieldset').hidden = !!q.discussion;
     el('options').closest('fieldset').disabled = checked;
+    el('discussion').hidden = !q.discussion;
+    el('discussion').textContent = 'Lihat Pembahasan';
+    el('discussion').setAttribute('aria-expanded', 'false');
+    if (q.discussion) el('mode-note').textContent = 'Diskusi · Tanpa skor. Baca pembahasan atau lanjut ke soal berikutnya.';
     el('options').replaceChildren(...q.options.map((opt, optionIndex) => {
       const label = item('label', '');
       const radio = item('input', '');
@@ -903,6 +926,10 @@
     }
   }
 
+  function discussionText(q) {
+    return [q.answer, q.note].filter(Boolean).map(text => item('p', text));
+  }
+
   function review(filter) {
     for (const button of el('filter').querySelectorAll('button')) {
       button.setAttribute('aria-pressed', String(button.dataset.reviewFilter === filter));
@@ -912,8 +939,14 @@
       const q = questionsById.get(id);
       const answer = state.answers[index];
       const correct = answer === q.correct;
-      if ((wrongOnly && correct) || (filter === 'flag' && !state.flags[index])) return [];
+      if ((wrongOnly && (correct || q.discussion)) || (filter === 'flag' && !state.flags[index])) return [];
       const detail = item('details', '');
+      if (q.discussion) {
+        detail.className = 'metpen-discussion-text';
+        detail.append(item('summary', `Soal ${index + 1} · Diskusi tanpa skor`),
+          item('p', q.question), ...discussionText(q));
+        return [detail];
+      }
       const summary = item('summary', `Soal ${index + 1}${q.topic?' · '+q.topic:''} · ${correct ? 'Benar' : answer === null ? 'Kosong' : 'Salah'}`);
       detail.append(summary, item('p', q.question));
       if (q.image) detail.append(questionFigure(q, true));
@@ -933,15 +966,16 @@
   }
 
   function wrongQuestions() {
-    return state.ids.filter((id, i) => state.answers[i] !== questionsById.get(id).correct)
+    return state.ids.filter((id, i) => !questionsById.get(id).discussion && state.answers[i] !== questionsById.get(id).correct)
       .map(id => questionsById.get(id));
   }
 
   function computeResults() {
-    const total = state.ids.length;
+    const total = scoredCount();
     const topics = new Map();
     let correct = 0;
     state.ids.forEach((id, index) => {
+      if (questionsById.get(id).discussion) return;
       const { topic, correct: key } = questionsById.get(id);
       const result = topics.get(topic || "Tanpa topik") ?? { total: 0, right: 0 };
       result.total++;
@@ -1077,7 +1111,7 @@
     el('retry').hidden = correct === total;
     el('retry').textContent = `Ulangi ${total - correct} soal salah dan kosong`;
     for (const [filter, label] of Object.entries({
-      wrong: `Salah & kosong (${total - correct})`, flag: `Ragu (${flagged})`, all: `Semua (${total})`,
+      wrong: `Salah & kosong (${total - correct})`, flag: `Ragu (${flagged})`, all: `Semua (${state.ids.length})`,
     })) el('filter').querySelector(`[data-review-filter="${filter}"]`).textContent = label;
     el('result-copy-status').textContent = '';
     review(correct === total ? 'all' : 'wrong');
@@ -1121,29 +1155,22 @@
 
   let bankRequest;
 
-  const recallHelp = el('recall-help').textContent;
   const packageHelp = el('package-help').textContent;
+  let mixedSession;
 
-  function renderRecall(questions = [], anomalies = false) {
-    el('package-help').textContent = anomalies
-      ? `${bank.length} soal untuk latihan dan CBT. Buka bagian “Soal anomali” di ringkasan sesi untuk membaca ${questions.length} soal lainnya.`
-      : packageHelp;
-    el('recall-help').textContent = anomalies
-      ? 'Pilihan jawaban tidak lengkap atau kunci perlu diperiksa. Soal ini tidak masuk skor atau durasi CBT.'
-      : recallHelp;
+  function renderRecall(questions = []) {
     const panel = el('recall');
     panel.open = false;
     panel.hidden = questions.length === 0;
-    el('recall-title').textContent = `Soal ${anomalies ? 'anomali' : 'recall'} · ${questions.length}`;
+    el('recall-title').textContent = `Soal recall · ${questions.length}`;
     el('recall-list').replaceChildren(...questions.map(q => {
       const row = item('li', '');
       const reference = item('p', q.source);
       reference.className = 'meta';
       const answer = item('details', '');
-      answer.append(item('summary', anomalies ? 'Lihat penjelasan' : 'Lihat jawaban'), item('p', q.answer));
+      answer.append(item('summary', 'Lihat jawaban'), item('p', q.answer));
       if (q.note && q.note !== 'Catatan sumber: ' + q.answer) answer.append(item('p', q.note));
       const prompt = item('p', q.question);
-      if (anomalies) prompt.style.whiteSpace = 'pre-line';
       row.append(reference, prompt, answer);
       return row;
     }));
@@ -1193,7 +1220,6 @@
 
   function syncPackageUrl() {
     const selected = el('package').selectedOptions[0];
-    el('package-help').hidden = !selected.value.startsWith('ksi-ub-') && !['knp-ub-2022', 'knp-ub-2024'].includes(selected.value);
     const { label, block } = selected.dataset;
     const mode = setupForm.elements.mode.value;
     const url = new URL(location.href);
@@ -1213,6 +1239,9 @@
   }
 
   async function loadPackage() {
+    mixedSession = null;
+    el('package-help').hidden = !el('package').value.startsWith('ksi-ub-');
+    el('package-help').textContent = packageHelp;
     if (accountMode === 'guest' || accountMode === 'unavailable') {
       syncPackageUrl();
       el('setup').setAttribute('aria-busy', 'false');
@@ -1247,10 +1276,15 @@
       if (request !== bankRequest) return;
       key = selected.value;
       version = data.version ? url + ':' + data.version : url;
+      const discussions = key.startsWith('knp-ub-') ? data.recall ?? [] : [];
       bank = data.questions;
+      if (discussions.length) {
+        bank = bank.concat(discussions.map(q => ({ ...q, discussion: true, options: [] })))
+          .sort((a, b) => a.id - b.id);
+      }
       quota = data.quota ?? {};
       questionsById = new Map(bank.map(q => [q.id, q]));
-      renderRecall(data.recall, key.startsWith('knp-ub-'));
+      renderRecall(discussions.length ? [] : data.recall);
     } catch {
       if (request !== bankRequest) return;
       el('load-error').hidden = false;
@@ -1490,6 +1524,7 @@
       }
       const deck = el('deck').value;
       const begin = () => {
+        if (mixedSession) return start(mixedSession, deck, setupForm.elements.mode.value);
         const pool = packageQuestions(deck);
         const rows = el('shuffle').checked ? shuffle(pool) : pool;
         start(rows.slice(0, Number(el('limit').value) || rows.length), deck, setupForm.elements.mode.value);
@@ -1609,6 +1644,16 @@
       } else {
         el('reanswer').focus();
       }
+    });
+    el('discussion').addEventListener('click', () => {
+      if (!updateTimer()) return;
+      const q = questionsById.get(state.ids[state.position]);
+      if (!q.discussion) return;
+      const panel = el('explanation');
+      panel.hidden = !panel.hidden;
+      el('discussion').textContent = panel.hidden ? 'Lihat Pembahasan' : 'Tutup Pembahasan';
+      el('discussion').setAttribute('aria-expanded', String(!panel.hidden));
+      if (!panel.hidden) panel.replaceChildren(...discussionText(q));
     });
     el('options').addEventListener('change', event => {
       if (!event.target.matches('input[name="metpen-answer"]') || !updateTimer() ||
