@@ -151,6 +151,20 @@ collections:
           - *quiz_questions
           - *quiz_quota
           - *quiz_recall
+      - name: knp-ub-2022
+        label: 'KNP · UB 2022 Amygdala'
+        file: faisal-site/public/knp-ub-2022-questions.json
+        fields:
+          - *quiz_questions
+          - *quiz_quota
+          - *quiz_recall
+      - name: knp-ub-2021
+        label: 'KNP · UB 2021'
+        file: faisal-site/public/knp-ub-2021-questions.json
+        fields:
+          - *quiz_questions
+          - *quiz_quota
+          - *quiz_recall
       - name: knp-pretest-skill
         label: 'KNP · Pretest Skill Lab'
         file: faisal-site/public/knp-pretest-skill-questions.json

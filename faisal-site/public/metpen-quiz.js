@@ -1104,7 +1104,7 @@
     const groups = [
       [null, available.filter(option => option.hasAttribute('data-blueprint'))],
       ['Arsip ujian (UB 2021–2023)', available.filter(option => option.value.startsWith('ksi-ub-')).reverse()],
-      ['Ujian blok', available.filter(option => option.value === 'knp-ub-2024')],
+      ['Ujian blok', available.filter(option => option.value.startsWith('knp-ub-'))],
       ['Pretest', available.filter(option => option.value.startsWith('knp-pretest-'))],
       ['Per departemen', available.filter(option => option.value.startsWith('ksi-') && !option.hasAttribute('data-imported') && !option.value.startsWith('ksi-ub-'))],
       ['Paket impor', available.filter(option => option.hasAttribute('data-imported'))],
@@ -1129,7 +1129,7 @@
       ? `${bank.length} soal untuk latihan dan CBT. Buka bagian “Soal anomali” di ringkasan sesi untuk membaca ${questions.length} soal lainnya.`
       : packageHelp;
     el('recall-help').textContent = anomalies
-      ? 'Sumber memuat pilihan yang tidak lengkap atau kunci yang perlu diperiksa. Soal ini tidak masuk skor atau durasi CBT.'
+      ? 'Pilihan jawaban tidak lengkap atau kunci perlu diperiksa. Soal ini tidak masuk skor atau durasi CBT.'
       : recallHelp;
     const panel = el('recall');
     panel.open = false;
@@ -1193,7 +1193,7 @@
 
   function syncPackageUrl() {
     const selected = el('package').selectedOptions[0];
-    el('package-help').hidden = !selected.value.startsWith('ksi-ub-') && selected.value !== 'knp-ub-2024';
+    el('package-help').hidden = !selected.value.startsWith('ksi-ub-') && !['knp-ub-2022', 'knp-ub-2024'].includes(selected.value);
     const { label, block } = selected.dataset;
     const mode = setupForm.elements.mode.value;
     const url = new URL(location.href);
@@ -1250,7 +1250,7 @@
       bank = data.questions;
       quota = data.quota ?? {};
       questionsById = new Map(bank.map(q => [q.id, q]));
-      renderRecall(data.recall, key === 'knp-ub-2024');
+      renderRecall(data.recall, key.startsWith('knp-ub-'));
     } catch {
       if (request !== bankRequest) return;
       el('load-error').hidden = false;
