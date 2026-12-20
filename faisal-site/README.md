@@ -1,6 +1,20 @@
 # abanggfaisal.my.id
 
-Website statis Python 3 untuk Cloudflare Pages, GitHub dan Decap CMS. Build dari direktori `faisal-site`: `python3 build.py`; output `dist/`. Dependency build dikunci pada requirements.txt (Pillow 12.3.0, Mistune 3.4.0). Build memasang versi tersebut ke .build-deps bila belum tersedia; command Pages tetap python3 build.py. Build pertama memerlukan akses PyPI dan npm, serta Node.js/npm untuk bundel Tiptap. Versi dependency editor dikunci di package-lock.json. OAuth GitHub melalui Worker yang sudah aktif tetap dipertahankan.
+Website HTML, CSS, dan JavaScript yang dibangun dengan Python 3 untuk Cloudflare Pages. Konten dikelola lewat Ruang Admin. Baca [AGENTS.md](../AGENTS.md) untuk aturan kerja dan izin perubahan.
+
+## Build dan preview lokal
+
+Jalankan perintah dari direktori `faisal-site`. Hasil build ada di `dist/`. Build pertama memerlukan Node.js/npm dan akses ke PyPI serta npm. Dependensi Python dikunci di [requirements.txt](requirements.txt) dan dipasang ke `.build-deps` bila belum tersedia. Dependensi editor dikunci di [package-lock.json](package-lock.json).
+
+- **Build Cloudflare Pages** memakai `python3 build.py`.
+- **Build Windows** dapat dijalankan langsung dari PowerShell. Build memilih `npm.cmd` dan `esbuild.cmd` di Windows. Jika Python milikmu dikelola oleh `uv` dan Python 3.13 sudah tersedia, gunakan:
+
+  ```powershell
+  uv run --no-python-downloads --no-project --python 3.13 python -X utf8 build.py
+  ```
+
+- **Preview draf lokal** memakai `PREVIEW_CONTENT=1`. Di shell POSIX jalankan `PREVIEW_CONTENT=1 python3 build.py`. Di PowerShell set `$env:PREVIEW_CONTENT = '1'`, jalankan build, lalu hapus variabel untuk build biasa dengan `Remove-Item Env:PREVIEW_CONTENT`. Jalankan build produksi dengan variabel tersebut kosong.
+- **Preview Pages** dari branch selain `main` mendapat `noindex` melalui `CF_PAGES_BRANCH`. Gunakan kontrol akses untuk konten yang perlu dilindungi. Saat meninjau PR, periksa origin dan binding sebelum menyimpan perubahan di Ruang Admin.
 
 ## Mengelola tulisan
 
@@ -10,7 +24,7 @@ Website statis Python 3 untuk Cloudflare Pages, GitHub dan Decap CMS. Build dari
 4. Gunakan baris kosong antarparagraf, heading, quote dan bullet list. Heading 2–4, bold, italic, dicoret, link HTTPS, daftar bernomor/bertingkat, quote, code inline, blok kode, tabel dan gambar lokal didukung. HTML mentah di-escape; embed pihak ketiga tidak dijalankan.
 5. Pilih cover opsional dan isi deskripsi gambar. Gunakan nama file tanpa spasi, JPG/PNG/WebP/AVIF/GIF lokal. Disarankan rasio 3:2 dan unggahan <10 MB. Build menghasilkan WebP otomatis; tidak perlu mengompres setiap file secara manual. Gambar diunggah ke folder publik, bukan penyimpanan produk berbayar.
 6. SEO opsional: kosong memakai judul dan ringkasan. Waktu baca dihitung otomatis.
-7. Pilih draft atau published lalu simpan. Simpan CMS membuat commit ke main dan dapat langsung memicu deployment. Draft tidak muncul di website; repository publik membuat isi draft tetap bisa dibaca lewat GitHub. Tidak ada penjadwalan terbit otomatis.
+7. Pilih draft atau published lalu simpan. Di Ruang Admin, simpan draf untuk ditinjau dan gunakan tindakan terbitkan untuk mengantrekan publikasi. Draf yang tersimpan di repo publik tetap bisa dibaca lewat GitHub meski tidak ditampilkan di website. Tidak ada penjadwalan terbit otomatis.
 
 ## Mengelola produk
 
@@ -22,17 +36,13 @@ Status publikasi dan ketersediaan berbeda: draft menyembunyikan halaman; publish
 
 Pilih Profil personal → About & kontak. Sunting pengantar, cerita dan bidang minat. Tautan kontak harus URL HTTPS milik Anda dan baru tampil setelah Anda mengaktifkan persetujuan publikasi. Tidak ada alamat kontak rekaan pada versi awal.
 
-## Pengembangan dan review
+## Build dan pemeriksaan CI
 
-- Produksi: `python3 build.py`.
-- Draft preview lokal: `PREVIEW_CONTENT=1 python3 build.py`; jangan set di produksi.
-- `python3 check.py` dan `python3 -m unittest discover -p 'test_*.py' -v`.
-- `node --check public/app.js` bila Node tersedia.
-- Branch Pages selain main diberi noindex melalui CF_PAGES_BRANCH, tetapi ini bukan kontrol akses.
-- Admin preview tetap menunjuk main: jangan menyimpan konten saat mereview PR.
-- Lihat REVIEW-2026-10-29.md untuk audit, batas pengujian, dan langkah persetujuan deployment. Dokumen audit 28 Oktober adalah catatan historis.
-
-Merge/deployment produksi hanya sesudah persetujuan pemilik; tidak ada langkah DNS atau penggantian OAuth dalam perubahan ini.
+- `python3 check.py` memeriksa build biasa dan preview, tautan internal, satu H1, metadata, serta isolasi draf. Jalankan di lingkungan yang menyediakan perintah `python3`.
+- Jalankan unit test Python dengan `python3 -m unittest discover -p 'test_*.py' -v`. Gunakan `node --check public/app.js` untuk pemeriksaan sintaks JavaScript yang terarah.
+- Untuk cek browser, gunakan `node check-mobile.cjs` atau `node check-workroom.cjs` sesuai fitur. Lihat [panduan uji perangkat](../MOBILE_TESTING.md) untuk server dan fixture lokal.
+- [Workflow Website quality](../.github/workflows/website-quality.yml) menjadi sumber daftar perintah CI, versi runtime, dan ambang Lighthouse.
+- [Catatan review 29 Oktober 2026](REVIEW-2026-10-29.md) menyimpan audit dan konteks pengujian historis.
 
 ## Kompresi gambar otomatis
 
@@ -54,13 +64,23 @@ Produk chatgpt-plus-1-bulan memakai published + coming-soon untuk menampilkan ha
 
 Field CMS Halaman informasi Mayar menampilkan tautan katalog meskipun belum tersedia. Instruksi pembayaran dan aktivasi menggantikan keterangan pengiriman file; produk lama tetap kompatibel. Redirect Telegram @Faysaruu memerlukan pembeli mengirim pesan sendiri. Aktivasi manual. Tidak ada bot, webhook, API aktivasi atau pengiriman file otomatis.
 
-Setelah KYC disetujui: periksa checkout, harga dan biaya, metode dan estimasi aktivasi serta ketentuan layanan. Transaksi uji memerlukan persetujuan pemilik. Periksa invoice/email, status lunas di dashboard dan redirect Telegram; baru ubah ketersediaan ke available. Simpan CMS menulis ke main dan memicu deployment. Katalog terbuka bukan bukti pembayaran aktif. Merge PR ini memerlukan persetujuan pemilik tersendiri.
+Setelah KYC disetujui: periksa checkout, harga dan biaya, metode dan estimasi aktivasi serta ketentuan layanan. Transaksi uji memerlukan persetujuan pemilik. Periksa invoice/email, status lunas di dashboard dan redirect Telegram; baru ubah ketersediaan ke available. Penerbitan konten melalui Ruang Admin mengikuti alur draf dan publikasi di atas. Gunakan hasil transaksi uji untuk memverifikasi pembayaran aktif.
 
 ## Rujukan Ruang Belajar
 
 - Transkripsikan skenario dari modul secara utuh. Cantumkan halaman sumber dan letakkan panduan analisis di panel terpisah.
 - Untuk materi klinis, periksa PNPK atau Panduan Praktik Klinis Kementerian Kesehatan RI yang berlaku terlebih dahulu, lalu pedoman organisasi profesi Indonesia. Periksa apakah dokumen memang membahas kondisi dan keputusan klinis yang ditulis. Gunakan pedoman internasional atau tinjauan ilmiah untuk melengkapi bagian yang belum dicakup.
 - Cantumkan nomor sitasi Vancouver dalam kurung sesuai urutan kemunculan pertama. Gunakan kembali nomor yang sama untuk sumber yang sama. Susun panel Referensi sesuai nomor dan beri tautan ke dokumen atau DOI jika tersedia.
+
+## Menyunting materi OSCE
+
+Untuk menulis materi OSCE, buka `/admin/` → **Materi OSCE**. Salin ID dari bagian terakhir URL detail topik, misalnya `ksi-1`. Edit entri dengan ID tersebut atau buat entri baru. Isi bagian Tujuan belajar, Persiapan, Langkah keterampilan, dan Checklist latihan sesuai kebutuhan. Pilih `draft` untuk menyembunyikan isi dari situs publik dan `published` saat materi siap ditayangkan. Judul, blok, dan halaman cetak diambil dari katalog.
+
+Jika mengedit lewat repositori, simpan satu berkas JSON per topik di `faisal-site/content/study-osce-materials/`. Gunakan contoh draft `ksi-1.json` sebagai format. Untuk melihat isi draf, ikuti [build preview lokal](#build-dan-preview-lokal).
+
+## Mengelola Resep Penyakit
+
+Resep Penyakit (`/ruang-belajar/resep/`): satu JSON per penyakit di `faisal-site/content/study-prescriptions/` (CMS: **Resep Penyakit**; render di `study_prescriptions.py`). Hanya dosis dewasa. Entri `published` wajib punya sumber, `reviewed_on`, dan dosis tiap obat; `review_status` diganti `berlaku` hanya setelah dicek ke PNPK/pedoman profesi. Disclaimer di halaman bersifat permanen.
 
 ## Impor PDF CBT
 
