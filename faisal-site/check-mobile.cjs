@@ -323,6 +323,13 @@ async function checkDashboardOverview(page, width) {
   assert.ok(await today.getByRole('link', { name: 'Buka materi' }).isHidden());
   await page.clock.setFixedTime(new Date('2026-12-20T00:00:00Z'));
   await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
+  assert.equal(await today.getByRole('heading', { level: 2 }).textContent(), 'Jadwal terdekat');
+  assert.equal(await today.locator('[data-next-title]').textContent(), 'Remedial UB Keluhan Neuropsikiatri');
+  assert.equal(await today.locator('[data-next-hours]').textContent(), '09:00–11:30 WITA');
+  assert.equal(await today.locator('[data-next-room]').textContent(), 'Lab. Komputer');
+
+  await page.clock.setFixedTime(new Date('2026-12-22T00:00:00Z'));
+  await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
   assert.equal(await today.getByRole('heading', { level: 2 }).textContent(), 'Jadwal Kuliah');
   assert.match(await today.textContent(), /Belum ada jadwal berikutnya/);
 
