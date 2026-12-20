@@ -208,7 +208,7 @@ def write_quiz(path, title, desc, body, cover=None):
     write(path, title, desc, body, 'study', item={'cover': cover, 'schema_type': 'Quiz'})
 
 
-def write(path,title,desc,body,section='home',item=None):
+def write(path,title,desc,body,section='home',item=None, *, template_only=False):
     item=item or {}
     brand = 'abanggfaisal'
     title=item.get('seo_title') or title
@@ -262,6 +262,7 @@ def write(path,title,desc,body,section='home',item=None):
                   lambda match: site_icon(match[1]), page)
     for src in re.findall(r'<img[^>]+src="([^"]+)"',body):
         if not (D/html.unescape(src).lstrip('/')).is_file():raise ValueError('Missing rendered image: '+src)
+    if template_only: return page
     out=D/('404.html' if path=='/404.html' else path.strip('/')+'/index.html' if path!='/' else 'index.html');out.parent.mkdir(parents=True,exist_ok=True);out.write_text(page)
     if path != '/404.html' and not noindex: paths.append(path)
 def ringkaspaham_logo():
@@ -683,6 +684,32 @@ quiz_dispatch = """if ((url.pathname === '/admin/' || url.pathname === '/admin/p
     }"""
 worker_source = workroom_source.replace('/* BUILD_QUIZ_ACCOUNT_WORKER */', quiz_worker)
 worker_source = worker_source.replace('/* BUILD_QUIZ_ACCOUNT_DISPATCH */', quiz_dispatch)
+feedback_gate = write(
+    '/ruang-belajar/belajar-osce/feedback/', 'Feedback OSCE Skill Lab 4',
+    'Feedback Skill Lab 4 untuk Angkatan 2023, hari 1 dan 2.',
+    """
+    <div class="public-editorial study-osce osce-feedback">
+      <section class="celestial-hero">
+        <div class="editorial-inner">
+          <a class="link-action" href="/ruang-belajar/belajar-osce/?semester=5">@@arrow-left@@ Belajar OSCE</a>
+          <h1>Feedback OSCE Skill Lab 4</h1>
+          <p>Angkatan 2023 · Hari 1 dan 2</p>
+        </div>
+      </section>
+      <div class="editorial-inner">
+        <form class="osce-feedback-form" method="post" aria-label="Akses feedback">
+          <label for="phrase">Kalimat sandi</label>
+          <input type="password" name="phrase" id="phrase" required aria-describedby="feedback-help feedback-error">
+          <p id="feedback-help">Hubungi admin untuk mendapatkan kalimat sandi.</p>
+          <p id="feedback-error" role="alert"><!-- FEEDBACK_ERROR --></p>
+          <button class="btn" type="submit">Buka feedback @@arrow-right@@</button>
+        </form>
+      </div>
+    </div>
+    """,
+    'study', template_only=True,
+)
+worker_source = worker_source.replace('/* BUILD_OSCE_FEEDBACK_GATE */ ""', json.dumps(feedback_gate))
 # Keep the Pages advanced-mode Worker self-contained.
 worker_source = worker_source.replace("'../cbt-store.mjs'", "'./cbt-store.mjs'")
 workroom_worker.write_bytes(subprocess.check_output(
