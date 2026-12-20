@@ -144,6 +144,13 @@ collections:
           - *quiz_questions
           - *quiz_quota
           - *quiz_recall
+      - name: knp-ub-2024
+        label: 'KNP · UB 2024 Vorticosa'
+        file: faisal-site/public/knp-ub-2024-questions.json
+        fields:
+          - *quiz_questions
+          - *quiz_quota
+          - *quiz_recall
       - name: knp-pretest-skill
         label: 'KNP · Pretest Skill Lab'
         file: faisal-site/public/knp-pretest-skill-questions.json

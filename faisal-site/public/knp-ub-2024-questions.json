@@ -1,0 +1,1942 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang laki-laki berusia 80 tahun dibawa oleh keluarganya ke IGD rumah sakit karena mengalami perubahan perilaku sejak 2 hari terakhir. Pasien sebelumnya dapat berkomunikasi dengan baik dan mampu melakukan aktivitas sehari-hari secara mandiri. Namun, sejak kemarin pasien tampak kebingungan, sulit diajak berkomunikasi, sering berbicara tidak sesuai konteks, dan tidak mengenali anggota keluarganya. Saat dirawat di ruang IGD, pasien tampak gelisah, berteriak-teriak, berusaha turun dari tempat tidur, serta memukul perawat yang mencoba melakukan pemeriksaan. Keluarga mengatakan bahwa sebelumnya pasien tidak pernah menunjukkan perilaku seperti ini.",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 1 · hlm. 1",
+      "options": [
+        "Melakukan restrain fisik dengan mengikat kedua tangan dan kaki pasien.",
+        "Memberikan haloperidol dosis rendah dengan pemantauan efek samping secara ketat.",
+        "Memberikan diazepam untuk menenangkan pasien dan menginduksi tidur.",
+        "Memberikan antipsikotik dosis tinggi agar agitasi segera menghilang.",
+        "Memberikan obat tidur golongan Z-drug agar pasien dapat beristirahat."
+      ],
+      "correct": 1,
+      "explanation": "Kunci tercatat pada dokumen: B. memberikan haloperidol dosis rendah"
+    },
+    {
+      "id": 2,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Laki-laki 28 th, ditahan karena merampok menggunakan sajam, pelaku tampak gelisah, terus meneteskan air mata, hidung tersumbat dan berair, pupil midriasis, eritema kulit, perut keram hebat dan nyeri di seluruh tubuh, pelaku melakukan karena butuh uang instan untuk menghentikan siksa fisik yg dialami setelah tidak mengonsumsi (putaw) heroin selama 24 jam, apa sindrom yang dialami pelaku, sehingga nekat melakukan hal tersebut",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 2 · hlm. 1",
+      "options": [
+        "Benzodiazepin overdose",
+        "Intoksikasi akut kokain",
+        "Cannabinoid hemyparesys syndrom",
+        "Opioid withdrawal syndrom",
+        "Sintesis methamprthamine phsycosis"
+      ],
+      "correct": 3,
+      "explanation": "Gejala putus opioid (opioid withdrawal syndrome): gelisah, lakrimasi, rinorea, midriasis, piloereksi (goosebumps), kram perut, dan nyeri otot akibat penghentian heroin (>12–24 jam)."
+    },
+    {
+      "id": 3,
+      "topic": "Psikiatri Forensik",
+      "question": "Seorang perempuan menangis histeris melapor ke polisi bahwa dirinya, korban perkosaan, Polisi mencatat semua kropslogis kejadian dan membuat surat permintaan sisum, et repettaa ke dokter, Hasil visum, et repertum, menyatakan tidak ada tanda tanda kekerasan fisik di tubuh korban. Tapi korban tetap bersikeras bahwa dia diperkosa, dia ditipu, dia dimanipulasi dia ingin sekali mengakhirı, hidupnya. Karena kejadian ini peranan psikiatri forensik diperlukan dalam bidang.",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 4 · hlm. 1",
+      "options": [
+        "Psikiatri forensik bidang pidana",
+        "Peikiatri forensik bidang perdata",
+        "Psikiatri forensik bidang administratif",
+        "Psikiatri forensik bidang etika",
+        "Tidak perlu psikiatri forensik"
+      ],
+      "correct": 0,
+      "explanation": "Laporan dugaan tindak pidana (perkosaan) dan evaluasi kejiwaan korban untuk kepentingan peradilan termasuk ruang lingkup psikiatri forensik bidang pidana."
+    },
+    {
+      "id": 4,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Hasil diagnostik sementara pada seorang pasien laki-laki (20 tahun) adalah mengalami meningitis. Diagnostik laboratorium dari spesimen lesi, menggambarkan adanya diplococcus gram negatif dengan banyak sel-sel PMN. Media kultur apa, yang sesuai untuk isiolasi dan identifikasi agen bakteri penyebab?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 10 · hlm. 2",
+      "options": [
+        "Thayer Martin",
+        "Cysteine-Trypticase",
+        "Mac Conkey",
+        "Eosin methilen blue",
+        "Manithol salt agar"
+      ],
+      "correct": 0,
+      "explanation": "Neisseria meningitidis (diplococcus Gram negatif) dibiakkan pada media selektif Thayer-Martin."
+    },
+    {
+      "id": 5,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang lelaki mengalami trauma kapitis. Pada luban hidung mengalir cairan jernih yang diduga cairan otak. Apakah pemeriksaan yang disarankan untuk memastikan cairan tersebut adalah cairan otak?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 11 · hlm. 2",
+      "options": [
+        "Albumin",
+        "Transthyretin",
+        "Globulin",
+        "Analisis Sel",
+        "Hitung Jumlah Sel"
+      ],
+      "correct": 1,
+      "explanation": "Protein spesifik cairan serebrospinal (CSS) untuk membedakannya dari rinorea biasa adalah transthyretin (dan β2-transferrin)."
+    },
+    {
+      "id": 6,
+      "topic": "Psikiatri Forensik",
+      "question": "Seorang perempuan menangis histeris melapor ke polisi bahwa dirinya, korban perkosaan, Polisi mencatat semua kropslogis kejadian dan membuat surat permintaan sisum, et repettaa ke dokter, Hasil visum, et repertum, menyatakan tidak ada tanda tanda kekerasan fisik di tubuh korban. Tapi korban tetap bersikeras bahwa dia diperkosa, dia ditipu, dia dimanipulasi dia ingin sekali mengakhirı, hidupnya. Karena kejadian ini peranan psikiatri forensik diperlukan dalam bidang",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 12 · hlm. 2",
+      "options": [
+        "Psikiatri forensik bidang pidana",
+        "Peikiatri forensik bidang perdata",
+        "Psikiatri forensik bidang administratif",
+        "Psikiatri forensik bidang etika",
+        "Tidak perlu psikiatri forensik"
+      ],
+      "correct": 0,
+      "explanation": "Laporan dugaan tindak pidana (perkosaan) dan evaluasi kejiwaan korban untuk kepentingan peradilan termasuk ruang lingkup psikiatri forensik bidang pidana."
+    },
+    {
+      "id": 7,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Perbedaan utama antara anastesi spinal dan anastesi epidural adalah...",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 12 · hlm. 2",
+      "options": [
+        "Angka keberhasilan teknik epidural lebih tinggi dibandingkan anestesi spinal",
+        "Pada anestesi spinal volume obat lebih banyak dibanding epidural",
+        "Teknik spinal lebih sulit dibandingkan dengan epidural",
+        "Onset anestesi regional spinal lebih lambat daripada epidural",
+        "Durasi kerja anestesi spinal terbatas sementara epidural tidak terbatas"
+      ],
+      "correct": 4,
+      "explanation": "Durasi kerja anestesi spinal terbatas, sedangkan epidural dapat diperpanjang melalui kateter."
+    },
+    {
+      "id": 8,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang pria berusia 28 tahun ditangkap kepolisian setelah melakukan perampokan menggunakan senjata tajam di toko perhiasan. Pelaku tampak sangat gelisah, terus meneteskan air mata (lakrimasi), hidung tersumbat dan berair (rinorea), pupil dilatasi (midriasis), eritema kulit (goosebumps / piloereksi), serta mengeluhkan kram perut hebat dan nyeri otot seluruh tubuh. Pelaku mengaku nekat merampok karena membutuhkan uang instan untuk membeli barang guna menghentikan siksaan fisik yang dialaminya setelah 24 jam tidak menggunakan \"putaw\" (heroin). Manakah sindrom klinis yang dialami pelaku hingga memicu tindakan kriminal impulsif tersebut?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 13 · hlm. 2",
+      "options": [
+        "Intoksikasi Akut Kokain",
+        "Sintesis Methamphetamine Psychosis",
+        "Opioid Withdrawal Syndrome (Sketel / Craving Akut)",
+        "Cannabinoid Hyperemesis Syndrome",
+        "Benzodiazepine Overdose"
+      ],
+      "correct": 2,
+      "explanation": "Gejala putus opioid (opioid withdrawal syndrome): gelisah, lakrimasi, rinorea, midriasis, piloereksi (goosebumps), kram perut, dan nyeri otot akibat penghentian heroin (>12–24 jam)."
+    },
+    {
+      "id": 9,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Intinya ada px laki-laki usia 60 th. Disuruh sebutkan nama tidak lancar, disuruh mengangkat tangan tidak dapat memahami perintah. Apabila disuruh mengukangi sesuatu danmenyebutkan suatu nama benda, tidak dapat melakukan. Termasuk afasia apa?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 14 · hlm. 2",
+      "options": [
+        "Afasia Broca",
+        "Afasia Konduksi",
+        "Afasia Global",
+        "Afasia Wernick",
+        "Afasia Anomik"
+      ],
+      "correct": 2,
+      "explanation": "Gangguan kelancaran, pemahaman, repetisi, dan penamaan secara bersamaan adalah Afasia Global."
+    },
+    {
+      "id": 10,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Trigeminal neuralgia termasuk nyeri…",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 15 · hlm. 3",
+      "options": [
+        "Nyeri neuropati",
+        "Nyeri nosiseptif",
+        "Nyeri campuran",
+        "Nyeri nasoplastik"
+      ],
+      "correct": 0,
+      "explanation": "Trigeminal neuralgia merupakan contoh klasik nyeri neuropatik (gangguan sistem somatosensorik)."
+    },
+    {
+      "id": 11,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Apa pemeriksaan penunjang gold standard untuk trauma kepala?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 16 · hlm. 3",
+      "options": [
+        "ct head",
+        "mri head",
+        "angiography",
+        "ct angiography"
+      ],
+      "correct": 0,
+      "explanation": "Gold standard evaluasi awal trauma kepala akut adalah Head CT scan non-kontras."
+    },
+    {
+      "id": 12,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang anak laki-laki berusia 2 tahun dibawa oleh ibunya ke Puskesmas karena sejak 2 minggu terakhir anak tampak semakin lemah. Sebelumnya, anak sudah mampu duduk sendiri, berdiri, dan berjalan tanpa bantuan. Namun, dalam beberapa minggu terakhir, anak mulai sering terjatuh, kesulitan berdiri, dan tidak lagi mampu melakukan beberapa aktivitas yang sebelumnya sudah dikuasai. Ibu juga mengatakan anak tampak lebih lemas dibandingkan biasanya. Tidak ditemukan riwayat demam. Apakah prinsip tatalaksana paling tepat yang harus dilakukan oleh dokter umum?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 17 · hlm. 3",
+      "options": [
+        "Memberikan stimulasi perkembangan dan fisioterapi secara rutin, sesuai usia",
+        "Memberikan suplementasi vitamin dan nutrisi untuk memperbaiki kekuatan otot anak",
+        "Menilai kondisi kegawatdaruratan, melakukan evaluasi neurologis awal, dan merujuk pasien sesuai indikasi",
+        "Langsung memberikan kortikosteroid untuk mengatasi kemungkinan proses inflamasi pada sistem saraf",
+        "Menetapkan diagnosis pasti cerebral palsy dan memulai rehabilitasi medik"
+      ],
+      "correct": 2,
+      "explanation": "Regresi motorik progresif adalah tanda bahaya: lakukan stabilisasi/evaluasi kegawatdaruratan, pemeriksaan neurologis awal, dan rujuk sesuai indikasi."
+    },
+    {
+      "id": 13,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "seorang laki laki merasa cemas saat akan melakukan presentasi, sebenarnya dia paham materi yang ada, namun ia taukut dianggap bodoh oleh temantemannya. sehingga saat akan maju merasa berdebar debar, ketingat dingin, takut dan sangat cemas. apa diagnosanya?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 18 · hlm. 3",
+      "options": [
+        "sosial anxiety disorder",
+        "gad",
+        "pannict attack",
+        "spesific phohia",
+        "agorofobio"
+      ],
+      "correct": 0,
+      "explanation": "Ketakutan ekstrem/penghindaran terhadap situasi sosial atau performa (presentasi) karena takut dinilai negatif adalah Fobia Sosial (Social Anxiety Disorder, F40.1)."
+    },
+    {
+      "id": 14,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Tn. F 45 tahun mengeluh sering terbangun pada malam hari. la merasa tidurnya tidak berkualitas dan meminta obat tidur. Pertanyaan anamnesis yang paling penting untuk membantu menentukan penyebab dan diagnosis banding adalah:",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 19 · hlm. 3",
+      "options": [
+        "Apakah pasien menyukai makanan manis?",
+        "Apakah pasien lebih menyukai cuaca dingin?",
+        "Apakah pasien memiliki kesempatan tidur yang cukup, mendengkur keras, atau mengalami henti napas saat tidur?",
+        "Apakah pasien memiliki hobi membaca di tempat tidur?",
+        "Apakah pasien memiliki riwayat miopia?"
+      ],
+      "correct": 2,
+      "explanation": "Anamnesis awal gangguan tidur harus menilai kesempatan tidur yang cukup serta menyingkirkan sleep apnea (mendengkur keras/henti napas saat tidur)."
+    },
+    {
+      "id": 15,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang Wanita diantar ke IGD dengan luka robek di leher. Keluarga mengatakan pasien ditemukan di kamarnya dengan luka di leher dengan sebilah pisau di tangannya. Menurut keluarga, selama lebih dari 1 bulan ini pasien sering merasa ketakutan dan mengatakan kepada keluarganya bahwa ada orang yang mau membunuh dirinya. Saat dilakukan anamnesa pasien mengatakan bahwa dirinya mendengar suara yang menyuruh dirinya untuk bunuh diri dan mengancam dirinya jika tidak bunuh diri, maka anak dan istrinya akan dibunuh. Pasien mengatakan ada sekelompok orang yang selalu mengejar dirinya dan ingin membunuhnya. Dari deskripsi diatas diagnosa, yang tepat untuk pasien diatas adalah :",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 20 · hlm. 4",
+      "options": [
+        "Skizofrenia Paranoid",
+        "Skizofrenia Hebefrenik",
+        "Gangguan waham menetap",
+        "Depresi berat dengan gejala psikotik",
+        "Gangguan Psikotik akut Lir Skizofrenia"
+      ],
+      "correct": 0,
+      "explanation": "Gejala psikotik ≥1 bulan dengan waham kejar dan halusinasi auditorik perintah (command hallucination) khas untuk Skizofrenia Paranoid."
+    },
+    {
+      "id": 16,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang perempuan 45 tahun datang dengan keluhan nyeri menjalar dari bokong sampai Ke kaki, terdapat atrofi dan kelemahan pada otot gastrocnemius. Apa diagnosisnya",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 21 · hlm. 4",
+      "options": [
+        "Transverse myelitis",
+        "Spondylitis TB",
+        "HNP lumbal",
+        "HNP Sacral",
+        "HNP Thoracal"
+      ],
+      "correct": 2,
+      "explanation": "Nyeri menjalar dari bokong ke kaki dengan kelemahan/atrofi gastrocnemius khas untuk HNP lumbal."
+    },
+    {
+      "id": 17,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang anak laki-laki 2 tahun dibawa ke puskesmas karna blm dpt berbicara. Orang tua mengatakan anaknya jarang melakukan kontak mata, dipanggil tidak menoleh, tidak pernah menunjuk benda untuk menunjukkan sesuatu ke orangtuanya. Anak sering mengulang gerakan memutar roda mainan dalam waktu lama, dan menunjukkan reaksi berlebih saat rutinitasnya berubah. Orangtua jarang memberikan stimulasi mandiri. Apalah tindakan yang paling tepat dilakukan oleh dokter umum?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 22 · hlm. 4",
+      "options": [
+        "Menunggu anak sampai berusia 5 tahun karna diagnosis asd belum dapat dilakukan sebelumnya",
+        "Menegakkan diagnosis ASD karna menunjukkan gangguan ranah perkembangan",
+        "Menganjurkan kepada orangtua agar mengurangi interaksi dengan anak agar anak lebih mandiri",
+        "Melakukan skrining ASD menggunakan M CHAT-R/F dan merujuk untuk diagnostik",
+        "Langsung memberikan obat antipsikotik"
+      ],
+      "correct": 3,
+      "explanation": "Pada kecurigaan ASD usia 2 tahun, dokter umum melakukan skrining dengan M-CHAT-R/F lalu merujuk untuk diagnosis formal."
+    },
+    {
+      "id": 18,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "klozapin merupakan obat yang tepat untuk diberikan kepada pasien yang resisten terhadap obat psikotik tetapi pada pemberian nya wajib memantau leukosit, karena ada resiko yaitu",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 23 · hlm. 4",
+      "options": [
+        "Hiperprolaktinemia",
+        "EPS",
+        "metabolic effect",
+        "agranulositosis"
+      ],
+      "correct": 3,
+      "explanation": "Efek samping fatal clozapine yang mewajibkan pemantauan leukosit berkala adalah agranulositosis."
+    },
+    {
+      "id": 19,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "seorang perempuan berusia 30 tahun mengalami depresi postpartum 2 bulan setelah melahirkan. pasien masih menyusui bayinya. dokter memutuskan memberikan antidepresan yang memiliki kadar ekskresi ke asi relatif rendah sehingga paparan obat pada bayi minimal. obat apakah yang paling tepat diberikan?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 24 · hlm. 4",
+      "options": [
+        "Fluoxetine",
+        "Amitriptyline",
+        "Sertraline",
+        "Memantine",
+        "Venlafaxin"
+      ],
+      "correct": 2,
+      "explanation": "Sertraline adalah SSRI lini pertama untuk kehamilan dan laktasi karena ekskresi ke ASI paling rendah."
+    },
+    {
+      "id": 20,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang perempuan berusia 40 tahun dibawa ke IGD RS karena mengalami penurunan kesadaran sejak 2 hari yang lalu. Menurut keluarga, sejak 1 tahun yang lalu pasien mengeluh nyeri kepala terutama di pagi hari dan makin lama makin bertambah berat. Sejak 3 bulan yang lalu, mata pasien menjadi kabur dan jalan sempoyongan. Sejak 1 minggu yang lalu, pasien sering muntah dan bicara tidak nyambung. Pasien diketahui memakai kontrasepsi KB suntik. Jika tumornya terletak di cerebellum, apakah gejala yang dirasakan?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 25 · hlm. 5",
+      "options": [
+        "Muntah, hydrocephalus, dan hemiparese.",
+        "Gait ataxia, trunkle ataxia, dan hemiparese.",
+        "Nyeri kepala, papil edema, dan hemiparese.",
+        "Papil edema, kejang, dan gangguan tingkah laku.",
+        "Papil edema, muntah, dan ataxia."
+      ],
+      "correct": 4,
+      "explanation": "Tumor fossa posterior/cerebellum menimbulkan peningkatan TIK (papil edema, muntah) dan ataksia."
+    },
+    {
+      "id": 21,
+      "topic": "Psikiatri Forensik",
+      "question": "Seorang perempuan menangis histeris melapor ke polisi bahwa dirinya, korban perkosaan, Polisi mencatat semua kropslogis kejadian dan membuat surat permintaan sisum, et repettaa ke dokter, Hasil visum, et repertum, menyatakan tidak ada tanda tanda kekerasan fisik di tubuh korban. Tapi korban tetap bersikeras bahwa dia diperkosa, dia ditipu, dia dimanipulasi dia ingin sekali mengakhirı, hidupnya. Karena kejadian ini peranan psikiatri forensik diperlukan dalam bidang",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 26 · hlm. 5",
+      "options": [
+        "Psikiatri forensik bidang pidana",
+        "Peikiatri forensik bidang perdata",
+        "Psikiatri forensik bidang administratif",
+        "Psikiatri forensik bidang etika",
+        "Tidak perlu psikiatri forensik"
+      ],
+      "correct": 0,
+      "explanation": "Laporan dugaan tindak pidana (perkosaan) dan evaluasi kejiwaan korban untuk kepentingan peradilan termasuk ruang lingkup psikiatri forensik bidang pidana."
+    },
+    {
+      "id": 22,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "tanda pasti fraktur basis cranii fossa anterior adalah..",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 27 · hlm. 5",
+      "options": [
+        "Rhinorrhea",
+        "rhinalgia",
+        "otorrhea",
+        "otalgia"
+      ],
+      "correct": 0,
+      "explanation": "Tanda pasti fraktur basis cranii fossa anterior adalah rhinorrhea (CSS dari hidung)."
+    },
+    {
+      "id": 23,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang perempuan berusia 30 tahun mengalami depresi postpartum 2 bulan setelah melahirkan. Pasien masih menyusui bayinya. Dokter memutuskan memberikan antidepresan yang memiliki kadar ekskresi ke ASI relatif rendah sehingga paparan obat pada bayi minimal. Obat apakah yang paling tepat diberikan?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 28 · hlm. 5",
+      "options": [
+        "Fluoxetine",
+        "Amitriptyline",
+        "Sertraline",
+        "Diazepam",
+        "Haloperidol"
+      ],
+      "correct": 2,
+      "explanation": "Sertraline adalah SSRI lini pertama untuk kehamilan dan laktasi karena ekskresi ke ASI paling rendah."
+    },
+    {
+      "id": 24,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang anak laki-laki 2 tahun dibawa ke puskesmas karna blm dpt berbicara. Orang tua mengatakan anaknya jarang melakukan kontak mata, dipanggil tidak menoleh, tidak pernah menunjuk benda untuk menunjukkan sesuatu ke orangtuanya. Anak sering mengulang gerakan memutar roda mainan dalam waktu lama, dan menunjukkan reaksi berlebih saat rutinitasnya berubah. Orangtua jarang memberikan stimulasi mandiri. Apalah tindakan yang paling tepat dilakukan oleh dokter umum?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 29 · hlm. 6",
+      "options": [
+        "Menunggu anak sampai berusia 5 tahun karna diagnosis asd belum dapat dilakukan sebelumnya",
+        "Menegakkan diagnosis ASD karna menunjukkan gangguan ranah perkembangan",
+        "Menganjurkan kepada orangtua agar mengurangi interaksi dengan anak agar anak lebih mandiri",
+        "Melakukan skrining ASD menggunakan M CHAT-R/F dan merujuk untuk diagnostik",
+        "Langsung memberikan obat antipsikotik"
+      ],
+      "correct": 3,
+      "explanation": "Pada kecurigaan ASD usia 2 tahun, dokter umum melakukan skrining dengan M-CHAT-R/F lalu merujuk untuk diagnosis formal."
+    },
+    {
+      "id": 25,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Manakah yang benar mengenai tumor ganas palpebra?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 32 · hlm. 6",
+      "options": [
+        "markel ca",
+        "sebaseous adeno ca",
+        "basal ca",
+        "angiosarcoma"
+      ],
+      "correct": 2,
+      "explanation": "Basal cell carcinoma (BCC) adalah tumor ganas palpebra yang paling sering ditemukan."
+    },
+    {
+      "id": 26,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Apa yang menjadi Pembeda antara anastesi spinal dan anastesi epidural?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 34 · hlm. 6",
+      "options": [
+        "Onset daripada anastesi spinal lebih lambat daripasa anastesi epidural",
+        "Dosis daripada anastesi spinal lebih tinggi daripada anastesi epidural",
+        "Durasi daripada anastesi spinal lbh singkat daripada anastesi epidural"
+      ],
+      "correct": 2,
+      "explanation": "Durasi kerja anestesi spinal terbatas, sedangkan epidural dapat diperpanjang melalui kateter."
+    },
+    {
+      "id": 27,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Istilah untuk 'rongga ventrikel hanya ada 1' adalah",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 35 · hlm. 6",
+      "options": [
+        "Kista subarachnoid",
+        "Holoprosencepali",
+        "Hydracephali",
+        "Hydrocephalus Prosencephali"
+      ],
+      "correct": 1,
+      "explanation": "Kelainan kongenital dengan hanya satu rongga ventrikel otak disebut Holoprosensefali."
+    },
+    {
+      "id": 28,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang pria berusia 28 tahun ditangkap kepolisian setelah melakukan perampokan menggunakan senjata tajam di toko perhiasan. Pelaku tampak sangat gelisah, terus meneteskan air mata (lakrimasi), hidung tersumbat dan berair (rinorea), pupil dilatasi (midriasis), eritema kulit (goosebumps / piloereksi), serta mengeluhkan kram perut hebat dan nyeri otot seluruhtubuh. Pelaku mengaku nekat merampok karena membutuhkan uang instan untuk membeli barang guna menghentikan siksaan fisik yang dialaminya setelah 24 jam tidak menggunakan \"putaw\" (heroin). Manakah sindrom klinis yang dialami pelaku hingga memicu tindakan kriminal impulsif tersebut",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 36 · hlm. 7",
+      "options": [
+        "Intoksikasi Akut Kokain",
+        "Sintesis Methamphetamine Psychosis",
+        "Opioid Withdrawal Syndrome (Sketel / Craving Akut)",
+        "Cannabinoid Hyperemesis Syndrome",
+        "Benzodiazepine Overdose"
+      ],
+      "correct": 2,
+      "explanation": "Gejala putus opioid (opioid withdrawal syndrome): gelisah, lakrimasi, rinorea, midriasis, piloereksi (goosebumps), kram perut, dan nyeri otot akibat penghentian heroin (>12–24 jam)."
+    },
+    {
+      "id": 29,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Menurut konsep keseimbangan cairan di dalam rongga kranial yang dikemukakan oleh Monro-Kellie, volume total di dalam tengkorak bersifat konstan dan terdiri dari jaringan otak, darah, serta cairan serebrospinal (CSS). Jika terjadi peningkatan tekanan intrakranial (TIK) akibat salah satu komponen yang bertambah (misalnya massa atau perdarahan), tubuh akan melakukan kompensasi untuk menjaga keseimbangan. Manakah perubahan kompensasi utama yang terjadi untuk mempertahankan keseimbangan tersebut?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 36 · hlm. 7",
+      "options": [
+        "Peningkatan volume jaringan otak",
+        "Penurunan volume CSS dan darah",
+        "Peningkatan produksi cairan serebrospinal",
+        "Vasodilatasi pembuluh darah otak",
+        "Penurunan aliran darah total"
+      ],
+      "correct": 1,
+      "explanation": "Kompensasi utama doktrin Monro-Kellie saat TIK naik adalah penurunan volume CSS dan darah."
+    },
+    {
+      "id": 30,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Terapi farmakologi spesifik untuk serangan migrain (abortif) dan bulan bertujuan untuk profilaksis adalah ...",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 37 · hlm. 7",
+      "options": [
+        "Antikovulsan",
+        "Antidepresan trisiklik",
+        "Beta Blocker",
+        "CCB",
+        "Triptan"
+      ],
+      "correct": 4,
+      "explanation": "Triptan (agonis 5-HT1B/1D) adalah terapi abortif spesifik serangan migrain akut, bukan profilaksis."
+    },
+    {
+      "id": 31,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang perempuan berusia 42 tahun dengan infeksi HIV datang ke rumah sakit dengan keluhan demam dan kejang fokal. Pemeriksaan MRI otak menunjukkan lesi multipel yang mengarah pada diagnosis ensefalitis toksoplasma. Dokter menjelaskan bahwa kondisi tersebut terjadi akibat reaktivasi infeksi Toxoplasma gondii laten pada pasien dengan imunosupresi. Bentuk parasit apakah yang berperan sebagai sumber reaktivasi infeksi tersebut?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 38 · hlm. 7",
+      "options": [
+        "Takizoit yang berproliferasi secara aktif dalam sel pejamu",
+        "Bradizoit yang menetap dalam kista jaringan",
+        "Ookista yang mengandung sporozoit di lingkungan",
+        "Sporozoit yang dilepaskan dari ookista",
+        "Takizoit yang berada dalam sirkulasi darah"
+      ],
+      "correct": 1,
+      "explanation": "Sumber reaktivasi ensefalitis toksoplasma pada pasien HIV adalah bradizoit yang menetap dalam kista jaringan."
+    },
+    {
+      "id": 32,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang laki-laki berusia 34 tahun didiagnosis mengalami abses otak. Pada pemeriksaan histopatologi ditemukan adanya pembentukan pus yang menyebabkan pembesaran pusat nekrotik. Area nekrotik tersebut dikelilingi oleh makrofag dan fibroblas. Pada tahap ini, kapsul tipis yang tersusun atas fibroblas dan serat retikuler mulai berkembang secara bertahap. Berdasarkan gambaran histopatologi tersebut, pasien berada pada stadium pembentukan abses otak yang mana?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 39 · hlm. 8",
+      "options": [
+        "Stadium cerebritis dini",
+        "Stadium cerebritis lanjut",
+        "Stadium kapsul dini",
+        "Stadium kapsul lanjut"
+      ],
+      "correct": 1,
+      "explanation": "Pasien dengan penyakit sistemik ringan terkontrol obat (mis. DM tipe 2 terkontrol) termasuk ASA II."
+    },
+    {
+      "id": 33,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Seorang pria berusia 38 tahun, pekerja pabrik, datang ke IGD 15 menit setelah mata kanannya tersiram cairan pembersih yang berbahan natrium hidroksida (NaOH). Pasien mengeluh nyeri hebat, mata merah, berair, dan susah membuka matanya. Tindakan pertama yang dilakukan?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 40 · hlm. 8",
+      "options": [
+        "Melakukan pemeriksaan slit lamp dengan fluorensid",
+        "Memeriksa visus dan TIO",
+        "Menggunakan asam cuka encer untuk netralisasi",
+        "Melakukan irigasi dengan NaCl 0,9% atau Ringer Laktat dengan jumlah banyak",
+        "Bebat tekan dan rujuk"
+      ],
+      "correct": 3,
+      "explanation": "Pertolongan pertama trauma kimia basa (NaOH) mata: irigasi segera dengan NaCl 0,9% atau Ringer Laktat dalam jumlah banyak."
+    },
+    {
+      "id": 34,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Pasien Laki-laki usia 23 tahun dibawa ke rumah sakit dengan luka di leher, keluarga menemukan pasien di dalam kamar dengan luka di leher dan pisau ditangan, saat di anamnesis pasien mengatakan bahwa dia mendapatkan bisikan jika dia tidak bunuh diri maka istri dan anaknya akan dibunuh ini termasuk gangguan apa",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 41 · hlm. 8",
+      "options": [
+        "Depresi dengan gangguan psikotik",
+        "Skizofrenia paranoid",
+        "Gangguan psikotik lir-skizofrenia akut",
+        "Skizofrenia hebefrenik",
+        "Gangguan afektif Bipolar"
+      ],
+      "correct": 1,
+      "explanation": "Gejala psikotik ≥1 bulan dengan waham kejar dan halusinasi auditorik perintah (command hallucination) khas untuk Skizofrenia Paranoid."
+    },
+    {
+      "id": 35,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seseorang mau di op, ada riwayat sakit tapi terkontrol obat, ASA derajat berapa?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 43 · hlm. 8",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correct": 1,
+      "explanation": "Pasien dengan penyakit sistemik ringan terkontrol obat (mis. DM tipe 2 terkontrol) termasuk ASA II."
+    },
+    {
+      "id": 36,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang pasien dengan tekanan darah 130/85 mmHg, ICP 24 dan data data lain, Berapa nilai CPPnya?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 44 · hlm. 8",
+      "options": [
+        "76",
+        "100",
+        "106",
+        "124",
+        "61"
+      ],
+      "correct": 0,
+      "explanation": "MAP = (130 + 2×85) / 3 = 100 mmHg. CPP = MAP − ICP = 100 − 24 = 76 mmHg."
+    },
+    {
+      "id": 37,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Ada pasien laki laki Laki-laki. Pasien berbicara tidak lancar, ketika diminta secara verbal untuk menggerakan tangannya yang sehat pasien tidak mengerti. Tidak bisa mengulang kata. Apakah gangguan yang diderita pasien?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 45 · hlm. 9",
+      "options": [
+        "Afasia konduksi",
+        "Afasia Broca",
+        "Afasia anomis",
+        "Afasia global",
+        "Afasia Wernicke"
+      ],
+      "correct": 2,
+      "explanation": "Gangguan kelancaran, pemahaman, repetisi, dan penamaan secara bersamaan adalah Afasia Global."
+    },
+    {
+      "id": 38,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Obat SSRI yg aman buat ibu hamil dan menyusui",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 46 · hlm. 9",
+      "options": [
+        "Sertralin",
+        "Fluoxetin",
+        "Citalopram",
+        "Venlafaxin",
+        "Amitriptilin"
+      ],
+      "correct": 0,
+      "explanation": "Sertraline adalah SSRI lini pertama untuk kehamilan dan laktasi karena ekskresi ke ASI paling rendah."
+    },
+    {
+      "id": 39,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang bayi perempuan, berusia 3 bulan, dibawa ke poliklinik bedah karena terdapat benjolan di daerah belakang kepala. Hasil pemeriksaan didapatkan benjolan di occipital, diameter 5 cm, transiluminasi (-), lingkar kepala dan ubun-ubun normal. Pasien dilahirkan dari ibu, berusia 21 tahun, G2P0A1, dengan riwayat persalinan lama, bayi lahir spontan, menangis kuat.Apakah diagnosis bayi tersebut?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 47 · hlm. 9",
+      "options": [
+        "Hidrocephalus",
+        "Meningomielocele",
+        "Meningoencephalocele",
+        "Microcphali",
+        "Meningocele"
+      ],
+      "correct": 4,
+      "explanation": "Kunci tercatat pada dokumen: e. Meningocele"
+    },
+    {
+      "id": 40,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Bagaimana mekanisme kerja benzodiazepin dalam meningkatkan efek inhibisi melalui reseptor GABA-A?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 47 · hlm. 9",
+      "options": [
+        "Menghambat pembukaan kanal ion Cl⁻ sehingga meningkatkan eksitasi neuron.",
+        "Meningkatkan frekuensi pembukaan kanal ion Cl⁻ pada reseptor GABA-A ketika GABA berikatan.",
+        "Meningkatkan durasi pembukaan kanal ion Cl⁻ secara langsung tanpa memerlukan GABA.",
+        "Menghambat kerja neurotransmiter GABA pada reseptor GABA-A.",
+        "Membuka kanal ion Na⁺ sehingga menyebabkan depolarisasi membran neuron."
+      ],
+      "correct": 1,
+      "explanation": "Benzodiazepin meningkatkan FREKUENSI pembukaan kanal Cl⁻ pada reseptor GABA-A (memerlukan GABA)."
+    },
+    {
+      "id": 41,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Apakah pemeriksaan gold standar untuk trauma kepala",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 48 · hlm. 9",
+      "options": [
+        "USG Kepala",
+        "Head CT Scan",
+        "Angiografi",
+        "Skull X-Ray",
+        "Head MRI"
+      ],
+      "correct": 1,
+      "explanation": "Gold standard evaluasi awal trauma kepala akut adalah Head CT scan non-kontras."
+    },
+    {
+      "id": 42,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Apa keuntungan anestesi Regional dibandingkan anestesi Spinal",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 49 · hlm. 10",
+      "options": [
+        "Mengurangi polusi obat inhalasi anestesi",
+        "Mengurangi volume dosis obat",
+        "Efektif dilakukan di semua jenis prosedur",
+        "Onset obat anestesi jauh lebih cepat dibandingkan anestesi spinal",
+        "Bisa mengubah cara pengelolaan jalan napas"
+      ],
+      "correct": 0,
+      "explanation": "Keuntungan anestesi regional: mengurangi polusi obat inhalasi anestesi di kamar operasi."
+    },
+    {
+      "id": 43,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Obat demensia Alzheimer termasuk kedalam golongan",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 50 · hlm. 10",
+      "options": [
+        "Inhibitor asetilkolinesterase",
+        "ACTH",
+        "Agonis dopamin",
+        "NMDR",
+        "Ester"
+      ],
+      "correct": 0,
+      "explanation": "Lini pertama Alzheimer ringan–sedang adalah inhibitor asetilkolinesterase (donepezil, rivastigmin, galantamin)."
+    },
+    {
+      "id": 44,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Mengapa pengobatan penyakit parkinson dengan Levodopa mutlak harus dikombinasikan dengan DOPA Decarboxylase Inhibitor (seperti Benserazide atau Carbidopa)?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 51 · hlm. 10",
+      "options": [
+        "Mencegah eksresi levodopa di ginjal",
+        "Meningkatkan metabolisme di hati",
+        "Meningkatkan degradasi oleh MAO-B",
+        "Mempercepat pengosongan lambung",
+        "Mencegah metabolime levodopa di perifer"
+      ],
+      "correct": 4,
+      "explanation": "DOPA decarboxylase inhibitor (carbidopa/benserazide) mencegah metabolisme levodopa di perifer sebelum masuk ke otak."
+    },
+    {
+      "id": 45,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Pasien datang ke IGD dengan keluhan nyeri kepala hebat, demam, dan kaku kuduk. Dokter mencurigai meningitis dan merencanakan pungsi lumbal. Sebelum tindakan, dokter mempertimbangkan pemeriksaan pencitraan. Apakah tujuan utama pemeriksaan pencitraan tersebut?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 52 · hlm. 10",
+      "options": [
+        "Menentukan jenis bakteri penyebab meningitis.",
+        "Menilai adanya peningkatan tekanan intrakranial dan efek massa yang berisiko menyebabkan herniasi otak.",
+        "Menentukan kadar protein dan glukosa cairan serebrospinal.",
+        "Menilai derajat inflamasi pada meningen.",
+        "Menentukan lokasi terbaik untuk melakukan pungsi lumbal."
+      ],
+      "correct": 1,
+      "explanation": "CT scan sebelum pungsi lumbal bertujuan menilai efek massa/peningkatan TIK yang berisiko herniasi otak."
+    },
+    {
+      "id": 46,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Pada Seorang Pasien Dilakukan Pemeriksaan Patologi Anatomi dan ditemukan tanda Whorls, Apa Diagnosanya Yang Paling Mungkin? (Soalnya lebih panjang sebenarnya tapi yang pasti poinnya seperti ini)",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 53 · hlm. 10",
+      "options": [
+        "Meningioma",
+        "Astrositoma",
+        "Neurofibroma",
+        "Schwannoma",
+        "Carcinoma"
+      ],
+      "correct": 0,
+      "explanation": "Tanda whorls dan psammoma bodies pada PA tumor intrakranial khas untuk Meningioma."
+    },
+    {
+      "id": 47,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Dimana Lcs diabsorpsi ?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 54 · hlm. 10",
+      "options": [
+        "Vili Aracnoid / Granulasi Aracnoid",
+        "Ventrikel 4",
+        "Ventrikel 3",
+        "Aquaeductus Sylvii"
+      ],
+      "correct": 0,
+      "explanation": "CSS diabsorpsi ke sistem vena melalui vili/granulasi araknoid di sinus sagitalis superior."
+    },
+    {
+      "id": 48,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Refleks pupil pasien negatif, saraf cranial mana yang terkena?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 55 · hlm. 11",
+      "options": [
+        "N. Il dan III",
+        "N. III, IV, VI, VIII",
+        "N. IX dan X",
+        "N. III, V, VI, VIII",
+        "N. I, II, III, IV"
+      ],
+      "correct": 0,
+      "explanation": "Refleks pupil melibatkan N. II (aferen) dan N. III (eferen)."
+    },
+    {
+      "id": 49,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Manakah pemeriksaan radiologis berikut yang tidak digunakan untuk mengevaluasi trauma servikal?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 56 · hlm. 11",
+      "options": [
+        "AP Lateral View",
+        "Open Mouth View",
+        "Swimmer's View",
+        "Panoramic View",
+        "Oblique View"
+      ],
+      "correct": 3,
+      "explanation": "Panoramic view digunakan untuk radiologi gigi/rahang, bukan untuk evaluasi trauma servikal."
+    },
+    {
+      "id": 50,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Nn. R 25 tahun mengeluhkan kekhawatiran yang berlebihan selama 8 bulan mengenai pekerjaan, kesehatan orang tua, keuangan, dan masa depannya. Ia mengatakan bahwa kekhawatiran tersebut sulit dikendalikan. Ia juga mengalami ketegangan otot, mudah lelah, sulit berkonsentrasi, dan gangguan tidur. Diagnosis yang paling mungkin adalah:",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 57 · hlm. 11",
+      "options": [
+        "Panic disorder",
+        "Generalized anxiety disorder",
+        "Specific phobia",
+        "Social anxiety disorder",
+        "Adjustment disorder"
+      ],
+      "correct": 1,
+      "explanation": "Pasien dengan penyakit sistemik ringan terkontrol obat (mis. DM tipe 2 terkontrol) termasuk ASA II."
+    },
+    {
+      "id": 51,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Seorang laki-laki berusia 35 tahun datang ke rumah sakit dengan keluhan kejang sejak 3 bulan terakhir. Pasien juga mengeluhkan sakit kepala yang semakin memberat. Pemeriksaan MRI menunjukkan massa pada lobus frontal. Hasil pemeriksaan histopatologi menunjukkan jaringan kapiler halus bercabang menyerupai kawat ayam (chicken-wire vessels). Apakah diagnosis histopatologi yang paling mungkin?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 58 · hlm. 11",
+      "options": [
+        "Astrocytoma",
+        "Oligodendroglioma",
+        "Ependymoma",
+        "Meningioma",
+        "Glioblastoma"
+      ],
+      "correct": 1,
+      "explanation": "Kapiler bercabang menyerupai chicken wire dan halo perinuklear khas untuk Oligodendroglioma."
+    },
+    {
+      "id": 52,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang pasien mengalami abses otak. Pada pemeriksaan histopatologi ditemukan jaringan granulasi yang mulai membentuk dinding pembatas di sekitar kumpulan pus.",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 59 · hlm. 11",
+      "options": [
+        "Serebritis dini (early cerebritis)",
+        "Serebritis lanjut (late cerebritis)",
+        "Kapsul dini (early capsule formation)",
+        "Kapsul lanjut (late capsule formation)",
+        "Resolusi abses"
+      ],
+      "correct": 2,
+      "explanation": "Jaringan granulasi yang mulai membatasi pus menandakan stadium kapsul dini (early capsule formation)."
+    },
+    {
+      "id": 53,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Jika ada ditemukan anestesi/parestesia dari umbilikus ke bawah, lesi yang terjadi terletak di…",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 60 · hlm. 11",
+      "options": [
+        "T11",
+        "T9",
+        "T10",
+        "T12",
+        "T8"
+      ],
+      "correct": 2,
+      "explanation": "Kunci sensorik dermatom setinggi umbilikus adalah T10."
+    },
+    {
+      "id": 54,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Struktur apa yang berperan sebagai tempat penyerapan cairan serebrospinal (LCS) ke dalam sistem vena?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 62 · hlm. 12",
+      "options": [
+        "Pleksus koroideus",
+        "Granulasi araknoid",
+        "Vili pia mater",
+        "Ruang subaraknoid",
+        "Sinus kavernosus"
+      ],
+      "correct": 1,
+      "explanation": "CSS diabsorpsi ke sistem vena melalui vili/granulasi araknoid di sinus sagitalis superior."
+    },
+    {
+      "id": 55,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang perempuan berusia 20 tahun datang ke rs dengan keluhan nyeri kepala, nyeri dirasakan di satu sisi kepala dan berdenyut denyut. sebelum keluhan nyeri datang, pasien merasa penglihatannya kabur dan ada garis garis pada lapang pandangnya. apa diagnosa pasien tersebut",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 63 · hlm. 12",
+      "options": [
+        "Nyeri kepala cluster",
+        "Migrain klasik",
+        "TTH",
+        "Migrain dengan aura",
+        "Vertigo"
+      ],
+      "correct": 3,
+      "explanation": "Nyeri kepala unilateral berdenyut didahului gangguan visual (aura) adalah Migrain dengan aura."
+    },
+    {
+      "id": 56,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang wanita lansia yang mengalami demensia alzheimer memiliki gejala yang memperparah yaitui depresi dan anhedonia. Apa tatalaksana obat sebagai terapi lini pertamanya??",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 64 · hlm. 12",
+      "options": [
+        "Paroxetin",
+        "Citalopram",
+        "Venlafaxin",
+        "Setraline",
+        "Amitriptyline"
+      ],
+      "correct": 3,
+      "explanation": "Sertraline adalah antidepresan lini pertama pada lansia/demensia dengan gejala depresi (BPSD)."
+    },
+    {
+      "id": 57,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 24 tahun, dibawa ke RS karena jatuh dari ketinggian 4 m saat melakukan pekerjaan bangunan. Pasien mengeluh tidak dapat menggerakkan kedua kakinya. Hasil pemeriksaan fisik didapatkan GCS 15, sensasi nyerlsetinggi pubis ke bawah kedua kaki flaccid, fidak ada refleks sfingter ani. Dimanakah kemungkinan letak cedera yang dialami?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 65 · hlm. 12",
+      "options": [
+        "Thoracal",
+        "Cervical",
+        "Lumbal",
+        "Sacral",
+        "Cranium"
+      ],
+      "correct": 2,
+      "explanation": "Paraplegia flaksid dengan hilangnya sensasi pubis ke bawah dan refleks sfingter ani mengarah ke cedera lumbal."
+    },
+    {
+      "id": 58,
+      "topic": "Psikiatri Forensik",
+      "question": "Seorang perempuan menangis histeris melapor ke polisi bahwa dirinya, korban perkosaan, Polisi mencatat semua kropslogis kejadian dan membuat surat permintaan sisum, et repettaa ke dokter, Hasil visum, et repertum, menyatakan tidak ada tanda tanda kekerasan fisik di tubuh korban. Tapi korban tetap bersikeras bahwa dia diperkosa, dia ditipu, dia dimanipulasi dia ingin sekali mengakhirı, hidupnya. Karena kejadian ini peranan psikiatri forensik diperlukan dalam bidang",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 66 · hlm. 12",
+      "options": [
+        "Psikiatri forensik bidang pidana",
+        "Peikiatri forensik bidang perdata",
+        "Psikiatri forensik bidang administratif",
+        "Psikiatri forensik bidang etika",
+        "Tidak perlu psikiatri forensik"
+      ],
+      "correct": 0,
+      "explanation": "Laporan dugaan tindak pidana (perkosaan) dan evaluasi kejiwaan korban untuk kepentingan peradilan termasuk ruang lingkup psikiatri forensik bidang pidana."
+    },
+    {
+      "id": 59,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Kelainan kongenital ketika rongga ventrikel otak hanya terbentuk satu disebut ...",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 68.2 · hlm. 13",
+      "options": [
+        "Hidrosefalus",
+        "Holoprosensefali",
+        "Hidranensefali",
+        "Porensefali",
+        "Skizensefali"
+      ],
+      "correct": 1,
+      "explanation": "Kelainan kongenital dengan hanya satu rongga ventrikel otak disebut Holoprosensefali."
+    },
+    {
+      "id": 60,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Tes untuk mendeteksi apakah leukimia sudah menyebar ke sistem saraf pusat",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 69 · hlm. 13",
+      "options": [
+        "tes lumbal pungsi",
+        "tes darah",
+        "tes romberg",
+        "tes kernig"
+      ],
+      "correct": 0,
+      "explanation": "Deteksi penyebaran leukemia ke SSP dilakukan dengan analisis cairan serebrospinal (lumbal pungsi)."
+    },
+    {
+      "id": 61,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Hasil diagnostik sementara pada seorang pasien laki-laki (20 tahun) adalah memgalami mengigitis. Diagnostik laboratorium dari spesimen lesi, menggambarkan adanya diplococcus Gram negatif dengan banyak sel-sel PMN. Media kultur apa, yang sesuai untuk isiolasi dan identifikasi agen bakteri penyebab?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 70 · hlm. 13",
+      "options": [
+        "Thayer Martin",
+        "Cysteine-Trypticase",
+        "Mac Conkey",
+        "Eosin methilen blue",
+        "Manithol salt agar"
+      ],
+      "correct": 0,
+      "explanation": "Neisseria meningitidis (diplococcus Gram negatif) dibiakkan pada media selektif Thayer-Martin."
+    },
+    {
+      "id": 62,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang laki laki umur 62 ingin melakukan tatalaksana operasi, punya DM 2 tapi terkontrol dengan konsumsi obat. Klasifikask ASA berapa?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 71 · hlm. 14",
+      "options": [
+        "ASA 1",
+        "ASA 2",
+        "ASA 3",
+        "ASA 4"
+      ],
+      "correct": 1,
+      "explanation": "Pasien dengan penyakit sistemik ringan terkontrol obat (mis. DM tipe 2 terkontrol) termasuk ASA II."
+    },
+    {
+      "id": 63,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "seorang laki usia 42 tahun dibawa ke igd rs karena mebgalami kejang berulang. mri diketahui massa pada lobus frontal. terdapat sel berinti bulat dengan halo perinuklear serta kapiler bercabang menyerupai chicken wire. dianosis berdasarkan histologi adalah",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 72 · hlm. 14",
+      "options": [
+        "meningioma",
+        "schwannoma",
+        "oligodendroglioma"
+      ],
+      "correct": 2,
+      "explanation": "Pasien dengan penyakit sistemik ringan terkontrol obat (mis. DM tipe 2 terkontrol) termasuk ASA II."
+    },
+    {
+      "id": 64,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Jenis nyeri apakah trigeminal neuralgia?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 73 · hlm. 14",
+      "options": [
+        "Nyeri nosiseptif",
+        "Nyeri neuropatik",
+        "Nyeri nosiplastik",
+        "Nyeri campuran",
+        "Nyeri inflamasi"
+      ],
+      "correct": 1,
+      "explanation": "Trigeminal neuralgia merupakan contoh klasik nyeri neuropatik (gangguan sistem somatosensorik)."
+    },
+    {
+      "id": 65,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Gangguan disosiatif yang masih terikat dengan adat dan budaya, disebut?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 74 · hlm. 14",
+      "options": [
+        "Trance",
+        "Fugue",
+        "Koro",
+        "Depersonalisasi",
+        "Derealisasi"
+      ],
+      "correct": 0,
+      "explanation": "Gangguan disosiatif yang erat kaitannya dengan adat/budaya setempat disebut Trance (kesurupan)."
+    },
+    {
+      "id": 66,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Pada pasien demensia dengan gangguan depresi, antidepresan apa yang menjadi pilihan utama untuk diberikan?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 75 · hlm. 14",
+      "options": [
+        "Amitriptilin",
+        "Escitlopram",
+        "Fluoksetin",
+        "Sertralin",
+        "Diazepam"
+      ],
+      "correct": 3,
+      "explanation": "Sertraline adalah antidepresan lini pertama pada lansia/demensia dengan gejala depresi (BPSD)."
+    },
+    {
+      "id": 67,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Obat antidepresi SSRI pilihan lini pertama untuk ibu hamil",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 77 · hlm. 15",
+      "options": [
+        "Fluoxetin",
+        "Sertralin",
+        "Escitalopram",
+        "Fluvoxamin"
+      ],
+      "correct": 1,
+      "explanation": "Kunci tercatat pada dokumen: B. Sertralin"
+    },
+    {
+      "id": 68,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Nn. 35 tahun mengalami insomnia kronis. Ia mengeluhkan pikiran yang terus aktif menjelang tidur, ketegangan, dan kesulitan mempertahankan tidur meskipun memiliki kesempatan tidur yang cukup. Mekanisme yang paling sesuai untuk menjelaskan kondisi tersebut adalah:",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 78 · hlm. 15",
+      "options": [
+        "Penurunan aktivitas sistem arousal yang menyebabkan berkurangnya kemampuan otak mempertahankan tidur",
+        "Peningkatan keadaan hyperarousal yang melibatkan aktivasi kognitif dan fisiologis sehingga menghambat proses tidur",
+        "Peningkatan aktivitas neuron GABAergik pada ventrolateral preoptic nucleus (VLPO) yang menghambat sistem promosi tidur",
+        "Penurunan aktivitas sistem oreksin secara berlebihan yang menyebabkan peningkatan kewaspadaan pada malam hari",
+        "Peningkatan sekresi melatonin yang menyebabkan aktivasi sistem saraf simpatis dan fragmentasi tidur"
+      ],
+      "correct": 1,
+      "explanation": "Patofisiologi insomnia kronis didominasi keadaan hyperarousal kognitif dan fisiologis yang menghambat proses tidur."
+    },
+    {
+      "id": 69,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Terdapat seseorang laki laku dengan gejala kejang dan demam tiba tiba. Saat dilakukan radiologi, ditemukan lesi pada TW2/FLAIR, DWI ada difus, dan SWI tampak pendarahan ringan. Yang menyebabkan gejala di atas adalah",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 79 · hlm. 15",
+      "options": [
+        "Javanese encephalitis",
+        "HSV-1",
+        "VZV",
+        "Tuberkulosis",
+        "ADEM"
+      ],
+      "correct": 1,
+      "explanation": "HSV-1 khas menimbulkan lesi temporal medial/insula dengan perdarahan ringan pada SWI."
+    },
+    {
+      "id": 70,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang wanita berusia 60 tahun datang ke poliklinik dengan keluhan telapak kaki terasa kebas sejak beberapa bulan terakhir. Pasien memiliki riwayat diabetes melitus (DM) tipe 2 sejak 8 tahun yang lalu. Pemeriksaan fisik untuk menilai gangguan sensibilitas protektif pada telapak kaki pasien yaitu…",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 80 · hlm. 15",
+      "options": [
+        "Tes monofilamen 10g",
+        "Tinel test",
+        "Brudzinski test",
+        "Romberg test",
+        "Tes refleks tendon Achilles"
+      ],
+      "correct": 0,
+      "explanation": "Tes monofilamen 10 g menilai hilangnya sensasi protektif pada neuropati diabetik."
+    },
+    {
+      "id": 71,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Pasien laki laki Storek, gabisa bicara, ga ngerti kalau dikasih perintah, gabisa mengulangi ucapan, gabisa menyebut nama sebuat benda yg ditunjuk. afasia jenis....",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 81 · hlm. 15",
+      "options": [
+        "Afasia Global",
+        "Afasia Broca",
+        "Afasia Wernick",
+        "Afasia Konduksi",
+        "Afasia Anomik"
+      ],
+      "correct": 0,
+      "explanation": "Gangguan kelancaran, pemahaman, repetisi, dan penamaan secara bersamaan adalah Afasia Global."
+    },
+    {
+      "id": 72,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Terapi untuk demensia alzheimer golongan ringan sampai sedang sebagai first line adalah...",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 82 · hlm. 16",
+      "options": [
+        "Topical steroid",
+        "Inhibitor asetilkolinesterase",
+        "Antagonis reseptor NMDA"
+      ],
+      "correct": 1,
+      "explanation": "Lini pertama Alzheimer ringan–sedang adalah inhibitor asetilkolinesterase (donepezil, rivastigmin, galantamin)."
+    },
+    {
+      "id": 73,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Tumor jinak pada mata yang harus diperiksa di laboratorium PA karena bersifat precancer adalah...",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 83 · hlm. 16",
+      "options": [
+        "Squamous papilloma",
+        "Sebarrhoic keratosis",
+        "Inverted follicle keratosis",
+        "Keratoacanthoma",
+        "Actinic keratosis"
+      ],
+      "correct": 4,
+      "explanation": "Actinic keratosis bersifat prakanker (precancer) sehingga perlu eksisi dan pemeriksaan PA."
+    },
+    {
+      "id": 74,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 30 tahun, dibawa ke IGD RS, karena mengalami trauma kapitis. Pada lubang hidung mengalir cairan jernih, yang diduga cairan otak. Apakah pemeriksaan yang disarankan untuk memastikan cairan tersebut adalah cairan otak?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 84 · hlm. 16",
+      "options": [
+        "Albumin",
+        "Globulin",
+        "Transthyretin",
+        "Hitung jumlah sel",
+        "Analisis sel"
+      ],
+      "correct": 2,
+      "explanation": "Protein spesifik cairan serebrospinal (CSS) untuk membedakannya dari rinorea biasa adalah transthyretin (dan β2-transferrin)."
+    },
+    {
+      "id": 75,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang laki-laki 40 tahun datang ke IGD RS dengan gejala trismus, risus sardonicus dan spasme otot. Ada riwayat kaki tertusuk paku berkarat 10 hari sebelumnya. Mekanisme apa yang membuat toksin seperti itu?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 85 · hlm. 16",
+      "options": [
+        "Meningkatkan aktivitas asetilkolinesterase di sinaps neuromuskular",
+        "Meningkatkan dopamin antagonis",
+        "Menghambat pelepasan asetilkolin di NMJ",
+        "Demielinasi sistem saraf",
+        "Menghambat interneurons dan pelepasan Glisin dan GABA"
+      ],
+      "correct": 4,
+      "explanation": "Toksin tetanus (tetanospasmin) menghambat interneuron dan pelepasan neurotransmiter inhibitorik glisin serta GABA."
+    },
+    {
+      "id": 76,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki berumur 27 tahun dengan hasil MRI otak diduga ada massa. Hasil pemeriksaan lumbal pungsi cairan otak keruh dan viskositasnya meningkat, dicurigai adanya infeksi jamur. Pewarnaan cairan otak yang bisa mendeteksi adanya infeksi jamur pada cairan otak adalah…",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 86 · hlm. 16",
+      "options": [
+        "Sudan india",
+        "Giemsa",
+        "Eosin",
+        "Tinta india",
+        "Wright"
+      ],
+      "correct": 3,
+      "explanation": "Pewarnaan Tinta India (India ink) digunakan untuk mendeteksi kapsul jamur Cryptococcus neoformans pada CSS."
+    },
+    {
+      "id": 77,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki diantar oleh keluarganya karena dalam satu minggu ini tidak mau makan dan tidak mau bicara. Sudah lebih dari 1 bulan ini pasien sering ditemukan oleh keluarganya sedang berdiri selama lebih dari 2 jam di dalam kamarnya. Saat dilakukan wawancara pasien tidak menjawab pertanyaan pemeriksa. Ketika Pemeriksa mengangkat ke atas tangan pasien,pasien tetap mempertankan tangannya di atas walaupun pemeriksa telah melepaskan tangan pasien. Kesadaran pasien compos mentis, tanda vital dalam batas normal. Dari deskripsi diatas diagnosa yang tepat untuk pasien diatas adalah :",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 89 · hlm. 17",
+      "options": [
+        "Skizofrenia Paranoid",
+        "Skizofrenia katatonik",
+        "Gangguan waham menetap",
+        "Depresi berat dengan gejala psikotik",
+        "Skizofrenia Hebefrenik."
+      ],
+      "correct": 1,
+      "explanation": "Stupor, mutisme, negativisme, dan waxy flexibility pada kesadaran compos mentis khas untuk Skizofrenia Katatonik."
+    },
+    {
+      "id": 78,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Ada pasien koma, di cek refleks pupilnya. Refleksnya hasilnya negatif. Nervus cranialis yang berfungsi untuk refleks tersebut adalah",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 90 · hlm. 17",
+      "options": [
+        "Nervus II dan III",
+        "IV dan V",
+        "V dan VI",
+        "IX dan X",
+        "V dan VII"
+      ],
+      "correct": 0,
+      "explanation": "Refleks pupil melibatkan N. II (aferen) dan N. III (eferen)."
+    },
+    {
+      "id": 79,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang laki-laki berusia 83 tahun dibawa ke IGD dengan keluhan akut berat. Pasien memiliki riwayat gangguan kognitif ringan (mild cognitive impairment) dan gangguan pendengaran. Selama perawatan, pasien diberikan difenhidramin untuk mengurangi keluhan yang dialaminya. Pada hari kedua perawatan, pasien mengalami perubahan status mental akut berupa kebingungan, sulit memusatkan perhatian, dan disorientasi. Berdasarkan kasus tersebut, manakah kombinasi faktor predisposisi dan faktor pencetus delirium yang paling tepat? (maaf kurang lengkap tapi intinya gini)",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 91 · hlm. 18",
+      "options": [
+        "Usia lanjut dan gangguan kognitif ringan sebagai faktor predisposisi, serta pemberian difenhidramin sebagai faktor pencetus.",
+        "Gangguan pendengaran dan pemberian difenhidramin sebagai faktor predisposisi, serta usia lanjut sebagai faktor pencetus.",
+        "Usia lanjut dan pemberian difenhidramin sebagai faktor predisposisi, serta gangguan kognitif ringan sebagai faktor pencetus.",
+        "Gangguan kognitif ringan sebagai faktor pencetus, serta gangguan pendengaran dan usia lanjut sebagai faktor predisposisi.",
+        "Usia lanjut sebagai faktor pencetus, serta gangguan kognitif ringan dan pemberian difenhidramin sebagai faktor predisposisi."
+      ],
+      "correct": 0,
+      "explanation": "Faktor predisposisi bersifat kronis/intrinsik (usia lanjut, MCI, gangguan pendengaran); faktor pencetus bersifat akut seperti obat antikolinergik (difenhidramin)."
+    },
+    {
+      "id": 80,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Penyakit CLM di epidermis disebabkan oleh infeksi",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 92 · hlm. 18",
+      "options": [
+        "Ancylostoma Caninum",
+        "Ancylostoma Barisiliense",
+        "Enterobius vermicularis",
+        "Toxoplasma gandii"
+      ],
+      "correct": 1,
+      "explanation": "Cutaneous Larva Migrans (CLM) paling sering disebabkan oleh larva Ancylostoma braziliense."
+    },
+    {
+      "id": 81,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki usia 45 tahun mengalami kecelakaan motor 3 jam yang lalu dan saat ini mengeluhkan nyeri kepala. Pada pemeriksaan fisik didapatkan GCS 15 dan hasil pemeriksaan CT scan menunjukkan lesi lenticular shaped (biconvex) di convexitas fronto-occipital kanan, kompresi parenkim cerebri, effacement cerebral sulci ipsilateral, tak tampak midline shift. Pada bone window CT scan tampak fraktur linier. Diagnosis paling mungkin adalah...",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 93 · hlm. 18",
+      "options": [
+        "Perdarahan intraserebral",
+        "Perdarahan subarakhnoid",
+        "Hematoma subdural",
+        "Hematoma epidural",
+        "Higroma subdural"
+      ],
+      "correct": 3,
+      "explanation": "Lesi biconvex (lenticular shaped) disertai fraktur linier khas untuk Hematoma Epidural."
+    },
+    {
+      "id": 82,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "golongan obat yg diindikasikan untuk membatalkan serangan migren akut, bukan sebagai profilaksis adalah…",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 97 · hlm. 19",
+      "options": [
+        "triptan",
+        "calsium channel blocker",
+        "antikonvulsan",
+        "beta blocker",
+        "antidepressan"
+      ],
+      "correct": 0,
+      "explanation": "Kunci tercatat pada dokumen: a. triptan"
+    },
+    {
+      "id": 83,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Nn. Q 35 tahun mengalami kesulitan memulai tidur selama 5 bulan. la membutuhkan waktu sekitar 100 menit untuk tertidur. tetapi setelah tertidur dapat mempertahankan tidurnya hingga pagi. Evaluasi tidak menemukan gangguan tidur lain atau kondisi medis yang mendasari, CBT-I telah diberikan, dan dokter mempertimbangkan terapi farmakologis jangka pendek. Obat yang paling sesuai adalah:",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 98 · hlm. 19",
+      "options": [
+        "Doxepin 6 mg sebelum tidur",
+        "Zolpidem lepas segera 5 mg sebelum tidur",
+        "Zolpidem lepas terkendali 12,5 mg sebelum tidur",
+        "Diazepam 10 mg sebelum tidur",
+        "Trazodone 100 mg sebelum tidur"
+      ],
+      "correct": 1,
+      "explanation": "Untuk insomnia onset tidur tanpa masalah mempertahankan tidur, zolpidem lepas segera 5 mg sebelum tidur adalah pilihan yang sesuai."
+    },
+    {
+      "id": 84,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "laki-laki usia 63 tahun stroke iskemik, ketika ditanya tidak menjawab, ketika diberi perintah untuk menggerakkan bagian tubuhnya juga tidak bisa memahami/mengikuti perintah tersebut, kira-kira termasuk afasia jenis apa? (kurang lebih begini soalnya)",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 100 · hlm. 19",
+      "options": [
+        "afasia global",
+        "afasia broca",
+        "afasia wernicke"
+      ],
+      "correct": 0,
+      "explanation": "Gangguan kelancaran, pemahaman, repetisi, dan penamaan secara bersamaan adalah Afasia Global."
+    },
+    {
+      "id": 85,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Sistem scoring yang digunakan untuk menentukan pasien anak pindah ruangan",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 101 · hlm. 19",
+      "options": [
+        "Hollmen score",
+        "Aldrete score",
+        "FLACC",
+        "Bromage score",
+        "Steward score"
+      ],
+      "correct": 4,
+      "explanation": "Skor pemulihan pasca anestesi umum khusus anak adalah Steward Recovery Score."
+    },
+    {
+      "id": 86,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "laki-laki, datang ke igd dengan keluhan mata kanan merah dan nyeri karna terkena bola, mata bengkak dan berair. hasil pemeriksaan ttv (jujur ga apal tapi semua masih dalam batas normal). ada hasil pemeriksaan oftalmologi juga. terus mata nya tampak akumulasi darah 1/3 - 1/2. ini termasuk hifema berapa?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 102 · hlm. 20",
+      "options": [
+        "hifema 0",
+        "hifema I",
+        "hifema II",
+        "hifema III",
+        "hifema IV"
+      ],
+      "correct": 2,
+      "explanation": "Akumulasi darah 1/3–1/2 bilik mata depan termasuk Hifema derajat II."
+    },
+    {
+      "id": 87,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang laki-laki berusia 25 tahun diamankan petugas keamanan setelah mengamuk dan melakukan penganiayaan berat terhadap beberapa warga di area pertokoan. Korban mengeluhkan pelaku tiba-tiba menyerang tanpa provokasi. Saat ditangkap, pelaku menunjukkan kekebalan terhadap rasa sakit yang ekstrem (analgesia), kekuatan fisik luar biasa hingga membutuhkan 5 petugas polisi untuk menahannya, serta mengalami nistagmus vertikal dan horizontal (rotary nystagmus). Pada pemeriksaan toksikologi urin, ditemukan metabolit Phencyclidine (PCP). Apakah mekanisme kerja zat utama yang memicu analgesia dan disosiasi berat pada pelaku ini?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 104 · hlm. 20",
+      "options": [
+        "Agonis penuh reseptor Mu-Opioid",
+        "Antagonis non-kompetitif reseptor NMDA (N-methyl-D-aspartate)",
+        "Inhibitor reuptake serotonin selektif",
+        "Agonis reseptor GABA-B",
+        "Antagonis reseptor Histamin H1"
+      ],
+      "correct": 1,
+      "explanation": "PCP bekerja sebagai antagonis non-kompetitif reseptor NMDA, menimbulkan analgesia disosiatif, perilaku agresif, dan nistagmus vertikal/horizontal."
+    },
+    {
+      "id": 88,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Infeksi meningitis akibat C. neoformans melibatkan reseptor mannose yang berperan sebagai pengenal agen jamur dan ekspresi pada jaringan limfoid. Faktor apa yang mampu mengikat sel jamur dan memediasi pembersihan paru?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 105 · hlm. 20",
+      "options": [
+        "Sitokin proinflamasi IL-1",
+        "Sitokin proinflamasi sel T",
+        "Sel T CD4+",
+        "Limfosit T CD4+",
+        "Limfosit CD8+"
+      ],
+      "correct": 2,
+      "explanation": "Kunci dokumen memilih C. Sel T CD4+, berperan penting pada imunitas seluler terhadap infeksi Cryptococcus neoformans."
+    },
+    {
+      "id": 89,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Alkisah ada pasien Bells Palsy secara umum tanpa indikasi demam dan lainnya. Tatalaksananya apaa?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 107 · hlm. 20",
+      "options": [
+        "Kortikosteroid oral + Pelindung mata",
+        "Asiklovir monoterapi",
+        "Plasmhosis",
+        "IgIV",
+        "Doa"
+      ],
+      "correct": 0,
+      "explanation": "Tatalaksana awal Bell's palsy tanpa indikasi infeksi virus adalah kortikosteroid oral dan pelindung mata."
+    },
+    {
+      "id": 90,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang laki laki 35 tahun datang ke klinik dengan keluhan nyeri kepala progresif, demam ringan, dan penurunan kesadaran. Pada pemeriksaan jaringan ditemukan eksudat di dasar otak disertai granuloma, sel raksasa tipe Langhans, dan nekrosis kaseosa. Komplikasi apa yang paling mungkin terjadi akibat gangguan cairan serebrospinal?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 108 · hlm. 20",
+      "options": [
+        "Hematoma subdural",
+        "Malformasi arteriovenosa",
+        "Hidrosefalus",
+        "Hematoma epidural",
+        "Siringomyelia"
+      ],
+      "correct": 2,
+      "explanation": "Pasien dengan penyakit sistemik ringan terkontrol obat (mis. DM tipe 2 terkontrol) termasuk ASA II."
+    },
+    {
+      "id": 91,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Obat SSRI yg aman buat ibu hamil dan menyusui",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 110 · hlm. 21",
+      "options": [
+        "Sertralin",
+        "Fluoxetin",
+        "Citalopram",
+        "Venlafaxin",
+        "Amitriptilin"
+      ],
+      "correct": 0,
+      "explanation": "Sertraline adalah SSRI lini pertama untuk kehamilan dan laktasi karena ekskresi ke ASI paling rendah."
+    },
+    {
+      "id": 92,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang pasien setelah kecelakan/jatuh terduduk mengalami paresis/kelemahan bagian extremitas bawah dan mulai dari setinggi umbilikus hingga kebawah kehilangan sensasi, lesi yang dialami pasien berada pada kunci sensori/dermatom apa?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 113.1 · hlm. 21",
+      "options": [
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11"
+      ],
+      "correct": 3,
+      "explanation": "Kunci sensorik dermatom setinggi umbilikus adalah T10."
+    },
+    {
+      "id": 93,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Obat lini pertama SRRI yang aman dan baik digunakan pada pasien ibu hamil dan menyusui adalah",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 113.2 · hlm. 21",
+      "options": [
+        "Lorazepam",
+        "Diazepam",
+        "Sertraline",
+        "Fluoxetine",
+        "Peroxetine"
+      ],
+      "correct": 2,
+      "explanation": "Sertraline adalah SSRI lini pertama untuk kehamilan dan laktasi karena ekskresi ke ASI paling rendah."
+    },
+    {
+      "id": 94,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Apakah yang benar mengenai tumor ganas palpebra",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 114 · hlm. 21",
+      "options": [
+        "markel ca",
+        "sebaseous adeno ca",
+        "basal ca",
+        "angiosarcoma"
+      ],
+      "correct": 2,
+      "explanation": "Basal cell carcinoma (BCC) adalah tumor ganas palpebra yang paling sering ditemukan."
+    },
+    {
+      "id": 95,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Refleks pupil px negatif, nah saraf kranial mana yg kena",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 116 · hlm. 22",
+      "options": [
+        "N.ix dan x",
+        "N.lll, V",
+        "N. I , II",
+        "II dan III",
+        "VI dan VII"
+      ],
+      "correct": 3,
+      "explanation": "Refleks pupil melibatkan N. II (aferen) dan N. III (eferen)."
+    },
+    {
+      "id": 96,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang anak laki-laki 2 tahun dibawa ke puskesmas karna blm dpt berbicara. Orang tua mengatakan anaknya jarang melakukan kontak mata, dipanggil tidak menoleh, tidak pernah menunjuk benda untuk menunjukkan sesuatu ke orangtuanya. Anak sering mengulang gerakan memutar roda mainan dalam waktu lama, dan menunjukkan reaksi berlebih saat rutinitasnya berubah. Orangtua jarang memberikan stimulasi mandiri. Apalah tindakan yang paling tepat dilakukan oleh dokter umum?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 119 · hlm. 22",
+      "options": [
+        "Menunggu anak sampai berusia 5 tahun karna diagnosis asd belum dapat dilakukan sebelumnya",
+        "Menegakkan diagnosis ASD karna menunjukkan gangguan ranah perkembangan",
+        "Menganjurkan kepada orangtua agar mengurangi interaksi dengan anak agar anak lebih mandiri",
+        "Melakukan skrining ASD menggunakan M CHAT-R/F dan merujuk untuk diagnostik",
+        "Langsung memberikan obat antipsikotik"
+      ],
+      "correct": 3,
+      "explanation": "Pada kecurigaan ASD usia 2 tahun, dokter umum melakukan skrining dengan M-CHAT-R/F lalu merujuk untuk diagnosis formal."
+    },
+    {
+      "id": 97,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang pasien dengan tekanan darah 130/85 mmHg, ICP 24, Berapa nilai CPPnya?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 121 · hlm. 22",
+      "options": [
+        "76",
+        "100",
+        "106",
+        "124",
+        "61"
+      ],
+      "correct": 0,
+      "explanation": "MAP = (130 + 2×85) / 3 = 100 mmHg. CPP = MAP − ICP = 100 − 24 = 76 mmHg."
+    },
+    {
+      "id": 98,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 30 tahun, dibawa ke IGD RS, karena mengalami trauma kapitis. Pada lubang hidung mengalir cairan jernih, yang diduga cairan otak. Apakah pemeriksaan yang disarankan untuk memastikan cairan tersebut adalah cairan otak?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 124 · hlm. 23",
+      "options": [
+        "Albumin",
+        "Hitung jumlah sel",
+        "Globulin Analisis sel",
+        "Transthyretin"
+      ],
+      "correct": 3,
+      "explanation": "Protein spesifik cairan serebrospinal (CSS) untuk membedakannya dari rinorea biasa adalah transthyretin (dan β2-transferrin)."
+    },
+    {
+      "id": 99,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang laki-laki berusia 34 tahun dengan HIV datang dengan keluhan sakit kepala dan demam disertai kelemahan anggota gerak kanan (hemiparesis dextra). Pemeriksaan MRI kepala menunjukkan gambaran ring-enhancing lesion pada ganglia basalis sinistra disertai edema perifokal. Pemeriksaan serologi menunjukkan Toxoplasma IgG positif. Apakah diagnosis yang paling mungkin pada pasien tersebut? Pilihan jawaban:",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 125 · hlm. 23",
+      "options": [
+        "Meningitis kriptokokus (Cryptococcus neoformans)",
+        "Ensefalitis toksoplasma (Toxoplasma gondii)",
+        "Limfoma primer sistem saraf pusat (Primary CNS lymphoma)",
+        "Meningitis tuberkulosis (Mycobacterium tuberculosis)",
+        "Progressive Multifocal Leukoencephalopathy (JC virus)"
+      ],
+      "correct": 1,
+      "explanation": "Pasien dengan penyakit sistemik ringan terkontrol obat (mis. DM tipe 2 terkontrol) termasuk ASA II."
+    },
+    {
+      "id": 100,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 30 tahun, dibawa ke IGD RS, karena mengalami trauma kapitis. Pada lubang hidung mengalir cairan jernih, yang diduga cairan otak. Apakah pemeriksaan yang disarankan untuk memastikan cairan tersebut adalah cairan otak?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 126 · hlm. 23",
+      "options": [
+        "Albumin",
+        "Hitung jumlah sel",
+        "Globulin Analisis sel",
+        "Transthyretin",
+        "Eritrosit"
+      ],
+      "correct": 3,
+      "explanation": "Protein spesifik cairan serebrospinal (CSS) untuk membedakannya dari rinorea biasa adalah transthyretin (dan β2-transferrin)."
+    },
+    {
+      "id": 101,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang laki-laki, berusia 30 tahun, dibawa ke IGD RS, karena mengalami trauma kapitis. Pada lubang hidung mengalir cairan jernih, yang diduga cairan otak. Apakah pemeriksaan yang disarankan untuk memastikan cairan tersebut adalah cairan otak?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 128 · hlm. 23",
+      "options": [
+        "Albumin",
+        "Hitung jumlah sel",
+        "Globulin Analisis sel",
+        "Transthyretin"
+      ],
+      "correct": 3,
+      "explanation": "Protein spesifik cairan serebrospinal (CSS) untuk membedakannya dari rinorea biasa adalah transthyretin (dan β2-transferrin)."
+    },
+    {
+      "id": 102,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang mahasiswa selalu menghindari presentasi karena takut teman-teman menganggap dirinya bodoh. la sebenarnya memahami materi dengan baik, namun saat harus bicara di depan kelas, ia mengalami tremor, keringat dingin, dan pikirannya kosong. Kondisi ini menyebabkan prestasi akademiknya menurun. Diagnosis yang paling mungkin adalah:",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 129 · hlm. 23",
+      "options": [
+        "Agorafobia",
+        "Social anxiety disorder",
+        "Generalized anxiety disorder",
+        "Panic attack",
+        "Specific phobia"
+      ],
+      "correct": 1,
+      "explanation": "Ketakutan ekstrem/penghindaran terhadap situasi sosial atau performa (presentasi) karena takut dinilai negatif adalah Fobia Sosial (Social Anxiety Disorder, F40.1)."
+    },
+    {
+      "id": 103,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Nn. R 25 tahun mengeluhkan kekhawatiran yang berlebihan selama 8 bulan mengenai pekerjaan, kesehatan orang tua, keuangan, dan masa depannya. Ia mengatakan bahwa kekhawatiran tersebut sulit dikendalikan. Ia juga mengalami ketegangan otot, mudah lelah, sulit berkonsentrasi, dan gangguan tidur. Diagnosis yang paling mungkin adalah:",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 132 · hlm. 24",
+      "options": [
+        "Panic disorder",
+        "Generalized anxiety disorder",
+        "Specific phobia",
+        "Social anxiety disorder",
+        "Adjustment disorder"
+      ],
+      "correct": 1,
+      "explanation": "Pasien dengan penyakit sistemik ringan terkontrol obat (mis. DM tipe 2 terkontrol) termasuk ASA II."
+    },
+    {
+      "id": 104,
+      "topic": "Psikiatri Forensik",
+      "question": "Seorang perempuan menangis histeris melapor ke polisi bahwa dirinya, korban perkosaan, Polisi mencatat semua kropslogis kejadian dan membuat surat permintaan sisum, et repettaa ke dokter, Hasil visum, et repertum, menyatakan tidak ada tanda tanda kekerasan fisik di tubuh korban. Tapi korban tetap bersikeras bahwa dia diperkosa, dia ditipu, dia dimanipulasi dia ingin sekali mengakhirı, hidupnya. Karena kejadian ini peranan psikiatri forensik diperlukan dalam bidang",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 134 · hlm. 24",
+      "options": [
+        "Psikiatri forensik bidang pidana",
+        "Peikiatri forensik bidang perdata",
+        "Psikiatri forensik bidang administratif",
+        "Psikiatri forensik bidang etika",
+        "Tidak perlu psikiatri forensik"
+      ],
+      "correct": 0,
+      "explanation": "Laporan dugaan tindak pidana (perkosaan) dan evaluasi kejiwaan korban untuk kepentingan peradilan termasuk ruang lingkup psikiatri forensik bidang pidana."
+    },
+    {
+      "id": 105,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Seorang pasien mengalami peningkatan tekanan intrakranial (TIK). Pada pemeriksaan ditemukan tekanan darah meningkat, denyut nadi menurun, dan pola pernapasan tidak teratur. Kondisi klinis tersebut dikenal sebagai ...",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 135 · hlm. 24",
+      "options": [
+        "Trias Charcot",
+        "Trias Beck",
+        "Trias Cushing",
+        "Trias Virchow",
+        "Trias Hakim"
+      ],
+      "correct": 2,
+      "explanation": "Trias Cushing: hipertensi, bradikardia, dan pola napas tidak teratur akibat peningkatan TIK."
+    },
+    {
+      "id": 106,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "kelainan bawaan terjadinya sebagian dari selaput otak dan jaringan otak menonjol keluar melalui celah atau lubang pada tulang tengkorak bagian oksipital?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 136 · hlm. 24",
+      "options": [
+        "Meningocele",
+        "Myelomeningocele",
+        "Meningoencephalocele"
+      ],
+      "correct": 2,
+      "explanation": "Herniasi meninges sekaligus jaringan otak melalui defek tulang tengkorak disebut Meningoencephalocele."
+    },
+    {
+      "id": 107,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang anak laki-laki usia 7 tahun, didiagnosis leukimia akut. Apakah pemeriksaan penunjang yang disarankan untuk mengetahui apakah sudah ada invasi sel leukimia ke sistem saraf pusat",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 138 · hlm. 25",
+      "options": [
+        "analisis cairan otak",
+        "trepanasi otak",
+        "CT scan kepala",
+        "aspirasi tulang sumsum",
+        "rontgen foto kepala"
+      ],
+      "correct": 0,
+      "explanation": "Deteksi penyebaran leukemia ke SSP dilakukan dengan analisis cairan serebrospinal (lumbal pungsi)."
+    },
+    {
+      "id": 108,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Score apakah yang digunakan untuk menilai derajat pemulihan kesadaran pada anak setelah anestesi umum?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 140 · hlm. 25",
+      "options": [
+        "Bromage Score",
+        "Aldrete Score",
+        "Steward Recovery Score",
+        "Glasgow Coma Scale",
+        "Ramsay Sedation Scale"
+      ],
+      "correct": 2,
+      "explanation": "Skor pemulihan pasca anestesi umum khusus anak adalah Steward Recovery Score."
+    },
+    {
+      "id": 109,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "obat golongan SSRI yang paling aman untuk ibu hamil dan menyusui",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 141 · hlm. 25",
+      "options": [
+        "fluoxetin",
+        "fluvoxamin",
+        "sertralin",
+        "citalopram",
+        "paroxetin"
+      ],
+      "correct": 2,
+      "explanation": "Sertraline adalah SSRI lini pertama untuk kehamilan dan laktasi karena ekskresi ke ASI paling rendah."
+    },
+    {
+      "id": 110,
+      "topic": "Psikiatri Forensik",
+      "question": "Lorena Bobbitt memotong alat kelamin suaminya, John Wayne Bobbitt, setelah mengaku mengalami pelecehan seksual dan kekerasan dalam rumah tangga, Pengacaranya menggunakan pembelaan kegilaan, dan Lorena akhirnya dibebaskan dasi buntutan setelah menjalani perawatan psikiatri Pembelaan ini menggunakan penilaian",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 142 · hlm. 25",
+      "options": [
+        "Insanity defense",
+        "Competency to stand trial",
+        "Competency to be interviewed",
+        "Competence to take responsibility",
+        "Competence to be forgiven"
+      ],
+      "correct": 0,
+      "explanation": "Pembelaan kegilaan (insanity defense) digunakan untuk menilai apakah pelaku dapat dimintai pertanggungjawaban pidana saat melakukan perbuatan."
+    },
+    {
+      "id": 111,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "dalam general anestesi ada skor pemulihan pasca anestesi, skor untuk anak anak",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 143 · hlm. 25",
+      "options": [
+        "Steward",
+        "Bromage",
+        "Aldrete",
+        "MSSE"
+      ],
+      "correct": 0,
+      "explanation": "Skor pemulihan pasca anestesi umum khusus anak adalah Steward Recovery Score."
+    },
+    {
+      "id": 112,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Gangguan disosiatif yang masih terikat dengan adat dan budaya, disebut?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 145 · hlm. 25",
+      "options": [
+        "Trance",
+        "Fugue",
+        "Koro",
+        "Depersonalisasi",
+        "Derealisasi"
+      ],
+      "correct": 0,
+      "explanation": "Gangguan disosiatif yang erat kaitannya dengan adat/budaya setempat disebut Trance (kesurupan)."
+    },
+    {
+      "id": 113,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Tanda pasti fraktur basis cranii anterior adalah ....",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 145 · hlm. 25",
+      "options": [
+        "Otorrhea",
+        "Galactorrhea",
+        "Diarrhea",
+        "Menorrhea",
+        "Rhinorrhea"
+      ],
+      "correct": 4,
+      "explanation": "Tanda pasti fraktur basis cranii fossa anterior adalah rhinorrhea (CSS dari hidung)."
+    },
+    {
+      "id": 114,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Di manakah tempat utama terjadinya absorpsi likuor serebrospinal (cairan otak)?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 147 · hlm. 26",
+      "options": [
+        "Pleksus koroideus",
+        "Ventrikel ketiga",
+        "Granulasi araknoid (vili araknoid)",
+        "Ruang epidural",
+        "Kanalis sentralis medula spinalis"
+      ],
+      "correct": 2,
+      "explanation": "CSS diabsorpsi ke sistem vena melalui vili/granulasi araknoid di sinus sagitalis superior."
+    },
+    {
+      "id": 115,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang pasien laki-laki (20 tahun) didiagonis klinis mengalami gejala meningitis. Hasil penunjang dari sampel cairan serebrosipnal dengan pewarnaan Burri-Gins, menemukan basil diplococcus tampak bening dengan latar gelap, diduga sebagai salah satu faktor virulensi bakteri. Faktor patogenitas apa yang dimiliki oleh agen penyebab?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 148 · hlm. 26",
+      "options": [
+        "Kapsul polisakarida, LPS, IgA-ase, serogrup kapsular tipe β dan γ",
+        "Kapsul polisakarida dan IgA-ase membran mukosa",
+        "Lipopolisakarida membran sel dan serogrup kapsular tipe B dan Y",
+        "Kapsul polisakarida, lipopolisakarida membran sel, dan IgA-ase",
+        "IgA-ase membran mukosa dan serogrup kapsular tipe β dan γ"
+      ],
+      "correct": 3,
+      "explanation": "Faktor virulensi utama Neisseria meningitidis: kapsul polisakarida, lipopolisakarida membran sel, dan IgA-ase."
+    },
+    {
+      "id": 116,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Pre cancer dari tumor jinak di palpebra yang butuh patologu anatomi adalah?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 149 · hlm. 26",
+      "options": [
+        "Squamous cell carcinoma",
+        "Actinic keratosis",
+        "Keratocanthoma",
+        "Inverted follicel keratosis",
+        "Squamos papilloma"
+      ],
+      "correct": 1,
+      "explanation": "Kunci tercatat pada dokumen: b. Actinic keratosis"
+    },
+    {
+      "id": 117,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Yaang termasuk obat migraine yg terkategori sebagai 5H-1B/D agonist adalah",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 150.2 · hlm. 26",
+      "options": [
+        "Triptan",
+        "Ergot",
+        "Paracetamol",
+        "Ibuprofen",
+        "Beta blocker"
+      ],
+      "correct": 0,
+      "explanation": "Triptan (agonis 5-HT1B/1D) adalah terapi abortif spesifik serangan migrain akut, bukan profilaksis."
+    },
+    {
+      "id": 118,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Mengapa Levadopa & Carbidopa harus bareng penggunaannya?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 150.3 · hlm. 26",
+      "options": [
+        "Memicu terjadinya metabolisme",
+        "Mempercepat metabolisme di hati",
+        "Memperlambat metabolisme levodopa",
+        "Perlu utk melewati BBB",
+        "Agar Levodopa tidak efektif"
+      ],
+      "correct": 2,
+      "explanation": "DOPA decarboxylase inhibitor (carbidopa/benserazide) mencegah metabolisme levodopa di perifer sebelum masuk ke otak."
+    }
+  ],
+  "recall": [
+    {
+      "id": 119,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Tumor ganas yg sering ditemukan pada epidermis",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 7 · hlm. 1",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Sumber tidak memuat pilihan jawaban atau kunci pilihan ganda. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Kunci dokumen: basal cell ca. Karsinoma sel basal (BCC) adalah tumor ganas palpebra/epidermis yang paling sering ditemukan (~85–90% kasus)."
+    },
+    {
+      "id": 120,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Mekanisme kerja Benzodiazepin?\n\nA. meningkatkan FREKUENSI pembukaan kanal klorida\nB. meningkatkan durasi pembukaan kanal klorida sisanya lupa maap",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 33 · hlm. 6",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Pilihan jawaban tidak lengkap. Kunci dalam HTML: A. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Benzodiazepin meningkatkan FREKUENSI pembukaan kanal Cl⁻ pada reseptor GABA-A (memerlukan GABA)."
+    },
+    {
+      "id": 121,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Gold standard dalam pemeriksaan trauma kepala adalah ...\n\nA. X Ray kepala\nB. ...\nC. ...\nD. CT Scan kepala\nE. ...",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 42 · hlm. 8",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Pilihan jawaban tidak lengkap. Kunci dalam HTML: D. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Gold standard evaluasi awal trauma kepala akut adalah Head CT scan non-kontras."
+    },
+    {
+      "id": 122,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Ada seorang perampok berumur 28 tahun yang ketahuan merampok dan ditangkap polisi. Orang itu ditemukan dalam kondisi gelisah, lakrimasis, rinorea, midriasis, goosebump, pelaku juga mengaku perutnya kram dan otot seluruh tubuhnya sakit semua. Dia merampok barang guna membeli sesuatu untuk menghilangkan kesakitan fisiknya karena efek setelah menggunakan heroin lebih dari 24 jam. Apa makna klinis yang sedang dialami pelaku sampai merampok barang?\n\nA. Benzodiazepine overdose\nB. Syntesys methamphetamine psycosys\nC. Intoksikasi kokain akut\nD. Lupa\nE. Opioid withdrawal syndrome",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 67 · hlm. 13",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Pilihan jawaban tidak lengkap. Kunci dalam HTML: E. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Gejala putus opioid (opioid withdrawal syndrome): gelisah, lakrimasi, rinorea, midriasis, piloereksi (goosebumps), kram perut, dan nyeri otot akibat penghentian heroin (>12–24 jam)."
+    },
+    {
+      "id": 123,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "Tumor jinak pada palpebra yang memerlukan pemeriksaan patologi anatomi (PA) disebut ...\n\nA. Squamous papilloma\nB. Sebarrrhoic keratosis\nC. Inverted follicel keratosis\nD. Keratoacanthoma\nE. Actinic keratosis",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 68.1 · hlm. 13",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Kunci dan pembahasan perlu diperiksa kembali. Kunci dalam HTML: E. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Koreksi Klinis: Kunci asli dokumen menulis A. Squamous papilloma, namun berdasarkan bukti materi No. 83 & No. 149 pada dokumen yang sama, lesi palpebra yang bersifat prakanker (precancer) dan wajib diperiksa PA adalah Actinic keratosis."
+    },
+    {
+      "id": 124,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Pemeriksaan radiologi untuk mengevaluasi cedera atau fraktur pada vertebra cervical memiliki beberapa posisi khusus. Berikut ini yang termasuk proyeksi pemeriksaan radiologi cervical, kecuali ...\n\nA. AP (Anteroposterior)\nB. Lateral\nC. Open mouth\nD. Swimming view\nE. Cross-table lateral",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 68.3 · hlm. 13",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Kunci dan pembahasan perlu diperiksa kembali. Kunci dalam HTML: C. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Koreksi Klinis: Kunci asli dokumen menulis C. Open mouth, padahal proyeksi AP, Lateral, Open mouth (odontoid), Swimmer's view, dan Cross-table lateral seluruhnya digunakan untuk evaluasi trauma servikal. Bandingkan dengan No. 56 (Panoramic view yang bukan proyeksi servikal)."
+    },
+    {
+      "id": 125,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Gold standar untuk trauma kepala\n\nA. Head MRI\nB. Head CT Scan\nC. Biopsi",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 76 · hlm. 14",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Kunci dan pembahasan perlu diperiksa kembali. Kunci dalam HTML: B. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Koreksi Klinis: Kunci asli dokumen menulis A. Head MRI, padahal pemeriksaan gold standard trauma kepala akut adalah B. Head CT Scan (sesuai No. 16, 42, 48, dan 137)."
+    },
+    {
+      "id": 126,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Apakah mekanisme target aksi molekular obat triptan dalam menekan patogenesis migrain Pilihannya lupa",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 87 · hlm. 17",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Sumber tidak memuat pilihan jawaban atau kunci pilihan ganda. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Kunci dokumen: agonis selektif reseptor serotonin 5-HT1B/1D (Triptan). Bekerja melalui vasokonstriksi pembuluh darah serebral dan penghambatan pelepasan neuropeptida proinflamasi."
+    },
+    {
+      "id": 127,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Seorang ibu memeriksakan bayinya usia 20 bulan. Bayi belum bisa berjalan mandiri dan hanya dapat mengucapkan sekitar 10 kata. Duduk dan berdiri masih dapat dilakukan dengan bantuan. Ibu bingung apakah harus menunggu sampai usia 3 tahun baru dilakukan terapi. Apa yang harus dilakukan?\n\nA. Membatasi gerakan berat pada bayi\nB. Melakukan evaluasi klinis perkembangan dan memberikan intervensi/terapi sedini mungkin\nC. Menunda pengobatan sampai diketahui etiologi genetik\nD. Menunda pengobatan sampai usia 3 tahun\nE. [lupa]",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 88 · hlm. 17",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Pilihan jawaban tidak lengkap. Kunci dalam HTML: B. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Pada dugaan keterlambatan perkembangan global (GDD), evaluasi dan intervensi dini dilakukan segera tanpa menunggu usia 3 tahun."
+    },
+    {
+      "id": 128,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang pencuri tertangkap di toko mengalami gejala: keluar air mata (lakrimasi), berkeringat (diaforesis), kemerahan pada kulit (eritema), jantung berdebar-debar (palpitasi), dan kram perut. Ia mengaku mencuri karena butuh uang untuk membeli obat karena sudah 24 jam tidak mengonsumsi heroin. Berdasarkan gejala tersebut, sindrom apakah yang dialami pasien?\n\nA. Benzodiazepine overdose\nB. Intoksikasi akut kokain\nC. Opioid withdrawal syndrome\nD. Cannabinoid hyperemesis syndrome\nE. Sintesis.....",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 94 · hlm. 18",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Pilihan jawaban tidak lengkap. Kunci dalam HTML: C. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Gejala putus opioid (opioid withdrawal syndrome): gelisah, lakrimasi, rinorea, midriasis, piloereksi (goosebumps), kram perut, dan nyeri otot akibat penghentian heroin (>12–24 jam)."
+    },
+    {
+      "id": 129,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang pasien dengan skizofrenia mendapatkan terapi antipsikotik berupa clozapine. Selama penggunaan obat tersebut, pasien harus menjalani pemeriksaan darah secara berkala untuk memantau jumlah leukosit. Pemantauan ini dilakukan untuk mencegah terjadinya komplikasi fatal.Apakah komplikasi yang dimaksud?\n\nA. Agranulositosis\nB. Hiperprolaktinemia maligna\nC. Miokarditis akut\nD. Diskinesia tardif irreversibel\nE. lupa",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 95 · hlm. 18",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Pilihan jawaban tidak lengkap. Kunci dalam HTML: A. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Efek samping fatal clozapine yang mewajibkan pemantauan leukosit berkala adalah agranulositosis."
+    },
+    {
+      "id": 130,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "seorang laki laki datang dengan mata yang habis di siram air keras (NaOH). langkah pertama yang harus di lakukan adalah...\n\nA. melakukan irigasi mata dengan cairan NaCl 0,5% atau ringer laktat\nB. pilihan lainnya lupaa",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 96 · hlm. 19",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Pilihan jawaban tidak lengkap. Kunci dalam HTML: A. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Pertolongan pertama trauma kimia basa (NaOH) mata: irigasi segera dengan NaCl 0,9% atau Ringer Laktat dalam jumlah banyak."
+    },
+    {
+      "id": 131,
+      "topic": "Oftalmologi & Neoplasma",
+      "question": "pernyataan yg benar tentang tumor neural ganas palpebra\n\nA. Basal cell ca\nB. Angiosarcoma\nC. Sebaseus adeno ca\nD. Marker cell ca",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 99 · hlm. 19",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Kunci dan pembahasan perlu diperiksa kembali. Kunci dalam HTML: D. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Koreksi Klinis: Kunci asli dokumen menulis B. Angiosarcoma, padahal menurut tabel Tumor Ganas Palpebra di halaman 1 dokumen ini, tumor asal NEURAL adalah Merkel cell carcinoma (\"Marker cell ca\" di opsi D), sedangkan Angiosarcoma berasal dari vaskular."
+    },
+    {
+      "id": 132,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Mekanisme kerja Benzodiazepin?\n\nA. meningkatkan FREKUENSI pembukaan kanal klorida\nB. meningkatkan durasi pembukaan kanal klorida\nC. Lupa\nD. Lupa\nE. Lupa",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 111 · hlm. 21",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Pilihan jawaban tidak lengkap. Kunci dalam HTML: A. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Benzodiazepin meningkatkan FREKUENSI pembukaan kanal Cl⁻ pada reseptor GABA-A (memerlukan GABA)."
+    },
+    {
+      "id": 133,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Seorang wanita merasa dirinya diperkosa dan melaporkannya kepolisi. setelah dilkukan pemeriksaan fisik, tidak ditemukan adanya bukti bahwa wanita tersebut pernah diperkosa. Tapi wanita tersebut tetep bersikeras bahwa dirinya pernah diperkosa dan merasa sangat depresi sampai ingin bunuh diri, pada kasus seperti itu merupakan hukum apa?\n\nA. Hukum perdata\nB. Hukum pidana",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 115 · hlm. 21",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Pilihan jawaban tidak lengkap. Kunci dalam HTML: B. Catatan sumber membahas topik lain. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Pasien dengan penyakit sistemik ringan terkontrol obat (mis. DM tipe 2 terkontrol) termasuk ASA II."
+    },
+    {
+      "id": 134,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Intinya mekanisme triptan adalah\n\nA. Agonis reseptor serotonin 5HT1\nB. Sisanya lupa, tapi cuman dia aja kok pilihan yg ad angka 5 nya",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 118 · hlm. 22",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Pilihan jawaban tidak lengkap. Kunci dalam HTML: A. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Triptan (agonis 5-HT1B/1D) adalah terapi abortif spesifik serangan migrain akut, bukan profilaksis."
+    },
+    {
+      "id": 135,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Mekanisme kerja Benzodiazepin?\n\nA. meningkatkan FREKUENSI pembukaan kanal klorida",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 120 · hlm. 22",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Pilihan jawaban tidak lengkap. Kunci dalam HTML: A. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Benzodiazepin meningkatkan FREKUENSI pembukaan kanal Cl⁻ pada reseptor GABA-A (memerlukan GABA)."
+    },
+    {
+      "id": 136,
+      "topic": "Psikiatri & Psikofarmakologi",
+      "question": "Mengapa terapi menggunakan SSRI tidak boleh dikombinasikan untuk pasien Parkinson?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 123 · hlm. 23",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Sumber tidak memuat pilihan jawaban atau kunci pilihan ganda. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Kunci dokumen: Dapat menyebabkan Serotonin Syndrome. Kombinasi SSRI dengan MAO-B inhibitor pada pasien Parkinson (mis. selegilin) meningkatkan serotonin berlebih di sinaps SSP."
+    },
+    {
+      "id": 137,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Refleks pupil pasien negatif, saraf cranial mana yang terkena?",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 130 · hlm. 24",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Sumber tidak memuat pilihan jawaban atau kunci pilihan ganda. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Kunci dokumen: N. II dan III. Jalur aferen refleks pupil dibawa oleh N. II (optikus) dan jalur eferen (miosis) oleh N. III (okulomotorius)."
+    },
+    {
+      "id": 138,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "seorang wanita umur 20 tahun datang ke klinik dengan keluhan nyeri kepala sebelah disertai mual dan muntah. Sebelum nyeri kepala pasien merasa penglihatan kabur dan terlihat garis-garis dan cahaya. Pasien sudah merasakan keluhan ini semenjak kelas 3 SMP dan kambuh saat menstruasi. Apa diagnosis pasien?\n\nA. neuralgia trigeminal\nB. migrain klasik\nC. migrain dengan aura\nD. nyeri kepala cluster\nE. lupa maaf",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 133 · hlm. 24",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Pilihan jawaban tidak lengkap. Kunci dalam HTML: C. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Nyeri kepala unilateral berdenyut didahului gangguan visual (aura) adalah Migrain dengan aura."
+    },
+    {
+      "id": 139,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Pemeriksaan Gold standar buat head trauma\n\nA. Ct scan\nB. MRI",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 137 · hlm. 24",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Pilihan jawaban tidak lengkap. Kunci dalam HTML: A. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Gold standard evaluasi awal trauma kepala akut adalah Head CT scan non-kontras."
+    },
+    {
+      "id": 140,
+      "topic": "Infeksi & Parasitologi SSP",
+      "question": "Seorang pasien mengalami luka akibat gigitan anjing. Bagaimana proses patofisiologi yang terjadi setelah gigitan anjing, ini soalnya pilihan nya lupaa",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 144 · hlm. 25",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Sumber tidak memuat pilihan jawaban atau kunci pilihan ganda. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Tidak ada kunci/opsi pada dokumen. Ringkasan patofisiologi rabies dari bukti halaman 25: (1) Virus masuk melalui air liur pada luka gigitan → (2) Bereplikasi di jaringan otot sekitar luka → (3) Masuk ke ujung saraf tepi dan bergerak menuju SSP melalui aliran akson → (4) Menyebar ke otak menyebabkan ensefalitis."
+    },
+    {
+      "id": 141,
+      "topic": "Neurologi & Bedah Saraf",
+      "question": "Ruang kosong di ventrikel istilah nya apa",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 150.1 · hlm. 26",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Sumber tidak memuat pilihan jawaban atau kunci pilihan ganda. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Kunci dokumen: Hydranencephaly (catatan kontributor: \"seinget aku ya tapi intinya ada soal ini\")."
+    },
+    {
+      "id": 142,
+      "topic": "Farmakologi SSP & Anestesi",
+      "question": "Suksinilkolin termasuk ke dalam agen muscle relaxant golongan...",
+      "source": "UB Neuropsikiatri 2024 · Vorticosa · No. 150.4 · hlm. 26",
+      "answer": "Anomali pada sumber PDF yang dicatat dalam HTML. Sumber tidak memuat pilihan jawaban atau kunci pilihan ganda. Soal ini tidak dinilai.",
+      "note": "Catatan dari HTML: Kunci dokumen: Depolarizing Muscle Relaxant (DMR) / agonis reseptor asetilkolin nikotinik."
+    }
+  ]
+}
