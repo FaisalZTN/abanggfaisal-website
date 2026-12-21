@@ -1348,12 +1348,14 @@ function initializePage(signal) {
 }
 
 // Compatibility for old bookmarks, with a strict allowlist.
-const old=location.hash.slice(1);if(['home','journal','shop','about'].includes(old))location.replace(old==='home'?'/':'/'+old+'/');else if(/^(article|product)\/[a-z0-9-]+$/.test(old)){const [kind,id]=old.split('/');location.replace('/'+(kind==='article'?'journal':'shop')+'/'+id+'/')}
+const old = location.hash.slice(1);
+if (['home', 'journal', 'about'].includes(old)) location.replace(old === 'home' ? '/' : '/' + old + '/');
+else if (/^article\/[a-z0-9-]+$/.test(old)) location.replace('/journal/' + old.split('/')[1] + '/');
 
 let pageLifecycle = new AbortController();
 initializePage(pageLifecycle.signal);
 
-const primaryRoutes = new Set(['/', '/journal/', '/ruang-belajar/', '/shop/', '/about/']);
+const primaryRoutes = new Set(['/', '/journal/', '/ruang-belajar/', '/about/']);
 const loadedPages = new Map();
 const navigationCacheLifetime = 5 * 60 * 1000;
 const scrollPositions = new Map();
@@ -1470,7 +1472,7 @@ if (primaryRoutes.has(renderedPath) && !location.search) {
   function prefetchPrimaryPages() {
     const connection = navigator.connection;
     if (connection?.saveData || (connection?.effectiveType && connection.effectiveType !== '4g')) return;
-    const queue = ['/journal/', '/shop/'].filter(path => path !== renderedPath).slice(0, 2);
+    const queue = ['/journal/'].filter(path => path !== renderedPath).slice(0, 2);
     const whenIdle = callback => window.requestIdleCallback
       ? window.requestIdleCallback(callback, { timeout: 1500 })
       : window.setTimeout(callback, 750);

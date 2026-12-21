@@ -533,13 +533,25 @@ async function handleAdminPreviewAccount(request, env, url, path) {
     if (request.headers.get('Authorization') !== 'Bearer '+await quizHash(env.ADMIN_COLLECTION_HOOK)) {
       return quizResponse({error:'forbidden'},403);
     }
+    if (request.method === 'POST') {
+      const report = await request.json().catch(() => null);
+      if (!Array.isArray(report?.attempts) || typeof report.reason !== 'string' ||
+          !report.reason || report.reason.length > 240) return quizResponse({},400);
+      const db = env.ADMIN_PREVIEW_DB;
+      for (const {path,queued,started} of report.attempts) {
+        if (!started || appliedVersions[path] === queued) continue;
+        await db.prepare('UPDATE admin_builds SET failure=? WHERE path=? AND revision=? AND started=?')
+          .bind(report.reason,path,queued,started).run();
+      }
+      return quizResponse({ok:true});
+    }
     const image=url.searchParams.get('image');
     if (image && uploadName.test(image)) {
       const object=await env.ADMIN_PREVIEW_IMAGES.get('collections/'+image);
       return object ? new Response(object.body,{headers:{'Cache-Control':'no-store'}}) : quizResponse({},404);
     }
     const rows = await collectionRows(env.ADMIN_PREVIEW_DB);
-    return quizResponse(rows.filter(row=>row.queued).map(({path,queued,snapshot})=>({path,queued,snapshot})));
+    return quizResponse(rows.filter(row=>row.queued).map(({path,queued,snapshot,started})=>({path,queued,snapshot,started:appliedVersions[path] === queued ? null : started})));
   }
   if (operation==='/release' && request.method==='POST') {
     const input=await request.clone().json().catch(()=>null);

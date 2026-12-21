@@ -203,6 +203,24 @@ test('Collection grants allow lecture drafts but block direct publication and pr
  const [change]=await (await handleQuizAccount(new Request(exportUrl,{headers}),env,exportUrl)).json();
  assert.equal(change.path,file);
  assert.equal(JSON.parse(change.snapshot).status,'published');
+ assert.ok(change.started);
+ const report=auth=>handleQuizAccount(new Request(exportUrl,{method:'POST',headers:auth,
+   body:JSON.stringify({reason:'Data tidak valid.',attempts:[{path:file,started:change.started,queued:change.queued}]})
+ }),env,exportUrl);
+ const pending=async()=> (await (await send('member','/pending')).json())[0];
+ assert.equal((await report({})).status,403);
+ assert.equal((await report(headers)).status,200);
+ assert.equal((await pending()).retryReason,'Data tidak valid.');
+ assert.equal((await send('member','/release',draft)).status,202);
+ assert.ok(sql.prepare('SELECT started FROM admin_builds WHERE path=?').get(file).started>change.started);
+ await report(headers);
+ assert.equal((await pending()).retryReason,null);
+ assert.deepEqual((await pending()).data,draft.data);
+ sql.prepare('UPDATE admin_builds SET started=1 WHERE path=?').run(file);
+ assert.match((await pending()).retryReason,/belum diterima/);
+ assert.equal((await send('member','/release',draft)).status,202);
+ assert.equal((await pending()).revision,draft.revision);
+
  const pkg={title:'Paket uji',block:'ksi'};
  assert.equal((await send('member','/package',pkg)).status,403);
  await grant({cbt:['add']});

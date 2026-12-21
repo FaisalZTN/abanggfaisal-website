@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import re
+import sys
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
@@ -46,6 +47,39 @@ def apply_collections(root):
         if (error.code == 404 and b'not_found' in body) or (error.code == 503 and b'hook_missing' in body):
             return {}
         raise
+    attempts = [{key: row[key] for key in ("path", "queued", "started")}
+                for row in changes if row.get("started")]
+    if attempts:
+        previous_hook = sys.excepthook
+
+        def report_failure(kind, error, trace):
+            # Only send safe explanations. Tracebacks and draft values stay out of the API.
+            reason = "Pembuatan situs gagal. Pemilik dapat memeriksa log build Cloudflare."
+            if isinstance(error, HTTPError):
+                reason = f"Unduhan aset gagal (HTTP {error.code}). Periksa gambar yang diunggah."
+            elif isinstance(error, ValueError):
+                reason = "Data koleksi tidak valid. Periksa isian wajib dan tautan."
+                if str(error) in ("Email kontak harus berupa alamat email yang valid",
+                                  "Kontak harus URL HTTPS lengkap"):
+                    reason = str(error) + "."
+            elif isinstance(error, KeyError):
+                reason = "Ada kolom wajib yang belum tersedia di data koleksi."
+            elif isinstance(error, FileNotFoundError):
+                reason = "Berkas yang diperlukan untuk membuat halaman tidak ditemukan."
+            payload = json.dumps({"attempts": attempts, "reason": reason}).encode()
+            request = Request(endpoint, data=payload, headers={
+                "User-Agent": "AbanggfaisalPages/1.0", "Authorization": "Bearer " + digest,
+                "Content-Type": "application/json",
+            })
+            try:
+                with urlopen(request, timeout=10):
+                    pass
+            except OSError:
+                print("Gagal mengirim laporan build ke Ruang Admin.", file=sys.stderr)
+            previous_hook(kind, error, trace)
+
+        sys.excepthook = report_failure
+
     versions = {}
     for change in changes:
         name = change["path"]

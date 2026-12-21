@@ -46,7 +46,7 @@ jobs:
       - name: Lighthouse reports
         run: |
           mkdir -p quality-reports
-          for page in home journal shop about study tutorial; do
+          for page in home journal about study tutorial; do
             case "$page" in
               home) route="/" ;;
               study) route="/ruang-belajar/" ;;

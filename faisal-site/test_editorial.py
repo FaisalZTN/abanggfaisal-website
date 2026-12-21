@@ -45,7 +45,7 @@ class ContentTests(unittest.TestCase):
    env=dict(os.environ,PREVIEW_CONTENT='0',CF_PAGES_BRANCH='review')
    subprocess.run(['python3','build.py'],cwd=root,env=env,check=True,capture_output=True)
    a=(root/'dist/journal/qa-article/index.html').read_text();self.assertIn('SEO override',a);self.assertIn('<strong>test</strong>',a);self.assertIn('noindex,nofollow',a);self.assertIn('Lanjutkan membaca',a)
-   b=(root/'dist/shop/qa-product/index.html').read_text();self.assertIn('https://example.com/pay',b);self.assertIn('Gratis',b)
+   self.assertFalse((root/'dist/shop').exists())
    self.assertFalse((root/'dist/journal/qa-draft-hidden').exists())
    h=(root/'dist/index.html').read_text();self.assertIn('/journal/qa-article/',h)
    journal=(root/'dist/journal/index.html').read_text()
