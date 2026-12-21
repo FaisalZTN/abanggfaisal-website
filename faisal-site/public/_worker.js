@@ -3095,6 +3095,10 @@ async function osceFeedback(request, env) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // Skip stale Pages assets while the shop is archived.
+    if (url.pathname === '/shop' || url.pathname.startsWith('/shop/')) {
+      return new Response(null, {status: 302, headers: {Location: '/', 'Cache-Control': 'no-store'}});
+    }
     if (url.pathname === osceFeedbackPath) return osceFeedback(request, env);
     if (url.pathname === cbtPublic || url.pathname.startsWith(cbtPublic + '/') || url.pathname.startsWith(cbtAdmin)) {
       try {
