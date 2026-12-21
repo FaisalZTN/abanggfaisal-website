@@ -493,6 +493,32 @@ body:has(.study-block)::before { content: none; }
 .journal-index-heading a, .celestial-hero .about-jump .link-action { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
 .journal-feature { grid-template-columns: 50% 1fr; border-radius: 16px; border: 1px solid var(--line); }
 .journal-feature h2 { max-width: none; font-size: clamp(2rem, 3.2vw, 2.75rem); line-height: 1.1; }
+.journal-voucher {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+  align-items: center;
+  gap: 24px;
+  margin-block-start: 32px;
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.journal-voucher-copy h2 {
+  margin: 0 0 8px;
+  font: 400 clamp(1.75rem, 3vw, 2.25rem)/1.17 var(--journal-heading);
+  letter-spacing: -.025em;
+}
+.journal-voucher-copy p {
+  max-width: 38ch;
+  margin: 0;
+  color: var(--body);
+  line-height: 1.625;
+}
+.journal-voucher-offer { display: grid; gap: 8px; min-width: 0; }
+.journal-voucher-offer > p { margin: 0; }
+.journal-voucher .voucher-code code { border-radius: 8px; background: var(--elevated); }
 .journal-index-archive .journal-index-row h3, .journal-reader-related .journal-index-row h3 { font-size: 1.75rem; line-height: 1.22; }
 .journal-index-archive .journal-index-cover, .journal-reader-related .journal-index-cover { border-radius: 10px; }
 .journal-reading .journal-mode-group { border-color: var(--edge); border-radius: 9px; }

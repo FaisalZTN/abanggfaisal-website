@@ -284,10 +284,10 @@ def ringkaspaham_logo():
     </a>
     """
 
-def voucher_actions(product):
+def voucher_actions(product, *, show_official_link=True):
     code = e(product['coupon_code'])
     official_link = ('<a class="text-link" href="https://ringkaspaham.id/">Lihat situs resmi @@external-link@@</a>'
-                     if product['id'] == 'ringkaspaham' else '')
+                     if show_official_link and product['id'] == 'ringkaspaham' else '')
     return (
         f'<div class="voucher-actions" data-voucher>'
         f'<div class="voucher-code"><code tabindex="-1">{code}</code>'
@@ -425,6 +425,23 @@ journal_filters = ''.join(
     f'{" checked" if not category else ""}><span>{e(category or "Semua")}</span></label>'
     for category in ['', *journal_categories]
 )
+ringkaspaham = next((p for p in products if p['id'] == 'ringkaspaham'
+                     and available(p) and p.get('coupon_code')), None)
+journal_voucher = ''
+if ringkaspaham:
+    journal_voucher = f"""
+    <aside class="journal-voucher journal-index-inner" aria-labelledby="journal-voucher-title">
+      <div class="journal-voucher-copy">
+        <h2 id="journal-voucher-title">Suka baca, tapi waktu terbatas?</h2>
+        <p>Jelajahi 1.500+ ringkasan buku di RingkasPaham, termasuk judul populer dari berbagai genre.</p>
+      </div>
+      <div class="journal-voucher-offer">
+        <p><strong>{e(ringkaspaham['short'])}</strong></p>
+        {voucher_actions(ringkaspaham, show_official_link=False)}
+      </div>
+    </aside>
+    """
+
 write('/journal/', 'Journal', journal_description, f"""
     <section class="journal-index-hero">
       <div class="celestial-hero">
@@ -435,6 +452,7 @@ write('/journal/', 'Journal', journal_description, f"""
       </div>
       <div class="journal-index-inner">{journal_index_card(articles[0], featured=True) if articles else ''}</div>
     </section>
+    {journal_voucher}
     <section class="journal-index-archive journal-index-inner" id="arsip" aria-labelledby="journal-archive-title">
       <div class="journal-archive-heading">
         <h2 id="journal-archive-title">Arsip tulisan</h2>
