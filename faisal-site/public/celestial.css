@@ -505,6 +505,11 @@ body:has(.study-block)::before { content: none; }
   background: var(--surface);
   color: var(--ink);
 }
+.journal-voucher .ringkaspaham-logo {
+  width: 10rem;
+  min-height: 0;
+  margin-block-end: 12px;
+}
 .journal-voucher-copy h2 {
   margin: 0 0 8px;
   font: 400 clamp(1.75rem, 3vw, 2.25rem)/1.17 var(--journal-heading);
@@ -519,6 +524,21 @@ body:has(.study-block)::before { content: none; }
 .journal-voucher-offer { display: grid; gap: 8px; min-width: 0; }
 .journal-voucher-offer > p { margin: 0; }
 .journal-voucher .voucher-code code { border-radius: 8px; background: var(--elevated); }
+@media (max-width: 700px) {
+  .journal-voucher { gap: 16px; }
+  .journal-voucher-offer {
+    padding-block-start: 16px;
+    border-block-start: 1px solid var(--line);
+  }
+  .journal-voucher .voucher-actions { display: grid; }
+  .journal-voucher .voucher-code code {
+    display: grid;
+    place-items: center;
+    flex: 1 1 auto;
+    min-height: 46px;
+    overflow-wrap: anywhere;
+  }
+}
 .journal-index-archive .journal-index-row h3, .journal-reader-related .journal-index-row h3 { font-size: 1.75rem; line-height: 1.22; }
 .journal-index-archive .journal-index-cover, .journal-reader-related .journal-index-cover { border-radius: 10px; }
 .journal-reading .journal-mode-group { border-color: var(--edge); border-radius: 9px; }
