@@ -565,8 +565,11 @@ contact = profile.get('contact_url') or ''
 contact_email = profile.get('contact_email') or ''
 if contact and not https_url(contact):
     raise ValueError('Kontak harus URL HTTPS lengkap')
-if contact_email and not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._+-]*@abanggfaisal\.my\.id', contact_email):
-    raise ValueError('Email kontak harus memakai domain abanggfaisal.my.id')
+if contact_email and not re.fullmatch(
+    r'[A-Za-z0-9][A-Za-z0-9._+-]*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,63}',
+    contact_email,
+):
+    raise ValueError('Email kontak harus berupa alamat email yang valid')
 education = profile['education']
 experience = ''.join(
     f'<li><article><p class="about-kicker">{e(item["role"])}</p>'
@@ -589,7 +592,7 @@ about = f'''<div class="about-portfolio public-editorial public-about">
     <div>
       <p class="about-kicker">Muhammad Faisal</p>
       <h1 id="about-title">Dari Banua ke kedokteran</h1>
-      <p>Di asrama SMAN Banua, hari-hari saya mengikuti jadwal yang teratur. Setelah lulus, saya justru sering teringat hal-hal kecil, seperti langit senja di atas asrama.</p>
+      <p>{e(profile["intro"])}</p>
       <a class="link-action" href="/journal/life-after-graduation-missing-something/">Baca cerita setelah lulus @@arrow-right@@</a>
     </div>
     <figure>{tag('/uploads/banua-sunset.webp', 'Bulan sabit di atas awan saat senja di SMAN Banua', sizes='(max-width: 700px) 90vw, 460px')}</figure>
