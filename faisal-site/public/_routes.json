@@ -1,6 +1,8 @@
 {
   "version": 1,
   "include": [
+    "/shop",
+    "/shop/*",
     "/ruang-belajar/belajar-osce/feedback/",
     "/api/study-comments",
     "/api/study-cbt",
