@@ -268,9 +268,8 @@ def write(path,title,desc,body,section='home',item=None, *, template_only=False)
     if template_only: return page
     out=D/('404.html' if path=='/404.html' else path.strip('/')+'/index.html' if path!='/' else 'index.html');out.parent.mkdir(parents=True,exist_ok=True);out.write_text(page)
     if path != '/404.html' and not noindex: paths.append(path)
-def ringkaspaham_logo():
-    return """
-    <a class="ringkaspaham-logo" href="https://ringkaspaham.id/" aria-label="RingkasPaham, situs resmi">
+def ringkaspaham_logo(*, linked=True):
+    wordmark = """
       <svg viewBox="23 32 642 104" width="213" height="35" aria-hidden="true" focusable="false">
         <defs>
           <filter id="ringkaspaham-wordmark" color-interpolation-filters="sRGB">
@@ -281,8 +280,11 @@ def ringkaspaham_logo():
         </defs>
         <image href="/uploads/ringkaspaham-logo.webp" width="688" height="164" filter="url(#ringkaspaham-wordmark)"/>
       </svg>
-    </a>
     """
+    if not linked:
+        return f'<span class="ringkaspaham-logo" aria-hidden="true">{wordmark}</span>'
+    return (f'<a class="ringkaspaham-logo" href="https://ringkaspaham.id/"'
+            f' aria-label="RingkasPaham, situs resmi">{wordmark}</a>')
 
 def voucher_actions(product, *, show_official_link=True):
     code = e(product['coupon_code'])
@@ -432,6 +434,7 @@ if ringkaspaham:
     journal_voucher = f"""
     <aside class="journal-voucher journal-index-inner" aria-labelledby="journal-voucher-title">
       <div class="journal-voucher-copy">
+        {ringkaspaham_logo(linked=False)}
         <h2 id="journal-voucher-title">Suka baca, tapi waktu terbatas?</h2>
         <p>Jelajahi 1.500+ ringkasan buku di RingkasPaham, termasuk judul populer dari berbagai genre.</p>
       </div>
