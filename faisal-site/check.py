@@ -70,7 +70,9 @@ for preview in [False,True]:
     sitemap = ElementTree.parse(P / 'dist/sitemap.xml')
     sitemap_urls = {entry.text for entry in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
     assert sitemap_urls == (set() if preview else canonical_urls)
-    for folder,route in [('journal','journal'),('products','shop')]:
+    assert not (P/'dist/shop').exists()
+    assert not any('/shop/' in url for url in sitemap_urls)
+    for folder,route in [('journal','journal')]:
         for file in (P/'content'/folder).glob('*.json'):
             item=json.loads(file.read_text())
             assert (P/'dist'/route/item['id']/'index.html').exists()==(preview or item['status']=='published')

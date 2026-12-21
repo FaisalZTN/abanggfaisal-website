@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 const origin = 'http://localhost:8080';
 const routes = [
   ['home', '/'], ['journal', '/journal/'], ['ruang-belajar', '/ruang-belajar/'],
-  ['shop', '/shop/'], ['about', '/about/'], ['latihan', '/ruang-belajar/latihan-soal/'],
+  ['about', '/about/'], ['latihan', '/ruang-belajar/latihan-soal/'],
 ];
 const output = path.resolve('quality-reports/visual');
 

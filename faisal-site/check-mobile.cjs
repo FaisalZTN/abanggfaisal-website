@@ -8,7 +8,7 @@ const widths = [320, 360, 375, 390, 400, 412, 768, 867, 1024, 1440];
 
 async function checkResponsivePages(browser) {
   const routes = ['/', '/about/', '/journal/', '/journal/awal-dari-segalanya/',
-    '/shop/', '/shop/creative-kit/', '/ruang-belajar/', '/ruang-belajar/jadwal-lengkap/',
+    '/ruang-belajar/', '/ruang-belajar/jadwal-lengkap/',
     '/ruang-belajar/pengajar/', '/ruang-belajar/tutorial/kusta/', '/ruang-belajar/belajar-osce/',
     '/ruang-belajar/belajar-osce/ksi-1/', '/ruang-belajar/skdi/', '/ruang-belajar/blok/kms/',
     '/ruang-belajar/latihan-soal/', '/ruang-belajar/resep/', '/ruang-belajar/resep/impetigo/', '/404.html'];
@@ -747,22 +747,7 @@ async function checkAuditRepairs(browser) {
     await page.waitForURL('**/ruang-belajar/');
     await page.getByRole('heading', { name: 'Skill Lab 4', exact: true }).waitFor();
     await page.goto(base + '/');
-    await page.getByRole('link', { name: 'Kunjungi Shop', exact: true }).click();
-    await page.waitForURL('**/shop/');
-    const voucher = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Voucher RingkasPaham' }) });
-    const plus = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'ChatGPT Plus 1 Bulan' }) });
-    assert.ok(await voucher.getByText('Kode voucher gratis', { exact: true }).isVisible());
-    assert.ok(await voucher.getByText('Diskon 15% untuk membership RingkasPaham.', { exact: true }).isVisible());
-    await checkWidth(page, 'Shop', 400);
-    assert.ok(await plus.getByText('Rp100.000', { exact: true }).isVisible());
-    assert.equal(await plus.locator('del').textContent(), 'Rp349.000');
-    const telegram = new URL(await plus.getByRole('link', { name: 'Pesan via Telegram' }).getAttribute('href'));
-    assert.equal(telegram.origin + telegram.pathname, 'https://t.me/faysaruu');
-    assert.equal(telegram.searchParams.get('text'), 'Halo, Kak. Mau order ChatGPT Plus.');
-    assert.equal(await page.getByRole('searchbox').count(), 0);
-    await voucher.getByRole('link', { name: 'Lihat voucher' }).click();
-    await page.getByRole('heading', { name: 'Voucher RingkasPaham', level: 1 }).waitFor();
-
+    assert.equal(await page.locator('a[href^="/shop"]').count(), 0);
     await page.goto(base + '/journal/awal-dari-segalanya/');
     const shareTitle = await page.locator('meta[property="og:title"]').getAttribute('content');
     const shareDescription = await page.locator('meta[property="og:description"]').getAttribute('content');
@@ -799,7 +784,7 @@ async function checkAuditRepairs(browser) {
     await page.getByRole('button', { name: 'Lanjutkan sesi' }).click();
     assert.match(await page.locator('#metpen-position').textContent(), /Soal 2 \/ 17/);
     await checkWidth(page, 'Simulasi CBT', 400);
-    console.log('PASS 400 x 867: jadwal WITA, About, Shop, dan aksesibilitas Journal');
+    console.log('PASS 400 x 867: jadwal WITA, About, arsip Shop, dan aksesibilitas Journal');
   } finally {
     await page.close();
   }
@@ -1008,49 +993,6 @@ async function checkRemainingClasses(browser) {
     console.log('PASS 400 x 867: Sisa Kelas, waktu WITA, status Otitis Dalam, dan ekspor kalender');
   } finally {
     await page.close();
-  }
-}
-
-async function checkVoucherCopy(browser) {
-  for (const width of [320, 400]) {
-    const page = await browser.newPage({
-      viewport: { width, height: 867 }, isMobile: true, hasTouch: true,
-    });
-    try {
-      await page.addInitScript(() => {
-        Object.defineProperty(navigator, 'clipboard', {
-          configurable: true,
-          value: { async writeText(value) {
-            if (window.denyVoucherClipboard) throw new DOMException('Denied', 'NotAllowedError');
-            window.copiedVoucher = value;
-          } },
-        });
-      });
-      await page.goto(base + '/shop/ringkaspaham/');
-      const voucher = page.locator('[data-voucher]');
-      const code = voucher.locator('code');
-      const rawCode = await code.textContent();
-      const copy = voucher.getByRole('button', { name: 'Salin kode' });
-      const status = voucher.getByRole('status');
-      const checkout = new URL(await voucher.getByRole('link', { name: 'Buka dengan voucher' }).getAttribute('href'));
-      assert.equal(checkout.origin, 'https://ringkaspaham.id');
-      assert.equal(checkout.searchParams.get('ref'), rawCode);
-      await copy.tap();
-      await page.waitForFunction(() => window.copiedVoucher);
-      assert.equal(await page.evaluate(() => window.copiedVoucher), rawCode);
-      assert.equal(await status.textContent(), 'Kode disalin.');
-      await page.evaluate(() => { window.denyVoucherClipboard = true; });
-      if (width === 320) await copy.press('Enter'); else await copy.tap();
-      await status.getByText(/Kode sudah dipilih/).waitFor();
-      assert.equal(await page.evaluate(() => window.getSelection().toString()), rawCode);
-      assert.ok(await code.evaluate(el => el === document.activeElement));
-      await checkWidth(page, 'Voucher RingkasPaham', width);
-      await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
-      await copy.tap();
-      await status.getByText(/Kode sudah dipilih/).waitFor();
-      assert.equal(await page.evaluate(() => window.getSelection().toString()), rawCode);
-      console.log('PASS ' + width + ' px: voucher copy success, denied and unavailable clipboard');
-    } finally { await page.close(); }
   }
 }
 
@@ -1723,7 +1665,7 @@ async function checkAuditWave1(browser) {
   } finally {
     await desktop.close();
   }
-  console.log('PASS gelombang 1 audit: voucher tablet, pintasan setelah klik teks soal, judul artikel saat cetak');
+  console.log('PASS gelombang 1 audit: pintasan setelah klik teks soal, judul artikel saat cetak');
 }
 
 async function checkAuditWave2(browser) {
@@ -1883,7 +1825,6 @@ async function main() {
     await checkAuditWave2(browser);
     await checkAuditRepairs(browser);
     await checkJournalAccessibility(browser);
-    await checkVoucherCopy(browser);
     await checkRemainingDeepLink(browser);
     await checkRemainingClasses(browser);
     for (const width of [320, 360, 412]) {

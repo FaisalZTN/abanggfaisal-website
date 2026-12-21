@@ -492,7 +492,11 @@ async function showDrafts(change, selectedDraft, action = 'publish') {
       if (result.status===503 && action==='publish') {
         const failure=await result.json().catch(()=>({}));
         if (failure.error==='hook_missing') throw Error('Pemilik perlu menghubungkan tombol Terbitkan ke Cloudflare.');
-        if (failure.error==='hook_failed') throw Error('Cloudflare belum mengonfirmasi permintaan. Periksa riwayat sebelum mencoba lagi.');
+        if (failure.error==='hook_failed') {
+          await showDrafts();
+          notice.textContent = failure.reason || 'Cloudflare belum menerima permintaan.';
+          return;
+        }
       }
       if (!result.ok) throw Error(result.status===409 ? 'Draf berubah. Buka kembali daftar draf.' :
         result.status===403 ? 'Izin terbit tidak tersedia.' : online?'Server belum bisa memproses penerbitan.':'Publikasi dibatalkan. Periksa log server lokal.');
@@ -532,7 +536,7 @@ async function showDrafts(change, selectedDraft, action = 'publish') {
           notice.textContent=(discard?'Membuang ':'Menerbitkan ')+(done+1)+' dari '+selected.length+'…';
           const result=await fetch(endpoint+(discard?'/discard':online?'/release':'/publish'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(draft)});
           const data=await result.json().catch(()=>({}));
-          if(!result.ok)throw Error(result.status===403?'Izin telah berubah.':data.error||'Periksa draf yang tersisa.');
+          if(!result.ok)throw Error(result.status===403?'Izin telah berubah.':data.reason||data.error||'Periksa draf yang tersisa.');
           if(data.state==='queued')queued++;
           done++;
         }
@@ -552,6 +556,7 @@ async function showDrafts(change, selectedDraft, action = 'publish') {
     const pick=el('label');
     pick.append(all,' Pilih semua');
     const bar=el('div',null,'admin-toolbar batch-bar');
+    if(drafts.some(d=>d.queued))bar.append(button('Periksa status',()=>showDrafts(),'quiet'));
     bar.append(pick,discardSelected,bulk);
     if(drafts.length)list.append(bar);
     function syncSelection(){
@@ -567,7 +572,7 @@ async function showDrafts(change, selectedDraft, action = 'publish') {
     all.onchange=()=>{for(const {tick} of checks)tick.checked=all.checked;syncSelection();};
     const target=review.dataset.saved;
     delete review.dataset.saved;
-    for (const {id,revision,title,feature,data,previous,actor,role,time,canPublish,canDiscard,queued} of drafts) {
+    for (const {id,revision,title,feature,data,previous,actor,role,time,canPublish,canDiscard,queued,retryReason} of drafts) {
       const row = document.createElement('details');
       const label = document.createElement('summary');
       if (feature==='cbt') row.dataset.site='/ruang-belajar/latihan-soal/'+(data.removed?'':'?paket='+encodeURIComponent(data.bank==='metpen'?'metpen-uas-ii-2026':data.bank));
@@ -593,10 +598,13 @@ async function showDrafts(change, selectedDraft, action = 'publish') {
       }
       if (pack && !data.questions.length) content.textContent='Paket kosong. Tambahkan minimal satu soal sebelum menerbitkan.';
       if (!['recipes','cbt'].includes(feature)) {
-        if (queued) {
+        if (retryReason) {
+          caption.append(el('small',retryReason));
+          row.open=true;
+        } else if (queued) {
           caption.append(' (menunggu Cloudflare)');
           const hint = document.createElement('p');
-          hint.textContent = 'Periksa lagi dalam beberapa menit. Jika proses gagal, perbaiki entri lalu simpan ulang.';
+          hint.textContent = 'Klik Periksa status untuk melihat hasilnya. Jika belum ada kabar setelah 15 menit, kamu bisa mencoba lagi.';
           row.append(hint);
         }
       }
@@ -614,10 +622,10 @@ async function showDrafts(change, selectedDraft, action = 'publish') {
         edit.addEventListener('click', () => { review.hidden=true; });
         label.after(edit);
       }
-      if (canPublish && !queued && !(pack && !data.questions.length)) {
+      if (canPublish && (!queued || retryReason) && !(pack && !data.questions.length)) {
         const button = document.createElement('button');
         button.className='quiet publish-one';
-        button.textContent = online?`Terbitkan ke ${siteLabel}`:'Terbitkan lokal';
+        button.textContent = retryReason ? 'Coba lagi' : online?`Terbitkan ke ${siteLabel}`:'Terbitkan lokal';
         button.onclick = () => showDrafts({id,revision}, row);
         row.append(button);
       }

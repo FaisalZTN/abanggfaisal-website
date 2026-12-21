@@ -20,14 +20,26 @@ async function collectionRows(db) {
     title TEXT NOT NULL, draft TEXT NOT NULL, queued INTEGER, snapshot TEXT)`).bind().run();
   await db.prepare(`CREATE TABLE IF NOT EXISTS admin_events (
     time TEXT, actor TEXT, feature TEXT, action TEXT, title TEXT)`).bind().run();
-  return (await db.prepare('SELECT * FROM admin_collections').bind().all()).results;
+  await db.prepare(`CREATE TABLE IF NOT EXISTS admin_builds (
+    path TEXT PRIMARY KEY, revision INTEGER NOT NULL, started INTEGER NOT NULL, failure TEXT)`).bind().run();
+  return (await db.prepare(`SELECT c.*, b.started, b.failure FROM admin_collections c
+    LEFT JOIN admin_builds b ON c.path=b.path AND c.revision=b.revision`).bind().all()).results;
+}
+
+const buildWait = 15 * 60 * 1000;
+function retryReason(row) {
+  if (row.failure) return row.failure;
+  if (row.queued === row.revision && (!row.started || Date.now() - row.started >= buildWait)) {
+    return 'Hasil penerbitan belum diterima. Periksa halaman situs sebelum mencoba lagi.';
+  }
+  return null;
 }
 function pendingCollectionRows(rows, allowed) {
   return rows.filter(row => allowed(row.feature) && appliedVersions[row.path] !== row.revision)
     .map(row => ({
       id:row.path, revision:row.revision, title:row.title, feature:row.feature,
       previous:collectionSources[row.path], data:JSON.parse(row.draft) ?? {removed:true}, canPublish:allowed(row.feature,'publish'),
-      queued:row.queued === row.revision
+      queued:row.queued === row.revision, retryReason:retryReason(row)
     }));
 }
 async function saveCollection(db, profile, file, value, expected, action) {
@@ -128,23 +140,37 @@ async function queueCollection(env,profile,allowed,id,revision) {
   const row = (await collectionRows(db)).find(r=>r.path===id && r.revision===revision);
   if (!row) return quizResponse({error:'conflict'},409);
   if (appliedVersions[id]===revision) return quizResponse({state:'deployed'});
-  if (row.queued===revision) return quizResponse({state:'queued'},202);
+  if (row.queued===revision && !retryReason(row)) return quizResponse({state:'queued'},202);
   const hook = env.ADMIN_COLLECTION_HOOK;
   if (!hook) return quizResponse({error:'hook_missing'},503);
   const approved=JSON.parse(row.draft);
   if (approved && ['journal','products','study-osce-materials','study_lectures','study_tutorials'].includes(feature)) {
     if(approved.status!=='archived')approved.status='published';
   }
-  const result=await db.prepare(`UPDATE admin_collections SET queued=revision,snapshot=? WHERE path=? AND revision=? AND queued IS NOT revision
-    AND (? OR EXISTS(SELECT 1 FROM study_admin_access a,json_each(a.permissions,?) p
-      WHERE email_hash=? AND p.value='publish'))`)
-    .bind(JSON.stringify(approved),id,revision,Number(profile.owner),'$."'+feature+'"',profile.identity).run();
+  const started = Math.max(Date.now(), (row.started || 0) + 1);
+  // Compare the attempt as well as the revision so two retries cannot start two builds.
+  const [result] = await db.batch([
+    db.prepare(`UPDATE admin_collections SET queued=revision,snapshot=? WHERE path=? AND revision=?
+      AND (SELECT started FROM admin_builds WHERE path=? AND revision=?) IS ?
+      AND (? OR EXISTS(SELECT 1 FROM study_admin_access a,json_each(a.permissions,?) p
+        WHERE email_hash=? AND p.value='publish'))`)
+      .bind(JSON.stringify(approved),id,revision,id,revision,row.started ?? null,Number(profile.owner),
+        '$."'+feature+'"',profile.identity),
+    db.prepare(`INSERT OR REPLACE INTO admin_builds(path,revision,started)
+      SELECT ?,?,? WHERE changes()>0`).bind(id,revision,started)
+  ]);
   if (!result.meta.changes) return quizResponse({error:'conflict'},409);
   const response=await fetch(hook,{method:'POST',redirect:'manual'}).catch(()=>null);
   if (!response?.ok) {
-    await db.prepare('UPDATE admin_collections SET queued=?,snapshot=? WHERE path=? AND queued=?')
-      .bind(row.queued,row.snapshot,id,revision).run();
-    return quizResponse({error:'hook_failed'},503);
+    const reason = response ? 'Cloudflare menolak permintaan (HTTP '+response.status+').' :
+      'Koneksi ke Cloudflare gagal. Periksa kembali status penerbitan.';
+    await db.batch([
+      db.prepare('UPDATE admin_builds SET failure=? WHERE path=? AND revision=? AND started=?')
+        .bind(reason,id,revision,started),
+      db.prepare('UPDATE admin_collections SET queued=?,snapshot=? WHERE path=? AND queued=? AND changes()>0')
+        .bind(row.queued,row.snapshot,id,revision)
+    ]);
+    return quizResponse({error:'hook_failed',reason},503);
   }
   await db.batch([
     db.prepare('INSERT INTO admin_events VALUES(?,?,?,?,?)').bind(new Date().toISOString(),profile.actor,feature,'queued',row.title),
