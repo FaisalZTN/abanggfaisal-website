@@ -39,7 +39,8 @@ test('token sekali pakai dikunci ke skenario dan model server', async t => {
   const setup = body.bidiGenerateContentSetup;
   assert.equal(setup.model, 'models/gemini-live-1');
   assert.equal(setup.generationConfig.speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName, 'Sulafat');
-  assert.ok(setup.systemInstruction.parts[0].text);
+  assert.match(setup.systemInstruction.parts[0].text, /ucapkan hanya salam/);
+  assert.match(setup.systemInstruction.parts[0].text, /Mata anak saya merah, Dok\./);
   assert.equal((await issue('192.0.2.1')).status, 429);
 });
 
@@ -91,6 +92,9 @@ test('halaman dan rute terbangun dengan 36 skenario tanpa jalur API key klien', 
   }
   for (const sc of cases) {
     assert.ok(script.includes(JSON.stringify(sc.id)));
+    assert.match(sc.briefComplaint, /^[^.!?]+, Dok\.$/);
+    assert.ok(script.includes(sc.briefComplaint));
+    assert.doesNotMatch(sc.systemPrompt, /Kalimat yang harus dimunculkan|Saat momen yang relevan/);
     assert.ok(sc.defaultVoice && sc.systemPrompt && sc.evalKeywords.length && sc.exams.length);
   }
 });

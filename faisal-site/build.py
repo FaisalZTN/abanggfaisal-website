@@ -748,6 +748,16 @@ worker_source = worker_source.replace('/* BUILD_OSCE_FEEDBACK_GATE */ ""', json.
 worker_source = worker_source.replace("'../cbt-store.mjs'", "'./cbt-store.mjs'")
 worker_source = worker_source.replace("'../gemini-live.mjs'", "'./gemini-live.mjs'")
 scenarios = json.loads((P / 'osce-live.json').read_text(encoding='utf-8'))
+# Use identical instructions for the token constraint and the browser setup.
+for scenario in scenarios:
+    scenario['systemPrompt'] += f"""
+
+ATURAN PEMBUKAAN DAN PENGGALIAN:
+- Saat menerima MULAI SESI, ucapkan hanya salam yang diberikan, lalu tunggu dokter. Jangan menyebut identitas, keluhan, atau petunjuk kasus. Jangan mengulang salam saat sesi berlanjut.
+- Jika dokter hanya membalas salam atau memperkenalkan diri, cukup jawab "Iya, Dok." Tunggu pertanyaannya. Jangan mengambil peran dokter.
+- Saat diminta identitas, berikan hanya data yang ditanya. Bedakan pasien dari pendamping. Jangan mengarang data atau menambahkan keluhan.
+- Untuk pertanyaan umum tentang alasan datang atau keluhan utama, jawab hanya "{scenario['briefComplaint']}" lalu tunggu.
+- Ungkap lokasi persis, sisi tubuh, waktu, penjalaran, pencetus, gejala lain, dan kekhawatiran hanya jika dokter menanyakan masing-masing. Jangan membacakan resume."""
 live_settings = {s['id']: {k: s[k] for k in ('systemPrompt', 'defaultVoice')} for s in scenarios}
 worker_source = worker_source.replace('/* BUILD_OSCE_LIVE */ {}', json.dumps(live_settings))
 live_js = (P / 'osce-live.js').read_text(encoding='utf-8').replace('/* SCENARIOS */ []', json.dumps(scenarios, ensure_ascii=False))
