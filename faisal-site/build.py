@@ -208,7 +208,7 @@ def write_quiz(path, title, desc, body, cover=None):
     write(path, title, desc, body, 'study', item={'cover': cover, 'schema_type': 'Quiz'})
 
 
-def write(path,title,desc,body,section='home',item=None, *, template_only=False):
+def write(path,title,desc,body,section='home',item=None, *, template_only=False, standalone=False):
     # Shop is archived. Keep its source data available to the CMS.
     if section == 'shop':
         return
@@ -265,6 +265,14 @@ def write(path,title,desc,body,section='home',item=None, *, template_only=False)
                   lambda match: site_icon(match[1]), page)
     for src in re.findall(r'<img[^>]+src="([^"]+)"',body):
         if not (D/html.unescape(src).lstrip('/')).is_file():raise ValueError('Missing rendered image: '+src)
+    if standalone:
+        robots = '<meta name="robots" content="noindex,nofollow">' if noindex else ''
+        page = body.replace('<!-- SITE_META -->', (
+            f'<title>{e(title)} — {brand}.</title><meta name="description" content="{e(desc)}">'
+            f'<link rel="canonical" href="{canonical}"><meta property="og:url" content="{canonical}">'
+            f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
+            f'<link rel="icon" href="/favicon.svg?v={favicon_revision}">{extra}{robots}'
+        ))
     if template_only: return page
     out=D/('404.html' if path=='/404.html' else path.strip('/')+'/index.html' if path!='/' else 'index.html');out.parent.mkdir(parents=True,exist_ok=True);out.write_text(page)
     if path != '/404.html' and not noindex: paths.append(path)
@@ -738,6 +746,14 @@ feedback_gate = write(
 worker_source = worker_source.replace('/* BUILD_OSCE_FEEDBACK_GATE */ ""', json.dumps(feedback_gate))
 # Keep the Pages advanced-mode Worker self-contained.
 worker_source = worker_source.replace("'../cbt-store.mjs'", "'./cbt-store.mjs'")
+worker_source = worker_source.replace("'../gemini-live.mjs'", "'./gemini-live.mjs'")
+scenarios = json.loads((P / 'osce-live.json').read_text(encoding='utf-8'))
+live_settings = {s['id']: {k: s[k] for k in ('systemPrompt', 'defaultVoice')} for s in scenarios}
+worker_source = worker_source.replace('/* BUILD_OSCE_LIVE */ {}', json.dumps(live_settings))
+live_js = (P / 'osce-live.js').read_text(encoding='utf-8').replace('/* SCENARIOS */ []', json.dumps(scenarios, ensure_ascii=False))
+live_url = asset('osce-live.js', live_js.encode(), generated=True)
+live_body = (P / 'templates/osce-live.html').read_text(encoding='utf-8').replace('@@LIVE_JS@@', live_url)
+write('/ruang-belajar/osce-live/', 'OSCE Live', 'Latihan anamnesis interaktif dengan 36 skenario KMS, KSI, dan KNP, pemeriksaan, dan checklist.', live_body, 'study', standalone=True)
 workroom_worker.write_bytes(subprocess.check_output(
     [str(editor_bundler), '--bundle', '--format=esm', '--sourcefile=_worker.js', '--loader=js', '--loader:.html=text'],
     input=worker_source.encode(), cwd=P,
