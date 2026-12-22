@@ -1,0 +1,352 @@
+import {recordQuestion} from './osce-pasien-rekam.js';
+
+const element = id => document.getElementById('patient-' + id);
+const form = element('form');
+const input = element('question');
+const log = element('log');
+const review = element('review');
+const status = element('status');
+const summary = element('summary');
+const finish = element('finish');
+const results = element('results');
+const login = element('login');
+const covered = new Set();
+const maxQuestions = 30;
+const send = form.querySelector('[type=submit]');
+const transcript = form.querySelector('.patient-text');
+const talk = element('talk');
+const replay = element('replay');
+const audio = element('audio');
+const voiceStatus = element('voice-status');
+const voiceNotice = element('voice-notice');
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const canSpeak = Boolean(window.HTMLAudioElement);
+let microphone;
+let recording;
+let useServerVoice = false;
+let networkRetries = 0;
+const canRecord = Boolean(navigator.mediaDevices?.getUserMedia && window.MediaRecorder && window.AudioContext);
+const preview = Boolean(document.querySelector('meta[name="osce-local-fixture"]'));
+const player = new Audio();
+player.preload = 'auto';
+let playback;
+let replyClips = ['opening'];
+let fromVoice = false;
+let voiceActive = false;
+let listenTimer;
+let answered = 0;
+
+if (preview) element('demo').hidden = false;
+
+if (!preview && canRecord) {
+  fetch('/api/osce/pasien-kms', {cache:'no-store'}).then(response => response.json()).then(config => {
+    element('preview-access').hidden = !config.previewKeyRequired;
+    if (!config.serverVoice) return;
+    useServerVoice = true;
+    element('voice').hidden = false;
+    talk.hidden = false;
+    if (!voiceActive && !input.value.trim()) transcript.open = false;
+    if (!voiceActive) voiceStatus.textContent = 'Aktifkan sesi suara untuk bergantian bicara dengan pasien.';
+  }).catch(() => {});
+}
+
+if (Recognition || canSpeak) {
+  element('voice').hidden = false;
+  talk.hidden = !Recognition;
+  replay.hidden = element('audio-label').hidden = !canSpeak;
+  transcript.open = !Recognition;
+  if (Recognition) voiceStatus.textContent = 'Aktifkan sesi suara untuk bergantian bicara dengan pasien.';
+}
+
+function stopVoice() {
+  if (!playback) return;
+  playback = undefined;
+  player.onended = player.onerror = null;
+  player.pause();
+  replay.textContent = 'Dengarkan pasien';
+  voiceStatus.textContent = '';
+}
+
+function speak(clips) {
+  if (!canSpeak || microphone || recording || !clips.length) return false;
+  stopVoice();
+  const active = {};
+  let index = 0;
+  playback = active;
+  replay.textContent = 'Hentikan suara';
+  voiceStatus.textContent = 'Pasien sedang menjawab…';
+
+  function complete(failed = false) {
+    if (playback !== active) return;
+    stopVoice();
+    voiceNotice.hidden = !failed;
+    if (failed) voiceNotice.textContent = 'Suara pasien belum bisa diputar. Jawabannya tersedia di percakapan.';
+    listenAgain();
+  }
+
+  function playClip() {
+    if (playback !== active) return;
+    const clip = clips[index++];
+    if (!clip) {
+      complete();
+      return;
+    }
+    if (!/^[a-z]+$/.test(clip)) {
+      complete(true);
+      return;
+    }
+    player.src = '/modul/pasien-kms-audio/' + clip + '.mp3';
+    player.onended = playClip;
+    player.onerror = () => complete(true);
+    player.play().catch(() => complete(true));
+  }
+
+  playClip();
+  return true;
+}
+
+function pauseVoice(message = '') {
+  voiceActive = false;
+  clearTimeout(listenTimer);
+  const active = microphone;
+  microphone = undefined;
+  try { active?.abort(); } catch { /* The browser may have already closed this turn. */ }
+  recording?.abort();
+  recording = undefined;
+  stopVoice();
+  talk.textContent = 'Mulai sesi suara';
+  talk.setAttribute('aria-pressed', 'false');
+  talk.disabled = send.disabled || answered >= maxQuestions;
+  replay.disabled = send.disabled;
+  voiceStatus.textContent = message;
+}
+
+function listenAgain(delay = 250) {
+  clearTimeout(listenTimer);
+  if (voiceActive) listenTimer = setTimeout(listen, delay);
+}
+
+function listen() {
+  if (!voiceActive || microphone || recording || playback || send.disabled || form.hidden || document.hidden) return;
+  if (useServerVoice) {
+    listenWithRecorder();
+    return;
+  }
+  const recognition = new Recognition();
+  microphone = recognition;
+  recognition.lang = 'id-ID';
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  voiceStatus.textContent = 'Menyiapkan mikrofon…';
+
+  let heard = '';
+  let failure = '';
+  recognition.onstart = () => {
+    if (microphone === recognition) voiceStatus.textContent = 'Mendengarkan pertanyaanmu…';
+  };
+  recognition.onresult = event => {
+    heard = Array.from(event.results)
+      .filter(result => result.isFinal)
+      .map(result => result[0].transcript)
+      .join(' ').trim();
+  };
+  recognition.onerror = event => {
+    if (event.error === 'no-speech') return;
+    if (event.error === 'network' && networkRetries++ === 0) return;
+    failure = ['not-allowed', 'service-not-allowed', 'audio-capture'].includes(event.error)
+      ? 'Mikrofon belum bisa digunakan. Periksa izin browser atau ketik pertanyaan.'
+      : event.error === 'network'
+        ? 'Layanan pengenal suara browser tidak terhubung. Coba Chrome atau Edge di luar aplikasi, atau ketik pertanyaan.'
+        : 'Pengenalan suara terputus. Mulai lagi atau ketik pertanyaan.';
+  };
+  function finishListening() {
+    if (microphone !== recognition) return;
+    microphone = undefined;
+    if (heard) input.value = heard;
+    if (failure || heard.length > input.maxLength) {
+      transcript.open = true;
+      pauseVoice(failure || 'Transkrip terlalu panjang. Ringkas pertanyaan sebelum mengirim.');
+      return;
+    }
+    if (!heard) {
+      voiceStatus.textContent = 'Belum ada pertanyaan. Mikrofon akan mendengarkan lagi…';
+      listenAgain(600);
+      return;
+    }
+    networkRetries = 0;
+    fromVoice = true;
+    form.requestSubmit();
+  }
+  recognition.onend = finishListening;
+  try { recognition.start(); } catch {
+    failure = 'Mikrofon belum bisa dibuka. Coba lagi atau ketik pertanyaan.';
+    finishListening();
+  }
+}
+
+async function listenWithRecorder() {
+  const controller = new AbortController();
+  recording = controller;
+  voiceStatus.textContent = 'Menyiapkan mikrofon…';
+  try {
+    const clip = await recordQuestion(controller.signal, message => {
+      if (recording === controller) voiceStatus.textContent = message;
+    });
+    if (controller.signal.aborted) return;
+    recording = undefined;
+    if (!clip) {
+      listenAgain(600);
+      return;
+    }
+    fromVoice = true;
+    await sendQuestion(clip);
+  } catch {
+    if (!controller.signal.aborted) {
+      transcript.open = true;
+      pauseVoice('Rekaman tidak dapat dimulai. Periksa izin mikrofon atau ketik pertanyaan.');
+    }
+  }
+}
+
+talk.addEventListener('click', () => {
+  if (voiceActive) {
+    pauseVoice('Sesi suara dijeda.');
+    return;
+  }
+  if (send.disabled || answered >= maxQuestions) return;
+  if (!element('preview-access').hidden && !element('preview-key').value.trim()) {
+    element('preview-key').focus();
+    return;
+  }
+  stopVoice();
+  voiceActive = true;
+  networkRetries = 0;
+  talk.textContent = 'Jeda sesi suara';
+  talk.setAttribute('aria-pressed', 'true');
+  replay.disabled = true;
+  if (answered !== 0 || !audio.checked || !speak(['opening'])) listen();
+});
+
+replay.addEventListener('click', () => playback ? stopVoice() : speak(replyClips));
+audio.addEventListener('change', () => {
+  if (!audio.checked && playback) {
+    stopVoice();
+    listenAgain();
+  }
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && voiceActive) pauseVoice('Sesi suara dijeda saat kamu meninggalkan tab.');
+});
+window.addEventListener('pagehide', () => pauseVoice());
+
+async function askPatient(data, clip) {
+  status.textContent = data.action === 'finish' ? 'Menyiapkan checklist…' : 'Menunggu jawaban pasien…';
+  login.hidden = true;
+  try {
+    const headers = {'Content-Type':clip?.type || 'application/json'};
+    if (!element('preview-access').hidden) headers['X-OSCE-Preview-Key'] = element('preview-key').value.trim();
+    const response = await fetch('/api/osce/pasien-kms', {
+      method:'POST', headers, body:clip || JSON.stringify(data)
+    });
+    const result = await response.json();
+    if (clip && response.status === 422) {
+      status.textContent = result.error;
+      return {emptyAudio:true};
+    }
+    if (!response.ok) {
+      login.hidden = response.status !== 401;
+      status.textContent = result.error;
+      return null;
+    }
+    status.textContent = '';
+    return result;
+  } catch {
+    status.textContent = 'Latihan belum dapat terhubung. Coba lagi.';
+    return null;
+  }
+}
+
+function addMessage(name, text, fromLearner = false) {
+  const item = document.createElement('li');
+  if (fromLearner) item.className = 'patient-question';
+  const label = document.createElement('strong');
+  const message = document.createElement('p');
+  label.textContent = name;
+  message.textContent = text;
+  item.append(label, message);
+  log.append(item);
+  log.scrollTop = log.scrollHeight;
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  sendQuestion();
+});
+
+async function sendQuestion(clip) {
+  const question = input.value.trim();
+  if ((!question && !clip) || send.disabled || microphone || recording || (voiceActive && !fromVoice) || answered >= maxQuestions) return;
+  const spoken = fromVoice;
+  fromVoice = false;
+  input.disabled = send.disabled = review.disabled = replay.disabled = true;
+  talk.disabled = !voiceActive;
+  stopVoice();
+  if (voiceActive) voiceStatus.textContent = 'Menunggu jawaban pasien…';
+  const result = await askPatient({question}, clip);
+  if (result && !result.emptyAudio) {
+    addMessage('Kamu', result.question || question, true);
+    addMessage('Pasien', result.answer);
+    replyClips = result.voiceClips || [];
+    result.covered.forEach(topic => covered.add(topic));
+    answered += 1;
+    input.value = '';
+  }
+  input.disabled = send.disabled = answered >= maxQuestions;
+  review.disabled = answered === 0;
+  replay.disabled = voiceActive;
+  talk.disabled = answered >= maxQuestions;
+  if (!result) {
+    transcript.open = true;
+    if (voiceActive) pauseVoice('Sesi suara dijeda. Pertanyaan tersedia untuk dikirim ulang.');
+  }
+  if (answered >= maxQuestions) pauseVoice();
+  const playback = result && !result.emptyAudio && audio.checked &&
+    (!spoken || voiceActive || answered >= maxQuestions) && speak(replyClips);
+  if (!playback) listenAgain(result?.emptyAudio ? 600 : 250);
+  if (answered >= maxQuestions) {
+    status.textContent = 'Sesi mencapai 30 pertanyaan. Lanjutkan ke rangkuman.';
+    review.focus();
+  } else if (!login.hidden) login.focus();
+  else if (spoken && result && voiceActive) talk.focus();
+  else input.focus();
+}
+
+review.addEventListener('click', () => {
+  pauseVoice();
+  form.hidden = true;
+  summary.hidden = false;
+  element('notes').focus();
+});
+element('resume').addEventListener('click', () => {
+  summary.hidden = true;
+  form.hidden = false;
+  (input.disabled ? review : transcript.open ? input : talk).focus();
+});
+finish.addEventListener('click', async () => {
+  finish.disabled = element('resume').disabled = true;
+  const result = await askPatient({action:'finish'});
+  finish.disabled = element('resume').disabled = false;
+  if (!result) return;
+  element('count').textContent =
+    `${result.rubric.filter(item => covered.has(item.id)).length} dari ${result.rubric.length} topik tergali.`;
+  for (const {id, label} of result.rubric) {
+    const item = document.createElement('li');
+    item.textContent = `${covered.has(id) ? '✓ Sudah tergali' : '○ Belum tergali'} — ${label}`;
+    element('checklist').append(item);
+  }
+  element('notes').readOnly = true;
+  finish.closest('.patient-actions').hidden = true;
+  results.hidden = false;
+  results.querySelector('h2').focus();
+});
+element('restart').addEventListener('click', () => location.reload());

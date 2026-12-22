@@ -4,6 +4,7 @@
     "/shop",
     "/shop/*",
     "/ruang-belajar/belajar-osce/feedback/",
+    "/api/osce/pasien-kms",
     "/api/study-comments",
     "/api/study-cbt",
     "/api/study-cbt/*",

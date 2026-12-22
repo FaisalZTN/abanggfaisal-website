@@ -144,3 +144,11 @@ search and Review do not access it.
   formulir gagal kirim, dan Workroom. Periksa urutan fokus, pengumuman navigasi dan error, target
   kalender, serta alur skip link. Ulangi tema terang dan gelap. Uji CMS dengan JavaScript dimatikan
   dan saat skrip CDN gagal dimuat.
+
+### Pasien AI untuk Anamnesis KMS
+
+Latihan pilot tersedia di modul Keluhan Muskuloskeletal. Kasus awal mengikuti skenario pertama dokumen Anamnesis Sistem Muskuloskeletal Blok KMS 2026. Server menentukan jawaban dari skenario berdasarkan topik yang dikenali model. Rangkuman belajar tetap di tab browser.
+
+Untuk uji lokal, jalankan build lalu `node preview-osce-patient.mjs` dan buka alamat yang ditampilkan. Simulasi ini memakai respons berbasis kata kunci, pengenal suara browser, dan penyimpanan sementara. Jalankan hanya di loopback.
+
+Untuk uji Cloudflare, aktifkan Workers AI sebagai binding `AI` pada lingkungan yang dipakai dan pastikan login Akun Ruang Belajar berfungsi dengan `STUDY_ACCOUNTS_DB`. Dalam mode suara, browser merekam satu giliran dan Workers AI menyalinnya ke bahasa Indonesia dengan Whisper. Server memakai teks pertanyaan untuk mengenali topik. Suara bawaan browser hanya dipakai bila tersedia dalam bahasa Indonesia. Pemakaian dibatasi sampai 36 pertanyaan per akun dalam jendela 10 menit. [Panduan binding Workers AI](https://developers.cloudflare.com/workers-ai/configuration/bindings/#pages-functions)

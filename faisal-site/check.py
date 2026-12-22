@@ -59,6 +59,9 @@ for preview in [False,True]:
             if target.path == '/ruang-belajar/belajar-osce/feedback/':
                 assert target.path in json.loads((P/'dist/_routes.json').read_text())['include']
                 continue
+            if target.path == '/api/study-account/login':
+                assert '/api/study-account/*' in json.loads((P/'dist/_routes.json').read_text())['include']
+                continue
             if target.path == '/workroom/':continue  # Served by the authenticated Worker.
             path=P/'dist'/target.path.lstrip('/')
             if path.is_dir():path=path/'index.html'

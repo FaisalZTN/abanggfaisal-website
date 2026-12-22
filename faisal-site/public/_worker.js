@@ -1,3 +1,4 @@
+import {handleOscePatient, patientPath} from '../osce-patient.js';
 import { notePreview, readBlockNote, noteBodyText } from './workroom-note-format.js';
 
 import { cbtAdmin, cbtPublic, serveCbt } from '../cbt-store.mjs';
@@ -3098,6 +3099,13 @@ export default {
     // Skip stale Pages assets while the shop is archived.
     if (url.pathname === '/shop' || url.pathname.startsWith('/shop/')) {
       return new Response(null, {status: 302, headers: {Location: '/', 'Cache-Control': 'no-store'}});
+    }
+    if (url.pathname === patientPath) {
+      try {
+        return await handleOscePatient(request, env, quizUser);
+      } catch {
+        return json({error:'Pasien AI belum bisa merespons. Coba kirim pertanyaan lagi.'}, 503);
+      }
     }
     if (url.pathname === osceFeedbackPath) return osceFeedback(request, env);
     if (url.pathname === cbtPublic || url.pathname.startsWith(cbtPublic + '/') || url.pathname.startsWith(cbtAdmin)) {

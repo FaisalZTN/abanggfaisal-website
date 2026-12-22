@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://abanggfaisal.my.id/modul/osce-pasien-kms.html">
+  <meta name="description" content="Latihan wawancara pasien simulasi untuk anamnesis muskuloskeletal, dengan checklist setelah sesi.">
+  <title>Pasien AI Anamnesis KMS — Ruang Belajar</title>
+  <script src="/modul/module-theme.js"></script>
+  <link rel="stylesheet" href="/modul/osce-kms.css?v=sl4">
+  <link rel="stylesheet" href="/modul/osce-module.css">
+  <link rel="stylesheet" href="/motion.css">
+  <link rel="stylesheet" href="/celestial.css">
+  <link rel="stylesheet" href="/modul/osce-sl4.css">
+  <link rel="stylesheet" href="/modul/osce-pasien-kms.css">
+  <script src="/modul/osce-pasien-kms.js" type="module"></script>
+</head>
+<body class="module-kms">
+  <div class="osce-container">
+    <header class="osce-header">
+      <div class="header-top">
+        <a class="osce-back" href="/modul/osce-kms.html">← Modul KMS</a>
+        <button type="button" id="themeToggleBtn" class="theme-btn" aria-label="Ganti mode tema">Mode Terang</button>
+      </div>
+      <h1 class="osce-title">Anamnesis dengan pasien AI</h1>
+      <p class="osce-subtitle">Seorang pasien datang dengan leher belakang yang pegal dan kaku. Gali keluhannya, lalu tinjau checklist setelah selesai.</p>
+    </header>
+
+    <main class="patient-panel">
+      <h2>Percakapan</h2>
+      <p id="patient-demo" hidden>Mode uji lokal. Jawaban memakai simulasi, tanpa koneksi ke model AI.</p>
+      <p class="patient-note">Gunakan pertanyaan untuk skenario latihan. Hindari memasukkan data pasien nyata.</p>
+      <ol id="patient-log" role="log" aria-label="Percakapan dengan pasien" aria-live="polite">
+        <li><strong>Pasien</strong><p>Dok, leher belakang saya pegal dan kaku.</p></li>
+      </ol>
+      <div id="patient-preview-access" hidden>
+        <label for="patient-preview-key">Kode akses Preview</label>
+        <input type="password" id="patient-preview-key" autocomplete="off">
+      </div>
+      <form id="patient-form">
+        <div class="patient-voice" id="patient-voice" hidden>
+          <button type="button" id="patient-talk" class="patient-primary" aria-pressed="false" hidden>Mulai sesi suara</button>
+          <button type="button" id="patient-replay" class="theme-btn" hidden>Dengarkan pasien</button>
+          <label id="patient-audio-label" hidden><input type="checkbox" id="patient-audio" checked> Bacakan jawaban pasien</label>
+          <p id="patient-voice-status" role="status"></p>
+          <p id="patient-voice-notice" role="status" hidden></p>
+        </div>
+        <details class="patient-text" open>
+          <summary>Ketik atau periksa transkrip</summary>
+          <label for="patient-question">Pertanyaan untuk pasien</label>
+
+          <textarea id="patient-question" rows="2" maxlength="500" required placeholder="Contoh: Sejak kapan lehernya terasa kaku?"></textarea>
+          <button type="submit" class="theme-btn">Kirim pertanyaan</button>
+        </details>
+        <div class="patient-actions">
+          <button type="button" id="patient-review" class="theme-btn" disabled>Akhiri anamnesis</button>
+        </div>
+      </form>
+      <p id="patient-status" role="status"></p>
+      <a id="patient-login" class="osce-back" href="/api/study-account/login?return=%2Fmodul%2Fosce-pasien-kms.html" hidden>Masuk dengan akun Ruang Belajar ↗</a>
+      <section id="patient-summary" hidden>
+        <h2>Tulis rangkumanmu</h2>
+        <p>Catat temuan utama yang kamu dapat dari percakapan.</p>
+        <label for="patient-notes">Rangkuman latihan</label>
+        <textarea id="patient-notes" rows="3" maxlength="2000"></textarea>
+        <div class="patient-actions">
+          <button type="button" id="patient-finish" class="patient-primary">Lihat checklist</button>
+          <button type="button" id="patient-resume" class="theme-btn">Lanjut bertanya</button>
+        </div>
+      </section>
+      <section id="patient-results" hidden>
+        <h2 tabindex="-1">Checklist anamnesis</h2>
+        <p id="patient-count"></p>
+        <ul id="patient-checklist"></ul>
+        <p class="patient-note">Checklist meninjau topik pertanyaan. Rangkumanmu tetap tersedia untuk refleksi pribadi.</p>
+        <button type="button" id="patient-restart" class="theme-btn">Ulangi latihan</button>
+      </section>
+    </main>
+  </div>
+  <div class="celestial-grid" aria-hidden="true"></div>
+</body>
+</html>

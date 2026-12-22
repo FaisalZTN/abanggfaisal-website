@@ -737,6 +737,7 @@ feedback_gate = write(
 )
 worker_source = worker_source.replace('/* BUILD_OSCE_FEEDBACK_GATE */ ""', json.dumps(feedback_gate))
 # Keep the Pages advanced-mode Worker self-contained.
+worker_source = worker_source.replace("'../osce-patient.js'", "'./osce-patient.js'")
 worker_source = worker_source.replace("'../cbt-store.mjs'", "'./cbt-store.mjs'")
 workroom_worker.write_bytes(subprocess.check_output(
     [str(editor_bundler), '--bundle', '--format=esm', '--sourcefile=_worker.js', '--loader=js', '--loader:.html=text'],
@@ -764,7 +765,11 @@ for marker, addition in (('/*\n', csp), ('/admin/*\n', '  ! Content-Security-Pol
     headers_text = headers_text.replace(marker, marker + addition, 1) if headers_text.startswith(marker) else headers_text.replace('\n' + marker, '\n' + marker + addition, 1)
 for url in sorted(versioned_assets):
     headers_text += f'\n{url}\n  Cache-Control: public, max-age=31536000, immutable\n'
-for module in ('osce-kms', 'osce-knp', 'osce-ksi'):
+for module in ('osce-kms', 'osce-knp', 'osce-ksi', 'osce-pasien-kms'):
     headers_text += f"\n/modul/{module}.html\n  ! Content-Security-Policy-Report-Only\n  Content-Security-Policy: frame-ancestors 'self'\n"
+    if module == 'osce-pasien-kms':
+        headers_text += "  ! Permissions-Policy\n  Permissions-Policy: camera=(), microphone=(self), geolocation=()\n"
+# Pages may also serve the voice module at its extensionless URL.
+headers_text += "\n/modul/osce-pasien-kms\n  ! Content-Security-Policy-Report-Only\n  Content-Security-Policy: frame-ancestors 'self'\n  ! Permissions-Policy\n  Permissions-Policy: camera=(), microphone=(self), geolocation=()\n"
 headers_path.write_text(headers_text)
 print(f'Built {len(paths)} pages; preview={preview}')

@@ -1,0 +1,77 @@
+.patient-entry { margin-block: 16px 24px; }
+.patient-entry a, .patient-panel .theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px !important;
+}
+.patient-panel {
+  max-width: 760px;
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg-card);
+}
+.patient-panel h2 { color: var(--text-primary); }
+.patient-panel .patient-note, #patient-demo { color: var(--text-secondary); }
+#patient-log {
+  display: grid;
+  gap: 8px;
+  max-block-size: min(52dvh, 440px);
+  overflow: auto;
+  list-style: none;
+  margin-block: 16px;
+  padding: 0;
+}
+#patient-log li {
+  overflow-wrap: anywhere;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--bg-card-alt);
+}
+#patient-log .patient-question { margin-inline-start: clamp(12px, 8vw, 48px); background: var(--accent-soft); }
+.patient-panel label { display: block; margin-block: 12px 4px; }
+.patient-panel textarea, #patient-preview-key {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  font: inherit;
+  resize: vertical;
+}
+.patient-panel :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.patient-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 8px; }
+.patient-primary {
+  appearance: none;
+  min-height: 44px;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  font: 600 .875rem/1.4 Inter, sans-serif;
+  cursor: pointer;
+}
+.patient-primary:hover:not(:disabled) { filter: brightness(.92); }
+.patient-panel button:disabled { opacity: .65; cursor: default !important; }
+.patient-panel [hidden] { display: none !important; }
+#patient-status:not(:empty) { margin-block: 8px; color: var(--text-secondary); }
+#patient-checklist { display: grid; gap: 8px; list-style: none; margin-block: 12px; }
+#patient-restart { margin-block-start: 12px; }
+@media (max-width: 520px) {
+  .patient-actions > button { flex: 1 1 100%; }
+}
+
+.patient-voice, .patient-text { margin-block: 12px; }
+.patient-voice { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.patient-voice label { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; cursor: pointer; }
+#patient-voice-status, #patient-voice-notice { flex-basis: 100%; color: var(--text-secondary); }
+#patient-voice-status:empty { display: none; }
+.patient-text summary { cursor: pointer; padding-block: 8px; }
+.patient-text button { margin-block-start: 8px; }
+@media (max-width: 520px) {
+  .patient-voice > button { flex: 1 1 auto; }
+}

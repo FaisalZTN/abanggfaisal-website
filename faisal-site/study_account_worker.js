@@ -30,7 +30,7 @@ function quizRedirect(target, cookies = []) {
 }
 
 function quizReturn(value) {
-  if (value === '/admin/access/') return value;
+  if (value === '/admin/access/' || value === '/modul/osce-pasien-kms.html') return value;
   if (!value || value.length > 1024 || !value.startsWith(quizPagePath + '?')) return quizPagePath;
   const input = new URL(value, 'https://return.invalid');
   const query = new URLSearchParams();
