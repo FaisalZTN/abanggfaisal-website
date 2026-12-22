@@ -61,8 +61,8 @@ test('konfigurasi alternatif dan respons gagal tidak membocorkan kredensial', as
   assert.deepEqual(await result.json(),{token:'auth_tokens/test',model:'gemini-4-live',voice:'Puck'});
   mock.mock.mockImplementation(async () => new Response(env.GEMINI_API_KEY,{status:403}));
   const failed = await issue('192.0.2.4');
-  assert.equal(failed.status,502);
-  assert.deepEqual(await failed.json(),{error:'token_unavailable'});
+  assert.equal(failed.status,424);
+  assert.deepEqual(await failed.json(),{error:'provider_denied'});
 });
 
 test('hanya halaman latihan yang mengizinkan mikrofon', async () => {
@@ -91,4 +91,17 @@ test('halaman dan rute terbangun dengan 36 skenario tanpa jalur API key klien', 
     assert.ok(script.includes(JSON.stringify(sc.id)));
     assert.ok(sc.defaultVoice && sc.systemPrompt && sc.evalKeywords.length && sc.exams.length);
   }
+});
+
+test('model tidak tersedia beralih ke alternatif tanpa mengubah batas sesi', async t => {
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (_, options) => {
+    calls.push(JSON.parse(options.body));
+    return calls.length === 1 ? Response.json({error:{message:'model not found'}}, {status:404}) :
+      Response.json({name:'auth_tokens/other'});
+  });
+  const result = await issue('192.0.2.5');
+  assert.equal((await result.json()).model, 'gemini-4-live');
+  calls[0].bidiGenerateContentSetup.model = 'models/gemini-4-live';
+  assert.deepEqual(calls[1], calls[0]);
 });
