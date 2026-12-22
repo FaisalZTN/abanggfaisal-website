@@ -4,7 +4,6 @@ const start = select('live-start');
 const mute = select('live-mute');
 const end = select('live-end');
 const status = select('live-status');
-const key = select('patient-preview-key');
 const log = select('patient-log');
 const results = select('patient-results');
 const questions = new Map();
@@ -15,7 +14,7 @@ let checklistPending = false;
 async function request(action, data) {
   const response = await fetch(api, {
     method:'POST',
-    headers:{'Content-Type':'application/json', 'X-OSCE-Mode':'live', 'X-OSCE-Preview-Key':key.value.trim()},
+    headers:{'Content-Type':'application/json', 'X-OSCE-Mode':'live'},
     body:JSON.stringify({action,...data}),
     signal:AbortSignal.timeout(22000)
   });
@@ -38,8 +37,7 @@ async function configure() {
       status.textContent = 'Browser ini belum mendukung sesi suara live.';
       return;
     }
-    select('patient-preview-access').hidden = false;
-    status.textContent = 'Masukkan kode Preview untuk mulai.';
+    status.textContent = 'Siap untuk mulai.';
     start.disabled = false;
   } catch {
     status.textContent = 'Preview belum dapat dihubungi. Muat ulang setelah masuk ke Cloudflare Access.';
@@ -148,7 +146,6 @@ function receive(current, raw) {
 }
 
 start.addEventListener('click', async () => {
-  if (!key.value.trim()) { key.focus(); return; }
   start.disabled = end.disabled = true;
   results.hidden = true;
   log.replaceChildren();
@@ -187,14 +184,14 @@ start.addEventListener('click', async () => {
           socket.readyState === WebSocket.OPEN && socket.bufferedAmount < 64_000) socket.send(event.data);
     };
     socket.onopen = () => {
-      if (session === current) socket.send(JSON.stringify({key:key.value.trim(),sampleRate:context.sampleRate}));
+      if (session === current) socket.send(JSON.stringify({sampleRate:context.sampleRate}));
     };
     socket.onmessage = event => receive(current, event.data);
     socket.onclose = () => {
       if (session === current) connectionLost(current.ready ? 'Sesi Fish Realtime ditutup.' : 'Fish Realtime belum terhubung.');
     };
     socket.onerror = () => {
-      if (session === current) connectionLost('Sambungan Fish Realtime mengalami gangguan.');
+      if (session === current) connectionLost('Sambungan Fish Realtime belum terbuka. Muat ulang Preview jika sesi Cloudflare Access sudah habis.');
     };
     status.textContent = 'Menghubungkan ke Fish Realtime…';
     current.connectTimer = setTimeout(() => {

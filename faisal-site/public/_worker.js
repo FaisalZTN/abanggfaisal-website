@@ -156,6 +156,17 @@ function decodeAccessPart(part) {
 }
 
 async function isWorkroomOwner(request, env) {
+  return verifyAccessIdentity(request, env.WORKROOM_ACCESS_ISSUER, env.WORKROOM_ACCESS_AUD,
+    email => email.toLowerCase() === env.WORKROOM_OWNER_EMAIL.trim().toLowerCase());
+}
+
+function hasOscePreviewAccess(request) {
+  return verifyAccessIdentity(request, 'https://faisal029.cloudflareaccess.com',
+    'af47cba38865eb9fdb5fc7d5ddf5087c6fffce68cdb9ea98c23d8244f8b48353');
+}
+
+async function verifyAccessIdentity(request, issuer, audience, acceptsEmail = () => true) {
+  if (!issuer || !audience) return false;
   const assertion = request.headers.get('Cf-Access-Jwt-Assertion');
   if (!assertion || assertion.length > 8192) return false;
   try {
@@ -165,13 +176,13 @@ async function isWorkroomOwner(request, env) {
     const { alg, kid } = decode(header);
     const claims = decode(payload);
     const now = Date.now() / 1000;
-    if (alg !== 'RS256' || !kid || claims.iss !== env.WORKROOM_ACCESS_ISSUER ||
-        !Array.isArray(claims.aud) || !claims.aud.includes(env.WORKROOM_ACCESS_AUD) ||
+    if (alg !== 'RS256' || !kid || claims.iss !== issuer ||
+        !Array.isArray(claims.aud) || !claims.aud.includes(audience) ||
         !Number.isFinite(claims.exp) || claims.exp <= now ||
         (claims.nbf !== undefined && (!Number.isFinite(claims.nbf) || claims.nbf > now)) ||
-        typeof claims.email !== 'string' || claims.email.toLowerCase() !== env.WORKROOM_OWNER_EMAIL.trim().toLowerCase()) return false;
+        typeof claims.email !== 'string' || !claims.email || !acceptsEmail(claims.email)) return false;
 
-    const response = await fetch(env.WORKROOM_ACCESS_ISSUER + '/cdn-cgi/access/certs');
+    const response = await fetch(issuer + '/cdn-cgi/access/certs');
     if (!response.ok) return false;
     const { keys } = await response.json();
     const jwk = keys.find(key => key.kid === kid && key.kty === 'RSA');
@@ -3102,7 +3113,7 @@ export default {
     }
     if (url.pathname === patientPath) {
       try {
-        return await handleOscePatient(request, env, quizUser);
+        return await handleOscePatient(request, env, quizUser, hasOscePreviewAccess);
       } catch {
         return json({error:'Pasien AI belum bisa merespons. Coba kirim pertanyaan lagi.'}, 503);
       }

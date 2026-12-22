@@ -69,9 +69,10 @@ const topicPatterns = {
 
 const fishVoice = 'd68a6648ba864e94ba07954d68510924';
 
-async function fishSession(request, env) {
-  if (request.headers.get('Origin') !== liveOrigin || !env.OSCE_FISH_API_KEY ||
-      !env.OSCE_PREVIEW_KEY || !env.STUDY_ACCOUNTS_DB) return reply({error:'Fish Realtime belum aktif di Preview.'}, 403);
+async function fishSession(request, env, verifyPreviewAccess) {
+  if (new URL(request.url).origin !== liveOrigin || request.headers.get('Origin') !== liveOrigin ||
+      !env.OSCE_FISH_API_KEY || !env.STUDY_ACCOUNTS_DB) return reply({error:'Fish Realtime belum aktif di Preview.'}, 403);
+  if (!await verifyPreviewAccess(request)) return reply({error:'Masuk dulu lewat Cloudflare Access.'}, 403);
 
   const [browser, relay] = Object.values(new WebSocketPair());
   relay.accept();
@@ -164,12 +165,12 @@ async function fishSession(request, env) {
   relay.addEventListener('message', async event => {
     if (closed) return;
     if (!authorized) {
-      if (typeof event.data !== 'string' || event.data.length > 256) { fail('Kode Preview tidak valid.'); return; }
+      if (typeof event.data !== 'string' || event.data.length > 256) { fail('Konfigurasi mikrofon belum didukung.'); return; }
       let auth;
-      try { auth = JSON.parse(event.data); } catch { fail('Kode Preview tidak valid.'); return; }
-      const {key, sampleRate} = auth;
-      if (key !== env.OSCE_PREVIEW_KEY || !Number.isInteger(sampleRate) || sampleRate < 8000 || sampleRate > 48000) {
-        fail('Kode Preview atau konfigurasi mikrofon tidak valid.');
+      try { auth = JSON.parse(event.data); } catch { fail('Konfigurasi mikrofon belum didukung.'); return; }
+      const {sampleRate} = auth || {};
+      if (!Number.isInteger(sampleRate) || sampleRate < 8000 || sampleRate > 48000) {
+        fail('Konfigurasi mikrofon belum didukung.');
         return;
       }
       authorized = true;
@@ -185,12 +186,12 @@ async function fishSession(request, env) {
   return new Response(null,{status:101,webSocket:browser});
 }
 
-export async function handleOscePatient(request, env, getUser) {
+export async function handleOscePatient(request, env, getUser, verifyPreviewAccess = async () => false) {
   const origin = new URL(request.url).origin;
   const previewKeyRequired = origin === liveOrigin &&
     Boolean(env.OSCE_PREVIEW_KEY);
-  const liveVoice = Boolean(previewKeyRequired && env.OSCE_FISH_API_KEY && env.STUDY_ACCOUNTS_DB);
-  if (request.headers.get('Upgrade')?.toLowerCase() === 'websocket') return fishSession(request, env);
+  const liveVoice = Boolean(origin === liveOrigin && env.OSCE_FISH_API_KEY && env.STUDY_ACCOUNTS_DB);
+  if (request.headers.get('Upgrade')?.toLowerCase() === 'websocket') return fishSession(request, env, verifyPreviewAccess);
   const serverVoice = Boolean(env.AI && env.STUDY_ACCOUNTS_DB && !env.OSCE_BROWSER_VOICE_ONLY);
   if (request.method === 'GET') {
     const voiceSetup = env.OSCE_BROWSER_VOICE_ONLY ? 'local' : !env.AI ? 'ai' : !env.STUDY_ACCOUNTS_DB ? 'database' : 'ready';
@@ -203,9 +204,12 @@ export async function handleOscePatient(request, env, getUser) {
   if ((!env.AI && !liveVoice) || !env.STUDY_ACCOUNTS_DB) return reply({error:'Pasien AI belum aktif di lingkungan ini.'}, 503);
 
   const db = env.STUDY_ACCOUNTS_DB;
+  const isLive = request.headers.get('X-OSCE-Mode') === 'live';
+  const liveRequest = isLive && liveVoice && await verifyPreviewAccess(request);
+  if (isLive && !liveRequest) return reply({error:'Buka ulang Preview dan masuk lewat Cloudflare Access.'}, 403);
   const previewUser = previewKeyRequired && request.headers.get('X-OSCE-Preview-Key') === env.OSCE_PREVIEW_KEY
     ? {user_id:'osce-preview-pilot'} : null;
-  const user = previewUser || await getUser(request, db);
+  const user = liveRequest ? {user_id:'osce-fish-preview'} : previewUser || await getUser(request, db);
   if (!user) return previewKeyRequired
     ? reply({error:'Masukkan kode akses Preview yang benar.'}, 403)
     : reply({error:'Masuk dengan akun Ruang Belajar untuk memulai latihan.'}, 401);
@@ -213,7 +217,6 @@ export async function handleOscePatient(request, env, getUser) {
   const audio = ['audio/webm', 'audio/ogg', 'audio/mp4', 'audio/wav', 'audio/mpeg'].includes(mime);
   if (!audio && mime !== 'application/json') return reply({error:'Format rekaman belum didukung. Ucapkan pertanyaan lagi.'}, 422);
   if (audio && !serverVoice) return reply({error:'Transkripsi server belum tersedia di lingkungan ini.'}, 503);
-  const liveRequest = liveVoice && previewUser && request.headers.get('X-OSCE-Mode') === 'live';
   const limit = audio ? maxAudioBytes : liveRequest ? 16_384 : 4096;
   if (Number(request.headers.get('Content-Length')) > limit) return reply({error:'Pertanyaan terlalu panjang.'}, 413);
 
@@ -240,7 +243,7 @@ export async function handleOscePatient(request, env, getUser) {
     try { body = JSON.parse(new TextDecoder().decode(bytes)); }
     catch { return reply({error:'Pesan tidak bisa dibaca.'}, 400); }
     if (body?.action === 'live-finish') {
-      if (!liveRequest) return reply({error:'Mode Live belum aktif atau kode Preview salah.'}, 403);
+      if (!liveRequest) return reply({error:'Sesi Live hanya tersedia di Preview setelah masuk lewat Cloudflare Access.'}, 403);
       const questions = Array.isArray(body.questions) ? body.questions.filter(q => typeof q === 'string' && q.length <= 500).slice(0,30) : [];
       const covered = Object.keys(topicPatterns).filter(id => questions.some(q => topicPatterns[id].test(q)));
       return reply({rubric, covered});
