@@ -765,11 +765,12 @@ for marker, addition in (('/*\n', csp), ('/admin/*\n', '  ! Content-Security-Pol
     headers_text = headers_text.replace(marker, marker + addition, 1) if headers_text.startswith(marker) else headers_text.replace('\n' + marker, '\n' + marker + addition, 1)
 for url in sorted(versioned_assets):
     headers_text += f'\n{url}\n  Cache-Control: public, max-age=31536000, immutable\n'
-for module in ('osce-kms', 'osce-knp', 'osce-ksi', 'osce-pasien-kms'):
+for module in ('osce-kms', 'osce-knp', 'osce-ksi', 'osce-pasien-kms', 'osce-pasien-live'):
     headers_text += f"\n/modul/{module}.html\n  ! Content-Security-Policy-Report-Only\n  Content-Security-Policy: frame-ancestors 'self'\n"
-    if module == 'osce-pasien-kms':
+    if module in ('osce-pasien-kms', 'osce-pasien-live'):
         headers_text += "  ! Permissions-Policy\n  Permissions-Policy: camera=(), microphone=(self), geolocation=()\n"
 # Pages may also serve the voice module at its extensionless URL.
 headers_text += "\n/modul/osce-pasien-kms\n  ! Content-Security-Policy-Report-Only\n  Content-Security-Policy: frame-ancestors 'self'\n  ! Permissions-Policy\n  Permissions-Policy: camera=(), microphone=(self), geolocation=()\n"
+headers_text += "\n/modul/osce-pasien-live\n  ! Content-Security-Policy-Report-Only\n  Content-Security-Policy: frame-ancestors 'self'\n  ! Permissions-Policy\n  Permissions-Policy: camera=(), microphone=(self), geolocation=()\n"
 headers_path.write_text(headers_text)
 print(f'Built {len(paths)} pages; preview={preview}')

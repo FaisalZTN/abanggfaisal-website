@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://abanggfaisal.my.id/modul/osce-pasien-live.html">
+  <meta name="description" content="Latihan wawancara pasien simulasi untuk anamnesis muskuloskeletal, dengan checklist setelah sesi.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pasien AI Anamnesis KMS — Ruang Belajar</title>
+  <script src="/modul/module-theme.js"></script>
+  <link rel="stylesheet" href="/modul/osce-kms.css?v=sl4">
+  <link rel="stylesheet" href="/modul/osce-module.css">
+  <link rel="stylesheet" href="/motion.css">
+  <link rel="stylesheet" href="/celestial.css">
+  <link rel="stylesheet" href="/modul/osce-sl4.css">
+  <link rel="stylesheet" href="/modul/osce-pasien-kms.css?v=4">
+  <script src="/modul/osce-pasien-live.js?v=1" type="module"></script>
+</head>
+<body class="module-kms">
+  <div class="osce-container">
+    <header class="osce-header">
+      <div class="header-top">
+        <a class="osce-back" href="/modul/osce-pasien-kms.html">← Latihan KMS</a>
+        <button type="button" id="themeToggleBtn" class="theme-btn" aria-label="Ganti mode tema">Mode Terang</button>
+      </div>
+      <h1 class="osce-title">Anamnesis live dengan pasien AI</h1>
+      <p class="osce-subtitle">Seorang pasien datang dengan leher belakang yang pegal dan kaku. Gali keluhannya, lalu tinjau checklist setelah selesai.</p>
+    </header>
+
+    <main class="patient-panel">
+      <h2>Percakapan live</h2>
+      <p>Suara mikrofon dikirim ke OpenAI saat sesi aktif. Gunakan data skenario latihan saja.</p>
+      <p>Pasien memakai suara Indonesia dari model Realtime.</p>
+      <div id="patient-preview-access" hidden>
+        <label for="patient-preview-key">Kode akses Preview</label>
+        <input type="password" id="patient-preview-key" autocomplete="off">
+      </div>
+      <div class="patient-actions">
+        <button type="button" class="patient-primary" id="live-start" disabled>Mulai sesi live</button>
+        <button type="button" class="theme-btn" id="live-mute" disabled>Bisukan mikrofon</button>
+        <button type="button" class="theme-btn" id="live-end" disabled>Akhiri dan lihat checklist</button>
+      </div>
+      <p id="live-status" role="status">Memeriksa koneksi Preview…</p>
+      <audio id="live-audio" autoplay controls hidden></audio>
+      <ol id="patient-log" role="log" aria-label="Transkrip percakapan"></ol>
+      <section id="patient-results" hidden>
+        <h2 tabindex="-1">Checklist anamnesis</h2>
+        <p id="patient-count"></p>
+        <ul id="patient-checklist"></ul>
+        <p>Checklist didasarkan pada pola kata dalam transkrip otomatis. Beberapa pertanyaan dapat terlewat jika transkrip atau pencocokannya kurang tepat.</p>
+      </section>
+    </main>
+  </div>
+  <div class="celestial-grid" aria-hidden="true"></div>
+</body>
+</html>
