@@ -833,14 +833,8 @@
     });
   }
 
-  function formatForSpeechIndonesian(label, value) {
-    let spokenLabel = String(label || '')
-      .replace(/^TD$/i, 'tekanan darah')
-      .replace(/^RR$/i, 'laju napas')
-      .replace(/^SpO2$/i, 'saturasi oksigen')
-      .replace(/^KU$/i, 'keadaan umum')
-      .replace(/-/g, ', ');
-    let spokenVal = String(value || '')
+  function formatForSpeechIndonesian(value) {
+    const spokenVal = String(value || '')
       .replace(/(\d+)\s*\/\s*(\d+)\s*mmHg/gi, '$1 per $2 milimeter air raksa')
       .replace(/(\d+)\s*x\s*\/\s*menit/gi, '$1 kali per menit')
       .replace(/°C/g, ' derajat Celsius')
@@ -855,7 +849,7 @@
       .replace(/IMT/g, 'indeks massa tubuh')
       .replace(/TB/g, 'tinggi badan')
       .replace(/BB/g, 'berat badan');
-    return `Untuk ${spokenLabel}, hasilnya ${spokenVal}.`;
+    return spokenVal;
   }
 
   function updateExaminerIndicator(mode, text) {
@@ -866,7 +860,188 @@
     }
     if (el.examinerStatusText && text) el.examinerStatusText.textContent = text;
     if (el.examMicToggleBtn) {
-      el.examMicToggleBtn.textContent = state.examListening ? 'Hentikan Mic Penguji' : 'Mulai Mic Penguji';
+      el.examMicToggleBtn.textContent = state.examListening ? 'Jeda mikrofon' : 'Aktifkan mikrofon';
+    }
+  }
+
+  function createLiveSocket(auth) {
+    const wsUrl = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=' + encodeURIComponent(auth.token);
+    return new WebSocket(wsUrl);
+  }
+
+  function sendSetup(ws, auth, chosenVoice, instruction) {
+    ws.send(JSON.stringify({
+      setup: {
+        model: `models/${auth.model}`,
+        generationConfig: {
+          responseModalities: ['AUDIO'],
+          speechConfig: {
+            voiceConfig: { prebuiltVoiceConfig: { voiceName: chosenVoice } }
+          }
+        },
+        systemInstruction: { parts: [{ text: instruction }] },
+        inputAudioTranscription: {},
+        outputAudioTranscription: {}
+      }
+    }));
+  }
+
+  let examiner = null;
+  let examinerMuted = false;
+  try { examinerMuted = localStorage.getItem('osce_exam_muted') === '1'; } catch {}
+  const soundButton = document.getElementById('examSoundToggle');
+  function updateExamSound() {
+    soundButton.textContent = examinerMuted ? 'Nyalakan suara' : 'Matikan suara';
+    soundButton.setAttribute('aria-pressed', String(examinerMuted));
+  }
+  updateExamSound();
+  soundButton.addEventListener('click', () => {
+    examinerMuted = !examinerMuted;
+    try { localStorage.setItem('osce_exam_muted', examinerMuted ? '1' : '0'); } catch {}
+    updateExamSound();
+    if (examinerMuted) {
+      clearQueuedAudio();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+  });
+
+  function endExamConnection() {
+    const current = examiner;
+    examiner = null;
+    if (!current) return;
+    clearTimeout(current.timeout);
+    current.abort.abort();
+    current.ws?.close();
+    clearQueuedAudio();
+  }
+
+  function examStatus(message) {
+    updateExaminerIndicator(state.examListening ? 'listening' : 'idle', message ||
+      (state.examListening ? 'Penguji mendengarkan…' : 'Mikrofon dijeda.'));
+  }
+
+  function examinerFailed(message) {
+    endExamConnection();
+    state.examListening = false;
+    examStatus(message);
+  }
+
+  async function connectExaminer() {
+    endExamConnection();
+    const current = { abort: new AbortController(), ready: false, pending: [] };
+    examiner = current;
+    const scenarioId = getScenario().id;
+    examStatus('Menghubungkan penguji…');
+    try {
+      prepareOutput();
+      if (!state.micStream) {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+        });
+        if (examiner !== current) {
+          stream.getTracks().forEach(track => track.stop());
+          return;
+        }
+        state.micStream = stream;
+      }
+      if (!state.inputCtx) startMicStreaming();
+      await state.inputCtx.resume();
+    } catch {
+      if (examiner === current) examinerFailed('Periksa izin mikrofon lalu aktifkan kembali.');
+      return;
+    }
+
+    async function attempt(model) {
+      if (examiner !== current) return;
+      if (!model) return examinerFailed('Penguji belum tersambung. Aktifkan kembali mikrofon untuk mencoba lagi.');
+      let auth;
+      try {
+        const response = await fetch(SITE_CONFIG.tokenEndpoint, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ role: 'examiner', scenarioId, model }),
+          signal: AbortSignal.any([current.abort.signal, AbortSignal.timeout(12000)])
+        });
+        if (examiner !== current) return;
+        if (response.status === 429 && !current.waited) {
+          current.waited = true;
+          const delay = Math.min(16, Number(response.headers.get('Retry-After')) || 15);
+          examStatus('Menyambungkan ulang dalam ' + delay + ' detik…');
+          current.timeout = setTimeout(() => attempt(model), delay * 1000);
+          return;
+        }
+        if (!response.ok) throw new Error();
+        auth = await response.json();
+        if (examiner !== current) return;
+        if (!auth.instruction || !auth.token?.startsWith('auth_tokens/') ||
+            liveModels.indexOf(auth.model) < liveModels.indexOf(model)) throw new Error();
+        current.ws = createLiveSocket(auth);
+      } catch {
+        if (examiner === current) examinerFailed('Koneksi penguji gagal. Aktifkan kembali mikrofon untuk mencoba lagi.');
+        return;
+      }
+      const ws = current.ws;
+      const active = () => current === examiner && current.ws === ws;
+      const retry = () => {
+        if (!active()) return;
+        clearTimeout(current.timeout);
+        current.ws = null;
+        current.ready = false;
+        ws.close();
+        clearQueuedAudio();
+        examStatus('Menyambungkan ulang penguji…');
+        attempt(liveModels[liveModels.indexOf(auth.model) + 1]);
+      };
+      current.timeout = setTimeout(retry, 15000);
+      ws.onclose = ws.onerror = retry;
+      ws.onopen = () => {
+        if (active()) sendSetup(ws, auth, auth.voice, auth.instruction);
+      };
+      let question = '';
+      let answer = '';
+      ws.binaryType = 'arraybuffer';
+      ws.onmessage = event => {
+        if (!active()) return;
+        const msg = JSON.parse(typeof event.data === 'string' ? event.data : new TextDecoder().decode(event.data));
+        if (msg.error) return retry();
+        if (msg.setupComplete) {
+          clearTimeout(current.timeout);
+          current.ready = true;
+          examStatus();
+          for (const text of current.pending.splice(0)) sendExamText(text);
+          return;
+        }
+        const turn = msg.serverContent;
+        if (!turn) return;
+        if (turn.interrupted) {
+          clearQueuedAudio();
+          question = answer = '';
+        }
+        question += turn.inputTranscription?.text || '';
+        answer += turn.outputTranscription?.text || '';
+        if (answer) updateExaminerIndicator('speaking', answer);
+        for (const part of turn.modelTurn?.parts || []) {
+          if (!examinerMuted && part.inlineData?.mimeType?.startsWith('audio/')) queuePcm24kAudio(part.inlineData.data);
+        }
+        if (turn.turnComplete) {
+          state.receivingAudio = false;
+          if (question.trim()) processExamRequest(question, true);
+          if (!active()) return;
+          examStatus(answer.trim());
+          question = answer = '';
+        }
+      };
+    }
+    await attempt(state.liveModel || liveModels[0]);
+  }
+
+  function sendExamText(text) {
+    if (!examiner) return;
+    if (!examiner.ready) {
+      examiner.pending.push(text);
+      return;
+    }
+    if (examiner.ws.readyState === WebSocket.OPEN) {
+      examiner.ws.send(JSON.stringify({ realtimeInput: { text } }));
     }
   }
 
@@ -935,6 +1110,10 @@
 
   let examinerSpeechTurn = 0;
   async function speakExaminer(text, resumeMicAfter) {
+    if (state.liveExam) {
+      examStatus(text);
+      return;
+    }
     const turn = ++examinerSpeechTurn;
     const shouldResume = !!resumeMicAfter;
     if (state.examRecognition) {
@@ -955,7 +1134,7 @@
         updateExaminerIndicator('idle', text);
       }
     };
-    if (!('speechSynthesis' in window)) { finish(); return; }
+    if (examinerMuted || !('speechSynthesis' in window)) { finish(); return; }
     try {
       if (state.recognition) {
         try { state.recognition.stop(); } catch (_) {}
@@ -988,16 +1167,19 @@
     } catch (_) { finish(); }
   }
 
-  function revealAndSpeakExamItems(items) {
+  function revealAndSpeakExamItems(items, fromMic = false) {
     if (!items || !items.length) return;
-    const speech = items.map(it => formatForSpeechIndonesian(it.label, it.value)).join(' ');
+    const speech = items.map(it => formatForSpeechIndonesian(it.value)).join(' ');
     // Reveal the requested item(s) simultaneously as the examiner starts speaking
     items.forEach(item => { item.revealed = true; });
     state.lastFlashedExamId = items[items.length - 1].id;
     renderExamModalTable();
     const firstRow = document.getElementById('row-' + items[0].id);
     if (firstRow) firstRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    speakExaminer(speech, true);
+    if (!fromMic) {
+      if (state.liveExam) sendExamText(items.map(item => item.label).join(', '));
+      else speakExaminer(speech, true);
+    }
     setTimeout(() => {
       state.lastFlashedExamId = null;
       items.forEach(it => {
@@ -1007,7 +1189,7 @@
     }, 1800);
   }
 
-  function processExamRequest(rawPhrase) {
+  function processExamRequest(rawPhrase, fromMic = false) {
     const q = normalizeSpeechText(rawPhrase);
     if (!q) return;
     // Allow closing by voice if doctor says "sudahi pemeriksaan"
@@ -1030,6 +1212,7 @@
       if (hit) matched.push(item);
     });
 
+    if (fromMic && (!matched.length || matched.length > 3)) return;
     if (matched.length === 0) {
       speakExaminer(
         'Silakan sebutkan pemeriksaan yang ingin diminta secara spesifik ya, Dok.',
@@ -1047,7 +1230,7 @@
       return;
     }
 
-    revealAndSpeakExamItems(matched.slice(0, 3));
+    revealAndSpeakExamItems(matched.slice(0, 3), fromMic);
   }
 
   function openExamModal() {
@@ -1063,13 +1246,23 @@
     }
     renderExamModalTable();
     el.examModal.classList.add('open');
-    state.examListening = true;
+    state.liveExam = location.protocol !== 'file:';
+    state.examListening = !state.muted;
+    state.liveDoctorBuffer = state.livePatientBuffer = '';
+    if (state.liveExam) {
+      if (state.examListening || state.micStream) connectExaminer();
+      else examStatus();
+      return;
+    }
     speakExaminer('Mode pemeriksaan fisik dibuka, Dok. Silakan sebutkan data pemeriksaan yang ingin diminta satu per satu.', true);
   }
 
   function closeExamModalAndResume(announce = true) {
     if (!state.examModalOpen) return;
     state.examModalOpen = false;
+    endExamConnection();
+    if (state.liveExam && !state.liveReady && !state.ws) cleanupMedia();
+    state.liveExam = false;
     examinerSpeechTurn++;
     stopExamRecognition();
     if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
@@ -1704,7 +1897,6 @@
       return;
     }
     const chosenVoice = auth.voice === 'auto' ? sc.defaultVoice : auth.voice;
-    const wsUrl = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=' + encodeURIComponent(auth.token);
     let ws;
     let ready = false;
     let failed = false;
@@ -1729,7 +1921,7 @@
       if (!next) return useBrowserFallback();
       connectLive(id, sc, { ...payload, model: next });
     };
-    try { ws = new WebSocket(wsUrl); } catch { fallback(); return; }
+    try { ws = createLiveSocket(auth); } catch { fallback(); return; }
     setupTimeout = setTimeout(fallback, 15000);
     state.liveReady = false;
     state.ws = ws;
@@ -1738,20 +1930,7 @@
 
     ws.onopen = () => {
       if (state.ws !== ws) return;
-      ws.send(JSON.stringify({
-        setup: {
-          model: `models/${auth.model}`,
-          generationConfig: {
-            responseModalities: ['AUDIO'],
-            speechConfig: {
-              voiceConfig: { prebuiltVoiceConfig: { voiceName: chosenVoice } }
-            }
-          },
-          systemInstruction: { parts: [{ text: sc.systemPrompt }] },
-          inputAudioTranscription: {},
-          outputAudioTranscription: {}
-        }
-      }));
+      sendSetup(ws, auth, chosenVoice, sc.systemPrompt);
     };
 
     // Synchronous decoding keeps binary frames ordered, including turnComplete.
@@ -1771,6 +1950,7 @@
         try { if (!state.inputCtx) startMicStreaming(); } catch { fallback(); return; }
         state.sessionActive = true;
         state.liveReady = true;
+        state.liveModel = auth.model;
         console.info('OSCE Live', auth.model);
         setStatus('live', 'Gemini Live Aktif');
         el.startSessionBtn.textContent = 'Akhiri Sesi';
@@ -1788,7 +1968,7 @@
         return;
       }
 
-      if (ready && msg.serverContent) {
+      if (ready && msg.serverContent && !state.examModalOpen) {
         const scMsg = msg.serverContent;
         if (scMsg.interrupted) {
           clearQueuedAudio();
@@ -1859,10 +2039,13 @@
     state.micAnalyser.connect(state.inputProcessor);
     state.inputProcessor.connect(state.inputCtx.destination);
     state.inputProcessor.onaudioprocess = (e) => {
-      if (!state.liveReady || !state.sessionActive || state.muted || !state.ws || state.ws.readyState !== WebSocket.OPEN) return;
-      // Acoustic echo protection (critical on tablets like Samsung Tab S9):
-      // never stream mic back while patient audio, examiner TTS, or exam modal is active + tail cooldown.
-      if (state.examModalOpen || state.isExaminerSpeaking || state.isSpeakingSim) return;
+      const inExam = state.examModalOpen;
+      const socket = inExam ? examiner?.ws : state.ws;
+      if (socket?.readyState !== WebSocket.OPEN) return;
+      if (inExam) {
+        if (!examiner.ready || !state.examListening) return;
+      } else if (!state.liveReady || !state.sessionActive || state.muted || state.isSpeakingSim) return;
+      // Keep loudspeaker playback out of both microphone paths.
       const playbackActive = state.receivingAudio
         || state.activeSources.length > 0
         || (state.playbackCtx && state.playbackCtx.currentTime < state.nextPlayTime + 0.35);
@@ -1870,7 +2053,7 @@
       if (Date.now() - state.lastPlaybackEndedAt < 650) return;
 
       const down = resampleTo16k(e.inputBuffer.getChannelData(0), state.inputCtx.sampleRate);
-      state.ws.send(JSON.stringify({
+      socket.send(JSON.stringify({
         realtimeInput: { audio: { data: float32ToBase64Pcm16(down), mimeType: 'audio/pcm;rate=16000' } }
       }));
     };
@@ -2067,6 +2250,7 @@
   }
 
   function stopSession(fromClose) {
+    if (state.examModalOpen) closeExamModalAndResume(false);
     sessionId++;
     el.startSessionBtn.disabled = false;
     stopTimer();
@@ -2173,6 +2357,17 @@
   if (el.endExamResumeBtn) el.endExamResumeBtn.addEventListener('click', () => closeExamModalAndResume(true));
   if (el.examMicToggleBtn) {
     el.examMicToggleBtn.addEventListener('click', () => {
+      if (state.liveExam) {
+        state.examListening = !state.examListening;
+        if (!examiner && state.examListening) connectExaminer();
+        else {
+          if (!state.examListening && examiner?.ready && examiner.ws.readyState === WebSocket.OPEN) {
+            examiner.ws.send(JSON.stringify({ realtimeInput: { audioStreamEnd: true } }));
+          }
+          examStatus();
+        }
+        return;
+      }
       if (state.examListening) stopExamRecognition();
       else startExamRecognition();
     });
