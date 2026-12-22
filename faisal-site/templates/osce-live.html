@@ -1042,9 +1042,37 @@
     }
     .toast.show { opacity: 1; }
 
-    .site-footer {
+    .desktop-tip {
+      margin: auto;
+      width: min(420px, calc(100% - 32px));
+      padding: 24px;
+      color: var(--text-primary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-height: 90dvh;
+    }
+    .desktop-tip::backdrop { background: rgb(4 9 35 / 64%); }
+    .desktop-tip h2 { font: 500 1.75rem/1.15 var(--font-heading); }
+    .desktop-tip p { margin: 12px 0 20px; color: var(--text-secondary); }
+    .desktop-tip button { width: 100%; }
+    .osce-footer div { display: grid; gap: 4px; }
+    .osce-footer strong { color: var(--text-secondary); font-weight: 600; }
+    .osce-footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      gap: 8px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: .875rem;
+      text-underline-offset: 4px;
+    }
+    .osce-footer svg { width: 18px; height: 18px; }
+    .osce-footer {
       max-width: 1152px;
-      margin: 34px auto 0;
+      margin: 32px auto 0;
+      align-items: center;
       padding-top: 16px;
       border-top: 1px solid var(--border-subtle);
       display: flex;
@@ -1064,7 +1092,7 @@
       .transcript-section { height: 320px; }
     }
 
-    .osce-container, .site-footer { overflow-wrap: anywhere; }
+    .osce-container, .osce-footer { overflow-wrap: anywhere; }
     .osce-eyebrow a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
     .osce-header > *, .text-composer > *, .sub-tab, .done-stat-box { min-width: 0; }
     .sub-tab { white-space: normal; }
@@ -1256,10 +1284,19 @@
     </div>
   </div>
 
-  <footer class="site-footer">
-    <span>Stasi OSCE Live (2026) · FKIK ULM</span>
-    <span>36 skenario anamnesis · Blok KMS, KSI &amp; KNP</span>
+  <footer class="osce-footer">
+    <div>
+      <strong>OSCE Live · FKIK ULM 2026</strong>
+      <span>36 skenario anamnesis · KMS, KSI &amp; KNP</span>
+    </div>
+    <a href="/ruang-belajar/#dukungan">@@coffee@@ Traktir kopi</a>
   </footer>
+
+  <dialog id="desktopTip" class="desktop-tip" aria-labelledby="tipTitle" aria-describedby="tipDescription">
+    <h2 id="tipTitle">Lebih nyaman di desktop</h2>
+    <p id="tipDescription">Di laptop atau komputer, kamu bisa melihat percakapan dan checklist berdampingan. Di HP, coba aktifkan “Situs desktop” di menu browser atau lanjutkan dengan tampilan sekarang.</p>
+    <button type="button" class="btn-primary" autofocus>Lanjutkan latihan</button>
+  </dialog>
 
   <!-- Completion Modal -->
   <div id="doneModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="doneTitle">

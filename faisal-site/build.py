@@ -752,7 +752,7 @@ live_settings = {s['id']: {k: s[k] for k in ('systemPrompt', 'defaultVoice')} fo
 worker_source = worker_source.replace('/* BUILD_OSCE_LIVE */ {}', json.dumps(live_settings))
 live_js = (P / 'osce-live.js').read_text(encoding='utf-8').replace('/* SCENARIOS */ []', json.dumps(scenarios, ensure_ascii=False))
 live_url = asset('osce-live.js', live_js.encode(), generated=True)
-live_body = (P / 'templates/osce-live.html').read_text(encoding='utf-8').replace('@@LIVE_JS@@', live_url)
+live_body = (P / 'templates/osce-live.html').read_text(encoding='utf-8').replace('@@LIVE_JS@@', live_url).replace('@@coffee@@', site_icon('coffee'))
 write('/ruang-belajar/osce-live/', 'OSCE Live', 'Latihan anamnesis interaktif dengan 36 skenario KMS, KSI, dan KNP, pemeriksaan, dan checklist.', live_body, 'study', standalone=True)
 workroom_worker.write_bytes(subprocess.check_output(
     [str(editor_bundler), '--bundle', '--format=esm', '--sourcefile=_worker.js', '--loader=js', '--loader:.html=text'],

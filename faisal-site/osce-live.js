@@ -1053,4 +1053,19 @@
   renderScenarios();
   renderActiveScenario();
   startVisualizer();
+
+  // The checklist sits beside the consultation at 980px and above.
+  const tip = document.getElementById('desktopTip');
+  if (matchMedia('(width < 980px)').matches && tip.showModal) {
+    const key = 'osce_live_desktop_tip';
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem(key) === '1'; } catch {}
+    if (!dismissed) {
+      tip.querySelector('button').addEventListener('click', () => tip.close());
+      tip.addEventListener('close', () => {
+        try { sessionStorage.setItem(key, '1'); } catch {}
+      });
+      tip.showModal();
+    }
+  }
 })();
