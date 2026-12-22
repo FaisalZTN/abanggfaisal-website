@@ -38,7 +38,7 @@ test('token sekali pakai dikunci ke skenario dan model server', async t => {
   assert.ok(Date.parse(body.newSessionExpireTime) - Date.now() <= 60000);
   const setup = body.bidiGenerateContentSetup;
   assert.equal(setup.model, 'models/gemini-live-1');
-  assert.equal(setup.generationConfig.speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName, 'Kore');
+  assert.equal(setup.generationConfig.speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName, 'Sulafat');
   assert.ok(setup.systemInstruction.parts[0].text);
   assert.equal((await issue('192.0.2.1')).status, 429);
 });
@@ -105,4 +105,54 @@ test('model tidak tersedia beralih ke alternatif tanpa mengubah batas sesi', asy
   assert.equal((await result.json()).model, 'gemini-4-live');
   calls[0].bidiGenerateContentSetup.model = 'models/gemini-4-live';
   assert.deepEqual(calls[1], calls[0]);
+});
+
+test('36 skenario memakai 30 suara sesuai narasumber dan token', async t => {
+  const cases = JSON.parse(readFileSync('osce-live.json','utf8'));
+  const groups = {
+    female: 'Leda Zephyr Autonoe Laomedeia Sulafat Callirrhoe Aoede Despina Erinome Pulcherrima Achernar Vindemiatrix Gacrux Kore'.split(' '),
+    male: 'Puck Zubenelgenubi Sadachbia Fenrir Achird Umbriel Iapetus Schedar Alnilam Rasalgethi Sadaltager Charon Orus Algieba Algenib Enceladus'.split(' ')
+  };
+  assert.equal(cases.length, 36);
+  assert.equal(new Set(cases.map(s => s.defaultVoice)).size, 30);
+  assert.deepEqual(cases.filter(s => s.isAllo).map(s => [s.id,s.gender]), [
+    ['ksi-05','female'],['ksi-11','female'],['knp-06','female'],['knp-07','male'],['knp-12','female']
+  ]);
+  let name;
+  t.mock.method(globalThis,'fetch',async (_, options) => {
+    name = JSON.parse(options.body).bidiGenerateContentSetup.generationConfig.speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName;
+    return Response.json({name:'auth_tokens/test'});
+  });
+  for (const [i,sc] of cases.entries()) {
+    assert.ok(groups[sc.gender].includes(sc.defaultVoice),sc.id);
+    assert.ok(cases.filter(s=>s.defaultVoice===sc.defaultVoice).length <= 2);
+    const res = await issue('192.0.2.'+(100+i),{body:JSON.stringify({scenarioId:sc.id})});
+    assert.equal(res.status,200);
+    assert.equal(name,sc.defaultVoice,sc.id);
+  }
+  const override = {body:JSON.stringify({scenarioId:'ksi-05',adminVoice:'Achird'})};
+  assert.equal((await issue('192.0.2.144',override)).status,403);
+});
+
+test('hanya pemilik yang dapat melihat dan mengganti suara Gemini', async t => {
+  const {createHash} = await import('node:crypto');
+  const owner = 'dummyowner@gmail.com';
+  let identity = 'dummy-member';
+  const config = {...env, STUDY_GOOGLE_ORIGIN:origin, ADMIN_SITE_IMAGES:{}, ADMIN_SITE_OWNER:owner,
+    STUDY_GOOGLE_CLIENT_ID:'dummy', STUDY_GOOGLE_CLIENT_SECRET:'dummy',
+    ADMIN_SITE_DB:{prepare:()=>({bind:()=>({first:async()=>({admin_email_hash:identity})})})}};
+  const headers = {Cookie:'__Host-admin-session=dummy', Origin:origin,'CF-Connecting-IP':'192.0.2.180','Content-Type':'application/json'};
+  const access = () => worker.fetch(new Request(origin+'/api/study-account/admin-preview/voice-access',{headers}),config,{});
+  const override = () => issue('',{headers,body:JSON.stringify({scenarioId:'kms-02',adminVoice:'Algenib'})},config);
+  assert.equal((await access()).status,403);
+  assert.equal((await override()).status,403);
+  identity = createHash('sha256').update(owner).digest('hex');
+  assert.deepEqual(await (await access()).json(),{owner:true});
+  let voice;
+  t.mock.method(globalThis,'fetch',async (_, options) => {
+    voice = JSON.parse(options.body).bidiGenerateContentSetup.generationConfig.speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName;
+    return Response.json({name:'auth_tokens/test'});
+  });
+  assert.equal((await (await override()).json()).voice,'Algenib');
+  assert.equal(voice,'Algenib');
 });
