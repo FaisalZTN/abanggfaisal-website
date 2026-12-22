@@ -758,7 +758,7 @@ ATURAN PEMBUKAAN DAN PENGGALIAN:
 - Saat diminta identitas, berikan hanya data yang ditanya. Bedakan pasien dari pendamping. Jangan mengarang data atau menambahkan keluhan.
 - Untuk pertanyaan umum tentang alasan datang atau keluhan utama, jawab hanya "{scenario['briefComplaint']}" lalu tunggu.
 - Ungkap lokasi persis, sisi tubuh, waktu, penjalaran, pencetus, gejala lain, dan kekhawatiran hanya jika dokter menanyakan masing-masing. Jangan membacakan resume."""
-live_settings = {s['id']: {k: s[k] for k in ('systemPrompt', 'defaultVoice')} for s in scenarios}
+live_settings = {s['id']: {k: s[k] for k in ('systemPrompt', 'defaultVoice', 'exams')} for s in scenarios}
 worker_source = worker_source.replace('/* BUILD_OSCE_LIVE */ {}', json.dumps(live_settings))
 live_js = (P / 'osce-live.js').read_text(encoding='utf-8').replace('/* SCENARIOS */ []', json.dumps(scenarios, ensure_ascii=False))
 live_url = asset('osce-live.js', live_js.encode(), generated=True)

@@ -1561,6 +1561,9 @@
       box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
     }
     .examiner-status-text {
+      max-height: 4.2em;
+      overflow: auto;
+      overflow-wrap: anywhere;
       font-size: 0.85rem;
       color: var(--text-secondary);
       line-height: 1.4;
@@ -2084,16 +2087,17 @@
           <h2 id="examModalTitle">Pemeriksaan Fisik — Dokter Penguji OSCE</h2>
           <p style="font-size:0.83rem;color:var(--text-secondary);margin-top:2px;">Sebutkan pemeriksaan yang ingin diminta lewat suara atau ketik di bawah — hasil akan muncul di kartu terkait bersamaan dengan suara penguji.</p>
         </div>
-        <button type="button" id="closeExamModalTopBtn" class="btn-ghost btn-sm" aria-label="Tutup panel pemeriksaan">Tutup</button>
+        <button type="button" id="closeExamModalTopBtn" class="btn-ghost btn-sm" aria-label="Sudahi pemeriksaan">Sudahi</button>
       </div>
 
       <div class="examiner-bar">
         <div class="examiner-info">
-          <span class="examiner-badge"><span id="examinerDot" class="examiner-dot"></span>Penguji (Pria Berat)</span>
+          <span class="examiner-badge"><span id="examinerDot" class="examiner-dot"></span>Penguji OSCE</span>
           <span id="examinerStatusText" class="examiner-status-text">Siap memberikan data pemeriksaan sesuai permintaan dokter.</span>
         </div>
         <div class="examiner-controls">
-          <button type="button" id="examMicToggleBtn" class="btn-ghost btn-sm">Mulai Mic Penguji</button>
+          <button type="button" id="examSoundToggle" class="btn-ghost btn-sm">Matikan suara</button>
+          <button type="button" id="examMicToggleBtn" class="btn-ghost btn-sm">Aktifkan mikrofon</button>
         </div>
       </div>
 
@@ -2107,7 +2111,7 @@
 
       <div class="exam-modal-footer">
         <span id="examProgressNote" class="exam-progress-note">0/0 data dibuka</span>
-        <button type="button" id="endExamResumeBtn" class="btn-primary">Sudahi Pemeriksaan &amp; Lanjut Mode Voice</button>
+        <button type="button" id="endExamResumeBtn" class="btn-primary">Sudahi pemeriksaan</button>
       </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 

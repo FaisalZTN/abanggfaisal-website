@@ -191,3 +191,26 @@ test('kuota habis mulai dari model ketiga berhenti setelah model keempat', async
   assert.equal(provider.mock.callCount(),2);
   assert.deepEqual(await res.json(),{error:'provider_quota'});
 });
+
+test('penguji memakai suara pria dan data kasus yang dikunci terpisah dari pasien', async t => {
+  const setups = [];
+  t.mock.method(globalThis, 'fetch', async (_, options) => {
+    setups.push(JSON.parse(options.body).bidiGenerateContentSetup);
+    return Response.json({name:'auth_tokens/exam'});
+  });
+  const ip = '192.0.2.220';
+  const ask = role => issue(ip, {body: JSON.stringify({scenarioId:'kms-01', role})});
+  assert.equal((await ask('other')).status, 400);
+  assert.equal((await ask('patient')).status, 200);
+  const res = await ask('examiner');
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.equal(data.voice, 'Charon');
+  assert.equal(setups[1].generationConfig.speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName, data.voice);
+  assert.equal(setups[1].systemInstruction.parts[0].text, data.instruction);
+  assert.match(data.instruction, /penguji OSCE/i);
+  const sc = JSON.parse(readFileSync('osce-live.json','utf8'))[0];
+  assert.ok(data.instruction.includes(sc.exams[0].items[0]));
+  assert.ok(!data.instruction.includes(sc.systemPrompt));
+  assert.equal((await ask('examiner')).status, 429);
+});
