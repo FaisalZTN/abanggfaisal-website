@@ -110,6 +110,8 @@
     playbackAnalyser: null,
     micAnalyser: null,
     nextPlayTime: 0,
+    audioLead: 0.2,
+    receivingAudio: false,
     activeSources: [],
     livePatientBuffer: '',
     liveDoctorBuffer: '',
@@ -358,19 +360,67 @@
     });
   }
 
+  // Face coordinates in percent. In a pair only the informant on the left speaks.
+  const companionRoles = { 'ksi-05': 'Ibu', 'ksi-11': 'Ibu', 'knp-06': 'Istri', 'knp-07': 'Anak', 'knp-12': 'Ibu' };
+  const portraits = {
+    'kms-09': ['elder-hijab', 51, 38, 60],
+    'ksi-04': ['hendra', 51, 34, 52],
+    'ksi-05': ['raka', 36, 35, 55],
+    'ksi-07': ['elder-hijab', 51, 38, 60],
+    'ksi-08': ['elder-woman', 50, 39, 61],
+    'ksi-11': ['fathan', 35, 34, 54],
+    'knp-05': ['elder-man', 52, 37, 60],
+    'knp-06': ['bagas', 33, 39, 58],
+    'knp-07': ['syamsudin', 32, 32, 52],
+    'knp-12': ['wahyu', 32, 36, 56]
+  };
+
+  function updateExpression(text = '') {
+    const sc = getScenario();
+    let mood = sc.isAllo && sc.mood === 'pain' ? 'anxious' : sc.mood;
+    const labels = { pain: 'Menahan nyeri', anxious: 'Cemas', tired: 'Tampak lelah', calm: 'Tenang' };
+    // Use the latest cue so a change of tone within one reply is visible.
+    const cues = /(?:tidak|nggak|gak|tak) (?:begitu |terlalu |lagi )?(?:sakit|nyeri|cemas|takut|khawatir)|terima kasih|lebih baik|membaik|sudah reda|sudah mengerti|lebih tenang|sudah lega|sakit|nyeri|perih|takut|khawatir|cemas|lelah|lemas|pusing|menangis|kejang/gi;
+    for (const [cue] of text.matchAll(cues)) {
+      if (/^(sakit|nyeri|perih|pusing)$/i.test(cue)) mood = sc.isAllo ? 'anxious' : 'pain';
+      else if (/^(takut|khawatir|cemas|menangis|kejang)$/i.test(cue)) mood = 'anxious';
+      else if (/^(lelah|lemas)$/i.test(cue)) mood = 'tired';
+      else mood = 'calm';
+    }
+    if (el.speakerMoodBadge.dataset.mood === mood) return;
+    el.speakerMoodBadge.dataset.mood = mood;
+    el.speakerMoodBadge.textContent = labels[mood] || sc.moodLabel;
+    el.speakerMoodBadge.className = 'meta-pill mood-' + mood;
+    portrait.classList.toggle('concerned', mood !== 'calm');
+    portrait.style.setProperty('--expression', mood === 'tired' ? '0.65' : '1');
+  }
+
+  function renderPortrait(sc) {
+    const custom = portraits[sc.id];
+    const [asset, x, eyes, mouth] = custom || [sc.gender, 53, sc.gender === 'female' ? 38 : 35, 54];
+    portrait.style.setProperty('--portrait', 'url("/osce-portraits/' + asset + '.webp")');
+    portrait.style.setProperty('--face-x', x + '%');
+    portrait.style.setProperty('--eye-y', eyes + '%');
+    portrait.style.setProperty('--mouth-y', mouth + '%');
+    portrait.style.setProperty('--eye-width', sc.isAllo ? '17%' : '22%');
+    portrait.classList.toggle('illustrated', !!custom);
+    portrait.classList.toggle('female', sc.gender === 'female');
+    portrait.classList.remove('talking');
+    updateExpression();
+    const identity = document.getElementById('speakerIdentity');
+    identity.hidden = !sc.isAllo;
+    identity.textContent = sc.isAllo ? 'Yang menjawab: ' + sc.speakerLabel : '';
+  }
+
   function renderActiveScenario() {
     const sc = getScenario();
-    portrait.classList.toggle('female', sc.gender === 'female');
-    portrait.classList.remove('age-young', 'age-adult', 'age-senior', 'mood-calm', 'mood-pain', 'mood-anxious', 'mood-tired');
-    portrait.classList.add('age-' + (sc.speakerAgeGroup || 'young'), 'mood-' + (sc.mood || 'calm'));
-    if (el.speakerAgeBadge) el.speakerAgeBadge.textContent = sc.speakerAgeLabel || 'Dewasa';
-    if (el.speakerMoodBadge) {
-      el.speakerMoodBadge.textContent = sc.moodLabel || 'Tenang';
-      el.speakerMoodBadge.className = 'meta-pill mood-' + (sc.mood || 'calm');
-    }
-    if (el.alloSpeakerBadge) el.alloSpeakerBadge.hidden = !sc.isAllo;
+    renderPortrait(sc);
+    el.speakerAgeBadge.textContent = sc.speakerAgeLabel || 'Dewasa';
+    el.alloSpeakerBadge.hidden = !sc.isAllo;
+    el.alloSpeakerBadge.textContent = companionRoles[sc.id] || 'Keluarga';
+    el.speakerAgeBadge.hidden = sc.isAllo;
     el.activeBlockTag.textContent = sc.blockCode + (sc.isAllo ? ' · Allo/Heteroanamnesis' : '');
-    el.patientName.textContent = sc.patientName;
+    el.patientName.textContent = sc.isAllo ? 'Pasien: ' + sc.patientName : sc.patientName;
     el.patientDemographics.textContent = sc.demographics;
     el.doorNote.textContent = sc.doorNote;
     renderChecklist();
@@ -605,6 +655,36 @@
     if (el.finishPrompt) el.finishPrompt.hidden = false;
   }
 
+  // Unlock on the user's click so a timeout can play the same cue as manual completion.
+  let chimeContext;
+  function prepareChime() {
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!chimeContext || chimeContext.state === 'closed') chimeContext = new Audio();
+      if (chimeContext.state === 'suspended') chimeContext.resume().catch(() => {});
+    } catch { chimeContext = null; }
+  }
+
+  function playFinishChime() {
+    const ctx = chimeContext;
+    if (ctx?.state !== 'running') return;
+    const start = ctx.currentTime + 0.02;
+    // C major arpeggio with a soft attack and a longer final note.
+    [523.25, 659.25, 783.99, 1046.50].forEach((frequency, i) => {
+      const at = start + i * 0.115;
+      const end = at + (i === 3 ? 0.65 : 0.34);
+      const note = ctx.createOscillator();
+      const gain = ctx.createGain();
+      note.frequency.value = frequency;
+      gain.gain.setValueAtTime(0, at);
+      gain.gain.linearRampToValueAtTime(0.075, at + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, end);
+      note.connect(gain).connect(ctx.destination);
+      note.start(at);
+      note.stop(end);
+    });
+  }
+
   function finishAnamnesis(reason) {
     if (state.sessionCompletedFlag) return;
     state.sessionCompletedFlag = true;
@@ -634,7 +714,10 @@
     el.recallForm.hidden = false;
     el.evalResults.hidden = true;
     el.doneModal.classList.add('open');
-    el.guessDxInput.focus();
+    el.guessDxInput.focus({preventScroll: true});
+    el.doneModal.querySelector('.completion-layout').scrollTop = 0;
+    el.doneModal.querySelector('.modal').scrollTop = 0;
+    playFinishChime();
   }
 
   function revealModalEvaluation() {
@@ -809,11 +892,19 @@
     const src = state.playbackCtx.createBufferSource();
     src.buffer = audioBuf;
     src.connect(state.playbackAnalyser);
-    const startAt = Math.max(state.playbackCtx.currentTime, state.nextPlayTime);
+    // Schedule contiguous PCM chunks on the audio clock, with headroom for network jitter.
+    const now = state.playbackCtx.currentTime;
+    if (state.receivingAudio && state.nextPlayTime <= now) {
+      state.audioLead = Math.min(0.45, state.audioLead + 0.08);
+    }
+    const startAt = state.nextPlayTime > now ? state.nextPlayTime : now + state.audioLead;
+    state.receivingAudio = true;
     src.start(startAt);
     state.nextPlayTime = startAt + audioBuf.duration;
     state.activeSources.push(src);
     src.onended = () => {
+      src.disconnect();
+      if (!state.activeSources.includes(src)) return;
       state.activeSources = state.activeSources.filter(x => x !== src);
       if (state.activeSources.length === 0 && state.sessionActive) {
         el.stageCaption.textContent = 'Mendengarkan dokter... silakan bertanya.';
@@ -822,6 +913,7 @@
   }
 
   function clearQueuedAudio() {
+    state.receivingAudio = false;
     state.activeSources.forEach(src => { try { src.stop(); } catch (_) {} });
     state.activeSources = [];
     if (state.playbackCtx) state.nextPlayTime = state.playbackCtx.currentTime;
@@ -830,6 +922,7 @@
   async function startGeminiLiveSession() {
     const id = ++sessionId;
     const sc = getScenario();
+    state.audioLead = 0.2;
     state.engine = 'gemini-live';
     updateEngineControls();
     setStatus('connecting', 'Menghubungkan…');
@@ -927,7 +1020,7 @@
       state.liveReady = false;
       state.ws = null;
       ws?.close();
-      clearQueuedAudio();
+      state.receivingAudio = false;
       if (ready) {
         if (state.liveDoctorBuffer.trim()) {
           addMessage('doctor', state.liveDoctorBuffer);
@@ -968,9 +1061,11 @@
       }));
     };
 
-    ws.onmessage = async (evt) => {
-      let textData = evt.data;
-      if (textData instanceof Blob) textData = await textData.text();
+    // Synchronous decoding keeps binary frames ordered, including turnComplete.
+    ws.binaryType = 'arraybuffer';
+    const decoder = new TextDecoder();
+    ws.onmessage = evt => {
+      const textData = typeof evt.data === 'string' ? evt.data : decoder.decode(evt.data);
       let msg;
       try { msg = JSON.parse(textData); } catch (_) { return; }
 
@@ -1007,7 +1102,10 @@
           el.stageCaption.textContent = 'Pasien berhenti sejenak, silakan lanjutkan pertanyaan.';
         }
         if (scMsg.inputTranscription && scMsg.inputTranscription.text) state.liveDoctorBuffer += scMsg.inputTranscription.text;
-        if (scMsg.outputTranscription && scMsg.outputTranscription.text) state.livePatientBuffer += scMsg.outputTranscription.text;
+        if (scMsg.outputTranscription?.text) {
+          state.livePatientBuffer += scMsg.outputTranscription.text;
+          updateExpression(state.livePatientBuffer);
+        }
         if (scMsg.modelTurn && Array.isArray(scMsg.modelTurn.parts)) {
           for (const part of scMsg.modelTurn.parts) {
             if (part.inlineData && part.inlineData.data && String(part.inlineData.mimeType || '').includes('audio')) {
@@ -1019,6 +1117,7 @@
           }
         }
         if (scMsg.turnComplete) {
+          state.receivingAudio = false;
           if (state.liveDoctorBuffer.trim()) {
             if (isEducationClosing(state.liveDoctorBuffer)) state.pendingCompletion = true;
             addMessage('doctor', state.liveDoctorBuffer);
@@ -1098,6 +1197,7 @@
 
   let speechTurn = 0;
   async function speakIndonesian(text, gender) {
+    updateExpression(text);
     const turn = ++speechTurn;
     const current = () => id === sessionId && turn === speechTurn;
     const id = sessionId;
@@ -1309,8 +1409,11 @@
   window.addEventListener('pagehide', () => stopSession());
   el.startSessionBtn.addEventListener('click', () => {
     if (state.sessionActive || state.playbackCtx) stopSession();
-    else if (location.protocol === 'file:') startBrowserSimSession();
-    else startGeminiLiveSession();
+    else {
+      prepareChime();
+      if (location.protocol === 'file:') startBrowserSimSession();
+      else startGeminiLiveSession();
+    }
   });
 
   el.muteBtn.addEventListener('click', () => {

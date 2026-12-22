@@ -568,9 +568,29 @@
       aspect-ratio: 1;
       position: relative;
       align-self: end;
-      background: url("/osce-patients.png") left bottom / 200% 100% no-repeat;
+      background: var(--portrait) center top / 100% 200% no-repeat;
     }
-    #patientPortrait.female { background-position: right bottom; clip-path: inset(0 0 0 4%); }
+    #patientPortrait.illustrated .lips { display: none; }
+    #patientPortrait::before, #patientPortrait::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--portrait) center bottom / 100% 200% no-repeat;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #patientPortrait::before {
+      mask-image: radial-gradient(ellipse var(--eye-width, 22%) 12% at var(--face-x) var(--eye-y), black 76%, transparent);
+    }
+    #patientPortrait.concerned::before { opacity: var(--expression); }
+    #patientPortrait.illustrated.talking::after {
+      mask-image: radial-gradient(ellipse 11% 9% at var(--face-x) var(--mouth-y), black 76%, transparent);
+      opacity: 1;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #patientPortrait::before { transition: opacity 160ms ease; }
+    }
+    #speakerIdentity { margin-top: 8px; font-weight: 600; }
     .lips {
       position: absolute;
       width: 15%;
@@ -1024,6 +1044,33 @@
       overflow-y: auto;
     }
 
+    .completion-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 520px) 248px;
+      align-items: start;
+      gap: 16px;
+      max-height: 90dvh;
+      width: min(100%, 784px);
+      overflow-y: auto;
+    }
+    .completion-layout .modal { min-width: 0; max-height: 90dvh; }
+    .completion-support {
+      display: grid;
+      gap: 12px;
+      padding: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+    }
+    .completion-support .ui-icon { width: 28px; height: 28px; }
+    .completion-support h3 { font: 500 1.45rem/1.2 var(--font-heading); }
+    .completion-support p { color: var(--text-secondary); font-size: .9rem; line-height: 1.55; }
+    .completion-support a { min-height: 44px; text-decoration: none; }
+    @media (max-width: 799px) {
+      .completion-layout { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
+      .completion-layout .modal { max-height: none; overflow: visible; padding: 16px; }
+    }
+
     .modal-header {
       display: flex;
       align-items: center;
@@ -1339,36 +1386,6 @@
       color: var(--sage);
       border-color: var(--sage-border);
     }
-    #patientPortrait.age-young { filter: saturate(1.06) brightness(1.02); }
-    #patientPortrait.age-adult { filter: saturate(0.96) contrast(1.02); }
-    #patientPortrait.age-senior { filter: saturate(0.84) sepia(0.12) contrast(1.03); }
-    #patientPortrait.mood-pain { drop-shadow: none; }
-    #patientPortrait.mood-pain::after,
-    #patientPortrait.mood-anxious::after,
-    #patientPortrait.mood-tired::after {
-      content: '';
-      position: absolute;
-      inset: -3px;
-      border-radius: 50%;
-      pointer-events: none;
-      opacity: 0.45;
-    }
-    #patientPortrait.mood-pain::after {
-      box-shadow: inset 0 0 18px rgba(214, 73, 63, 0.35);
-    }
-    #patientPortrait.mood-anxious::after {
-      box-shadow: inset 0 0 18px rgba(217, 130, 43, 0.34);
-    }
-    #patientPortrait.mood-tired::after {
-      box-shadow: inset 0 0 18px rgba(80, 108, 178, 0.28);
-    }
-    @keyframes subtleBreath {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-2px); }
-    }
-    #patientPortrait.talking {
-      animation: subtleBreath 0.7s ease-in-out infinite;
-    }
     .check-item.critical {
       border-left: 3px solid var(--danger);
     }
@@ -1480,6 +1497,7 @@
               <span id="activeBlockTag" class="section-tag"></span>
               <h2 id="patientName">Memuat pasien...</h2>
               <p id="patientDemographics" class="patient-sub"></p>
+              <p id="speakerIdentity" class="patient-sub" hidden></p>
             </div>
             <button type="button" class="btn-ghost btn-sm" id="avatarToggle" aria-controls="patientPortrait" aria-expanded="true">Sembunyikan karakter</button>
           </div>
@@ -1630,6 +1648,7 @@
 
   <!-- Completion Modal (Active Recall + Evaluasi) -->
   <div id="doneModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+    <div class="completion-layout">
     <div class="modal">
       <div class="modal-header">
         <h2 id="doneTitle">Sesi Anamnesis Selesai</h2>
@@ -1694,6 +1713,13 @@
           <button type="button" id="doneViewKeyBtn" class="btn-primary">Lihat Kunci OSCE</button>
         </div>
       </div>
+    </div>
+      <aside class="completion-support" aria-labelledby="supportTitle">
+        @@coffee@@
+        <h3 id="supportTitle">Latihan ini bermanfaat?</h3>
+        <p>Kalau latihan ini membantumu, kamu bisa traktir admin kopi lewat QRIS.</p>
+        <a class="btn-primary" href="/study-support/qris-poster.webp" target="_blank" rel="noopener">Traktir admin kopi ↗</a>
+      </aside>
     </div>
   </div>
 
