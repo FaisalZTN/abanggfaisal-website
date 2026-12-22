@@ -83,6 +83,7 @@
 
   let sessionId = 0;
   const state = {
+    greeting: '',
     activeScenarioId: 'kms-07',
     filterBlock: 'ALL',
     searchQuery: '',
@@ -1089,7 +1090,7 @@
           startTimer();
           addMessage('system', 'Sesi dimulai bersama ' + sc.speakerLabel + '.');
           ws.send(JSON.stringify({
-            realtimeInput: { text: 'Sesi konsultasi dimulai. Sapa dokter dengan singkat dan sebutkan keluhan utama saja.' }
+            realtimeInput: { text: `MULAI SESI. Ucapkan hanya "${state.greeting}" lalu tunggu dokter.` }
           }));
         }
         return;
@@ -1182,15 +1183,39 @@
     if (continuing) return;
     startTimer();
     addMessage('system', `Mode Uji Coba Browser aktif untuk ${sc.speakerLabel}. Jawaban mengikuti skenario latihan.`);
-    addMessage('patient', sc.openingLine);
-    speakIndonesian(sc.openingLine, sc.gender);
+    addMessage('patient', state.greeting);
+    speakIndonesian(state.greeting, sc.gender);
   }
 
   function generateLocalReply(doctorText) {
     const sc = getScenario();
     const lower = doctorText.toLowerCase();
+    const question = lower.replace(/^(?:selamat\s+)?(?:pagi|siang|sore|malam|halo|hai|assalamualaikum)\b[,\s]*/, '');
+    if (/^(?:(?:bu|ibu|bapak|pak|mas|mbak|kak|adik|dek|dok)\b)?[\s.!?]*$/.test(question)) return 'Iya, Dok.';
+
+    const answers = [];
+    const companion = sc.isAllo && /\b(?:ibu|bu|bapak|pak|pendamping|anda)\b/.test(question)
+      && !/pasien|anak|ayah|suami|bapak ibu/.test(question);
+    if (/nama|identitas|dengan siapa|siapa (?:ini|anda|ibu|bapak)/.test(question) && !/nama (?:obat|penyakit)/.test(question)) {
+      const name = companion ? sc.speakerLabel.split(' (')[0] : sc.patientName;
+      answers.push(name.replace(/^(?:Tn|Ny|An|Nn|Sdr)\.\s*/, ''));
+    }
+    if (/\b(?:umur|usia)\w*/.test(question)) answers.push(companion ? null : sc.demographics.match(/\d+\s*tahun/i)?.[0]);
+    if (/pekerjaan|kerja apa|bekerja sebagai/.test(question)) answers.push(companion ? null : sc.demographics.split('·')[1]?.trim());
+    if (/alamat|tinggal di|domisili/.test(question)) answers.push(companion ? null : sc.systemPrompt.match(/Alamat:\s*([^;\n]+)/i)?.[1]);
+    if (answers.length) return answers.some(Boolean) ? answers.filter(Boolean).join(', ') + ', Dok.' : 'Maksudnya data pasien, Dok?';
+
+    if (!/lokasi|di\s*mana|sebelah|bagian|sejak|kapan|berapa|durasi|keluhan lain|menjalar|seperti apa|skala|pencetus/.test(question)
+        && /keluhannya|keluhan utama|apa keluhan|keluhan apa|yang (?:di)?rasakan|bisa (?:saya |kami )?bantu|^kenapa(?:[ ,?!.]|$)|ada apa|alasan datang|sakit apa|mengeluh apa/.test(question)) {
+      return sc.briefComplaint;
+    }
+    if (/di\s*mana|lokasi|sebelah|bagian/.test(question)) {
+      const locationRule = sc.simRules.find(rule => rule.keys.includes('lokasi'));
+      if (locationRule) return locationRule.text;
+    }
+    if (/perkenalkan|saya (?:dokter|dr\.)/.test(question)) return 'Iya, Dok.';
     for (const rule of sc.simRules) {
-      if (rule.keys.some(k => lower.includes(k))) return rule.text;
+      if (rule.keys.some(k => question.includes(k))) return rule.text;
     }
     return 'Bisa diperjelas lagi, Dok? Saya kurang paham maksud pertanyaannya, mungkin bisa ditanyakan soal sejak kapan, lokasi, rasa keluhan, obat, atau riwayat penyakit saya.';
   }
@@ -1410,6 +1435,9 @@
   el.startSessionBtn.addEventListener('click', () => {
     if (state.sessionActive || state.playbackCtx) stopSession();
     else {
+      const hour = new Date().getHours();
+      const period = hour < 4 || hour >= 18 ? 'malam' : hour < 11 ? 'pagi' : hour < 15 ? 'siang' : 'sore';
+      state.greeting = 'Selamat ' + period + ', Dokter.';
       prepareChime();
       if (location.protocol === 'file:') startBrowserSimSession();
       else startGeminiLiveSession();
