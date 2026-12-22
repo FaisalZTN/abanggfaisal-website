@@ -118,6 +118,19 @@
     liveDoctorBuffer: '',
     recognition: null,
     isSpeakingSim: false,
+    threeMinBellPlayed: false,
+    lastPlaybackEndedAt: 0,
+    lastPatientReply: '',
+    lastPatientReplyAt: 0,
+    awaitingExamConsent: false,
+    examModalOpen: false,
+    examItems: {},
+    examRecognition: null,
+    examListening: false,
+    isExaminerSpeaking: false,
+    lastFlashedExamId: null,
+    revealedDemographics: {},
+    superstarTriggered: {},
     rafId: null
   };
 
@@ -187,6 +200,17 @@
     runEvalBtn: document.getElementById('runEvalBtn'),
     evalOutput: document.getElementById('evalOutput'),
     keyContent: document.getElementById('keyContent'),
+    openExamModalBtn: document.getElementById('openExamModalBtn'),
+    examModal: document.getElementById('examModal'),
+    closeExamModalTopBtn: document.getElementById('closeExamModalTopBtn'),
+    examinerDot: document.getElementById('examinerDot'),
+    examinerStatusText: document.getElementById('examinerStatusText'),
+    examMicToggleBtn: document.getElementById('examMicToggleBtn'),
+    examRequestForm: document.getElementById('examRequestForm'),
+    examRequestInput: document.getElementById('examRequestInput'),
+    examModalBody: document.getElementById('examModalBody'),
+    examProgressNote: document.getElementById('examProgressNote'),
+    endExamResumeBtn: document.getElementById('endExamResumeBtn'),
     toast: document.getElementById('toast')
   };
 
@@ -364,6 +388,7 @@
   // Face coordinates in percent. In a pair only the informant on the left speaks.
   const companionRoles = { 'ksi-05': 'Ibu', 'ksi-11': 'Ibu', 'knp-06': 'Istri', 'knp-07': 'Anak', 'knp-12': 'Ibu' };
   const portraits = {
+    'kms-01-ian': ['dpr-ian', 50, 42, 57],
     'kms-09': ['elder-hijab', 51, 38, 60],
     'ksi-04': ['hendra', 51, 34, 52],
     'ksi-05': ['raka', 36, 35, 55],
@@ -406,11 +431,157 @@
     portrait.style.setProperty('--eye-width', sc.isAllo ? '17%' : '22%');
     portrait.classList.toggle('illustrated', !!custom);
     portrait.classList.toggle('female', sc.gender === 'female');
+    portrait.classList.toggle('portrait-dpr-ian', sc.id === 'kms-01-ian');
     portrait.classList.remove('talking');
     updateExpression();
     const identity = document.getElementById('speakerIdentity');
     identity.hidden = !sc.isAllo;
     identity.textContent = sc.isAllo ? 'Yang menjawab: ' + sc.speakerLabel : '';
+  }
+
+
+  function parseScenarioDemographics(sc) {
+    const raw = sc.demographics || '';
+    const parts = raw.split('·').map(p => p.trim()).filter(Boolean);
+    return {
+      genderAge: parts[0] || '',
+      job: parts[1] || '',
+      address: parts[2] || ''
+    };
+  }
+
+  function renderDemographics() {
+    const sc = getScenario();
+    const parts = parseScenarioDemographics(sc);
+    const rev = state.revealedDemographics[sc.id] || { genderAge: false, job: false, address: false };
+    const shown = [];
+    if (rev.genderAge && parts.genderAge) shown.push(parts.genderAge);
+    if (rev.job && parts.job) shown.push(parts.job);
+    if (rev.address && parts.address) shown.push(parts.address);
+
+    el.patientDemographics.className = 'patient-sub demo-reveal-wrap';
+    el.patientDemographics.innerHTML = '';
+    if (shown.length === 0) {
+      const hint = document.createElement('span');
+      hint.className = 'demo-pill demo-pill-hidden';
+      hint.textContent = 'Identitas belum digali';
+      el.patientDemographics.appendChild(hint);
+    } else {
+      shown.forEach(txt => {
+        const pill = document.createElement('span');
+        pill.className = 'demo-pill';
+        pill.textContent = txt;
+        el.patientDemographics.appendChild(pill);
+      });
+    }
+  }
+
+  function checkAndRevealDemographics(text) {
+    const sc = getScenario();
+    const lower = (text || '').toLowerCase();
+    const parts = parseScenarioDemographics(sc);
+    if (!state.revealedDemographics[sc.id]) {
+      state.revealedDemographics[sc.id] = { genderAge: false, job: false, address: false };
+    }
+    const rev = state.revealedDemographics[sc.id];
+    const newlyRevealed = [];
+
+    // 1. Usia / jenis kelamin
+    if (!rev.genderAge && parts.genderAge) {
+      const ageNum = (parts.genderAge.match(/(\d+)/) || [])[1];
+      const hitAge = (ageNum && new RegExp(`\\b${ageNum}\\b`).test(lower) && /\b(tahun|thn|umur|usia)\b/.test(lower))
+        || /\b\d{1,3}\s*(tahun|thn)\b/.test(lower);
+      if (hitAge) {
+        rev.genderAge = true;
+        newlyRevealed.push(parts.genderAge);
+      }
+    }
+
+    // 2. Pekerjaan
+    if (!rev.job && parts.job) {
+      const jobClean = parts.job.toLowerCase().trim();
+      const jobTokens = jobClean.split(/[\s\/,()-]+/).filter(t => t.length >= 4);
+      const hitJob = (jobClean.length >= 3 && lower.includes(jobClean))
+        || jobTokens.some(t => lower.includes(t))
+        || /\b(penyanyi|musisi|mahasiswa|mahasiswi|pelajar|guru|dosen|karyawan|pegawai|wiraswasta|pedagang|petani|buruh|sopir|supir|perawat|dokter|bidan|pensiunan|ibu rumah tangga|teknisi|ojol)\b/.test(lower);
+      if (hitJob) {
+        rev.job = true;
+        newlyRevealed.push(parts.job);
+      }
+    }
+
+    // 3. Alamat / domisili
+    if (!rev.address && parts.address) {
+      const addrClean = parts.address.toLowerCase().trim();
+      const hitAddr = (addrClean.length >= 3 && lower.includes(addrClean))
+        || /\b(jln\.?|jl\.?|jalan|tinggal di|alamat|domisili|banjarmasin|banjarbaru|martapura|jakarta|bandung|surabaya)\b/.test(lower);
+      if (hitAddr) {
+        rev.address = true;
+        newlyRevealed.push(parts.address);
+      }
+    }
+
+    if (newlyRevealed.length > 0) {
+      renderDemographics();
+      showToast('Identitas terungkap: ' + newlyRevealed.join(' · '));
+    }
+  }
+
+
+  function triggerSuperstarEffect(sc) {
+    if (!sc || sc.id !== 'kms-01-ian') return;
+    if (state.superstarTriggered[sc.id]) return;
+    state.superstarTriggered[sc.id] = true;
+
+    const wrap = el.portraitWrap;
+    if (!wrap) return;
+    wrap.classList.add('superstar-aura');
+
+    document.querySelectorAll('.superstar-layer, .superstar-banner').forEach(node => node.remove());
+
+    const rect = wrap.getBoundingClientRect();
+    const cx = rect.left + window.scrollX + rect.width / 2;
+    const cy = rect.top + window.scrollY + rect.height / 2;
+
+    const layer = document.createElement('div');
+    layer.className = 'superstar-layer';
+    layer.style.left = cx + 'px';
+    layer.style.top = cy + 'px';
+
+    const glyphs = ['✦', '★', '✧', '✨', '⋆'];
+    const colors = ['#fde047', '#fef08a', '#ffffff', '#f9a8d4', '#7dd3fc'];
+    for (let i = 0; i < 20; i++) {
+      const star = document.createElement('span');
+      star.className = 'superstar-star';
+      star.textContent = glyphs[i % glyphs.length];
+      const angle = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.25;
+      const dist = 70 + Math.random() * 72;
+      const tx = Math.round(Math.cos(angle) * dist);
+      const ty = Math.round(Math.sin(angle) * dist - 14);
+      star.style.setProperty('--tx', tx + 'px');
+      star.style.setProperty('--ty', ty + 'px');
+      star.style.setProperty('--sz', (15 + Math.round(Math.random() * 17)) + 'px');
+      star.style.setProperty('--col', colors[i % colors.length]);
+      star.style.setProperty('--dur', (1.5 + Math.random() * 0.9).toFixed(2) + 's');
+      star.style.setProperty('--delay', (Math.random() * 0.35).toFixed(2) + 's');
+      star.style.setProperty('--rot', (Math.random() > 0.5 ? 1 : -1) * (90 + Math.round(Math.random() * 120)) + 'deg');
+      layer.appendChild(star);
+    }
+    document.body.appendChild(layer);
+
+    const banner = document.createElement('div');
+    banner.className = 'superstar-banner';
+    banner.style.left = cx + 'px';
+    banner.style.top = (rect.bottom + window.scrollY + 8) + 'px';
+    banner.textContent = '★ Christian Yu · DPR IAN ★';
+    document.body.appendChild(banner);
+
+    showToast('✨ Christian Yu muncul!');
+    setTimeout(() => {
+      wrap.classList.remove('superstar-aura');
+      layer.remove();
+      banner.remove();
+    }, 3100);
   }
 
   function renderActiveScenario() {
@@ -422,7 +593,7 @@
     el.speakerAgeBadge.hidden = sc.isAllo;
     el.activeBlockTag.textContent = sc.blockCode + (sc.isAllo ? ' · Allo/Heteroanamnesis' : '');
     el.patientName.textContent = sc.isAllo ? 'Pasien: ' + sc.patientName : sc.patientName;
-    el.patientDemographics.textContent = sc.demographics;
+    renderDemographics();
     el.doorNote.textContent = sc.doorNote;
     renderChecklist();
     renderExams();
@@ -462,6 +633,463 @@
     el.checklistBadge.textContent = `${done}/${total} poin`;
     el.checklistBadge.classList.toggle('done', total > 0 && done === total);
     el.checklistFill.style.width = pct + '%';
+  }
+
+
+  // === Anti-Echo Helper (fixes tablet speaker -> mic loop e.g. Samsung Tab S9) ===
+  function normalizeSpeechText(str) {
+    return (str || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function isLikelyEcho(doctorText) {
+    const last = normalizeSpeechText(state.lastPatientReply);
+    const cur = normalizeSpeechText(doctorText);
+    if (!last || !cur) return false;
+    if (Date.now() - state.lastPatientReplyAt > 18000) return false;
+    if (cur.length >= 12 && (last.includes(cur) || cur.includes(last))) return true;
+    const dTokens = cur.split(' ').filter(t => t.length >= 3);
+    const pTokens = new Set(last.split(' ').filter(t => t.length >= 3));
+    if (dTokens.length >= 3 && pTokens.size >= 2) {
+      let overlap = 0;
+      dTokens.forEach(t => { if (pTokens.has(t)) overlap++; });
+      if (overlap / dTokens.length >= 0.65) return true;
+    }
+    return false;
+  }
+
+  function isPhysicalExamRequest(text) {
+    return /\b(pemeriksaan\s+fisik|periksa\s+fisik|izin\s+(?:melakukan\s+|untuk\s+)?memeriksa|boleh\s+(?:saya\s+)?periksa|saya\s+periksa\s+(?:ya|dulu|sekarang)|lanjut\s+(?:ke\s+)?pemeriksaan|mulai\s+pemeriksaan|cek\s+(?:tanda\s+vital|ttv|fisik))\b/i.test(text || '');
+  }
+
+  function isPatientAgreement(text) {
+    return /\b(baik|iya|ya|boleh|silakan|silahkan|monggo|siap|tentu|mangga|setuju|oke|ok)\b/i.test(text || '');
+  }
+
+  // === Interactive Physical Exam Modal (Item-by-Item + Deep Male Examiner Voice) ===
+  function buildExamSynonyms(label, category) {
+    const l = (label || '').toLowerCase();
+    const keys = [];
+    const add = (...arr) => arr.forEach(x => { if (x && !keys.includes(x)) keys.push(x); });
+    if (/kesadaran/.test(l)) add('kesadaran', 'tingkat kesadaran', 'gcs', 'compos mentis', 'sadar');
+    if (/keadaan umum/.test(l)) add('keadaan umum', 'kondisi umum', 'ku', 'tampak sakit');
+    if (/antropometri/.test(l)) add('antropometri', 'tinggi badan', 'berat badan', 'imt', 'bmi', 'status gizi', 'tb bb', 'bb tb');
+    if (/^(td|tekanan darah)/.test(l)) add('tekanan darah', 'tensi', 'td', 'blood pressure', 'sistolik', 'diastolik');
+    if (/nadi/.test(l)) add('nadi', 'denyut nadi', 'heart rate', 'hr', 'frekuensi nadi');
+    if (/^(rr|respirasi|laju napas|napas)/.test(l)) add('rr', 'respirasi', 'laju napas', 'frekuensi napas', 'napas', 'nafas', 'pernapasan', 'pernafasan');
+    if (/suhu/.test(l)) add('suhu', 'temperatur', 'temp', 'suhu tubuh', 'demam');
+    if (/spo2|saturasi/.test(l)) add('spo2', 'saturasi', 'saturasi oksigen', 'oksigen');
+    if (/kepala.*leher/.test(l)) add('kepala leher', 'kepala dan leher', 'kepala', 'leher', 'konjungtiva', 'sklera', 'kgb', 'struma');
+    if (/thorax.*inspeksi/.test(l)) add('inspeksi thorax', 'inspeksi toraks', 'inspeksi dada', 'inspeksi paru');
+    if (/thorax.*palpasi/.test(l)) add('palpasi thorax', 'palpasi toraks', 'palpasi dada', 'vocal fremitus', 'fremitus');
+    if (/thorax.*perkusi/.test(l)) add('perkusi thorax', 'perkusi toraks', 'perkusi dada', 'perkusi paru');
+    if (/thorax.*auskultasi/.test(l)) add('auskultasi thorax', 'auskultasi toraks', 'auskultasi dada', 'auskultasi paru', 'suara napas', 'suara nafas', 'suara jantung', 'ronki', 'rhonki', 'wheezing', 'murmur');
+    if (/abdomen/.test(l)) add('abdomen', 'perut', 'bising usus', 'nyeri tekan perut');
+    if (/ekstremitas/.test(l)) add('ekstremitas', 'akral', 'crt', 'edema', 'anggota gerak');
+    if (/^status lokalis/.test(l)) add('status lokalis', 'lokalis');
+    if (/inspeksi/.test(l) && !/thorax/.test(l)) add('inspeksi lokalis', 'inspeksi');
+    if (/palpasi/.test(l) && !/thorax/.test(l)) add('palpasi lokalis', 'palpasi', 'nyeri tekan');
+    if (/perkusi/.test(l) && !/thorax/.test(l)) add('perkusi lokalis', 'perkusi');
+    if (/auskultasi/.test(l) && !/thorax/.test(l)) add('auskultasi lokalis', 'auskultasi');
+    if (/rom|tes khusus/.test(l)) add('rom', 'range of motion', 'tes khusus', 'provokasi', 'spurling', 'finkelstein', 'phalen', 'tinel', 'lasegue');
+    if (/neurologis/.test(l)) add('neurologis', 'neurologi', 'motorik', 'sensorik', 'refleks', 'saraf kranial', 'kekuatan otot');
+    if (/status mental|mse|penampilan|alam perasaan|mood|afek|pembicaraan|proses pikir|isi pikir|persepsi|kognitif|tilikan/.test(l)) {
+      add(l.split(':')[0].trim(), 'status mental', 'mse');
+    }
+    if (/laboratorium|darah rutin|kimia/.test(category.toLowerCase())) {
+      add('laboratorium', 'lab', 'darah rutin', 'cek darah', 'kimia darah', 'hasil lab');
+    }
+    if (/penunjang/.test(category.toLowerCase())) {
+      add('penunjang', 'pemeriksaan penunjang', 'x-ray', 'xray', 'rontgen', 'foto', 'mri', 'ct scan', 'usg', 'ekg', 'ecg');
+    }
+    if (/tata laksana/.test(category.toLowerCase())) {
+      add('tata laksana', 'tatalaksana', 'penanganan awal');
+    }
+    // Always add clean label phrase
+    const shortLabel = l.replace(/\(.*?\)/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (shortLabel && shortLabel.length >= 2) add(shortLabel);
+    return keys;
+  }
+
+  function ensureExamItems(sc) {
+    if (state.examItems[sc.id]) return state.examItems[sc.id];
+    const rows = [];
+    let counter = 0;
+    sc.exams.forEach((ex, catIdx) => {
+      const catTitle = ex.title || `Pemeriksaan ${catIdx + 1}`;
+      let subPrefix = '';
+      ex.items.forEach(rawLine => {
+        const line = String(rawLine || '').trim();
+        if (!line) return;
+        // Header-only line such as "Thorax (Jantung & Paru):"
+        if (line.endsWith(':') && !line.slice(0, -1).includes(':')) {
+          subPrefix = line.slice(0, -1).replace(/\(.*?\)/g, '').trim();
+          return;
+        }
+        const colonIdx = line.indexOf(':');
+        let label = '';
+        let value = '';
+        if (colonIdx > 0 && colonIdx <= 44) {
+          label = line.slice(0, colonIdx).trim();
+          value = line.slice(colonIdx + 1).trim();
+          if (subPrefix && !label.toLowerCase().includes(subPrefix.toLowerCase())) {
+            label = `${subPrefix} - ${label}`;
+          }
+        } else {
+          label = subPrefix ? `${subPrefix}` : catTitle.replace(/^\d+\.\s*/, '');
+          value = line;
+        }
+        const id = `${sc.id}-ex-${counter++}`;
+        rows.push({
+          id,
+          category: catTitle,
+          label,
+          value: value || line,
+          revealed: false,
+          keywords: buildExamSynonyms(label, catTitle)
+        });
+      });
+    });
+    state.examItems[sc.id] = rows;
+    return rows;
+  }
+
+  function renderExamModalTable() {
+    const sc = getScenario();
+    const rows = ensureExamItems(sc);
+    const revealedCount = rows.filter(r => r.revealed).length;
+    if (el.examProgressNote) {
+      el.examProgressNote.textContent = revealedCount > 0
+        ? `${revealedCount} data pemeriksaan telah dibuka`
+        : 'Belum ada data dibuka — sebutkan pemeriksaan yang diminta';
+    }
+    const grouped = [];
+    const map = new Map();
+    rows.forEach(r => {
+      if (!map.has(r.category)) {
+        const g = { title: r.category, items: [] };
+        map.set(r.category, g);
+        grouped.push(g);
+      }
+      map.get(r.category).items.push(r);
+    });
+    const body = el.examModalBody;
+    body.innerHTML = '';
+    grouped.forEach(g => {
+      const revealedItems = g.items.filter(it => it.revealed);
+      const allOpen = g.items.length > 0 && revealedItems.length === g.items.length;
+
+      const card = document.createElement('div');
+      card.className = 'exam-modal-card' + (revealedItems.length ? ' has-revealed' : '');
+
+      const head = document.createElement('div');
+      head.className = 'exam-modal-card-head';
+
+      const title = document.createElement('span');
+      title.textContent = g.title;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-ghost btn-sm';
+      btn.textContent = allOpen ? 'Tutup' : 'Minta Data';
+      btn.addEventListener('click', () => {
+        if (allOpen) {
+          g.items.forEach(it => { it.revealed = false; });
+          renderExamModalTable();
+        } else {
+          const toReveal = g.items.filter(it => !it.revealed);
+          revealAndSpeakExamItems(toReveal);
+        }
+      });
+
+      head.appendChild(title);
+      head.appendChild(btn);
+      card.appendChild(head);
+
+      // Spoiler-free: render body ONLY once at least one item in this category is requested
+      if (revealedItems.length > 0) {
+        const content = document.createElement('div');
+        content.className = 'exam-modal-card-body';
+        const ul = document.createElement('ul');
+        ul.className = 'exam-revealed-list';
+        revealedItems.forEach(item => {
+          const li = document.createElement('li');
+          li.id = 'row-' + item.id;
+          li.className = 'exam-revealed-item' + (state.lastFlashedExamId === item.id ? ' exam-row-flash' : '');
+          const lbl = document.createElement('span');
+          lbl.className = 'exam-revealed-label';
+          lbl.textContent = item.label;
+          const val = document.createElement('span');
+          val.className = 'exam-revealed-val';
+          val.textContent = item.value;
+          li.appendChild(lbl);
+          li.appendChild(val);
+          ul.appendChild(li);
+        });
+        content.appendChild(ul);
+        card.appendChild(content);
+      }
+
+      body.appendChild(card);
+    });
+  }
+
+  function formatForSpeechIndonesian(label, value) {
+    let spokenLabel = String(label || '')
+      .replace(/^TD$/i, 'tekanan darah')
+      .replace(/^RR$/i, 'laju napas')
+      .replace(/^SpO2$/i, 'saturasi oksigen')
+      .replace(/^KU$/i, 'keadaan umum')
+      .replace(/-/g, ', ');
+    let spokenVal = String(value || '')
+      .replace(/(\d+)\s*\/\s*(\d+)\s*mmHg/gi, '$1 per $2 milimeter air raksa')
+      .replace(/(\d+)\s*x\s*\/\s*menit/gi, '$1 kali per menit')
+      .replace(/°C/g, ' derajat Celsius')
+      .replace(/(\d),(\d)/g, '$1 koma $2')
+      .replace(/\(\s*-\s*\/\s*-\s*\)/g, 'negatif bilateral')
+      .replace(/\(\s*\+\s*\/\s*\+\s*\)/g, 'positif bilateral')
+      .replace(/\(\s*-\s*\)/g, 'negatif')
+      .replace(/\(\s*\+\s*\)/g, 'positif')
+      .replace(/SpO2/gi, 'saturasi oksigen')
+      .replace(/CRT/g, 'pengisian kapiler')
+      .replace(/KGB/g, 'kelenjar getah bening')
+      .replace(/IMT/g, 'indeks massa tubuh')
+      .replace(/TB/g, 'tinggi badan')
+      .replace(/BB/g, 'berat badan');
+    return `Untuk ${spokenLabel}, hasilnya ${spokenVal}.`;
+  }
+
+  function updateExaminerIndicator(mode, text) {
+    if (el.examinerDot) {
+      el.examinerDot.classList.remove('listening', 'speaking');
+      if (mode === 'listening') el.examinerDot.classList.add('listening');
+      if (mode === 'speaking') el.examinerDot.classList.add('speaking');
+    }
+    if (el.examinerStatusText && text) el.examinerStatusText.textContent = text;
+    if (el.examMicToggleBtn) {
+      el.examMicToggleBtn.textContent = state.examListening ? 'Hentikan Mic Penguji' : 'Mulai Mic Penguji';
+    }
+  }
+
+  function stopExamRecognition() {
+    state.examListening = false;
+    if (state.examRecognition) {
+      try { state.examRecognition.onend = null; state.examRecognition.stop(); } catch (_) {}
+      state.examRecognition = null;
+    }
+    if (!state.isExaminerSpeaking) {
+      updateExaminerIndicator('idle', 'Mic penguji dijeda. Klik "Mulai Mic Penguji" atau ketik permintaan.');
+    }
+  }
+
+  function startExamRecognition() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      state.examListening = false;
+      updateExaminerIndicator('idle', 'Browser ini belum mendukung SpeechRecognition. Silakan ketik permintaan atau klik tombol Minta.');
+      return;
+    }
+    if (state.examRecognition) {
+      stopExamRecognition();
+      return;
+    }
+    if (state.isExaminerSpeaking) return;
+    const rec = new SR();
+    rec.lang = 'id-ID';
+    rec.continuous = true;
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    state.examRecognition = rec;
+    state.examListening = true;
+    updateExaminerIndicator('listening', 'Mendengarkan permintaan pemeriksaan dokter...');
+    rec.onresult = (evt) => {
+      if (!state.examModalOpen || state.isExaminerSpeaking) return;
+      for (let i = evt.resultIndex; i < evt.results.length; i++) {
+        if (evt.results[i].isFinal) {
+          const phrase = (evt.results[i][0].transcript || '').trim();
+          if (phrase) processExamRequest(phrase);
+        }
+      }
+    };
+    rec.onerror = (evt) => {
+      if (evt.error === 'not-allowed') {
+        state.examListening = false;
+        state.examRecognition = null;
+        updateExaminerIndicator('idle', 'Izin mikrofon belum aktif. Ketik permintaan atau klik tombol Minta.');
+      }
+    };
+    rec.onend = () => {
+      if (state.examRecognition !== rec) return;
+      state.examRecognition = null;
+      if (state.examModalOpen && state.examListening && !state.isExaminerSpeaking) {
+        setTimeout(() => { if (state.examModalOpen && state.examListening && !state.isExaminerSpeaking) startExamRecognition(); }, 300);
+      } else {
+        state.examListening = false;
+        updateExaminerIndicator('idle', 'Mic penguji berhenti. Klik "Mulai Mic Penguji" untuk lanjut bicara.');
+      }
+    };
+    try { rec.start(); } catch (_) {
+      state.examListening = false;
+      state.examRecognition = null;
+    }
+  }
+
+  let examinerSpeechTurn = 0;
+  async function speakExaminer(text, resumeMicAfter) {
+    const turn = ++examinerSpeechTurn;
+    const shouldResume = !!resumeMicAfter;
+    if (state.examRecognition) {
+      try { state.examRecognition.onend = null; state.examRecognition.stop(); } catch (_) {}
+      state.examRecognition = null;
+    }
+    state.isExaminerSpeaking = true;
+    updateExaminerIndicator('speaking', text);
+    const finish = () => {
+      if (turn !== examinerSpeechTurn) return;
+      state.isExaminerSpeaking = false;
+      state.lastPlaybackEndedAt = Date.now();
+      if (state.examModalOpen && shouldResume && state.examListening) {
+        setTimeout(() => {
+          if (turn === examinerSpeechTurn && state.examModalOpen && state.examListening && !state.isExaminerSpeaking) startExamRecognition();
+        }, 420);
+      } else if (state.examModalOpen) {
+        updateExaminerIndicator('idle', text);
+      }
+    };
+    if (!('speechSynthesis' in window)) { finish(); return; }
+    try {
+      if (state.recognition) {
+        try { state.recognition.stop(); } catch (_) {}
+        state.recognition = null;
+        if (el.pushTalkBtn) el.pushTalkBtn.textContent = 'Bicara (Mode Browser)';
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'id-ID';
+      u.rate = 0.92;
+      u.pitch = 0.70; // Deep male OSCE examiner voice
+      const synth = window.speechSynthesis;
+      if (!synth.getVoices().length) {
+        await new Promise(resolve => {
+          const done = () => { clearTimeout(t); synth.removeEventListener('voiceschanged', done); resolve(); };
+          const t = setTimeout(done, 700);
+          synth.addEventListener('voiceschanged', done);
+        });
+      }
+      if (turn !== examinerSpeechTurn) return;
+      const voices = synth.getVoices();
+      const idVoices = voices.filter(v => (v.lang || '').toLowerCase().startsWith('id'));
+      const deepMale = idVoices.find(v => /\b(ardi|andika|male|pria|laki)\b/i.test(v.name))
+        || idVoices.find(v => !/female|wanita|perempuan|gadis|siti/i.test(v.name))
+        || idVoices[0];
+      if (deepMale) u.voice = deepMale;
+      u.onend = finish;
+      u.onerror = finish;
+      synth.speak(u);
+    } catch (_) { finish(); }
+  }
+
+  function revealAndSpeakExamItems(items) {
+    if (!items || !items.length) return;
+    const speech = items.map(it => formatForSpeechIndonesian(it.label, it.value)).join(' ');
+    // Reveal the requested item(s) simultaneously as the examiner starts speaking
+    items.forEach(item => { item.revealed = true; });
+    state.lastFlashedExamId = items[items.length - 1].id;
+    renderExamModalTable();
+    const firstRow = document.getElementById('row-' + items[0].id);
+    if (firstRow) firstRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    speakExaminer(speech, true);
+    setTimeout(() => {
+      state.lastFlashedExamId = null;
+      items.forEach(it => {
+        const elRow = document.getElementById('row-' + it.id);
+        if (elRow) elRow.classList.remove('exam-row-flash');
+      });
+    }, 1800);
+  }
+
+  function processExamRequest(rawPhrase) {
+    const q = normalizeSpeechText(rawPhrase);
+    if (!q) return;
+    // Allow closing by voice if doctor says "sudahi pemeriksaan"
+    if (/\b(sudahi pemeriksaan|selesai pemeriksaan|cukup pemeriksaan|kembali ke pasien|lanjut edukasi)\b/.test(q)) {
+      closeExamModalAndResume(true);
+      return;
+    }
+    const sc = getScenario();
+    const rows = ensureExamItems(sc);
+
+    // Match individual requested items strictly one-by-one (do not reveal all at once)
+    const matched = [];
+    rows.forEach(item => {
+      const hit = item.keywords.some(k => {
+        const nk = normalizeSpeechText(k);
+        if (!nk) return false;
+        if (nk.length <= 2) return new RegExp(`\\b${nk}\\b`).test(q);
+        return q.includes(nk);
+      });
+      if (hit) matched.push(item);
+    });
+
+    if (matched.length === 0) {
+      speakExaminer(
+        'Silakan sebutkan pemeriksaan yang ingin diminta secara spesifik ya, Dok.',
+        true
+      );
+      return;
+    }
+
+    // If a broad keyword matched > 2 rows in TTV, guide doctor to ask one by one
+    if (matched.length > 3 && /\b(semua|ttv|tanda vital|fisik|head to toe)\b/.test(q)) {
+      speakExaminer(
+        'Mohon sebutkan satu per satu ya, Dok.',
+        true
+      );
+      return;
+    }
+
+    revealAndSpeakExamItems(matched.slice(0, 3));
+  }
+
+  function openExamModal() {
+    if (state.examModalOpen) return;
+    state.examModalOpen = true;
+    state.awaitingExamConsent = false;
+    // Clear patient queued audio so examiner & patient voices never overlap
+    clearQueuedAudio();
+    if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+    if (state.recognition) {
+      try { state.recognition.stop(); } catch (_) {}
+      state.recognition = null;
+    }
+    renderExamModalTable();
+    el.examModal.classList.add('open');
+    state.examListening = true;
+    speakExaminer('Mode pemeriksaan fisik dibuka, Dok. Silakan sebutkan data pemeriksaan yang ingin diminta satu per satu.', true);
+  }
+
+  function closeExamModalAndResume(announce = true) {
+    if (!state.examModalOpen) return;
+    state.examModalOpen = false;
+    examinerSpeechTurn++;
+    stopExamRecognition();
+    if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+    state.isExaminerSpeaking = false;
+    state.lastPlaybackEndedAt = Date.now();
+    el.examModal.classList.remove('open');
+
+    if (announce) {
+      const sc = getScenario();
+      const rows = ensureExamItems(sc);
+      const checkedLabels = rows.filter(r => r.revealed).map(r => r.label);
+      addMessage(
+        'system',
+        checkedLabels.length
+          ? `Pemeriksaan fisik selesai (${checkedLabels.length} item diminta: ${checkedLabels.join(', ')}). Lanjut ke mode voice bersama pasien.`
+          : 'Pemeriksaan fisik ditutup. Lanjut ke mode voice bersama pasien.'
+      );
+      el.stageCaption.textContent = 'Pemeriksaan fisik selesai. Silakan lanjut menjelaskan diagnosis dan edukasi kepada pasien.';
+      showToast('Kembali ke mode voice pasien.');
+    }
   }
 
   function renderExams() {
@@ -565,6 +1193,18 @@
   function addMessage(role, text) {
     const clean = (text || '').trim();
     if (!clean) return;
+    if (role === 'doctor' && isLikelyEcho(clean)) {
+      console.info('OSCE Live: Echo suppressed ->', clean);
+      return;
+    }
+    if (role === 'patient') {
+      state.lastPatientReply = clean;
+      state.lastPatientReplyAt = Date.now();
+      checkAndRevealDemographics(clean);
+      if (/\bchristian\s*yu\b|\bdpr\s*ian\b/i.test(clean)) {
+        triggerSuperstarEffect(getScenario());
+      }
+    }
     state.transcript.push({ role, text: clean, time: nowLabel() });
     if (role === 'doctor') autoTickChecklist(clean);
     renderTranscript();
@@ -594,6 +1234,11 @@
     state.timerSec = 0;
     state.remainingSec = Number(el.durationSelect.value) || 600;
     state.sessionCompletedFlag = false;
+    state.threeMinBellPlayed = false;
+    state.awaitingExamConsent = false;
+    state.lastPatientReply = '';
+    state.lastPatientReplyAt = 0;
+    if (state.examModalOpen) closeExamModalAndResume(false);
     updateTimerBadge();
     el.stageCaption.textContent = 'Skenario berganti. Tekan Mulai Konsultasi untuk berbicara dengan pasien.';
     renderScenarios();
@@ -612,7 +1257,7 @@
     el.sessionTimer.classList.remove('warn', 'urgent');
     if (state.sessionActive) {
       if (state.remainingSec <= 30) el.sessionTimer.classList.add('urgent');
-      else if (state.remainingSec <= 120) el.sessionTimer.classList.add('warn');
+      else if (state.remainingSec <= 180) el.sessionTimer.classList.add('warn');
     }
   }
 
@@ -623,6 +1268,7 @@
     state.timerSec = 0;
     state.sessionCompletedFlag = false;
     state.pendingCompletion = false;
+    state.threeMinBellPlayed = false;
     el.durationSelect.disabled = true;
     updateTimerBadge();
     const started = Date.now();
@@ -630,6 +1276,12 @@
       state.timerSec = Math.floor((Date.now() - started) / 1000);
       state.remainingSec = Math.max(0, state.durationSec - state.timerSec);
       updateTimerBadge();
+      if (state.durationSec > 180 && !state.threeMinBellPlayed && state.remainingSec <= 180 && state.remainingSec > 0) {
+        state.threeMinBellPlayed = true;
+        playOsceBell();
+        showToast('Bell OSCE: Sisa waktu 3 menit!');
+        addMessage('system', '🔔 Bell OSCE berbunyi — sisa waktu stasi 3 menit.');
+      }
       if (state.remainingSec <= 0) {
         stopTimer();
         finishAnamnesis('timeout');
@@ -686,11 +1338,51 @@
     });
   }
 
+  // Long resonant dual-tone OSCE bell ("tengg... tongg...") for 3-minute warning.
+  function playOsceBell() {
+    try {
+      prepareChime();
+      const ctx = chimeContext;
+      if (!ctx) return;
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      const start = ctx.currentTime + 0.03;
+      const strikes = [
+        { offset: 0.0, freq: 659.25, dur: 1.9, gain: 0.16 },  // "tengg"
+        { offset: 0.85, freq: 523.25, dur: 2.5, gain: 0.18 }  // "tongg" (panjang)
+      ];
+      strikes.forEach(s => {
+        const at = start + s.offset;
+        const end = at + s.dur;
+        const harmonics = [
+          { mult: 1.0, amp: 1.0 },
+          { mult: 2.0, amp: 0.38 },
+          { mult: 2.756, amp: 0.22 },
+          { mult: 4.07, amp: 0.10 }
+        ];
+        harmonics.forEach(h => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(s.freq * h.mult, at);
+          g.gain.setValueAtTime(0.0001, at);
+          g.gain.linearRampToValueAtTime(s.gain * h.amp, at + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, end);
+          osc.connect(g).connect(ctx.destination);
+          osc.start(at);
+          osc.stop(end + 0.05);
+        });
+      });
+    } catch (_) {}
+  }
+
   function finishAnamnesis(reason) {
     if (state.sessionCompletedFlag) return;
     state.sessionCompletedFlag = true;
     state.pendingCompletion = false;
     if (el.finishPrompt) el.finishPrompt.hidden = true;
+    if (state.examModalOpen) closeExamModalAndResume(false);
+    state.awaitingExamConsent = false;
+    state.threeMinBellPlayed = false;
     const usedSec = state.timerSec;
     if (state.sessionActive) stopSession(false);
 
@@ -907,8 +1599,11 @@
       src.disconnect();
       if (!state.activeSources.includes(src)) return;
       state.activeSources = state.activeSources.filter(x => x !== src);
-      if (state.activeSources.length === 0 && state.sessionActive) {
-        el.stageCaption.textContent = 'Mendengarkan dokter... silakan bertanya.';
+      if (state.activeSources.length === 0) {
+        state.lastPlaybackEndedAt = Date.now();
+        if (state.sessionActive && !state.examModalOpen) {
+          el.stageCaption.textContent = 'Mendengarkan dokter... silakan bertanya.';
+        }
       }
     };
   }
@@ -1025,13 +1720,10 @@
       if (ready) {
         if (state.liveDoctorBuffer.trim()) {
           addMessage('doctor', state.liveDoctorBuffer);
-          if (isEducationClosing(state.liveDoctorBuffer)) state.pendingCompletion = true;
         }
-        if (state.livePatientBuffer.includes('[SESI_SELESAI]')) state.pendingCompletion = true;
         const partial = state.livePatientBuffer.replace(/\[SESI_SELESAI\]/g, '').trim();
         if (partial) addMessage('patient', partial);
         state.liveDoctorBuffer = state.livePatientBuffer = '';
-        if (state.pendingCompletion) showFinishPrompt();
       }
       const next = liveModels[liveModels.indexOf(auth.model) + 1];
       if (!next) return useBrowserFallback();
@@ -1102,7 +1794,12 @@
           clearQueuedAudio();
           el.stageCaption.textContent = 'Pasien berhenti sejenak, silakan lanjutkan pertanyaan.';
         }
-        if (scMsg.inputTranscription && scMsg.inputTranscription.text) state.liveDoctorBuffer += scMsg.inputTranscription.text;
+        if (scMsg.inputTranscription && scMsg.inputTranscription.text) {
+          const isPlayingNow = state.activeSources.length > 0 || (state.playbackCtx && state.playbackCtx.currentTime < state.nextPlayTime + 0.25);
+          if (!state.examModalOpen && !state.isExaminerSpeaking && !isPlayingNow) {
+            state.liveDoctorBuffer += scMsg.inputTranscription.text;
+          }
+        }
         if (scMsg.outputTranscription?.text) {
           state.livePatientBuffer += scMsg.outputTranscription.text;
           updateExpression(state.livePatientBuffer);
@@ -1119,21 +1816,27 @@
         }
         if (scMsg.turnComplete) {
           state.receivingAudio = false;
+          let doctorAskedExam = false;
           if (state.liveDoctorBuffer.trim()) {
-            if (isEducationClosing(state.liveDoctorBuffer)) state.pendingCompletion = true;
-            addMessage('doctor', state.liveDoctorBuffer);
+            const docText = state.liveDoctorBuffer.trim();
+            if (isPhysicalExamRequest(docText)) {
+              state.awaitingExamConsent = true;
+              doctorAskedExam = true;
+            }
+            addMessage('doctor', docText);
             state.liveDoctorBuffer = '';
           }
           if (state.livePatientBuffer.trim()) {
-            const hasEndTag = state.livePatientBuffer.includes('[SESI_SELESAI]');
             const cleanReply = state.livePatientBuffer.replace(/\[SESI_SELESAI\]/g, '').trim();
-            if (cleanReply) addMessage('patient', cleanReply);
+            if (cleanReply) {
+              addMessage('patient', cleanReply);
+              if ((state.awaitingExamConsent || doctorAskedExam) && isPatientAgreement(cleanReply) && !state.examModalOpen) {
+                state.awaitingExamConsent = false;
+                const delay = state.playbackCtx ? Math.max(400, (state.nextPlayTime - state.playbackCtx.currentTime) * 1000 + 250) : 900;
+                setTimeout(() => { if (id === sessionId && state.sessionActive && !state.examModalOpen) openExamModal(); }, delay);
+              }
+            }
             state.livePatientBuffer = '';
-            if (hasEndTag) state.pendingCompletion = true;
-          }
-          if (state.pendingCompletion) {
-            const delay = state.playbackCtx ? (state.nextPlayTime - state.playbackCtx.currentTime) * 1000 : 0;
-            setTimeout(() => { if (id === sessionId && state.pendingCompletion) showFinishPrompt(); }, Math.max(100, delay));
           }
         }
       }
@@ -1157,6 +1860,15 @@
     state.inputProcessor.connect(state.inputCtx.destination);
     state.inputProcessor.onaudioprocess = (e) => {
       if (!state.liveReady || !state.sessionActive || state.muted || !state.ws || state.ws.readyState !== WebSocket.OPEN) return;
+      // Acoustic echo protection (critical on tablets like Samsung Tab S9):
+      // never stream mic back while patient audio, examiner TTS, or exam modal is active + tail cooldown.
+      if (state.examModalOpen || state.isExaminerSpeaking || state.isSpeakingSim) return;
+      const playbackActive = state.receivingAudio
+        || state.activeSources.length > 0
+        || (state.playbackCtx && state.playbackCtx.currentTime < state.nextPlayTime + 0.35);
+      if (playbackActive) return;
+      if (Date.now() - state.lastPlaybackEndedAt < 650) return;
+
       const down = resampleTo16k(e.inputBuffer.getChannelData(0), state.inputCtx.sampleRate);
       state.ws.send(JSON.stringify({
         realtimeInput: { audio: { data: float32ToBase64Pcm16(down), mimeType: 'audio/pcm;rate=16000' } }
@@ -1197,8 +1909,9 @@
     const companion = sc.isAllo && /\b(?:ibu|bu|bapak|pak|pendamping|anda)\b/.test(question)
       && !/pasien|anak|ayah|suami|bapak ibu/.test(question);
     if (/nama|identitas|dengan siapa|siapa (?:ini|anda|ibu|bapak)/.test(question) && !/nama (?:obat|penyakit)/.test(question)) {
-      const name = companion ? sc.speakerLabel.split(' (')[0] : sc.patientName;
-      answers.push(name.replace(/^(?:Tn|Ny|An|Nn|Sdr)\.\s*/, ''));
+      const rawName = companion ? sc.speakerLabel.split(' (')[0] : sc.patientName;
+      const cleanName = sc.id === 'kms-01-ian' ? 'Christian Yu' : rawName.replace(/^(?:Tn|Ny|An|Nn|Sdr)\.\s*/, '');
+      answers.push(cleanName);
     }
     if (/\b(?:umur|usia)\w*/.test(question)) answers.push(companion ? null : sc.demographics.match(/\d+\s*tahun/i)?.[0]);
     if (/pekerjaan|kerja apa|bekerja sebagai/.test(question)) answers.push(companion ? null : sc.demographics.split('·')[1]?.trim());
@@ -1315,23 +2028,24 @@
       return;
     }
     addMessage('doctor', clean);
-    const closingEdu = state.sessionActive && isEducationClosing(clean);
+    const askedExam = isPhysicalExamRequest(clean);
+    if (askedExam) state.awaitingExamConsent = true;
     if (state.sessionActive && state.engine === 'gemini-live' && state.ws && state.ws.readyState === WebSocket.OPEN) {
-      if (closingEdu) state.pendingCompletion = true;
       state.ws.send(JSON.stringify({ realtimeInput: { text: clean } }));
       el.stageCaption.textContent = `${getScenario().speakerLabel} sedang menjawab...`;
       return;
     }
     const id = sessionId;
-    const reply = closingEdu
-      ? 'Terima kasih banyak penjelasan dan sarannya, Dok. Saya sudah mengerti dan akan saya ikuti di rumah.'
+    const reply = askedExam
+      ? 'Baik, Dok, silakan diperiksa.'
       : generateLocalReply(clean);
     setTimeout(() => {
       if (id !== sessionId) return;
       addMessage('patient', reply);
       speakIndonesian(reply, getScenario().gender);
-      if (closingEdu) {
-        setTimeout(() => { if (id === sessionId) showFinishPrompt(); }, 1000);
+      if (askedExam && !state.examModalOpen) {
+        state.awaitingExamConsent = false;
+        setTimeout(() => { if (id === sessionId && state.sessionActive && !state.examModalOpen) openExamModal(); }, 1100);
       }
     }, 350);
   }
@@ -1429,7 +2143,10 @@
   });
 
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') el.doneModal.classList.remove('open');
+    if (e.key === 'Escape') {
+      el.doneModal.classList.remove('open');
+      if (state.examModalOpen) closeExamModalAndResume(true);
+    }
   });
   window.addEventListener('pagehide', () => stopSession());
   el.startSessionBtn.addEventListener('click', () => {
@@ -1451,6 +2168,24 @@
   });
 
   el.pushTalkBtn.addEventListener('click', triggerBrowserMicOnce);
+  if (el.openExamModalBtn) el.openExamModalBtn.addEventListener('click', openExamModal);
+  if (el.closeExamModalTopBtn) el.closeExamModalTopBtn.addEventListener('click', () => closeExamModalAndResume(true));
+  if (el.endExamResumeBtn) el.endExamResumeBtn.addEventListener('click', () => closeExamModalAndResume(true));
+  if (el.examMicToggleBtn) {
+    el.examMicToggleBtn.addEventListener('click', () => {
+      if (state.examListening) stopExamRecognition();
+      else startExamRecognition();
+    });
+  }
+  if (el.examRequestForm) {
+    el.examRequestForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = el.examRequestInput.value.trim();
+      if (!val) return;
+      el.examRequestInput.value = '';
+      processExamRequest(val);
+    });
+  }
   el.finishNowBtn.addEventListener('click', () => finishAnamnesis('manual'));
   el.confirmFinishBtn.addEventListener('click', () => finishAnamnesis('education'));
   el.dismissFinishBtn.addEventListener('click', () => {
@@ -1469,6 +2204,13 @@
     state.keyUnlocked = false;
     renderKey();
     state.checkedItems[state.activeScenarioId] = {};
+    delete state.examItems[state.activeScenarioId];
+    state.awaitingExamConsent = false;
+    state.lastPatientReply = '';
+    state.lastPatientReplyAt = 0;
+    state.revealedDemographics[state.activeScenarioId] = { genderAge: false, job: false, address: false };
+    state.superstarTriggered[state.activeScenarioId] = false;
+    renderDemographics();
     state.timerSec = 0;
     state.remainingSec = Number(el.durationSelect.value) || 600;
     state.sessionCompletedFlag = false;
