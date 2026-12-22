@@ -26,39 +26,60 @@ export async function geminiLiveToken(request, env, scenarios) {
   const retry = () => respond(429, { error: 'rate_limit' }, { 'Retry-After': '15' });
   if (inFlight.has(ip)) return retry();
   inFlight.add(ip);
+  let failure = 'limit_unavailable';
   try {
     const cooldown = new Request(site + '/_osce-live-limit/' + encodeURIComponent(ip));
     if (await caches.default.match(cooldown)) return retry();
     await caches.default.put(cooldown, new Response('wait', { headers: { 'Cache-Control': 'max-age=15' } }));
     const { defaultVoice, systemPrompt } = scenarios[id];
     const now = Date.now();
-    const result = await fetch('https://generativelanguage.googleapis.com/v1beta/auth_tokens', {
-      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(8000),
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        uses: 1,
-        newSessionExpireTime: new Date(now + 60000).toISOString(),
-        expireTime: new Date(now + 16 * 60000).toISOString(),
-        bidiGenerateContentSetup: {
-          model: 'models/' + model,
-          generationConfig: {
-            responseModalities: ['AUDIO'],
-            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice === 'auto' ? defaultVoice : voice } } }
-          },
-          systemInstruction: { parts: [{ text: systemPrompt }] },
-          inputAudioTranscription: {}, outputAudioTranscription: {}
-        }
-      })
-    });
-    if (result.status === 429) return retry();
-    const token = result.ok && (await result.json()).name;
-    if (typeof token === 'string' && /^auth_tokens\/[^\s]+$/.test(token)) {
-      return respond(200, { token, model, voice });
+    const setup = {
+      uses: 1,
+      newSessionExpireTime: new Date(now + 60000).toISOString(),
+      expireTime: new Date(now + 16 * 60000).toISOString(),
+      bidiGenerateContentSetup: {
+        model: 'models/' + model,
+        generationConfig: {
+          responseModalities: ['AUDIO'],
+          speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice === 'auto' ? defaultVoice : voice } } }
+        },
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        inputAudioTranscription: {}, outputAudioTranscription: {}
+      }
+    };
+    // Pages replaces HTTP 502 with an HTML page. Return only bounded error codes.
+    const unavailable = error => respond(424, { error });
+    failure = 'provider_connection';
+    const signal = AbortSignal.timeout(8000);
+    for (const selected of models.slice(models.indexOf(model))) {
+      setup.bidiGenerateContentSetup.model = 'models/' + selected;
+      const result = await fetch('https://generativelanguage.googleapis.com/v1beta/auth_tokens', {
+        method: 'POST', redirect: 'error', signal,
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify(setup)
+      });
+      if (result.status === 429) return respond(429, { error: 'provider_quota' });
+      const data = await result.json().catch(() => null);
+      if (result.ok) {
+        const token = data?.name;
+        if (typeof token !== 'string' || !/^auth_tokens\/[^\s]+$/.test(token)) return unavailable('provider_response');
+        return respond(200, { token, model: selected, voice });
+      }
+      const message = data?.error?.message || '';
+      if (/API key not valid|invalid api key|API_KEY_INVALID/i.test(message)) return unavailable('provider_key');
+      if (/referer|referrer|requests from .*blocked|API_KEY_SERVICE_BLOCKED/i.test(message)) return unavailable('provider_restriction');
+      if (/location is not supported|country|region is not supported/i.test(message)) return unavailable('provider_region');
+      if (/billing|paid tier/i.test(message)) return unavailable('provider_billing');
+      if ([401, 403].includes(result.status)) return unavailable('provider_denied');
+      if (result.status === 404 || (result.status === 400 && /model.*(not found|not supported|unavailable)/i.test(message))) continue;
+      if (result.status === 400) return unavailable('provider_setup');
+      return unavailable('provider_unavailable');
     }
+    return unavailable('provider_model');
   } catch {
     // Never forward upstream errors, credentials, or request bodies to the client.
   } finally {
     inFlight.delete(ip);
   }
-  return respond(502, { error: 'token_unavailable' });
+  return respond(424, { error: failure });
 }
