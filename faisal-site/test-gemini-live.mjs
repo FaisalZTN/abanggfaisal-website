@@ -31,6 +31,7 @@ test('token sekali pakai dikunci ke skenario dan model server', async t => {
   assert.equal(result.headers.get('cache-control'), 'no-store');
   assert.deepEqual(await result.json(), { token: 'auth_tokens/example', model: 'gemini-live-1', voice: 'auto' });
   assert.equal(sent.endpoint, 'https://generativelanguage.googleapis.com/v1beta/auth_tokens');
+  assert.equal(sent.options.redirect, 'manual');
   assert.equal(new Headers(sent.options.headers).get('x-goog-api-key'), env.GEMINI_API_KEY);
   const body = JSON.parse(sent.options.body);
   assert.equal(body.uses, 1);

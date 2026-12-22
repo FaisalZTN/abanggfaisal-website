@@ -54,7 +54,7 @@ export async function geminiLiveToken(request, env, scenarios) {
     for (const selected of models.slice(models.indexOf(model))) {
       setup.bidiGenerateContentSetup.model = 'models/' + selected;
       const result = await fetch('https://generativelanguage.googleapis.com/v1beta/auth_tokens', {
-        method: 'POST', redirect: 'error', signal,
+        method: 'POST', redirect: 'manual', signal,
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
         body: JSON.stringify(setup)
       });
