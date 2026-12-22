@@ -33,35 +33,46 @@
   const SCENARIOS = /* SCENARIOS */ [];
   const SITE_CONFIG = Object.freeze({
     visitorMode: true,
+    defaultModel: 'gemini-live-1',
     voiceMode: 'auto',
     tokenEndpoint: '/api/gemini-live-token',
     fallbackToBrowserSim: true
   });
 
+  const liveModels = ['gemini-live-1', 'gemini-4-live', 'gemini-3.8-live', 'gemini-2.5-flash-native-audio-dialog'];
+  const voiceOptions = {
+    male: ['Achird', 'Algenib', 'Algieba', 'Alnilam', 'Charon', 'Enceladus', 'Fenrir', 'Iapetus', 'Orus', 'Puck', 'Rasalgethi', 'Sadachbia', 'Sadaltager', 'Schedar', 'Umbriel', 'Zubenelgenubi'],
+    female: ['Achernar', 'Aoede', 'Autonoe', 'Callirrhoe', 'Despina', 'Erinome', 'Gacrux', 'Kore', 'Laomedeia', 'Leda', 'Pulcherrima', 'Sulafat', 'Vindemiatrix', 'Zephyr']
+  };
+  let adminModel = SITE_CONFIG.defaultModel;
+  const modelSelect = document.getElementById('modelSelect');
   let adminVoice = SITE_CONFIG.voiceMode;
   const voiceDialog = document.getElementById('voiceDialog');
   const voiceSelect = document.getElementById('voiceSelect');
   async function openVoiceSettings() {
-    if (voiceDialog.open) return;
+    if (location.protocol === "file:" || voiceDialog.open) return;
     try {
       const response = await fetch('/api/study-account/admin-preview/voice-access', {cache: 'no-store'});
       if (!response.ok || (await response.json()).owner !== true) return;
     } catch { return; }
     if (voiceSelect.options.length === 1) {
+      for (const model of liveModels) modelSelect.append(new Option(model, model));
       for (const [gender, label] of [['female', 'Perempuan'], ['male', 'Laki-laki']]) {
         const group = document.createElement('optgroup');
         group.label = label;
-        const voices = new Set(SCENARIOS.filter(sc => sc.gender === gender).map(sc => sc.defaultVoice));
-        for (const name of [...voices].sort()) group.append(new Option(name, name));
+        for (const name of voiceOptions[gender]) group.append(new Option(name, name));
         voiceSelect.append(group);
       }
     }
+    modelSelect.value = adminModel;
     voiceSelect.value = adminVoice;
     voiceDialog.returnValue = '';
     voiceDialog.showModal();
   }
   voiceDialog.addEventListener('close', () => {
-    if (voiceDialog.returnValue === 'apply') adminVoice = voiceSelect.value;
+    if (voiceDialog.returnValue !== 'apply') return;
+    adminVoice = voiceSelect.value;
+    adminModel = modelSelect.value;
   });
   document.addEventListener('keydown', event => {
     if (event.ctrlKey && event.shiftKey && event.code === 'KeyA' && !event.repeat) {
@@ -78,6 +89,7 @@
     gridExpanded: true,
     engine: 'gemini-live',
     sessionActive: false,
+    liveReady: false,
     muted: false,
     durationSec: 600,
     remainingSec: 600,
@@ -129,7 +141,26 @@
     doneSubtitle: document.getElementById('doneSubtitle'),
     doneTimeUsed: document.getElementById('doneTimeUsed'),
     doneScore: document.getElementById('doneScore'),
+    libraryProgressTag: document.getElementById('libraryProgressTag'),
+    portraitWrap: document.getElementById('portraitWrap'),
+    alloSpeakerBadge: document.getElementById('alloSpeakerBadge'),
+    speakerAgeBadge: document.getElementById('speakerAgeBadge'),
+    speakerMoodBadge: document.getElementById('speakerMoodBadge'),
+    doneCritAlert: document.getElementById('doneCritAlert'),
+    finishPrompt: document.getElementById('finishPrompt'),
+    confirmFinishBtn: document.getElementById('confirmFinishBtn'),
+    dismissFinishBtn: document.getElementById('dismissFinishBtn'),
+    finishNowBtn: document.getElementById('finishNowBtn'),
+    recallForm: document.getElementById('recallForm'),
+    guessDxInput: document.getElementById('guessDxInput'),
+    guessDdxInput: document.getElementById('guessDdxInput'),
+    skipRecallBtn: document.getElementById('skipRecallBtn'),
+    evalResults: document.getElementById('evalResults'),
+    doneUserDx: document.getElementById('doneUserDx'),
     doneDiagnosis: document.getElementById('doneDiagnosis'),
+    doneDifferentials: document.getElementById('doneDifferentials'),
+    mustSayPill: document.getElementById('mustSayPill'),
+    doneMustSay: document.getElementById('doneMustSay'),
     doneBreakdown: document.getElementById('doneBreakdown'),
     closeDoneBtn: document.getElementById('closeDoneBtn'),
     doneRetryBtn: document.getElementById('doneRetryBtn'),
@@ -188,6 +219,69 @@
     toastTimer = setTimeout(() => el.toast.classList.remove('show'), 3200);
   }
 
+  const HISTORY_KEY = 'osce_live_history_v1';
+  function loadHistory() {
+    try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}') || {}; } catch { return {}; }
+  }
+  function saveScenarioResult(scenarioId, scorePct, usedSec) {
+    const hist = loadHistory();
+    const prev = hist[scenarioId] || { attempts: 0, bestPct: 0, lastPct: 0, lastSec: 0 };
+    hist[scenarioId] = {
+      attempts: prev.attempts + 1,
+      bestPct: Math.max(prev.bestPct, scorePct),
+      lastPct: scorePct,
+      lastSec: usedSec,
+      updatedAt: Date.now()
+    };
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(hist)); } catch {}
+    return hist[scenarioId];
+  }
+  function cleanDiffText(text) {
+    return String(text || '').replace(/^\s*\d+\.\s*/, '').trim();
+  }
+  function escapeRegex(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+  function matchesKeyword(text, kw) {
+    const clean = String(kw || '').trim().toLowerCase();
+    if (!clean) return false;
+    const re = new RegExp('(?:^|[^a-z0-9])' + escapeRegex(clean) + '(?:$|[^a-z0-9])', 'i');
+    return re.test(text);
+  }
+  function evaluateChecklist(sc) {
+    const checkedMap = state.checkedItems[sc.id] || {};
+    const docMessages = state.transcript.filter(m => m.role === 'doctor').map(m => m.text).join(' ').toLowerCase();
+    const covered = [];
+    const missed = [];
+    const missedCritical = [];
+    let earnedWeight = 0;
+    let totalWeight = 0;
+    let doneCount = 0;
+    sc.evalKeywords.forEach((item, idx) => {
+      const w = item.weight || 1;
+      totalWeight += w;
+      const hit = !!checkedMap[idx] || item.keys.some(k => matchesKeyword(docMessages, k));
+      if (hit) {
+        doneCount++;
+        earnedWeight += w;
+        covered.push((item.critical ? '[KRITIS] ' : '') + item.label);
+      } else {
+        missed.push((item.critical ? '[KRITIS] ' : '') + item.label);
+        if (item.critical) missedCritical.push(item.label);
+      }
+    });
+    const scorePct = totalWeight > 0 ? Math.round((earnedWeight / totalWeight) * 100) : 0;
+    return { covered, missed, missedCritical, earnedWeight, totalWeight, doneCount, totalItems: sc.evalKeywords.length, scorePct };
+  }
+  function isMustSayRevealed(sc) {
+    const target = String(sc.mustSay || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ');
+    const stop = new Set(['dok', 'saya', 'yang', 'dan', 'atau', 'ini', 'itu', 'tidak', 'nggak', 'cuma', 'juga', 'bisa', 'sudah', 'lagi', 'jadi', 'kalau', 'karena', 'untuk', 'dengan', 'pada', 'dari', 'kok', 'sih', 'ya']);
+    const tokens = [...new Set(target.split(/\s+/).filter(w => w.length >= 4 && !stop.has(w)))];
+    if (tokens.length < 3) return false;
+    const patientText = state.transcript.filter(m => m.role === 'patient').map(m => m.text).join(' ').toLowerCase();
+    const hits = tokens.filter(t => patientText.includes(t)).length;
+    return hits >= Math.max(3, Math.ceil(tokens.length * 0.45));
+  }
   const portrait = document.getElementById('patientPortrait');
   const avatarToggle = document.getElementById('avatarToggle');
   const audioNotice = document.getElementById('audioNotice');
@@ -195,6 +289,7 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   function showPortrait(visible) {
     portrait.hidden = !visible;
+    if (el.portraitWrap) el.portraitWrap.hidden = !visible;
     avatarToggle.textContent = visible ? 'Sembunyikan karakter' : 'Tampilkan karakter';
     avatarToggle.setAttribute('aria-expanded', String(visible));
   }
@@ -231,7 +326,10 @@
 
   function renderScenarios() {
     const list = getFilteredScenarios();
+    const hist = loadHistory();
+    const completedCount = SCENARIOS.filter(s => (hist[s.id]?.attempts || 0) > 0).length;
     el.libraryCountTag.textContent = `${list.length} Kasus`;
+    if (el.libraryProgressTag) el.libraryProgressTag.textContent = `${completedCount}/${SCENARIOS.length} selesai`;
     el.scenarioGrid.innerHTML = '';
     if (list.length === 0) {
       const empty = document.createElement('div');
@@ -245,10 +343,12 @@
       btn.type = 'button';
       btn.className = 'scenario-card' + (sc.id === state.activeScenarioId ? ' active' : '');
       btn.setAttribute('aria-pressed', sc.id === state.activeScenarioId ? 'true' : 'false');
+      const h = hist[sc.id];
+      const histBadge = h ? `<span class="history-pill ${h.bestPct < 60 ? 'low' : ''}">${h.bestPct}% · ${h.attempts}x</span>` : '';
       btn.innerHTML = `
         <div class="scenario-meta">
           <span>${escapeHtml(sc.blockCode)}</span>
-          <span>${sc.id === state.activeScenarioId ? 'Aktif' : (sc.isAllo ? 'Allo' : 'Auto')}</span>
+          <span class="scenario-meta-right">${histBadge}<span>${sc.id === state.activeScenarioId ? 'Aktif' : (sc.isAllo ? 'Allo' : 'Auto')}</span></span>
         </div>
         <div class="scenario-title">${escapeHtml(sc.patientName)}</div>
         <div class="scenario-clue">${escapeHtml(sc.neutralLabel)}</div>
@@ -261,6 +361,14 @@
   function renderActiveScenario() {
     const sc = getScenario();
     portrait.classList.toggle('female', sc.gender === 'female');
+    portrait.classList.remove('age-young', 'age-adult', 'age-senior', 'mood-calm', 'mood-pain', 'mood-anxious', 'mood-tired');
+    portrait.classList.add('age-' + (sc.speakerAgeGroup || 'young'), 'mood-' + (sc.mood || 'calm'));
+    if (el.speakerAgeBadge) el.speakerAgeBadge.textContent = sc.speakerAgeLabel || 'Dewasa';
+    if (el.speakerMoodBadge) {
+      el.speakerMoodBadge.textContent = sc.moodLabel || 'Tenang';
+      el.speakerMoodBadge.className = 'meta-pill mood-' + (sc.mood || 'calm');
+    }
+    if (el.alloSpeakerBadge) el.alloSpeakerBadge.hidden = !sc.isAllo;
     el.activeBlockTag.textContent = sc.blockCode + (sc.isAllo ? ' · Allo/Heteroanamnesis' : '');
     el.patientName.textContent = sc.patientName;
     el.patientDemographics.textContent = sc.demographics;
@@ -276,14 +384,19 @@
     const checkedMap = state.checkedItems[sc.id] || {};
     el.checklistItems.innerHTML = '';
     let done = 0;
+    let earnedW = 0;
+    let totalW = 0;
     sc.evalKeywords.forEach((item, idx) => {
       const isChecked = !!checkedMap[idx];
-      if (isChecked) done++;
+      const w = item.weight || 1;
+      totalW += w;
+      if (isChecked) { done++; earnedW += w; }
       const row = document.createElement('div');
-      row.className = 'check-item' + (isChecked ? ' checked' : '');
+      row.className = 'check-item' + (item.critical ? ' critical' : '') + (isChecked ? ' checked' : '');
+      const critTag = item.critical ? `<span class="crit-pill">Kritis ×${w}</span>` : '';
       row.innerHTML = `
         <input id="chk-${sc.id}-${idx}" type="checkbox" ${isChecked ? 'checked' : ''} />
-        <label for="chk-${sc.id}-${idx}">${escapeHtml(item.label)}</label>
+        <label for="chk-${sc.id}-${idx}">${escapeHtml(item.label)}${critTag}</label>
       `;
       row.querySelector('input').addEventListener('change', (e) => {
         if (!state.checkedItems[sc.id]) state.checkedItems[sc.id] = {};
@@ -293,7 +406,7 @@
       el.checklistItems.appendChild(row);
     });
     const total = sc.evalKeywords.length;
-    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    const pct = totalW > 0 ? Math.round((earnedW / totalW) * 100) : 0;
     el.scorePercent.textContent = pct + '%';
     el.checklistBadge.textContent = `${done}/${total} poin`;
     el.checklistBadge.classList.toggle('done', total > 0 && done === total);
@@ -346,7 +459,7 @@
       el.keyLocked.style.display = 'none';
       el.keyUnlocked.style.display = 'flex';
       const ddList = sc.differentials.length
-        ? sc.differentials.map(d => `<li>${escapeHtml(d)}</li>`).join('')
+        ? sc.differentials.map(d => `<li>${escapeHtml(cleanDiffText(d))}</li>`).join('')
         : '<li>Lihat catatan modul untuk diagnosis banding.</li>';
       el.keyContent.innerHTML = `
         <div class="key-block">
@@ -363,7 +476,7 @@
         </div>
         <div class="key-block">
           <h3>Tata Laksana &amp; Edukasi</h3>
-          <p>${escapeHtml(sc.management)}</p>
+          <p style="white-space:pre-line;line-height:1.5;">${escapeHtml(sc.management)}</p>
         </div>
       `;
     } else {
@@ -413,7 +526,7 @@
     let changed = false;
     sc.evalKeywords.forEach((item, idx) => {
       if (state.checkedItems[sc.id][idx]) return;
-      if (item.keys.some(k => lower.includes(k))) {
+      if (item.keys.some(k => matchesKeyword(lower, k))) {
         state.checkedItems[sc.id][idx] = true;
         changed = true;
       }
@@ -481,36 +594,79 @@
   function isEducationClosing(text) {
     const lower = (text || '').toLowerCase();
     const hits = EDU_CLOSING_KEYS.filter(k => lower.includes(k)).length;
-    const explicitClose = lower.includes('terima kasih') || lower.includes('cukup sekian') || lower.includes('ada yang ditanyakan') || lower.includes('semoga lekas sembuh') || lower.includes('edukasi');
-    return explicitClose || hits >= 2;
+    const explicitClose = lower.includes('cukup sekian') || lower.includes('ada yang ingin ditanyakan') || lower.includes('ada yang mau ditanyakan') || lower.includes('semoga lekas sembuh');
+    const thankYouClosing = lower.includes('terima kasih') && (state.transcript.length >= 6 || hits >= 1);
+    return explicitClose || thankYouClosing || hits >= 2;
+  }
+
+  let lastEvalSummary = null;
+  function showFinishPrompt() {
+    if (!state.sessionActive || state.sessionCompletedFlag) return;
+    if (el.finishPrompt) el.finishPrompt.hidden = false;
   }
 
   function finishAnamnesis(reason) {
     if (state.sessionCompletedFlag) return;
     state.sessionCompletedFlag = true;
     state.pendingCompletion = false;
+    if (el.finishPrompt) el.finishPrompt.hidden = true;
     const usedSec = state.timerSec;
     if (state.sessionActive) stopSession(false);
 
     const sc = getScenario();
-    const checkedMap = state.checkedItems[sc.id] || {};
-    const docMessages = state.transcript.filter(m => m.role === 'doctor').map(m => m.text).join(' ').toLowerCase();
-    const covered = [];
-    const missed = [];
-    sc.evalKeywords.forEach((item, idx) => {
-      const hit = !!checkedMap[idx] || item.keys.some(k => docMessages.includes(k));
-      if (hit) covered.push(item.label);
-      else missed.push(item.label);
-    });
-    const scorePct = Math.round((covered.length / sc.evalKeywords.length) * 100);
+    const evalRes = evaluateChecklist(sc);
+    const { covered, missed, missedCritical, scorePct, doneCount, totalItems } = evalRes;
+    const mustSayHit = isMustSayRevealed(sc);
+    saveScenarioResult(sc.id, scorePct, usedSec);
+    renderScenarios();
 
-    el.doneTitle.textContent = reason === 'timeout' ? 'Waktu Stasi Habis' : 'Kamu Menyelesaikan Anamnesis';
+    lastEvalSummary = { sc, covered, missed, missedCritical, scorePct, usedSec, mustSayHit, reason };
+
+    el.doneTitle.textContent = reason === 'timeout' ? 'Waktu Stasi Habis' : 'Sesi Anamnesis Selesai';
     el.doneSubtitle.textContent = reason === 'timeout'
-      ? `Hitung mundur selesai untuk skenario ${sc.patientName}. Berikut ringkasan hasil anamnesis Anda.`
-      : `Edukasi dan penutupan konsultasi bersama ${sc.patientName} sudah terdeteksi. Sesi otomatis dihentikan.`;
+      ? `Hitung mundur selesai untuk skenario ${sc.patientName}. Tulis dulu dugaan diagnosis Anda sebelum kunci dibuka.`
+      : `Sesi bersama ${sc.patientName} selesai. Tulis dulu dugaan diagnosis Anda untuk latihan active recall.`;
     el.doneTimeUsed.textContent = formatTimer(usedSec);
-    el.doneScore.textContent = `${covered.length}/${sc.evalKeywords.length} (${scorePct}%)`;
+    el.doneScore.textContent = `${doneCount}/${totalItems} (${scorePct}%)`;
+
+    el.guessDxInput.value = '';
+    el.guessDdxInput.value = '';
+    el.recallForm.hidden = false;
+    el.evalResults.hidden = true;
+    el.doneModal.classList.add('open');
+    el.guessDxInput.focus();
+  }
+
+  function revealModalEvaluation() {
+    if (!lastEvalSummary) return;
+    const { sc, covered, missed, missedCritical, mustSayHit } = lastEvalSummary;
+    const userDx = el.guessDxInput.value.trim();
+    const userDdxRaw = el.guessDdxInput.value.trim();
+    const userSummary = [
+      userDx ? `Utama: ${userDx}` : 'Utama: (tidak diisi)',
+      userDdxRaw ? `Banding: ${userDdxRaw.replace(/\n+/g, ', ')}` : ''
+    ].filter(Boolean).join(' · ');
+
+    el.doneUserDx.textContent = userSummary;
     el.doneDiagnosis.textContent = sc.diagnosis;
+    el.doneDifferentials.innerHTML = sc.differentials.length
+      ? sc.differentials.map(d => `<li>${escapeHtml(cleanDiffText(d))}</li>`).join('')
+      : '<li>Lihat catatan modul untuk diagnosis banding.</li>';
+
+    el.mustSayPill.textContent = mustSayHit ? 'Sudah terungkap di percakapan' : 'Belum terungkap jelas';
+    el.mustSayPill.className = 'must-say-pill ' + (mustSayHit ? 'hit' : 'miss');
+    el.doneMustSay.textContent = `"${sc.mustSay}"`;
+
+    if (el.doneCritAlert) {
+      el.doneCritAlert.hidden = false;
+      if (missedCritical && missedCritical.length) {
+        el.doneCritAlert.className = 'crit-alert';
+        el.doneCritAlert.textContent = 'Poin kritis terlewat: ' + missedCritical.join('; ');
+      } else {
+        el.doneCritAlert.className = 'crit-alert ok';
+        el.doneCritAlert.textContent = 'Poin kritis / red flag khusus kasus sudah tergali.';
+      }
+    }
     el.doneBreakdown.textContent = [
       `Sudah tergali (${covered.length}):`,
       covered.length ? covered.map(x => '- ' + x).join('\n') : '- Belum ada poin tercatat.',
@@ -519,8 +675,9 @@
       missed.length ? missed.map(x => '- ' + x).join('\n') : '- Semua poin utama sudah tercakup!'
     ].join('\n');
 
-    el.doneModal.classList.add('open');
-    el.closeDoneBtn.focus();
+    el.recallForm.hidden = true;
+    el.evalResults.hidden = false;
+    el.doneSubtitle.textContent = `Berikut perbandingan diagnosis dan ringkasan anamnesis untuk ${sc.patientName}.`;
     state.keyUnlocked = true;
     renderKey();
   }
@@ -677,7 +834,6 @@
     updateEngineControls();
     setStatus('connecting', 'Menghubungkan…');
     el.startSessionBtn.disabled = true;
-    el.stageCaption.textContent = 'Menyiapkan sesi suara pasien…';
     notice();
     try { prepareOutput(); } catch {
       stopSession();
@@ -685,51 +841,72 @@
       startBrowserSimSession();
       return;
     }
-    let auth;
-    const payload = { scenarioId: sc.id };
+    const payload = { scenarioId: sc.id, model: adminModel };
     if (adminVoice !== 'auto') payload.adminVoice = adminVoice;
+    await connectLive(id, sc, payload);
+  }
+
+  function useBrowserFallback() {
+    cleanupMedia();
+    resumeAudio.hidden = true;
+    el.startSessionBtn.disabled = false;
+    el.muteBtn.disabled = true;
+    showToast('Kuota suara server sedang sibuk. Beralih ke suara browser.');
+    startBrowserSimSession();
+  }
+
+  async function connectLive(id, sc, payload) {
+    if (id !== sessionId) return;
+    setStatus('connecting', 'Menghubungkan…');
+    el.stageCaption.textContent = 'Menyambungkan suara pasien…';
+    el.startSessionBtn.disabled = false;
+    if (!state.sessionActive) el.startSessionBtn.textContent = 'Batalkan';
+    let auth;
     const requestToken = () => fetch(SITE_CONFIG.tokenEndpoint, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload), signal: AbortSignal.timeout(10000)
-      });
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload), signal: AbortSignal.timeout(10000)
+    });
     try {
       let res = await requestToken();
       if (id !== sessionId) return;
       if (res.status === 429 && res.headers.has('Retry-After')) {
         const wait = Math.min(16, Number(res.headers.get('Retry-After')) || 15);
-        el.startSessionBtn.disabled = false;
-        el.startSessionBtn.textContent = 'Batalkan';
+
         for (let left = wait; left > 0; left--) {
           el.stageCaption.textContent = 'Sesi baru akan tersambung dalam ' + left + ' detik…';
           await new Promise(resolve => setTimeout(resolve, 1000));
           if (id !== sessionId) return;
         }
-        el.startSessionBtn.disabled = true;
-        el.startSessionBtn.textContent = 'Mulai Konsultasi';
+
         res = await requestToken();
       }
-      if (!res.ok) throw new Error('token');
       auth = await res.json();
-      if (!auth.token?.startsWith('auth_tokens/') || !auth.model || !auth.voice) throw new Error('token');
+      if (id !== sessionId) return;
+      // A provider_quota response means the server already tried the entire suffix.
+      const quota = auth?.error?.status === 'RESOURCE_EXHAUSTED' || auth?.status === 'RESOURCE_EXHAUSTED';
+      if (quota || (res.status === 429 && !res.headers.has('Retry-After') && auth?.error !== 'provider_quota')) {
+        const next = liveModels[liveModels.indexOf(payload.model) + 1];
+        if (next) return connectLive(id, sc, { ...payload, model: next });
+      }
+      if (!res.ok) throw new Error('token');
+      if (!auth.token?.startsWith('auth_tokens/') || liveModels.indexOf(auth.model) < liveModels.indexOf(payload.model) || !auth.voice) throw new Error('token');
     } catch {
       if (id !== sessionId) return;
-      stopSession();
-      if (SITE_CONFIG.fallbackToBrowserSim) {
-        showToast('Gemini Live belum tersedia. Latihan dilanjutkan di browser.');
-        startBrowserSimSession();
-      }
+      useBrowserFallback();
       return;
     }
     if (id !== sessionId) return;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
-      });
-      if (id !== sessionId) {
-        stream.getTracks().forEach(track => track.stop());
-        return;
+      if (!state.micStream) {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+        });
+        if (id !== sessionId) {
+          stream.getTracks().forEach(track => track.stop());
+          return;
+        }
+        state.micStream = stream;
       }
-      state.micStream = stream;
     } catch {
       if (id !== sessionId) return;
       stopSession();
@@ -740,19 +917,41 @@
     const chosenVoice = auth.voice === 'auto' ? sc.defaultVoice : auth.voice;
     const wsUrl = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=' + encodeURIComponent(auth.token);
     let ws;
+    let ready = false;
+    let failed = false;
+    let setupTimeout;
     const fallback = () => {
-      if (id !== sessionId) return;
-      stopSession();
-      showToast('Koneksi live gagal. Latihan dilanjutkan di browser.');
-      startBrowserSimSession();
+      if (failed || id !== sessionId || (ws && state.ws !== ws)) return;
+      failed = true;
+      clearTimeout(setupTimeout);
+      state.liveReady = false;
+      state.ws = null;
+      ws?.close();
+      clearQueuedAudio();
+      if (ready) {
+        if (state.liveDoctorBuffer.trim()) {
+          addMessage('doctor', state.liveDoctorBuffer);
+          if (isEducationClosing(state.liveDoctorBuffer)) state.pendingCompletion = true;
+        }
+        if (state.livePatientBuffer.includes('[SESI_SELESAI]')) state.pendingCompletion = true;
+        const partial = state.livePatientBuffer.replace(/\[SESI_SELESAI\]/g, '').trim();
+        if (partial) addMessage('patient', partial);
+        state.liveDoctorBuffer = state.livePatientBuffer = '';
+        if (state.pendingCompletion) showFinishPrompt();
+      }
+      const next = liveModels[liveModels.indexOf(auth.model) + 1];
+      if (!next) return useBrowserFallback();
+      connectLive(id, sc, { ...payload, model: next });
     };
     try { ws = new WebSocket(wsUrl); } catch { fallback(); return; }
-    const setupTimeout = setTimeout(fallback, 15000);
+    setupTimeout = setTimeout(fallback, 15000);
+    state.liveReady = false;
     state.ws = ws;
     state.liveDoctorBuffer = '';
     state.livePatientBuffer = '';
 
     ws.onopen = () => {
+      if (state.ws !== ws) return;
       ws.send(JSON.stringify({
         setup: {
           model: `models/${auth.model}`,
@@ -776,28 +975,32 @@
       try { msg = JSON.parse(textData); } catch (_) { return; }
 
       if (state.ws !== ws) return;
-      if (msg.error) { ws.close(); return; }
-      if (msg.setupComplete) {
+      if (msg.error || msg.code === 429 || msg.status === 'RESOURCE_EXHAUSTED') return fallback();
+      if (msg.setupComplete && !ready) {
+        ready = true;
         clearTimeout(setupTimeout);
-        el.startSessionBtn.disabled = false;
+        const continuing = state.sessionActive;
+        try { if (!state.inputCtx) startMicStreaming(); } catch { fallback(); return; }
         state.sessionActive = true;
-        state.muted = false;
+        state.liveReady = true;
+        console.info('OSCE Live', auth.model);
         setStatus('live', 'Gemini Live Aktif');
         el.startSessionBtn.textContent = 'Akhiri Sesi';
         el.startSessionBtn.className = 'btn-danger';
         el.muteBtn.disabled = false;
-        el.muteBtn.textContent = 'Matikan Mikrofon';
-        el.stageCaption.textContent = 'Terhubung. Pasien siap, silakan menyapa sebagai dokter.';
-        startTimer();
-        try { startMicStreaming(); } catch { fallback(); return; }
-        addMessage('system', `Sesi Gemini Live (${auth.model}, suara ${chosenVoice}) dimulai bersama ${sc.speakerLabel}.`);
-        ws.send(JSON.stringify({
-          realtimeInput: { text: 'Sesi konsultasi dimulai. Sapa dokter dengan singkat dan sebutkan keluhan utama saja.' }
-        }));
+        el.finishNowBtn.disabled = false;
+        el.stageCaption.textContent = continuing ? 'Tersambung kembali. Silakan lanjutkan.' : 'Terhubung. Pasien siap, silakan menyapa sebagai dokter.';
+        if (!continuing) {
+          startTimer();
+          addMessage('system', 'Sesi dimulai bersama ' + sc.speakerLabel + '.');
+          ws.send(JSON.stringify({
+            realtimeInput: { text: 'Sesi konsultasi dimulai. Sapa dokter dengan singkat dan sebutkan keluhan utama saja.' }
+          }));
+        }
         return;
       }
 
-      if (msg.serverContent) {
+      if (ready && msg.serverContent) {
         const scMsg = msg.serverContent;
         if (scMsg.interrupted) {
           clearQueuedAudio();
@@ -830,19 +1033,14 @@
           }
           if (state.pendingCompletion) {
             const delay = state.playbackCtx ? (state.nextPlayTime - state.playbackCtx.currentTime) * 1000 : 0;
-            setTimeout(() => { if (id === sessionId) finishAnamnesis('education'); }, Math.max(100, delay));
+            setTimeout(() => { if (id === sessionId && state.pendingCompletion) showFinishPrompt(); }, Math.max(100, delay));
           }
         }
       }
     };
 
-    ws.onclose = () => {
-      clearTimeout(setupTimeout);
-      if (state.ws !== ws) return;
-      if (!state.sessionActive) return fallback();
-      stopSession(true);
-      el.stageCaption.textContent = 'Koneksi terputus. Mulai lagi untuk melanjutkan latihan.';
-    };
+    ws.onerror = fallback;
+    ws.onclose = fallback;
   }
 
   function startMicStreaming() {
@@ -858,7 +1056,7 @@
     state.micAnalyser.connect(state.inputProcessor);
     state.inputProcessor.connect(state.inputCtx.destination);
     state.inputProcessor.onaudioprocess = (e) => {
-      if (!state.sessionActive || state.muted || !state.ws || state.ws.readyState !== WebSocket.OPEN) return;
+      if (!state.liveReady || !state.sessionActive || state.muted || !state.ws || state.ws.readyState !== WebSocket.OPEN) return;
       const down = resampleTo16k(e.inputBuffer.getChannelData(0), state.inputCtx.sampleRate);
       state.ws.send(JSON.stringify({
         realtimeInput: { audio: { data: float32ToBase64Pcm16(down), mimeType: 'audio/pcm;rate=16000' } }
@@ -867,17 +1065,22 @@
   }
 
   function startBrowserSimSession() {
+    const continuing = state.sessionActive;
     state.engine = 'browser-sim';
     updateEngineControls();
     const sc = getScenario();
     state.sessionActive = true;
     setStatus('fallback', 'Mode browser');
-    notice('Gemini Live belum tersambung. Suara cadangan mengikuti perangkat ini.');
+    notice(location.protocol === 'file:'
+      ? 'Salinan evaluasi offline. Suara mengikuti dukungan browser dan perangkat ini.'
+      : 'Gemini Live belum tersambung. Suara cadangan mengikuti perangkat ini.');
     el.startSessionBtn.textContent = 'Akhiri Sesi';
     el.startSessionBtn.className = 'btn-danger';
     el.pushTalkBtn.disabled = false;
+    el.finishNowBtn.disabled = false;
     el.pushTalkBtn.textContent = 'Bicara (Mode Browser)';
     el.stageCaption.textContent = 'Mode Uji Coba aktif. Klik "Bicara" atau ketik pertanyaan dokter.';
+    if (continuing) return;
     startTimer();
     addMessage('system', `Mode Uji Coba Browser aktif untuk ${sc.speakerLabel}. Jawaban mengikuti skenario latihan.`);
     addMessage('patient', sc.openingLine);
@@ -982,6 +1185,10 @@
   function handleDoctorText(text) {
     const clean = (text || '').trim();
     if (!clean || el.startSessionBtn.disabled) return;
+    if (state.engine === 'gemini-live' && state.playbackCtx && (!state.liveReady || state.ws?.readyState !== WebSocket.OPEN)) {
+      showToast('Tunggu hingga suara tersambung kembali.');
+      return;
+    }
     addMessage('doctor', clean);
     const closingEdu = state.sessionActive && isEducationClosing(clean);
     if (state.sessionActive && state.engine === 'gemini-live' && state.ws && state.ws.readyState === WebSocket.OPEN) {
@@ -999,7 +1206,7 @@
       addMessage('patient', reply);
       speakIndonesian(reply, getScenario().gender);
       if (closingEdu) {
-        setTimeout(() => { if (id === sessionId) finishAnamnesis('education'); }, 1800);
+        setTimeout(() => { if (id === sessionId) showFinishPrompt(); }, 1000);
       }
     }, 350);
   }
@@ -1030,6 +1237,7 @@
     notice();
     if (!fromClose && state.ws) { try { state.ws.close(1000, 'Session ended'); } catch (_) {} }
     state.ws = null;
+    state.liveReady = false;
     state.sessionActive = false;
     state.muted = false;
     el.muteBtn.textContent = 'Matikan Mikrofon';
@@ -1038,24 +1246,18 @@
     el.startSessionBtn.className = 'btn-primary';
     el.muteBtn.disabled = true;
     el.pushTalkBtn.disabled = true;
+    el.finishNowBtn.disabled = true;
+    if (el.finishPrompt) el.finishPrompt.hidden = true;
     el.pushTalkBtn.textContent = 'Bicara (Mode Browser)';
     el.stageCaption.textContent = 'Sesi diakhiri. Anda dapat membuka tab Kunci OSCE untuk evaluasi.';
   }
 
   function runLocalEvaluation() {
     const sc = getScenario();
-    const checkedMap = state.checkedItems[sc.id] || {};
-    const docMessages = state.transcript.filter(m => m.role === 'doctor').map(m => m.text).join(' ').toLowerCase();
-    const covered = [];
-    const missed = [];
-    sc.evalKeywords.forEach((item, idx) => {
-      const hit = !!checkedMap[idx] || item.keys.some(k => docMessages.includes(k));
-      if (hit) covered.push(item.label);
-      else missed.push(item.label);
-    });
-    const score = Math.round((covered.length / sc.evalKeywords.length) * 100);
+    const { covered, missed, missedCritical, scorePct, doneCount, totalItems } = evaluateChecklist(sc);
     const lines = [
-      `Skor Cakupan Anamnesis: ${covered.length}/${sc.evalKeywords.length} poin (${score}%)`,
+      `Skor Berbobot Anamnesis: ${doneCount}/${totalItems} poin (${scorePct}%)`,
+      missedCritical.length ? `Perhatian — Kritis terlewat: ${missedCritical.join('; ')}` : 'Poin kritis / red flag kasus sudah tercakup.',
       '',
       `Sudah tergali (${covered.length}):`,
       covered.length ? covered.map(x => '- ' + x).join('\n') : '- Belum ada poin yang tercatat.',
@@ -1107,6 +1309,7 @@
   window.addEventListener('pagehide', () => stopSession());
   el.startSessionBtn.addEventListener('click', () => {
     if (state.sessionActive || state.playbackCtx) stopSession();
+    else if (location.protocol === 'file:') startBrowserSimSession();
     else startGeminiLiveSession();
   });
 
@@ -1117,6 +1320,17 @@
   });
 
   el.pushTalkBtn.addEventListener('click', triggerBrowserMicOnce);
+  el.finishNowBtn.addEventListener('click', () => finishAnamnesis('manual'));
+  el.confirmFinishBtn.addEventListener('click', () => finishAnamnesis('education'));
+  el.dismissFinishBtn.addEventListener('click', () => {
+    el.finishPrompt.hidden = true;
+    state.pendingCompletion = false;
+  });
+  el.recallForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    revealModalEvaluation();
+  });
+  el.skipRecallBtn.addEventListener('click', revealModalEvaluation);
 
   el.clearChatBtn.addEventListener('click', () => {
     stopSession();

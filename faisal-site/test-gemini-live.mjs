@@ -10,14 +10,14 @@ function issue(ip, overrides = {}, config = env) {
   return worker.fetch(new Request(url, {
     method: 'POST',
     headers: { Origin: origin, 'CF-Connecting-IP': ip, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ scenarioId: 'ksi-05', model: 'untrusted', voice: 'untrusted' }),
+    body: JSON.stringify({ scenarioId: 'ksi-05', voice: 'untrusted' }),
     ...overrides
   }), config, {});
 }
-const hits = new Set();
+const hits = new Map();
 globalThis.caches = { default: {
-  match: async req => hits.has(req.url),
-  put: async req => hits.add(req.url)
+  match: async req => hits.get(req.url)?.clone(),
+  put: async (req, response) => hits.set(req.url, response)
 } };
 
 test('token sekali pakai dikunci ke skenario dan model server', async t => {
@@ -53,6 +53,7 @@ test('menolak origin, metode, dan skenario tak sah sebelum menghubungi Google', 
   assert.equal((await issue(ip, {body:'{'})).status,400);
   assert.equal((await issue(ip, {body:'{"scenarioId":"__proto__"}'})).status,400);
   assert.equal((await issue(ip, {}, {})).status,503);
+  assert.equal((await issue(ip, {body: JSON.stringify({scenarioId:'ksi-05',model:'unknown'})})).status,400);
   assert.equal(network.mock.callCount(),0);
 });
 
@@ -107,14 +108,18 @@ test('model tidak tersedia beralih ke alternatif tanpa mengubah batas sesi', asy
   assert.deepEqual(calls[1], calls[0]);
 });
 
-test('36 skenario memakai 30 suara sesuai narasumber dan token', async t => {
+test('36 skenario memakai suara sesuai narasumber dan token', async t => {
   const cases = JSON.parse(readFileSync('osce-live.json','utf8'));
   const groups = {
     female: 'Leda Zephyr Autonoe Laomedeia Sulafat Callirrhoe Aoede Despina Erinome Pulcherrima Achernar Vindemiatrix Gacrux Kore'.split(' '),
     male: 'Puck Zubenelgenubi Sadachbia Fenrir Achird Umbriel Iapetus Schedar Alnilam Rasalgethi Sadaltager Charon Orus Algieba Algenib Enceladus'.split(' ')
   };
   assert.equal(cases.length, 36);
-  assert.equal(new Set(cases.map(s => s.defaultVoice)).size, 30);
+  const young = ['Puck','Sadachbia','Zubenelgenubi','Achird','Iapetus'];
+  for (const sc of cases.filter(s => s.gender === 'male')) {
+    const age = Number(sc.demographics.match(/\d+/)[0]);
+    if (sc.id === 'knp-07' || age <= 30) assert.ok(young.includes(sc.defaultVoice), sc.id);
+  }
   assert.deepEqual(cases.filter(s => s.isAllo).map(s => [s.id,s.gender]), [
     ['ksi-05','female'],['ksi-11','female'],['knp-06','female'],['knp-07','male'],['knp-12','female']
   ]);
@@ -155,4 +160,29 @@ test('hanya pemilik yang dapat melihat dan mengganti suara Gemini', async t => {
   });
   assert.equal((await (await override()).json()).voice,'Algenib');
   assert.equal(voice,'Algenib');
+});
+
+test('kuota dan kegagalan socket melanjutkan urutan satu kali tanpa mengganti suara', async t => {
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (_, options) => {
+    const setup = JSON.parse(options.body).bidiGenerateContentSetup;
+    calls.push(setup.model);
+    assert.equal(setup.generationConfig.speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName, 'Achird');
+    if (calls.length === 1) return new Response('', {status:429});
+    if (calls.length === 2) return Response.json({error:{status:'RESOURCE_EXHAUSTED'}}, {status:400});
+    return Response.json({name:'auth_tokens/test'});
+  });
+  const start = model => issue('192.0.2.201', {body:JSON.stringify({scenarioId:'knp-07', model})});
+  assert.equal((await (await start()).json()).model,'gemini-3.8-live');
+  assert.equal((await start('gemini-4-live')).status,429);
+  assert.equal((await (await start('gemini-2.5-flash-native-audio-dialog')).json()).model,'gemini-2.5-flash-native-audio-dialog');
+  assert.equal((await start()).status,429);
+  assert.deepEqual(calls,['models/gemini-live-1','models/gemini-4-live','models/gemini-3.8-live','models/gemini-2.5-flash-native-audio-dialog']);
+});
+
+test('kuota habis mulai dari model ketiga berhenti setelah model keempat', async t => {
+  const provider = t.mock.method(globalThis,'fetch',async () => new Response('',{status:429}));
+  const res = await issue('192.0.2.202',{body:JSON.stringify({scenarioId:'kms-01',model:'gemini-3.8-live'})});
+  assert.equal(provider.mock.callCount(),2);
+  assert.deepEqual(await res.json(),{error:'provider_quota'});
 });

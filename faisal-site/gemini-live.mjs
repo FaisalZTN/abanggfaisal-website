@@ -1,5 +1,5 @@
 const site = 'https://abanggfaisal.my.id';
-const models = ['gemini-live-1', 'gemini-4-live'];
+const models = ['gemini-live-1', 'gemini-4-live', 'gemini-3.8-live', 'gemini-2.5-flash-native-audio-dialog'];
 const voices = ['auto', 'Achernar', 'Achird', 'Algenib', 'Algieba', 'Alnilam', 'Aoede', 'Autonoe', 'Callirrhoe', 'Charon', 'Despina', 'Enceladus', 'Erinome', 'Fenrir', 'Gacrux', 'Iapetus', 'Kore', 'Laomedeia', 'Leda', 'Orus', 'Puck', 'Pulcherrima', 'Rasalgethi', 'Sadachbia', 'Sadaltager', 'Schedar', 'Sulafat', 'Umbriel', 'Vindemiatrix', 'Zephyr', 'Zubenelgenubi'];
 const inFlight = new Set();
 
@@ -11,14 +11,16 @@ export async function geminiLiveToken(request, env, scenarios, isOwner) {
     return respond(403, { error: 'origin' });
   }
   const key = env.GEMINI_API_KEY?.trim();
-  const model = env.GEMINI_LIVE_MODEL || models[0];
+  const defaultModel = env.GEMINI_LIVE_MODEL || models[0];
   let voice = env.GEMINI_LIVE_VOICE || 'auto';
-  if (!key || !models.includes(model) || !voices.includes(voice)) {
+  if (!key || !models.includes(defaultModel) || !voices.includes(voice)) {
     return respond(503, { error: 'unavailable' });
   }
   if (request.headers.get('Content-Type')?.split(';')[0] !== 'application/json' ||
       Number(request.headers.get('Content-Length')) > 256) return respond(400, { error: 'request' });
   const input = await request.json().catch(() => null);
+  const model = input?.model === undefined ? defaultModel : input.model;
+  if (!models.includes(model)) return respond(400, { error: 'model' });
   const id = input?.scenarioId;
   if (typeof id !== 'string' || !Object.hasOwn(scenarios, id)) return respond(400, { error: 'scenario' });
   if (input.adminVoice && input.adminVoice !== 'auto') {
@@ -35,8 +37,13 @@ export async function geminiLiveToken(request, env, scenarios, isOwner) {
   let failure = 'limit_unavailable';
   try {
     const cooldown = new Request(site + '/_osce-live-limit/' + encodeURIComponent(ip));
-    if (await caches.default.match(cooldown)) return retry();
-    await caches.default.put(cooldown, new Response('wait', { headers: { 'Cache-Control': 'max-age=15' } }));
+    // Allow one immediate continuation only for the next model after a socket failure.
+    const previous = await caches.default.match(cooldown);
+    if (previous && await previous.text() !== id + '/' + model) return retry();
+    const allowNext = next => caches.default.put(cooldown, new Response(next ? id + '/' + next : '', {
+      headers: { 'Cache-Control': 'max-age=15' }
+    }));
+    await allowNext(null);
     const { defaultVoice, systemPrompt } = scenarios[id];
     const now = Date.now();
     const setup = {
@@ -57,6 +64,7 @@ export async function geminiLiveToken(request, env, scenarios, isOwner) {
     const unavailable = error => respond(424, { error });
     failure = 'provider_connection';
     const signal = AbortSignal.timeout(8000);
+    let exhausted = false;
     for (const selected of models.slice(models.indexOf(model))) {
       setup.bidiGenerateContentSetup.model = 'models/' + selected;
       const result = await fetch('https://generativelanguage.googleapis.com/v1beta/auth_tokens', {
@@ -64,12 +72,17 @@ export async function geminiLiveToken(request, env, scenarios, isOwner) {
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
         body: JSON.stringify(setup)
       });
-      if (result.status === 429) return respond(429, { error: 'provider_quota' });
       const data = await result.json().catch(() => null);
       if (result.ok) {
         const token = data?.name;
         if (typeof token !== 'string' || !/^auth_tokens\/[^\s]+$/.test(token)) return unavailable('provider_response');
+        await allowNext(models[models.indexOf(selected) + 1]);
         return respond(200, { token, model: selected, voice });
+      }
+      if (result.status === 429 || data?.error?.status === 'RESOURCE_EXHAUSTED' ||
+          /RESOURCE_EXHAUSTED/i.test(data?.error?.message || '')) {
+        exhausted = true;
+        continue;
       }
       const message = data?.error?.message || '';
       if (/API key not valid|invalid api key|API_KEY_INVALID/i.test(message)) return unavailable('provider_key');
@@ -79,9 +92,10 @@ export async function geminiLiveToken(request, env, scenarios, isOwner) {
       if ([401, 403].includes(result.status)) return unavailable('provider_denied');
       if (result.status === 404 || (result.status === 400 && /model.*(not found|not supported|unavailable)/i.test(message))) continue;
       if (result.status === 400) return unavailable('provider_setup');
+      if (result.status >= 500) continue;
       return unavailable('provider_unavailable');
     }
-    return unavailable('provider_model');
+    return unavailable(exhausted ? 'provider_quota' : 'provider_model');
   } catch {
     // Never forward upstream errors, credentials, or request bodies to the client.
   } finally {

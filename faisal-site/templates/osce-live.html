@@ -1083,7 +1083,7 @@
     .desktop-tip h2 { font: 500 1.75rem/1.15 var(--font-heading); }
     .desktop-tip p { margin: 12px 0 20px; color: var(--text-secondary); }
     .desktop-tip button { width: 100%; }
-    #voiceSelect { display: block; width: 100%; margin: 8px 0 20px; }
+    #voiceSelect, #modelSelect { display: block; width: 100%; margin: 8px 0 20px; }
     #voiceDialog button + button { margin-top: 8px; }
     .osce-footer div { display: grid; gap: 4px; }
     .osce-footer strong { color: var(--text-secondary); font-weight: 600; }
@@ -1150,6 +1150,266 @@
       html { scroll-behavior: auto; }
       * { transition: none !important; animation: none !important; }
     }
+
+    /* Evaluasi v2: Allo badge, finish prompt, active recall modal, history pill */
+    .allo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: var(--orange-bg);
+      color: var(--orange);
+      border: 1px solid var(--orange-border);
+    }
+    .portrait-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 0 0 clamp(96px, 32%, 144px);
+      align-self: end;
+    }
+    .visualizer-wrap .portrait-wrap #patientPortrait {
+      width: 100%;
+      flex: none;
+    }
+    .scenario-meta-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .history-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--sage-bg);
+      color: var(--sage);
+      border: 1px solid var(--sage-border);
+    }
+    .history-pill.low {
+      background: var(--orange-bg);
+      color: var(--orange);
+      border-color: var(--orange-border);
+    }
+    .library-progress {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .finish-prompt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--sage-bg);
+      border: 1px solid var(--sage-border);
+      font-size: 0.82rem;
+      color: var(--text-primary);
+    }
+    .finish-prompt[hidden] { display: none; }
+    .recall-section {
+      display: grid;
+      gap: 10px;
+    }
+    .recall-section[hidden], .eval-results[hidden] { display: none; }
+    .recall-note {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+    .recall-input, .recall-textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    .recall-input { min-height: 44px; }
+    .recall-textarea { min-height: 76px; resize: vertical; line-height: 1.4; }
+    .eval-results {
+      display: grid;
+      gap: 12px;
+    }
+    .done-compare {
+      display: grid;
+      gap: 6px;
+      font-size: 0.84rem;
+    }
+    .done-compare-row {
+      display: grid;
+      gap: 2px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+    .done-compare-label {
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .done-list-ul {
+      padding-left: 17px;
+      display: grid;
+      gap: 3px;
+      margin-top: 4px;
+    }
+    .must-say-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .must-say-pill.hit {
+      background: var(--sage-bg);
+      color: var(--sage);
+      border: 1px solid var(--sage-border);
+    }
+    .must-say-pill.miss {
+      background: var(--orange-bg);
+      color: var(--orange);
+      border: 1px solid var(--orange-border);
+    }
+    @media (max-width: 720px) {
+      .finish-prompt { flex-direction: column; align-items: stretch; }
+      .finish-prompt button { width: 100%; }
+    }
+
+    /* v4: critical checklist weighting, age & non-verbal mood cues */
+    .portrait-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 5px;
+      max-width: 152px;
+    }
+    .portrait-badges .allo-badge { margin-top: 0; }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+    .meta-pill.mood-pain {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+    .meta-pill.mood-anxious {
+      background: var(--orange-bg);
+      color: var(--orange);
+      border-color: var(--orange-border);
+    }
+    .meta-pill.mood-tired {
+      background: var(--accent-dim);
+      color: var(--accent);
+      border-color: var(--border-strong);
+    }
+    .meta-pill.mood-calm {
+      background: var(--sage-bg);
+      color: var(--sage);
+      border-color: var(--sage-border);
+    }
+    #patientPortrait.age-young { filter: saturate(1.06) brightness(1.02); }
+    #patientPortrait.age-adult { filter: saturate(0.96) contrast(1.02); }
+    #patientPortrait.age-senior { filter: saturate(0.84) sepia(0.12) contrast(1.03); }
+    #patientPortrait.mood-pain { drop-shadow: none; }
+    #patientPortrait.mood-pain::after,
+    #patientPortrait.mood-anxious::after,
+    #patientPortrait.mood-tired::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    #patientPortrait.mood-pain::after {
+      box-shadow: inset 0 0 18px rgba(214, 73, 63, 0.35);
+    }
+    #patientPortrait.mood-anxious::after {
+      box-shadow: inset 0 0 18px rgba(217, 130, 43, 0.34);
+    }
+    #patientPortrait.mood-tired::after {
+      box-shadow: inset 0 0 18px rgba(80, 108, 178, 0.28);
+    }
+    @keyframes subtleBreath {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+    #patientPortrait.talking {
+      animation: subtleBreath 0.7s ease-in-out infinite;
+    }
+    .check-item.critical {
+      border-left: 3px solid var(--danger);
+    }
+    .check-item.critical.checked {
+      border-left-color: var(--sage);
+    }
+    .crit-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      margin-left: 5px;
+      border-radius: var(--radius-pill);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+      vertical-align: middle;
+    }
+    .check-item.checked .crit-pill {
+      background: var(--sage-bg);
+      color: var(--sage);
+      border-color: var(--sage-border);
+    }
+    .crit-alert {
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+    .crit-alert.ok {
+      background: var(--sage-bg);
+      color: var(--sage);
+      border-color: var(--sage-border);
+    }
+    .crit-alert[hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -1200,6 +1460,7 @@
         <div class="library-bar-title">
           <span id="libraryCountTag" class="section-tag" style="margin:0;">36 Kasus</span>
           <span>Pilih pasien simulasi</span>
+          <span id="libraryProgressTag" class="library-progress">0/36 selesai</span>
         </div>
         <div class="library-controls">
           <label for="searchScenarioInput" style="position:absolute;left:-9999px;">Cari nama pasien atau keluhan</label>
@@ -1225,12 +1486,19 @@
 
           <div class="voice-stage">
             <div class="visualizer-wrap" aria-label="Visualisasi gelombang suara">
-              <div id="patientPortrait" aria-hidden="true">
-                <svg viewBox="0 0 120 50" class="lips">
-                  <path fill="#d77866" d="M4 18 Q38 5 51 9 Q60 12 69 9 Q84 5 116 18 Q62 58 4 18"/>
-                  <path fill="#602f29" d="M4 18 Q60 24 116 18 Q60 31 4 18"/>
-                  <path fill="#f4b09c" d="M35 29 Q60 36 87 29 Q60 42 35 29"/>
-                </svg>
+              <div class="portrait-wrap" id="portraitWrap">
+                <div id="patientPortrait" aria-hidden="true">
+                  <svg viewBox="0 0 120 50" class="lips">
+                    <path fill="#d77866" d="M4 18 Q38 5 51 9 Q60 12 69 9 Q84 5 116 18 Q62 58 4 18"/>
+                    <path fill="#602f29" d="M4 18 Q60 24 116 18 Q60 31 4 18"/>
+                    <path fill="#f4b09c" d="M35 29 Q60 36 87 29 Q60 42 35 29"/>
+                  </svg>
+                </div>
+                <div class="portrait-badges">
+                  <span id="speakerAgeBadge" class="meta-pill">Muda</span>
+                  <span id="speakerMoodBadge" class="meta-pill mood-calm">Tenang</span>
+                  <span id="alloSpeakerBadge" class="allo-badge" hidden>Keluarga</span>
+                </div>
               </div>
               <canvas id="audioCanvas" width="500" height="100"></canvas>
             </div>
@@ -1239,10 +1507,18 @@
             </div>
             <button type="button" id="resumeAudio" class="btn-ghost" hidden>Aktifkan audio</button>
             <div id="audioNotice" role="status" hidden></div>
+            <div id="finishPrompt" class="finish-prompt" role="status" hidden>
+              <span>Penutupan/edukasi terdeteksi. Sudah siap mengakhiri stasi &amp; evaluasi?</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="confirmFinishBtn" class="btn-primary btn-sm">Selesai &amp; Evaluasi</button>
+                <button type="button" id="dismissFinishBtn" class="btn-ghost btn-sm">Lanjutkan</button>
+              </div>
+            </div>
             <div class="stage-controls">
               <button type="button" id="startSessionBtn" class="btn-primary">Mulai Konsultasi</button>
               <button type="button" id="muteBtn" class="btn-ghost" disabled>Matikan Mikrofon</button>
               <button type="button" id="pushTalkBtn" class="btn-ghost" style="display:none;" disabled>Bicara (Mode Browser)</button>
+              <button type="button" id="finishNowBtn" class="btn-ghost" disabled>Selesai &amp; Evaluasi</button>
               <div class="timer-group">
                 <label for="durationSelect" style="position:absolute;left:-9999px;">Durasi hitung mundur stasi</label>
                 <select id="durationSelect" class="timer-select" aria-label="Durasi hitung mundur stasi">
@@ -1325,7 +1601,7 @@
 
   <footer class="osce-footer">
     <div>
-      <strong>OSCE Live · FKIK ULM 2026</strong>
+      <strong>OSCE Live</strong>
       <span>36 skenario anamnesis · KMS, KSI &amp; KNP</span>
     </div>
     <a href="/ruang-belajar/#dukungan">@@coffee@@ Traktir kopi</a>
@@ -1335,6 +1611,8 @@
     <form method="dialog">
       <h2 id="voiceTitle">Suara Gemini Live</h2>
       <p>Pilihan berlaku untuk sesi berikutnya di tab ini.</p>
+      <label for="modelSelect">Model awal</label>
+      <select id="modelSelect" class="timer-select"></select>
       <label for="voiceSelect">Suara narasumber</label>
       <select id="voiceSelect" class="timer-select">
         <option value="auto">Otomatis sesuai skenario</option>
@@ -1350,11 +1628,11 @@
     <button type="button" class="btn-primary" autofocus>Lanjutkan latihan</button>
   </dialog>
 
-  <!-- Completion Modal -->
+  <!-- Completion Modal (Active Recall + Evaluasi) -->
   <div id="doneModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
     <div class="modal">
       <div class="modal-header">
-        <h2 id="doneTitle">Kamu Menyelesaikan Anamnesis</h2>
+        <h2 id="doneTitle">Sesi Anamnesis Selesai</h2>
         <button type="button" id="closeDoneBtn" class="btn-ghost btn-sm" aria-label="Tutup ringkasan selesai">Tutup</button>
       </div>
       <p id="doneSubtitle" style="font-size:0.88rem;color:var(--text-secondary);"></p>
@@ -1368,15 +1646,53 @@
           <strong id="doneScore">0/8 (0%)</strong>
         </div>
       </div>
-      <div class="key-block">
-        <h3>Diagnosis Utama</h3>
-        <p id="doneDiagnosis" style="font-weight:600;"></p>
-      </div>
-      <div id="doneBreakdown" class="done-list"></div>
-      <div class="modal-footer">
-        <button type="button" id="doneRetryBtn" class="btn-ghost">Ulangi Stasi</button>
-        <button type="button" id="doneNextBtn" class="btn-ghost">Acak Stasi Berikutnya</button>
-        <button type="button" id="doneViewKeyBtn" class="btn-primary">Lihat Kunci OSCE</button>
+
+      <form id="recallForm" class="recall-section">
+        <p class="recall-note">Sebelum kunci dibuka, coba simpulkan dulu dari hasil anamnesis tadi supaya <em>active recall</em> lebih kuat.</p>
+        <div class="field">
+          <label for="guessDxInput">Diagnosis kerja (utama)</label>
+          <input id="guessDxInput" class="recall-input" type="text" placeholder="Contoh: Sprain ankle grade I" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="guessDdxInput">Diagnosis banding (pisahkan koma atau baris baru)</label>
+          <textarea id="guessDdxInput" class="recall-textarea" placeholder="Contoh: Fraktur avulsi fibula distal, tendinitis peroneal"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="skipRecallBtn" class="btn-ghost">Lewati &amp; Buka Kunci</button>
+          <button type="submit" id="revealEvalBtn" class="btn-primary">Cocokkan dengan Kunci</button>
+        </div>
+      </form>
+
+      <div id="evalResults" class="eval-results" hidden>
+        <div class="key-block">
+          <h3>Perbandingan Diagnosis</h3>
+          <div class="done-compare">
+            <div class="done-compare-row">
+              <span class="done-compare-label">Jawabanmu</span>
+              <span id="doneUserDx">-</span>
+            </div>
+            <div class="done-compare-row">
+              <span class="done-compare-label">Diagnosis Utama (Kunci)</span>
+              <strong id="doneDiagnosis"></strong>
+            </div>
+            <div class="done-compare-row">
+              <span class="done-compare-label">Diagnosis Banding (Kunci)</span>
+              <ul id="doneDifferentials" class="done-list-ul"></ul>
+            </div>
+          </div>
+        </div>
+        <div class="key-block">
+          <h3>Persepsi / Kekhawatiran Kunci Pasien</h3>
+          <span id="mustSayPill" class="must-say-pill miss">Belum terungkap</span>
+          <p id="doneMustSay" style="font-size:0.83rem;color:var(--text-secondary);"></p>
+        </div>
+        <div id="doneCritAlert" class="crit-alert" hidden></div>
+        <div id="doneBreakdown" class="done-list"></div>
+        <div class="modal-footer">
+          <button type="button" id="doneRetryBtn" class="btn-ghost">Ulangi Stasi</button>
+          <button type="button" id="doneNextBtn" class="btn-ghost">Acak Stasi Berikutnya</button>
+          <button type="button" id="doneViewKeyBtn" class="btn-primary">Lihat Kunci OSCE</button>
+        </div>
       </div>
     </div>
   </div>
