@@ -1,4 +1,4 @@
-import {recordQuestion} from './osce-pasien-rekam.js';
+import {openPatientMicrophone, recordQuestion} from './osce-pasien-rekam.js';
 
 const element = id => document.getElementById('patient-' + id);
 const form = element('form');
@@ -23,10 +23,13 @@ const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 const canSpeak = Boolean(window.HTMLAudioElement);
 let microphone;
 let recording;
+let voiceSession;
+let recorderReady;
 let useServerVoice = false;
 let networkRetries = 0;
 const canRecord = Boolean(navigator.mediaDevices?.getUserMedia && window.MediaRecorder && window.AudioContext);
 const preview = Boolean(document.querySelector('meta[name="osce-local-fixture"]'));
+const hostedPreview = location.hostname === 'codex-osce-kms-pasien.abanggfaisall.pages.dev';
 const player = new Audio();
 player.preload = 'auto';
 let playback;
@@ -38,25 +41,56 @@ let answered = 0;
 
 if (preview) element('demo').hidden = false;
 
-if (!preview && canRecord) {
-  fetch('/api/osce/pasien-kms', {cache:'no-store'}).then(response => response.json()).then(config => {
-    element('preview-access').hidden = !config.previewKeyRequired;
-    if (!config.serverVoice) return;
-    useServerVoice = true;
-    element('voice').hidden = false;
-    talk.hidden = false;
-    if (!voiceActive && !input.value.trim()) transcript.open = false;
-    if (!voiceActive) voiceStatus.textContent = 'Aktifkan sesi suara untuk bergantian bicara dengan pasien.';
-  }).catch(() => {});
-}
+const nativeRecognition = !hostedPreview && Recognition;
+const voicePanel = element('voice');
+const retryConnection = element('voice-refresh');
+voicePanel.hidden = !(canSpeak || nativeRecognition || hostedPreview || canRecord);
+talk.hidden = !(nativeRecognition || hostedPreview || canRecord);
+replay.hidden = element('audio-label').hidden = !canSpeak;
+transcript.open = !nativeRecognition;
 
-if (Recognition || canSpeak) {
-  element('voice').hidden = false;
-  talk.hidden = !Recognition;
-  replay.hidden = element('audio-label').hidden = !canSpeak;
-  transcript.open = !Recognition;
-  if (Recognition) voiceStatus.textContent = 'Aktifkan sesi suara untuk bergantian bicara dengan pasien.';
+async function checkServerVoice() {
+  talk.disabled = !nativeRecognition;
+  retryConnection.hidden = true;
+  voiceStatus.textContent = 'Memeriksa koneksi Workers AI…';
+  try {
+    const response = await fetch('/api/osce/pasien-kms', {
+      cache:'no-store', signal:AbortSignal.timeout(8000), headers:{Accept:'application/json'}
+    });
+    if (!response.ok || !response.headers.get('Content-Type')?.includes('application/json')) {
+      throw new Error('Preview returned a sign-in page or a gateway error');
+    }
+    const config = await response.json();
+    element('preview-access').hidden = !config.previewKeyRequired;
+    if (!config.serverVoice) {
+      if (nativeRecognition) {
+        voiceStatus.textContent = 'Aktifkan sesi suara untuk bergantian bicara dengan pasien.';
+      } else {
+        const message = {
+          ai:'Binding Workers AI belum aktif pada versi Preview ini.',
+          database:'Penyimpanan akun latihan belum terhubung ke Preview.'
+        };
+        voiceStatus.textContent = message[config.voiceSetup] || 'Transkripsi server belum aktif pada Preview ini.';
+        retryConnection.hidden = false;
+      }
+      return;
+    }
+    if (!canRecord) {
+      voiceStatus.textContent = 'Browser ini tidak menyediakan akses rekaman mikrofon. Buka tautan Preview di Chrome atau Edge.';
+      return;
+    }
+    useServerVoice = true;
+    talk.disabled = false;
+    if (!input.value.trim()) transcript.open = false;
+    voiceStatus.textContent = 'Workers AI siap. Mulai sesi suara untuk bergantian bicara dengan pasien.';
+  } catch {
+    voiceStatus.textContent = 'Server suara Preview belum bisa dihubungi. Pastikan Cloudflare Access sudah terbuka, lalu periksa lagi.';
+    retryConnection.hidden = false;
+  }
 }
+retryConnection.addEventListener('click', checkServerVoice);
+if (!preview) checkServerVoice();
+else if (nativeRecognition) voiceStatus.textContent = 'Aktifkan sesi suara untuk bergantian bicara dengan pasien.';
 
 function stopVoice() {
   if (!playback) return;
@@ -111,12 +145,14 @@ function pauseVoice(message = '') {
   const active = microphone;
   microphone = undefined;
   try { active?.abort(); } catch { /* The browser may have already closed this turn. */ }
-  recording?.abort();
+  voiceSession?.abort();
+  voiceSession = undefined;
+  recorderReady = undefined;
   recording = undefined;
   stopVoice();
   talk.textContent = 'Mulai sesi suara';
   talk.setAttribute('aria-pressed', 'false');
-  talk.disabled = send.disabled || answered >= maxQuestions;
+  talk.disabled = send.disabled || answered >= maxQuestions || (!useServerVoice && !nativeRecognition);
   replay.disabled = send.disabled;
   voiceStatus.textContent = message;
 }
@@ -185,25 +221,27 @@ function listen() {
 }
 
 async function listenWithRecorder() {
-  const controller = new AbortController();
-  recording = controller;
-  voiceStatus.textContent = 'Menyiapkan mikrofon…';
+  const session = voiceSession;
+  if (!session || session.signal.aborted) return;
+  recording = session;
   try {
-    const clip = await recordQuestion(controller.signal, message => {
-      if (recording === controller) voiceStatus.textContent = message;
+    const microphoneSession = await recorderReady;
+    if (session.signal.aborted || !microphoneSession) return;
+    const clip = await recordQuestion(microphoneSession, session.signal, message => {
+      if (recording === session) voiceStatus.textContent = message;
     });
-    if (controller.signal.aborted) return;
+    if (session.signal.aborted) return;
     recording = undefined;
     if (!clip) {
-      listenAgain(600);
+      listenAgain(350);
       return;
     }
     fromVoice = true;
     await sendQuestion(clip);
   } catch {
-    if (!controller.signal.aborted) {
+    if (!session.signal.aborted) {
       transcript.open = true;
-      pauseVoice('Rekaman tidak dapat dimulai. Periksa izin mikrofon atau ketik pertanyaan.');
+      pauseVoice('Mikrofon terputus atau izinnya belum diberikan. Mulai sesi lagi setelah mikrofon siap.');
     }
   }
 }
@@ -213,7 +251,7 @@ talk.addEventListener('click', () => {
     pauseVoice('Sesi suara dijeda.');
     return;
   }
-  if (send.disabled || answered >= maxQuestions) return;
+  if (send.disabled || answered >= maxQuestions || (!useServerVoice && !nativeRecognition)) return;
   if (!element('preview-access').hidden && !element('preview-key').value.trim()) {
     element('preview-key').focus();
     return;
@@ -224,6 +262,18 @@ talk.addEventListener('click', () => {
   talk.textContent = 'Jeda sesi suara';
   talk.setAttribute('aria-pressed', 'true');
   replay.disabled = true;
+  if (useServerVoice) {
+    voiceSession = new AbortController();
+    const session = voiceSession;
+    // Request permission inside the start gesture and reuse this stream across all turns.
+    recorderReady = openPatientMicrophone(session.signal).catch(() => {
+      if (!session.signal.aborted) {
+        transcript.open = true;
+        pauseVoice('Mikrofon belum bisa dibuka. Periksa izin mikrofon lalu mulai ulang.');
+      }
+      return null;
+    });
+  }
   if (answered !== 0 || !audio.checked || !speak(['opening'])) listen();
 });
 
@@ -304,7 +354,7 @@ async function sendQuestion(clip) {
   input.disabled = send.disabled = answered >= maxQuestions;
   review.disabled = answered === 0;
   replay.disabled = voiceActive;
-  talk.disabled = answered >= maxQuestions;
+  talk.disabled = answered >= maxQuestions || (!useServerVoice && !nativeRecognition);
   if (!result) {
     transcript.open = true;
     if (voiceActive) pauseVoice('Sesi suara dijeda. Pertanyaan tersedia untuk dikirim ulang.');

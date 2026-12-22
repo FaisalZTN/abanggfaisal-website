@@ -35,7 +35,10 @@ export async function handleOscePatient(request, env, getUser) {
   const previewKeyRequired = origin === 'https://codex-osce-kms-pasien.abanggfaisall.pages.dev' &&
     Boolean(env.OSCE_PREVIEW_KEY);
   const serverVoice = Boolean(env.AI && env.STUDY_ACCOUNTS_DB && !env.OSCE_BROWSER_VOICE_ONLY);
-  if (request.method === 'GET') return reply({serverVoice, previewKeyRequired});
+  if (request.method === 'GET') {
+    const voiceSetup = env.OSCE_BROWSER_VOICE_ONLY ? 'local' : !env.AI ? 'ai' : !env.STUDY_ACCOUNTS_DB ? 'database' : 'ready';
+    return reply({serverVoice, previewKeyRequired, voiceSetup});
+  }
   if (request.method !== 'POST') return reply({error:'Gunakan formulir latihan untuk memulai.'}, 405);
   if (request.headers.get('Origin') !== origin) {
     return reply({error:'Buka latihan dari halaman Ruang Belajar.'}, 403);
