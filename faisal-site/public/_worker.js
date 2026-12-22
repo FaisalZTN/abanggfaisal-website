@@ -3101,7 +3101,12 @@ export default {
       return new Response(null, {status: 302, headers: {Location: '/', 'Cache-Control': 'no-store'}});
     }
     if (url.pathname === '/api/gemini-live-token') {
-      return geminiLiveToken(request, env, /* BUILD_OSCE_LIVE */ {});
+      return geminiLiveToken(request, env, /* BUILD_OSCE_LIVE */ {}, async () => {
+        const content = adminContentEnv(env, url);
+        if (!content) return false;
+        const settings = adminOAuthSettings(content, url, quizAccountPath + '/admin-preview');
+        return (await adminAccess(request, settings, url, true)).ok;
+      });
     }
     if (url.pathname === '/ruang-belajar/osce-live/') {
       const asset = await env.ASSETS.fetch(request);

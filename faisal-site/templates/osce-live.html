@@ -553,7 +553,34 @@
       overflow: hidden;
     }
 
-    #audioCanvas { width: 100%; height: 100%; display: block; }
+    [hidden] { display: none !important; }
+    #avatarToggle { min-height: 44px; }
+    #audioNotice { font-size: .875rem; color: var(--text-secondary); text-align: center; }
+    .visualizer-wrap:has(#patientPortrait:not([hidden])) {
+      max-width: 620px;
+      height: auto;
+      gap: 12px;
+      padding: 8px 16px 0 4px;
+    }
+    #audioCanvas { min-width: 0; width: 100%; height: 96px; display: block; }
+    #patientPortrait {
+      flex: 0 0 clamp(96px, 32%, 144px);
+      aspect-ratio: 1;
+      position: relative;
+      align-self: end;
+      background: url("/osce-patients.png") left bottom / 200% 100% no-repeat;
+    }
+    #patientPortrait.female { background-position: right bottom; clip-path: inset(0 0 0 4%); }
+    .lips {
+      position: absolute;
+      width: 15%;
+      left: 46.2%;
+      top: 50.2%;
+      background: linear-gradient(#f9c5a8, #f9c2a6);
+      mask-image: radial-gradient(ellipse, black 58%, transparent 75%);
+    }
+    .female .lips { left: 44.7%; top: 52.8%; background: #fac3a5; }
+    #patientPortrait.talking .lips { visibility: hidden; }
 
     .stage-caption {
       font-size: 0.86rem;
@@ -1056,6 +1083,8 @@
     .desktop-tip h2 { font: 500 1.75rem/1.15 var(--font-heading); }
     .desktop-tip p { margin: 12px 0 20px; color: var(--text-secondary); }
     .desktop-tip button { width: 100%; }
+    #voiceSelect { display: block; width: 100%; margin: 8px 0 20px; }
+    #voiceDialog button + button { margin-top: 8px; }
     .osce-footer div { display: grid; gap: 4px; }
     .osce-footer strong { color: var(--text-secondary); font-weight: 600; }
     .osce-footer a {
@@ -1136,9 +1165,9 @@
         <span>36 Skenario Anamnesis</span>
       </div>
       <div class="header-actions">
-        <span id="statusChip" class="status-badge" role="status" aria-live="polite">
+        <span id="statusChip" class="status-badge" hidden role="status" aria-live="polite">
           <span class="status-dot" aria-hidden="true"></span>
-          <span id="statusText">Belum terhubung</span>
+          <span id="statusText"></span>
         </span>
         <button type="button" id="themeToggleBtn" class="theme-toggle-btn">Mode Gelap</button>
       </div>
@@ -1191,15 +1220,25 @@
               <h2 id="patientName">Memuat pasien...</h2>
               <p id="patientDemographics" class="patient-sub"></p>
             </div>
+            <button type="button" class="btn-ghost btn-sm" id="avatarToggle" aria-controls="patientPortrait" aria-expanded="true">Sembunyikan karakter</button>
           </div>
 
           <div class="voice-stage">
             <div class="visualizer-wrap" aria-label="Visualisasi gelombang suara">
+              <div id="patientPortrait" aria-hidden="true">
+                <svg viewBox="0 0 120 50" class="lips">
+                  <path fill="#d77866" d="M4 18 Q38 5 51 9 Q60 12 69 9 Q84 5 116 18 Q62 58 4 18"/>
+                  <path fill="#602f29" d="M4 18 Q60 24 116 18 Q60 31 4 18"/>
+                  <path fill="#f4b09c" d="M35 29 Q60 36 87 29 Q60 42 35 29"/>
+                </svg>
+              </div>
               <canvas id="audioCanvas" width="500" height="100"></canvas>
             </div>
             <div id="stageCaption" class="stage-caption" role="status" aria-live="polite">
               Pilih skenario, lalu tekan Mulai Konsultasi untuk berbicara sebagai dokter.
             </div>
+            <button type="button" id="resumeAudio" class="btn-ghost" hidden>Aktifkan audio</button>
+            <div id="audioNotice" role="status" hidden></div>
             <div class="stage-controls">
               <button type="button" id="startSessionBtn" class="btn-primary">Mulai Konsultasi</button>
               <button type="button" id="muteBtn" class="btn-ghost" disabled>Matikan Mikrofon</button>
@@ -1291,6 +1330,19 @@
     </div>
     <a href="/ruang-belajar/#dukungan">@@coffee@@ Traktir kopi</a>
   </footer>
+
+  <dialog id="voiceDialog" class="desktop-tip" aria-labelledby="voiceTitle">
+    <form method="dialog">
+      <h2 id="voiceTitle">Suara Gemini Live</h2>
+      <p>Pilihan berlaku untuk sesi berikutnya di tab ini.</p>
+      <label for="voiceSelect">Suara narasumber</label>
+      <select id="voiceSelect" class="timer-select">
+        <option value="auto">Otomatis sesuai skenario</option>
+      </select>
+      <button value="apply" class="btn-primary">Terapkan</button>
+      <button value="cancel" class="theme-toggle-btn">Batal</button>
+    </form>
+  </dialog>
 
   <dialog id="desktopTip" class="desktop-tip" aria-labelledby="tipTitle" aria-describedby="tipDescription">
     <h2 id="tipTitle">Lebih nyaman di desktop</h2>

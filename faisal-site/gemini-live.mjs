@@ -1,9 +1,9 @@
 const site = 'https://abanggfaisal.my.id';
 const models = ['gemini-live-1', 'gemini-4-live'];
-const voices = ['auto', 'Kore', 'Puck', 'Aoede', 'Charon', 'Fenrir'];
+const voices = ['auto', 'Achernar', 'Achird', 'Algenib', 'Algieba', 'Alnilam', 'Aoede', 'Autonoe', 'Callirrhoe', 'Charon', 'Despina', 'Enceladus', 'Erinome', 'Fenrir', 'Gacrux', 'Iapetus', 'Kore', 'Laomedeia', 'Leda', 'Orus', 'Puck', 'Pulcherrima', 'Rasalgethi', 'Sadachbia', 'Sadaltager', 'Schedar', 'Sulafat', 'Umbriel', 'Vindemiatrix', 'Zephyr', 'Zubenelgenubi'];
 const inFlight = new Set();
 
-export async function geminiLiveToken(request, env, scenarios) {
+export async function geminiLiveToken(request, env, scenarios, isOwner) {
   const respond = (status, payload, headers = {}) =>
     Response.json(payload, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
   if (request.method !== 'POST') return respond(405, { error: 'method' }, { Allow: 'POST' });
@@ -12,14 +12,20 @@ export async function geminiLiveToken(request, env, scenarios) {
   }
   const key = env.GEMINI_API_KEY?.trim();
   const model = env.GEMINI_LIVE_MODEL || models[0];
-  const voice = env.GEMINI_LIVE_VOICE || 'auto';
+  let voice = env.GEMINI_LIVE_VOICE || 'auto';
   if (!key || !models.includes(model) || !voices.includes(voice)) {
     return respond(503, { error: 'unavailable' });
   }
   if (request.headers.get('Content-Type')?.split(';')[0] !== 'application/json' ||
       Number(request.headers.get('Content-Length')) > 256) return respond(400, { error: 'request' });
-  const id = (await request.json().catch(() => null))?.scenarioId;
+  const input = await request.json().catch(() => null);
+  const id = input?.scenarioId;
   if (typeof id !== 'string' || !Object.hasOwn(scenarios, id)) return respond(400, { error: 'scenario' });
+  if (input.adminVoice && input.adminVoice !== 'auto') {
+    if (!voices.includes(input.adminVoice)) return respond(400, { error: 'voice' });
+    if (!await isOwner()) return respond(403, { error: 'owner' });
+    voice = input.adminVoice;
+  }
   const ip = request.headers.get('CF-Connecting-IP');
   if (!ip) return respond(403, { error: 'address' });
   // Short edge cooldown, including failed requests. Serialize simultaneous starts in this isolate.

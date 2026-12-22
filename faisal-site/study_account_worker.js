@@ -251,7 +251,7 @@ function adminGmail(input) {
   return /^[a-z0-9][a-z0-9.]{0,62}[a-z0-9]@gmail\.com$/.test(email) ? email : '';
 }
 
-async function adminAccess(request, env, url) {
+async function adminAccess(request, env, url, ownerOnly = false) {
   const ownerEmail = adminGmail(env.STUDY_ADMIN_OWNER);
   if (!ownerEmail) return quizResponse({error:'not_configured'}, 503);
   const db = env.STUDY_ACCOUNTS_DB;
@@ -261,6 +261,7 @@ async function adminAccess(request, env, url) {
   ).bind(await quizHash(token), Date.now()).first();
   if (!session?.admin_email_hash) return quizResponse({error:'login'}, 401);
   const owner = session.admin_email_hash === await quizHash(ownerEmail);
+  if (ownerOnly) return quizResponse({owner}, owner ? 200 : 403);
   if (url.pathname.endsWith('/items') || (env.adminLoginPath && url.pathname.endsWith('/activity'))) {
     const row = !owner && await db.prepare('SELECT permissions FROM study_admin_access WHERE email_hash=?')
       .bind(session.admin_email_hash).first();
@@ -455,6 +456,7 @@ async function handleAdminPreviewAccount(request, env, url, path) {
   if (!env) return quizResponse({error:'admin_unavailable'},404);
   const settings = adminOAuthSettings(env, url, path);
   const operation = url.pathname.slice(path.length);
+  if (operation === '/voice-access' && request.method === 'GET') return adminAccess(request, settings, url, true);
   if (['/package','/bank','/discard','/catalog','/pending','/decap','/config.yml','/release','/activity','/links'].includes(operation)) {
     const user=await collectionUser(request,settings,url,path);
     if (user instanceof Response) return user;

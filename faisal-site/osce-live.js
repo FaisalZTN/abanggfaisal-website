@@ -33,8 +33,41 @@
   const SCENARIOS = /* SCENARIOS */ [];
   const SITE_CONFIG = Object.freeze({
     visitorMode: true,
+    voiceMode: 'auto',
     tokenEndpoint: '/api/gemini-live-token',
     fallbackToBrowserSim: true
+  });
+
+  let adminVoice = SITE_CONFIG.voiceMode;
+  const voiceDialog = document.getElementById('voiceDialog');
+  const voiceSelect = document.getElementById('voiceSelect');
+  async function openVoiceSettings() {
+    if (voiceDialog.open) return;
+    try {
+      const response = await fetch('/api/study-account/admin-preview/voice-access', {cache: 'no-store'});
+      if (!response.ok || (await response.json()).owner !== true) return;
+    } catch { return; }
+    if (voiceSelect.options.length === 1) {
+      for (const [gender, label] of [['female', 'Perempuan'], ['male', 'Laki-laki']]) {
+        const group = document.createElement('optgroup');
+        group.label = label;
+        const voices = new Set(SCENARIOS.filter(sc => sc.gender === gender).map(sc => sc.defaultVoice));
+        for (const name of [...voices].sort()) group.append(new Option(name, name));
+        voiceSelect.append(group);
+      }
+    }
+    voiceSelect.value = adminVoice;
+    voiceDialog.returnValue = '';
+    voiceDialog.showModal();
+  }
+  voiceDialog.addEventListener('close', () => {
+    if (voiceDialog.returnValue === 'apply') adminVoice = voiceSelect.value;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.ctrlKey && event.shiftKey && event.code === 'KeyA' && !event.repeat) {
+      event.preventDefault();
+      openVoiceSettings();
+    }
   });
 
   let sessionId = 0;
@@ -155,7 +188,29 @@
     toastTimer = setTimeout(() => el.toast.classList.remove('show'), 3200);
   }
 
+  const portrait = document.getElementById('patientPortrait');
+  const avatarToggle = document.getElementById('avatarToggle');
+  const audioNotice = document.getElementById('audioNotice');
+  const resumeAudio = document.getElementById('resumeAudio');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  function showPortrait(visible) {
+    portrait.hidden = !visible;
+    avatarToggle.textContent = visible ? 'Sembunyikan karakter' : 'Tampilkan karakter';
+    avatarToggle.setAttribute('aria-expanded', String(visible));
+  }
+  try { showPortrait(localStorage.getItem('osce_live_avatar') !== 'hide'); } catch {}
+  avatarToggle.addEventListener('click', () => {
+    showPortrait(portrait.hidden);
+    try { localStorage.setItem('osce_live_avatar', portrait.hidden ? 'hide' : 'show'); } catch {}
+  });
+
+  function notice(message = '') {
+    audioNotice.textContent = message;
+    audioNotice.hidden = !message;
+  }
+
   function setStatus(kind, label) {
+    el.statusChip.hidden = kind === 'idle';
     el.statusChip.className = 'status-badge' + (kind === 'live' ? ' live' : kind === 'error' ? ' error' : '');
     el.statusText.textContent = label;
   }
@@ -205,6 +260,7 @@
 
   function renderActiveScenario() {
     const sc = getScenario();
+    portrait.classList.toggle('female', sc.gender === 'female');
     el.activeBlockTag.textContent = sc.blockCode + (sc.isAllo ? ' · Allo/Heteroanamnesis' : '');
     el.patientName.textContent = sc.patientName;
     el.patientDemographics.textContent = sc.demographics;
@@ -474,6 +530,8 @@
     const ctx = canvas.getContext('2d');
     const freqBuf = new Uint8Array(64);
     let phase = 0;
+    let changedAt = 0;
+    const waveform = new Uint8Array(128);
 
     function draw() {
       const w = canvas.width;
@@ -494,6 +552,20 @@
       } else if (state.micAnalyser && !state.muted && state.sessionActive) {
         state.micAnalyser.getByteFrequencyData(freqBuf);
         hasRealAudio = true;
+      }
+      // Only animate the patient from their output, never from the doctor's microphone.
+      let speaking = state.isSpeakingSim && Math.sin(phase) > -0.5;
+      if (state.playbackAnalyser && state.activeSources.length && state.playbackCtx.state === 'running') {
+        state.playbackAnalyser.getByteTimeDomainData(waveform);
+        speaking = waveform.some(sample => Math.abs(sample - 128) > 5);
+      }
+      const now = performance.now();
+      if (!portrait.hidden && now - changedAt > 85) {
+        const open = speaking && !reduceMotion.matches;
+        if (portrait.classList.contains('talking') !== open) {
+          portrait.classList.toggle('talking', open);
+          changedAt = now;
+        }
       }
       phase += state.sessionActive ? 0.14 : 0.03;
 
@@ -544,16 +616,30 @@
     return btoa(bin);
   }
 
-  function queuePcm24kAudio(base64Str) {
+  function prepareOutput() {
     if (!state.playbackCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
-      state.playbackCtx = new AC({ sampleRate: 24000 });
+      state.playbackCtx = new AC();
       state.playbackAnalyser = state.playbackCtx.createAnalyser();
       state.playbackAnalyser.fftSize = 128;
       state.playbackAnalyser.connect(state.playbackCtx.destination);
       state.nextPlayTime = state.playbackCtx.currentTime;
     }
-    if (state.playbackCtx.state === 'suspended') state.playbackCtx.resume().catch(() => {});
+    const ctx = state.playbackCtx;
+    const sync = () => {
+      if (state.playbackCtx === ctx) resumeAudio.hidden = ctx.state === 'running';
+    };
+    ctx.onstatechange = sync;
+    sync();
+    if (ctx.state !== 'running') ctx.resume().then(sync, sync);
+  }
+
+  resumeAudio.addEventListener('click', () => {
+    if (state.playbackCtx) prepareOutput();
+    state.inputCtx?.resume().catch(() => {});
+  });
+
+  function queuePcm24kAudio(base64Str) {
     const bin = atob(base64Str);
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -592,18 +678,42 @@
     setStatus('connecting', 'Menghubungkan…');
     el.startSessionBtn.disabled = true;
     el.stageCaption.textContent = 'Menyiapkan sesi suara pasien…';
+    notice();
+    try { prepareOutput(); } catch {
+      stopSession();
+      showToast('Audio live tidak tersedia. Beralih ke mode browser.');
+      startBrowserSimSession();
+      return;
+    }
     let auth;
-    try {
-      const res = await fetch(SITE_CONFIG.tokenEndpoint, {
+    const payload = { scenarioId: sc.id };
+    if (adminVoice !== 'auto') payload.adminVoice = adminVoice;
+    const requestToken = () => fetch(SITE_CONFIG.tokenEndpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ scenarioId: sc.id }), signal: AbortSignal.timeout(10000)
+        body: JSON.stringify(payload), signal: AbortSignal.timeout(10000)
       });
+    try {
+      let res = await requestToken();
+      if (id !== sessionId) return;
+      if (res.status === 429 && res.headers.has('Retry-After')) {
+        const wait = Math.min(16, Number(res.headers.get('Retry-After')) || 15);
+        el.startSessionBtn.disabled = false;
+        el.startSessionBtn.textContent = 'Batalkan';
+        for (let left = wait; left > 0; left--) {
+          el.stageCaption.textContent = 'Sesi baru akan tersambung dalam ' + left + ' detik…';
+          await new Promise(resolve => setTimeout(resolve, 1000));
+          if (id !== sessionId) return;
+        }
+        el.startSessionBtn.disabled = true;
+        el.startSessionBtn.textContent = 'Mulai Konsultasi';
+        res = await requestToken();
+      }
       if (!res.ok) throw new Error('token');
       auth = await res.json();
       if (!auth.token?.startsWith('auth_tokens/') || !auth.model || !auth.voice) throw new Error('token');
     } catch {
       if (id !== sessionId) return;
-      el.startSessionBtn.disabled = false;
+      stopSession();
       if (SITE_CONFIG.fallbackToBrowserSim) {
         showToast('Gemini Live belum tersedia. Latihan dilanjutkan di browser.');
         startBrowserSimSession();
@@ -622,7 +732,7 @@
       state.micStream = stream;
     } catch {
       if (id !== sessionId) return;
-      el.startSessionBtn.disabled = false;
+      stopSession();
       setStatus('error', 'Mikrofon tidak tersedia');
       el.stageCaption.textContent = 'Periksa izin mikrofon di browser, lalu mulai lagi.';
       return;
@@ -761,7 +871,8 @@
     updateEngineControls();
     const sc = getScenario();
     state.sessionActive = true;
-    setStatus('live', 'Mode Uji Coba Aktif');
+    setStatus('fallback', 'Mode browser');
+    notice('Gemini Live belum tersambung. Suara cadangan mengikuti perangkat ini.');
     el.startSessionBtn.textContent = 'Akhiri Sesi';
     el.startSessionBtn.className = 'btn-danger';
     el.pushTalkBtn.disabled = false;
@@ -782,26 +893,48 @@
     return 'Bisa diperjelas lagi, Dok? Saya kurang paham maksud pertanyaannya, mungkin bisa ditanyakan soal sejak kapan, lokasi, rasa keluhan, obat, atau riwayat penyakit saya.';
   }
 
-  function speakIndonesian(text, gender) {
-    if (!('speechSynthesis' in window)) return;
+  let speechTurn = 0;
+  async function speakIndonesian(text, gender) {
+    const turn = ++speechTurn;
+    const current = () => id === sessionId && turn === speechTurn;
+    const id = sessionId;
+    const unavailable = () => {
+      if (!current()) return;
+      state.isSpeakingSim = false;
+      notice('Suara browser tidak tersedia. Baca transkrip atau akhiri sesi dan coba Gemini Live lagi.');
+    };
+    if (!('speechSynthesis' in window)) return unavailable();
     try {
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'id-ID';
       u.rate = 0.98;
-      const voices = window.speechSynthesis.getVoices();
+      const synth = window.speechSynthesis;
+      if (!synth.getVoices().length) {
+        await new Promise(resolve => {
+          const ready = () => {
+            clearTimeout(timer);
+            synth.removeEventListener('voiceschanged', ready);
+            resolve();
+          };
+          const timer = setTimeout(ready, 800);
+          synth.addEventListener('voiceschanged', ready);
+        });
+        if (!current()) return;
+      }
+      const voices = synth.getVoices();
       const idVoices = voices.filter(v => (v.lang || '').toLowerCase().startsWith('id'));
       if (idVoices.length > 0) {
         const preferred = idVoices.find(v =>
-          gender === 'female' ? /female|wanita|perempuan|gadis|siti/i.test(v.name) : /male|pria|laki|ardi/i.test(v.name)
+          gender === 'female' ? /female|wanita|perempuan|gadis|siti/i.test(v.name) : /\b(male|pria|laki|ardi|andika)\b/i.test(v.name)
         );
         u.voice = preferred || idVoices[0];
       }
-      u.onstart = () => { state.isSpeakingSim = true; };
-      u.onend = () => { state.isSpeakingSim = false; };
-      u.onerror = () => { state.isSpeakingSim = false; };
+      u.onstart = () => { if (current()) state.isSpeakingSim = true; };
+      u.onend = () => { if (current()) state.isSpeakingSim = false; };
+      u.onerror = e => { if (!['canceled', 'interrupted'].includes(e.error)) unavailable(); };
       window.speechSynthesis.speak(u);
-    } catch (_) {}
+    } catch { unavailable(); }
   }
 
   function triggerBrowserMicOnce() {
@@ -892,12 +1025,15 @@
     el.startSessionBtn.disabled = false;
     stopTimer();
     cleanupMedia();
+    portrait.classList.remove('talking');
+    resumeAudio.hidden = true;
+    notice();
     if (!fromClose && state.ws) { try { state.ws.close(1000, 'Session ended'); } catch (_) {} }
     state.ws = null;
     state.sessionActive = false;
     state.muted = false;
     el.muteBtn.textContent = 'Matikan Mikrofon';
-    setStatus('idle', 'Belum terhubung');
+    setStatus('idle', '');
     el.startSessionBtn.textContent = 'Mulai Konsultasi';
     el.startSessionBtn.className = 'btn-primary';
     el.muteBtn.disabled = true;
@@ -970,7 +1106,7 @@
   });
   window.addEventListener('pagehide', () => stopSession());
   el.startSessionBtn.addEventListener('click', () => {
-    if (state.sessionActive) stopSession();
+    if (state.sessionActive || state.playbackCtx) stopSession();
     else startGeminiLiveSession();
   });
 
@@ -1053,6 +1189,8 @@
   renderScenarios();
   renderActiveScenario();
   startVisualizer();
+
+  if (new URLSearchParams(location.search).get('admin') === '1') openVoiceSettings();
 
   // The checklist sits beside the consultation at 980px and above.
   const tip = document.getElementById('desktopTip');
