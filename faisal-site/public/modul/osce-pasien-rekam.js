@@ -129,3 +129,43 @@ export async function recordQuestion({stream, track, analyzer, context}, signal,
     frame = requestAnimationFrame(monitor);
   });
 }
+
+// Decode the browser's container before sending a short mono WAV to the transcription service.
+export async function prepareQuestionAudio(clip, context) {
+  if (typeof OfflineAudioContext !== 'function') return clip;
+  try {
+    const decoded = await context.decodeAudioData(await clip.arrayBuffer());
+    const sampleRate = 16000;
+    const offline = new OfflineAudioContext(1, Math.ceil(decoded.duration * sampleRate), sampleRate);
+    const source = offline.createBufferSource();
+    source.buffer = decoded;
+    source.connect(offline.destination);
+    source.start();
+    const samples = (await offline.startRendering()).getChannelData(0);
+    const wav = new DataView(new ArrayBuffer(44 + samples.length * 2));
+    const tag = (position, value) => [...value].forEach((letter, index) => {
+      wav.setUint8(position + index, letter.charCodeAt(0));
+    });
+    tag(0, 'RIFF');
+    wav.setUint32(4, wav.byteLength - 8, true);
+    tag(8, 'WAVE');
+    tag(12, 'fmt ');
+    wav.setUint32(16, 16, true);
+    wav.setUint16(20, 1, true);
+    wav.setUint16(22, 1, true);
+    wav.setUint32(24, sampleRate, true);
+    wav.setUint32(28, sampleRate * 2, true);
+    wav.setUint16(32, 2, true);
+    wav.setUint16(34, 16, true);
+    tag(36, 'data');
+    wav.setUint32(40, samples.length * 2, true);
+    for (let i = 0; i < samples.length; i++) {
+      const sample = Math.max(-1, Math.min(1, samples[i]));
+      wav.setInt16(44 + i * 2, Math.round(sample * (sample < 0 ? 32768 : 32767)), true);
+    }
+    return new Blob([wav], {type:'audio/wav'});
+  } catch {
+    // Some Safari versions cannot decode their own short MediaRecorder fragment.
+    return clip;
+  }
+}

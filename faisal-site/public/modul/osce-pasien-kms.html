@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="/motion.css">
   <link rel="stylesheet" href="/celestial.css">
   <link rel="stylesheet" href="/modul/osce-sl4.css">
-  <link rel="stylesheet" href="/modul/osce-pasien-kms.css">
-  <script src="/modul/osce-pasien-kms.js?v=3" type="module"></script>
+  <link rel="stylesheet" href="/modul/osce-pasien-kms.css?v=4">
+  <script src="/modul/osce-pasien-kms.js?v=4" type="module"></script>
 </head>
 <body class="module-kms">
   <div class="osce-container">
@@ -38,7 +38,7 @@
         <label for="patient-preview-key">Kode akses Preview</label>
         <input type="password" id="patient-preview-key" autocomplete="off">
       </div>
-      <form id="patient-form">
+      <div id="patient-session">
         <div class="patient-voice" id="patient-voice" hidden>
           <button type="button" id="patient-talk" class="patient-primary" aria-pressed="false" hidden>Mulai sesi suara</button>
           <button type="button" id="patient-replay" class="theme-btn" hidden>Dengarkan pasien</button>
@@ -48,34 +48,29 @@
           <p id="patient-voice-status" role="status"></p>
           <p id="patient-voice-notice" role="status" hidden></p>
         </div>
-        <details class="patient-text" open>
-          <summary>Ketik atau periksa transkrip</summary>
-          <label for="patient-question">Pertanyaan untuk pasien</label>
-
-          <textarea id="patient-question" rows="2" maxlength="500" required placeholder="Contoh: Sejak kapan lehernya terasa kaku?"></textarea>
-          <button type="submit" class="theme-btn">Kirim pertanyaan</button>
-        </details>
+        <div class="patient-actions" id="patient-retry-actions" hidden>
+          <button type="button" id="patient-retry" class="theme-btn">Kirim ulang rekaman</button>
+          <button type="button" id="patient-retake" class="theme-btn">Ucapkan ulang</button>
+        </div>
         <div class="patient-actions">
           <button type="button" id="patient-review" class="theme-btn" disabled>Akhiri anamnesis</button>
         </div>
-      </form>
+      </div>
       <p id="patient-status" role="status"></p>
       <a id="patient-login" class="osce-back" href="/api/study-account/login?return=%2Fmodul%2Fosce-pasien-kms.html" hidden>Masuk dengan akun Ruang Belajar ↗</a>
       <section id="patient-summary" hidden>
-        <h2>Tulis rangkumanmu</h2>
-        <p>Catat temuan utama yang kamu dapat dari percakapan.</p>
-        <label for="patient-notes">Rangkuman latihan</label>
-        <textarea id="patient-notes" rows="3" maxlength="2000"></textarea>
+        <h2 tabindex="-1">Akhiri sesi suara?</h2>
+        <p>Tinjau topik anamnesis yang sudah kamu tanyakan.</p>
         <div class="patient-actions">
           <button type="button" id="patient-finish" class="patient-primary">Lihat checklist</button>
-          <button type="button" id="patient-resume" class="theme-btn">Lanjut bertanya</button>
+          <button type="button" id="patient-resume" class="theme-btn">Kembali ke percakapan</button>
         </div>
       </section>
       <section id="patient-results" hidden>
         <h2 tabindex="-1">Checklist anamnesis</h2>
         <p id="patient-count"></p>
         <ul id="patient-checklist"></ul>
-        <p class="patient-note">Checklist meninjau topik pertanyaan. Rangkumanmu tetap tersedia untuk refleksi pribadi.</p>
+        <p class="patient-note">Checklist mencatat topik yang terdeteksi dari pertanyaanmu. Percakapan tetap terlihat di atas.</p>
         <button type="button" id="patient-restart" class="theme-btn">Ulangi latihan</button>
       </section>
     </main>
