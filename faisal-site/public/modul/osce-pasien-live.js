@@ -4,7 +4,6 @@ const start = select('live-start');
 const mute = select('live-mute');
 const end = select('live-end');
 const status = select('live-status');
-const audio = select('live-audio');
 const key = select('patient-preview-key');
 const log = select('patient-log');
 const results = select('patient-results');
@@ -32,10 +31,10 @@ async function configure() {
     const response = await fetch(api, {cache:'no-store', signal:AbortSignal.timeout(8000)});
     const info = await response.json();
     if (!info.liveVoice) {
-      status.textContent = 'OpenAI Realtime belum aktif di Preview ini.';
+      status.textContent = 'Fish Realtime belum aktif di Preview ini.';
       return;
     }
-    if (!navigator.mediaDevices?.getUserMedia || !window.RTCPeerConnection) {
+    if (!navigator.mediaDevices?.getUserMedia || !window.WebSocket || !window.AudioWorkletNode) {
       status.textContent = 'Browser ini belum mendukung sesi suara live.';
       return;
     }
@@ -67,10 +66,11 @@ function disconnect() {
   session = undefined;
   clearTimeout(current.timer);
   clearTimeout(current.connectTimer);
-  current.peer.close();
+  if (current.socket && current.socket.readyState < WebSocket.CLOSING) current.socket.close(1000);
+  current.microphone?.disconnect();
+  clearPlayback(current);
+  current.context.close().catch(() => {});
   current.stream?.getTracks().forEach(track => track.stop());
-  audio.srcObject = null;
-  audio.hidden = true;
   mute.disabled = true;
   mute.textContent = 'Bisukan mikrofon';
 }
@@ -80,6 +80,32 @@ function connectionLost(text) {
   end.disabled = false;
   status.textContent = text + ' Kamu masih bisa melihat checklist atau memulai sesi baru.';
   start.disabled = false;
+}
+
+function clearPlayback(current) {
+  for (const source of current.playing) { try { source.stop(); } catch {} }
+  current.playing.clear();
+  current.nextAudio = 0;
+}
+
+function playAudio(current, encoded) {
+  const bytes = Uint8Array.from(atob(encoded), character => character.charCodeAt(0));
+  const pcm = new DataView(bytes.buffer);
+  const buffer = current.context.createBuffer(1, Math.floor(bytes.length / 2), 24000);
+  const samples = buffer.getChannelData(0);
+  for (let i = 0; i < samples.length; i++) samples[i] = pcm.getInt16(i * 2, true) / 32768;
+  const source = current.context.createBufferSource();
+  source.buffer = buffer;
+  source.connect(current.context.destination);
+  current.playing.add(source);
+  const when = Math.max(current.context.currentTime + .055, current.nextAudio);
+  current.nextAudio = when + buffer.duration;
+  source.onended = () => {
+    current.playing.delete(source);
+    source.disconnect();
+    if (session === current && !checklistPending && !current.playing.size && !current.responseActive) status.textContent = 'Sesi live aktif.';
+  };
+  source.start(when);
 }
 
 function receive(current, raw) {
@@ -96,18 +122,27 @@ function receive(current, raw) {
     case 'response.output_audio_transcript.done':
       message(event.item_id, 'Pasien', event.transcript);
       break;
+    case 'osce.ready':
+      clearTimeout(current.connectTimer);
+      current.ready = true;
+      mute.disabled = end.disabled = false;
+      status.textContent = 'Sesi live aktif.';
+      break;
+    case 'osce.error':
+      connectionLost(event.message);
+      break;
     case 'input_audio_buffer.speech_started':
       status.textContent = 'Mendengarkan pertanyaanmu…';
       break;
-    case 'output_audio_buffer.started':
-      status.textContent = 'Pasien sedang menjawab. Kamu bisa menyela untuk bertanya.';
+    case 'response.output_audio.delta':
+      current.responseActive = true;
+      status.textContent = 'Gadis Ceria sedang menjawab. Kamu bisa menyela.';
+      if (typeof event.delta === 'string' && event.delta) playAudio(current, event.delta);
       break;
-    case 'output_audio_buffer.stopped':
-    case 'output_audio_buffer.cleared':
-      status.textContent = 'Sesi live aktif.';
-      break;
-    case 'error':
-      status.textContent = 'Sesi mengalami gangguan. Kamu bisa mengakhiri sesi dan melihat checklist.';
+    case 'response.done':
+      current.responseActive = false;
+      if (event.response?.status === 'cancelled') clearPlayback(current);
+      if (!current.playing.size) status.textContent = 'Sesi live aktif.';
       break;
   }
 }
@@ -122,9 +157,11 @@ start.addEventListener('click', async () => {
   checklistPending = false;
   let current;
   try {
-    const peer = new RTCPeerConnection();
-    current = {peer};
+    const context = new AudioContext({sampleRate:24000});
+    current = {context, playing:new Set(), nextAudio:0};
     session = current;
+    const resumed = context.resume();
+    resumed.catch(() => {});
     status.textContent = 'Menunggu izin mikrofon…';
     const stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true},video:false});
     if (session !== current) {
@@ -134,41 +171,35 @@ start.addEventListener('click', async () => {
     current.stream = stream;
     const track = stream.getAudioTracks()[0];
     if (!track) throw new Error('Tidak ada mikrofon aktif.');
-    peer.addTrack(track, stream);
-    peer.ontrack = event => {
-      audio.srcObject = event.streams[0] || new MediaStream([event.track]);
-      audio.hidden = false;
-      audio.play().catch(() => {
-        if (session === current) status.textContent = 'Tekan Play untuk mendengarkan pasien.';
-      });
+    await resumed;
+    await context.audioWorklet.addModule('/modul/osce-pasien-live-mic.js?v=1');
+    if (session !== current) return;
+    const url = new URL(api, location.href);
+    url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const socket = new WebSocket(url);
+    current.socket = socket;
+    current.microphone = new AudioWorkletNode(context, 'patient-microphone', {
+      channelCount:1, channelCountMode:'explicit', numberOfOutputs:0
+    });
+    context.createMediaStreamSource(stream).connect(current.microphone);
+    current.microphone.port.onmessage = event => {
+      if (session === current && current.ready && track.enabled &&
+          socket.readyState === WebSocket.OPEN && socket.bufferedAmount < 64_000) socket.send(event.data);
     };
-    peer.onconnectionstatechange = () => {
-      if (session === current && peer.connectionState === 'failed') connectionLost('Koneksi suara terputus.');
+    socket.onopen = () => {
+      if (session === current) socket.send(JSON.stringify({key:key.value.trim(),sampleRate:context.sampleRate}));
     };
-    const channel = peer.createDataChannel('oai-events');
-    channel.onmessage = event => receive(current, event.data);
-    channel.onclose = () => {
-      if (session === current) connectionLost('Percakapan live terputus.');
+    socket.onmessage = event => receive(current, event.data);
+    socket.onclose = () => {
+      if (session === current) connectionLost(current.ready ? 'Sesi Fish Realtime ditutup.' : 'Fish Realtime belum terhubung.');
     };
-    channel.onopen = () => {
-      if (session !== current) return;
-      clearTimeout(current.connectTimer);
-      mute.disabled = end.disabled = false;
-      status.textContent = 'Sesi live aktif.';
-      channel.send(JSON.stringify({type:'response.create', response:{instructions:'Sapa dokter dengan satu kalimat dan sebutkan keluhan utama saja.'}}));
-      current.timer = setTimeout(() => {
-        connectionLost('Waktu latihan enam menit selesai.');
-      }, 360_000);
+    socket.onerror = () => {
+      if (session === current) connectionLost('Sambungan Fish Realtime mengalami gangguan.');
     };
-    status.textContent = 'Menghubungkan sesi suara live…';
-    const offer = await peer.createOffer();
-    await peer.setLocalDescription(offer);
+    status.textContent = 'Menghubungkan ke Fish Realtime…';
     current.connectTimer = setTimeout(() => {
       if (session === current) connectionLost('Sambungan suara belum terbentuk.');
-    }, 25000);
-    const response = await request('live-start', {sdp:offer.sdp});
-    if (session !== current) return;
-    await peer.setRemoteDescription({type:'answer', sdp:await response.text()});
+    }, 24000);
   } catch (error) {
     if (current && session !== current) return;
     disconnect();

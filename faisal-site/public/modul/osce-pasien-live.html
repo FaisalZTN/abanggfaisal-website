@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/celestial.css">
   <link rel="stylesheet" href="/modul/osce-sl4.css">
   <link rel="stylesheet" href="/modul/osce-pasien-kms.css?v=4">
-  <script src="/modul/osce-pasien-live.js?v=1" type="module"></script>
+  <script src="/modul/osce-pasien-live.js?v=2" type="module"></script>
 </head>
 <body class="module-kms">
   <div class="osce-container">
@@ -30,8 +30,8 @@
 
     <main class="patient-panel">
       <h2>Percakapan live</h2>
-      <p>Suara mikrofon dikirim ke OpenAI saat sesi aktif. Gunakan data skenario latihan saja.</p>
-      <p>Pasien memakai suara Indonesia dari model Realtime.</p>
+      <p>Suara mikrofon dikirim ke Fish Audio saat sesi aktif. Gunakan data skenario latihan saja.</p>
+      <p>Pasien memakai suara Gadis Ceria dari Fish Realtime.</p>
       <div id="patient-preview-access" hidden>
         <label for="patient-preview-key">Kode akses Preview</label>
         <input type="password" id="patient-preview-key" autocomplete="off">
@@ -42,7 +42,7 @@
         <button type="button" class="theme-btn" id="live-end" disabled>Akhiri dan lihat checklist</button>
       </div>
       <p id="live-status" role="status">Memeriksa koneksi Preview…</p>
-      <audio id="live-audio" autoplay controls hidden></audio>
+
       <ol id="patient-log" role="log" aria-label="Transkrip percakapan"></ol>
       <section id="patient-results" hidden>
         <h2 tabindex="-1">Checklist anamnesis</h2>
