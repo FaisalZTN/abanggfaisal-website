@@ -1,5 +1,7 @@
 export async function openPatientMicrophone(signal) {
   const context = new AudioContext();
+  // Request audio activation while the start button still has a user gesture.
+  context.resume().catch(() => {});
   let stream;
   function close() {
     stream?.getTracks().forEach(track => track.stop());
@@ -17,13 +19,11 @@ export async function openPatientMicrophone(signal) {
     const track = stream.getAudioTracks()[0];
     if (!track) throw new Error('No audio track available');
     track.enabled = false;
-    await context.resume();
-    if (signal.aborted) return null;
     const source = context.createMediaStreamSource(stream);
     const analyzer = context.createAnalyser();
     analyzer.fftSize = 1024;
     source.connect(analyzer);
-    return {stream, track, analyzer};
+    return {stream, track, analyzer, context};
   } catch (error) {
     signal.removeEventListener('abort', close);
     close();
@@ -32,8 +32,30 @@ export async function openPatientMicrophone(signal) {
   }
 }
 
-export function recordQuestion({stream, track, analyzer}, signal, status) {
-  if (signal.aborted) return Promise.resolve(null);
+export async function wakePatientMicrophone(context) {
+  if (context.state === 'running') return;
+  let timer;
+  try {
+    await Promise.race([
+      context.resume(),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('Audio activation timed out')), 2300);
+      })
+    ]);
+    if (context.state !== 'running') throw new Error('Audio context did not activate');
+  } catch {
+    const error = new Error('Browser requires a gesture to reactivate audio');
+    error.name = 'MicrophoneNeedsGesture';
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function recordQuestion({stream, track, analyzer, context}, signal, status) {
+  if (signal.aborted) return null;
+  await wakePatientMicrophone(context);
+  if (signal.aborted) return null;
   if (track.readyState === 'ended') return Promise.reject(new Error('Microphone disconnected'));
   const samples = new Float32Array(analyzer.fftSize);
   const mimeType = ['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4']
@@ -46,6 +68,7 @@ export function recordQuestion({stream, track, analyzer}, signal, status) {
     let lastSpeech = 0;
     let heard = false;
     let frame;
+    let suspendedSince = 0;
     const stop = () => {
       cancelAnimationFrame(frame);
       if (recorder.state !== 'inactive') recorder.stop();
@@ -69,11 +92,28 @@ export function recordQuestion({stream, track, analyzer}, signal, status) {
     };
     recorder.onerror = disconnected;
     const monitor = now => {
+      if (context.state !== 'running') {
+        suspendedSince ||= now;
+        if (now - suspendedSince > 2300) {
+          clean();
+          stop();
+          const error = new Error('Browser suspended audio input');
+          error.name = 'MicrophoneNeedsGesture';
+          reject(error);
+          return;
+        }
+        frame = requestAnimationFrame(monitor);
+        return;
+      }
+      suspendedSince = 0;
       analyzer.getFloatTimeDomainData(samples);
       const rms = Math.sqrt(samples.reduce((sum, sample) => sum + sample ** 2, 0) / samples.length);
-      if (rms > .017) {
+      if (rms > .009) {
         speakingSince ||= now;
-        if (now - speakingSince >= 120) heard = true;
+        if (!heard && now - speakingSince >= 120) {
+          heard = true;
+          status('Suara terdeteksi. Selesaikan pertanyaanmu…');
+        }
         lastSpeech = now;
       } else {
         speakingSince = 0;

@@ -1,4 +1,4 @@
-import {openPatientMicrophone, recordQuestion} from './osce-pasien-rekam.js';
+import {openPatientMicrophone, recordQuestion, wakePatientMicrophone} from './osce-pasien-rekam.js?v=3';
 
 const element = id => document.getElementById('patient-' + id);
 const form = element('form');
@@ -25,6 +25,7 @@ let microphone;
 let recording;
 let voiceSession;
 let recorderReady;
+let microphoneInput;
 let useServerVoice = false;
 let networkRetries = 0;
 const canRecord = Boolean(navigator.mediaDevices?.getUserMedia && window.MediaRecorder && window.AudioContext);
@@ -44,6 +45,7 @@ if (preview) element('demo').hidden = false;
 const nativeRecognition = !hostedPreview && Recognition;
 const voicePanel = element('voice');
 const retryConnection = element('voice-refresh');
+const resumeMicrophone = element('mic-resume');
 voicePanel.hidden = !(canSpeak || nativeRecognition || hostedPreview || canRecord);
 talk.hidden = !(nativeRecognition || hostedPreview || canRecord);
 replay.hidden = element('audio-label').hidden = !canSpeak;
@@ -148,6 +150,8 @@ function pauseVoice(message = '') {
   voiceSession?.abort();
   voiceSession = undefined;
   recorderReady = undefined;
+  microphoneInput = undefined;
+  resumeMicrophone.hidden = true;
   recording = undefined;
   stopVoice();
   talk.textContent = 'Mulai sesi suara';
@@ -224,6 +228,7 @@ async function listenWithRecorder() {
   const session = voiceSession;
   if (!session || session.signal.aborted) return;
   recording = session;
+  voiceStatus.textContent = 'Mengaktifkan mikrofon…';
   try {
     const microphoneSession = await recorderReady;
     if (session.signal.aborted || !microphoneSession) return;
@@ -238,13 +243,36 @@ async function listenWithRecorder() {
     }
     fromVoice = true;
     await sendQuestion(clip);
-  } catch {
+  } catch (error) {
     if (!session.signal.aborted) {
+      recording = undefined;
+      if (error.name === 'MicrophoneNeedsGesture') {
+        voiceStatus.textContent = 'Browser menjeda mikrofon. Tekan Aktifkan kembali mikrofon untuk melanjutkan.';
+        resumeMicrophone.hidden = false;
+        return;
+      }
       transcript.open = true;
       pauseVoice('Mikrofon terputus atau izinnya belum diberikan. Mulai sesi lagi setelah mikrofon siap.');
     }
   }
 }
+
+resumeMicrophone.addEventListener('click', async () => {
+  const session = voiceSession;
+  if (!session || session.signal.aborted) return;
+  resumeMicrophone.disabled = true;
+  try {
+    if (session.signal.aborted || !microphoneInput) return;
+    await wakePatientMicrophone(microphoneInput.context);
+    if (session.signal.aborted) return;
+    resumeMicrophone.hidden = true;
+    listen();
+  } catch {
+    if (!session.signal.aborted) voiceStatus.textContent = 'Mikrofon belum aktif. Periksa izin lalu coba lagi.';
+  } finally {
+    resumeMicrophone.disabled = false;
+  }
+});
 
 talk.addEventListener('click', () => {
   if (voiceActive) {
@@ -265,14 +293,22 @@ talk.addEventListener('click', () => {
   if (useServerVoice) {
     voiceSession = new AbortController();
     const session = voiceSession;
-    // Request permission inside the start gesture and reuse this stream across all turns.
-    recorderReady = openPatientMicrophone(session.signal).catch(() => {
+    voiceStatus.textContent = 'Menunggu izin mikrofon…';
+    recorderReady = openPatientMicrophone(session.signal).then(ready => {
+      if (!session.signal.aborted) microphoneInput = ready;
+      return ready;
+    }).catch(() => {
       if (!session.signal.aborted) {
         transcript.open = true;
         pauseVoice('Mikrofon belum bisa dibuka. Periksa izin mikrofon lalu mulai ulang.');
       }
       return null;
     });
+    recorderReady.then(ready => {
+      if (!ready || session.signal.aborted) return;
+      if (answered !== 0 || !audio.checked || !speak(['opening'])) listen();
+    });
+    return;
   }
   if (answered !== 0 || !audio.checked || !speak(['opening'])) listen();
 });
