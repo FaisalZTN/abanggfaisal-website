@@ -1,5 +1,6 @@
 import { notePreview, readBlockNote, noteBodyText } from './workroom-note-format.js';
 
+import { geminiLiveToken } from '../gemini-live.mjs';
 import { cbtAdmin, cbtPublic, serveCbt } from '../cbt-store.mjs';
 
 const WORKROOM = '/workroom/';
@@ -3098,6 +3099,17 @@ export default {
     // Skip stale Pages assets while the shop is archived.
     if (url.pathname === '/shop' || url.pathname.startsWith('/shop/')) {
       return new Response(null, {status: 302, headers: {Location: '/', 'Cache-Control': 'no-store'}});
+    }
+    if (url.pathname === '/api/gemini-live-token') {
+      return geminiLiveToken(request, env, /* BUILD_OSCE_LIVE */ {});
+    }
+    if (url.pathname === '/ruang-belajar/osce-live/') {
+      const asset = await env.ASSETS.fetch(request);
+      const headers = new Headers(asset.headers);
+      headers.set('Permissions-Policy', 'camera=(), microphone=(self), geolocation=()');
+      headers.delete('Content-Security-Policy-Report-Only');
+      headers.set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' wss://generativelanguage.googleapis.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+      return new Response(asset.body, {status: asset.status, headers});
     }
     if (url.pathname === osceFeedbackPath) return osceFeedback(request, env);
     if (url.pathname === cbtPublic || url.pathname.startsWith(cbtPublic + '/') || url.pathname.startsWith(cbtAdmin)) {

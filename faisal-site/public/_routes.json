@@ -4,6 +4,8 @@
     "/shop",
     "/shop/*",
     "/ruang-belajar/belajar-osce/feedback/",
+    "/ruang-belajar/osce-live/",
+    "/api/gemini-live-token",
     "/api/study-comments",
     "/api/study-cbt",
     "/api/study-cbt/*",

@@ -78,6 +78,17 @@ Untuk menulis materi OSCE, buka `/admin/` → **Materi OSCE**. Salin ID dari bag
 
 Jika mengedit lewat repositori, simpan satu berkas JSON per topik di `faisal-site/content/study-osce-materials/`. Gunakan contoh draft `ksi-1.json` sebagai format. Untuk melihat isi draf, ikuti [build preview lokal](#build-dan-preview-lokal).
 
+## OSCE Live
+
+Halaman `/ruang-belajar/osce-live/` memakai `templates/osce-live.html`, `osce-live.js`, dan 36 kasus di `osce-live.json`. Gunakan hanya skenario simulasi. Saat live, browser mengirim audio dan pertanyaan langsung ke Gemini. Mode browser memakai pengenal suara perangkat yang bisa menggunakan layanan daring.
+
+1. Di Cloudflare Pages, buka proyek abanggfaisall → Settings → Production → Variables and secrets. Tambahkan **Secret** bernama `GEMINI_API_KEY` dari Google AI Studio. Simpan hanya di Cloudflare.
+2. Model bawaan `gemini-live-1`. Untuk beralih secara manual, isi variabel `GEMINI_LIVE_MODEL` dengan `gemini-4-live`. Variabel `GEMINI_LIVE_VOICE` menerima `auto` (bawaan mengikuti narasumber skenario), `Kore`, `Puck`, `Charon`, `Aoede`, atau `Fenrir`.
+3. Jalankan `python3 check.py` dan `node --test test-gemini-live.mjs` dari `faisal-site`. Setelah persetujuan rilis, gabungkan ke main dan periksa deployment Pages yang baru. Perubahan secret juga memerlukan deployment baru.
+4. Hanya `https://abanggfaisal.my.id` yang bisa meminta token. Lokal dan subdomain Preview memakai simulasi browser. Di situs utama, tekan Mulai Konsultasi dan verifikasi status Gemini Live Aktif, dua giliran percakapan, penutupan, lalu ringkasan checklist.
+
+Worker membatasi awal sesi secara ringan per IP di lokasi Cloudflare selama 15 detik. Ini bukan batas biaya global. Atur kuota proyek di Google AI Studio sesuai kebutuhan. Token berlaku sekali dengan batas waktu mulai 60 detik dan masa berlaku 16 menit. Endpoint tidak menerima pilihan model, instruksi, atau suara dari klien.
+
 ## Mengelola Resep Penyakit
 
 Resep Penyakit (`/ruang-belajar/resep/`): satu JSON per penyakit di `faisal-site/content/study-prescriptions/` (CMS: **Resep Penyakit**; render di `study_prescriptions.py`). Hanya dosis dewasa. Entri `published` wajib punya sumber, `reviewed_on`, dan dosis tiap obat; `review_status` diganti `berlaku` hanya setelah dicek ke PNPK/pedoman profesi. Disclaimer di halaman bersifat permanen.
