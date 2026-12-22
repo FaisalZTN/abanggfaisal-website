@@ -1093,7 +1093,7 @@
     .checkbox-row input { width: 18px; height: 18px; accent-color: var(--accent); }
     .modal-footer { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; padding-top: 6px; }
 
-    .toast {
+    .toast { z-index: 10000 !important;
       position: fixed;
       bottom: 20px;
       right: 20px;
@@ -1427,6 +1427,354 @@
       border-color: var(--sage-border);
     }
     .crit-alert[hidden] { display: none; }
+
+    /* === Interactive Physical Exam Modal (Dokter Penguji OSCE) === */
+    .exam-modal-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface, #fff);
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .exam-modal-card.has-revealed {
+      border-color: color-mix(in srgb, #10b981 45%, var(--border));
+    }
+    .exam-modal-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+    .exam-modal-card-head .btn-ghost {
+      flex-shrink: 0;
+      min-width: 92px;
+      text-align: center;
+    }
+    .exam-modal-card-body {
+      border-top: 1px solid var(--border);
+      padding: 8px 15px 12px;
+      background: color-mix(in srgb, var(--elevated) 55%, transparent);
+    }
+    .exam-revealed-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 7px;
+    }
+    .exam-revealed-item {
+      display: grid;
+      grid-template-columns: minmax(110px, 34%) 1fr;
+      gap: 8px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: color-mix(in srgb, #10b981 8%, transparent);
+      border: 1px solid color-mix(in srgb, #10b981 22%, transparent);
+      animation: examRevealIn 0.25s ease;
+    }
+    .exam-revealed-item.exam-row-flash {
+      background: color-mix(in srgb, #f59e0b 20%, transparent);
+      border-color: color-mix(in srgb, #f59e0b 45%, transparent);
+    }
+    .exam-revealed-label {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .exam-revealed-val {
+      color: var(--text-primary);
+    }
+    @keyframes examRevealIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 640px) {
+      .exam-revealed-item { grid-template-columns: 1fr; gap: 2px; }
+    }
+
+    .exam-modal {
+      width: min(860px, 100%);
+      max-height: min(90dvh, 820px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px;
+      overflow: hidden;
+    }
+    .exam-modal-body {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 4px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .examiner-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+    }
+    .examiner-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 260px;
+    }
+    .examiner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: color-mix(in srgb, var(--indigo, #334155) 14%, transparent);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .examiner-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+      display: inline-block;
+    }
+    .examiner-dot.listening {
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+    }
+    .examiner-dot.speaking {
+      background: #f59e0b;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+    }
+    .examiner-status-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+    .examiner-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .examiner-prompt-form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .examiner-prompt-form input {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface, #fff);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+    }
+    .exam-table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface, #fff);
+    }
+    .exam-cat-header {
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      background: var(--elevated);
+      border-bottom: 1px solid var(--border);
+    }
+    .exam-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .exam-table tr {
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease;
+    }
+    .exam-table tr:last-child {
+      border-bottom: none;
+    }
+    .exam-table tr.exam-row-revealed {
+      background: color-mix(in srgb, #10b981 9%, transparent);
+    }
+    .exam-table tr.exam-row-flash {
+      background: color-mix(in srgb, #f59e0b 22%, transparent);
+    }
+    .exam-table td {
+      padding: 9px 12px;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    .exam-col-label {
+      width: 31%;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .exam-col-value {
+      color: var(--text-primary);
+    }
+    .exam-masked {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .exam-col-action {
+      width: 84px;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .exam-modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .exam-progress-note {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+    @media (max-width: 640px) {
+      .exam-col-label { width: 38%; }
+      .exam-table td { padding: 8px 9px; font-size: 0.81rem; }
+      .exam-modal-footer > .btn-primary { width: 100%; }
+    }
+
+    /* === Progressive Identity Reveal Chips === */
+    .demo-reveal-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 4px;
+      min-height: 24px;
+    }
+    .demo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid color-mix(in srgb, #10b981 40%, var(--border));
+      background: color-mix(in srgb, #10b981 12%, transparent);
+      color: var(--text-primary);
+      animation: demoPopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .demo-pill-hidden {
+      border: 1px dashed var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-style: italic;
+    }
+    @keyframes demoPopIn {
+      0% { opacity: 0; transform: scale(0.82) translateY(4px); }
+      70% { opacity: 1; transform: scale(1.04) translateY(0); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    #patientPortrait.portrait-dpr-ian {
+      background-color: transparent !important;
+      background-size: contain !important;
+      background-position: center bottom !important;
+      background-repeat: no-repeat !important;
+      border: none !important;
+      box-shadow: none !important;
+      filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.22));
+    }
+    #patientPortrait.portrait-dpr-ian .lips,
+    #patientPortrait.portrait-dpr-ian::before,
+    #patientPortrait.portrait-dpr-ian::after {
+      display: none !important;
+      content: none !important;
+      opacity: 0 !important;
+    }
+    #patientPortrait.portrait-dpr-ian.talking {
+      box-shadow: none !important;
+      filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.50)) drop-shadow(0 0 22px rgba(244, 63, 94, 0.28));
+    }
+
+    /* === Superstar Sparkle Burst (Christian Yu / DPR IAN) === */
+    #portraitWrap {
+      position: relative;
+    }
+    .superstar-layer {
+      position: absolute;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 9998;
+    }
+    .superstar-star {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      font-size: var(--sz, 20px);
+      color: var(--col, #fde047);
+      text-shadow: 0 0 10px rgba(253, 224, 71, 0.9), 0 0 22px rgba(255, 255, 255, 0.75);
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.3);
+      animation: superstarBurst var(--dur, 1.9s) cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) forwards;
+    }
+    @keyframes superstarBurst {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.25) rotate(0deg); }
+      20% { opacity: 1; }
+      75% { opacity: 1; }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -60px))) scale(1.25) rotate(var(--rot, 140deg)); }
+    }
+    #portraitWrap.superstar-aura #patientPortrait.portrait-dpr-ian {
+      filter: drop-shadow(0 0 18px rgba(253, 224, 71, 0.95)) drop-shadow(0 0 36px rgba(167, 139, 250, 0.75)) brightness(1.08);
+      transform: scale(1.04);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+    .superstar-banner {
+      position: absolute;
+      transform: translateX(-50%);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1e1b4b;
+      background: linear-gradient(90deg, #fde047, #fef08a, #f9a8d4, #fde047);
+      background-size: 200% 100%;
+      box-shadow: 0 4px 18px rgba(253, 224, 71, 0.55);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 9999;
+      animation: superstarBannerIn 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes superstarBannerIn {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.8); }
+      14% { opacity: 1; transform: translate(-50%, 0) scale(1.05); }
+      24% { transform: translate(-50%, 0) scale(1); }
+      82% { opacity: 1; transform: translate(-50%, -2px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -12px) scale(0.95); }
+    }
   </style>
 </head>
 <body>
@@ -1439,7 +1787,7 @@
         <span class="osce-eyebrow-sep" aria-hidden="true">/</span>
         <span>Skill Lab 4 (2026)</span>
         <span class="osce-eyebrow-sep" aria-hidden="true">/</span>
-        <span>36 Skenario Anamnesis</span>
+        <span>37 Skenario Anamnesis</span>
       </div>
       <div class="header-actions">
         <span id="statusChip" class="status-badge" hidden role="status" aria-live="polite">
@@ -1456,11 +1804,11 @@
     <nav class="topic-tabs" aria-labelledby="topicLabel">
       <button type="button" class="topic-tab active" aria-pressed="true" data-filter="ALL">
         Semua Skenario
-        <small>36 kasus lintas blok</small>
+        <small>37 kasus lintas blok</small>
       </button>
       <button type="button" class="topic-tab" aria-pressed="false" data-filter="KMS">
         Blok KMS (Muskuloskeletal)
-        <small>12 skenario klinis</small>
+        <small>13 skenario klinis</small>
       </button>
       <button type="button" class="topic-tab" aria-pressed="false" data-filter="KSI">
         Blok KSI (Kulit, Mata, THT)
@@ -1475,9 +1823,9 @@
     <section class="section-card" aria-label="Daftar skenario pasien">
       <div class="library-bar">
         <div class="library-bar-title">
-          <span id="libraryCountTag" class="section-tag" style="margin:0;">36 Kasus</span>
+          <span id="libraryCountTag" class="section-tag" style="margin:0;">37 Kasus</span>
           <span>Pilih pasien simulasi</span>
-          <span id="libraryProgressTag" class="library-progress">0/36 selesai</span>
+          <span id="libraryProgressTag" class="library-progress">0/37 selesai</span>
         </div>
         <div class="library-controls">
           <label for="searchScenarioInput" style="position:absolute;left:-9999px;">Cari nama pasien atau keluhan</label>
@@ -1537,6 +1885,7 @@
               <button type="button" id="muteBtn" class="btn-ghost" disabled>Matikan Mikrofon</button>
               <button type="button" id="pushTalkBtn" class="btn-ghost" style="display:none;" disabled>Bicara (Mode Browser)</button>
               <button type="button" id="finishNowBtn" class="btn-ghost" disabled>Selesai &amp; Evaluasi</button>
+              <button type="button" id="openExamModalBtn" class="btn-ghost">Pemeriksaan Fisik</button>
               <div class="timer-group">
                 <label for="durationSelect" style="position:absolute;left:-9999px;">Durasi hitung mundur stasi</label>
                 <select id="durationSelect" class="timer-select" aria-label="Durasi hitung mundur stasi">
@@ -1612,7 +1961,7 @@
           </div>
         </div>
 
-        <p class="panel-note">Sumber skenario: Blok KMS 2026 (12), Blok KSI 2026 (12), dan Blok KNP 2026 (12).</p>
+        <p class="panel-note">Sumber skenario: Blok KMS 2026 (12 + 1 variasi), Blok KSI 2026 (12), dan Blok KNP 2026 (12).</p>
       </aside>
     </div>
   </div>
@@ -1620,7 +1969,7 @@
   <footer class="osce-footer">
     <div>
       <strong>OSCE Live</strong>
-      <span>36 skenario anamnesis · KMS, KSI &amp; KNP</span>
+      <span>37 skenario anamnesis · KMS, KSI &amp; KNP</span>
     </div>
     <a href="/ruang-belajar/#dukungan">@@coffee@@ Traktir kopi</a>
   </footer>
@@ -1723,6 +2072,43 @@
     </div>
   </div>
 
+    </div>
+  </div>
+
+
+  <!-- Interactive Physical Exam Modal (Dokter Penguji OSCE) -->
+  <div id="examModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="examModalTitle">
+    <div class="modal exam-modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="examModalTitle">Pemeriksaan Fisik — Dokter Penguji OSCE</h2>
+          <p style="font-size:0.83rem;color:var(--text-secondary);margin-top:2px;">Sebutkan pemeriksaan yang ingin diminta lewat suara atau ketik di bawah — hasil akan muncul di kartu terkait bersamaan dengan suara penguji.</p>
+        </div>
+        <button type="button" id="closeExamModalTopBtn" class="btn-ghost btn-sm" aria-label="Tutup panel pemeriksaan">Tutup</button>
+      </div>
+
+      <div class="examiner-bar">
+        <div class="examiner-info">
+          <span class="examiner-badge"><span id="examinerDot" class="examiner-dot"></span>Penguji (Pria Berat)</span>
+          <span id="examinerStatusText" class="examiner-status-text">Siap memberikan data pemeriksaan sesuai permintaan dokter.</span>
+        </div>
+        <div class="examiner-controls">
+          <button type="button" id="examMicToggleBtn" class="btn-ghost btn-sm">Mulai Mic Penguji</button>
+        </div>
+      </div>
+
+      <form id="examRequestForm" class="examiner-prompt-form" autocomplete="off">
+        <label for="examRequestInput" style="position:absolute;left:-9999px;">Ketik permintaan pemeriksaan</label>
+        <input id="examRequestInput" type="text" placeholder="Ketik pemeriksaan yang diminta..." />
+        <button type="submit" class="btn-ghost btn-sm">Minta Data</button>
+      </form>
+
+      <div id="examModalBody" class="exam-modal-body"></div>
+
+      <div class="exam-modal-footer">
+        <span id="examProgressNote" class="exam-progress-note">0/0 data dibuka</span>
+        <button type="button" id="endExamResumeBtn" class="btn-primary">Sudahi Pemeriksaan &amp; Lanjut Mode Voice</button>
+      </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 </body>
