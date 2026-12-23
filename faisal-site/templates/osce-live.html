@@ -2153,6 +2153,33 @@
       border: 1px solid var(--sage-border);
       color: var(--sage);
     }
+    #examPhoto {
+      width: min(620px, 94vw);
+      max-height: 90dvh;
+      margin: auto;
+      padding: 0 16px 16px;
+      color: var(--text-primary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+    }
+    #examPhoto::backdrop { background: rgb(4 9 35 / 72%); }
+    #examPhoto header {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 0;
+      background: var(--bg-card);
+    }
+    #examPhoto .exam-revealed-item { grid-template-columns: minmax(0, 1fr); }
+    #examPhoto .otoscopy-preview-wrap { justify-content: center; }
+    #examPhoto .otoscopy-figure img { width: min(50vw, 220px); height: auto; aspect-ratio: 1; }
+    #examPhoto textarea { width: 100%; min-width: 0; }
+    #examPhoto .derma-exam-card { margin: 0; padding: 0; }
   </style>
 </head>
 <body>
@@ -2457,6 +2484,13 @@
 
 
   <!-- Interactive Physical Exam Modal (Dokter Penguji OSCE) -->
+  <dialog id="examPhoto" aria-labelledby="examPhotoTitle">
+    <header>
+      <strong id="examPhotoTitle"></strong>
+      <form method="dialog"><button class="btn-ghost btn-sm">Tutup</button></form>
+    </header>
+    <div id="examPhotoContent"></div>
+  </dialog>
   <div id="examModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="examModalTitle">
     <div class="modal exam-modal">
       <div class="modal-header">
