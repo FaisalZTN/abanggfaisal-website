@@ -818,12 +818,36 @@
   const photoDialog = document.getElementById('examPhoto');
   const photoContent = document.getElementById('examPhotoContent');
   let photoItems = [];
+  let photoAnswerRow = '';
+  photoDialog.addEventListener('animationend', event => {
+    if (event.target === photoDialog && !event.pseudoElement && event.animationName === 'examPhotoFadeOut') {
+      photoDialog.close();
+    }
+  });
   photoDialog.addEventListener('close', () => {
     if (photoDialog.open) return;
+    photoDialog.classList.remove('is-returning');
     photoItems = [];
     photoContent.replaceChildren();
-    if (state.examModalOpen) renderExamModalTable();
+    if (state.examModalOpen) {
+      renderExamModalTable();
+      const answer = document.getElementById(photoAnswerRow);
+      if (answer) {
+        answer.tabIndex = -1;
+        answer.focus({ preventScroll: true });
+        answer.scrollIntoView({ block: 'nearest' });
+      }
+    }
+    photoAnswerRow = '';
   });
+
+  function finishPhotoInterpretation(item) {
+    photoAnswerRow = 'row-' + item.id;
+    renderExamModalTable();
+    renderExams();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) photoDialog.close();
+    else photoDialog.classList.add('is-returning');
+  }
 
   function requestedPhotos(sc, phrase) {
     const q = normalizeSpeechText(phrase);
@@ -950,11 +974,7 @@
               state.dermaKeyUnlocked[sc.id] = true;
               if (!state.revealedExams[sc.id]) state.revealedExams[sc.id] = {};
               state.revealedExams[sc.id][revealedItems[0].catIdx] = true;
-              renderExamModalTable();
-              renderExams();
-              const speech = revealedItems.map(it => formatForSpeechIndonesian(it.value)).join(' ');
-              if (state.liveExam) sendExamText('Kunci jawaban kulit dibuka. Bacakan temuan berikut: ' + speech);
-              else speakExaminer(speech, true);
+              finishPhotoInterpretation(revealedItems[0]);
             };
             form.addEventListener('submit', (e) => {
               e.preventDefault();
@@ -1058,11 +1078,7 @@
                   state.otoKeyUnlocked[sc.id][item.id] = true;
                   if (!state.revealedExams[sc.id]) state.revealedExams[sc.id] = {};
                   state.revealedExams[sc.id][item.catIdx] = true;
-                  renderExamModalTable();
-                  renderExams();
-                  const speech = formatForSpeechIndonesian(item.value);
-                  if (state.liveExam) sendExamText('Kunci jawaban otoskopi dibuka. Bacakan temuan berikut: ' + speech);
-                  else speakExaminer(speech, true);
+                  finishPhotoInterpretation(item);
                 };
                 form.addEventListener('submit', (e) => {
                   e.preventDefault();
@@ -1323,6 +1339,7 @@
       };
       let question = '';
       let answer = '';
+      let photoTurn = false;
       ws.binaryType = 'arraybuffer';
       ws.onmessage = event => {
         if (!active()) return;
@@ -1340,20 +1357,26 @@
         if (turn.interrupted) {
           clearQueuedAudio();
           question = answer = '';
+          photoTurn = false;
         }
         question += turn.inputTranscription?.text || '';
-        answer += turn.outputTranscription?.text || '';
-        if (answer) updateExaminerIndicator('speaking', answer);
-        for (const part of turn.modelTurn?.parts || []) {
-          if (!examinerMuted && part.inlineData?.mimeType?.startsWith('audio/')) queuePcm24kAudio(part.inlineData.data);
+        // Use Gemini's transcription during photo interpretation, without playing its reply.
+        photoTurn ||= photoDialog.open;
+        if (!photoTurn) {
+          answer += turn.outputTranscription?.text || '';
+          if (answer) updateExaminerIndicator('speaking', answer);
+          for (const part of turn.modelTurn?.parts || []) {
+            if (!examinerMuted && part.inlineData?.mimeType?.startsWith('audio/')) queuePcm24kAudio(part.inlineData.data);
+          }
         }
         if (turn.turnComplete) {
           flushPreBuffer();
           state.receivingAudio = false;
           if (question.trim()) processExamRequest(question, true);
           if (!active()) return;
-          examStatus(answer.trim());
+          examStatus(photoTurn ? '' : answer.trim());
           question = answer = '';
+          photoTurn = false;
         }
       };
     }
@@ -1550,21 +1573,6 @@
     if (!state.otoKeyUnlocked[sc.id]) state.otoKeyUnlocked[sc.id] = {};
     const lockedDerma = !state.dermaKeyUnlocked[sc.id] && items.some(it => isDermaStatusLokalisItem(sc, it));
     const lockedOtoItems = items.filter(it => isOtoscopyGatedItem(sc, it) && !state.otoKeyUnlocked[sc.id][it.id]);
-    const hasLockedOto = lockedOtoItems.length > 0;
-    const unlockedItems = items.filter(it =>
-      !(lockedDerma && isDermaStatusLokalisItem(sc, it)) &&
-      !(isOtoscopyGatedItem(sc, it) && !state.otoKeyUnlocked[sc.id][it.id])
-    );
-    const speechParts = unlockedItems.map(it => formatForSpeechIndonesian(it.value));
-    if (lockedDerma && hasLockedOto) {
-      speechParts.push('Silakan interpretasikan gambar terlebih dahulu, Dok.');
-    } else if (lockedDerma) {
-      speechParts.push('Silakan interpretasikan foto kulit terlebih dahulu, Dok.');
-    } else if (hasLockedOto) {
-      speechParts.push('Gambar otoskopi sudah ditampilkan. Silakan interpretasikan terlebih dahulu, Dok.');
-    }
-    const speech = speechParts.join(' ');
-
     if (!state.revealedExams[sc.id]) state.revealedExams[sc.id] = {};
     items.forEach(item => {
       item.requested = true;
@@ -1580,23 +1588,20 @@
     renderExamModalTable();
     if (photoItems.length) {
       document.getElementById('examPhotoTitle').textContent = DERMA_IMAGES[sc.id] ? 'Foto kulit' : 'Foto otoskopi';
-      if (!photoDialog.open) photoDialog.showModal();
+      if (!photoDialog.open) {
+        photoDialog.classList.remove('is-returning');
+        if (state.liveExam) clearQueuedAudio();
+        photoDialog.showModal();
+      }
       photoDialog.scrollTop = 0;
     }
     const firstRow = document.getElementById('row-' + items[0].id);
     if (firstRow && !photoDialog.open) {
       setTimeout(() => firstRow.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
     }
-    if (!fromMic) {
-      if (state.liveExam) {
-        if (lockedDerma || hasLockedOto) {
-          sendExamText('Gambar pemeriksaan sudah ditampilkan. Jangan sebutkan temuan atau diagnosis dulu; minta dokter menginterpretasikan gambar terlebih dahulu.');
-        } else {
-          sendExamText(items.map(item => item.label).join(', '));
-        }
-      } else {
-        speakExaminer(speech, true);
-      }
+    if (!fromMic && !photoItems.length) {
+      if (state.liveExam) sendExamText(items.map(item => item.label).join(', '));
+      else speakExaminer(items.map(item => formatForSpeechIndonesian(item.value)).join(' '), true);
     }
     setTimeout(() => {
       state.lastFlashedExamId = null;
@@ -1609,7 +1614,7 @@
 
   function processExamRequest(rawPhrase, fromMic = false) {
     const q = normalizeSpeechText(rawPhrase);
-    if (!q) return;
+    if (!q || photoDialog.classList.contains('is-returning')) return;
     // Allow closing by voice if doctor says "sudahi pemeriksaan"
     if (/\b(pemeriksaan\s+(?:nya\s+)?(?:sudah|udah|telah)?\s*selesai|sudahi\s+pemeriksaan|selesai\s+pemeriksaan|cukup\s+pemeriksaan|pemeriksaan\s+cukup|kembali\s+ke\s+pasien|lanjut\s+edukasi)\b/.test(q)) {
       closeExamModalAndResume(true);
@@ -1653,11 +1658,7 @@
         state.dermaKeyUnlocked[sc.id] = true;
         if (!state.revealedExams[sc.id]) state.revealedExams[sc.id] = {};
         state.revealedExams[sc.id][revealedDermaItems[0].catIdx] = true;
-        renderExamModalTable();
-        renderExams();
-        const speech = revealedDermaItems.map(it => formatForSpeechIndonesian(it.value)).join(' ');
-        if (state.liveExam) sendExamText('Kunci jawaban kulit dibuka. Bacakan temuan berikut: ' + speech);
-        else speakExaminer(speech, true);
+        finishPhotoInterpretation(revealedDermaItems[0]);
         return;
       }
     }
@@ -1684,11 +1685,7 @@
         state.otoKeyUnlocked[sc.id][it.id] = true;
         state.revealedExams[sc.id][it.catIdx] = true;
       });
-      renderExamModalTable();
-      renderExams();
-      const speech = targets.map(it => formatForSpeechIndonesian(it.value)).join(' ');
-      if (state.liveExam) sendExamText('Kunci jawaban otoskopi dibuka. Bacakan temuan berikut: ' + speech);
-      else speakExaminer(speech, true);
+      finishPhotoInterpretation(targets[0]);
       return;
     }
 
