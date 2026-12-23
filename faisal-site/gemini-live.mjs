@@ -1,5 +1,5 @@
 const site = 'https://abanggfaisal.my.id';
-const models = ['gemini-live-1', 'gemini-4-live', 'gemini-3.8-live', 'gemini-2.5-flash-native-audio-dialog'];
+const models = ['gemini-live-1', 'gemini-4-live', 'gemini-3.8-live'];
 const voices = ['auto', 'Achernar', 'Achird', 'Algenib', 'Algieba', 'Alnilam', 'Aoede', 'Autonoe', 'Callirrhoe', 'Charon', 'Despina', 'Enceladus', 'Erinome', 'Fenrir', 'Gacrux', 'Iapetus', 'Kore', 'Laomedeia', 'Leda', 'Orus', 'Puck', 'Pulcherrima', 'Rasalgethi', 'Sadachbia', 'Sadaltager', 'Schedar', 'Sulafat', 'Umbriel', 'Vindemiatrix', 'Zephyr', 'Zubenelgenubi'];
 const inFlight = new Set();
 

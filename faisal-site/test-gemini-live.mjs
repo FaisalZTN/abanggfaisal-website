@@ -180,15 +180,15 @@ test('kuota dan kegagalan socket melanjutkan urutan satu kali tanpa mengganti su
   const start = model => issue('192.0.2.201', {body:JSON.stringify({scenarioId:'knp-07', model})});
   assert.equal((await (await start()).json()).model,'gemini-3.8-live');
   assert.equal((await start('gemini-4-live')).status,429);
-  assert.equal((await (await start('gemini-2.5-flash-native-audio-dialog')).json()).model,'gemini-2.5-flash-native-audio-dialog');
+  assert.equal((await start('gemini-2.5-flash-native-audio-dialog')).status,400);
   assert.equal((await start()).status,429);
-  assert.deepEqual(calls,['models/gemini-live-1','models/gemini-4-live','models/gemini-3.8-live','models/gemini-2.5-flash-native-audio-dialog']);
+  assert.deepEqual(calls,['models/gemini-live-1','models/gemini-4-live','models/gemini-3.8-live']);
 });
 
-test('kuota habis mulai dari model ketiga berhenti setelah model keempat', async t => {
+test('kuota habis pada model ketiga mengakhiri percobaan', async t => {
   const provider = t.mock.method(globalThis,'fetch',async () => new Response('',{status:429}));
   const res = await issue('192.0.2.202',{body:JSON.stringify({scenarioId:'kms-01',model:'gemini-3.8-live'})});
-  assert.equal(provider.mock.callCount(),2);
+  assert.equal(provider.mock.callCount(),1);
   assert.deepEqual(await res.json(),{error:'provider_quota'});
 });
 

@@ -12,7 +12,7 @@
     "defaultVoice": "Leda",
     "gender": "female",
     "isAllo": false,
-    "doorNote": "Nn. Dinda Amelia (Perempuan, 21 Tahun · Mahasiswi · Banjarmasin) datang dengan keluhan utama: Nyeri dan kaku pada leher belakang. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Nyeri dan kaku pada leher belakang. Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, saya kemarin habis begadang nugas lalu ketiduran miring di sofa pakai bantal tinggi, bangun-bangun leher kiri langsung kaku dan pegal.",
     "diagnosis": "Chronic Neck Overuse / Spasme Otot Trapezius Sinistra (Acute Neck Strain)",
     "differentials": [
@@ -712,7 +712,7 @@
     "defaultVoice": "Achird",
     "gender": "male",
     "isAllo": false,
-    "doorNote": "Tn. Rizky Ramadhan (Laki-laki, 28 Tahun · Desainer grafis / pekerja kantoran · Banjarmasin) datang dengan keluhan utama: Nyeri pegal di punggung bawah. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Nyeri pegal di punggung bawah. Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, pinggang saya cuma pegal saja habis bantu angkat kardus pindahan kemarin, tidak menjalar ke kaki kok, cuma saya khawatir salah urat.",
     "diagnosis": "Mechanical Low Back Pain Nonspesifik (Acute Lumbar Muscle Strain)",
     "differentials": [
@@ -1063,7 +1063,7 @@
     "defaultVoice": "Sadachbia",
     "gender": "male",
     "isAllo": false,
-    "doorNote": "Sdr. Fajar Maulana (Laki-laki, 24 Tahun · Mahasiswa / pekerja paruh waktu di kafe · Banjarmasin) datang dengan keluhan utama: Nyeri dan bengkak ringan di pergelangan kaki kiri bagian luar. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Nyeri dan bengkak ringan di pergelangan kaki kiri bagian luar. Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, kemarin kaki kiri saya kepleset terus agak nekuk ke dalam di tangga. Masih bisa dipakai jalan sih, cuma bagian luarnya agak bengkak dan ngilu. Ini nggak patah kan ya?",
     "diagnosis": "Sprain Pergelangan Kaki Lateral Sinistra Grade I (Ligamen Talofibular Anterior)",
     "differentials": [
@@ -1413,7 +1413,7 @@
     "defaultVoice": "Despina",
     "gender": "female",
     "isAllo": false,
-    "doorNote": "Ny. Dewi Lestari (Perempuan, 45 Tahun · Guru sekolah dasar · Banjarmasin) datang dengan keluhan utama: Nyeri pada telapak kaki bagian tumit kanan. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Nyeri pada telapak kaki bagian tumit kanan. Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, tumit kanan saya sakit sekali seperti ketusuk waktu langkah pertama bangun tidur pagi, tapi lama-lama dipakai jalan agak enakan sendiri.",
     "diagnosis": "Fasciitis Plantar Dekstra",
     "differentials": [
@@ -1761,7 +1761,7 @@
     "defaultVoice": "Laomedeia",
     "gender": "female",
     "isAllo": false,
-    "doorNote": "Ny. Nisa Fauziah (Perempuan, 29 Tahun · Ibu rumah tangga · Banjarmasin) datang dengan keluhan utama: Nyeri di pergelangan tangan kanan sisi ibu jari. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Nyeri di pergelangan tangan kanan sisi ibu jari. Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, sejak bayi saya makin berat, pergelangan tangan kanan saya dekat jempol sering nyeri sekali pas dipakai ngangkat bayi atau meras baju.",
     "diagnosis": "DeQuervain Tenosynovitis Dekstra",
     "differentials": [
@@ -2110,7 +2110,7 @@
     "defaultVoice": "Puck",
     "gender": "male",
     "isAllo": false,
-    "doorNote": "Sdr. Dimas Kurniawan (Laki-laki, 22 Tahun · Mahasiswa · Banjarmasin) datang dengan keluhan utama: Nyeri di bagian belakang paha kanan. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Nyeri di bagian belakang paha kanan. Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, saya sempat dengar seperti bunyi kecil terus paha belakang langsung tertarik kencang pas saya lari sprint tanpa pemanasan.",
     "diagnosis": "Hamstring Strain Grade II / Sindrom Tuberositas Ischii Dekstra",
     "differentials": [
@@ -2463,7 +2463,7 @@
     "defaultVoice": "Callirrhoe",
     "gender": "female",
     "isAllo": false,
-    "doorNote": "Ny. Sri Wahyuni (Perempuan, 38 Tahun · Penjahit rumahan · Banjarmasin) datang dengan keluhan utama: Nyeri dan kesemutan pada telapak tangan hingga tiga jari pertama kanan. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Nyeri dan kesemutan pada telapak tangan hingga tiga jari.... Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, sakit dan kesemutannya paling parah pas tengah malam sampai saya kebangun, biasanya baru agak enakan kalau tangannya saya kibas-kibaskan.",
     "diagnosis": "Carpal Tunnel Syndrome (CTS) Dekstra",
     "differentials": [
@@ -2819,7 +2819,7 @@
     "defaultVoice": "Kore",
     "gender": "female",
     "isAllo": false,
-    "doorNote": "Ny. Ratna Sari (Perempuan, 54 Tahun · Ibu rumah tangga · Banjarmasin) datang dengan keluhan utama: Nyeri dan kaku pada bahu kiri. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Nyeri dan kaku pada bahu kiri. Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, bahu kiri saya ini kaku terus, bahkan waktu suami saya bantu angkatkan tangan saya juga tetap mentok dan sakit sekali. Apa ada hubungannya dengan penyakit gula saya?",
     "diagnosis": "Frozen Shoulder (Kapsulitis Adhesiva) Sinistra e.c. Diabetes Melitus Tipe 2",
     "differentials": [
@@ -3175,7 +3175,7 @@
     "defaultVoice": "Gacrux",
     "gender": "female",
     "isAllo": false,
-    "doorNote": "Ny. Hj. Maimunah (Perempuan, 62 Tahun · Pedagang warung kelontong di pasar · Banjarmasin) datang dengan keluhan utama: Nyeri dan kaku pada kedua lutut, terutama lutut kanan. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Nyeri dan kaku pada kedua lutut, terutama lutut kanan. Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, lutut saya kaku kalau baru bangun tidur sekitar 10 menit saja, tapi kalau dipakai jalan jauh atau mau naik tangga malah tambah sakit dan bunyi kretek-kretek.",
     "diagnosis": "Osteoartritis Genu Bilateral (Derajat Sedang pada Lutut Kanan)",
     "differentials": [
@@ -3529,7 +3529,7 @@
     "defaultVoice": "Rasalgethi",
     "gender": "male",
     "isAllo": false,
-    "doorNote": "Tn. Bambang Suryadi (Laki-laki, 46 Tahun · Staf administrasi · Banjarmasin) datang dengan keluhan utama: Nyeri leher belakang yang menjalar ke bahu dan lengan kanan. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Nyeri leher belakang yang menjalar ke bahu dan lengan kanan. Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, kalau saya batuk atau bersin, kok rasanya seperti ada setrum menjalar dari leher sampai ke jari jempol kanan saya ya?",
     "diagnosis": "Radikulopati Servikalis Dekstra (Susp. Hernia Nukleus Pulposus / HNP Servikalis C5-C6)",
     "differentials": [
@@ -3883,7 +3883,7 @@
     "defaultVoice": "Schedar",
     "gender": "male",
     "isAllo": false,
-    "doorNote": "Tn. Hendra Pratama (Laki-laki, 39 Tahun · Kurir paket ekspedisi · Banjarmasin) datang dengan keluhan utama: Nyeri punggung bawah yang menjalar ke tungkai kiri. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Nyeri punggung bawah yang menjalar ke tungkai kiri. Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, saya takut sekali, ini bukan saraf kejepit yang bisa bikin lumpuh atau tidak bisa tahan kencing kan?",
     "diagnosis": "Hernia Nukleus Pulposus (HNP) Lumbalis L4-L5 dengan Sciatica Sinistra",
     "differentials": [
@@ -4238,7 +4238,7 @@
     "defaultVoice": "Alnilam",
     "gender": "male",
     "isAllo": false,
-    "doorNote": "Tn. Arif Rachman (Laki-laki, 41 Tahun · Pegawai bank · Banjarmasin) datang dengan keluhan utama: Nyeri mendadak di bagian belakang pergelangan kaki kanan. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Nyeri mendadak di bagian belakang pergelangan kaki kanan. Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, rasanya seperti ada yang nendang betis belakang saya keras sekali sampai bunyi 'pop', pas saya lihat ke belakang tidak ada orang sama sekali.",
     "diagnosis": "Ruptur Tendon Achilles Dekstra",
     "differentials": [
@@ -4592,7 +4592,7 @@
     "defaultVoice": "Puck",
     "gender": "male",
     "isAllo": false,
-    "doorNote": "Tn. Rizky Ramadhan (Laki-laki, 22 tahun · Mahasiswa & pengemudi ojek daring · Banjarmasin Utara) datang dengan keluhan utama: Bercak keputihan bersisik halus di punggung atas dan dada yang terasa gatal ringan sejak 1 bulan lalu. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Bercak keputihan bersisik halus di punggung atas dan dada.... Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Pasien khawatir bercaknya adalah penyakit menular berat atau vitiligo dan berharap bercak bisa hilang seperti warna kulit semula.",
     "diagnosis": "Pitiriasis Versikolor (Panu)",
     "differentials": [
@@ -4949,7 +4949,7 @@
     "defaultVoice": "Aoede",
     "gender": "female",
     "isAllo": false,
-    "doorNote": "Ny. Siti Aminah (Perempuan, 34 tahun · Ibu rumah tangga & pemilik warung makan · Banjarmasin Timur) datang dengan keluhan utama: Ruam kemerahan berbentuk cincin yang sangat gatal di lengan bawah kanan dan leher belakang sejak 2 minggu lalu. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Ruam kemerahan berbentuk cincin yang sangat gatal di.... Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Pasien mengira ini alergi bumbu dapur dan ingin obat yang cepat menghilangkan gatal serta mencegah menular ke anak.",
     "diagnosis": "Tinea Korporis",
     "differentials": [
@@ -5308,7 +5308,7 @@
     "defaultVoice": "Zubenelgenubi",
     "gender": "male",
     "isAllo": false,
-    "doorNote": "Sdr. Bintang Pratama (Laki-laki, 27 tahun · Pegawai toko bangunan (kontak semen & cat) · Banjarmasin Selatan) datang dengan keluhan utama: Bercak merah disertai bintil berisi cairan yang sangat gatal di pergelangan tangan kiri dan punggung kedua tangan sejak 4 hari lalu. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Bercak merah disertai bintil berisi cairan yang sangat.... Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Pasien mengira digigit serangga malam hari dan meminta suntikan agar gatal langsung hilang.",
     "diagnosis": "Dermatitis Kontak Alergi (DKA)",
     "differentials": [
@@ -5666,7 +5666,7 @@
     "defaultVoice": "Algenib",
     "gender": "male",
     "isAllo": false,
-    "doorNote": "Tn. Hendra Kusuma (Laki-laki, 58 tahun · Pensiunan guru · Banjarmasin Tengah) datang dengan keluhan utama: Nyeri seperti terbakar dan lenting-lenting berkelompok di dada kanan yang menjalar ke punggung kanan sejak 2 hari lalu. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Nyeri seperti terbakar dan lenting-lenting berkelompok di.... Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Pasien takut menderita penyakit jantung atau \"dompo\" berbahaya yang tidak bisa sembuh, dan khawatir menulari cucunya.",
     "diagnosis": "Herpes Zoster Torakalis Tanpa Komplikasi",
     "differentials": [
@@ -6027,7 +6027,7 @@
     "defaultVoice": "Sulafat",
     "gender": "female",
     "isAllo": true,
-    "doorNote": "Ibu dari An. Raka Mahendra mendampingi An. Raka Mahendra (Laki-laki, 9 tahun · Pelajar SD (didampingi ibu) · Banjarmasin Selatan) dengan keluhan utama: Kedua mata merah disertai kotoran mata kental kekuningan yang membuat kelopak mata lengket saat bangun tidur sejak 3 hari lalu. Lakukan alloanamnesis/heteroanamnesis terarah dan tentukan diagnosis banding.",
+    "doorNote": "Pasien datang bersama pendamping dengan keluhan utama: Kedua mata merah disertai kotoran mata kental kekuningan.... Lakukan alloanamnesis/heteroanamnesis terarah, gali identitas pasien, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Ibu pasien khawatir penyakit ini merusak penglihatan anaknya dan bertanya apakah anak boleh tetap masuk sekolah.",
     "diagnosis": "Konjungtivitis Bakterialis Akut",
     "differentials": [
@@ -6390,7 +6390,7 @@
     "defaultVoice": "Zephyr",
     "gender": "female",
     "isAllo": false,
-    "doorNote": "Nn. Putri Nabila (Perempuan, 21 tahun · Mahasiswi · Banjarmasin Utara) datang dengan keluhan utama: Benjolan kecil kemerahan yang nyeri pada kelopak mata atas kanan sejak 2 hari lalu. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Benjolan kecil kemerahan yang nyeri pada kelopak mata atas.... Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Pasien malu karena bengkak terlihat jelas dan ingin benjolan segera dipencet supaya cepat kempes.",
     "diagnosis": "Hordeolum Eksternum",
     "differentials": [
@@ -6751,7 +6751,7 @@
     "defaultVoice": "Gacrux",
     "gender": "female",
     "isAllo": false,
-    "doorNote": "Ny. Hj. Mariam (Perempuan, 68 tahun · Pensiunan / ibu rumah tangga · Banjarmasin Tengah) datang dengan keluhan utama: Penglihatan kedua mata terasa kabur perlahan seperti tertutup kabut atau asap tipis sejak kurang lebih 1 tahun lalu. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Penglihatan kedua mata terasa kabur perlahan seperti.... Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Pasien mengira matanya hanya lelah atau butuh kacamata lebih tebal, dan merasa takut mendengar kata operasi mata.",
     "diagnosis": "Katarak Senilis Imatur",
     "differentials": [
@@ -7114,7 +7114,7 @@
     "defaultVoice": "Kore",
     "gender": "female",
     "isAllo": false,
-    "doorNote": "Ny. Sulastri (Perempuan, 62 tahun · Ibu rumah tangga · Banjarmasin Tengah) datang dengan keluhan utama: Nyeri mata kanan yang sangat hebat disertai mata merah, pandangan kabur mendadak, dan muntah sejak 6 jam lalu. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Nyeri mata kanan yang sangat hebat disertai mata merah,.... Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Pasien dan keluarga mengira ini sakit kepala berat atau masuk angin disertai muntah, serta panik karena mata kanan hampir tidak bisa melihat.",
     "diagnosis": "Glaukoma Akut Sudut Tertutup (OD)",
     "differentials": [
@@ -7483,7 +7483,7 @@
     "defaultVoice": "Iapetus",
     "gender": "male",
     "isAllo": false,
-    "doorNote": "Tn. Dika Saputra (Laki-laki, 25 tahun · Karyawan swasta · Banjarmasin Timur) datang dengan keluhan utama: Telinga kanan terasa penuh dan pendengaran berkurang sejak 3 hari lalu setelah mandi dan berenang. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Telinga kanan terasa penuh dan pendengaran berkurang sejak.... Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Pasien khawatir gendang telinganya pecah atau terkena tuli permanen dan meminta telinganya segera dibersihkan.",
     "diagnosis": "Serumen Prop Aurikula Dekstra",
     "differentials": [
@@ -7847,7 +7847,7 @@
     "defaultVoice": "Autonoe",
     "gender": "female",
     "isAllo": false,
-    "doorNote": "Nn. Aulia Rahma (Perempuan, 20 tahun · Mahasiswi · Banjarmasin Timur) datang dengan keluhan utama: Bersin-bersin beruntun, hidung meler encer, dan hidung tersumbat terutama setiap pagi hari sejak 2 bulan terakhir. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Bersin-bersin beruntun, hidung meler encer, dan hidung.... Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Pasien mengira dirinya sering terkena flu biasa dan meminta obat pilek yang tidak menyebabkan mengantuk agar tetap bisa fokus kuliah.",
     "diagnosis": "Rinitis Alergika (Persisten Sedang-Berat)",
     "differentials": [
@@ -8207,7 +8207,7 @@
     "defaultVoice": "Vindemiatrix",
     "gender": "female",
     "isAllo": true,
-    "doorNote": "Ibu dari An. Fathan Al-Farizi mendampingi An. Fathan Al-Farizi (Laki-laki, 5 tahun · Pelajar TK (didampingi ibu) · Banjarmasin Barat) dengan keluhan utama: Nyeri telinga kanan hebat disertai demam tinggi dan rewel sejak semalam (1 hari lalu). Lakukan alloanamnesis/heteroanamnesis terarah dan tentukan diagnosis banding.",
+    "doorNote": "Pasien datang bersama pendamping dengan keluhan utama: Nyeri telinga kanan hebat disertai demam tinggi dan rewel.... Lakukan alloanamnesis/heteroanamnesis terarah, gali identitas pasien, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Ibu sangat cemas melihat anaknya demam tinggi dan menangis kesakitan semalaman, serta takut pendengaran anaknya terganggu.",
     "diagnosis": "Otitis Media Akut (OMA) Stadium Supurasi (AD)",
     "differentials": [
@@ -8568,7 +8568,7 @@
     "defaultVoice": "Orus",
     "gender": "male",
     "isAllo": false,
-    "doorNote": "Tn. Gunawan Wijaya (Laki-laki, 46 tahun · Buruh bangunan / tukang cat · Banjarmasin Selatan) datang dengan keluhan utama: Mimisan (keluar darah segar) dari lubang hidung kiri sejak 30 menit lalu yang sulit berhenti. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Mimisan (keluar darah segar) dari lubang hidung kiri sejak.... Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Pasien sangat panik melihat darah terus menetes dan khawatir pembuluh darah otaknya pecah.",
     "diagnosis": "Epistaksis Anterior Akut (Pleksus Kiesselbach Sinistra)",
     "differentials": [
@@ -8929,7 +8929,7 @@
     "defaultVoice": "Leda",
     "gender": "female",
     "isAllo": false,
-    "doorNote": "Nn. Aulia Rahma (Perempuan, 23 Tahun · Mahasiswi tingkat akhir · Banjarmasin) datang dengan keluhan utama: Sakit kepala seperti diikat di kedua pelipis dan dahi. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Sakit kepala seperti diikat di kedua pelipis dan dahi. Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, kepala saya rasanya seperti diikat kencang di kiri-kanan pelipis tiap sore habis ngerjain skripsi, bukan yang berdenyut sebelah.",
     "diagnosis": "Tension-Type Headache (TTH) Episodik",
     "differentials": [
@@ -9291,7 +9291,7 @@
     "defaultVoice": "Despina",
     "gender": "female",
     "isAllo": false,
-    "doorNote": "Ny. Hj. Rahmawati (Perempuan, 52 Tahun · Pedagang kue rumahan · Banjarmasin) datang dengan keluhan utama: Pusing berputar mendadak saat berubah posisi kepala. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Pusing berputar mendadak saat berubah posisi kepala. Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, setiap saya bangun tidur atau miring ke kanan di kasur, rasanya kamar langsung muter kencang sekali, tapi cuma sekitar setengah menit lalu berhenti sendiri.",
     "diagnosis": "Benign Paroxysmal Positional Vertigo (BPPV) Kanal Semisirkularis Posterior Dekstra",
     "differentials": [
@@ -9657,7 +9657,7 @@
     "defaultVoice": "Achernar",
     "gender": "female",
     "isAllo": false,
-    "doorNote": "Nn. Nadia Safitri (Perempuan, 26 Tahun · Pegawai akuntansi · Banjarmasin) datang dengan keluhan utama: Sakit kepala berdenyut hebat di satu sisi kepala. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Sakit kepala berdenyut hebat di satu sisi kepala. Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, kepala kanan saya berdenyut hebat sekali sampai saya mual dan nggak tahan lihat cahaya lampu atau dengar suara ramai.",
     "diagnosis": "Migren Tanpa Aura",
     "differentials": [
@@ -10019,7 +10019,7 @@
     "defaultVoice": "Iapetus",
     "gender": "male",
     "isAllo": false,
-    "doorNote": "Tn. Rendra Wijaya (Laki-laki, 34 Tahun · Sales lapangan · Banjarmasin) datang dengan keluhan utama: Wajah mencong ke kiri dan mata kanan tidak bisa menutup rapat. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Wajah mencong ke kiri dan mata kanan tidak bisa menutup rapat. Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, apakah wajah saya mencong begini tandanya saya kena stroke? Soalnya dahi kanan saya juga nggak bisa diangkat dan mata kanan nggak bisa nutup.",
     "diagnosis": "Bell's Palsy Dekstra (Paresis N. VII Perifer / LMN Dekstra)",
     "differentials": [
@@ -10385,7 +10385,7 @@
     "defaultVoice": "Charon",
     "gender": "male",
     "isAllo": false,
-    "doorNote": "Tn. H. Darmawan (Laki-laki, 66 Tahun · Pensiunan guru SMP · Banjarmasin) datang dengan keluhan utama: Tangan kanan gemetar saat istirahat dan gerak tubuh terasa melambat. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Tangan kanan gemetar saat istirahat dan gerak tubuh terasa.... Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, tangan kanan saya ini gemetaran terus kalau lagi diam di pangkuan seperti orang menggulung kertas, tapi kalau mau ngambil gelas malah berkurang.",
     "diagnosis": "Penyakit Parkinson (Stadium II Hoehn & Yahr)",
     "differentials": [
@@ -10752,7 +10752,7 @@
     "defaultVoice": "Pulcherrima",
     "gender": "female",
     "isAllo": true,
-    "doorNote": "Ny. Rina (Istri Tn. Bagas) mendampingi Tn. Bagas Prakoso (Laki-laki, 25 Tahun · Teknisi bengkel motor · Banjarmasin) dengan keluhan utama: Kejang seluruh tubuh disertai tidak sadar. Lakukan alloanamnesis/heteroanamnesis terarah dan tentukan diagnosis banding.",
+    "doorNote": "Pasien datang bersama pendamping dengan keluhan utama: Kejang seluruh tubuh disertai tidak sadar. Lakukan alloanamnesis/heteroanamnesis terarah, gali identitas pasien, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, tadi suami saya mendadak jatuh, badannya kaku lalu kelojotan seluruh badan sampai bibirnya biru dan ngompol. Habis itu dia bingung dan nggak ingat apa-apa.",
     "diagnosis": "Epilepsi Generalisata Tonik-Klonik (Grand Mal)",
     "differentials": [
@@ -11122,7 +11122,7 @@
     "defaultVoice": "Achird",
     "gender": "male",
     "isAllo": true,
-    "doorNote": "Tn. Rudi (Anak Tn. Syamsudin) mendampingi Tn. Syamsudin (Laki-laki, 61 Tahun · Pemilik toko bangunan · Banjarmasin) dengan keluhan utama: Kelemahan mendadak pada lengan dan tungkai kanan disertai bicara pelo. Lakukan alloanamnesis/heteroanamnesis terarah dan tentukan diagnosis banding.",
+    "doorNote": "Pasien datang bersama pendamping dengan keluhan utama: Kelemahan mendadak pada lengan dan tungkai kanan disertai.... Lakukan alloanamnesis/heteroanamnesis terarah, gali identitas pasien, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, jam delapan tadi waktu minum teh tiba-tiba cangkirnya jatuh, tangan-kaki kanan Bapak langsung lemas dan bicaranya jadi pelo.",
     "diagnosis": "Stroke Iskemik Akut (Susp. Infark Serebri Hemisfer Sinistra , Hemiparesis Dekstra)",
     "differentials": [
@@ -11497,7 +11497,7 @@
     "defaultVoice": "Zubenelgenubi",
     "gender": "male",
     "isAllo": false,
-    "doorNote": "Sdr. Kevin Pratama (Laki-laki, 24 Tahun · Staf pemasaran digital · Banjarmasin) datang dengan keluhan utama: Sulit memulai tidur dan sering terbangun di malam hari. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Sulit memulai tidur dan sering terbangun di malam hari. Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, saya sudah rebahan dari jam sepuluh malam tapi mata melek terus sampai jam dua pagi, padahal besok pagi harus kerja.",
     "diagnosis": "Insomnia Nonorganik (Gangguan Tidur Primer)",
     "differentials": [
@@ -11865,7 +11865,7 @@
     "defaultVoice": "Erinome",
     "gender": "female",
     "isAllo": false,
-    "doorNote": "Ny. Fitriani (Perempuan, 36 Tahun · Ibu rumah tangga · Banjarmasin) datang dengan keluhan utama: Nyeri ulu hati, kepala berat, dan kesemutan yang berpindah-pindah. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Nyeri ulu hati, kepala berat, dan kesemutan yang.... Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, saya sudah periksa lab dan rekam jantung katanya normal semua, tapi badan saya tetap sakit pindah-pindah. Saya yakin pasti ada penyakit berbahaya yang belum ketahuan.",
     "diagnosis": "Gangguan Somatoform (Gangguan Somatisasi / Gejala Somatik)",
     "differentials": [
@@ -12232,7 +12232,7 @@
     "defaultVoice": "Umbriel",
     "gender": "male",
     "isAllo": false,
-    "doorNote": "Tn. Fikri Hakim (Laki-laki, 32 Tahun · Manajer proyek konstruksi · Banjarmasin) datang dengan keluhan utama: Perasaan cemas dan khawatir berlebihan yang sulit dikendalikan. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Perasaan cemas dan khawatir berlebihan yang sulit dikendalikan. Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, kepala saya nggak bisa berhenti mikir hal buruk terus tiap hari, badan jadi tegang dan jantung sering deg-degan padahal nggak ada masalah besar.",
     "diagnosis": "Gangguan Cemas Menyeluruh (Generalized Anxiety Disorder / GAD)",
     "differentials": [
@@ -12603,7 +12603,7 @@
     "defaultVoice": "Vindemiatrix",
     "gender": "female",
     "isAllo": false,
-    "doorNote": "Nn. Citra Wulandari (Perempuan, 27 Tahun · Pegawai administrasi swasta · Banjarmasin) datang dengan keluhan utama: Perasaan sedih mendalam, hilang minat beraktivitas, dan cepat lelah. Lakukan anamnesis terarah, gali faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "doorNote": "Pasien datang dengan keluhan utama: Perasaan sedih mendalam, hilang minat beraktivitas, dan.... Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, sudah sebulan lebih rasanya hampa sekali. Hal-hal yang dulu saya suka sekarang nggak menarik lagi, dan rasanya saya nggak berguna buat siapa-siapa.",
     "diagnosis": "Episode Depresif Sedang (tanpa gejala psikotik)",
     "differentials": [
@@ -12972,7 +12972,7 @@
     "defaultVoice": "Sulafat",
     "gender": "female",
     "isAllo": true,
-    "doorNote": "Ny. Halimah (Ibu Tn. Wahyu) mendampingi Tn. Wahyu Hidayat (Laki-laki, 24 Tahun · Tidak bekerja · Banjarmasin) dengan keluhan utama: Gelisah, sering bicara sendiri, dan curiga bahwa tetangga memata-matai dirinya (keluhan keluarga). Lakukan alloanamnesis/heteroanamnesis terarah dan tentukan diagnosis banding.",
+    "doorNote": "Pasien datang bersama pendamping dengan keluhan utama: Gelisah, sering bicara sendiri, dan curiga bahwa tetangga.... Lakukan alloanamnesis/heteroanamnesis terarah, gali identitas pasien, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
     "mustSay": "Dok, saya nggak sakit! Tetangga sebelah memang pasang kamera di plafon buat ngawasin saya, makanya suara dua orang itu terus ngomongin saya dari dinding!",
     "diagnosis": "Skizofrenia Paranoid",
     "differentials": [
