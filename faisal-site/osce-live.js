@@ -93,8 +93,8 @@
     sessionActive: false,
     liveReady: false,
     muted: false,
-    durationSec: 600,
-    remainingSec: 600,
+    durationSec: 480,
+    remainingSec: 480,
     timerSec: 0,
     timerHandle: null,
     sessionCompletedFlag: false,
@@ -158,6 +158,7 @@
     muteBtn: document.getElementById('muteBtn'),
     pushTalkBtn: document.getElementById('pushTalkBtn'),
     durationSelect: document.getElementById('durationSelect'),
+    customDuration: document.getElementById('customDuration'),
     sessionTimer: document.getElementById('sessionTimer'),
     doneModal: document.getElementById('doneModal'),
     doneTitle: document.getElementById('doneTitle'),
@@ -1688,7 +1689,7 @@
     state.transcript = [];
     state.keyUnlocked = false;
     state.timerSec = 0;
-    state.remainingSec = Number(el.durationSelect.value) || 600;
+    state.remainingSec = readDuration();
     state.sessionCompletedFlag = false;
     state.threeMinBellPlayed = false;
     state.awaitingExamConsent = false;
@@ -1708,8 +1709,18 @@
     renderActiveScenario();
   }
 
+  function readDuration() {
+    if (el.durationSelect.value !== 'custom') return Number(el.durationSelect.value);
+    return el.customDuration.validity.valid ? el.customDuration.valueAsNumber * 60 : 0;
+  }
+
+  function lockDuration(locked) {
+    el.durationSelect.disabled = locked;
+    el.customDuration.disabled = locked;
+  }
+
   function updateTimerBadge() {
-    el.sessionTimer.textContent = formatTimer(Math.max(0, state.remainingSec));
+    el.sessionTimer.textContent = !state.sessionActive && !readDuration() ? '–:–' : formatTimer(state.remainingSec);
     el.sessionTimer.classList.remove('warn', 'urgent');
     if (state.sessionActive) {
       if (state.remainingSec <= 30) el.sessionTimer.classList.add('urgent');
@@ -1719,12 +1730,12 @@
 
   function startTimer() {
     stopTimer();
-    state.durationSec = Number(el.durationSelect.value) || 600;
+    state.durationSec = readDuration();
     state.remainingSec = state.durationSec;
     state.timerSec = 0;
     state.sessionCompletedFlag = false;
     state.threeMinBellPlayed = false;
-    el.durationSelect.disabled = true;
+    lockDuration(true);
     updateTimerBadge();
     const started = Date.now();
     state.timerHandle = setInterval(() => {
@@ -1746,7 +1757,7 @@
 
   function stopTimer() {
     if (state.timerHandle) { clearInterval(state.timerHandle); state.timerHandle = null; }
-    if (el.durationSelect) el.durationSelect.disabled = false;
+    lockDuration(false);
   }
 
   let lastEvalSummary = null;
@@ -2647,6 +2658,12 @@
   el.startSessionBtn.addEventListener('click', () => {
     if (state.sessionActive || state.playbackCtx) stopSession();
     else {
+      if (!readDuration()) {
+        el.customDuration.focus();
+        showToast('Masukkan durasi 1–60 menit dalam bilangan bulat.');
+        return;
+      }
+      lockDuration(true);
       const hour = new Date().getHours();
       const period = hour < 4 || hour >= 18 ? 'malam' : hour < 11 ? 'pagi' : hour < 15 ? 'siang' : 'sore';
       state.greeting = 'Selamat ' + period + ', Dokter.';
@@ -2732,7 +2749,7 @@
     renderDemographics();
     renderExams();
     state.timerSec = 0;
-    state.remainingSec = Number(el.durationSelect.value) || 600;
+    state.remainingSec = readDuration();
     state.sessionCompletedFlag = false;
     updateTimerBadge();
     renderTranscript();
@@ -2766,13 +2783,18 @@
   el.hideKeyBtn.addEventListener('click', () => { state.keyUnlocked = false; renderKey(); });
   el.runEvalBtn.addEventListener('click', runLocalEvaluation);
 
+  function previewDuration() {
+    state.durationSec = readDuration();
+    state.remainingSec = state.durationSec;
+    updateTimerBadge();
+  }
   el.durationSelect.addEventListener('change', () => {
-    if (!state.sessionActive) {
-      state.durationSec = Number(el.durationSelect.value) || 600;
-      state.remainingSec = state.durationSec;
-      updateTimerBadge();
-    }
+    const custom = el.durationSelect.value === 'custom';
+    el.customDuration.hidden = !custom;
+    if (custom) el.customDuration.focus();
+    previewDuration();
   });
+  el.customDuration.addEventListener('input', previewDuration);
 
   function closeResults() {
     el.doneModal.classList.remove('open');
@@ -2795,7 +2817,7 @@
     el.randomBtn.click();
   });
   updateEngineControls();
-  state.durationSec = Number(el.durationSelect.value) || 600;
+  state.durationSec = readDuration();
   state.remainingSec = state.durationSec;
   updateTimerBadge();
   renderScenarios();
