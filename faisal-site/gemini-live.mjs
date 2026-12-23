@@ -55,7 +55,9 @@ Dengarkan permintaan pemeriksaan dokter. Jawab singkat hanya hasil yang diminta 
 Jika permintaan belum jelas, minta nama pemeriksaan spesifik. Jika tidak tercantum, katakan "Data tersebut tidak tersedia." Jangan mengarang, memberi diagnosis, membacakan temuan lain, atau berperan sebagai pasien.
 Jika dokter meminta kembali ke pasien, cukup jawab "Baik, Dok."
 Data pemeriksaan:
-${exams.map(group => [group.title, ...group.items].join('\n')).join('\n')}` : systemPrompt;
+${exams.map(group => /khusus kulit/i.test(group.title)
+  ? 'Status lokalis kulit: minta dokter menginterpretasikan foto terlebih dahulu. Bacakan temuan hanya setelah menerima pesan Kunci dibuka beserta datanya.'
+  : [group.title, ...group.items].join('\n')).join('\n')}` : systemPrompt;
     const now = Date.now();
     const setup = {
       uses: 1,

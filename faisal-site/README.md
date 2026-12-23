@@ -80,7 +80,7 @@ Jika mengedit lewat repositori, simpan satu berkas JSON per topik di `faisal-sit
 
 ## OSCE Live
 
-Halaman `/ruang-belajar/osce-live/` memakai `templates/osce-live.html`, `osce-live.js`, dan 37 kasus di `osce-live.json`. Gunakan hanya skenario simulasi. Saat live, browser mengirim audio dan pertanyaan langsung ke Gemini. Mode browser memakai pengenal suara perangkat yang bisa menggunakan layanan daring.
+Halaman `/ruang-belajar/osce-live/` memakai `templates/osce-live.html`, `osce-live.js`, dan 39 kasus di `osce-live.json`. Gunakan hanya skenario simulasi. Saat live, browser mengirim audio dan pertanyaan langsung ke Gemini. Mode browser memakai pengenal suara perangkat yang bisa menggunakan layanan daring.
 
 1. Di Cloudflare Pages, buka proyek abanggfaisall → Settings → Production → Variables and secrets. Tambahkan **Secret** bernama `GEMINI_API_KEY` dari Google AI Studio. Simpan hanya di Cloudflare.
 2. Model bawaan `gemini-live-1`. Untuk beralih secara manual, isi variabel `GEMINI_LIVE_MODEL` dengan `gemini-4-live`. Variabel `GEMINI_LIVE_VOICE` menerima `auto` (bawaan mengikuti narasumber skenario), `Kore`, `Puck`, `Charon`, `Aoede`, atau `Fenrir`.
