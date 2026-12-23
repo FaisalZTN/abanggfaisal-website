@@ -635,6 +635,8 @@
       font-weight: 600;
     }
 
+    #customDuration { width: 5.5rem; }
+
     .timer-badge {
       font-size: 0.92rem;
       font-weight: 700;
@@ -2217,10 +2219,13 @@
                 <select id="durationSelect" class="timer-select" aria-label="Durasi hitung mundur stasi">
                   <option value="300">5 mnt</option>
                   <option value="420">7 mnt</option>
-                  <option value="600" selected>10 mnt</option>
+                  <option value="480" selected>8 mnt</option>
+                  <option value="600">10 mnt</option>
                   <option value="900">15 mnt</option>
+                  <option value="custom">Atur sendiri</option>
                 </select>
-                <div id="sessionTimer" class="timer-badge" aria-label="Sisa waktu stasi">10:00</div>
+                <input id="customDuration" class="timer-select" type="number" inputmode="numeric" min="1" max="60" step="1" value="8" required hidden aria-label="Durasi dalam menit, 1 sampai 60">
+                <div id="sessionTimer" class="timer-badge" aria-label="Sisa waktu stasi">08:00</div>
               </div>
             </div>
           </div>
