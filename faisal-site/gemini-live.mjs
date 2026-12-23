@@ -56,8 +56,10 @@ Jika permintaan belum jelas, minta nama pemeriksaan spesifik. Jika tidak tercant
 Jika dokter meminta kembali ke pasien, cukup jawab "Baik, Dok."
 Data pemeriksaan:
 ${exams.map(group => /khusus kulit/i.test(group.title)
-  ? 'Status lokalis kulit: minta dokter menginterpretasikan foto terlebih dahulu. Bacakan temuan hanya setelah menerima pesan Kunci dibuka beserta datanya.'
-  : [group.title, ...group.items].join('\n')).join('\n')}` : systemPrompt;
+  ? 'Status lokalis kulit: minta dokter menginterpretasikan foto terlebih dahulu. Bacakan temuan hanya setelah menerima pesan Kunci jawaban kulit dibuka beserta datanya.'
+  : [group.title, ...group.items.map(item => /^otoskopi\b/i.test(item)
+    ? (item.includes(':') ? item.split(':')[0] : 'Otoskopi') + ': minta dokter menginterpretasikan foto terlebih dahulu. Bacakan hanya temuan telinga yang dikirim bersama pesan Kunci jawaban otoskopi dibuka.'
+    : item)].join('\n')).join('\n')}` : systemPrompt;
     const now = Date.now();
     const setup = {
       uses: 1,
