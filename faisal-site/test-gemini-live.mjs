@@ -214,3 +214,19 @@ test('penguji memakai suara pria dan data kasus yang dikunci terpisah dari pasie
   assert.ok(!data.instruction.includes(sc.systemPrompt));
   assert.equal((await ask('examiner')).status, 429);
 });
+
+test('penguji menunggu interpretasi foto kulit dan otoskopi sebelum membacakan temuan', async t => {
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ name: 'auth_tokens/exam' }));
+  const scenarios = JSON.parse(readFileSync('osce-live.json', 'utf8'));
+  for (const [index, scenarioId] of ['ksi-01', 'ksi-09'].entries()) {
+    const res = await issue('192.0.2.' + (225 + index), { body: JSON.stringify({ scenarioId, role: 'examiner' }) });
+    assert.equal(res.status, 200);
+    const { instruction } = await res.json();
+    const scenario = scenarios.find(sc => sc.id === scenarioId);
+    const hidden = scenario.exams.flatMap(group => /khusus kulit/i.test(group.title)
+      ? group.items : group.items.filter(item => /^otoskopi/i.test(item)));
+    assert.ok(hidden.length);
+    for (const item of hidden) assert.ok(!instruction.includes(item.split(': ').at(-1)), scenarioId + ' ' + item.slice(0,60));
+    assert.match(instruction, /menginterpretasikan foto/);
+  }
+});

@@ -130,6 +130,8 @@
     examAutoOpened: {},
     dermaKeyUnlocked: {},
     dermaUserInput: {},
+    otoKeyUnlocked: {},
+    otoUserInput: {},
     examItems: {},
     examRecognition: null,
     examListening: false,
@@ -794,7 +796,23 @@
     if (!DERMA_IMAGES[sc.id]) return false;
     const cat = (item.category || '').toLowerCase();
     const lbl = (item.label || '').toLowerCase();
-    return cat.includes('status lokalis') || cat.includes('khusus kulit') || /effloresensi|ukk|lokasi.*distribusi|palpasi.*sensibilitas/.test(lbl);
+    return cat.includes('status lokalis') || cat.includes('khusus kulit') || /eff?loresensi|ukk|lokasi.*distribusi|palpasi.*sensibilitas/.test(lbl);
+  }
+
+  function isOtoscopyGatedItem(sc, item) {
+    return getOtoscopyPicsForItem(sc, item).length > 0;
+  }
+
+  function looksLikeDermaInterpretation(q) {
+    if (!q) return false;
+    if (/\b(interpretasi|menurut saya|saya lihat|tampak|terlihat|gambarnya|fotonya|lesinya)\b/.test(q)) return true;
+    return /\b(makula|plakat|papul|vesikel|hipopigmentasi|hiperpigmentasi|eritem|skuama|anular|ovoid|sirsinar|central healing|herpetiformis|dermatomal|krusta|erosi|ekskoriasi|besnier|batas tegas|sirkumskripta|unilateral|konfluen|geografis|bula|pustul|pitiriasiformis|madidans|alodinia|hiperestesia|panu|tinea|zoster|dka|dermatitis|herpes)\b/.test(q);
+  }
+
+  function looksLikeOtoscopyInterpretation(q) {
+    if (!q) return false;
+    if (/\b(interpretasi|menurut saya|saya lihat|tampak|terlihat|gambarnya|fotonya|membran timpaninya)\b/.test(q)) return true;
+    return /\b(serumen|normal|intak|utuh|mutiara|mengilap|refleks cahaya|cone of light|hiperemis|merah|bulging|menonjol|retraksi|perforasi|keruh|suram|oklusi|menutup|air fluid|timpanosklerosis|grommet|oma|ome|otitis|serosa|cairan|sekret|jam 7|jam 5)\b/.test(q);
   }
 
   function renderExamModalTable() {
@@ -880,6 +898,9 @@
             form.className = 'derma-interp-form';
             const fLbl = document.createElement('label');
             fLbl.textContent = 'Interpretasikan lesi kulit ini terlebih dahulu (lokasi, batas, warna, efloresensi/UKK):';
+            const fNote = document.createElement('p');
+            fNote.className = 'interp-locked-note';
+            fNote.textContent = 'Kunci jawaban akan terbuka setelah Anda menulis atau menyebutkan interpretasi (bisa lewat kolom ini atau suara).';
             const ta = document.createElement('textarea');
             ta.placeholder = 'Contoh: Makula hipopigmentasi multipel batas tegas dengan skuama halus...';
             ta.value = state.dermaUserInput[sc.id] || '';
@@ -897,13 +918,14 @@
             skipBtn.className = 'btn-ghost btn-sm';
             skipBtn.textContent = 'Lewati & Buka Kunci';
             const unlockNow = (txt) => {
-              state.dermaUserInput[sc.id] = txt.trim();
+              state.dermaUserInput[sc.id] = (txt || '').trim();
               state.dermaKeyUnlocked[sc.id] = true;
+              if (!state.revealedExams[sc.id]) state.revealedExams[sc.id] = {};
               state.revealedExams[sc.id][revealedItems[0].catIdx] = true;
               renderExamModalTable();
               renderExams();
               const speech = revealedItems.map(it => formatForSpeechIndonesian(it.value)).join(' ');
-              if (state.liveExam) sendExamText('Kunci dibuka. Bacakan temuan berikut: ' + speech);
+              if (state.liveExam) sendExamText('Kunci jawaban kulit dibuka. Bacakan temuan berikut: ' + speech);
               else speakExaminer(speech, true);
             };
             form.addEventListener('submit', (e) => {
@@ -914,56 +936,148 @@
             acts.appendChild(subBtn);
             acts.appendChild(skipBtn);
             form.appendChild(fLbl);
+            form.appendChild(fNote);
             form.appendChild(ta);
             form.appendChild(acts);
             dCard.appendChild(form);
-          } else if (state.dermaUserInput[sc.id]) {
-            const uBox = document.createElement('div');
-            uBox.className = 'derma-user-answer';
-            uBox.innerHTML = '<strong>Interpretasi Anda:</strong> ' + escapeHtml(state.dermaUserInput[sc.id]);
-            dCard.appendChild(uBox);
+          } else {
+            if (state.dermaUserInput[sc.id]) {
+              const uBox = document.createElement('div');
+              uBox.className = 'derma-user-answer';
+              uBox.innerHTML = '<strong>Interpretasi Anda:</strong> ' + escapeHtml(state.dermaUserInput[sc.id]);
+              dCard.appendChild(uBox);
+            }
+            const kBadge = document.createElement('span');
+            kBadge.className = 'interp-key-badge';
+            kBadge.textContent = '✓ Kunci Jawaban Status Lokalis Terbuka';
+            dCard.appendChild(kBadge);
           }
           content.appendChild(dCard);
         }
 
-        const ul = document.createElement('ul');
-        ul.className = 'exam-revealed-list';
-        if (isDermaCat && !keyUnlocked) {
-          ul.style.display = 'none';
+        // Spoiler-free: do NOT mount dermatology key items into DOM until unlocked
+        if (!(isDermaCat && !keyUnlocked)) {
+          const ul = document.createElement('ul');
+          ul.className = 'exam-revealed-list';
+          revealedItems.forEach(item => {
+            const li = document.createElement('li');
+            li.id = 'row-' + item.id;
+            li.className = 'exam-revealed-item' + (state.lastFlashedExamId === item.id ? ' exam-row-flash' : '');
+            const lbl = document.createElement('span');
+            lbl.className = 'exam-revealed-label';
+            lbl.textContent = item.label;
+            li.appendChild(lbl);
+            const valWrap = document.createElement('span');
+            valWrap.className = 'exam-revealed-val';
+
+            const otoPics = getOtoscopyPicsForItem(sc, item);
+            if (otoPics.length > 0) {
+              if (!state.otoKeyUnlocked[sc.id]) state.otoKeyUnlocked[sc.id] = {};
+              if (!state.otoUserInput[sc.id]) state.otoUserInput[sc.id] = {};
+              const otoUnlocked = !!state.otoKeyUnlocked[sc.id][item.id];
+
+              const pWrap = document.createElement('div');
+              pWrap.className = 'otoscopy-preview-wrap';
+              otoPics.forEach(pic => {
+                const fig = document.createElement('figure');
+                fig.className = 'otoscopy-figure';
+                const im = document.createElement('img');
+                im.src = pic.data.img;
+                im.alt = 'Temuan ' + pic.ear;
+                const cap = document.createElement('figcaption');
+                cap.textContent = pic.ear;
+                if (otoUnlocked && pic.data && pic.data.label) {
+                  const ab = document.createElement('span');
+                  ab.className = 'oto-atlas-badge';
+                  ab.textContent = `#${pic.num} ${pic.data.label}`;
+                  cap.appendChild(ab);
+                }
+                fig.appendChild(im);
+                fig.appendChild(cap);
+                pWrap.appendChild(fig);
+              });
+              valWrap.appendChild(pWrap);
+
+              if (!otoUnlocked) {
+                const oBox = document.createElement('div');
+                oBox.className = 'oto-interp-box';
+                const form = document.createElement('form');
+                form.className = 'derma-interp-form';
+                const fLbl = document.createElement('label');
+                const earText = otoPics.map(p => p.ear).join(' & ');
+                fLbl.textContent = `Interpretasikan gambaran otoskopi ${earText} terlebih dahulu:`;
+                const fNote = document.createElement('p');
+                fNote.className = 'interp-locked-note';
+                fNote.textContent = 'Sebutkan atau tulis temuan (liang telinga, membran timpani, warna, refleks cahaya, bulging/perforasi/serumen) untuk membuka kunci jawaban.';
+                const ta = document.createElement('textarea');
+                ta.placeholder = 'Contoh: Membran timpani hiperemis, bulging, refleks cahaya menghilang...';
+                ta.id = 'oto-interpretation-' + item.id;
+                fLbl.htmlFor = ta.id;
+                ta.value = state.otoUserInput[sc.id][item.id] || '';
+                ta.addEventListener('input', () => { state.otoUserInput[sc.id][item.id] = ta.value; });
+                ta.id = 'oto-interpretation-' + item.id;
+                fLbl.htmlFor = ta.id;
+                const acts = document.createElement('div');
+                acts.className = 'derma-interp-actions';
+                const subBtn = document.createElement('button');
+                subBtn.type = 'submit';
+                subBtn.className = 'btn-primary btn-sm';
+                subBtn.textContent = 'Kirim Interpretasi & Buka Kunci';
+                const skipBtn = document.createElement('button');
+                skipBtn.type = 'button';
+                skipBtn.className = 'btn-ghost btn-sm';
+                skipBtn.textContent = 'Lewati & Buka Kunci';
+                const unlockOtoNow = (txt) => {
+                  state.otoUserInput[sc.id][item.id] = (txt || '').trim();
+                  state.otoKeyUnlocked[sc.id][item.id] = true;
+                  if (!state.revealedExams[sc.id]) state.revealedExams[sc.id] = {};
+                  state.revealedExams[sc.id][item.catIdx] = true;
+                  renderExamModalTable();
+                  renderExams();
+                  const speech = formatForSpeechIndonesian(item.value);
+                  if (state.liveExam) sendExamText('Kunci jawaban otoskopi dibuka. Bacakan temuan berikut: ' + speech);
+                  else speakExaminer(speech, true);
+                };
+                form.addEventListener('submit', (e) => {
+                  e.preventDefault();
+                  unlockOtoNow(ta.value);
+                });
+                skipBtn.addEventListener('click', () => unlockOtoNow(ta.value));
+                acts.appendChild(subBtn);
+                acts.appendChild(skipBtn);
+                form.appendChild(fLbl);
+                form.appendChild(fNote);
+                form.appendChild(ta);
+                form.appendChild(acts);
+                oBox.appendChild(form);
+                valWrap.appendChild(oBox);
+              } else {
+                const userOto = state.otoUserInput[sc.id][item.id];
+                if (userOto) {
+                  const uBox = document.createElement('div');
+                  uBox.className = 'derma-user-answer';
+                  uBox.style.marginTop = '8px';
+                  uBox.innerHTML = '<strong>Interpretasi Anda:</strong> ' + escapeHtml(userOto);
+                  valWrap.appendChild(uBox);
+                }
+                const kBadge = document.createElement('span');
+                kBadge.className = 'interp-key-badge';
+                kBadge.style.marginTop = '8px';
+                kBadge.textContent = '✓ Kunci Jawaban Otoskopi Terbuka';
+                valWrap.appendChild(kBadge);
+                const keyTxt = document.createElement('div');
+                keyTxt.style.marginTop = '4px';
+                keyTxt.textContent = item.value;
+                valWrap.appendChild(keyTxt);
+              }
+            } else {
+              valWrap.textContent = item.value;
+            }
+            li.appendChild(valWrap);
+            ul.appendChild(li);
+          });
+          content.appendChild(ul);
         }
-        revealedItems.forEach(item => {
-          const li = document.createElement('li');
-          li.id = 'row-' + item.id;
-          li.className = 'exam-revealed-item' + (state.lastFlashedExamId === item.id ? ' exam-row-flash' : '');
-          const lbl = document.createElement('span');
-          lbl.className = 'exam-revealed-label';
-          lbl.textContent = item.label;
-          li.appendChild(lbl);
-          const valWrap = document.createElement('span');
-          valWrap.className = 'exam-revealed-val';
-          valWrap.textContent = item.value;
-          const otoPics = getOtoscopyPicsForItem(sc, item);
-          if (otoPics.length > 0) {
-            const pWrap = document.createElement('div');
-            pWrap.className = 'otoscopy-preview-wrap';
-            otoPics.forEach(pic => {
-              const fig = document.createElement('figure');
-              fig.className = 'otoscopy-figure';
-              const im = document.createElement('img');
-              im.src = pic.data.img;
-              im.alt = 'Temuan ' + pic.ear;
-              const cap = document.createElement('figcaption');
-              cap.textContent = pic.ear; // spoiler-free: no diagnosis label!
-              fig.appendChild(im);
-              fig.appendChild(cap);
-              pWrap.appendChild(fig);
-            });
-            valWrap.appendChild(pWrap);
-          }
-          li.appendChild(valWrap);
-          ul.appendChild(li);
-        });
-        content.appendChild(ul);
         card.appendChild(content);
       }
 
@@ -1396,15 +1510,31 @@
   function revealAndSpeakExamItems(items, fromMic = false) {
     if (!items || !items.length) return;
     const sc = getScenario();
+    if (!state.otoKeyUnlocked[sc.id]) state.otoKeyUnlocked[sc.id] = {};
     const lockedDerma = !state.dermaKeyUnlocked[sc.id] && items.some(it => isDermaStatusLokalisItem(sc, it));
-    const speech = lockedDerma ? 'Silakan interpretasikan foto kulit terlebih dahulu, Dok.'
-      : items.map(it => formatForSpeechIndonesian(it.value)).join(' ');
+    const lockedOtoItems = items.filter(it => isOtoscopyGatedItem(sc, it) && !state.otoKeyUnlocked[sc.id][it.id]);
+    const hasLockedOto = lockedOtoItems.length > 0;
+    const unlockedItems = items.filter(it =>
+      !(lockedDerma && isDermaStatusLokalisItem(sc, it)) &&
+      !(isOtoscopyGatedItem(sc, it) && !state.otoKeyUnlocked[sc.id][it.id])
+    );
+    const speechParts = unlockedItems.map(it => formatForSpeechIndonesian(it.value));
+    if (lockedDerma && hasLockedOto) {
+      speechParts.push('Silakan interpretasikan gambar terlebih dahulu, Dok.');
+    } else if (lockedDerma) {
+      speechParts.push('Silakan interpretasikan foto kulit terlebih dahulu, Dok.');
+    } else if (hasLockedOto) {
+      speechParts.push('Gambar otoskopi sudah ditampilkan. Silakan interpretasikan terlebih dahulu, Dok.');
+    }
+    const speech = speechParts.join(' ');
 
     if (!state.revealedExams[sc.id]) state.revealedExams[sc.id] = {};
     items.forEach(item => {
       item.requested = true;
       item.revealed = true;
-      if (!lockedDerma || !isDermaStatusLokalisItem(sc, item)) state.revealedExams[sc.id][item.catIdx] = true;
+      const itemIsLockedDerma = lockedDerma && isDermaStatusLokalisItem(sc, item);
+      const itemIsLockedOto = isOtoscopyGatedItem(sc, item) && !state.otoKeyUnlocked[sc.id][item.id];
+      if (!itemIsLockedDerma && !itemIsLockedOto) state.revealedExams[sc.id][item.catIdx] = true;
     });
     renderExams();
     state.lastFlashedExamId = items[items.length - 1].id;
@@ -1414,8 +1544,15 @@
       setTimeout(() => firstRow.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
     }
     if (!fromMic) {
-      if (state.liveExam) sendExamText(lockedDerma ? 'Status lokalis kulit' : items.map(item => item.label).join(', '));
-      else speakExaminer(speech, true);
+      if (state.liveExam) {
+        if (lockedDerma || hasLockedOto) {
+          sendExamText('Gambar pemeriksaan sudah ditampilkan. Jangan sebutkan temuan atau diagnosis dulu; minta dokter menginterpretasikan gambar terlebih dahulu.');
+        } else {
+          sendExamText(items.map(item => item.label).join(', '));
+        }
+      } else {
+        speakExaminer(speech, true);
+      }
     }
     setTimeout(() => {
       state.lastFlashedExamId = null;
@@ -1456,7 +1593,50 @@
         if (ear.length) matched.splice(0, matched.length, ...ear);
       }
     }
-    if (DERMA_IMAGES[sc.id] && /status lokalis|lesi|ruam|efloresensi|ukk|pemeriksaan kulit/.test(q)) {
+    // Auto-unlock Dermatology key if photo is already revealed & participant gives interpretation
+    if (DERMA_IMAGES[sc.id] && !state.dermaKeyUnlocked[sc.id]) {
+      const revealedDermaItems = rows.filter(it => it.revealed && isDermaStatusLokalisItem(sc, it));
+      if (revealedDermaItems.length > 0 && looksLikeDermaInterpretation(q)) {
+        state.dermaUserInput[sc.id] = rawPhrase.trim();
+        state.dermaKeyUnlocked[sc.id] = true;
+        if (!state.revealedExams[sc.id]) state.revealedExams[sc.id] = {};
+        state.revealedExams[sc.id][revealedDermaItems[0].catIdx] = true;
+        renderExamModalTable();
+        renderExams();
+        const speech = revealedDermaItems.map(it => formatForSpeechIndonesian(it.value)).join(' ');
+        if (state.liveExam) sendExamText('Kunci jawaban kulit dibuka. Bacakan temuan berikut: ' + speech);
+        else speakExaminer(speech, true);
+        return;
+      }
+    }
+
+    // Auto-unlock Otoscopy key if image is already revealed & participant gives interpretation
+    if (!state.otoKeyUnlocked[sc.id]) state.otoKeyUnlocked[sc.id] = {};
+    if (!state.otoUserInput[sc.id]) state.otoUserInput[sc.id] = {};
+    const lockedRevealedOto = rows.filter(it => it.revealed && isOtoscopyGatedItem(sc, it) && !state.otoKeyUnlocked[sc.id][it.id]);
+    if (lockedRevealedOto.length > 0 && looksLikeOtoscopyInterpretation(q)) {
+      let targets = lockedRevealedOto;
+      const side = /\b(kanan|ad|dekstra)\b/.test(q) ? 'kanan' : /\b(kiri|as|sinistra)\b/.test(q) ? 'kiri' : '';
+      if (side) {
+        const filtered = lockedRevealedOto.filter(it => it.label.toLowerCase().includes(side));
+        if (!filtered.length && lockedRevealedOto.some(it => /kanan|kiri/i.test(it.label))) return;
+        if (filtered.length) targets = filtered;
+      }
+      if (!state.revealedExams[sc.id]) state.revealedExams[sc.id] = {};
+      targets.forEach(it => {
+        state.otoUserInput[sc.id][it.id] = rawPhrase.trim();
+        state.otoKeyUnlocked[sc.id][it.id] = true;
+        state.revealedExams[sc.id][it.catIdx] = true;
+      });
+      renderExamModalTable();
+      renderExams();
+      const speech = targets.map(it => formatForSpeechIndonesian(it.value)).join(' ');
+      if (state.liveExam) sendExamText('Kunci jawaban otoskopi dibuka. Bacakan temuan berikut: ' + speech);
+      else speakExaminer(speech, true);
+      return;
+    }
+
+    if (DERMA_IMAGES[sc.id] && /status lokalis|lesi|ruam|eff?loresensi|ukk|pemeriksaan kulit/.test(q)) {
       revealAndSpeakExamItems(rows.filter(item => isDermaStatusLokalisItem(sc, item)), fromMic);
       return;
     }
@@ -1554,9 +1734,13 @@
       btn.textContent = isOpen ? 'Tutup' : 'Minta Data';
       btn.addEventListener('click', () => {
         if (!state.revealedExams[sc.id]) state.revealedExams[sc.id] = {};
-        if (!isOpen && DERMA_IMAGES[sc.id] && /status lokalis|khusus kulit/i.test(ex.title) && !state.dermaKeyUnlocked[sc.id]) {
+        const catRows = ensureExamItems(sc).filter(row => row.catIdx === idx);
+        const hasLockedDermaCat = DERMA_IMAGES[sc.id] && /status lokalis|khusus kulit/i.test(ex.title) && !state.dermaKeyUnlocked[sc.id];
+        if (!state.otoKeyUnlocked[sc.id]) state.otoKeyUnlocked[sc.id] = {};
+        const hasLockedOtoCat = catRows.some(row => isOtoscopyGatedItem(sc, row) && !state.otoKeyUnlocked[sc.id][row.id]);
+        if (!isOpen && (hasLockedDermaCat || hasLockedOtoCat)) {
           openExamModal();
-          revealAndSpeakExamItems(ensureExamItems(sc).filter(row => row.catIdx === idx));
+          revealAndSpeakExamItems(catRows);
           return;
         }
         const nextOpen = !isOpen;
@@ -1579,7 +1763,15 @@
         const ul = document.createElement('ul');
         ensureExamItems(sc).filter(row => row.catIdx === idx && row.revealed).forEach(row => {
           const li = document.createElement('li');
-          li.textContent = row.label === row.value ? row.value : row.label + ': ' + row.value;
+          const rowDermaLocked = isDermaStatusLokalisItem(sc, row) && !state.dermaKeyUnlocked[sc.id];
+          const rowOtoLocked = isOtoscopyGatedItem(sc, row) && !(state.otoKeyUnlocked[sc.id] && state.otoKeyUnlocked[sc.id][row.id]);
+          if (rowDermaLocked) {
+            li.textContent = row.label + ': [Foto kulit siap diinterpretasikan — buka popup pemeriksaan untuk membuka kunci]';
+          } else if (rowOtoLocked) {
+            li.textContent = row.label + ': [Foto otoskopi siap diinterpretasikan — buka popup pemeriksaan untuk membuka kunci]';
+          } else {
+            li.textContent = row.label === row.value ? row.value : row.label + ': ' + row.value;
+          }
           ul.appendChild(li);
         });
         body.appendChild(ul);
@@ -1702,6 +1894,8 @@
     state.examAutoOpened[id] = false;
     state.dermaKeyUnlocked[id] = false;
     state.dermaUserInput[id] = '';
+    state.otoKeyUnlocked[id] = {};
+    state.otoUserInput[id] = {};
     if (state.examModalOpen) closeExamModalAndResume(false);
     updateTimerBadge();
     el.stageCaption.textContent = 'Skenario berganti. Tekan Mulai Konsultasi untuk berbicara dengan pasien.';
@@ -2739,6 +2933,8 @@
     state.examAutoOpened[state.activeScenarioId] = false;
     state.dermaKeyUnlocked[state.activeScenarioId] = false;
     state.dermaUserInput[state.activeScenarioId] = '';
+    state.otoKeyUnlocked[state.activeScenarioId] = {};
+    state.otoUserInput[state.activeScenarioId] = {};
     delete state.examItems[state.activeScenarioId];
     state.revealedExams[state.activeScenarioId] = {};
     state.awaitingExamConsent = false;
