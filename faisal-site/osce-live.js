@@ -5,7 +5,12 @@
     root.dataset.theme = dark ? 'dark' : 'light';
     root.style.colorScheme = root.dataset.theme;
     const btn = document.getElementById('themeToggleBtn');
-    if (btn) btn.textContent = dark ? 'Mode Terang' : 'Mode Gelap';
+    if (btn) {
+      const label = dark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap';
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+      btn.setAttribute('aria-pressed', String(dark));
+    }
   }
   function sync() {
     let saved = null;
@@ -819,6 +824,52 @@
   const photoContent = document.getElementById('examPhotoContent');
   let photoItems = [];
   let photoAnswerRow = '';
+  let photoReturnTimer = null;
+  let photoReturnInterval = null;
+  let photoTranscriptTimer = null;
+  let examFlashTimer = null;
+  let examScrollTimer = null;
+  let examDoneOverlayTimer = null;
+
+  function clearPhotoTimers() {
+    if (photoReturnTimer) { clearTimeout(photoReturnTimer); photoReturnTimer = null; }
+    if (photoReturnInterval) { clearInterval(photoReturnInterval); photoReturnInterval = null; }
+    if (photoTranscriptTimer) { clearTimeout(photoTranscriptTimer); photoTranscriptTimer = null; }
+  }
+
+  function clearExamUiTimers() {
+    clearPhotoTimers();
+    if (examFlashTimer) { clearTimeout(examFlashTimer); examFlashTimer = null; }
+    if (examScrollTimer) { clearTimeout(examScrollTimer); examScrollTimer = null; }
+    if (examDoneOverlayTimer) { clearTimeout(examDoneOverlayTimer); examDoneOverlayTimer = null; }
+    document.querySelectorAll('.exam-done-overlay').forEach(n => n.remove());
+  }
+
+  const INTERPRETATION_FILLERS = new Set([
+    'eh', 'ehm', 'emm', 'em', 'hmm', 'hm', 'mmm', 'mm', 'uh', 'uhm', 'ah', 'oh',
+    'ya', 'iya', 'yup', 'yep', 'oke', 'ok', 'okay', 'baik', 'sip', 'siap', 'nah',
+    'anu', 'apa', 'gimana', 'sebentar', 'bentar', 'tunggu', 'halo', 'tes', 'cek',
+    'permisi', 'maaf', 'dok', 'dokter', 'pak', 'bu', 'mas', 'mbak', 'jadi', 'terus',
+    'lalu', 'coba', 'lihat', 'liat', 'nih', 'sih', 'kan', 'deh', 'dong', 'lah'
+  ]);
+
+  function isMeaningfulPhotoAnswer(raw) {
+    const cleaned = normalizeSpeechText(raw);
+    if (!cleaned || cleaned.length < 4) return false;
+    const words = cleaned.split(/\s+/).filter(Boolean);
+    const meaningful = words.filter(w => w.length >= 2 && !INTERPRETATION_FILLERS.has(w));
+    return meaningful.length >= 1;
+  }
+
+  function hasLockedPhotoOpen(sc = getScenario()) {
+    if (!photoDialog.open) return false;
+    if (DERMA_IMAGES[sc.id] && !state.dermaKeyUnlocked[sc.id] && photoItems.some(it => isDermaStatusLokalisItem(sc, it))) {
+      return true;
+    }
+    const otoMap = state.otoKeyUnlocked[sc.id] || {};
+    return photoItems.some(it => isOtoscopyGatedItem(sc, it) && !otoMap[it.id]);
+  }
+
   photoDialog.addEventListener('animationend', event => {
     if (event.target === photoDialog && !event.pseudoElement && event.animationName === 'examPhotoFadeOut') {
       photoDialog.close();
@@ -826,6 +877,7 @@
   });
   photoDialog.addEventListener('close', () => {
     if (photoDialog.open) return;
+    clearPhotoTimers();
     photoDialog.classList.remove('is-returning');
     photoItems = [];
     photoContent.replaceChildren();
@@ -842,11 +894,113 @@
   });
 
   function finishPhotoInterpretation(item) {
+    clearPhotoTimers();
     photoAnswerRow = 'row-' + item.id;
+    photoDialog.classList.remove('is-returning');
     renderExamModalTable();
     renderExams();
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) photoDialog.close();
-    else photoDialog.classList.add('is-returning');
+
+    if (photoDialog.open) {
+      const oldBanner = photoContent.querySelector('.photo-return-banner');
+      if (oldBanner) oldBanner.remove();
+      const banner = document.createElement('div');
+      banner.className = 'photo-return-banner';
+      banner.setAttribute('role', 'status');
+      banner.setAttribute('aria-live', 'polite');
+
+      const row = document.createElement('div');
+      row.className = 'photo-return-row';
+      const label = document.createElement('span');
+      let remainingMs = 3000;
+      let paused = false;
+      let countdownStartedAt = Date.now();
+      label.textContent = '✓ Kunci jawaban ditampilkan — kembali ke pemeriksaan dalam 3 detik…';
+
+      const actions = document.createElement('div');
+      actions.className = 'photo-return-actions';
+      const pauseBtn = document.createElement('button');
+      pauseBtn.type = 'button';
+      pauseBtn.className = 'btn-ghost btn-sm';
+      pauseBtn.textContent = 'Tahan';
+      const returnNowBtn = document.createElement('button');
+      returnNowBtn.type = 'button';
+      returnNowBtn.className = 'btn-ghost btn-sm';
+      returnNowBtn.textContent = 'Lanjut';
+
+      const closePopupNow = () => {
+        clearPhotoTimers();
+        if (!photoDialog.open) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) photoDialog.close();
+        else photoDialog.classList.add('is-returning');
+      };
+
+      const startCountdown = (ms) => {
+        if (photoReturnTimer) { clearTimeout(photoReturnTimer); photoReturnTimer = null; }
+        if (photoReturnInterval) { clearInterval(photoReturnInterval); photoReturnInterval = null; }
+        countdownStartedAt = Date.now();
+        remainingMs = Math.max(0, ms);
+        const secs = Math.max(1, Math.ceil(remainingMs / 1000));
+        label.textContent = `✓ Kunci jawaban ditampilkan — kembali ke pemeriksaan dalam ${secs} detik…`;
+        photoReturnInterval = setInterval(() => {
+          const left = Math.max(0, remainingMs - (Date.now() - countdownStartedAt));
+          const s = Math.ceil(left / 1000);
+          if (s > 0) {
+            label.textContent = `✓ Kunci jawaban ditampilkan — kembali ke pemeriksaan dalam ${s} detik…`;
+          } else {
+            clearInterval(photoReturnInterval);
+            photoReturnInterval = null;
+          }
+        }, 250);
+        photoReturnTimer = setTimeout(closePopupNow, remainingMs);
+      };
+
+      pauseBtn.addEventListener('click', () => {
+        if (!paused) {
+          paused = true;
+          remainingMs = Math.max(200, remainingMs - (Date.now() - countdownStartedAt));
+          if (photoReturnTimer) { clearTimeout(photoReturnTimer); photoReturnTimer = null; }
+          if (photoReturnInterval) { clearInterval(photoReturnInterval); photoReturnInterval = null; }
+          banner.classList.add('is-paused');
+          pauseBtn.textContent = 'Mulai Hitung';
+          label.textContent = '✓ Kunci jawaban ditahan — klik "Lanjut" saat siap kembali.';
+        } else {
+          paused = false;
+          banner.classList.remove('is-paused');
+          pauseBtn.textContent = 'Tahan';
+          startCountdown(remainingMs);
+        }
+      });
+
+      returnNowBtn.addEventListener('click', closePopupNow);
+
+      actions.appendChild(pauseBtn);
+      actions.appendChild(returnNowBtn);
+      row.appendChild(label);
+      row.appendChild(actions);
+
+      const track = document.createElement('div');
+      track.className = 'photo-return-track';
+      const fill = document.createElement('div');
+      fill.className = 'photo-return-fill';
+      track.appendChild(fill);
+
+      banner.appendChild(row);
+      banner.appendChild(track);
+      photoContent.prepend(banner);
+
+      const keyBadge = photoContent.querySelector('.interp-key-badge');
+      if (keyBadge) {
+        if (examScrollTimer) clearTimeout(examScrollTimer);
+        examScrollTimer = setTimeout(() => {
+          examScrollTimer = null;
+          if (photoDialog.open) keyBadge.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 40);
+      } else {
+        photoDialog.scrollTop = 0;
+      }
+
+      startCountdown(3000);
+    }
   }
 
   function requestedPhotos(sc, phrase) {
@@ -1065,8 +1219,6 @@
                 fLbl.htmlFor = ta.id;
                 ta.value = state.otoUserInput[sc.id][item.id] || '';
                 ta.addEventListener('input', () => { state.otoUserInput[sc.id][item.id] = ta.value; });
-                ta.id = 'oto-interpretation-' + item.id;
-                fLbl.htmlFor = ta.id;
                 const acts = document.createElement('div');
                 acts.className = 'derma-interp-actions';
                 const subBtn = document.createElement('button');
@@ -1251,6 +1403,7 @@
     examiner = null;
     if (!current) return;
     clearTimeout(current.timeout);
+    if (photoTranscriptTimer) { clearTimeout(photoTranscriptTimer); photoTranscriptTimer = null; }
     current.abort.abort();
     current.ws?.close();
     clearQueuedAudio();
@@ -1356,12 +1509,26 @@
         if (!turn) return;
         if (turn.interrupted) {
           clearQueuedAudio();
+          if (photoTranscriptTimer) { clearTimeout(photoTranscriptTimer); photoTranscriptTimer = null; }
           question = answer = '';
           photoTurn = false;
         }
-        question += turn.inputTranscription?.text || '';
+        const chunkText = turn.inputTranscription?.text || '';
+        if (chunkText) question += chunkText;
         // Use Gemini's transcription during photo interpretation, without playing its reply.
         photoTurn ||= photoDialog.open;
+        if (photoTurn && chunkText && isMeaningfulPhotoAnswer(question) && hasLockedPhotoOpen()) {
+          if (photoTranscriptTimer) clearTimeout(photoTranscriptTimer);
+          const flushPhotoAnswer = () => {
+            photoTranscriptTimer = null;
+            if (!active() || !photoDialog.open || !hasLockedPhotoOpen()) return;
+            const spoken = question.trim();
+            if (!spoken) return;
+            question = '';
+            processExamRequest(spoken, true);
+          };
+          photoTranscriptTimer = setTimeout(flushPhotoAnswer, 900);
+        }
         if (!photoTurn) {
           answer += turn.outputTranscription?.text || '';
           if (answer) updateExaminerIndicator('speaking', answer);
@@ -1370,6 +1537,7 @@
           }
         }
         if (turn.turnComplete) {
+          if (photoTranscriptTimer) { clearTimeout(photoTranscriptTimer); photoTranscriptTimer = null; }
           flushPreBuffer();
           state.receivingAudio = false;
           if (question.trim()) processExamRequest(question, true);
@@ -1442,7 +1610,11 @@
     ov.setAttribute('aria-live', 'polite');
     ov.innerHTML = '<div class="exam-done-card"><span class="exam-done-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Pemeriksaan sudah selesai</span></div>';
     document.body.appendChild(ov);
-    setTimeout(() => ov.remove(), 2300);
+    if (examDoneOverlayTimer) clearTimeout(examDoneOverlayTimer);
+    examDoneOverlayTimer = setTimeout(() => {
+      examDoneOverlayTimer = null;
+      ov.remove();
+    }, 2300);
   }
 
   function stopExamRecognition() {
@@ -1588,6 +1760,7 @@
     renderExamModalTable();
     if (photoItems.length) {
       document.getElementById('examPhotoTitle').textContent = DERMA_IMAGES[sc.id] ? 'Foto kulit' : 'Foto otoskopi';
+      clearPhotoTimers();
       if (!photoDialog.open) {
         photoDialog.classList.remove('is-returning');
         if (state.liveExam) clearQueuedAudio();
@@ -1597,13 +1770,19 @@
     }
     const firstRow = document.getElementById('row-' + items[0].id);
     if (firstRow && !photoDialog.open) {
-      setTimeout(() => firstRow.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+      if (examScrollTimer) clearTimeout(examScrollTimer);
+      examScrollTimer = setTimeout(() => {
+        examScrollTimer = null;
+        if (state.examModalOpen && !photoDialog.open) firstRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
     }
     if (!fromMic && !photoItems.length) {
       if (state.liveExam) sendExamText(items.map(item => item.label).join(', '));
       else speakExaminer(items.map(item => formatForSpeechIndonesian(item.value)).join(' '), true);
     }
-    setTimeout(() => {
+    if (examFlashTimer) clearTimeout(examFlashTimer);
+    examFlashTimer = setTimeout(() => {
+      examFlashTimer = null;
       state.lastFlashedExamId = null;
       items.forEach(it => {
         const elRow = document.getElementById('row-' + it.id);
@@ -1625,8 +1804,44 @@
 
     const photos = requestedPhotos(sc, q);
     const asking = /\b(minta|tolong|tampilkan|tunjukkan|lihatkan|mohon|bagaimana|mana|buka|boleh|ulang|perlihatkan)\b/.test(q);
+    const lockedPhotoOpen = hasLockedPhotoOpen(sc);
+
+    // If a locked photo popup is currently open, accept ANY substantive answer (right or wrong) immediately!
+    if (lockedPhotoOpen && !asking && isMeaningfulPhotoAnswer(rawPhrase)) {
+      if (DERMA_IMAGES[sc.id] && !state.dermaKeyUnlocked[sc.id]) {
+        const revealedDermaItems = rows.filter(it => it.revealed && isDermaStatusLokalisItem(sc, it));
+        if (revealedDermaItems.length > 0) {
+          state.dermaUserInput[sc.id] = rawPhrase.trim();
+          state.dermaKeyUnlocked[sc.id] = true;
+          if (!state.revealedExams[sc.id]) state.revealedExams[sc.id] = {};
+          state.revealedExams[sc.id][revealedDermaItems[0].catIdx] = true;
+          finishPhotoInterpretation(revealedDermaItems[0]);
+          return;
+        }
+      }
+      if (!state.otoKeyUnlocked[sc.id]) state.otoKeyUnlocked[sc.id] = {};
+      if (!state.otoUserInput[sc.id]) state.otoUserInput[sc.id] = {};
+      const lockedRevealedOto = photoItems.filter(it => it.revealed && isOtoscopyGatedItem(sc, it) && !state.otoKeyUnlocked[sc.id][it.id]);
+      if (lockedRevealedOto.length > 0) {
+        let targets = lockedRevealedOto;
+        const side = /\b(kanan|ad|dekstra)\b/.test(q) ? 'kanan' : /\b(kiri|as|sinistra)\b/.test(q) ? 'kiri' : '';
+        if (side) {
+          const filtered = lockedRevealedOto.filter(it => it.label.toLowerCase().includes(side));
+          if (filtered.length) targets = filtered;
+        }
+        if (!state.revealedExams[sc.id]) state.revealedExams[sc.id] = {};
+        targets.forEach(it => {
+          state.otoUserInput[sc.id][it.id] = rawPhrase.trim();
+          state.otoKeyUnlocked[sc.id][it.id] = true;
+          state.revealedExams[sc.id][it.catIdx] = true;
+        });
+        finishPhotoInterpretation(targets[0]);
+        return;
+      }
+    }
+
     const interpreting = DERMA_IMAGES[sc.id] ? looksLikeDermaInterpretation(q) : looksLikeOtoscopyInterpretation(q);
-    if (photos.length && (asking || !interpreting || !photoDialog.open)) {
+    if (photos.length && (!photoDialog.open || (asking && !interpreting))) {
       revealAndSpeakExamItems(photos, fromMic);
       return;
     }
@@ -1742,6 +1957,7 @@
   function closeExamModalAndResume(announce = true) {
     if (!state.examModalOpen) return;
     state.examModalOpen = false;
+    clearPhotoTimers();
     photoItems = [];
     if (photoDialog.open) photoDialog.close();
     endExamConnection();
@@ -2817,6 +3033,8 @@
 
   function stopSession(fromClose) {
     if (state.examModalOpen) closeExamModalAndResume(false);
+    clearExamUiTimers();
+    clearQueuedAudio();
     sessionId++;
     el.startSessionBtn.disabled = false;
     stopTimer();
