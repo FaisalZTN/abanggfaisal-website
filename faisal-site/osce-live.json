@@ -4580,6 +4580,297 @@
     "briefComplaint": "Kaki saya sakit, Dok."
   },
   {
+    "id": "kms-13",
+    "block": "KMS",
+    "num": 13,
+    "blockCode": "KMS · Muskulo · SKEN 13",
+    "skdi": "3A (Artritis) / 4A (Hiperurisemia)",
+    "neutralLabel": "Nyeri sangat hebat, bengkak, dan kemerahan pada pangkal ibu jari kaki kanan",
+    "patientName": "Tn. Bambang Sutrisno",
+    "speakerLabel": "Tn. Bambang Sutrisno",
+    "demographics": "Laki-laki, 48 Tahun · Pengusaha rumah makan · Banjarmasin",
+    "defaultVoice": "Charon",
+    "gender": "male",
+    "isAllo": false,
+    "speakerAgeGroup": "mature",
+    "speakerAgeLabel": "Dewasa",
+    "mood": "pain",
+    "moodLabel": "Menahan nyeri",
+    "briefComplaint": "Pangkal jempol kaki kanan saya bengkak merah dan nyeri sekali, Dok.",
+    "doorNote": "Pasien datang dengan keluhan utama: Nyeri sangat hebat, bengkak, dan kemerahan pada pangkal ibu jari kaki kanan. Lakukan anamnesis terarah, gali identitas, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "mustSay": "Dok, tadi subuh saya kebangun karena jempol kaki kanan sakit banget, merah, panas, sampai kesentuh selimut aja nggak tahan. Kemarin malam saya habis makan kepiting sama jeroan.",
+    "diagnosis": "Artritis Gout Akut (Podagra — MTP I Dekstra)",
+    "differentials": [
+      "1. Artritis septik (wajib disingkirkan pada monoartritis akut panas!)",
+      "2. Pseudogout (CPPD)",
+      "3. Selulitis pedis",
+      "4. Fraktur stres / trauma sendi MTP I"
+    ],
+    "management": "Terapi fase akut (SKDI 3A/4A — redakan radang & nyeri, JANGAN memulai allopurinol saat serangan akut!):\n- Lini pertama (sesuai kontraindikasi): NSAID dosis antiinflamasi jangka pendek (mis. natrium diklofenak/ibuprofen/naproksen/etorekokib bila ginjal & lambung aman) ATAU kolkisin dosis rendah (1–1,2 mg oral diikuti 0,5–0,6 mg 1 jam kemudian, optimal < 36 jam sejak onset) ATAU kortikosteroid oral jangka pendek (prednison 30–35 mg/hari selama 3–5 hari bila kontraindikasi NSAID/kolkisin).\n- Non-farmakologis: Istirahatkan sendi MTP I, elevasi kaki, kompres es lokal terbungkus kain 15–20 menit.\n- Terapi penurun asam urat (ULT): Allopurinol (atau febuksostat) hanya dimulai SETELAH serangan akut mereda (biasanya 2 minggu kemudian); evaluasi penggantian HCT ke alternatif seperti losartan bila sesuai.\n- Edukasi: Hindari makanan tinggi purin (jeroan, seafood tertentu, daging merah berlebih), minuman manis fruktosa/alkohol, cukupi air putih >= 2 L/hari, turunkan berat badan bertahap. Segera ke IGD bila demam tinggi menggigil atau nyeri sendi meluas (curiga artritis septik).",
+    "systemPrompt": "Kamu adalah Tn. Bambang Sutrisno (Laki-laki, 48 Tahun · Pengusaha rumah makan · Banjarmasin). Kamu sedang berada di ruang praktik/IGD untuk simulasi latihan anamnesis OSCE Skill Lab.\n\nPERAN & GAYA BICARA:\n- Gunakan bahasa Indonesia sehari-hari yang alami, sopan, agak meringis kesakitan sesuai nyeri skala 9/10.\n- JANGAN PERNAH menyebut nama penyakit atau diagnosis medis apa pun (kamu orang awam).\n- Jawab singkat dan natural (1 sampai 3 kalimat per giliran). Jangan membocorkan semua riwayat sekaligus.\n- Hanya jika ditanya spesifik mengenai pemicu/kondisi munculnya nyeri, sampaikan: \"Dok, tadi subuh saya kebangun karena jempol kaki kanan sakit banget, merah, panas, sampai kesentuh selimut aja nggak tahan. Kemarin malam saya habis makan kepiting sama jeroan.\"\n\nATURAN PENTING PENUTUPAN SESI: JANGAN PERNAH mengakhiri percakapan sendiri, JANGAN PERNAH mengatakan bahwa sesi latihan sudah selesai sesuai petunjuk sebelumnya, dan JANGAN PERNAH menolak menjawab pertanyaan lanjutan dokter. Tetap jawab secara natural sesuai peran (termasuk menanggapi edukasi, rencana pemeriksaan, maupun ucapan terima kasih dokter dengan sopan) sampai dokter sendiri yang menekan tombol selesai. Jika dokter meminta izin melakukan pemeriksaan fisik, jawablah bersedia secara singkat dan sopan (misalnya: \"Baik, Dok, silakan diperiksa.\") tanpa membacakan hasil pemeriksaan fisik.\n\nFAKTA MEDIS YANG KAMU KETAHUI (JANGAN MENGARANG DI LUAR INI):\n- Nama: Tn. Bambang Sutrisno\n- Umur: 48 Tahun\n- Jenis kelamin: Laki-laki\n- Alamat: Jln. Gatot Subroto No. 18, Banjarmasin\n- Pekerjaan: Pengusaha rumah makan\n- Keluhan utama: Nyeri sangat hebat, bengkak, dan kemerahan pada pangkal ibu jari kaki kanan\n- Mulai kapan: Mendadak sejak tadi malam (±10 jam yang lalu, pukul 02.00 WITA)\n- Berapa sering: Episode pertama yang seberat ini; sebelumnya pernah pegal ringan sekali 6 bulan lalu\n- Sifat munculnya: Akut mendadak (memuncak < 12–24 jam)\n- Sifat keluhan: Berdenyut, panas, seperti ditusuk-tusuk (skala 9/10), monoartikular di MTP I kanan, alodinia lokal (tersentuh selimut sangat nyeri)\n- Keluhan penyerta: Bengkak mengilap dan kemerahan lokal di MTP I kanan. Tidak ada demam tinggi >38,5 °C, tidak menggigil, tidak ada luka terbuka di kaki, tidak ada nyeri sendi lain\n- Akibat terhadap aktivitas: Tidak mampu menumpu kaki kanan untuk berjalan, datang dipapah keluarga\n- Upaya: Minum parasetamol 500 mg sekali pagi tadi namun nyeri hampir tidak berkurang\n- RPD: 6 bulan lalu cek lab mandiri asam urat 8,6 mg/dL tapi tidak diobati. Hipertensi 4 tahun (rutin amlodipin 5 mg dan sempat mendapat HCT 12,5 mg). Dislipidemia ringan. Tidak ada ulkus lambung berat, gagal ginjal kronis, atau trauma lokal\n- RPK: Ayah memiliki riwayat asam urat tinggi dan nyeri sendi jempol kaki\n- Kebiasaan: Kemarin malam makan hidangan laut (cumi, kepiting), jeroan sapi, dan minuman manis bersoda; kurang minum air putih\n\nATURAN PEMBUKAAN:\n- Saat menerima MULAI SESI, ucapkan hanya salam yang diberikan lalu tunggu dokter.\n- Untuk pertanyaan keluhan utama umum, jawab singkat: \"Pangkal jempol kaki kanan saya bengkak merah dan nyeri sekali, Dok.\"",
+    "exams": [
+      {
+        "title": "1. Keadaan Umum dan Tanda Vital",
+        "items": [
+          "Kesadaran: Compos Mentis (GCS E4V5M6)",
+          "Keadaan Umum: Tampak sakit sedang–berat (meringis menahan nyeri saat kaki digerakkan)",
+          "Antropometri: TB 168 cm, BB 82 kg (IMT 29,1 kg/m² — obesitas)",
+          "TD: 142/88 mmHg (meningkat ringan karena nyeri)",
+          "Nadi: 94 x/menit, reguler",
+          "RR: 20 x/menit",
+          "Suhu: 37,3 °C (subfebris ringan)",
+          "SpO2: 98% room air"
+        ]
+      },
+      {
+        "title": "2. Pemeriksaan Fisik (Head-to-Toe)",
+        "items": [
+          "Kepala & Leher: Konjungtiva anemis (-/-), sklera ikterik (-/-), pembesaran KGB (-).",
+          "Thorax (Jantung & Paru):",
+          "Inspeksi: Simetris",
+          "Palpasi: Vocal fremitus simetris",
+          "Perkusi: Sonor",
+          "Auskultasi: Vesikuler (+/+), rhonki (-/-), wheezing (-/-), S1–S2 tunggal reguler, murmur (-).",
+          "Abdomen: Datar sedikit buncit lunak, bising usus (+) normal, nyeri tekan (-).",
+          "Ekstremitas: Akral hangat, CRT < 2 detik, nadi a. dorsalis pedis dan a. tibialis posterior kuat (+/+), tidak tampak tofus di daun telinga maupun siku."
+        ]
+      },
+      {
+        "title": "3. Status Lokalis: Regio Pedis / Sendi MTP I Dekstra",
+        "items": [
+          "Inspeksi: Eritema merah keunguan mengilap, edema nyata lokal, tidak ada luka terbuka/lesi masuk kuman.",
+          "Palpasi: Teraba sangat hangat lokal, nyeri tekan hebat (skala 9/10 bahkan pada sentuhan ringan), efusi sendi minimal–sedang.",
+          "ROM: Gerak aktif maupun pasif sendi MTP I dekstra sangat terbatas karena nyeri hebat. Sendi lutut, pergelangan kaki, dan MTP I kiri dalam batas normal."
+        ]
+      },
+      {
+        "title": "4. Laboratorium Darah Rutin & Kimia Darah",
+        "items": [
+          "Hb: 14,5 g/dL (Normal)",
+          "Leukosit: 10.800 /µL (Leukositosis ringan reaktif)",
+          "Asam urat serum: 7,4 mg/dL (Catatan: kadar asam urat saat serangan akut dapat NORMAL/turun!)",
+          "Kreatinin/eGFR: 0,9 mg/dL (Normal)",
+          "LED / CRP: Meningkat ringan."
+        ]
+      },
+      {
+        "title": "5. Pemeriksaan Penunjang Spesifik",
+        "items": [
+          "Aspirasi cairan sendi (artrosentesis — baku emas): Mikroskop cahaya terpolarisasi menunjukkan kristal monosodium urat (MSU) berbentuk jarum, negatif birefringence, pewarnaan Gram & kultur negatif.",
+          "X-Ray Pedis: Pada serangan pertama umumnya normal atau hanya pembengkakan jaringan lunak."
+        ]
+      }
+    ],
+    "simRules": [
+      {
+        "keys": [
+          "kapan",
+          "mulai",
+          "sejak",
+          "onset",
+          "durasi",
+          "lama"
+        ],
+        "text": "Mendadak sejak tadi malam jam 2 subuh, sekitar 10 jam yang lalu, Dok."
+      },
+      {
+        "keys": [
+          "lokasi",
+          "mana",
+          "sebelah",
+          "bagian"
+        ],
+        "text": "Di pangkal ibu jari kaki kanan, Dok. Bengkak dan merah sekali."
+      },
+      {
+        "keys": [
+          "rasa",
+          "sifat",
+          "skala",
+          "seperti apa",
+          "parah"
+        ],
+        "text": "Berdenyut panas seperti ditusuk-tusuk, skalanya 9 dari 10, kesentuh selimut saja tidak tahan."
+      },
+      {
+        "keys": [
+          "makan",
+          "kebiasaan",
+          "pemicu",
+          "diet",
+          "purin",
+          "seafood",
+          "jeroan"
+        ],
+        "text": "Kemarin malam saya habis makan kepiting, cumi, jeroan sapi, dan minum minuman manis bersoda, Dok."
+      },
+      {
+        "keys": [
+          "obat",
+          "hipertensi",
+          "rpd",
+          "penyakit lain",
+          "asam urat",
+          "riwayat"
+        ],
+        "text": "6 bulan lalu cek asam urat 8,6 tapi belum diobati. Saya juga hipertensi 4 tahun, minum amlodipin dan sempat dapat HCT."
+      },
+      {
+        "keys": [
+          "keluarga",
+          "ayah",
+          "rpk"
+        ],
+        "text": "Ayah saya dulu juga pernah asam urat tinggi dan nyeri jempol kaki, Dok."
+      },
+      {
+        "keys": [
+          "demam",
+          "menggigil",
+          "luka",
+          "penyerta",
+          "sendi lain"
+        ],
+        "text": "Tidak ada demam tinggi menggigil, tidak ada luka terbuka di kaki, dan sendi lain tidak nyeri, Dok."
+      },
+      {
+        "keys": [
+          "upaya",
+          "sudah minum"
+        ],
+        "text": "Sudah minum parasetamol 500 mg pagi tadi tapi nyerinya hampir tidak berkurang, Dok."
+      }
+    ],
+    "evalKeywords": [
+      {
+        "label": "Salam & identitas pasien",
+        "keys": [
+          "selamat",
+          "perkenalkan",
+          "nama",
+          "umur",
+          "usia",
+          "pekerjaan",
+          "alamat"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Keluhan utama & onset mendadak malam hari",
+        "keys": [
+          "keluhan",
+          "sejak kapan",
+          "kapan",
+          "mulai",
+          "malam",
+          "subuh",
+          "mendadak"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Lokasi monoartikular MTP I & sifat/skala nyeri",
+        "keys": [
+          "lokasi",
+          "di mana",
+          "jempol",
+          "seberapa",
+          "skala",
+          "rasa",
+          "seperti apa",
+          "alodinia",
+          "selimut"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Faktor pencetus diet purin/minuman manis",
+        "keys": [
+          "makan",
+          "jeroan",
+          "seafood",
+          "kepiting",
+          "purin",
+          "alkohol",
+          "soda",
+          "pemicu"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Riwayat asam urat sebelumnya & obat rutin (HCT)",
+        "keys": [
+          "asam urat",
+          "hipertensi",
+          "obat rutin",
+          "hct",
+          "diuretik",
+          "amlodipin",
+          "riwayat"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Red flag artritis septik (demam tinggi, menggigil, luka terbuka)",
+        "keys": [
+          "demam",
+          "menggigil",
+          "luka",
+          "infeksi",
+          "nanah",
+          "buka",
+          "sendi lain"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Riwayat keluarga (RPK)",
+        "keys": [
+          "keluarga",
+          "ayah",
+          "ibu",
+          "keturunan",
+          "saudara"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Upaya yang sudah dilakukan & efek obat",
+        "keys": [
+          "upaya",
+          "minum obat",
+          "parasetamol",
+          "kompres",
+          "berobat"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Edukasi diet, tidak mulai allopurinol akut & tanda bahaya",
+        "keys": [
+          "allopurinol",
+          "hindari",
+          "diet",
+          "air putih",
+          "purin",
+          "edukasi",
+          "kontrol",
+          "igd"
+        ],
+        "weight": 1,
+        "critical": false
+      }
+    ]
+  },
+  {
     "id": "ksi-01",
     "block": "KSI",
     "num": 1,
@@ -13332,5 +13623,293 @@
     "mood": "anxious",
     "moodLabel": "Cemas / tegang",
     "briefComplaint": "Anak saya gelisah, Dok."
+  },
+  {
+    "id": "knp-13",
+    "block": "KNP",
+    "num": 13,
+    "blockCode": "KNP · Neurologi · SKEN 13",
+    "skdi": "3B (Gawat Darurat)",
+    "neutralLabel": "Demam tinggi, sakit kepala hebat, dan leher kaku disertai mengantuk",
+    "patientName": "Sdr. Aditya Mahendra",
+    "speakerLabel": "Ny. Ratna (Ibu dari Sdr. Aditya Mahendra)",
+    "demographics": "Laki-laki, 19 Tahun · Mahasiswa · Banjarmasin",
+    "defaultVoice": "Achernar",
+    "gender": "female",
+    "isAllo": true,
+    "speakerAgeGroup": "mature",
+    "speakerAgeLabel": "Dewasa",
+    "mood": "anxious",
+    "moodLabel": "Sangat cemas",
+    "briefComplaint": "Anak saya panas tinggi, sakit kepala hebat, lehernya kaku, dan sekarang mengantuk sekali, Dok.",
+    "doorNote": "Pasien datang bersama pendamping dengan keluhan utama: Demam tinggi, sakit kepala hebat, dan leher kaku disertai mengantuk. Lakukan alloanamnesis/heteroanamnesis terarah, gali identitas pasien, faktor risiko serta tanda bahaya, lalu tentukan diagnosis banding.",
+    "mustSay": "Dok, sejak semalam anak saya panas tinggi, kepalanya sakit sekali sampai muntah nyemprot, lehernya kaku nggak bisa nunduk, terus sekarang jadi ngantuk dan ngomongnya ngelantur.",
+    "diagnosis": "Meningitis Bakterial Akut",
+    "differentials": [
+      "1. Meningitis viral / aseptik",
+      "2. Ensefalitis akut (viral / herpes)",
+      "3. Meningitis tuberkulosis (subakut/kronis)",
+      "4. Perdarahan subaraknoid (PSA)"
+    ],
+    "management": "Gawat darurat IGD (SKDI 3B — JANGAN tunda antibiotik karena menunggu CT-Scan/pungsi lumbal!):\n- Stabilisasi ABC, oksigen bila hipoksia, akses IV & resusitasi cairan kristaloid NaCl 0,9% sesuai hemodinamik.\n- Ambil kultur darah terlebih dahulu (jika tidak menunda terapi), lalu segera berikan ANTIBIOTIK EMPIRIS IV (mis. seftriakson 2 g IV tiap 12 jam + vankomisin sesuai pedoman lokal; tambahkan ampisilin bila usia > 50 tahun/imunokompromais).\n- Kortikosteroid tambahan: Deksametason IV 0,15 mg/kgBB (atau 10 mg IV tiap 6 jam) diberikan SEBELUM atau bersamaan dosis pertama antibiotik bila dicurigai kuat S. pneumoniae.\n- Simtomatik: Parasetamol IV, pantau TTV, kesadaran (GCS), dan kewaspadaan kejang.\n- Rujukan CITO & Edukasi: Rujuk segera ke RS dengan Sp.N/Sp.PD & ICU. Isolasi droplet selama 24 jam pertama pasca antibiotik bila curiga meningokokus, dan edukasi teman sekamar asrama terkait evaluasi profilaksis antibiotik (rifampisin/siprofloksasin) bila terkonfirmasi N. meningitidis.",
+    "systemPrompt": "Kamu adalah Ny. Ratna, ibu kandung dari Sdr. Aditya Mahendra (pasien Laki-laki, 19 Tahun · Mahasiswa · Banjarmasin). Kamu sedang di IGD melakukan alloanamnesis/heteroanamnesis dengan dokter untuk simulasi OSCE Skill Lab.\n\nPERAN & GAYA BICARA:\n- Gunakan bahasa Indonesia sehari-hari sebagai seorang ibu yang sangat cemas dan panik melihat kondisi anaknya memburuk cepat.\n- JANGAN PERNAH menyebut nama penyakit atau diagnosis medis apa pun (kamu orang awam).\n- Jawab singkat dan natural (1 sampai 3 kalimat per giliran).\n- Hanya jika ditanya spesifik mengenai kronologi perburukan, sampaikan: \"Dok, sejak semalam anak saya panas tinggi, kepalanya sakit sekali sampai muntah nyemprot, lehernya kaku nggak bisa nunduk, terus sekarang jadi ngantuk dan ngomongnya ngelantur.\"\n\nATURAN PENTING PENUTUPAN SESI: JANGAN PERNAH mengakhiri percakapan sendiri, JANGAN PERNAH mengatakan bahwa sesi latihan sudah selesai sesuai petunjuk sebelumnya, dan JANGAN PERNAH menolak menjawab pertanyaan lanjutan dokter. Tetap jawab secara natural sesuai peran (termasuk menanggapi edukasi, rencana pemeriksaan, maupun ucapan terima kasih dokter dengan sopan) sampai dokter sendiri yang menekan tombol selesai. Jika dokter meminta izin melakukan pemeriksaan fisik, jawablah bersedia secara singkat dan sopan (misalnya: \"Baik, Dok, silakan diperiksa.\") tanpa membacakan hasil pemeriksaan fisik.\n\nFAKTA MEDIS YANG KAMU KETAHUI (JANGAN MENGARANG DI LUAR INI):\n- Nama pasien: Sdr. Aditya Mahendra (yang berbicara: Ny. Ratna, ibu kandung)\n- Umur pasien: 19 Tahun\n- Jenis kelamin: Laki-laki\n- Alamat: Jln. Sungai Mesa No. 14, Banjarmasin (tinggal di asrama kampus bersama 4 teman sekamar)\n- Pekerjaan: Mahasiswa\n- Keluhan utama: Demam tinggi, sakit kepala hebat, dan leher kaku disertai mengantuk sejak 1 hari lalu\n- Onset: Demam dan nyeri kepala mulai 2 hari lalu, memberat drastis dengan leher kaku dan penurunan kesadaran sejak 1 hari lalu\n- Sifat keluhan: Sakit kepala sangat berat menyeluruh (skala 9/10), demam tinggi menggigil, leher sangat kaku/nyeri saat menunduk, makin mengantuk, bicara bingung, dan muntah menyemprot (proyektil) 2 kali tanpa mual lama\n- Keluhan penyerta: Silau cahaya (fotofobia). Belum ada kejang maupun ruam bintik merah/keunguan di kulit. Tidak ada kelemahan sesisi tubuh jelas\n- Upaya: Sudah diberi parasetamol 500 mg di asrama namun demam hanya turun sedikit dan kesadaran malah menurun\n- RPD: 1 minggu lalu batuk pilek dan nyeri telinga kanan ringan yang tidak diobati tuntas. Tidak ada trauma kepala, operasi otak/shunt, HIV, atau obat imunosupresan\n- RPK: Tidak ada riwayat kejang atau TB paru aktif dalam keluarga\n- Kebiasaan/risiko: Tinggal di kamar asrama padat bersama 4 teman sekamar; belum pernah vaksin meningokokus\n\nATURAN PEMBUKAAN:\n- Saat menerima MULAI SESI, ucapkan hanya salam yang diberikan lalu tunggu dokter.\n- Untuk pertanyaan keluhan utama umum, jawab singkat: \"Anak saya panas tinggi, sakit kepala hebat, lehernya kaku, dan sekarang mengantuk sekali, Dok.\"",
+    "exams": [
+      {
+        "title": "1. Keadaan Umum dan Tanda Vital",
+        "items": [
+          "Kesadaran: Somnolen (GCS E3V4M5 = 12)",
+          "Keadaan Umum: Tampak sakit berat, gelisah/mengantuk",
+          "Antropometri: TB 170 cm, BB 62 kg (IMT 21,5 kg/m²)",
+          "TD: 108/68 mmHg",
+          "Nadi: 118 x/menit reguler (takikardia sesuai demam)",
+          "RR: 24 x/menit",
+          "Suhu: 39,4 °C (febris tinggi)",
+          "SpO2: 96% room air"
+        ]
+      },
+      {
+        "title": "2. Pemeriksaan Fisik (Head-to-Toe)",
+        "items": [
+          "Kepala & Leher: Konjungtiva anemis (-/-), sklera ikterik (-/-), fotofobia (+), otoskopi telinga kanan tampak membran timpani sedikit suram/riwayat OMA, tidak ada ruam petekie/purpura di kulit tubuh.",
+          "Thorax (Jantung & Paru):",
+          "Inspeksi: Simetris",
+          "Palpasi: Vocal fremitus simetris",
+          "Perkusi: Sonor",
+          "Auskultasi: Vesikuler (+/+), rhonki (-/-), wheezing (-/-), S1–S2 tunggal reguler cepat, murmur (-).",
+          "Abdomen: Datar, supel, bising usus (+) normal, nyeri tekan (-).",
+          "Ekstremitas: Akral hangat, CRT < 2 detik, ruam purpura/ekimosis (-), edema (-/-)."
+        ]
+      },
+      {
+        "title": "3. Status Lokalis: Neurologis & Tanda Rangsang Meningeal",
+        "items": [
+          "Tanda Rangsang Meningeal: Kaku kuduk (+), Brudzinski I (+) (fleksi leher memicu fleksi panggul dan lutut), Brudzinski II (+), Kernig (+) (tahanan/nyeri saat ekstensi lutut pada panggul fleksi 90°).",
+          "Saraf Kranial: Pupil isokor Ø 3 mm/3 mm, refleks cahaya (+/+), tidak ada paresis N. III/IV/VI jelas.",
+          "Motorik & Refleks: Tidak ada hemiparesis fokal jelas (gerak keempat ekstremitas simetris terhadap rangsang nyeri), refleks fisiologis +2/+2 simetris, Babinski (-/-)."
+        ]
+      },
+      {
+        "title": "4. Laboratorium Darah Rutin & Kimia Darah",
+        "items": [
+          "Hb: 14,1 g/dL (Normal)",
+          "Leukosit: 18.400 /µL (Leukositosis dominasi neutrofil / shift to the left)",
+          "Trombosit: 210.000 /µL (Normal)",
+          "GDS: 112 mg/dL (Normal — pembanding glukosa LCS!)",
+          "CRP / Prokalsitonin: Meningkat signifikan.",
+          "Kultur darah 2 set: Wajib diambil SEBELUM antibiotik jika tidak menunda terapi."
+        ]
+      },
+      {
+        "title": "5. Pemeriksaan Penunjang Spesifik",
+        "items": [
+          "CT-Scan Kepala Non-Kontras: Tidak tampak lesi desak ruang/abses atau herniasi.",
+          "Pungsi Lumbal / Analisis LCS (baku emas): LCS keruh/purulen, tekanan pembukaan > 200 mmH2O, pleositosis > 1.000/µL dominasi PMN/neutrofil, protein tinggi (> 100 mg/dL), glukosa RENDAH (< 40 mg/dL atau rasio LCS/serum < 0,4), pewarnaan Gram & kultur positif kuman penyebab."
+        ]
+      }
+    ],
+    "simRules": [
+      {
+        "keys": [
+          "kapan",
+          "mulai",
+          "sejak",
+          "onset",
+          "durasi"
+        ],
+        "text": "Demam dan sakit kepala mulai 2 hari lalu, lalu memburuk drastis dengan leher kaku dan mengantuk sejak semalam, Dok."
+      },
+      {
+        "keys": [
+          "muntah",
+          "proyektil",
+          "nyemprot",
+          "kepala",
+          "sifat",
+          "skala"
+        ],
+        "text": "Sakit kepalanya sangat hebat menyeluruh skala 9/10, sampai muntah nyemprot 2 kali tanpa mual lama, Dok."
+      },
+      {
+        "keys": [
+          "leher",
+          "kaku",
+          "nunduk",
+          "sadar",
+          "mengantuk",
+          "bingung",
+          "ngelantur"
+        ],
+        "text": "Lehernya kaku sekali tidak bisa menunduk, terus dari pagi makin mengantuk dan ngomongnya ngelantur, Dok."
+      },
+      {
+        "keys": [
+          "silau",
+          "fotofobia",
+          "ruam",
+          "bintik",
+          "kejang",
+          "penyerta"
+        ],
+        "text": "Dia silau lihat cahaya, Dok. Untungnya belum ada kejang atau ruam bintik merah di kulit."
+      },
+      {
+        "keys": [
+          "telinga",
+          "batuk",
+          "pilek",
+          "rpd",
+          "riwayat",
+          "sakit lain"
+        ],
+        "text": "Seminggu lalu sempat batuk pilek dan nyeri telinga kanan ringan tapi tidak diobati tuntas, Dok."
+      },
+      {
+        "keys": [
+          "asrama",
+          "teman",
+          "tinggal",
+          "vaksin",
+          "kebiasaan"
+        ],
+        "text": "Dia tinggal di kamar asrama padat bareng 4 teman sekamar, dan belum pernah vaksin meningokokus, Dok."
+      },
+      {
+        "keys": [
+          "upaya",
+          "obat",
+          "parasetamol"
+        ],
+        "text": "Sudah diberi parasetamol 500 mg di asrama tapi demamnya cuma turun sedikit dan malah makin ngantuk."
+      }
+    ],
+    "evalKeywords": [
+      {
+        "label": "Salam, identitas pasien & pendamping (alloanamnesis)",
+        "keys": [
+          "selamat",
+          "perkenalkan",
+          "nama",
+          "umur",
+          "usia",
+          "ibu",
+          "mahasiswa",
+          "alamat"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Keluhan utama & onset progresif cepat",
+        "keys": [
+          "keluhan",
+          "sejak kapan",
+          "kapan",
+          "mulai",
+          "semalam",
+          "2 hari",
+          "mendadak"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Trias / gejala utama (demam tinggi, nyeri kepala hebat, kaku kuduk)",
+        "keys": [
+          "demam",
+          "panas",
+          "sakit kepala",
+          "nyeri kepala",
+          "kaku kuduk",
+          "leher kaku",
+          "nunduk"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Tanda peningkatan TIK & penurunan kesadaran (muntah proyektil, ngantuk)",
+        "keys": [
+          "muntah",
+          "proyektil",
+          "nyemprot",
+          "mengantuk",
+          "sadar",
+          "bingung",
+          "ngelantur"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Red flag kejang, ruam petekie, fotofobia",
+        "keys": [
+          "kejang",
+          "ruam",
+          "bintik",
+          "petekie",
+          "purpura",
+          "silau",
+          "fotofobia"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Fokus infeksi pendahulu (batuk pilek / nyeri telinga)",
+        "keys": [
+          "telinga",
+          "batuk",
+          "pilek",
+          "ispa",
+          "oma",
+          "riwayat sebelumnya",
+          "seminggu"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Faktor risiko asrama padat & status vaksinasi",
+        "keys": [
+          "asrama",
+          "teman",
+          "sekamar",
+          "vaksin",
+          "meningokokus",
+          "padat"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Riwayat obat & penyakit dahulu/keluarga",
+        "keys": [
+          "parasetamol",
+          "obat",
+          "trauma",
+          "tb",
+          "keluarga",
+          "hiv",
+          "alergi"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Penjelasan gawat darurat, antibiotik segera & profilaksis kontak",
+        "keys": [
+          "darurat",
+          "segera",
+          "antibiotik",
+          "rujuk",
+          "icu",
+          "isolasi",
+          "profilaksis",
+          "teman sekamar"
+        ],
+        "weight": 1,
+        "critical": false
+      }
+    ]
   }
 ]
