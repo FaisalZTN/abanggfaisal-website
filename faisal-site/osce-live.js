@@ -3298,10 +3298,30 @@
 
   if (new URLSearchParams(location.search).get('admin') === '1') openVoiceSettings();
 
+  const notes = document.getElementById('releaseNotes');
+  const notesButton = document.getElementById('showReleaseNotes');
+  const release = notes.querySelector('time').dateTime;
+  const notesKey = 'osce_live_release_seen';
+  const tipKey = 'osce_live_desktop_tip';
+  const narrow = matchMedia('(width < 980px)');
+  let seen = false;
+  try { seen = localStorage.getItem(notesKey) === release; } catch {}
+  notesButton.addEventListener('click', () => notes.showModal());
+  notes.addEventListener('close', () => {
+    try { localStorage.setItem(notesKey, release); } catch {}
+    if (narrow.matches) {
+      try { sessionStorage.setItem(tipKey, '1'); } catch {}
+    }
+  });
+  if (!seen && notes.showModal && !document.querySelector('dialog[open]')) {
+    notes.showModal();
+    return;
+  }
+
   // The checklist sits beside the consultation at 980px and above.
   const tip = document.getElementById('desktopTip');
-  if (matchMedia('(width < 980px)').matches && tip.showModal) {
-    const key = 'osce_live_desktop_tip';
+  if (narrow.matches && tip.showModal && !document.querySelector('dialog[open]')) {
+    const key = tipKey;
     let dismissed = false;
     try { dismissed = sessionStorage.getItem(key) === '1'; } catch {}
     if (!dismissed) {

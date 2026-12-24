@@ -1128,6 +1128,23 @@
       border-radius: var(--radius-lg);
       max-height: 90dvh;
     }
+    #releaseNotes {
+      width: min(510px, calc(100% - 32px));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border-radius: 12px;
+    }
+    #releaseNotes time { display: block; color: var(--accent); font-size: .82rem; font-weight: 600; margin-bottom: 8px; }
+    #releaseNotes dl { margin: 20px 0; }
+    #releaseNotes dt { font-weight: 700; margin-top: 14px; }
+    #releaseNotes dd, #releaseNotes p { margin: 4px 0 0; font-size: .925rem; line-height: 1.5; color: var(--text-secondary); }
+    #releaseNotes p { margin-bottom: 16px; padding-top: 12px; border-top: 1px solid var(--border-strong); }
+    #releaseNotes button { min-height: 44px; }
+    @media (width >= 980px) { #releaseNotes p { display: none; } }
+    @media (prefers-reduced-motion: no-preference) {
+      #releaseNotes[open] { animation: notes-enter 400ms ease-out; }
+      @keyframes notes-enter { from { opacity: 0; transform: translateY(8px); } }
+    }
     .desktop-tip::backdrop { background: rgb(4 9 35 / 64%); }
     .desktop-tip h2 { font: 500 1.75rem/1.15 var(--font-heading); }
     .desktop-tip p { margin: 12px 0 20px; color: var(--text-secondary); }
@@ -2609,6 +2626,7 @@
       <strong>OSCE Live</strong>
       <span>39 skenario anamnesis · KMS, KSI &amp; KNP</span>
     </div>
+    <button type="button" class="btn-ghost btn-sm" id="showReleaseNotes" aria-haspopup="dialog">Lihat pembaruan</button>
     <a href="/ruang-belajar/#dukungan">@@coffee@@ Traktir kopi</a>
   </footer>
 
@@ -2625,6 +2643,23 @@
       <button value="apply" class="btn-primary">Terapkan</button>
       <button value="cancel" class="theme-toggle-btn">Batal</button>
     </form>
+  </dialog>
+
+  <dialog id="releaseNotes" class="desktop-tip" aria-labelledby="releaseTitle">
+    <time datetime="2026-12-24">23–24 Desember 2026</time>
+    <h2 id="releaseTitle" tabindex="-1" autofocus>Yang baru di OSCE Live</h2>
+    <dl>
+      <dt>39 skenario latihan</dt>
+      <dd>Gunakan filter “Belum Selesai” untuk mencari kasus yang masih perlu kamu tuntaskan.</dd>
+      <dt>Pasien psikiatri lebih ekspresif</dt>
+      <dd>Di KNP 08–12, gaya bicara pasien atau pendamping disesuaikan dengan situasi tiap kasus.</dd>
+      <dt>Interpretasi foto kulit dan otoskopi</dt>
+      <dd>Minta foto ke penguji, lalu sampaikan interpretasimu. Kunci muncul selama 3 detik. Pilih “Tahan” untuk membaca lebih lama atau “Lanjut” untuk kembali ke pemeriksaan.</dd>
+      <dt>Durasi bisa diatur</dt>
+      <dd>Timer dimulai dari 8 menit. Kamu juga bisa menentukan durasi sendiri sebelum mulai.</dd>
+    </dl>
+    <p>Di laptop atau komputer, percakapan dan checklist bisa kamu lihat berdampingan.</p>
+    <form method="dialog"><button class="btn-primary">Mengerti</button></form>
   </dialog>
 
   <dialog id="desktopTip" class="desktop-tip" aria-labelledby="tipTitle" aria-describedby="tipDescription">
