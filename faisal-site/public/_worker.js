@@ -1,5 +1,6 @@
 import { notePreview, readBlockNote, noteBodyText } from './workroom-note-format.js';
 
+import { elevenSession, elevenPreview } from '../eleven-live.mjs';
 import { geminiLiveToken } from '../gemini-live.mjs';
 import { cbtAdmin, cbtPublic, serveCbt } from '../cbt-store.mjs';
 
@@ -3100,8 +3101,10 @@ export default {
     if (url.pathname === '/shop' || url.pathname.startsWith('/shop/')) {
       return new Response(null, {status: 302, headers: {Location: '/', 'Cache-Control': 'no-store'}});
     }
-    if (url.pathname === '/api/gemini-live-token') {
-      return geminiLiveToken(request, env, /* BUILD_OSCE_LIVE */ {}, async () => {
+    if (url.pathname === '/api/gemini-live-token' || url.pathname === '/api/eleven-live-session') {
+      const scenarios = /* BUILD_OSCE_LIVE */ {};
+      if (url.pathname === '/api/eleven-live-session') return elevenSession(request, env, scenarios);
+      return geminiLiveToken(request, env, scenarios, async () => {
         const content = adminContentEnv(env, url);
         if (!content) return false;
         const settings = adminOAuthSettings(content, url, quizAccountPath + '/admin-preview');
@@ -3113,7 +3116,7 @@ export default {
       const headers = new Headers(asset.headers);
       headers.set('Permissions-Policy', 'camera=(), microphone=(self), geolocation=()');
       headers.delete('Content-Security-Policy-Report-Only');
-      headers.set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' wss://generativelanguage.googleapis.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+      headers.set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' wss://generativelanguage.googleapis.com" + (url.origin === elevenPreview ? " wss://api.elevenlabs.io" : "") + "; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
       return new Response(asset.body, {status: asset.status, headers});
     }
     if (url.pathname === osceFeedbackPath) return osceFeedback(request, env);

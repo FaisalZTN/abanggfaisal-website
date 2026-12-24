@@ -5,6 +5,7 @@
     "/shop/*",
     "/ruang-belajar/belajar-osce/feedback/",
     "/ruang-belajar/osce-live/",
+    "/api/eleven-live-session",
     "/api/gemini-live-token",
     "/api/study-comments",
     "/api/study-cbt",

@@ -1624,7 +1624,7 @@
           answer += turn.outputTranscription?.text || '';
           if (answer) updateExaminerIndicator('speaking', answer);
           for (const part of turn.modelTurn?.parts || []) {
-            if (!examinerMuted && part.inlineData?.mimeType?.startsWith('audio/')) queuePcm24kAudio(part.inlineData.data);
+            if (!examinerMuted && part.inlineData?.mimeType?.startsWith('audio/')) queuePcmAudio(part.inlineData.data);
           }
         }
         if (turn.turnComplete) {
@@ -2619,6 +2619,7 @@
       state.activeSources = state.activeSources.filter(x => x !== src);
       if (state.activeSources.length === 0 && state.preBufferQueue.length === 0) {
         state.lastPlaybackEndedAt = Date.now();
+        if (state.engine === 'eleven' && !state.examModalOpen) state.receivingAudio = false;
         if (state.sessionActive && !state.examModalOpen) {
           el.stageCaption.textContent = 'Mendengarkan dokter... silakan bertanya.';
         }
@@ -2638,7 +2639,7 @@
     pending.forEach(buf => scheduleAudioBuffer(buf));
   }
 
-  function queuePcm24kAudio(base64Str) {
+  function queuePcmAudio(base64Str, sampleRate = 24000) {
     if (!state.playbackCtx) return;
     const bin = atob(base64Str);
     const bytes = new Uint8Array(bin.length);
@@ -2647,7 +2648,7 @@
     const float32 = new Float32Array(int16.length);
     for (let i = 0; i < int16.length; i++) float32[i] = int16[i] / 32768;
 
-    const audioBuf = state.playbackCtx.createBuffer(1, float32.length, 24000);
+    const audioBuf = state.playbackCtx.createBuffer(1, float32.length, sampleRate);
     audioBuf.copyToChannel(float32, 0);
 
     // Pre-buffer the start of a new utterance (~280ms or max 220ms wait) so initial words don't stutter.
@@ -2676,6 +2677,152 @@
     state.activeSources.forEach(src => { try { src.stop(); } catch (_) {} });
     state.activeSources = [];
     if (state.playbackCtx) state.nextPlayTime = state.playbackCtx.currentTime;
+  }
+
+  const elevenMode = location.origin === 'https://codex-osce-eleven.abanggfaisall.pages.dev'
+    && new URLSearchParams(location.search).get('suara') === 'eleven';
+  if (elevenMode) {
+    document.querySelector('.osce-subtitle').textContent =
+      'Uji suara pasien ElevenLabs. Penguji dan suara cadangan menggunakan Gemini. Gunakan data simulasi saja.';
+  }
+  const elevenVoices = {
+    female: { young: 'QtY3JBOUKEB5xzrRfOKc', adult: 'OZ0L6eISlOejga3XjDFt', mature: 'WQP7cQUF5aAS6Axh5yaa', senior: 'BFd5oBc2DDna33pSi4Gf' },
+    male: { young: '7QN34D2r3hCNwbOYIeK0', adult: 'ktkP7Nsj67dw2zcplQYt', mature: 'gOupLcAkjEnguROwi4oS', senior: '6WwXjDDEMyNmFG95zycZ' }
+  };
+
+  async function startElevenSession() {
+    const id = ++sessionId;
+    const sc = getScenario();
+    state.engine = 'eleven';
+    state.liveReady = false;
+    updateEngineControls();
+    setStatus('connecting', 'Menghubungkan ElevenLabs…');
+    el.startSessionBtn.textContent = 'Batalkan';
+    let ws, timeout, outputRate, consentTimer;
+    let pendingText = '';
+    let lastReply;
+    const active = () => id === sessionId && state.engine === 'eleven' && (!ws || ws === state.ws);
+    function fallback() {
+      clearTimeout(timeout);
+      clearTimeout(consentTimer);
+      if (!active()) return;
+      state.ws = null;
+      state.liveReady = false;
+      ws?.close();
+      if (!state.examModalOpen) clearQueuedAudio();
+      showToast('ElevenLabs belum tersambung. Beralih ke Gemini.');
+      startGeminiLiveSession();
+    }
+    try {
+      prepareOutput();
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+      });
+      if (!active()) {
+        stream.getTracks().forEach(track => track.stop());
+        return;
+      }
+      state.micStream = stream;
+    } catch {
+      if (active()) {
+        stopSession();
+        showToast('Periksa izin mikrofon dan mulai lagi.');
+      }
+      return;
+    }
+    try {
+      const res = await fetch('/api/eleven-live-session', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ scenarioId: sc.id }), signal: AbortSignal.timeout(10000)
+      });
+      if (!res.ok) return fallback();
+      const { signedUrl } = await res.json();
+      if (!active()) return;
+      ws = new WebSocket(signedUrl);
+      state.ws = ws;
+    } catch { return fallback(); }
+    timeout = setTimeout(fallback, 15000);
+    ws.onclose = ws.onerror = fallback;
+    ws.onopen = () => {
+      if (!active()) return;
+      ws.send(JSON.stringify({
+        type: 'conversation_initiation_client_data',
+        dynamic_variables: { skenario: sc.systemPrompt, salam: state.greeting },
+        conversation_config_override: { tts: { voice_id: elevenVoices[sc.gender][sc.speakerAgeGroup] } }
+      }));
+    };
+    ws.sendDoctorText = text => {
+      pendingText = text;
+      ws.send(JSON.stringify({ type: 'user_message', text }));
+    };
+    function waitForConsentAudio() {
+      if (!active() || state.examModalOpen || !state.awaitingExamConsent) return;
+      if (state.activeSources.length || state.preBufferQueue.length) {
+        consentTimer = setTimeout(waitForConsentAudio, 200);
+        return;
+      }
+      state.examAutoOpened[sc.id] = true;
+      openExamModal();
+    }
+    ws.onmessage = event => {
+      if (!active()) return;
+      try {
+        const m = JSON.parse(event.data);
+        if (m.type === 'ping') {
+          ws.send(JSON.stringify({ type: 'pong', event_id: m.ping_event.event_id }));
+          return;
+        }
+        if (m.type === 'error') return fallback();
+        if (m.type === 'conversation_initiation_metadata') {
+          if (state.liveReady) return;
+          const meta = m.conversation_initiation_metadata_event;
+          const rate = /^pcm_(16000|22050|24000|32000|44100|48000)$/.exec(meta.agent_output_audio_format);
+          if (!rate || meta.user_input_audio_format !== 'pcm_16000') return fallback();
+          outputRate = Number(rate[1]);
+          clearTimeout(timeout);
+          if (!state.inputCtx) startMicStreaming();
+          state.liveReady = state.sessionActive = true;
+          setStatus('live', 'ElevenLabs aktif');
+          el.startSessionBtn.textContent = 'Akhiri Sesi';
+          el.startSessionBtn.className = 'btn-danger';
+          el.muteBtn.disabled = el.finishNowBtn.disabled = false;
+          el.stageCaption.textContent = 'Pasien tersambung. Silakan mulai anamnesis.';
+          startTimer();
+          addMessage('system', 'Sesi dimulai bersama ' + sc.speakerLabel + '.');
+          return;
+        }
+        if (!state.liveReady || state.examModalOpen) return;
+        if (m.type === 'interruption') {
+          clearTimeout(consentTimer);
+          clearQueuedAudio();
+        } else if (m.type === 'audio') {
+          queuePcmAudio(m.audio_event.audio_base_64, outputRate);
+        } else if (m.type === 'user_transcript') {
+          const text = m.user_transcription_event.user_transcript.trim();
+          const duplicate = pendingText === text;
+          pendingText = '';
+          if (!text || duplicate || isLikelyEcho(text)) return;
+          addMessage('doctor', text);
+          if (!showRequestedPhoto(text) && isPhysicalExamRequest(text)) state.awaitingExamConsent = true;
+        } else if (m.type === 'agent_response') {
+          const reply = m.agent_response_event.agent_response.trim();
+          if (!reply) return;
+          addMessage('patient', reply);
+          lastReply = state.transcript.at(-1);
+          if (state.awaitingExamConsent && isPatientAgreement(reply) && !state.examAutoOpened[sc.id]) {
+            clearTimeout(consentTimer);
+            consentTimer = setTimeout(waitForConsentAudio, 600);
+          }
+        } else if (m.type === 'agent_response_correction' && lastReply) {
+          const correction = m.agent_response_correction_event;
+          if (lastReply.text === correction.original_agent_response) {
+            lastReply.text = correction.corrected_agent_response;
+            state.lastPatientReply = lastReply.text;
+            renderTranscript();
+          }
+        }
+      } catch { fallback(); }
+    };
   }
 
   async function startGeminiLiveSession() {
@@ -2856,7 +3003,7 @@
           for (const part of scMsg.modelTurn.parts) {
             if (part.inlineData && part.inlineData.data && String(part.inlineData.mimeType || '').includes('audio')) {
               el.stageCaption.textContent = `${sc.speakerLabel} sedang berbicara...`;
-              queuePcm24kAudio(part.inlineData.data);
+              queuePcmAudio(part.inlineData.data);
             } else if (part.text && !scMsg.outputTranscription) {
               state.livePatientBuffer += part.text;
             }
@@ -2927,8 +3074,13 @@
       if (Date.now() - state.lastPlaybackEndedAt < 650) return;
 
       const down = resampleTo16k(e.inputBuffer.getChannelData(0), state.inputCtx.sampleRate);
+      const data = float32ToBase64Pcm16(down);
+      if (!inExam && state.engine === 'eleven') {
+        socket.send(JSON.stringify({ user_audio_chunk: data }));
+        return;
+      }
       socket.send(JSON.stringify({
-        realtimeInput: { audio: { data: float32ToBase64Pcm16(down), mimeType: 'audio/pcm;rate=16000' } }
+        realtimeInput: { audio: { data, mimeType: 'audio/pcm;rate=16000' } }
       }));
     };
   }
@@ -3080,7 +3232,7 @@
   function handleDoctorText(text) {
     const clean = (text || '').trim();
     if (!clean || el.startSessionBtn.disabled) return;
-    if (state.engine === 'gemini-live' && state.playbackCtx && (!state.liveReady || state.ws?.readyState !== WebSocket.OPEN)) {
+    if (state.engine !== 'browser-sim' && state.playbackCtx && (!state.liveReady || state.ws?.readyState !== WebSocket.OPEN)) {
       showToast('Tunggu hingga suara tersambung kembali.');
       return;
     }
@@ -3088,8 +3240,9 @@
     if (showRequestedPhoto(clean)) return;
     const askedExam = isPhysicalExamRequest(clean);
     if (askedExam) state.awaitingExamConsent = true;
-    if (state.sessionActive && state.engine === 'gemini-live' && state.ws && state.ws.readyState === WebSocket.OPEN) {
-      state.ws.send(JSON.stringify({ realtimeInput: { text: clean } }));
+    if (state.sessionActive && state.engine !== 'browser-sim' && state.ws && state.ws.readyState === WebSocket.OPEN) {
+      if (state.engine === 'eleven') state.ws.sendDoctorText(clean);
+      else state.ws.send(JSON.stringify({ realtimeInput: { text: clean } }));
       el.stageCaption.textContent = `${getScenario().speakerLabel} sedang menjawab...`;
       return;
     }
@@ -3246,6 +3399,7 @@
       state.greeting = 'Selamat ' + period + ', Dokter.';
       prepareChime();
       if (location.protocol === 'file:') startBrowserSimSession();
+      else if (elevenMode) startElevenSession();
       else startGeminiLiveSession();
     }
   });

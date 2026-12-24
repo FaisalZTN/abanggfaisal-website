@@ -747,6 +747,7 @@ worker_source = worker_source.replace('/* BUILD_OSCE_FEEDBACK_GATE */ ""', json.
 # Keep the Pages advanced-mode Worker self-contained.
 worker_source = worker_source.replace("'../cbt-store.mjs'", "'./cbt-store.mjs'")
 worker_source = worker_source.replace("'../gemini-live.mjs'", "'./gemini-live.mjs'")
+worker_source = worker_source.replace("'../eleven-live.mjs'", "'./eleven-live.mjs'")
 scenarios = json.loads((P / 'osce-live.json').read_text(encoding='utf-8'))
 # Use identical instructions for the token constraint and the browser setup.
 for scenario in scenarios:

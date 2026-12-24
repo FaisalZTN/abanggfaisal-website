@@ -1,4 +1,4 @@
-const site = 'https://abanggfaisal.my.id';
+import { elevenPreview } from './eleven-live.mjs';
 const models = ['gemini-live-1', 'gemini-4-live', 'gemini-3.8-live'];
 const voices = ['auto', 'Achernar', 'Achird', 'Algenib', 'Algieba', 'Alnilam', 'Aoede', 'Autonoe', 'Callirrhoe', 'Charon', 'Despina', 'Enceladus', 'Erinome', 'Fenrir', 'Gacrux', 'Iapetus', 'Kore', 'Laomedeia', 'Leda', 'Orus', 'Puck', 'Pulcherrima', 'Rasalgethi', 'Sadachbia', 'Sadaltager', 'Schedar', 'Sulafat', 'Umbriel', 'Vindemiatrix', 'Zephyr', 'Zubenelgenubi'];
 const inFlight = new Set();
@@ -7,7 +7,8 @@ export async function geminiLiveToken(request, env, scenarios, isOwner) {
   const respond = (status, payload, headers = {}) =>
     Response.json(payload, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
   if (request.method !== 'POST') return respond(405, { error: 'method' }, { Allow: 'POST' });
-  if (new URL(request.url).origin !== site || request.headers.get('Origin') !== site) {
+  const site = new URL(request.url).origin;
+  if (!['https://abanggfaisal.my.id', elevenPreview].includes(site) || request.headers.get('Origin') !== site) {
     return respond(403, { error: 'origin' });
   }
   const key = env.GEMINI_API_KEY?.trim();
