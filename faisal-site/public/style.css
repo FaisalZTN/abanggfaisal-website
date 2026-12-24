@@ -3796,13 +3796,6 @@ body:has([data-full-schedule], .study-tutorial)::before { content: none; }
   font-weight: 700;
   pointer-events: none;
 }
-.study-features [data-open-study-update] { margin-top: 1rem; }
-.study-update-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1rem;
-}
 @media (min-width: 600px) {
   .public-study .study-feature-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

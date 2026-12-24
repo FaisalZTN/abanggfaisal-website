@@ -1298,17 +1298,21 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             for target, icon, label, description in features
         )
         update_dialog = (
-            '<dialog class="study-qris-dialog study-update-dialog" data-study-update '
-            'aria-labelledby="study-update-title">'
-            '<h2 id="study-update-title">Pembaruan Ruang Belajar</h2>'
-            '<p>OSCE Live kini menyediakan 42 skenario anamnesis. Gunakan filter SKDI untuk memilih kompetensi yang ingin dilatih.</p>'
-            '<p>Generator Resep kini tersedia untuk menyusun dan mencetak resep latihan.</p>'
-            '<div class="study-update-actions"><a class="btn" href="/ruang-belajar/generator-resep/">Buka Generator Resep</a>'
-            '<form method="dialog"><button class="btn" type="submit" autofocus>Tutup</button></form></div>'
-            '</dialog>'
+            '<dialog class="study-update-dialog" data-study-update aria-labelledby="study-update-title">'
+            '<div class="study-update-header"><h2 id="study-update-title">Pembaruan Ruang Belajar</h2>'
+            '<form method="dialog"><button class="study-update-close" type="submit" aria-label="Tutup" autofocus>'
+            '<span aria-hidden="true">×</span></button></form></div>'
+            '<dl class="study-update-list">'
+            '<div><dt>Generator Resep</dt><dd>Susun dan cetak resep latihan dengan katalog obat e-Fornas.</dd></div>'
+            '<div><dt>OSCE Live</dt><dd>Latih anamnesis dalam 42 skenario. Gunakan filter SKDI untuk memilih kompetensi.</dd></div>'
+            '</dl><div class="study-update-actions">'
+            '<a class="btn" href="/ruang-belajar/generator-resep/">Buka Generator Resep</a>'
+            '<a class="study-update-link" href="/ruang-belajar/osce-live/">Lihat OSCE Live</a>'
+            '</div></dialog>'
         ) if base == BASE else ''
         update_button = (
-            '<button class="btn" type="button" data-open-study-update aria-haspopup="dialog">Lihat pembaruan</button>'
+            '<button class="btn study-update-trigger" type="button" data-open-study-update aria-haspopup="dialog">'
+            'Lihat pembaruan</button>'
         ) if update_dialog else ''
         block_meta = ''.join(f'<p>{e(value)}</p>' for value in (
             block.get('semester'), f'Tahun ajaran {block["period"]}' if block.get('period') else '') if value)
