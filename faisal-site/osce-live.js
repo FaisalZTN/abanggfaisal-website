@@ -91,6 +91,7 @@
     greeting: '',
     activeScenarioId: 'kms-07',
     filterBlock: 'ALL',
+    filterSkdi: 'ALL',
     onlyUnfinished: false,
     searchQuery: '',
     gridExpanded: true,
@@ -230,17 +231,104 @@
     return SCENARIOS.find(s => s.id === state.activeScenarioId) || SCENARIOS[0];
   }
 
+  function getSkdiMeta(raw) {
+    const text = String(raw || '').trim();
+    const has4A = /\b4A\b/i.test(text);
+    const has3B = /\b3B\b/i.test(text);
+    const has3A = /\b3A\b/i.test(text);
+    const has2 = /\b2\b/.test(text) && !has3A && !has3B && !has4A;
+    if (has3A && has4A) {
+      return {
+        codes: ['3A', '4A'],
+        short: '3A / 4A',
+        label: 'SKDI 3A / 4A',
+        full: text,
+        cls: 'skdi-3a',
+        desc: '3A: diagnosis, terapi awal & rujuk non-gawat darurat; 4A: tuntas mandiri.'
+      };
+    }
+    if (has4A) {
+      return {
+        codes: ['4A'],
+        short: '4A',
+        label: 'SKDI 4A',
+        full: text,
+        cls: 'skdi-4a',
+        desc: 'Mampu mendiagnosis dan menatalaksana secara mandiri dan tuntas.'
+      };
+    }
+    if (has3B) {
+      return {
+        codes: ['3B'],
+        short: '3B',
+        label: 'SKDI 3B',
+        full: text,
+        cls: 'skdi-3b',
+        desc: 'Gawat darurat: diagnosis, stabilisasi awal, dan rujuk segera.'
+      };
+    }
+    if (has3A) {
+      return {
+        codes: ['3A'],
+        short: '3A',
+        label: 'SKDI 3A',
+        full: text,
+        cls: 'skdi-3a',
+        desc: 'Bukan gawat darurat: diagnosis, terapi awal, dan rujuk bila perlu.'
+      };
+    }
+    if (has2) {
+      return {
+        codes: ['OTHER'],
+        short: '2',
+        label: 'SKDI 2',
+        full: text,
+        cls: 'skdi-2',
+        desc: 'Mampu mendiagnosis klinik dan merujuk ke spesialis.'
+      };
+    }
+    return {
+      codes: ['OTHER'],
+      short: 'Modul SL4',
+      label: text || 'Mengacu Modul Skill Lab 4',
+      full: text || 'Mengacu Modul Skill Lab 4',
+      cls: 'skdi-other',
+      desc: 'Tingkat kompetensi mengacu panduan Modul Skill Lab 4.'
+    };
+  }
+
+  function matchesSkdiFilter(sc, filter) {
+    if (!filter || filter === 'ALL') return true;
+    return getSkdiMeta(sc.skdi).codes.includes(filter);
+  }
+
+  function updateSkdiCounts() {
+    const row = document.getElementById('skdiFilterRow');
+    if (!row) return;
+    const pool = SCENARIOS.filter(sc => state.filterBlock === 'ALL' || sc.block === state.filterBlock);
+    row.querySelectorAll('.skdi-chip').forEach(btn => {
+      const f = btn.dataset.skdi;
+      const cnt = pool.filter(sc => matchesSkdiFilter(sc, f)).length;
+      const span = btn.querySelector('.skdi-chip-count');
+      if (span) span.textContent = `(${cnt})`;
+    });
+  }
+
   function getFilteredScenarios() {
     const q = state.searchQuery.trim().toLowerCase();
     const hist = state.onlyUnfinished ? loadHistory() : null;
     return SCENARIOS.filter(sc => {
       if (state.filterBlock !== 'ALL' && sc.block !== state.filterBlock) return false;
+      if (!matchesSkdiFilter(sc, state.filterSkdi)) return false;
       if (hist && hist[sc.id]?.attempts > 0) return false;
       if (!q) return true;
+      const skdiMeta = getSkdiMeta(sc.skdi);
       return sc.patientName.toLowerCase().includes(q)
         || sc.neutralLabel.toLowerCase().includes(q)
         || sc.blockCode.toLowerCase().includes(q)
-        || sc.demographics.toLowerCase().includes(q);
+        || sc.demographics.toLowerCase().includes(q)
+        || skdiMeta.label.toLowerCase().includes(q)
+        || skdiMeta.full.toLowerCase().includes(q);
     });
   }
 
@@ -366,6 +454,7 @@
   }
 
   function renderScenarios() {
+    updateSkdiCounts();
     const list = getFilteredScenarios();
     const hist = loadHistory();
     const completedCount = SCENARIOS.filter(s => (hist[s.id]?.attempts || 0) > 0).length;
@@ -386,10 +475,12 @@
       btn.setAttribute('aria-pressed', sc.id === state.activeScenarioId ? 'true' : 'false');
       const h = hist[sc.id];
       const histBadge = h ? `<span class="history-pill ${h.bestPct < 60 ? 'low' : ''}">${h.bestPct}% · ${h.attempts}x</span>` : '';
+      const skdiMeta = getSkdiMeta(sc.skdi);
+      const skdiMini = `<span class="skdi-pill skdi-mini ${skdiMeta.cls}" title="${escapeHtml(skdiMeta.full)}">${escapeHtml(skdiMeta.short)}</span>`;
       btn.innerHTML = `
         <div class="scenario-meta">
           <span>${escapeHtml(sc.blockCode)}</span>
-          <span class="scenario-meta-right">${histBadge}<span>${sc.id === state.activeScenarioId ? 'Aktif' : (sc.isAllo ? 'Allo' : 'Auto')}</span></span>
+          <span class="scenario-meta-right">${skdiMini}${histBadge}<span>${sc.id === state.activeScenarioId ? 'Aktif' : (sc.isAllo ? 'Allo' : 'Auto')}</span></span>
         </div>
         <div class="scenario-title">${escapeHtml(sc.patientName)}</div>
         <div class="scenario-clue">${escapeHtml(sc.neutralLabel)}</div>
@@ -400,7 +491,7 @@
   }
 
   // Face coordinates in percent. In a pair only the informant on the left speaks.
-  const companionRoles = { 'ksi-05': 'Ibu', 'ksi-11': 'Ibu', 'knp-06': 'Istri', 'knp-07': 'Anak', 'knp-12': 'Ibu' };
+  const companionRoles = { 'ksi-05': 'Ibu', 'ksi-11': 'Ibu', 'knp-06': 'Istri', 'knp-07': 'Anak', 'knp-12': 'Ibu', 'knp-13': 'Ibu', 'knp-14': 'Adik', 'knp-15': 'Istri' };
   const portraits = {
     'kms-01-ian': ['dpr-ian', 50, 42, 57],
     'kms-09': ['elder-hijab', 51, 38, 60],
@@ -2062,8 +2153,12 @@
         : '<li>Lihat catatan modul untuk diagnosis banding.</li>';
       el.keyContent.innerHTML = `
         <div class="key-block">
-          <h3>Diagnosis Utama</h3>
+          <div class="key-head-row">
+            <h3>Diagnosis Utama</h3>
+            <span class="skdi-pill ${getSkdiMeta(sc.skdi).cls}" title="${escapeHtml(getSkdiMeta(sc.skdi).full)}">${escapeHtml(getSkdiMeta(sc.skdi).label)}</span>
+          </div>
           <p><strong>${escapeHtml(sc.diagnosis)}</strong></p>
+          <p class="skdi-note">${escapeHtml(getSkdiMeta(sc.skdi).desc)}</p>
         </div>
         <div class="key-block">
           <h3>Diagnosis Banding (Terurut)</h3>
@@ -3088,6 +3183,18 @@
     });
   });
 
+  document.querySelectorAll('.skdi-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      state.filterSkdi = chip.dataset.skdi;
+      document.querySelectorAll('.skdi-chip').forEach(c => {
+        const active = c === chip;
+        c.classList.toggle('active', active);
+        c.setAttribute('aria-pressed', String(active));
+      });
+      renderScenarios();
+    });
+  });
+
   el.searchScenarioInput.addEventListener('input', (e) => {
     state.searchQuery = e.target.value;
     renderScenarios();
@@ -3300,7 +3407,7 @@
 
   const notes = document.getElementById('releaseNotes');
   const notesButton = document.getElementById('showReleaseNotes');
-  const release = notes.querySelector('time').dateTime;
+  const release = notes.querySelector('time').dataset.release;
   const notesKey = 'osce_live_release_seen';
   const tipKey = 'osce_live_desktop_tip';
   const narrow = matchMedia('(width < 980px)');

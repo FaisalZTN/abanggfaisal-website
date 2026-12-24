@@ -1001,6 +1001,133 @@
     }
     .key-block ul { padding-left: 17px; display: grid; gap: 3px; }
 
+    /* SKDI Filter Bar & Labels */
+    .skdi-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: -4px 0 14px;
+    }
+    .skdi-filter-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+    .skdi-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .skdi-chip:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .skdi-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+    }
+    .skdi-chip .skdi-chip-count {
+      font-size: 0.72rem;
+      font-weight: 500;
+      opacity: 0.82;
+      font-variant-numeric: tabular-nums;
+    }
+    .skdi-chip.active .skdi-chip-count {
+      opacity: 0.92;
+    }
+    .key-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+    .key-head-row h3 {
+      margin-bottom: 0;
+    }
+    .skdi-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.35;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .skdi-pill.skdi-4a {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.38);
+      color: #6ee7b7;
+    }
+    .skdi-pill.skdi-3a {
+      background: rgba(96, 165, 250, 0.14);
+      border-color: rgba(96, 165, 250, 0.38);
+      color: #93c5fd;
+    }
+    .skdi-pill.skdi-3b {
+      background: rgba(248, 113, 113, 0.15);
+      border-color: rgba(248, 113, 113, 0.42);
+      color: #fca5a5;
+    }
+    .skdi-pill.skdi-2,
+    .skdi-pill.skdi-other {
+      background: rgba(196, 181, 253, 0.14);
+      border-color: rgba(196, 181, 253, 0.36);
+      color: #d8b4fe;
+    }
+    .skdi-pill.skdi-mini {
+      padding: 1px 6px;
+      font-size: 0.62rem;
+    }
+    .skdi-note {
+      margin-top: 5px;
+      font-size: 0.76rem;
+      line-height: 1.4;
+      color: var(--text-muted);
+    }
+    html[data-theme="light"] .skdi-pill.skdi-4a {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
+    html[data-theme="light"] .skdi-pill.skdi-3a {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+    html[data-theme="light"] .skdi-pill.skdi-3b {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+    html[data-theme="light"] .skdi-pill.skdi-2,
+    html[data-theme="light"] .skdi-pill.skdi-other {
+      background: #f5f3ff;
+      border-color: #ddd6fe;
+      color: #6d28d9;
+    }
+
+
     .callout-info {
       background: var(--sage-bg);
       border: 1px solid var(--sage-border);
@@ -2462,7 +2589,7 @@
     <nav class="topic-tabs" aria-labelledby="topicLabel">
       <button type="button" class="topic-tab active" aria-pressed="true" data-filter="ALL">
         Semua Skenario
-        <small>39 kasus lintas blok</small>
+        <small>42 kasus lintas blok</small>
       </button>
       <button type="button" class="topic-tab" aria-pressed="false" data-filter="KMS">
         Blok KMS (Muskuloskeletal)
@@ -2470,20 +2597,29 @@
       </button>
       <button type="button" class="topic-tab" aria-pressed="false" data-filter="KSI">
         Blok KSI (Kulit, Mata, THT)
-        <small>12 skenario klinis</small>
+        <small>13 skenario klinis</small>
       </button>
       <button type="button" class="topic-tab" aria-pressed="false" data-filter="KNP">
         Blok KNP (Neuro &amp; Psikiatri)
-        <small>13 skenario klinis</small>
+        <small>15 skenario klinis</small>
       </button>
     </nav>
+
+    <div class="skdi-filter-row" id="skdiFilterRow" role="group" aria-label="Filter tingkat kompetensi SKDI">
+      <span class="skdi-filter-label">Filter SKDI:</span>
+      <button type="button" class="skdi-chip active" aria-pressed="true" data-skdi="ALL">Semua <span class="skdi-chip-count">(42)</span></button>
+      <button type="button" class="skdi-chip" aria-pressed="false" data-skdi="4A">4A <span class="skdi-chip-count">(0)</span></button>
+      <button type="button" class="skdi-chip" aria-pressed="false" data-skdi="3A">3A <span class="skdi-chip-count">(0)</span></button>
+      <button type="button" class="skdi-chip" aria-pressed="false" data-skdi="3B">3B <span class="skdi-chip-count">(0)</span></button>
+      <button type="button" class="skdi-chip" aria-pressed="false" data-skdi="OTHER">Lainnya <span class="skdi-chip-count">(0)</span></button>
+    </div>
 
     <section class="section-card" aria-label="Daftar skenario pasien">
       <div class="library-bar">
         <div class="library-bar-title">
-          <span id="libraryCountTag" class="section-tag" style="margin:0;">39 Kasus</span>
+          <span id="libraryCountTag" class="section-tag" style="margin:0;">42 Kasus</span>
           <span>Pilih pasien simulasi</span>
-          <span id="libraryProgressTag" class="library-progress">0/39 selesai</span>
+          <span id="libraryProgressTag" class="library-progress">0/42 selesai</span>
         </div>
         <div class="library-controls">
           <label for="searchScenarioInput" style="position:absolute;left:-9999px;">Cari nama pasien atau keluhan</label>
@@ -2616,7 +2752,7 @@
           </div>
         </div>
 
-        <p class="panel-note">Sumber skenario: Blok KMS 2026 (13 + 1 variasi), Blok KSI 2026 (12), dan Blok KNP 2026 (13).</p>
+        <p class="panel-note">Sumber skenario: Blok KMS 2026 (13 + 1 variasi), Blok KSI 2026 (13), dan Blok KNP 2026 (15).</p>
       </aside>
     </div>
   </div>
@@ -2624,7 +2760,7 @@
   <footer class="osce-footer">
     <div>
       <strong>OSCE Live</strong>
-      <span>39 skenario anamnesis · KMS, KSI &amp; KNP</span>
+      <span>42 skenario anamnesis · KMS, KSI &amp; KNP</span>
     </div>
     <button type="button" class="btn-ghost btn-sm" id="showReleaseNotes" aria-haspopup="dialog">Lihat pembaruan</button>
     <a href="/ruang-belajar/#dukungan">@@coffee@@ Traktir kopi</a>
@@ -2646,15 +2782,19 @@
   </dialog>
 
   <dialog id="releaseNotes" class="desktop-tip" aria-labelledby="releaseTitle">
-    <time datetime="2026-12-24">23–24 Desember 2026</time>
+    <time datetime="2026-12-24" data-release="2026-12-24-v8">24 Desember 2026</time>
     <h2 id="releaseTitle" tabindex="-1" autofocus>Yang baru di OSCE Live</h2>
     <dl>
-      <dt>39 skenario latihan</dt>
-      <dd>Gunakan filter “Belum Selesai” untuk mencari kasus yang masih perlu kamu tuntaskan.</dd>
+      <dt>42 skenario latihan</dt>
+      <dd>Kini berisi KMS (13 + 1 variasi), KSI (13), dan KNP (15). Gunakan filter “Belum Selesai” untuk mencari kasus yang masih perlu kamu tuntaskan.</dd>
+      <dt>Tiga stasi baru</dt>
+      <dd>Coba KSI 13 dan KNP 14–15 dari daftar skenario.</dd>
       <dt>Pasien psikiatri lebih ekspresif</dt>
-      <dd>Di KNP 08–12, gaya bicara pasien atau pendamping disesuaikan dengan situasi tiap kasus.</dd>
+      <dd>Di KNP 08–12, gaya bicara pasien atau pendamping disesuaikan dengan situasi tiap kasus (termasuk revisi Episode Depresif Ringan + MSE di KNP #11).</dd>
       <dt>Interpretasi foto kulit dan otoskopi</dt>
       <dd>Minta foto ke penguji, lalu sampaikan interpretasimu. Kunci muncul selama 3 detik. Pilih “Tahan” untuk membaca lebih lama atau “Lanjut” untuk kembali ke pemeriksaan.</dd>
+      <dt>Label &amp; filter tingkat SKDI</dt>
+      <dd>Kini setiap kasus punya label tingkat kompetensi (<strong>4A</strong>, <strong>3A</strong>, <strong>3B</strong>, <strong>2</strong>, atau <strong>Modul SL4</strong>) di kartu Diagnosis Utama lengkap dengan penjelasannya, plus filter cepat di atas daftar skenario.</dd>
       <dt>Durasi bisa diatur</dt>
       <dd>Timer dimulai dari 8 menit. Kamu juga bisa menentukan durasi sendiri sebelum mulai.</dd>
     </dl>
