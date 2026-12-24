@@ -697,7 +697,7 @@ body:has(.home-music) .site-footer-bottom { padding-inline-end: 66px; }
   text-decoration: none;
 }
 @media (hover: hover) {
-  .study-update-close:hover, .study-features .study-update-trigger:hover { background: var(--wash); }
+  .study-update-close:hover, .study-features .study-update-trigger:hover { background: var(--wash); color: var(--ink); }
   .study-update-link:hover {
     background: color-mix(in srgb, var(--surface) 80%, var(--accent));
     color: var(--ink);
