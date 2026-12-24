@@ -760,6 +760,12 @@ ATURAN PEMBUKAAN DAN PENGGALIAN:
 - Ungkap lokasi persis, sisi tubuh, waktu, penjalaran, pencetus, gejala lain, dan kekhawatiran hanya jika dokter menanyakan masing-masing. Jangan membacakan resume."""
 live_settings = {s['id']: {k: s[k] for k in ('systemPrompt', 'defaultVoice', 'exams')} for s in scenarios}
 worker_source = worker_source.replace('/* BUILD_OSCE_LIVE */ {}', json.dumps(live_settings))
+rx_css = asset('generator-resep.css', (P / 'generator-resep.css').read_bytes(), generated=True)
+rx_js = asset('generator-resep.js', (P / 'generator-resep.js').read_bytes(), generated=True)
+rx_page = (P / 'templates/generator-resep.html').read_text(encoding='utf-8')
+rx_page = rx_page.replace('@@RX_CSS@@', rx_css).replace('@@RX_JS@@', rx_js)
+write('/ruang-belajar/generator-resep/', 'Generator Resep',
+      'Latihan menyusun dan mencetak resep untuk OSCE dengan katalog obat e-Fornas.', rx_page, 'study', standalone=True)
 live_js = (P / 'osce-live.js').read_text(encoding='utf-8').replace('/* SCENARIOS */ []', json.dumps(scenarios, ensure_ascii=False))
 live_url = asset('osce-live.js', live_js.encode(), generated=True)
 live_body = (P / 'templates/osce-live.html').read_text(encoding='utf-8').replace('@@LIVE_JS@@', live_url).replace('@@coffee@@', site_icon('coffee'))
