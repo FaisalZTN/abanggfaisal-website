@@ -1285,15 +1285,31 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             *([('osce-live/', 'message-circle', 'OSCE Live', 'Latih anamnesis dengan suara dalam 42 skenario.')] if base == BASE else []),
             *([('#prioritas-ujian', 'target', 'Prioritas Ujian', 'Lihat topik dan distribusi soal dari blueprint ujian.')] if blueprint else []),
             *([('resep/', 'file-text', 'Resep Penyakit', 'Pelajari obat, dosis dewasa, dan contoh resep per penyakit.')] if prescriptions else []),
+            *([('generator-resep/', 'file-text', 'Generator Resep', 'Susun dan cetak resep latihan dengan katalog obat e-Fornas.')] if base == BASE else []),
             (practice_path + '?masuk=1', 'checklist', 'Latihan Soal / CBT', 'Kerjakan latihan soal atau simulasi CBT.'),
             ('skdi/', 'database', 'Database SKDI', 'Cari kompetensi dokter dan tandai progres belajar.'),
         )
         feature_rows = ''.join(
-            f'<li><a class="study-feature-link" href="{base}{target}">'
-            f'<span class="study-feature-title" id="study-feature-{icon}">@@{icon}@@ {e(label)}</span>'
+            '<li>'
+            + ('<span class="study-feature-badge">Fitur baru</span>' if target in {'osce-live/', 'generator-resep/'} else '')
+            + f'<a class="study-feature-link" href="{base}{target}">'
+            f'<span class="study-feature-title" id="study-feature-{'rx-generator' if target == 'generator-resep/' else icon}">@@{icon}@@ {e(label)}</span>'
             f'<span class="study-feature-description">{e(description)}</span>@@arrow-right@@</a></li>'
             for target, icon, label, description in features
         )
+        update_dialog = (
+            '<dialog class="study-qris-dialog study-update-dialog" data-study-update '
+            'aria-labelledby="study-update-title">'
+            '<h2 id="study-update-title">Pembaruan Ruang Belajar</h2>'
+            '<p>OSCE Live kini menyediakan 42 skenario anamnesis. Gunakan filter SKDI untuk memilih kompetensi yang ingin dilatih.</p>'
+            '<p>Generator Resep kini tersedia untuk menyusun dan mencetak resep latihan.</p>'
+            '<div class="study-update-actions"><a class="btn" href="/ruang-belajar/generator-resep/">Buka Generator Resep</a>'
+            '<form method="dialog"><button class="btn" type="submit" autofocus>Tutup</button></form></div>'
+            '</dialog>'
+        ) if base == BASE else ''
+        update_button = (
+            '<button class="btn" type="button" data-open-study-update aria-haspopup="dialog">Lihat pembaruan</button>'
+        ) if update_dialog else ''
         block_meta = ''.join(f'<p>{e(value)}</p>' for value in (
             block.get('semester'), f'Tahun ajaran {block["period"]}' if block.get('period') else '') if value)
         heading = ('<section class="editorial-forest study-editorial-hero"><div class="celestial-hero">'
@@ -1302,7 +1318,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
                    f'<div class="study-block-meta"><div>{block_meta}</div>{selector}</div></div>'
                    f'</div></div><div class="editorial-inner">{upcoming}<section class="study-features" aria-labelledby="study-features-title">'
                    '<h2 id="study-features-title">Fitur Ruang Belajar</h2>'
-                   f'<ul class="study-feature-list">{feature_rows}</ul></section>'
+                   f'<ul class="study-feature-list">{feature_rows}</ul>{update_button}</section>{update_dialog}'
                    f'</div></section><div class="study-index-scope">{nav}'
                    '<div class="editorial-inner study-editorial-schedule">'
                    + agenda + '</div>')

@@ -663,6 +663,11 @@ function initializePage(signal) {
     }
     signal.addEventListener('abort', () => header.classList.remove('over-wave'), { once: true });
   }
+  const studyUpdate = document.querySelector('[data-study-update]');
+  document.querySelector('[data-open-study-update]')?.addEventListener('click', () => {
+    studyUpdate?.showModal();
+  }, { signal });
+
   const support = document.querySelector('[data-study-support]');
   if (support) {
     const dialog = support.querySelector('dialog');

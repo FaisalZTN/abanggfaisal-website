@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- SITE_META -->
+<link rel="stylesheet" href="@@RX_CSS@@">
+</head>
+<body>
+<div class="celestial-grid" aria-hidden="true"></div>
+<div class="app-container">
+<header class="app-header">
+<div class="header-brand">
+<h1 class="app-title">Generator Resep</h1><p>Untuk latihan OSCE. Gunakan data simulasi.</p>
+</div>
+<p class="app-subtitle">Susun lembar resep manual dengan kop faskes seperti formulir Studyskill, lengkap dengan garis ular penutup resep dan mode cetak 1 atau 4 lembar per A4.</p>
+<div class="header-actions">
+<button type="button" id="themeToggleBtn" class="theme-icon-btn" aria-label="Ganti tema tampilan" title="Ganti tema tampilan" aria-pressed="false">
+<span class="theme-icon-stage" aria-hidden="true">
+<svg class="theme-icon icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="4"/>
+<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+</svg>
+<svg class="theme-icon icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+</svg>
+</span>
+</button>
+</div>
+</header>
+<p class="section-eyebrow" id="templateLabel">Pilih template kop resep</p>
+<nav class="template-tabs" aria-labelledby="templateLabel">
+<button type="button" class="template-tab active" data-template="praktek" aria-pressed="true">
+Praktek Mandiri
+<small>dr. ... / Jl. A. Yani Km 2 No 5</small>
+</button>
+<button type="button" class="template-tab" data-template="rs" aria-pressed="false">
+RS. Premiere
+<small>Jalan A. Yani Km 5 no. 2 Banjarmasin</small>
+</button>
+<button type="button" class="template-tab" data-template="klinik" aria-pressed="false">
+Klinik Perdana
+<small>Jalan A. Yani Km 5 no. 21 Banjarmasin</small>
+</button>
+<button type="button" class="template-tab" data-template="puskesmas" aria-pressed="false">
+Puskesmas Padang Rembulan
+<small>Jalan A. Yani Km 5 no. 2 Banjarmasin</small>
+</button>
+</nav>
+<div class="workspace-grid">
+<main class="editor-column" aria-label="Formulir penyusun resep">
+<section class="panel-card">
+<div class="panel-head">
+<div class="panel-title-group">
+<h2>Kop Faskes, Tanggal &amp; Lokasi</h2>
+</div>
+<button type="button" id="useTodayBtn" class="btn-ghost btn-sm">Hari Ini</button>
+</div>
+<div class="panel-body">
+<div class="field-grid">
+<div class="field span-2" id="clinicNameWrap">
+<label for="clinicNameInput">Nama Faskes / RS / Klinik / Puskesmas</label>
+<input id="clinicNameInput" class="field-input" type="text" placeholder="Contoh: RS. Premiere" />
+</div>
+<div class="field">
+<label for="doctorNameInput">Nama Dokter</label>
+<input id="doctorNameInput" class="field-input" type="text" placeholder="Contoh: dr. Muhammad Faisal" />
+</div>
+<div class="field" id="sipWrap">
+<label for="sipInput">SIP / NIM</label>
+<input id="sipInput" class="field-input" type="text" placeholder="Kosongkan bila pakai titik-titik" />
+</div>
+<div class="field" id="unitWrap">
+<label for="unitInput">Unit / Poli</label>
+<input id="unitInput" class="field-input" type="text" placeholder="Contoh: Poli Umum / IGD" />
+</div>
+<div class="field span-2">
+<label for="clinicAddressInput">Alamat Praktek / Faskes</label>
+<textarea id="clinicAddressInput" class="field-textarea" rows="2" placeholder="Jalan A. Yani Km 2 No 5, Banjarmasin"></textarea>
+</div>
+<div class="field" id="phoneWrap">
+<label for="phoneInput">Telepon</label>
+<input id="phoneInput" class="field-input" type="text" placeholder="Contoh: 0511-32000000" />
+</div>
+<div class="field">
+<label for="parafInput">Inisial Paraf Dokter (opsional)</label>
+<input id="parafInput" class="field-input" type="text" maxlength="10" placeholder="Contoh: MF" />
+</div>
+<div class="field">
+<label for="cityInput">Kota / Lokasi Resep</label>
+<input id="cityInput" class="field-input" type="text" placeholder="Banjarmasin" />
+</div>
+<div class="field">
+<label for="dateInput">Tanggal Resep</label>
+<input id="dateInput" class="field-input" type="date" />
+</div>
+</div>
+</div>
+</section>
+<section class="panel-card">
+<div class="panel-head">
+<div class="panel-title-group">
+<h2>Daftar Obat (R/)</h2>
+<span id="drugCountTag" class="section-tag">1 Obat</span>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;">
+<button type="button" id="clearDrugsBtn" class="btn-danger btn-sm">Kosongkan</button>
+<button type="button" id="addDrugBtn" class="btn-primary btn-sm">+ Tambah Obat</button>
+</div>
+</div>
+<div class="panel-body">
+<div class="catalog-box" aria-label="Database obat lokal">
+<div class="catalog-top">
+<span class="catalog-title">
+Katalog Obat Lokal
+<span id="catalogCountTag" class="section-tag">698 Obat</span>
+</span>
+<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+<button type="button" id="importFornasBtn" class="btn-ghost btn-sm">Import CSV/JSON e-Fornas</button>
+<button type="button" id="toggleCatalogBtn" class="btn-ghost btn-sm" aria-expanded="false">Buka Katalog</button>
+<input id="importFornasInput" type="file" accept=".csv,.json,application/json,text/csv" hidden />
+</div>
+</div>
+<div id="catalogDrawer" hidden style="display:grid;gap:8px;">
+<div class="catalog-controls">
+<label for="catalogSearchInput" style="position:absolute;left:-9999px;">Cari obat di katalog lokal</label>
+<input id="catalogSearchInput" class="field-input catalog-search" type="search" placeholder="Cari nama obat, kategori, atau sediaan..." />
+<a class="fornas-link-btn" href="https://e-fornas.kemkes.go.id/guest/daftar-obat" target="_blank" rel="noopener noreferrer">Sumber e-Fornas ↗</a>
+</div>
+<div id="catalogResults" class="catalog-results"></div>
+<p class="sync-note-text">Sudah berisi <strong>35 obat catatan OSCE</strong> + <strong>663 obat e-Fornas lengkap (A–Z)</strong> langsung di dalam HTML. Masih bisa ditambah lewat <strong>Import CSV/JSON e-Fornas</strong>.</p>
+</div>
+</div>
+<div id="drugList" class="drug-list"></div>
+<div class="field">
+<label for="rxNoteInput">Catatan Resep / Iter (opsional)</label>
+<input id="rxNoteInput" class="field-input" type="text" placeholder="Contoh: Iter 1x / bila nyeri masih berat kembali kontrol" />
+</div>
+</div>
+</section>
+<section class="panel-card">
+<div class="panel-head">
+<div class="panel-title-group">
+<h2>Identitas Pasien</h2>
+</div>
+</div>
+<div class="panel-body">
+<div class="field-grid">
+<div class="field">
+<label for="patientNameInput">Nama Pasien</label>
+<input id="patientNameInput" class="field-input" type="text" placeholder="Contoh: Tn. Ahmad Fauzi" />
+</div>
+<div class="field">
+<label for="patientAgeInput">Umur / BB</label>
+<input id="patientAgeInput" class="field-input" type="text" placeholder="Contoh: 32 tahun / 65 kg" />
+</div>
+<div class="field span-2">
+<label for="patientAddressInput">Alamat Pasien</label>
+<input id="patientAddressInput" class="field-input" type="text" placeholder="Contoh: Jl. Sultan Adam No. 12, Banjarmasin" />
+</div>
+</div>
+</div>
+</section>
+<section class="panel-card">
+<div class="panel-head">
+<div class="panel-title-group">
+<h2>Tanda Ular &amp; Tampilan Kertas</h2>
+</div>
+</div>
+<div class="panel-body">
+<div class="field">
+<label for="snakeStyleSelect">Model garis penutup resep</label>
+<select id="snakeStyleSelect" class="field-select">
+<option value="wavy">Ular bergelombang klasik (~ panjang)</option>
+<option value="tail">Garis lurus + ujung ular melingkar</option>
+<option value="straight">Garis lurus sederhana</option>
+</select>
+</div>
+<div class="options-grid">
+<label class="check-option">
+<input type="checkbox" id="showSnakeToggle" checked />
+<span>Garis penutup di tiap R/</span>
+</label>
+<label class="check-option">
+<input type="checkbox" id="showVerticalSnakeToggle" checked />
+<span>Ular penutup akhir (coretan Z tangan)</span>
+</label>
+<label class="check-option">
+<input type="checkbox" id="showParafToggle" checked />
+<span>Tampilkan inisial paraf di ujung</span>
+</label>
+<label class="check-option">
+<input type="checkbox" id="showBorderToggle" checked />
+<span>Tampilkan garis bingkai resep</span>
+</label>
+<label class="check-option">
+<input type="checkbox" id="showDotsToggle" checked />
+<span>Isi titik-titik untuk kolom kop kosong</span>
+</label>
+</div>
+</div>
+</section>
+<section class="panel-card">
+<div class="panel-head">
+<div class="panel-title-group">
+<h2>Simpan &amp; Sinkronisasi Draft</h2>
+<span id="savedCountTag" class="section-tag">0 Draft</span>
+</div>
+<button type="button" id="saveDraftBtn" class="btn-primary btn-sm">Simpan ke Daftar</button>
+</div>
+<div class="panel-body">
+<div class="sync-status-row">
+<div style="display:grid;gap:3px;">
+<span id="syncStatusChip" class="sync-chip">
+<span class="sync-dot" aria-hidden="true"></span>
+<span id="syncStatusText">Tersimpan lokal</span>
+</span>
+<span id="lastSavedText" class="sync-note-text">Perubahan otomatis disimpan di browser ini.</span>
+</div>
+<div class="sync-actions">
+<button type="button" id="exportJsonBtn" class="btn-ghost btn-sm">Export JSON</button>
+<button type="button" id="importJsonBtn" class="btn-ghost btn-sm">Import JSON</button>
+<button type="button" id="openSyncModalBtn" class="btn-ghost btn-sm">Sync Akun</button>
+<input id="importJsonInput" type="file" accept="application/json,.json" hidden />
+</div>
+</div>
+<div id="savedList" class="saved-list"></div>
+</div>
+</section>
+</main>
+<aside class="preview-column" aria-label="Pratinjau lembar resep">
+<div class="preview-toolbar">
+<div class="mode-switch" role="group" aria-label="Tata letak halaman cetak">
+<button type="button" id="modeSingleBtn" class="mode-btn active" aria-pressed="true">1 Lembar</button>
+<button type="button" id="modeGridBtn" class="mode-btn" aria-pressed="false">4 / A4 (2x2)</button>
+</div>
+<div class="preview-toolbar-actions">
+<button type="button" id="copyRxBtn" class="btn-ghost btn-sm">Salin Teks</button>
+<button type="button" id="resetBtn" class="btn-ghost btn-sm">Reset</button>
+<button type="button" id="printBtn" class="btn-primary btn-sm">Cetak / PDF</button>
+</div>
+</div>
+<div class="paper-stage">
+<div id="paperContainer" class="rx-sheet-single"></div>
+</div>
+</aside>
+</div>
+</div>
+<footer class="app-footer"><div><strong>Generator Resep</strong><span> · Format latihan Studyskill &amp; OSCE</span></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;"><a href="https://e-fornas.kemkes.go.id/guest/daftar-obat" target="_blank" rel="noopener noreferrer">e-Fornas Kemenkes RI</a><button type="button" id="showReleaseNotes" class="btn-ghost btn-sm" aria-haspopup="dialog">Lihat pembaruan</button><a class="coffee-link" href="https://abanggfaisal.my.id/ruang-belajar/#dukungan" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg>Traktir kopi</a></div></footer>
+<div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+<div class="modal">
+<h3 id="confirmTitle">Konfirmasi Reset</h3>
+<p id="confirmMessage">Apakah Anda yakin ingin mengatur ulang isi resep ke contoh awal?</p>
+<div class="modal-actions">
+<button type="button" id="confirmCancelBtn" class="btn-ghost">Batal</button>
+<button type="button" id="confirmOkBtn" class="btn-danger">Ya, Reset</button>
+</div>
+</div>
+</div>
+<div id="syncModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+<div class="modal" style="max-width:500px;">
+<h3 id="syncModalTitle">Sinkronisasi Akun Resep</h3>
+<p id="syncModalDesc">Saat ini seluruh draft tersimpan otomatis di penyimpanan lokal browser ini. Anda juga dapat memindahkan draft antar perangkat lewat tombol <strong>Export JSON</strong> dan <strong>Import JSON</strong>.</p>
+<p class="sync-note-text">Saat halaman ini sudah dipasang bersama sistem login akun Anda, cukup sambungkan adapter berikut sebelum skrip berjalan:</p>
+<pre class="sync-code-box">window.RESEP_SYNC_ADAPTER = {
+  label: "Akun Anda",
+  async loadDrafts() { return []; },
+  async saveDrafts(drafts) { /* kirim ke API akun */ }
+};</pre>
+<div class="modal-actions">
+<button type="button" id="syncNowBtn" class="btn-primary">Cek / Sinkronkan</button>
+<button type="button" id="closeSyncModalBtn" class="btn-ghost">Tutup</button>
+</div>
+</div>
+</div>
+<dialog id="releaseNotes" class="release-dialog" aria-labelledby="releaseTitle"><time datetime="2026-12-24T21:49">24 Desember 2026</time><h2 id="releaseTitle">Yang baru di Generator Resep</h2><dl><div><dt>698 obat siap pakai (Formularium Nasional terbaru)</dt><dd>Seluruh daftar obat <strong>e-Fornas A sampai Z</strong> (663 obat) dan 35 obat catatan OSCE sudah tertanam langsung di halaman ini. Cari pakai nama Indonesia maupun internasional, lalu klik untuk langsung masuk ke resep.</dd></div><div><dt>Bikin resep lebih cepat dan rapi</dt><dd>Tersedia chip terpisah untuk <strong>Tab</strong> dan <strong>Caps</strong> (<code>sdd</code>, <code>bdd</code>, <code>tdd</code>), 4 opsi interval <strong>Antibiotik</strong> (<code>o.24.h</code> sampai <code>o.6.h</code>), tombol <strong><code>S prn ...</code></strong> dengan konteks otomatis (<code>febris</code>, <code>dolor</code>, <code>vomitus</code>, <code>nausea</code>), dan penutup akhir berbentuk coretan Z tangan.</dd></div><div><dt>Cetak 1 atau 4 lembar &amp; backup lokal</dt><dd>Gunakan <strong>Cetak / PDF</strong> dengan mode 1 lembar atau grid 2x2 seperti formulir Studyskill. Semua draft otomatis tersimpan lokal, bisa di-export/import JSON, dan siap disambungkan ke sync akun.</dd></div></dl><form method="dialog"><button class="btn-primary">Mengerti</button></form></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="@@RX_JS@@" defer></script>
+</body>
+</html>
