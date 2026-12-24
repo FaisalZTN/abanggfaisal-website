@@ -2,7 +2,11 @@ export const elevenPreview = 'https://codex-osce-eleven.abanggfaisall.pages.dev'
 const pending = new Set();
 
 export async function elevenSession(request, env, scenarios) {
-  const reply = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
+  const reply = (status, body) => {
+    // Log only server-defined codes, never the signed URL or provider response.
+    console.info('OSCE_DIAG ' + (body.error || 'signed') + ' ' + (body.status || status));
+    return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
+  };
   if (new URL(request.url).origin !== elevenPreview || request.headers.get('Origin') !== elevenPreview)
     return reply(403, { error: 'origin' });
   if (request.method !== 'POST') return reply(405, { error: 'method' });
@@ -30,7 +34,7 @@ export async function elevenSession(request, env, scenarios) {
     const url = new URL('https://api.elevenlabs.io/v1/convai/conversation/get-signed-url');
     url.searchParams.set('agent_id', agent);
     const response = await fetch(url, {
-      headers: { 'xi-api-key': key }, redirect: 'error', signal: AbortSignal.timeout(8000)
+      headers: { 'xi-api-key': key }, redirect: 'manual', signal: AbortSignal.timeout(8000)
     });
     if (!response.ok) {
       const reason = { 401: 'provider_key', 403: 'provider_denied', 404: 'agent', 429: 'provider_quota' };
