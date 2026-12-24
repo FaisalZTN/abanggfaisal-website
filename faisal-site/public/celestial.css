@@ -625,3 +625,85 @@ body > header .header-inner a.brand {
 }
 .home-music[aria-pressed="true"] .music-off { display: none; }
 body:has(.home-music) .site-footer-bottom { padding-inline-end: 66px; }
+
+
+.study-features .study-update-trigger {
+  margin-top: 1rem;
+  color: var(--ink);
+  background: transparent;
+  border-color: var(--edge);
+}
+.study-update-dialog {
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.study-update-dialog::backdrop { background: rgb(5 11 44 / 52%); }
+.study-update-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.study-update-dialog .study-update-header h2 {
+  margin: 0;
+  font: 600 1.25rem / 1.75rem var(--font-ui);
+  letter-spacing: -0.02em;
+}
+.study-update-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  color: var(--ink);
+  background: transparent;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+.study-update-close:focus-visible,
+.study-update-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.study-update-list { margin: 0.75rem 0 0; }
+.study-update-list > div { padding: 0.875rem 0; border-bottom: 1px solid var(--line); }
+.study-update-list dt { margin: 0; font-weight: 700; line-height: 1.5; }
+.study-update-list dd { margin: 0.125rem 0 0; color: var(--body); font-size: 0.875rem; line-height: 1.55; }
+.study-update-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.study-update-actions .btn, .study-update-link { min-height: 44px; }
+.study-update-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 88%, var(--accent));
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .study-update-close:hover, .study-features .study-update-trigger:hover { background: var(--wash); }
+  .study-update-link:hover {
+    background: color-mix(in srgb, var(--surface) 80%, var(--accent));
+    color: var(--ink);
+  }
+}
+@media (max-width: 380px) {
+  .study-update-actions { align-items: stretch; flex-direction: column; }
+  .study-update-actions > a { justify-content: center; }
+}
