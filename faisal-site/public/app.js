@@ -664,17 +664,9 @@ function initializePage(signal) {
     signal.addEventListener('abort', () => header.classList.remove('over-wave'), { once: true });
   }
   const studyUpdate = document.querySelector('[data-study-update]');
-  if (studyUpdate?.showModal) {
-    const seenKey = 'study-update-osce-live-42';
-    let alreadySeen = false;
-    try { alreadySeen = localStorage.getItem(seenKey) === '1'; } catch {}
-    if (!alreadySeen) {
-      studyUpdate.showModal();
-      studyUpdate.addEventListener('close', () => {
-        try { localStorage.setItem(seenKey, '1'); } catch {}
-      }, { once: true });
-    }
-  }
+  document.querySelector('[data-open-study-update]')?.addEventListener('click', () => {
+    studyUpdate?.showModal();
+  }, { signal });
 
   const support = document.querySelector('[data-study-support]');
   if (support) {

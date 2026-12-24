@@ -1307,6 +1307,9 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             '<form method="dialog"><button class="btn" type="submit" autofocus>Tutup</button></form></div>'
             '</dialog>'
         ) if base == BASE else ''
+        update_button = (
+            '<button class="btn" type="button" data-open-study-update aria-haspopup="dialog">Lihat pembaruan</button>'
+        ) if update_dialog else ''
         block_meta = ''.join(f'<p>{e(value)}</p>' for value in (
             block.get('semester'), f'Tahun ajaran {block["period"]}' if block.get('period') else '') if value)
         heading = ('<section class="editorial-forest study-editorial-hero"><div class="celestial-hero">'
@@ -1315,7 +1318,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
                    f'<div class="study-block-meta"><div>{block_meta}</div>{selector}</div></div>'
                    f'</div></div><div class="editorial-inner">{upcoming}<section class="study-features" aria-labelledby="study-features-title">'
                    '<h2 id="study-features-title">Fitur Ruang Belajar</h2>'
-                   f'<ul class="study-feature-list">{feature_rows}</ul></section>{update_dialog}'
+                   f'<ul class="study-feature-list">{feature_rows}</ul>{update_button}</section>{update_dialog}'
                    f'</div></section><div class="study-index-scope">{nav}'
                    '<div class="editorial-inner study-editorial-schedule">'
                    + agenda + '</div>')

@@ -3791,11 +3791,12 @@ body:has([data-full-schedule], .study-tutorial)::before { content: none; }
   border: 1px solid var(--accent);
   border-radius: 999px;
   background: var(--wash);
-  color: var(--text);
+  color: var(--ink);
   font-size: 0.6875rem;
   font-weight: 700;
   pointer-events: none;
 }
+.study-features [data-open-study-update] { margin-top: 1rem; }
 .study-update-actions {
   display: flex;
   flex-wrap: wrap;
