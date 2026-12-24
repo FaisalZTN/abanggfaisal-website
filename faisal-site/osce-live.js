@@ -2690,8 +2690,8 @@
   }
   const elevenElaraVoiceId = 'v0BDBRzkDfMWBTyRzQZr';
   const elevenVoices = {
-    female: { young: elevenElaraVoiceId, adult: 'OZ0L6eISlOejga3XjDFt', mature: 'WQP7cQUF5aAS6Axh5yaa', senior: 'BFd5oBc2DDna33pSi4Gf' },
-    male: { young: '7QN34D2r3hCNwbOYIeK0', adult: 'ktkP7Nsj67dw2zcplQYt', mature: 'gOupLcAkjEnguROwi4oS', senior: '6WwXjDDEMyNmFG95zycZ' }
+    female: { young: elevenElaraVoiceId, adult: 'OZ0L6eISlOejga3XjDFt', mature: 'WQP7cQUF5aAS6Axh5yaa', senior: elevenElaraVoiceId },
+    male: { young: 'DxHSoSfqjcPfPbzWJ8Va', adult: 'ktkP7Nsj67dw2zcplQYt', mature: 'gOupLcAkjEnguROwi4oS', senior: '1k39YpzqXZn52BgyLyGO' }
   };
 
   let elevenIssue = '';
