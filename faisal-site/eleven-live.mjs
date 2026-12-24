@@ -32,10 +32,31 @@ export async function elevenSession(request, env, scenarios) {
     await caches.default.put(cooldown, new Response('1', { headers: { 'Cache-Control': 'max-age=15' } }));
     failure = 'upstream';
     const url = new URL('https://api.elevenlabs.io/v1/convai/conversation/get-signed-url');
-    url.searchParams.set('agent_id', agent);
-    const response = await fetch(url, {
+    const options = {
       headers: { 'xi-api-key': key }, redirect: 'manual', signal: AbortSignal.timeout(8000)
-    });
+    };
+    const sign = agentId => {
+      url.searchParams.set('agent_id', agentId);
+      return fetch(url, options);
+    };
+    let response = await sign(agent);
+    // Preview only. Recover a stale ID only for one exact, unarchived match.
+    if (response.status === 404) {
+      const list = new URL('https://api.elevenlabs.io/v1/convai/agents');
+      list.searchParams.set('search', 'Pasien OSCE');
+      list.searchParams.set('archived', 'false');
+      const result = await fetch(list, options);
+      if (result.ok) {
+        const data = await result.json();
+        const matches = data.agents?.filter(item =>
+          item.name?.trim().toLowerCase() === 'pasien osce' && !item.archived && item.agent_id);
+        if (data.has_more === false && matches?.length === 1 && matches[0].agent_id !== agent) {
+          response = await sign(matches[0].agent_id);
+        }
+      } else if ([401, 403].includes(result.status)) {
+        return reply(502, { error: 'agent_lookup', status: result.status });
+      }
+    }
     if (!response.ok) {
       const reason = { 401: 'provider_key', 403: 'provider_denied', 404: 'agent', 429: 'provider_quota' };
       const body = await response.json().catch(() => null);
