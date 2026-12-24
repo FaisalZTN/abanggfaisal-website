@@ -4,6 +4,7 @@ import json
 import re
 from collections import Counter, defaultdict
 from datetime import date
+from pathlib import Path
 
 from editorial import https_url
 from study_prescriptions import load_prescriptions, render_prescriptions, search_entries
@@ -498,10 +499,20 @@ def render_osce(catalogue, e):
                   <span>Feedback OSCE Skill Lab 4<small>Angkatan 2023 · Hari 1 dan 2</small></span>
                   @@arrow-right@@
                 </a></li></ul>''')
+            content += '''<ul class="osce-block-list osce-feedback-link" aria-label="Skenario Belajar Anamnesis">
+                <li><a href="#skenario-anamnesis" id="openAnamnesisBtn" role="button" aria-haspopup="dialog" aria-controls="anamnesisReader">
+                  <span>Skenario Belajar Anamnesis<small>38 kasus · Blok KMS (13), KSI (12), KNP (13) · Lengkap tabel, MSE &amp; foto klinis</small></span>
+                  @@arrow-right@@
+                </a></li></ul>'''
         panels.append(f'<div id="{panel}" data-osce-semester{hidden}>'
                       f'<p class="osce-module">Modul Skill Lab {semester - 1}</p>{content}</div>')
 
+    root = Path(__file__).parent
+    reader = (root / 'osce-anamnesis.html').read_text(encoding='utf-8')
+    cases = (root / 'content/osce-anamnesis.json').read_text(encoding='utf-8')
+    cases = cases.replace('<', r'\u003c')
     return f'''
+    <link rel="stylesheet" href="/osce-anamnesis.css">
     <div class="public-editorial study-osce" data-study-osce>
       <div class="celestial-hero">
         <div class="editorial-inner">
@@ -517,7 +528,10 @@ def render_osce(catalogue, e):
           {"".join(panels)}
         </div>
       </div>
-    </div>'''
+    </div>
+    {reader}
+    <script id="anamnesis-data" type="application/json">{cases}</script>
+    <script src="/osce-anamnesis.js" defer></script>'''
 
 
 def block_selector(blocks, current, e):

@@ -1,0 +1,26 @@
+<div id="anamnesisReader" class="an-reader" role="dialog" aria-modal="true" aria-labelledby="anReaderTitle" aria-hidden="true">
+  <div class="an-topbar">
+    <div class="an-topbar-brand">
+      <button type="button" id="anCloseBtn" class="an-close-btn" aria-label="Tutup Skenario Anamnesis" title="Tutup">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div>
+        <h2 id="anReaderTitle" class="an-topbar-title">Skenario Belajar Anamnesis</h2>
+        <span class="an-topbar-sub">Modul Skill Lab 4 · 38 Kasus · KMS, KSI &amp; KNP (2026)</span>
+      </div>
+    </div>
+    <div class="an-search-wrap">
+      <svg class="an-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="anSearchInput" class="an-search" placeholder="Cari diagnosis, keluhan, atau nama pasien…" autocomplete="off">
+    </div>
+    <button type="button" id="anListToggle" class="an-icon-btn an-list-toggle" aria-expanded="false">Daftar</button>
+  </div>
+  <div id="anFilterBar" class="an-filter-bar" role="tablist" aria-label="Filter blok"></div>
+  <div id="anBody" class="an-body">
+    <aside id="anSidebar" class="an-sidebar" aria-label="Daftar skenario"></aside>
+    <section id="anDetail" class="an-detail" aria-live="polite"></section>
+  </div>
+</div>
+<div id="anLightbox" class="an-lightbox" role="dialog" aria-label="Perbesar foto klinis">
+  <img id="anLightboxImg" alt="">
+</div>
