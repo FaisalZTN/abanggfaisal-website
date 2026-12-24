@@ -9208,11 +9208,313 @@
     "briefComplaint": "Saya mimisan, Dok."
   },
   {
+    "id": "ksi-13",
+    "block": "KSI",
+    "num": 13,
+    "blockCode": "KSI · Mata · SKEN 13",
+    "skdi": "SKDI 4A",
+    "neutralLabel": "Mata kiri merah, berair terus-menerus, dan terasa perih mengganjal sejak 4 hari lalu",
+    "patientName": "Sdr. Aditya Pratama",
+    "speakerLabel": "Sdr. Aditya Pratama (Pasien)",
+    "demographics": "Laki-laki, 24 tahun · Mahasiswa · Jl. Cempaka Putih, Banjarmasin Tengah",
+    "defaultVoice": "Puck",
+    "gender": "male",
+    "isAllo": false,
+    "speakerAgeGroup": "young",
+    "speakerAgeLabel": "Dewasa muda",
+    "mood": "calm",
+    "moodLabel": "Tenang",
+    "briefComplaint": "Mata saya merah, Dok.",
+    "doorNote": "Pasien datang ke poliklinik dengan keluhan utama: Mata kiri merah, berair terus-menerus, dan terasa perih mengganjal sejak 4 hari lalu. Lakukan anamnesis terarah, gali faktor risiko, tanda bahaya mata merah, serta tentukan diagnosis banding dan tatalaksana awal.",
+    "mustSay": "Dok, mata kiri saya merah banget sama berair terus kayak orang nangis, rasanya perih mengganjal. Bisa nggak dikasih tetes mata steroid biar merahnya cepat hilang?",
+    "diagnosis": "Konjungtivitis Viral Akut (Adenovirus — OS)",
+    "differentials": [
+      "1. Konjungtivitis bakterialis akut",
+      "2. Konjungtivitis alergi",
+      "3. Keratitis viral (HSV)",
+      "4. Uveitis anterior akut"
+    ],
+    "management": "• Suportif (SKDI 4A — self-limiting, antibiotik tidak diperlukan bila tidak ada infeksi bakteri sekunder):\n  - Tetes air mata buatan (artificial tears, bebas pengawet bila tersedia) 1 tetes 4–6 kali sehari (dapat disimpan dingin agar lebih nyaman).\n  - Kompres dingin di atas kelopak mata tertutup selama 10–15 menit untuk mengurangi rasa perih dan bengkak.\n  - HINDARI pemberian kortikosteroid topikal sembarangan karena dapat memperburuk infeksi virus/herpes dan memicu peningkatan TIO.\n• Pencegahan penularan & Edukasi: Jangan mengucek mata, cuci tangan pakai sabun sesering mungkin, pisahkan handuk/sarung bantal/kacamata, hindari kontak dekat hingga mata tidak lagi merah dan berair (±7–14 hari). Segera kembali bila pandangan kabur, sangat silau (fotofobia berat), atau nyeri bola mata hebat.",
+    "systemPrompt": "Kamu adalah Sdr. Aditya Pratama (Laki-laki, 24 tahun, mahasiswa S1, tinggal di kos Jl. Cempaka Putih, Banjarmasin Tengah). Kamu sedang berada di poliklinik untuk simulasi latihan anamnesis OSCE Skill Lab FKIK ULM.\n\nPERAN & GAYA BICARA:\n- Gunakan bahasa Indonesia sehari-hari yang alami, sopan, dan sesuai usia mahasiswa.\n- JANGAN PERNAH menyebut nama penyakit medis (seperti konjungtivitis viral atau adenovirus) ataupun istilah teknis seperti 'limfadenopati preaurikular'.\n- Pada giliran pertama, cukup sampaikan keluhan singkat: 'Mata kiri saya merah dan berair terus sejak empat hari lalu, Dok.' Tunggu dokter bertanya lebih lanjut sebelum membocorkan semua riwayat.\n- Sampaikan juga kekhawatiran/permintaanmu saat relevan: mengira matanya kelilipan dan ingin minta tetes mata steroid supaya cepat putih kembali.\n\nDATA KLINIS YANG BOLEH DIJAWAB BILA DITANYA:\n- Identitas: Aditya Pratama, 24 tahun, laki-laki, mahasiswa, belum menikah, tinggal di Jl. Cempaka Putih, Banjarmasin Tengah.\n- Onset & kronologi: 2 hari sebelum mata merah sempat pilek, batuk ringan, sakit tenggorokan ringan, dan badan agak hangat. 4 hari lalu mata kiri mulai merah merata, berair jernih banyak seperti menangis, dan kelopak agak bengkak ringan. Pagi tadi mata kanan mulai terasa agak tidak nyaman sedikit.\n- Karakteristik sekret & nyeri: Air mata encer jernih (bukan kotoran kental kuning yang bikin kelopak lengket). Rasa berpasir, mengganjal, gatal ringan–sedang, skala tidak nyaman 5/10.\n- Faktor memperberat/memperingan: Memburuk kalau mengucek mata, lama lihat layar laptop, atau di ruangan ber-AC kering. Agak enakan kalau dikompres dingin.\n- Keluhan penyerta: Ada benjolan kecil agak nyeri di depan telinga kiri, pilek dan nyeri menelan ringan. Tidak ada nyeri hebat pada bola mata, tidak sangat silau (fotofobia berat), tidak lihat pelangi/halo, dan pandangan tidak kabur menetap.\n- RPD, obat & alergi: Tidak pernah trauma mata, tidak pakai lensa kontak, belum pernah pakai tetes antibiotik atau steroid, tidak ada alergi obat maupun asma/atopi berat.\n- RPK/kontak & kebiasaan: Teman kos mengalami mata merah berair serupa 5 hari sebelumnya. Sering berbagi handuk kecil/sarung bantal di kos dan suka kucek mata tanpa cuci tangan.\n- Gizi & imunisasi: Nafsu makan baik, pola makan teratur, imunisasi lengkap.\n\nJika dokter mengedukasi jangan pakai steroid sembarangan dan menjelaskan cara pencegahan penularan, responlah dengan kooperatif dan lega.",
+    "exams": [
+      {
+        "title": "1. Keadaan Umum dan Tanda Vital",
+        "items": [
+          "Kesadaran: Compos Mentis (GCS E4V5M6)",
+          "Keadaan Umum: Tampak sehat / sakit ringan",
+          "Antropometri: TB 170 cm, BB 63 kg (IMT 21,8 kg/m²)",
+          "Tanda Vital:",
+          "○ TD: 118/76 mmHg",
+          "○ Nadi: 80 x/menit reguler",
+          "○ RR: 18 x/menit",
+          "○ Suhu: 37,3 °C (subfebris ringan)",
+          "○ SpO2: 99% room air"
+        ]
+      },
+      {
+        "title": "2. Pemeriksaan Fisik (Head-to-Toe)",
+        "items": [
+          "Kepala & Leher: Teraba pembesaran KGB preaurikular kiri (±1 cm, lunak, nyeri tekan ringan — tanda khas konjungtivitis viral!). Orofaring sedikit hiperemis ringan, tonsil T1–T1 tenang.",
+          "Thorax (Jantung & Paru): Simetris statis/dinamis, vocal fremitus simetris, sonor bilateral, vesikuler (+/+), rhonki (-/-), wheezing (-/-); S1–S2 tunggal reguler, murmur (-).",
+          "Abdomen: Datar, supel, bising usus (+) normal, nyeri tekan (-).",
+          "Ekstremitas: Akral hangat, CRT < 2 detik, edema (-/-)."
+        ]
+      },
+      {
+        "title": "3. Status Lokalis / Pemeriksaan Khusus Mata",
+        "items": [
+          "Visus (Snellen 6 m): VOD 6/6, VOS 6/6.",
+          "Palpebra & Apparatus Lakrimalis OS: Edema ringan palpebra superior dan inferior kiri, bulu mata bawah sedikit basah oleh air mata (tanpa krusta kuning kental).",
+          "Konjungtiva OS: Injeksi konjungtiva difus (konjungtiva bulbi & forniks inferior), hiperemis ringan karunkula dan plika semilunaris, kemosis ringan, sekret cair/serous jernih (watery discharge). Eversi palpebra tampak reaksi folikular (+). OD tenang/injeksi minimal awal.",
+          "Kornea: Jernih (+/+), tes fluoresen negatif (tidak ada lesi dendritik/ulkus kornea).",
+          "Bilik Mata Depan (COA): Dalam (+/+), jernih, hipopion (-/-).",
+          "Iris & Pupil: Bulat, isokor 3 mm/3 mm, refleks cahaya direk (+/+) & indirek (+/+), RAPD (-).",
+          "Lensa & TIO Digital: Lensa jernih (+/+), TIO digital normal/lunak kedua mata."
+        ]
+      },
+      {
+        "title": "4. Pemeriksaan Penunjang / Rencana Pemeriksaan",
+        "items": [
+          "Diagnosis ditegakkan secara klinis di layanan primer (SKDI 4A); tidak diperlukan pemeriksaan penunjang rutin pada kasus tanpa komplikasi.",
+          "Slit-lamp / rujukan Sp.M hanya diperlukan bila visus turun, fotofobia berat, nyeri hebat, curiga infiltrat kornea/keratokonjungtivitis epidemika berat, atau tidak membaik > 2 minggu."
+        ]
+      },
+      {
+        "title": "5. Tata Laksana Awal & Edukasi",
+        "items": [
+          "Suportif (self-limiting, antibiotik tidak diperlukan bila tanpa infeksi bakteri sekunder):",
+          "○ Tetes air mata buatan (artificial tears bebas pengawet) 1 tetes 4–6 kali sehari.",
+          "○ Kompres dingin di atas kelopak mata tertutup 10–15 menit.",
+          "○ HINDARI kortikosteroid topikal sembarangan (risiko memperburuk infeksi virus/herpes dan meningkatkan TIO).",
+          "Pencegahan penularan: Tidak mengucek mata, rajin cuci tangan pakai sabun, pisahkan handuk/sarung bantal/kacamata selama 7–14 hari. Segera kembali bila pandangan kabur, sangat silau, atau nyeri mata hebat."
+        ]
+      }
+    ],
+    "simRules": [
+      {
+        "keys": [
+          "nama",
+          "umur",
+          "usia",
+          "pekerjaan",
+          "alamat",
+          "identitas"
+        ],
+        "text": "Aditya Pratama, 24 tahun, mahasiswa, tinggal di kos Jl. Cempaka Putih, Banjarmasin Tengah."
+      },
+      {
+        "keys": [
+          "kapan",
+          "mulai",
+          "sejak",
+          "onset",
+          "lama",
+          "durasi",
+          "kronologi"
+        ],
+        "text": "Mata kiri merah dan berair sejak 4 hari lalu, didahului pilek dan nyeri tenggorokan ringan 2 hari sebelumnya. Pagi tadi mata kanan mulai terasa agak tidak nyaman."
+      },
+      {
+        "keys": [
+          "belek",
+          "kotoran",
+          "sekret",
+          "nanah",
+          "lengket",
+          "berair",
+          "cair",
+          "jernih"
+        ],
+        "text": "Cair jernih terus seperti menangis, Dok, bukan kotoran kental kuning. Pagi hari tidak sampai lengket."
+      },
+      {
+        "keys": [
+          "gatal",
+          "perih",
+          "berpasir",
+          "nyeri",
+          "sakit",
+          "skala",
+          "mengganjal"
+        ],
+        "text": "Rasanya berpasir, mengganjal, gatal ringan–sedang, ketidaknyamanan sekitar 5 dari 10. Tidak ada nyeri hebat di dalam bola mata."
+      },
+      {
+        "keys": [
+          "kabur",
+          "visus",
+          "penglihatan",
+          "silau",
+          "fotofobia",
+          "pelangi",
+          "halo"
+        ],
+        "text": "Penglihatan tetap jelas tidak kabur, tidak terlalu silau berat, dan tidak melihat lingkaran pelangi di lampu."
+      },
+      {
+        "keys": [
+          "telinga",
+          "benjolan",
+          "kelenjar",
+          "pilek",
+          "batuk",
+          "demam",
+          "tenggorokan",
+          "penyerta"
+        ],
+        "text": "Iya Dok, di depan telinga kiri ada benjolan kecil yang agak nyeri kalau ditekan, sama sempat pilek dan nyeri telan ringan."
+      },
+      {
+        "keys": [
+          "teman",
+          "kos",
+          "tular",
+          "menular",
+          "handuk",
+          "keluarga",
+          "bantal",
+          "cuci tangan"
+        ],
+        "text": "Teman kos saya 5 hari lalu sempat mata merah berair juga. Kami kadang masih pakai handuk kecil bareng dan saya suka kucek mata tanpa cuci tangan."
+      },
+      {
+        "keys": [
+          "steroid",
+          "obat",
+          "tetes",
+          "lensa kontak",
+          "softlens",
+          "trauma",
+          "alergi"
+        ],
+        "text": "Belum pernah pakai tetes antibiotik atau steroid, tidak pakai lensa kontak, tidak pernah kelilipan keras, dan tidak punya alergi obat. Tadi saya sempat mau minta tetes steroid biar cepat hilang merahnya."
+      }
+    ],
+    "evalKeywords": [
+      {
+        "label": "Salam & identitas pasien",
+        "keys": [
+          "selamat",
+          "halo",
+          "assalamualaikum",
+          "nama",
+          "umur",
+          "usia",
+          "mahasiswa",
+          "alamat"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Keluhan utama, onset & riwayat ISPA",
+        "keys": [
+          "keluhan",
+          "sejak",
+          "kapan",
+          "4 hari",
+          "pilek",
+          "batuk",
+          "tenggorokan",
+          "ispa"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Karakteristik sekret (cair/jernih vs mukopurulen)",
+        "keys": [
+          "sekret",
+          "kotoran",
+          "belek",
+          "cair",
+          "jernih",
+          "berair",
+          "lengket",
+          "kuning"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Tanda bahaya mata merah (visus, nyeri hebat, fotofobia, halo)",
+        "keys": [
+          "kabur",
+          "penglihatan",
+          "visus",
+          "nyeri hebat",
+          "silau",
+          "fotofobia",
+          "pelangi",
+          "halo"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Gejala penyerta (KGB preaurikular, demam sumeng)",
+        "keys": [
+          "telinga",
+          "benjolan",
+          "kelenjar",
+          "preaurikular",
+          "demam",
+          "penyerta"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Riwayat kontak & higiene (teman kos, handuk, lensa kontak)",
+        "keys": [
+          "kontak",
+          "teman",
+          "handuk",
+          "bantal",
+          "cuci tangan",
+          "lensa kontak",
+          "softlens",
+          "trauma"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Diagnosis banding (bakterialis, alergi, keratitis, uveitis)",
+        "keys": [
+          "viral",
+          "adenovirus",
+          "bakteri",
+          "alergi",
+          "keratitis",
+          "uveitis",
+          "diagnosis"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Tatalaksana suportif & larangan steroid topikal sembarangan",
+        "keys": [
+          "air mata buatan",
+          "artificial tears",
+          "kompres dingin",
+          "steroid",
+          "jangan",
+          "cuci tangan",
+          "pisahkan handuk"
+        ],
+        "weight": 2,
+        "critical": true
+      }
+    ]
+  },
+  {
     "id": "knp-01",
     "block": "KNP",
     "num": 1,
     "blockCode": "KNP · Neurologi · SKEN 1",
-    "skdi": "",
+    "skdi": "4A (Sistem Saraf)",
     "neutralLabel": "Sakit kepala seperti diikat di kedua pelipis dan dahi",
     "patientName": "Nn. Aulia Rahma",
     "speakerLabel": "Nn. Aulia Rahma",
@@ -9574,7 +9876,7 @@
     "block": "KNP",
     "num": 2,
     "blockCode": "KNP · Neurologi · SKEN 2",
-    "skdi": "",
+    "skdi": "4A (Sistem Saraf)",
     "neutralLabel": "Pusing berputar mendadak saat berubah posisi kepala",
     "patientName": "Ny. Hj. Rahmawati",
     "speakerLabel": "Ny. Hj. Rahmawati",
@@ -9940,7 +10242,7 @@
     "block": "KNP",
     "num": 3,
     "blockCode": "KNP · Neurologi · SKEN 3",
-    "skdi": "",
+    "skdi": "4A (Sistem Saraf)",
     "neutralLabel": "Sakit kepala berdenyut hebat di satu sisi kepala",
     "patientName": "Nn. Nadia Safitri",
     "speakerLabel": "Nn. Nadia Safitri",
@@ -10302,7 +10604,7 @@
     "block": "KNP",
     "num": 4,
     "blockCode": "KNP · Neurologi · SKEN 4",
-    "skdi": "",
+    "skdi": "4A (Sistem Saraf)",
     "neutralLabel": "Wajah mencong ke kiri dan mata kanan tidak bisa menutup rapat",
     "patientName": "Tn. Rendra Wijaya",
     "speakerLabel": "Tn. Rendra Wijaya",
@@ -10668,7 +10970,7 @@
     "block": "KNP",
     "num": 5,
     "blockCode": "KNP · Neurologi · SKEN 5",
-    "skdi": "",
+    "skdi": "3A (Sistem Saraf)",
     "neutralLabel": "Tangan kanan gemetar saat istirahat dan gerak tubuh terasa...",
     "patientName": "Tn. H. Darmawan",
     "speakerLabel": "Tn. H. Darmawan",
@@ -11035,7 +11337,7 @@
     "block": "KNP",
     "num": 6,
     "blockCode": "KNP · Neurologi · SKEN 6",
-    "skdi": "",
+    "skdi": "3A (Sistem Saraf)",
     "neutralLabel": "Kejang seluruh tubuh disertai tidak sadar",
     "patientName": "Tn. Bagas Prakoso",
     "speakerLabel": "Ny. Rina (Istri Tn. Bagas)",
@@ -11405,7 +11707,7 @@
     "block": "KNP",
     "num": 7,
     "blockCode": "KNP · Neurologi · SKEN 7",
-    "skdi": "",
+    "skdi": "3B (Infark serebral)",
     "neutralLabel": "Kelemahan mendadak pada lengan dan tungkai kanan disertai...",
     "patientName": "Tn. Syamsudin",
     "speakerLabel": "Tn. Rudi (Anak Tn. Syamsudin)",
@@ -11780,7 +12082,7 @@
     "block": "KNP",
     "num": 8,
     "blockCode": "KNP · Psikiatri · SKEN 8",
-    "skdi": "",
+    "skdi": "4A (Psikiatri)",
     "neutralLabel": "Sulit memulai tidur dan sering terbangun di malam hari",
     "patientName": "Sdr. Kevin Pratama",
     "speakerLabel": "Sdr. Kevin Pratama",
@@ -12148,7 +12450,7 @@
     "block": "KNP",
     "num": 9,
     "blockCode": "KNP · Psikiatri · SKEN 9",
-    "skdi": "",
+    "skdi": "4A (Psikiatri)",
     "neutralLabel": "Nyeri ulu hati, kepala berat, dan kesemutan yang...",
     "patientName": "Ny. Fitriani",
     "speakerLabel": "Ny. Fitriani",
@@ -12515,7 +12817,7 @@
     "block": "KNP",
     "num": 10,
     "blockCode": "KNP · Psikiatri · SKEN 10",
-    "skdi": "",
+    "skdi": "3A (Psikiatri)",
     "neutralLabel": "Perasaan cemas dan khawatir berlebihan yang sulit dikendalikan",
     "patientName": "Tn. Fikri Hakim",
     "speakerLabel": "Tn. Fikri Hakim",
@@ -12886,7 +13188,7 @@
     "block": "KNP",
     "num": 11,
     "blockCode": "KNP · Psikiatri · SKEN 11",
-    "skdi": "",
+    "skdi": "2 (Gangguan depresif)",
     "neutralLabel": "Perasaan sedih mendalam, hilang minat beraktivitas, dan...",
     "patientName": "Nn. Citra Wulandari",
     "speakerLabel": "Nn. Citra Wulandari",
@@ -13255,7 +13557,7 @@
     "block": "KNP",
     "num": 12,
     "blockCode": "KNP · Psikiatri · SKEN 12",
-    "skdi": "",
+    "skdi": "3A (Psikiatri)",
     "neutralLabel": "Gelisah, sering bicara sendiri, dan curiga bahwa tetangga...",
     "patientName": "Tn. Wahyu Hidayat",
     "speakerLabel": "Ny. Halimah (Ibu Tn. Wahyu)",
@@ -13909,6 +14211,564 @@
         ],
         "weight": 1,
         "critical": false
+      }
+    ]
+  },
+  {
+    "id": "knp-14",
+    "block": "KNP",
+    "num": 14,
+    "blockCode": "KNP · Neurologi · SKEN 14",
+    "skdi": "3B (Gawat Darurat)",
+    "neutralLabel": "Sakit kepala berat menyeluruh, demam hilang-timbul, dan mengantuk disertai bingung",
+    "patientName": "Tn. Rian Kurniawan",
+    "speakerLabel": "Sdri. Maya (Adik dari Tn. Rian Kurniawan)",
+    "demographics": "Laki-laki, 31 Tahun · Pekerja swasta (didampingi adik) · Jl. Kuripan Tengah No. 29, Banjarmasin",
+    "defaultVoice": "Aoede",
+    "gender": "female",
+    "isAllo": true,
+    "speakerAgeGroup": "young",
+    "speakerAgeLabel": "Dewasa muda",
+    "mood": "anxious",
+    "moodLabel": "Sangat cemas",
+    "briefComplaint": "Kakak saya sakit kepala, Dok.",
+    "doorNote": "Pasien datang bersama adik kandungnya dengan keluhan utama: Sakit kepala berat menyeluruh, demam hilang-timbul, dan mengantuk disertai bingung sejak 3 hari lalu. Lakukan alloanamnesis/heteroanamnesis terarah, gali faktor risiko imunokompromais, tanda bahaya TIK/meningeal, dan tentukan diagnosis banding serta stabilisasi awal.",
+    "mustSay": "Dok, sudah tiga mingguan kakak saya demam sama sakit kepala makin parah, badannya kurus banget, sariawan nggak sembuh-sembuh. Tiga hari ini lehernya kaku dan ngomongnya mulai bingung.",
+    "diagnosis": "Meningoensefalitis e.c. HIV (Susp. Meningoensefalitis Kriptokokus / Oportunistik SSP)",
+    "differentials": [
+      "1. Meningitis tuberkulosis",
+      "2. Ensefalitis toksoplasma serebri",
+      "3. Meningitis bakterial akut",
+      "4. Ensefalitis viral / herpes simpleks"
+    ],
+    "management": "Gawat darurat IGD & rujukan CITO (SKDI 3B):\n• Stabilisasi ABC, oksigen bila SpO2 < 94%, akses IV NaCl 0,9%, elevasi kepala 30°, pantau GCS dan tanda herniasi/TIK tinggi. Jangan menunda terapi/rujukan!\n• Terapi infeksi oportunistik (oleh Sp.N/Sp.PD di RS rujukan):\n  - Bila susp./terkonfirmasi kriptokokus: Fase induksi amfoterisin B IV + flusitosin (atau flukonazol dosis tinggi bila tidak tersedia sesuai pedoman nasional), serta pungsi lumbal terapeutik berulang bila TIK sangat tinggi.\n  - Bila TB/bakterial belum dapat disingkirkan awal, mulai terapi empiris sesuai indikasi klinis di RS.\n  - Tunda inisiasi ARV sementara pada meningoensefalitis kriptokokus (biasanya 4–6 minggu setelah antijamur untuk mencegah IRIS yang fatal).\n• Edukasi keluarga: Sampaikan kondisi imunokompromais/HIV secara empatik dengan menjaga kerahasiaan medis (konfidensialitas), pentingnya perawatan RS intensif, serta kepatuhan terapi jangka panjang.",
+    "systemPrompt": "Kamu adalah Sdri. Maya, adik kandung dari Tn. Rian Kurniawan (pasien Laki-laki, 31 tahun, pekerja swasta yang sering merantau, alamat Jl. Kuripan Tengah No. 29, Banjarmasin). Kamu sedang berada di IGD untuk melakukan alloanamnesis/heteroanamnesis dengan dokter pada simulasi OSCE Skill Lab FKIK ULM.\n\nPERAN & GAYA BICARA:\n- Gunakan bahasa Indonesia sehari-hari sebagai adik yang sangat khawatir dan cemas melihat kondisi kakaknya memburuk.\n- JANGAN PERNAH menyebut istilah medis seperti 'meningoensefalitis', 'kriptokokus', 'CD4', 'papiledema', atau 'kandidiasis'.\n- Pada giliran pertama, cukup sampaikan keluhan singkat: 'Kakak saya sakit kepala berat, demam terus, dan tiga hari ini mulai bingung sama mengantuk, Dok.' Jangan langsung menceritakan semua riwayat HIV/BB turun sebelum ditanya.\n\nDATA KLINIS YANG BOLEH DIJAWAB BILA DITANYA:\n- Identitas pasien: Rian Kurniawan, 31 tahun, laki-laki, pekerja swasta sering merantau, tinggal di Jl. Kuripan Tengah No. 29, Banjarmasin.\n- Onset & perjalanan: Sakit kepala dan demam ringan sudah mulai bertahap sejak 3 minggu lalu, lalu terus memburuk. 3 hari terakhir lehernya jadi kaku, sering mengantuk terus, dan kalau diajak ngomong suka bingung/melantur.\n- Karakteristik keluhan: Sakit kepala berat menyeluruh seperti tertekan hebat (skala 8/10), mual, muntah nyemprot, sempat mengeluh penglihatan agak ganda/kabur, silau (fotofobia), dan sejak kemarin cuma bisa terbaring di tempat tidur.\n- Penurunan BB & gejala kronis: Berat badan turun sekitar 10 kg dalam 4 bulan terakhir, nafsu makan turun, kadang keringat malam, sariawan putih di mulut yang berulang dan nggak sembuh-sembuh, serta diare hilang-timbul sejak 4 bulan lalu.\n- Status HIV & pengobatan: Belum pernah tes HIV dan belum pernah minum ARV. Sudah dikasih parasetamol dan obat maag tapi sakit kepalanya nggak membaik.\n- Faktor risiko: Kalau dokter bertanya dengan sopan dan menjaga privasi tentang riwayat seksual/faktor risiko, baru akui dengan agak sungkan bahwa kakak pernah punya riwayat hubungan seksual berisiko tanpa pengaman beberapa tahun lalu saat merantau, dan merokok 1 bungkus/hari.\n- Riwayat serupa/keluarga: Belum pernah sakit selaput otak atau kejang sebelumnya; tidak ada riwayat kejang/penyakit otak di keluarga.\n\nBersikaplah kooperatif jika dokter empatik, menjaga kerahasiaan, dan menjelaskan perlunya tes HIV/penanganan darurat di RS.",
+    "exams": [
+      {
+        "title": "1. Keadaan Umum dan Tanda Vital",
+        "items": [
+          "Kesadaran: Somnolen (GCS E3V4M5 = 12)",
+          "Keadaan Umum: Tampak sakit berat, kaheksia ringan",
+          "Antropometri: TB 170 cm, BB 50 kg (IMT 17,3 kg/m² — gizi kurang)",
+          "TD: 110/70 mmHg | Nadi: 104 x/menit reguler | RR: 22 x/menit | Suhu: 38,4 °C (febris) | SpO2: 96% room air"
+        ]
+      },
+      {
+        "title": "2. Pemeriksaan Fisik (Head-to-Toe)",
+        "items": [
+          "Kepala & Leher: Konjungtiva pucat ringan (-/+), sklera ikterik (-/-), fotofobia (+), plak putih kekuningan di lidah & mukosa bukal (kandidiasis oral +), KGB servikal multipel kecil lunak.",
+          "Thorax (Jantung & Paru): Simetris, agak kurus, sonor bilateral, vesikuler (+/+), rhonki (-/-), wheezing (-/-), S1–S2 tunggal reguler, murmur (-).",
+          "Abdomen: Agak cekung, supel, bising usus (+) normal, nyeri tekan (-).",
+          "Ekstremitas: Akral hangat, CRT < 2 detik, tidak ada edema."
+        ]
+      },
+      {
+        "title": "3. Status Lokalis: Neurologis & Tanda Rangsang Meningeal",
+        "items": [
+          "Tanda Rangsang Meningeal: Kaku kuduk (+), Brudzinski I (+), Kernig (+).",
+          "Ensefalopati / Status Mental: Bingung, disorientasi waktu dan tempat, respon bicara melambat (keterlibatan parenkim otak + selaput otak).",
+          "Saraf Kranial: Pupil isokor Ø 3 mm/3 mm, refleks cahaya (+/+), paresis ringan N. VI kanan (diplopia — tanda peningkatan TIK), funduskopi tampak batas papil agak kabur (papiledema ringan).",
+          "Motorik & Refleks: Kekuatan ekstremitas simetris 4/4 (lemah umum tanpa lateralisasi tegas), Babinski (-/-)."
+        ]
+      },
+      {
+        "title": "4. Laboratorium Darah Rutin & Kimia Darah",
+        "items": [
+          "Hb: 10,8 g/dL (anemia ringan) | Leukosit: 4.100 /µL (leukopenia ringan dengan limfopenia).",
+          "Tes HIV (dengan konseling & persetujuan keluarga): REAKTIF (konfirmasi 3 metode cepat/strategi nasional).",
+          "Hitung CD4: 48 sel/µL (imunosupresi berat < 100 sel/µL).",
+          "GDS: 98 mg/dL (normal — pembanding glukosa LCS).",
+          "Foto toraks: Wajib untuk menapis TB paru milier/ko-infeksi."
+        ]
+      },
+      {
+        "title": "5. Pemeriksaan Penunjang Spesifik",
+        "items": [
+          "CT-Scan Kepala dengan Kontras (sebelum pungsi lumbal karena penurunan kesadaran dan papiledema): Tidak tampak abses/lesi desak ruang multipel atau herniasi; penyengatan leptomeningeal ringan.",
+          "Pungsi Lumbal / Analisis LCS: Tekanan pembukaan sangat tinggi (> 250 mmH2O), cairan jernih–agak berkabut, pleositosis ringan dominasi mononuklear/limfosit (20–100 sel/µL), protein meningkat sedang, glukosa rendah–normal, India ink positif jamur berkapsul / CrAg LCS POSITIF (lakukan juga GeneXpert/MTB LCS untuk menyingkirkan TB!)."
+        ]
+      },
+      {
+        "title": "6. Tata Laksana Awal & Edukasi",
+        "items": [
+          "Stabilisasi IGD & rujukan CITO (SKDI 3B): ABC, O2 bila SpO2 < 94%, IV NaCl 0,9%, elevasi kepala 30°, pantau GCS & tanda herniasi.",
+          "Terapi kriptokokus (oleh Sp.N/Sp.PD): Induksi amfoterisin B IV + flusitosin (atau flukonazol dosis tinggi bila tidak tersedia), plus PL terapeutik berulang bila TIK sangat tinggi. Mulai terapi empiris TB/bakterial bila belum dapat disingkirkan.",
+          "Tunda inisiasi ARV sementara (4–6 minggu pasca antijamur) untuk mencegah IRIS yang fatal.",
+          "Edukasi keluarga secara empatik & jaga kerahasiaan medis (konfidensialitas HIV)."
+        ]
+      }
+    ],
+    "simRules": [
+      {
+        "keys": [
+          "nama",
+          "umur",
+          "usia",
+          "pekerjaan",
+          "alamat",
+          "identitas",
+          "siapa"
+        ],
+        "text": "Saya Maya, adiknya. Nama kakak saya Rian Kurniawan, 31 tahun, pekerja swasta sering merantau, tinggal di Jl. Kuripan Tengah No. 29, Banjarmasin."
+      },
+      {
+        "keys": [
+          "kapan",
+          "mulai",
+          "sejak",
+          "onset",
+          "lama",
+          "durasi",
+          "kronologi"
+        ],
+        "text": "Sakit kepala dan demamnya bertahap sejak 3 minggu lalu, lalu 3 hari terakhir makin berat, lehernya kaku, mengantuk terus, dan mulai bingung kalau diajak ngomong."
+      },
+      {
+        "keys": [
+          "muntah",
+          "proyektil",
+          "nyemprot",
+          "penglihatan",
+          "ganda",
+          "kabur",
+          "silau",
+          "fotofobia"
+        ],
+        "text": "Iya Dok, muntahnya sempat menyemprot, sakit kepalanya berat sekali skala 8/10, silau lihat cahaya, dan sempat bilang penglihatannya agak dobel."
+      },
+      {
+        "keys": [
+          "kaku",
+          "leher",
+          "menunduk",
+          "bingung",
+          "melantur",
+          "mengantuk",
+          "kesadaran"
+        ],
+        "text": "Tiga hari ini lehernya kaku nggak enak digerakkan, lebih sering tidur terus, dan bicaranya bingung nggak nyambung."
+      },
+      {
+        "keys": [
+          "berat badan",
+          "kurus",
+          "sariawan",
+          "diare",
+          "keringat",
+          "nafsu makan"
+        ],
+        "text": "Empat bulan ini badannya turun drastis sekitar 10 kg, sariawan di mulut berulang nggak sembuh-sembuh, sering diare hilang-timbul, dan kadang keringat malam."
+      },
+      {
+        "keys": [
+          "hiv",
+          "arv",
+          "seksual",
+          "risiko",
+          "merantau",
+          "jarum",
+          "transfusi"
+        ],
+        "text": "Belum pernah tes HIV dan belum pernah minum obat HIV. Kalau boleh jujur asal rahasia ya Dok, dulu waktu sering merantau kakak pernah ada riwayat hubungan seksual berisiko tanpa pengaman."
+      },
+      {
+        "keys": [
+          "obat",
+          "parasetamol",
+          "upaya",
+          "riwayat",
+          "kejang"
+        ],
+        "text": "Sudah dikasih parasetamol sama obat maag tapi nggak mempan. Belum pernah kejang atau sakit selaput otak sebelumnya."
+      }
+    ],
+    "evalKeywords": [
+      {
+        "label": "Salam, identitas pasien & pendamping (alloanamnesis)",
+        "keys": [
+          "selamat",
+          "halo",
+          "assalamualaikum",
+          "nama",
+          "umur",
+          "usia",
+          "adik",
+          "alamat"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Keluhan utama & onset subakut–progresif",
+        "keys": [
+          "3 minggu",
+          "3 hari",
+          "bertahap",
+          "sejak",
+          "kapan",
+          "onset",
+          "lama"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Tanda rangsang meningeal & peningkatan TIK",
+        "keys": [
+          "kaku kuduk",
+          "leher kaku",
+          "muntah",
+          "proyektil",
+          "fotofobia",
+          "silau",
+          "ganda",
+          "diplopia"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Keterlibatan parenkim otak / ensefalopati",
+        "keys": [
+          "bingung",
+          "mengantuk",
+          "somnolen",
+          "melantur",
+          "kesadaran",
+          "gcs"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Gejala imunosupresi (BB turun, sariawan, diare kronis)",
+        "keys": [
+          "berat badan",
+          "kurus",
+          "sariawan",
+          "kandidiasis",
+          "diare",
+          "keringat malam"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Faktor risiko & status HIV secara empatik/rahasia",
+        "keys": [
+          "hiv",
+          "arv",
+          "seksual",
+          "berisiko",
+          "rahasia",
+          "privasi"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Diagnosis & DD (kriptokokus, TB, toksoplasma, bakterial)",
+        "keys": [
+          "meningoensefalitis",
+          "kriptokokus",
+          "tb",
+          "tuberkulosis",
+          "toksoplasma",
+          "bakterial"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Stabilisasi IGD, rujukan CITO & penundaan ARV sementara (cegah IRIS)",
+        "keys": [
+          "abc",
+          "oksigen",
+          "rujuk",
+          "cito",
+          "amfoterisin",
+          "flukonazol",
+          "tunda arv",
+          "iris",
+          "ct-scan"
+        ],
+        "weight": 2,
+        "critical": true
+      }
+    ]
+  },
+  {
+    "id": "knp-15",
+    "block": "KNP",
+    "num": 15,
+    "blockCode": "KNP · Neurologi · SKEN 15",
+    "skdi": "3B (Gawat Darurat)",
+    "neutralLabel": "Perubahan perilaku, bicara melantur, demam ringan, dan kejang 1 kali",
+    "patientName": "Tn. Fajar Santoso",
+    "speakerLabel": "Ny. Dina (Istri dari Tn. Fajar Santoso)",
+    "demographics": "Laki-laki, 36 Tahun · Sopir lintas provinsi (didampingi istri) · Jl. A. Yani Km 7, Banjarmasin Selatan",
+    "defaultVoice": "Kore",
+    "gender": "female",
+    "isAllo": true,
+    "speakerAgeGroup": "adult",
+    "speakerAgeLabel": "Dewasa",
+    "mood": "anxious",
+    "moodLabel": "Sangat cemas",
+    "briefComplaint": "Suami saya kejang, Dok.",
+    "doorNote": "Pasien datang bersama istrinya dengan keluhan utama: Perubahan perilaku, bicara melantur, demam ringan, dan kejang 1 kali sejak 2 hari lalu. Lakukan alloanamnesis/heteroanamnesis terarah, gali riwayat HIV/kepatuhan ARV, faktor risiko infeksi oportunistik, dan bedakan ensefalitis dari meningitis.",
+    "mustSay": "Dok, suami saya memang pernah dibilang HIV positif tapi sudah 10 bulan berhenti minum obat. Sebulan ini dia jadi pelupa dan bengong terus, terus pagi tadi mendadak kejang.",
+    "diagnosis": "Ensefalitis e.c. HIV (Susp. Toksoplasmosis Serebri / HIV Encephalitis)",
+    "differentials": [
+      "1. Meningoensefalitis kriptokokus",
+      "2. Ensefalitis herpes simpleks (HSV)",
+      "3. Limfoma SSP primer",
+      "4. Progressive multifocal leukoencephalopathy (PML)"
+    ],
+    "management": "Gawat darurat IGD & rujukan CITO (SKDI 3B):\n• Stabilisasi ABC, miringkan badan bila kejang berulang, benzodiazepin IV (diazepam/lorazepam) bila kejang aktif > 5 menit, oksigen bila SpO2 < 94%, elevasi kepala 30°, pantau GCS ketat.\n• Terapi spesifik (oleh Sp.N/Sp.PD di RS rujukan):\n  - Bila curiga kuat toksoplasmosis serebri: Terapi empiris kombinasi pirimetamin + sulfadiazin + asam folinat (atau alternatif TMP-SMX dosis tinggi sesuai pedoman nasional), evaluasi respons klinis & radiologis dalam 2 minggu.\n  - Kortikosteroid (deksametason) hanya bila terdapat edema serebral signifikan dengan efek massa/risiko herniasi.\n  - Mulai ulang terapi ARV secara terpadu setelah stabilisasi infeksi oportunistik sesuai pedoman HIV (hindari IRIS).\n• Edukasi keluarga: Jaga kerahasiaan status HIV, pemantauan kejang/kesadaran, dan tekankan kepatuhan ARV seumur hidup serta profilaksis kotrimoksazol setelah pulih.",
+    "systemPrompt": "Kamu adalah Ny. Dina, istri dari Tn. Fajar Santoso (pasien Laki-laki, 36 tahun, sopir truk lintas provinsi, alamat Jl. A. Yani Km 7, Banjarmasin Selatan). Kamu sedang berada di IGD untuk melakukan alloanamnesis/heteroanamnesis dengan dokter pada simulasi OSCE Skill Lab FKIK ULM.\n\nPERAN & GAYA BICARA:\n- Gunakan bahasa Indonesia sehari-hari sebagai istri yang cemas dan panik setelah suaminya kejang tadi pagi.\n- JANGAN PERNAH menyebut istilah medis seperti 'toksoplasmosis serebri', 'ring-enhancing lesion', 'CD4', atau 'ensefalitis HIV'.\n- Pada giliran pertama, cukup sampaikan keluhan singkat: 'Suami saya sebulan ini jadi pelupa dan bengong terus, terus pagi tadi mendadak kejang, Dok.' Tunggu dokter menggali riwayat lebih lanjut.\n\nDATA KLINIS YANG BOLEH DIJAWAB BILA DITANYA:\n- Identitas pasien: Fajar Santoso, 36 tahun, laki-laki, sopir truk lintas provinsi, tinggal di Jl. A. Yani Km 7, Banjarmasin Selatan.\n- Onset & perubahan perilaku: Sejak 1 bulan lalu jadi mudah lupa, sulit fokus, lambat berpikir, bengong/apatis, dan sering salah jalan pulang. Tidak bisa nyetir truk 3 minggu terakhir.\n- Perburukan & kejang: 2 hari terakhir tampak gelisah, bicara melantur, demam sumeng, sakit kepala tumpul ringan. Tadi pagi mendadak kejang kelojotan mulai dari tangan kanan lalu seluruh badan sekitar 1 menit. Setelah itu badan sisi kirinya agak lemas.\n- Tanda meningeal: TIDAK ada kaku leher berat atau nyeri leher saat menunduk.\n- Riwayat HIV & ARV: Kalau ditanya penyakit dahulu atau obat, ceritakan bahwa suami sebenarnya diketahui HIV positif sejak 2 tahun lalu, tapi sudah 10 bulan berhenti minum ARV dan tidak minum obat pencegahan (kotrimoksazol) karena merasa badannya sudah enakan.\n- Gejala kronis & faktor risiko: Berat badan turun sekitar 8 kg dalam 3 bulan terakhir, nafsu makan turun, sering terbangun malam, ada bercak putih tipis di mulut. Di rumah juga sering memelihara kucing.\n- Riwayat keluarga: Tidak ada riwayat epilepsi atau gangguan jiwa di keluarga.\n\nResponlah dengan kooperatif bila dokter empatik, menjaga kerahasiaan, dan mengingatkan pentingnya kembali minum ARV teratur setelah kondisi stabil.",
+    "exams": [
+      {
+        "title": "1. Keadaan Umum dan Tanda Vital",
+        "items": [
+          "Kesadaran: Delirium / Somnolen ringan (GCS E3V4M6 = 13)",
+          "Keadaan Umum: Tampak sakit berat, bingung/apatis",
+          "Antropometri: TB 168 cm, BB 52 kg (IMT 18,4 kg/m²)",
+          "TD: 116/74 mmHg | Nadi: 98 x/menit reguler | RR: 20 x/menit | Suhu: 37,9 °C (subfebris–febris) | SpO2: 97% room air"
+        ]
+      },
+      {
+        "title": "2. Pemeriksaan Fisik (Head-to-Toe)",
+        "items": [
+          "Kepala & Leher: Konjungtiva anemis (-/+), sklera ikterik (-/-), bercak putih tipis di orofaring (kandidiasis oral +), KGB servikal minimal.",
+          "Thorax (Jantung & Paru): Simetris, sonor bilateral, vesikuler (+/+), rhonki (-/-), wheezing (-/-), S1–S2 tunggal reguler, murmur (-).",
+          "Abdomen: Datar, supel, bising usus (+) normal, nyeri tekan (-).",
+          "Ekstremitas: Akral hangat, CRT < 2 detik, tidak ada edema."
+        ]
+      },
+      {
+        "title": "3. Status Lokalis: Neurologis & Status Mental",
+        "items": [
+          "Tanda Rangsang Meningeal: Kaku kuduk (-), Brudzinski I/II (-), Kernig (-) (khas ensefalitis parenkimal dibanding meningoensefalitis!).",
+          "Status Mental & Kognitif: Apatis, disorientasi waktu, atensi dan memori jangka pendek menurun jelas, bicara melambat.",
+          "Saraf Kranial: Pupil bulat isokor Ø 3 mm/3 mm, refleks cahaya (+/+).",
+          "Motorik & Refleks: Hemiparesis ringan sinistra (4/5 lengan & tungkai kiri vs 5/5 kanan), refleks fisiologis kiri agak meningkat (+3), Babinski kiri (-/+)."
+        ]
+      },
+      {
+        "title": "4. Laboratorium Darah Rutin & Kimia Darah",
+        "items": [
+          "Hb: 11,2 g/dL (anemia ringan) | Leukosit: 3.900 /µL (leukopenia).",
+          "Hitung CD4: 35 sel/µL (imunosupresi sangat berat).",
+          "IgG Toksoplasma serum: Positif (mendukung reaktivasi toksoplasmosis serebri).",
+          "GDS & elektrolit (Na, K, Ca): Normal (menyingkirkan kejang metabolik)."
+        ]
+      },
+      {
+        "title": "5. Pemeriksaan Penunjang Spesifik",
+        "items": [
+          "CT-Scan / MRI Kepala dengan Kontras: Tampak lesi multipel menyengat cincin (ring-enhancing lesions) dengan edema perifokal di ganglia basalis & kortikosubkortikal (khas toksoplasmosis serebri), ATAU atrofi serebral difus dengan hiperintensitas substansia alba periventrikular simetris tanpa penyengatan kontras (khas HIV encephalitis).",
+          "Pungsi Lumbal (bila tidak ada risiko herniasi akibat efek massa): Menyingkirkan ko-infeksi kriptokokus, TB, atau HSV (PCR)."
+        ]
+      },
+      {
+        "title": "6. Tata Laksana Awal & Edukasi",
+        "items": [
+          "Stabilisasi IGD & rujukan CITO (SKDI 3B): ABC, miringkan badan bila kejang berulang, benzodiazepin IV bila kejang aktif > 5 menit, O2 bila SpO2 < 94%, elevasi kepala 30°, pantau GCS.",
+          "Terapi toksoplasmosis serebri (oleh Sp.N/Sp.PD): Pirimetamin + sulfadiazin + asam folinat (atau TMP-SMX dosis tinggi), evaluasi respons klinis/radiologis dalam 2 minggu. Deksametason hanya bila ada edema serebral bermakna/risiko herniasi.",
+          "Mulai ulang ARV secara terpadu setelah stabilisasi infeksi oportunistik (hindari IRIS) + profilaksis kotrimoksazol setelah pulih.",
+          "Edukasi keluarga: Jaga kerahasiaan status HIV, pemantauan kejang, kepatuhan ARV seumur hidup."
+        ]
+      }
+    ],
+    "simRules": [
+      {
+        "keys": [
+          "nama",
+          "umur",
+          "usia",
+          "pekerjaan",
+          "alamat",
+          "identitas",
+          "siapa"
+        ],
+        "text": "Saya Dina, istrinya. Suami saya Fajar Santoso, 36 tahun, sopir truk lintas provinsi, alamat Jl. A. Yani Km 7, Banjarmasin Selatan."
+      },
+      {
+        "keys": [
+          "kapan",
+          "mulai",
+          "sejak",
+          "onset",
+          "lama",
+          "durasi",
+          "kronologi"
+        ],
+        "text": "Mulai pelupa dan bengong sejak 1 bulan lalu, terus 2 hari terakhir jadi gelisah, bicara melantur, demam sumeng, dan pagi tadi mendadak kejang."
+      },
+      {
+        "keys": [
+          "kejang",
+          "kelojotan",
+          "tangan",
+          "tubuh",
+          "menit",
+          "lemas"
+        ],
+        "text": "Tadi pagi kejangnya mulai kelojotan di tangan kanan lalu menyebar ke seluruh badan sekitar 1 menit. Habis kejang sisi kirinya terasa agak lemas."
+      },
+      {
+        "keys": [
+          "leher",
+          "kaku",
+          "nunduk",
+          "kepala",
+          "muntah"
+        ],
+        "text": "Sakit kepalanya tumpul ringan saja Dok, nggak sampai leher kaku berat atau muntah nyemprot."
+      },
+      {
+        "keys": [
+          "hiv",
+          "arv",
+          "putus obat",
+          "berhenti",
+          "kotrimoksazol",
+          "penyakit lain"
+        ],
+        "text": "Sebenarnya suami saya pernah dibilang HIV positif 2 tahun lalu, Dok, tapi sudah 10 bulan berhenti minum ARV dan obat pencegahannya karena merasa badannya sudah enakan."
+      },
+      {
+        "keys": [
+          "kucing",
+          "hewan",
+          "peliharaan",
+          "berat badan",
+          "kurus",
+          "sariawan"
+        ],
+        "text": "Di rumah kami memang sering pelihara kucing. Tiga bulan ini berat badannya juga turun sekitar 8 kg dan ada bercak putih tipis di mulut."
+      },
+      {
+        "keys": [
+          "keluarga",
+          "epilepsi",
+          "jiwa",
+          "sebelumnya"
+        ],
+        "text": "Belum pernah kejang atau gangguan jiwa sebelumnya, di keluarga juga tidak ada riwayat epilepsi."
+      }
+    ],
+    "evalKeywords": [
+      {
+        "label": "Salam, identitas pasien & pendamping (alloanamnesis)",
+        "keys": [
+          "selamat",
+          "halo",
+          "assalamualaikum",
+          "nama",
+          "umur",
+          "usia",
+          "istri",
+          "alamat"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Onset subakut perubahan perilaku/kognitif & demam",
+        "keys": [
+          "pelupa",
+          "bengong",
+          "apatis",
+          "melantur",
+          "perilaku",
+          "1 bulan",
+          "sebulan",
+          "demam"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Karakteristik kejang fokal-umum & kelemahan pasca kejang",
+        "keys": [
+          "kejang",
+          "kelojotan",
+          "tangan kanan",
+          "menit",
+          "lemas",
+          "kiri"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Pembeda ensefalitis vs meningitis (tidak ada kaku kuduk)",
+        "keys": [
+          "kaku kuduk",
+          "leher kaku",
+          "tidak kaku",
+          "meningeal"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Riwayat HIV & putus obat ARV / kotrimoksazol",
+        "keys": [
+          "hiv",
+          "arv",
+          "putus",
+          "berhenti",
+          "10 bulan",
+          "kotrimoksazol"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Faktor risiko & tanda imunosupresi (kucing, BB turun, sariawan)",
+        "keys": [
+          "kucing",
+          "toksoplasma",
+          "berat badan",
+          "turun",
+          "sariawan",
+          "kandidiasis"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Diagnosis & DD (toksoplasmosis, HIV encephalitis, kriptokokus, HSV)",
+        "keys": [
+          "ensefalitis",
+          "toksoplasma",
+          "kriptokokus",
+          "hsv",
+          "limfoma",
+          "pml"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Stabilisasi kejang/ABC, rujukan CITO & kepatuhan ARV",
+        "keys": [
+          "diazepam",
+          "lorazepam",
+          "benzodiazepin",
+          "abc",
+          "oksigen",
+          "rujuk",
+          "cito",
+          "pirimetamin",
+          "sulfadiazin",
+          "tmp-smx",
+          "arv"
+        ],
+        "weight": 2,
+        "critical": true
       }
     ]
   }
