@@ -1554,8 +1554,11 @@
           current.timeout = setTimeout(() => attempt(model), delay * 1000);
           return;
         }
-        if (!response.ok) throw new Error();
         auth = await response.json();
+        if (!response.ok) {
+          if (examiner === current) examinerFailed(voiceIssue('Gemini', auth.error));
+          return;
+        }
         if (examiner !== current) return;
         if (!auth.instruction || !auth.token?.startsWith('auth_tokens/') ||
             liveModels.indexOf(auth.model) < liveModels.indexOf(model)) throw new Error();
@@ -2690,6 +2693,30 @@
     male: { young: '7QN34D2r3hCNwbOYIeK0', adult: 'ktkP7Nsj67dw2zcplQYt', mature: 'gOupLcAkjEnguROwi4oS', senior: '6WwXjDDEMyNmFG95zycZ' }
   };
 
+  let elevenIssue = '';
+  function voiceIssue(provider, code) {
+    const reasons = {
+      missing_key: 'API key belum tersedia di Preview',
+      missing_agent: 'Agent ID belum tersedia di Preview',
+      agent: 'agent tidak ditemukan',
+      origin: 'gunakan tautan cabang Preview',
+      provider_key: 'API key ditolak',
+      provider_denied: 'izin API ditolak',
+      provider_restriction: 'akses API dibatasi',
+      provider_quota: 'batas penggunaan tercapai',
+      provider_billing: 'periksa tagihan layanan',
+      rate_limit: 'tunggu 15 detik sebelum mencoba lagi',
+      limit: 'tunggu 15 detik sebelum mencoba lagi',
+      response: 'tautan sesi tidak valid',
+      audio: 'atur input PCM 16 kHz dan output PCM',
+      socket: 'koneksi suara terputus',
+      setup: 'agent menolak konfigurasi sesi',
+      timeout: 'waktu koneksi habis',
+      access: 'masuk kembali ke Cloudflare Access'
+    };
+    return provider + ' — ' + (Object.hasOwn(reasons, code) ? reasons[code] : 'gagal membuka sesi') + '.';
+  }
+
   async function startElevenSession() {
     const id = ++sessionId;
     const sc = getScenario();
@@ -2702,7 +2729,7 @@
     let pendingText = '';
     let lastReply;
     const active = () => id === sessionId && state.engine === 'eleven' && (!ws || ws === state.ws);
-    function fallback() {
+    function fallback(reason = 'socket') {
       clearTimeout(timeout);
       clearTimeout(consentTimer);
       if (!active()) return;
@@ -2710,7 +2737,8 @@
       state.liveReady = false;
       ws?.close();
       if (!state.examModalOpen) clearQueuedAudio();
-      showToast('ElevenLabs belum tersambung. Beralih ke Gemini.');
+      elevenIssue = voiceIssue('ElevenLabs', reason);
+      showToast(elevenIssue + ' Beralih ke Gemini.');
       startGeminiLiveSession();
     }
     try {
@@ -2735,14 +2763,16 @@
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ scenarioId: sc.id }), signal: AbortSignal.timeout(10000)
       });
-      if (!res.ok) return fallback();
-      const { signedUrl } = await res.json();
+      if (res.redirected) return fallback('access');
+      const payload = await res.json();
+      if (!res.ok) return fallback(payload.error);
+      const { signedUrl } = payload;
       if (!active()) return;
       ws = new WebSocket(signedUrl);
       state.ws = ws;
     } catch { return fallback(); }
-    timeout = setTimeout(fallback, 15000);
-    ws.onclose = ws.onerror = fallback;
+    timeout = setTimeout(() => fallback('timeout'), 15000);
+    ws.onclose = event => fallback(event.code === 1008 ? 'setup' : 'socket');
     ws.onopen = () => {
       if (!active()) return;
       ws.send(JSON.stringify({
@@ -2772,12 +2802,12 @@
           ws.send(JSON.stringify({ type: 'pong', event_id: m.ping_event.event_id }));
           return;
         }
-        if (m.type === 'error') return fallback();
+        if (m.type === 'error') return fallback('setup');
         if (m.type === 'conversation_initiation_metadata') {
           if (state.liveReady) return;
           const meta = m.conversation_initiation_metadata_event;
           const rate = /^pcm_(16000|22050|24000|32000|44100|48000)$/.exec(meta.agent_output_audio_format);
-          if (!rate || meta.user_input_audio_format !== 'pcm_16000') return fallback();
+          if (!rate || meta.user_input_audio_format !== 'pcm_16000') return fallback('audio');
           outputRate = Number(rate[1]);
           clearTimeout(timeout);
           if (!state.inputCtx) startMicStreaming();
@@ -2833,7 +2863,7 @@
     updateEngineControls();
     setStatus('connecting', 'Menghubungkan…');
     el.startSessionBtn.disabled = true;
-    notice();
+    notice(elevenIssue);
     try { prepareOutput(); } catch {
       stopSession();
       showToast('Audio live tidak tersedia. Beralih ke mode browser.');
@@ -2845,13 +2875,14 @@
     await connectLive(id, sc, payload);
   }
 
-  function useBrowserFallback() {
+  function useBrowserFallback(reason = 'socket') {
     cleanupMedia();
     resumeAudio.hidden = true;
     el.startSessionBtn.disabled = false;
     el.muteBtn.disabled = true;
-    showToast('Kuota suara server sedang sibuk. Beralih ke suara browser.');
+    showToast('Beralih ke suara browser.');
     startBrowserSimSession();
+    notice([elevenIssue, voiceIssue('Gemini', reason)].filter(Boolean).join(' '));
   }
 
   async function connectLive(id, sc, payload) {
@@ -2891,7 +2922,7 @@
       if (!auth.token?.startsWith('auth_tokens/') || liveModels.indexOf(auth.model) < liveModels.indexOf(payload.model) || !auth.voice) throw new Error('token');
     } catch {
       if (id !== sessionId) return;
-      useBrowserFallback();
+      useBrowserFallback(auth?.error || 'connection');
       return;
     }
     if (id !== sessionId) return;
@@ -3393,6 +3424,7 @@
         showToast('Masukkan durasi 1–60 menit dalam bilangan bulat.');
         return;
       }
+      elevenIssue = '';
       lockDuration(true);
       const hour = new Date().getHours();
       const period = hour < 4 || hour >= 18 ? 'malam' : hour < 11 ? 'pagi' : hour < 15 ? 'siang' : 'sore';

@@ -14,6 +14,7 @@ export async function geminiLiveToken(request, env, scenarios, isOwner) {
   const key = env.GEMINI_API_KEY?.trim();
   const defaultModel = env.GEMINI_LIVE_MODEL || models[0];
   let voice = env.GEMINI_LIVE_VOICE || 'auto';
+  if (!key && site === elevenPreview) return respond(503, { error: 'missing_key' });
   if (!key || !models.includes(defaultModel) || !voices.includes(voice)) {
     return respond(503, { error: 'unavailable' });
   }

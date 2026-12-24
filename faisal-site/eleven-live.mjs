@@ -14,7 +14,8 @@ export async function elevenSession(request, env, scenarios) {
     return reply(400, { error: 'scenario' });
   const key = env.ELEVENLABS_API_KEY?.trim();
   const agent = env.ELEVENLABS_AGENT_ID?.trim();
-  if (!key || !agent) return reply(503, { error: 'configuration' });
+  if (!key) return reply(503, { error: 'missing_key' });
+  if (!agent) return reply(503, { error: 'missing_agent' });
   const ip = request.headers.get('CF-Connecting-IP');
   if (!ip) return reply(403, { error: 'address' });
   if (pending.has(ip)) return reply(429, { error: 'limit' });
@@ -28,10 +29,13 @@ export async function elevenSession(request, env, scenarios) {
     const response = await fetch(url, {
       headers: { 'xi-api-key': key }, redirect: 'error', signal: AbortSignal.timeout(8000)
     });
-    if (!response.ok) return reply(502, { error: 'provider' });
+    if (!response.ok) {
+      const reason = { 401: 'provider_key', 403: 'provider_denied', 404: 'agent', 429: 'provider_quota' };
+      return reply(502, { error: reason[response.status] || 'provider' });
+    }
     const signed = new URL((await response.json()).signed_url);
     if (signed.origin !== 'wss://api.elevenlabs.io' || signed.pathname !== '/v1/convai/conversation' ||
-        !signed.searchParams.has('conversation_signature')) return reply(502, { error: 'response' });
+        !(signed.searchParams.get('conversation_signature') || signed.searchParams.get('token'))) return reply(502, { error: 'response' });
     return reply(200, { signedUrl: signed.href });
   } catch {
     return reply(503, { error: 'unavailable' });
