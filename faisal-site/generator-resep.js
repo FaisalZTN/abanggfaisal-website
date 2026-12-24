@@ -1250,6 +1250,65 @@ renderPreview();
 el.copyRxBtn.addEventListener('click', () => {
 copyText(buildPlainTextRx());
 });
+// Snapshot only the paper. Inline its layout so it survives outside the page CSS.
+async function savePaperPng(button) {
+  button.disabled = true;
+  let downloadUrl;
+  try {
+    const paper = el.paperContainer;
+    const { width, height } = paper.getBoundingClientRect();
+    const copy = paper.cloneNode(true);
+    const properties = [
+      'display', 'box-sizing', 'font-family', 'font-size', 'font-style', 'font-weight',
+      'line-height', 'letter-spacing', 'text-align', 'color', 'background-color',
+      'width', 'height', 'min-width', 'min-height', 'max-width', 'max-height',
+      'margin', 'padding', 'border-top', 'border-right', 'border-bottom', 'border-left',
+      'white-space', 'overflow-wrap', 'flex-direction', 'flex', 'justify-content',
+      'align-items', 'grid-template-columns', 'grid-template-rows', 'gap',
+    ];
+    const originals = [paper, ...paper.querySelectorAll('*')];
+    [copy, ...copy.querySelectorAll('*')].forEach((node, index) => {
+      const style = getComputedStyle(originals[index]);
+      for (const property of properties) {
+        node.style.setProperty(property, style.getPropertyValue(property));
+      }
+    });
+    Object.assign(copy.style, { width: width + 'px', height: height + 'px', margin: '0', backgroundColor: '#fff' });
+    const markup = new XMLSerializer().serializeToString(copy);
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + Math.ceil(width) +
+      '" height="' + Math.ceil(height) + '"><foreignObject width="100%" height="100%">' +
+      markup + '</foreignObject></svg>';
+    const image = new Image();
+    image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    const scale = Math.min(3, 4096 / Math.max(width, height));
+    canvas.width = Math.ceil(width * scale);
+    canvas.height = Math.ceil(height * scale);
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) throw new Error('PNG tidak tersedia');
+    downloadUrl = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = downloadUrl;
+    link.download = 'resep-' + (state.printMode === 'grid' ? '4-a4-' : '') + todayISO() + '.png';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    showToast('Gambar resep berhasil diunduh.');
+  } catch {
+    showToast('Gagal menyimpan PNG di browser ini. Coba lagi atau gunakan Cetak / PDF.');
+  } finally {
+    if (downloadUrl) setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+    button.disabled = false;
+  }
+}
+const savePngBtn = document.getElementById('savePngBtn');
+savePngBtn.addEventListener('click', () => savePaperPng(savePngBtn));
+
 el.printBtn.addEventListener('click', () => {
 window.print();
 });
