@@ -2688,8 +2688,9 @@
     document.querySelector('.osce-subtitle').textContent =
       'Uji suara pasien ElevenLabs. Penguji dan suara cadangan menggunakan Gemini. Gunakan data simulasi saja.';
   }
+  const elevenElaraVoiceId = 'v0BDBRzkDfMWBTyRzQZr';
   const elevenVoices = {
-    female: { young: 'QtY3JBOUKEB5xzrRfOKc', adult: 'OZ0L6eISlOejga3XjDFt', mature: 'WQP7cQUF5aAS6Axh5yaa', senior: 'BFd5oBc2DDna33pSi4Gf' },
+    female: { young: elevenElaraVoiceId, adult: 'OZ0L6eISlOejga3XjDFt', mature: 'WQP7cQUF5aAS6Axh5yaa', senior: 'BFd5oBc2DDna33pSi4Gf' },
     male: { young: '7QN34D2r3hCNwbOYIeK0', adult: 'ktkP7Nsj67dw2zcplQYt', mature: 'gOupLcAkjEnguROwi4oS', senior: '6WwXjDDEMyNmFG95zycZ' }
   };
 
@@ -2727,7 +2728,7 @@
   async function startElevenSession() {
     const id = ++sessionId;
     const sc = getScenario();
-    const voiceId = sc.id === 'kms-07' ? 'v0BDBRzkDfMWBTyRzQZr' : elevenVoices[sc.gender][sc.speakerAgeGroup];
+    const voiceId = sc.id === 'kms-07' ? elevenElaraVoiceId : elevenVoices[sc.gender][sc.speakerAgeGroup];
     state.engine = 'eleven';
     state.liveReady = false;
     updateEngineControls();
@@ -2824,7 +2825,7 @@
           if (!state.inputCtx) startMicStreaming();
           state.liveReady = state.sessionActive = true;
           setStatus('live', 'ElevenLabs aktif');
-          notice(sc.id === 'kms-07' ? 'ElevenLabs aktif · Suara yang diminta: Elara' : 'ElevenLabs aktif');
+          notice(voiceId === elevenElaraVoiceId ? 'ElevenLabs aktif · Suara yang diminta: Elara' : 'ElevenLabs aktif');
           el.startSessionBtn.textContent = 'Akhiri Sesi';
           el.startSessionBtn.className = 'btn-danger';
           el.muteBtn.disabled = el.finishNowBtn.disabled = false;
