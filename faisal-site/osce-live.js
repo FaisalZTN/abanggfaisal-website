@@ -2727,6 +2727,7 @@
   async function startElevenSession() {
     const id = ++sessionId;
     const sc = getScenario();
+    const voiceId = sc.id === 'kms-07' ? elevenVoices.female.young : elevenVoices[sc.gender][sc.speakerAgeGroup];
     state.engine = 'eleven';
     state.liveReady = false;
     updateEngineControls();
@@ -2788,7 +2789,7 @@
       ws.send(JSON.stringify({
         type: 'conversation_initiation_client_data',
         dynamic_variables: { skenario: sc.systemPrompt, salam: state.greeting },
-        conversation_config_override: { tts: { voice_id: elevenVoices[sc.gender][sc.speakerAgeGroup] } }
+        conversation_config_override: { tts: { voice_id: voiceId } }
       }));
     };
     ws.sendDoctorText = text => {
@@ -2823,6 +2824,7 @@
           if (!state.inputCtx) startMicStreaming();
           state.liveReady = state.sessionActive = true;
           setStatus('live', 'ElevenLabs aktif');
+          notice(sc.id === 'kms-07' ? 'ElevenLabs aktif · Suara yang diminta: Maisie' : 'ElevenLabs aktif');
           el.startSessionBtn.textContent = 'Akhiri Sesi';
           el.startSessionBtn.className = 'btn-danger';
           el.muteBtn.disabled = el.finishNowBtn.disabled = false;
