@@ -2697,6 +2697,12 @@
   function voiceIssue(provider, code) {
     const reasons = {
       missing_key: 'API key belum tersedia di Preview',
+      limit_unavailable: 'Cloudflare gagal memeriksa batas sesi',
+      upstream: 'Cloudflare tidak dapat menjangkau layanan suara',
+      request: 'format permintaan sesi tidak sesuai',
+      scenario: 'skenario belum tersedia di server',
+      address: 'Cloudflare tidak dapat memeriksa alamat koneksi',
+      provider: 'layanan menolak permintaan sesi',
       missing_agent: 'Agent ID belum tersedia di Preview',
       agent: 'agent tidak ditemukan',
       origin: 'gunakan tautan cabang Preview',
@@ -2729,7 +2735,7 @@
     let pendingText = '';
     let lastReply;
     const active = () => id === sessionId && state.engine === 'eleven' && (!ws || ws === state.ws);
-    function fallback(reason = 'socket') {
+    function fallback(reason = 'socket', status) {
       clearTimeout(timeout);
       clearTimeout(consentTimer);
       if (!active()) return;
@@ -2737,7 +2743,7 @@
       state.liveReady = false;
       ws?.close();
       if (!state.examModalOpen) clearQueuedAudio();
-      elevenIssue = voiceIssue('ElevenLabs', reason);
+      elevenIssue = voiceIssue('ElevenLabs', reason) + (status ? ' (HTTP ' + status + ')' : '');
       showToast(elevenIssue + ' Beralih ke Gemini.');
       startGeminiLiveSession();
     }
@@ -2765,7 +2771,10 @@
       });
       if (res.redirected) return fallback('access');
       const payload = await res.json();
-      if (!res.ok) return fallback(payload.error);
+      if (!res.ok) {
+        const status = Number.isInteger(payload.status) ? payload.status : res.status;
+        return fallback(payload.error, status);
+      }
       const { signedUrl } = payload;
       if (!active()) return;
       ws = new WebSocket(signedUrl);
@@ -3001,6 +3010,7 @@
         state.liveModel = auth.model;
         console.info('OSCE Live', auth.model);
         setStatus('live', 'Gemini Live Aktif');
+        if (elevenIssue) notice(elevenIssue + ' Pasien kini menggunakan Gemini Live.');
         el.startSessionBtn.textContent = 'Akhiri Sesi';
         el.startSessionBtn.className = 'btn-danger';
         el.muteBtn.disabled = false;
