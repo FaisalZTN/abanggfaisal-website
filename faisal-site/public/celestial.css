@@ -454,7 +454,6 @@ body:has(.study-block)::before { content: none; }
 .skdi-tracker .skdi-row { padding-block: 14px; }
 .study-resep .resep-disclaimer { background: var(--elevated); border: 1px solid var(--line); padding: 16px; }
 .study-resep .resep-chips a { border-radius: 9px; }
-.study-resep .resep-list details { border-radius: 12px; }
 .metpen .metpen-card, .metpen .metpen-mode-guide, .metpen dialog {
   border-radius: 14px;
   background: var(--surface);
