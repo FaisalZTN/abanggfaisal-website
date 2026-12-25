@@ -6,6 +6,59 @@ const checkVisitors = require('./check-visitors.cjs');
 const base = 'http://localhost:8080';
 const widths = [320, 360, 375, 390, 400, 412, 768, 867, 1024, 1440];
 
+// Feature-specific tests below exercise the modal itself. Other tests start with it dismissed.
+function dismissStudyUpdate(context) {
+  return context.addInitScript(() => {
+    const observer = new MutationObserver(() => {
+      document.querySelector('[data-study-update][open] button[type="submit"]')?.click();
+    });
+    observer.observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['open'] });
+  });
+}
+
+async function newPageWithStudyUpdateDismissed(browser, options) {
+  const page = await browser.newPage(options);
+  await dismissStudyUpdate(page);
+  return page;
+}
+
+async function checkStudyUpdate(browser) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 780 }, reducedMotion: 'reduce' });
+  try {
+    await page.goto(base + '/ruang-belajar/');
+    const dialog = page.getByRole('dialog', { name: 'Pembaruan Ruang Belajar' });
+    await dialog.waitFor();
+    await dialog.getByRole('button', { name: 'Tutup' }).click();
+    await dialog.waitFor({ state: 'hidden' });
+    await page.reload();
+    await dialog.waitFor();
+    await dialog.getByRole('link', { name: 'Buka Generator Resep' }).click();
+    const notes = page.locator('#releaseNotes[open]');
+    await notes.waitFor();
+    await notes.getByRole('button', { name: 'Mengerti' }).click();
+    await page.locator('#openDictBtn').click();
+    const dictionary = page.getByRole('dialog', { name: /Kamus Singkatan Latin/ });
+    await dictionary.waitFor();
+    await page.locator('#latinDictSearch').fill('ophth');
+    assert.ok(await page.locator('#latinDictBody .dict-row').count());
+    await page.keyboard.press('Escape');
+    await dictionary.waitFor({ state: 'hidden' });
+    await page.locator('#toggleEtiketBtn').click();
+    await page.locator('#etiketPanel').waitFor();
+    await page.locator('[data-field="qty"]').first().fill('14');
+    assert.match(await page.locator('.rx-drug-qty').first().textContent(), /No[.] XIV/);
+    const [png] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('#savePngBtn').click(),
+    ]);
+    assert.match(png.suggestedFilename(), /^resep-.*[.]png$/);
+    await checkWidth(page, 'Generator Resep', 390);
+    console.log('PASS study update and recipe dictionary');
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkResponsivePages(browser) {
   const routes = ['/', '/about/', '/journal/', '/journal/awal-dari-segalanya/',
     '/ruang-belajar/', '/ruang-belajar/jadwal-lengkap/',
@@ -14,7 +67,7 @@ async function checkResponsivePages(browser) {
     '/ruang-belajar/latihan-soal/', '/ruang-belajar/resep/', '/ruang-belajar/resep/impetigo/', '/404.html'];
   for (const width of widths) {
     const galaxy = width === 400 || width === 867;
-    const page = await browser.newPage({
+    const page = await newPageWithStudyUpdateDismissed(browser, {
       viewport: { width, height: width === 867 ? 400 : galaxy ? 867 : 800 },
       isMobile: width <= 867, hasTouch: width <= 867,
       deviceScaleFactor: galaxy ? 2.7 : 1, reducedMotion: 'reduce',
@@ -455,7 +508,7 @@ async function checkHeader(page, width) {
 }
 
 async function checkPageTransition(browser) {
-  const page = await browser.newPage({
+  const page = await newPageWithStudyUpdateDismissed(browser, {
     viewport: { width: 390, height: 800 },
     isMobile: true,
     hasTouch: true,
@@ -507,7 +560,7 @@ async function checkPageTransition(browser) {
 }
 
 async function checkDesktopNavCapsule(browser) {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
+  const page = await newPageWithStudyUpdateDismissed(browser, { viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
   try {
     await page.goto(base);
     const nav = page.locator('#nav');
@@ -549,7 +602,7 @@ async function checkDesktopNavCapsule(browser) {
 async function checkInteractiveAccessibility(browser) {
   const axePath = require.resolve('axe-core/axe.min.js');
   for (const width of [360, 1024, 1440]) {
-    const page = await browser.newPage({ viewport: { width, height: 850 }, reducedMotion: 'reduce' });
+    const page = await newPageWithStudyUpdateDismissed(browser, { viewport: { width, height: 850 }, reducedMotion: 'reduce' });
     async function audit(selector, state) {
       await page.addScriptTag({ path: axePath });
       const violations = await page.evaluate(async context => {
@@ -669,7 +722,7 @@ async function checkInteractiveAccessibility(browser) {
 }
 
 async function checkAuditRepairs(browser) {
-  const page = await browser.newPage({
+  const page = await newPageWithStudyUpdateDismissed(browser, {
     viewport: { width: 400, height: 867 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce',
   });
   try {
@@ -812,7 +865,7 @@ async function checkJournalFooter(page, width) {
 
 async function checkJournalAccessibility(browser) {
   for (const width of [320, 400, 1440]) {
-    const page = await browser.newPage({
+    const page = await newPageWithStudyUpdateDismissed(browser, {
       viewport: { width, height: 867 }, isMobile: width < 768, hasTouch: width < 768,
       forcedColors: 'active', reducedMotion: 'reduce',
     });
@@ -903,7 +956,7 @@ async function checkJournalAccessibility(browser) {
 
 async function checkRemainingDeepLink(browser) {
   for (const width of [320, 400]) {
-    const page = await browser.newPage({
+    const page = await newPageWithStudyUpdateDismissed(browser, {
       viewport: { width, height: 867 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce',
     });
     let release;
@@ -951,7 +1004,7 @@ async function checkRemainingDeepLink(browser) {
 }
 
 async function checkRemainingClasses(browser) {
-  const page = await browser.newPage({
+  const page = await newPageWithStudyUpdateDismissed(browser, {
     viewport: { width: 400, height: 867 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce',
   });
   try {
@@ -998,7 +1051,7 @@ async function checkRemainingClasses(browser) {
 
 async function checkSkdiPaginationFocus(browser) {
   for (const width of [320, 400]) {
-    const page = await browser.newPage({
+    const page = await newPageWithStudyUpdateDismissed(browser, {
       viewport: { width, height: 867 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce',
     });
     try {
@@ -1035,7 +1088,7 @@ async function checkSkdiPaginationFocus(browser) {
 
 async function checkSkdiTracker(browser) {
   for (const width of [360, 1440]) {
-    const page = await browser.newPage({ viewport: { width, height: 800 }, isMobile: width === 360, hasTouch: width === 360 });
+    const page = await newPageWithStudyUpdateDismissed(browser, { viewport: { width, height: 800 }, isMobile: width === 360, hasTouch: width === 360 });
     try {
       await page.goto(base + '/ruang-belajar/');
       await page.getByRole('link', { name: /^Database SKDI\b/ }).click();
@@ -1109,7 +1162,7 @@ async function checkSkdiTracker(browser) {
 async function checkStudyDesign(browser, width) {
   const mobile = width < 700;
   const height = mobile ? 360 : 900;
-  const page = await browser.newPage({ viewport: { width, height }, isMobile: mobile, hasTouch: mobile, reducedMotion: 'reduce' });
+  const page = await newPageWithStudyUpdateDismissed(browser, { viewport: { width, height }, isMobile: mobile, hasTouch: mobile, reducedMotion: 'reduce' });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   try {
@@ -1538,7 +1591,7 @@ async function checkStudyDesign(browser, width) {
 
 async function checkPrescriptions(browser) {
   for (const width of [320, 360, 1440]) {
-    const page = await browser.newPage({ viewport: { width, height: 800 }, isMobile: width < 768, hasTouch: width < 768, reducedMotion: 'reduce' });
+    const page = await newPageWithStudyUpdateDismissed(browser, { viewport: { width, height: 800 }, isMobile: width < 768, hasTouch: width < 768, reducedMotion: 'reduce' });
     try {
       await page.goto(base + '/ruang-belajar/resep/');
       assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), 'Resep Penyakit');
@@ -1581,7 +1634,7 @@ async function checkPrescriptions(browser) {
 
 async function checkKnpPretest(browser) {
   for (const width of [360, 1440]) {
-    const page = await browser.newPage({ viewport: { width, height: 800 }, isMobile: width < 768, hasTouch: width < 768, reducedMotion: 'reduce' });
+    const page = await newPageWithStudyUpdateDismissed(browser, { viewport: { width, height: 800 }, isMobile: width < 768, hasTouch: width < 768, reducedMotion: 'reduce' });
     try {
       await page.goto(base + '/ruang-belajar/latihan-soal/?blok=knp&paket=knp-pretest-skill');
       await page.locator('#metpen-session-count').getByText('25 soal', { exact: true }).waitFor();
@@ -1638,7 +1691,7 @@ async function checkKnpPretest(browser) {
 }
 
 async function checkAuditWave1(browser) {
-  const tablet = await browser.newPage({ viewport: { width: 768, height: 1024 } });
+  const tablet = await newPageWithStudyUpdateDismissed(browser, { viewport: { width: 768, height: 1024 } });
   try {
     await tablet.goto(base + '/');
     const icons = tablet.locator('.faisal-intro p a img');
@@ -1649,7 +1702,7 @@ async function checkAuditWave1(browser) {
   } finally {
     await tablet.close();
   }
-  const desktop = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  const desktop = await newPageWithStudyUpdateDismissed(browser, { viewport: { width: 1280, height: 800 } });
   try {
     await desktop.goto(base + '/ruang-belajar/latihan-soal/?blok=knp&paket=knp-pretest-skill&mode=practice');
     await desktop.getByRole('button', { name: 'Mulai Latihan' }).click();
@@ -1657,7 +1710,7 @@ async function checkAuditWave1(browser) {
     assert.equal(await desktop.evaluate(() => document.activeElement === document.body || !document.activeElement.closest('input')), true);
     await desktop.keyboard.press('2');
     assert.equal(await desktop.locator('#metpen-options input:checked').count(), 1, 'pintasan 2 memilih opsi setelah klik teks soal');
-    const printed = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const printed = await newPageWithStudyUpdateDismissed(browser, { viewport: { width: 1280, height: 800 } });
     await printed.goto(base + '/journal/awal-dari-segalanya/');
     await printed.emulateMedia({ media: 'print' });
     assert.ok(await printed.locator('main h1').isVisible(), 'judul artikel tercetak');
@@ -1671,6 +1724,7 @@ async function checkAuditWave1(browser) {
 async function checkAuditWave2(browser) {
   const context = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
   await context.route('**/*', route => route.request().method() === 'POST' ? route.abort() : route.continue());
+  await dismissStudyUpdate(context);
   const page = await context.newPage();
   try {
     const quizUrl = base + '/ruang-belajar/latihan-soal/?blok=knp&paket=knp-pretest-skill&mode=practice';
@@ -1723,7 +1777,7 @@ async function checkAuditWave2(browser) {
 }
 
 async function checkStudyReflow(browser) {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  const page = await newPageWithStudyUpdateDismissed(browser, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const study = base + '/ruang-belajar/';
   let release;
   try {
@@ -1763,7 +1817,7 @@ async function checkStudyReflow(browser) {
 }
 
 async function checkSimulationExpiry(browser) {
-  const page = await browser.newPage({ viewport: { width: 400, height: 758 }, reducedMotion: 'reduce' });
+  const page = await newPageWithStudyUpdateDismissed(browser, { viewport: { width: 400, height: 758 }, reducedMotion: 'reduce' });
   try {
     // Freeze only Date. Keep the real interval active across reload and the confirmation dialog.
     const start = Date.UTC(2026, 11, 7);
@@ -1813,6 +1867,7 @@ async function main() {
   const chromiumPath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
   const browser = await chromium.launch(chromiumPath ? { executablePath: chromiumPath } : { channel: 'chrome' });
   try {
+    await checkStudyUpdate(browser);
     for (const width of [360, 1440]) await checkStudyDesign(browser, width);
     await checkStudyReflow(browser);
     await checkSimulationExpiry(browser);
@@ -1828,7 +1883,7 @@ async function main() {
     await checkRemainingDeepLink(browser);
     await checkRemainingClasses(browser);
     for (const width of [320, 360, 412]) {
-      const page = await browser.newPage({ viewport: { width, height: 800 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+      const page = await newPageWithStudyUpdateDismissed(browser, { viewport: { width, height: 800 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
       try {
         await checkHeader(page, width);
         await checkStudyFlow(page, width);
@@ -1843,7 +1898,7 @@ async function main() {
         await page.close();
       }
     }
-    const page = await browser.newPage({ viewport: { width: 768, height: 800 }, reducedMotion: 'reduce' });
+    const page = await newPageWithStudyUpdateDismissed(browser, { viewport: { width: 768, height: 800 }, reducedMotion: 'reduce' });
     try {
       await checkHeader(page, 768);
       await checkDashboardOverview(page, 768);

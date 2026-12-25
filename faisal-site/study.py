@@ -1303,7 +1303,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             '<form method="dialog"><button class="study-update-close" type="submit" aria-label="Tutup" autofocus>'
             '<span aria-hidden="true">×</span></button></form></div>'
             '<dl class="study-update-list">'
-            '<div><dt>Generator Resep</dt><dd>Susun dan cetak resep latihan dengan katalog obat e-Fornas.</dd></div>'
+            '<div><dt>Generator Resep</dt><dd>Pilihan sediaan lebih lengkap, kamus singkatan Latin, arti etiket, dan konversi angka Romawi otomatis.</dd></div>'
             '<div><dt>OSCE Live</dt><dd>Latih anamnesis dalam 42 skenario. Gunakan filter SKDI untuk memilih kompetensi.</dd></div>'
             '</dl><div class="study-update-actions">'
             '<a class="btn" href="/ruang-belajar/generator-resep/">Buka Generator Resep</a>'

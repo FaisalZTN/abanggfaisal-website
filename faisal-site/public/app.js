@@ -664,9 +664,14 @@ function initializePage(signal) {
     signal.addEventListener('abort', () => header.classList.remove('over-wave'), { once: true });
   }
   const studyUpdate = document.querySelector('[data-study-update]');
-  document.querySelector('[data-open-study-update]')?.addEventListener('click', () => {
-    studyUpdate?.showModal();
-  }, { signal });
+  const studyUpdateTrigger = document.querySelector('[data-open-study-update]');
+  if (studyUpdate?.showModal && studyUpdateTrigger) {
+    studyUpdate.addEventListener('close', () => {
+      studyUpdateTrigger.focus({ preventScroll: true });
+    }, { signal });
+    studyUpdateTrigger.addEventListener('click', () => studyUpdate.showModal(), { signal });
+    studyUpdate.showModal();
+  }
 
   const support = document.querySelector('[data-study-support]');
   if (support) {
