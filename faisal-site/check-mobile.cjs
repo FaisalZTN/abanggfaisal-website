@@ -836,6 +836,8 @@ async function checkAuditRepairs(browser) {
     await page.getByRole('link', { name: 'Latihan Soal / CBT', exact: true }).click();
     await page.waitForURL(url => url.pathname === '/ruang-belajar/latihan-soal/');
     await page.getByRole('heading', { name: 'Siapkan sesi' }).waitFor();
+    assert.equal(await page.locator('#metpen-block').inputValue(), 'ksi');
+    await page.locator('#metpen-block').selectOption('metpen');
     await page.locator('#metpen-session-count').filter({ hasText: /^50 soal$/ }).waitFor();
     await page.locator('#metpen-deck').selectOption('new');
     assert.equal(await page.locator('#metpen-session-count').textContent(), '17 soal');
