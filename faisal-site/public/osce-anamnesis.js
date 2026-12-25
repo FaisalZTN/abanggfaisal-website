@@ -59,10 +59,11 @@
       return;
     }
     sidebar.innerHTML = list.map(sc => {
-      const rawSkdi = sc.skdi ? sc.skdi.split('(')[0].trim() : '';
-      const skdiShort = /mengacu modul/i.test(rawSkdi) ? 'SL4' : rawSkdi.slice(0, 10);
+      const moduleReference = /mengacu modul/i.test(sc.skdi);
+      const levels = [...new Set(sc.skdi.match(/\b(?:1|2|3[AB]|4A?)\b/g) || [])];
+      const skdiLabel = moduleReference ? 'Modul SL4' : levels.length ? 'SKDI ' + levels.join(' / ') : '';
       return `<button type="button" class="an-case-btn${sc.id === activeId ? ' active' : ''}" data-id="${sc.id}">
-        <span class="an-case-meta"><span>${esc(sc.block)} · #${sc.num}</span>${skdiShort ? `<span class="an-case-skdi">${esc(skdiShort)}</span>` : ''}</span>
+        <span class="an-case-meta"><span>${esc(sc.block)} · #${sc.num}</span>${skdiLabel ? `<span class="an-case-skdi" title="${esc(sc.skdi)}">${esc(skdiLabel)}</span>` : ''}</span>
         <span class="an-case-title">${esc(sc.title)}</span>
         <span class="an-case-sub">${esc(sc.complaint || sc.category)}</span>
       </button>`;
@@ -114,7 +115,7 @@
       <div class="an-detail-head">
         <div class="an-badges">
           <span class="an-pill">${esc(sc.blockLabel)} · Skenario ${sc.num}</span>
-          ${sc.skdi ? `<span class="an-pill skdi">SKDI: ${esc(sc.skdi)}</span>` : ''}
+          ${sc.skdi ? `<span class="an-pill skdi">${/mengacu modul/i.test(sc.skdi) ? esc(sc.skdi) : `SKDI: ${esc(sc.skdi)}`}</span>` : ''}
         </div>
         <h3 class="an-detail-title">${esc(sc.title)}</h3>
         ${sc.category ? `<p class="an-detail-cat">${esc(sc.category)}</p>` : ''}
