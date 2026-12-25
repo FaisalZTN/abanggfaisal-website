@@ -643,6 +643,40 @@ body:has(.home-music) .site-footer-bottom { padding-inline-end: 66px; }
   overflow: auto;
   overscroll-behavior: contain;
 }
+@property --study-update-light-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .study-update-dialog[open] {
+    border-color: transparent;
+    background:
+      linear-gradient(var(--surface), var(--surface)) padding-box,
+      conic-gradient(from var(--study-update-light-angle),
+        var(--line) 0% 78%, var(--ice) 90%, var(--cloud) 96%, var(--line) 100%) border-box;
+    animation: study-update-border-light 4.8s linear;
+  }
+}
+@keyframes study-update-border-light {
+  from { --study-update-light-angle: 0deg; }
+  to { --study-update-light-angle: 360deg; }
+}
+.study-update-dismiss {
+  display: block;
+  min-block-size: 44px;
+  margin-block-start: 0.5rem;
+  padding-inline: 0.75rem;
+  border: 0;
+  border-radius: 12px;
+  color: var(--body);
+  background: transparent;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.study-update-dismiss:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
 .study-update-dialog::backdrop { background: rgb(5 11 44 / 52%); }
 .study-update-header {
   display: flex;

@@ -1313,7 +1313,8 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             '</dl><div class="study-update-actions">'
             '<a class="btn" href="/ruang-belajar/generator-resep/">Buka Generator Resep</a>'
             '<a class="study-update-link" href="/ruang-belajar/osce-live/">Lihat OSCE Live</a>'
-            '</div></dialog>'
+            '</div><button class="study-update-dismiss" type="button" data-dismiss-study-update>'
+            'Jangan tampilkan lagi</button></dialog>'
         ) if base == BASE else ''
         update_button = (
             '<button class="btn study-update-trigger" type="button" data-open-study-update aria-haspopup="dialog">'
