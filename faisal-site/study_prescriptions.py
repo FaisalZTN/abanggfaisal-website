@@ -102,11 +102,12 @@ def render_drug(drug, e):
         return f'<span>{e(drug[key])}</span>' if drug.get(key) else ''
 
     parts = [
-        f'<div><strong>{e(drug["name"])}</strong>{field("form")}</div>',
-        f'<div class="resep-dose">{field("dose")}{field("rule")}</div>',
+        f'<div class="resep-drug-name"><strong>{e(drug["name"])}</strong>{field("form")}</div>',
+        '<div class="resep-dose"><span class="resep-field-label">Dosis dan aturan pakai</span>'
+        f'{field("dose")}{field("rule")}</div>',
     ]
     if drug.get('duration'):
-        parts.append(f'<div class="resep-duration"><b>Durasi </b>{field("duration")}</div>')
+        parts.append(f'<div class="resep-duration"><span class="resep-field-label">Durasi</span>{field("duration")}</div>')
     if drug.get('fornas'):
         parts.append(f'<span class="resep-fornas">Fornas 2023: {e(drug["fornas"])}</span>')
     if drug.get('note'):
