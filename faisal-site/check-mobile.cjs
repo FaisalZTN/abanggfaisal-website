@@ -398,7 +398,7 @@ async function checkDashboardOverview(page, width) {
 
   const shortcuts = page.getByRole('navigation', { name: 'Pintasan Ruang Belajar' });
   const features = page.getByRole('region', { name: 'Fitur Ruang Belajar' });
-  const practiceUrl = '/ruang-belajar/latihan-soal/?masuk=1';
+  const practiceUrl = '/ruang-belajar/latihan-soal/?blok=ksi&masuk=1';
   for (const [name, destination] of [
     ['Jadwal Kuliah', '/ruang-belajar/jadwal-lengkap/'],
     ['Belajar OSCE', '/ruang-belajar/belajar-osce/'],
