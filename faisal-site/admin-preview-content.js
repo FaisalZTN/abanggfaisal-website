@@ -99,9 +99,11 @@ function previewRenderRecipe(recipe) {
   const prose = previewRecipeProse;
   const renderDrug = drug => {
     const field = name => drug[name] ? '<span>' + e(drug[name]) + '</span>' : '';
-    return '<li><div><strong>' + e(drug.name) + '</strong>' + field('form') + '</div>' +
-      '<div class="resep-dose">' + field('dose') + field('rule') + '</div>' +
-      (drug.duration ? '<div class="resep-duration"><b>Durasi </b>' + field('duration') + '</div>' : '') +
+    return '<li><div class="resep-drug-name"><strong>' + e(drug.name) + '</strong>' + field('form') + '</div>' +
+      '<div class="resep-dose"><span class="resep-field-label">Dosis dan aturan pakai</span>' +
+      field('dose') + field('rule') + '</div>' +
+      (drug.duration ? '<div class="resep-duration"><span class="resep-field-label">Durasi</span>' +
+        field('duration') + '</div>' : '') +
       (drug.fornas ? '<span class="resep-fornas">Fornas 2023: ' + e(drug.fornas) + '</span>' : '') +
       (drug.note ? '<small>' + e(drug.note) + '</small>' : '') + '</li>';
   };
