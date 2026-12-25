@@ -625,6 +625,9 @@ function initializeHomeMusic(signal) {
   if (enabled) playMusic();
 }
 
+const studyUpdateDismissKey = 'study-update-dismissed';
+let studyUpdateDismissed = false;
+
 function initializePage(signal) {
   if (document.querySelector('main .public-home')) initializeHomeMusic(signal);
   if (!/^\/(workroom|admin)(\/|$)/.test(location.pathname)) {
@@ -670,7 +673,13 @@ function initializePage(signal) {
       studyUpdateTrigger.focus({ preventScroll: true });
     }, { signal });
     studyUpdateTrigger.addEventListener('click', () => studyUpdate.showModal(), { signal });
-    studyUpdate.showModal();
+    studyUpdate.querySelector('[data-dismiss-study-update]')?.addEventListener('click', () => {
+      studyUpdateDismissed = true;
+      try { localStorage.setItem(studyUpdateDismissKey, 'true'); } catch {}
+      studyUpdate.close();
+    }, { signal });
+    try { studyUpdateDismissed ||= localStorage.getItem(studyUpdateDismissKey) === 'true'; } catch {}
+    if (!studyUpdateDismissed) studyUpdate.showModal();
   }
 
   const support = document.querySelector('[data-study-support]');

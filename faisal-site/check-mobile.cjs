@@ -32,6 +32,15 @@ async function checkStudyUpdate(browser) {
     await dialog.waitFor({ state: 'hidden' });
     await page.reload();
     await dialog.waitFor();
+    assert.equal(await dialog.evaluate(el => getComputedStyle(el).animationName), 'none');
+    await dialog.getByRole('button', { name: 'Jangan tampilkan lagi' }).click();
+    await dialog.waitFor({ state: 'hidden' });
+    await page.reload();
+    assert.equal(await page.locator('[data-study-update]').evaluate(el => el.open), false);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.getByRole('button', { name: 'Lihat pembaruan' }).click();
+    await dialog.waitFor();
+    assert.equal(await dialog.evaluate(el => getComputedStyle(el).animationName), 'study-update-border-light');
     await dialog.getByRole('link', { name: 'Buka Generator Resep' }).click();
     const notes = page.locator('#releaseNotes[open]');
     await notes.waitFor();
