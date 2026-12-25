@@ -1614,6 +1614,14 @@ async function checkPrescriptions(browser) {
       await card.locator('summary').press('Enter');
       assert.ok(await card.locator('.resep-review-banner').isVisible(), 'status tinjauan terlihat di indeks');
       assert.ok(await card.locator('.resep-rx').first().isVisible());
+      if (width < 768) {
+        const doses = card.locator('.resep-dose');
+        assert.equal(await doses.locator('.resep-field-label').count(), await doses.count());
+        assert.ok(await doses.first().locator('.resep-field-label').evaluate(el => el.offsetHeight >= 12));
+        const links = await card.locator('.resep-source li > a').evaluateAll(items =>
+          items.map(link => link.getBoundingClientRect().height));
+        assert.ok(links.every(height => height >= 44), 'recipe source links must remain comfortable touch targets');
+      }
       await card.getByRole('link', { name: /^Buka halaman Impetigo/ }).click();
       await page.waitForURL('**/resep/impetigo/');
       const banner = await page.locator('.resep-review-banner').boundingBox();
