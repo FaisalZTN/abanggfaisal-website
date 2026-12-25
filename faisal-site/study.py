@@ -465,6 +465,13 @@ def render_osce_materials(catalogue, materials, write, e, render_article, previe
 
 
 def render_osce(catalogue, e):
+    root = Path(__file__).parent
+    cases = (root / 'content/osce-anamnesis.json').read_text(encoding='utf-8')
+    blocks_data = json.loads(cases)
+    counts = [(block['code'], len(block['scenarios'])) for block in blocks_data]
+    total_cases = sum(count for _, count in counts)
+    block_counts = ', '.join(f'{code} ({count})' for code, count in counts)
+
     def picker_button(label, panel, selected, available=True):
         if not available:
             return (f'<button type="button" disabled aria-controls="{panel}" aria-pressed="false">'
@@ -499,17 +506,15 @@ def render_osce(catalogue, e):
                   <span>Feedback OSCE Skill Lab 4<small>Angkatan 2023 · Hari 1 dan 2</small></span>
                   @@arrow-right@@
                 </a></li></ul>''')
-            content += '''<ul class="osce-block-list osce-feedback-link" aria-label="Skenario Belajar Anamnesis">
+            content += f'''<ul class="osce-block-list osce-feedback-link" aria-label="Skenario Belajar Anamnesis">
                 <li><a href="#skenario-anamnesis" id="openAnamnesisBtn" role="button" aria-haspopup="dialog" aria-controls="anamnesisReader">
-                  <span>Skenario Belajar Anamnesis<small>38 kasus · Blok KMS (13), KSI (12), KNP (13) · Lengkap tabel, MSE &amp; foto klinis</small></span>
+                  <span>Skenario Belajar Anamnesis<small>{total_cases} kasus · Blok {e(block_counts)} · Lengkap tabel, MSE &amp; foto klinis</small></span>
                   @@arrow-right@@
                 </a></li></ul>'''
         panels.append(f'<div id="{panel}" data-osce-semester{hidden}>'
                       f'<p class="osce-module">Modul Skill Lab {semester - 1}</p>{content}</div>')
 
-    root = Path(__file__).parent
-    reader = (root / 'osce-anamnesis.html').read_text(encoding='utf-8')
-    cases = (root / 'content/osce-anamnesis.json').read_text(encoding='utf-8')
+    reader = (root / 'osce-anamnesis.html').read_text(encoding='utf-8').replace('@@ANAMNESIS_COUNT@@', str(total_cases))
     cases = cases.replace('<', r'\u003c')
     return f'''
     <link rel="stylesheet" href="/osce-anamnesis.css">
