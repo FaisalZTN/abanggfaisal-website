@@ -58,6 +58,34 @@ dialog.onclose = () => membersTrigger?.focus();
 if (online || ['127.0.0.1','localhost'].includes(location.hostname)) {
   const preview = await fetch(online ? endpoint+'/session' : '/api/study-account', {cache:'no-store'}).then(r => r.json()).catch(() => null);
   if (preview?.mode === 'local' && preview.memberStorage) {
+    profileInit: {
+    async function loadAdminProfile() {
+      while (true) {
+        try {
+          const response = await fetch(endpoint, { cache:'no-store', signal:AbortSignal.timeout(8000) });
+          if ([401,403].includes(response.status)) {
+            deny();
+            return null;
+          }
+          if (!response.ok) throw Error();
+          const profile = await response.json();
+          if (typeof profile?.owner !== 'boolean') throw Error();
+          return profile;
+        } catch {
+          const notice = document.createElement('div');
+          notice.className = 'notice';
+          notice.setAttribute('role', 'status');
+          notice.append('Profil admin belum bisa dimuat. ');
+          const retry = document.createElement('button');
+          retry.type = 'button';
+          retry.textContent = 'Coba lagi';
+          notice.append(retry);
+          document.body.prepend(notice);
+          await new Promise(resolve => retry.addEventListener('click', resolve, { once:true }));
+          notice.remove();
+        }
+      }
+    }
     function syncPreviewTheme(frame) {
       const root = frame?.contentDocument?.documentElement;
       if (root) {
@@ -74,7 +102,9 @@ if (online || ['127.0.0.1','localhost'].includes(location.hostname)) {
       if (event.target.id === 'preview-pane') syncPreviewTheme(event.target);
     }, true);
     applyTheme(preview.theme);
-    const profile=await fetch(endpoint).then(r=>r.json());
+    const profile = await loadAdminProfile();
+    if (!profile) break profileInit;
+
 
     const modal=document.getElementById('admin-form');
     const form=modal.querySelector('form');
@@ -403,6 +433,7 @@ if (online || ['127.0.0.1','localhost'].includes(location.hostname)) {
     window.addEventListener('hashchange',updateHint);
     updateHint();
     if (profile.owner) open.hidden = false;
+    }
   }
 }
 

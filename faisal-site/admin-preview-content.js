@@ -146,7 +146,7 @@ function previewRenderRecipeIndex(recipes) {
     if (!items.length) continue;
     chips.push('<a href="#resep-' + system + '">' + label + ' <small>' + items.length + '</small></a>');
     const cards = items.map(recipe =>
-      '<li><details><summary>' + e(recipe.title) + '</summary><div class="resep-panel"><p>' + e(recipe.summary) + '</p>' +
+      '<li data-recipe-search-row><details><summary>' + e(recipe.title) + '</summary><div class="resep-panel"><p>' + e(recipe.summary) + '</p>' +
       previewRenderRecipe(recipe) + '<a class="link-action" href="' + previewRecipePath + e(recipe.id) +
       '/">Buka halaman ' + e(recipe.title) + '</a></div></details></li>').join('');
     sections.push('<section id="resep-' + system + '" aria-labelledby="resep-' + system + '-title"><h2 id="resep-' +
@@ -156,18 +156,41 @@ function previewRenderRecipeIndex(recipes) {
     '<p>Belum ada resep yang diterbitkan.</p>';
 }
 
-async function servePreviewRecipe(request, env, url) {
-  const id = url.pathname.slice(previewRecipePath.length).replace(/\/$/, '');
-  if (id && !previewSlug.test(id)) return env.ASSETS.fetch(request);
+async function publishedRecipes(env, id) {
   const query = id
     ? env.ADMIN_PREVIEW_DB.prepare("SELECT published FROM study_admin_items WHERE feature='recipes' AND published IS NOT NULL AND json_extract(json_extract(published,'$.content'),'$.id')=?").bind(id)
     : env.ADMIN_PREVIEW_DB.prepare("SELECT published FROM study_admin_items WHERE feature='recipes' AND published IS NOT NULL");
   const {results} = await query.all();
-  if (id && !results.length) return new Response('Resep belum tersedia.', {status:404});
-  const recipes = results.map(row => {
+  return results.map(row => {
     const {content,title} = JSON.parse(row.published);
     return {...JSON.parse(content),title};
   }).filter(recipe=>!recipe.archived);
+}
+
+async function serveStudyRecipeSearch(request, env) {
+  const recipes = await publishedRecipes(env);
+  const escape = previewEscape;
+  const entries = recipes.filter(recipe => previewSlug.test(recipe.id)).map(recipe => {
+    const label = 'Resep Penyakit · ' + previewRecipeSystems[recipe.system];
+    const drugs = recipe.regimens.flatMap(regimen => regimen.drugs.map(drug => drug.name)).join(' ');
+    return '<li data-terms="' + escape(label + ' ' + drugs) + '"><a href="' +
+      previewRecipePath + escape(recipe.id) + '/"><strong>' + escape(recipe.title) +
+      '</strong><span>' + escape(label) + '</span></a></li>';
+  }).join('');
+  const shell = await env.ASSETS.fetch(request);
+  if (!shell.ok) return shell;
+  const headers = new Headers(shell.headers);
+  for (const name of ['ETag', 'Last-Modified', 'Content-Length', 'Content-Encoding']) headers.delete(name);
+  headers.set('Cache-Control', 'no-store');
+  return new HTMLRewriter().on('[data-search-group="Resep Penyakit"] template', {
+    element(element) { element.setInnerContent(entries, { html: true }); }
+  }).transform(new Response(shell.body, { headers }));
+}
+
+async function servePreviewRecipe(request, env, url) {
+  const id = url.pathname.slice(previewRecipePath.length).replace(/\/$/, '');
+  if (id && !previewSlug.test(id)) return env.ASSETS.fetch(request);
+  const recipes = await publishedRecipes(env, id);
   if(id && !recipes.length)return new Response('Resep diarsipkan.',{status:404});
   const shell = await env.ASSETS.fetch(new Request(new URL(previewRecipePath,url)));
   if (!shell.ok) return shell;
@@ -219,6 +242,9 @@ async function servePreviewBank(request, env, url) {
     if (question.image?.startsWith(adminImagePath)) question.image = previewImagePath + question.image.slice(adminImagePath.length);
     payload[section].push({...question,question:title});
   }
+  const bankContent = JSON.stringify([payload.questions, payload.recall, payload.quota]);
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(bankContent));
+  payload.version = Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, '0')).join('');
   return Response.json(payload,{headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});
 }
 

@@ -379,7 +379,6 @@
   }
   function evaluateChecklist(sc) {
     const checkedMap = state.checkedItems[sc.id] || {};
-    const docMessages = state.transcript.filter(m => m.role === 'doctor').map(m => m.text).join(' ').toLowerCase();
     const covered = [];
     const missed = [];
     const missedCritical = [];
@@ -389,7 +388,7 @@
     sc.evalKeywords.forEach((item, idx) => {
       const w = item.weight || 1;
       totalWeight += w;
-      const hit = !!checkedMap[idx] || item.keys.some(k => matchesKeyword(docMessages, k));
+      const hit = !!checkedMap[idx];
       if (hit) {
         doneCount++;
         earnedWeight += w;
@@ -594,8 +593,7 @@
     // 1. Usia / jenis kelamin
     if (!rev.genderAge && parts.genderAge) {
       const ageNum = (parts.genderAge.match(/(\d+)/) || [])[1];
-      const hitAge = (ageNum && new RegExp(`\\b${ageNum}\\b`).test(lower) && /\b(tahun|thn|umur|usia)\b/.test(lower))
-        || /\b\d{1,3}\s*(tahun|thn)\b/.test(lower);
+      const hitAge = (ageNum && new RegExp(`\\b${ageNum}\\b`).test(lower) && (/\b(umur|usia|berumur|berusia)\b/.test(lower) || new RegExp('\\b(?:saya|umur saya|usia saya)\\s+' + ageNum + '\\s*(?:tahun|thn)\\b').test(lower)));
       if (hitAge) {
         rev.genderAge = true;
         newlyRevealed.push(parts.genderAge);
@@ -606,9 +604,9 @@
     if (!rev.job && parts.job) {
       const jobClean = parts.job.toLowerCase().trim();
       const jobTokens = jobClean.split(/[\s\/,()-]+/).filter(t => t.length >= 4);
-      const hitJob = (jobClean.length >= 3 && lower.includes(jobClean))
-        || jobTokens.some(t => lower.includes(t))
-        || /\b(penyanyi|musisi|mahasiswa|mahasiswi|pelajar|guru|dosen|karyawan|pegawai|wiraswasta|pedagang|petani|buruh|sopir|supir|perawat|dokter|bidan|pensiunan|ibu rumah tangga|teknisi|ojol)\b/.test(lower);
+      const spoken = lower.replace(/\bdokter\b(?=\s*[.!?,;:]?\s*$)/, '');
+      const hitJob = jobClean.length >= 3 && spoken.includes(jobClean)
+        || /\b(?:kerja|bekerja|pekerjaan)\b/.test(spoken) && jobTokens.some(t => spoken.includes(t));
       if (hitJob) {
         rev.job = true;
         newlyRevealed.push(parts.job);
@@ -618,8 +616,7 @@
     // 3. Alamat / domisili
     if (!rev.address && parts.address) {
       const addrClean = parts.address.toLowerCase().trim();
-      const hitAddr = (addrClean.length >= 3 && lower.includes(addrClean))
-        || /\b(jln\.?|jl\.?|jalan|tinggal di|alamat|domisili|banjarmasin|banjarbaru|martapura|jakarta|bandung|surabaya)\b/.test(lower);
+      const hitAddr = addrClean.length >= 3 && lower.includes(addrClean);
       if (hitAddr) {
         rev.address = true;
         newlyRevealed.push(parts.address);
@@ -2231,7 +2228,7 @@
     if (!state.checkedItems[sc.id]) state.checkedItems[sc.id] = {};
     let changed = false;
     sc.evalKeywords.forEach((item, idx) => {
-      if (state.checkedItems[sc.id][idx]) return;
+      if (Object.hasOwn(state.checkedItems[sc.id], idx)) return;
       if (item.keys.some(k => matchesKeyword(lower, k))) {
         state.checkedItems[sc.id][idx] = true;
         changed = true;
@@ -2244,6 +2241,7 @@
     if (id === state.activeScenarioId) return;
     stopSession();
     state.activeScenarioId = id;
+    delete state.checkedItems[id];
     state.transcript = [];
     state.keyUnlocked = false;
     state.timerSec = 0;

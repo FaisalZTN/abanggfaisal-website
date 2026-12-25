@@ -455,6 +455,31 @@ async function initializeSkdiTracker(signal) {
     return el;
   };
   const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('id').trim();
+  function readProgress(key, rows, fallback = Object.create(null)) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || '{}');
+      const latest = Object.create(null);
+      for (const {id} of rows) {
+        if (saved?.[id] === 'learning' || saved?.[id] === 'done') latest[id] = saved[id];
+      }
+      return latest;
+    } catch {
+      storageWarning();
+      return fallback;
+    }
+  }
+  window.addEventListener('storage', event => {
+    if (!data || event.key !== storageKey) return;
+    progress = readProgress(storageKey, data, progress);
+    savedProgress.set(edition.value, progress);
+    if (status.value) render();
+    else {
+      for (const select of list.querySelectorAll('[data-progress-id]')) {
+        select.value = progress[select.dataset.progressId] || 'new';
+      }
+      updateSummary();
+    }
+  }, { signal });
   async function loadEdition() {
     const year = edition.value;
     const version = ++loadVersion;
@@ -484,18 +509,8 @@ async function initializeSkdiTracker(signal) {
       }
       if (signal.aborted || version !== loadVersion) return;
       storageKey = 'af-skdi-' + year + '-study-v1';
-      progress = savedProgress.get(year);
-      if (!progress) {
-        progress = Object.create(null);
-        savedProgress.set(year, progress);
-        try {
-          const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
-          for (const {id} of rows) {
-            const value = saved?.[id];
-            if (value === 'learning' || value === 'done') progress[id] = value;
-          }
-        } catch { storageWarning(); }
-      }
+      progress = readProgress(storageKey, rows, savedProgress.get(year));
+      savedProgress.set(year, progress);
       data = rows;
       search = rows.map(row => ({...row, search: normalize(row.name + ' ' + row.system)}));
       for (const name of [...new Set(rows.map(row => row.system))].sort((a,b)=>a.localeCompare(b,'id'))) {
@@ -539,8 +554,11 @@ async function initializeSkdiTracker(signal) {
       for (const [key,label] of Object.entries(states)) {
         const option = make('option',label); option.value = key; select.append(option);
       }
+      select.dataset.progressId = row.id;
       select.value = stateOf(row);
       select.addEventListener('change',()=>{
+        progress = readProgress(storageKey, data, progress);
+        savedProgress.set(edition.value, progress);
         if (select.value === 'new') delete progress[row.id]; else progress[row.id] = select.value;
         try {localStorage.setItem(storageKey,JSON.stringify(progress));} catch {storageWarning();}
         updateSummary();
@@ -1277,8 +1295,10 @@ function initializePage(signal) {
     }
     const errorPanel = agenda.querySelector('[data-schedule-error]');
     const summary = document.querySelector('[data-study-next]');
+    const summaryStatus = summary?.querySelector('[data-next-status]');
     async function loadAgenda() {
       errorPanel.hidden = true;
+      if (summaryStatus) summaryStatus.textContent = 'Memuat jadwal…';
       summary?.setAttribute('aria-busy', 'true');
       try {
         const response = await fetch(scheduleSource.dataset.scheduleSource, { signal });
@@ -1288,7 +1308,10 @@ function initializePage(signal) {
         if (typeof markup !== 'string') throw new Error('Schedule unavailable');
         initializeStudyAgenda(agenda, new DOMParser().parseFromString(markup, 'text/html'), signal);
       } catch {
-        if (!signal.aborted) errorPanel.hidden = false;
+        if (!signal.aborted) {
+          errorPanel.hidden = false;
+          if (summaryStatus) summaryStatus.textContent = 'Jadwal belum bisa dimuat. Coba lagi di bagian Jadwal Kuliah.';
+        }
       } finally {
         summary?.removeAttribute('aria-busy');
         finishAlignment();
@@ -1296,6 +1319,29 @@ function initializePage(signal) {
     }
     errorPanel.querySelector('button').addEventListener('click', loadAgenda, { signal });
     void loadAgenda();
+  }
+  const recipeFilter = document.querySelector('[data-recipe-filter]');
+  if (recipeFilter) {
+    const input = recipeFilter.querySelector('input');
+    const status = recipeFilter.querySelector('[role="status"]');
+    const rows = Array.from(document.querySelectorAll('[data-recipe-search-row]'), row => ({
+      row, words: studySearchWords([
+        row.querySelector('summary')?.textContent || '',
+        ...Array.from(row.querySelectorAll('.resep-drug-name strong'), drug => drug.textContent)
+      ].join(' '))
+    }));
+    if (rows.length) {
+      recipeFilter.hidden = false;
+      input.addEventListener('input', () => {
+        const terms = studySearchWords(input.value);
+        let count = 0;
+        for (const { row, words } of rows) {
+          row.hidden = !terms.every(term => words.some(word => word.includes(term)));
+          if (!row.hidden) count++;
+        }
+        status.textContent = !terms.length ? '' : count ? count + ' resep ditemukan' : 'Tidak ada resep yang cocok.';
+      }, { signal });
+    }
   }
   const unifiedSearch = document.querySelector('#study-search');
   if (unifiedSearch) {

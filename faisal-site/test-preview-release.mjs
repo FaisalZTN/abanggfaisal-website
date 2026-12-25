@@ -35,10 +35,15 @@ test('Decap preview: editor saves, owner reviews, publish permission checked aga
  const entry=await (await decap('getEntry',{path:file})).json();
  const data=JSON.parse(entry.data);
  const bankUrl=new URL('/ksi-bedah-questions.json',origin);
- async function publicQuestion(){
+ async function publicBank(){
    const response=await servePreviewBank(new Request(bankUrl),env,bankUrl);
-   return (await response.json()).questions.find(question=>question.id===data.questions[0].id);
+   return response.json();
  }
+ async function publicQuestion(){
+   return (await publicBank()).questions.find(question=>question.id===data.questions[0].id);
+ }
+ const originalVersion=(await publicBank()).version;
+ assert.match(originalVersion, /^[a-f0-9]{64}$/);
  const original=(await publicQuestion()).question;
  data.questions[0].topic='';
  data.questions[0].question='Contoh uji';
@@ -46,6 +51,7 @@ test('Decap preview: editor saves, owner reviews, publish permission checked aga
  assert.equal((await save()).status,200);
  assert.equal((await save()).status,409);
  assert.equal((await publicQuestion()).question,original);
+ assert.equal((await publicBank()).version,originalVersion);
  assert.equal((await send('owner','/release',{id:'recipes:blefaritis',revision:1})).status,422);
  const drafts=await (await send('owner','/pending')).json();
  const change=drafts.find(x=>x.title==='Contoh uji');
@@ -56,6 +62,7 @@ test('Decap preview: editor saves, owner reviews, publish permission checked aga
  const job=await response.json();
  assert.equal(job.state,'deployed');
  assert.equal((await publicQuestion()).question,'Contoh uji');
+ assert.notEqual((await publicBank()).version,originalVersion);
  assert.equal((await publicQuestion()).topic,'');
  assert.equal((await (await send('member','/release?id='+job.id)).json()).state,'deployed');
  assert.equal((await send('owner','/release',change)).status,409);
@@ -108,6 +115,7 @@ test('Decap preview: editor saves, owner reviews, publish permission checked aga
  const legacyUrl=new URL('/ksi-ub-2022-questions.json',origin);
  const legacy=()=>servePreviewBank(new Request(legacyUrl),env,legacyUrl);
  const beforeArchive=await (await legacy()).json();
+ assert.match(beforeArchive.version, /^[a-f0-9]{64}$/);
  for(const [lifecycle,revision] of [['archive',0],['restore',1]]){
    const id='bank:ksi-ub-2022';
    assert.equal((await send('member','/bank',{id,lifecycle,revision})).status,200);

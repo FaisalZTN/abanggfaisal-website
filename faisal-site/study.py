@@ -575,7 +575,7 @@ def render_unified_search(groups, e):
             links.append(f'<li data-terms="{e(detail + " " + keywords)}">'
                          f'<a href="{e(url)}"{pdf_link}><strong>{e(title)}</strong>'
                          f'<span>{e(detail_text)}</span></a></li>')
-        if links:
+        if links or label == "Resep Penyakit":
             sections.append(f'<section data-search-group="{e(label)}" hidden><h2>{e(label)}</h2>'
                             f'<ul></ul><details hidden><summary></summary><ul></ul></details>'
                             f'<template>{"".join(links)}</template></section>')
@@ -735,7 +735,8 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
 
     def link(path, title, *, css_class=''):
         class_attr = f' class="{e(css_class)}"' if css_class else ''
-        return f'<a{class_attr} href="{base}{path}">{e(title)}</a>'
+        url = path if path.startswith("/") else base + path
+        return f'<a{class_attr} href="{e(url)}">{e(title)}</a>'
 
     def page(path, title, intro, body):
         write(base + path, title, intro,
@@ -1140,6 +1141,8 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
     secondary_shortcuts = (
         *([('#arsip-kelas', 'Arsip Kelas')] if editorial else []),
         ('pengajar/', 'Direktori dosen'),
+        *([('/ruang-belajar/latihan-soal/?blok=' + ('knp' if block_id == 'neuropsikiatri' else 'metpen') + '&masuk=1', 'Latihan Soal / CBT')]
+          if block_id in {'neuropsikiatri', 'metodologi-riset-ii'} else []),
         *([] if course or editorial else [('#tutorial', 'Tutorial')]),
         ('#guideline', 'Guideline'),
         *([] if editorial else [('#sumber-belajar', 'Sumber belajar')]),
@@ -1150,7 +1153,8 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
       <div class="study-next-body">
         <div class="study-next-lead">
           <h2 id="study-next-heading">Ringkasan Jadwal</h2>
-          <p data-next-status>Sesi berikutnya tampil otomatis sesuai jam perangkatmu. Tanpa JavaScript, buka jadwal lengkap atau unduh kalender.</p>
+          <p data-next-status>Memuat jadwal…</p>
+          <noscript><p>Buka jadwal lengkap atau unduh kalender untuk melihat jadwal.</p></noscript>
           <h3 data-next-title hidden></h3>
           <div data-next-confirmation hidden></div>
         </div>
@@ -1291,7 +1295,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             *([('#prioritas-ujian', 'target', 'Prioritas Ujian', 'Lihat topik dan distribusi soal dari blueprint ujian.')] if blueprint else []),
             *([('resep/', 'file-text', 'Resep Penyakit', 'Pelajari obat, dosis dewasa, dan contoh resep per penyakit.')] if prescriptions else []),
             *([('generator-resep/', 'file-text', 'Generator Resep', 'Susun dan cetak resep latihan dengan katalog obat e-Fornas.')] if base == BASE else []),
-            (practice_path + '?masuk=1', 'checklist', 'Latihan Soal / CBT', 'Kerjakan latihan soal atau simulasi CBT.'),
+            (practice_path + '?blok=ksi&amp;masuk=1', 'checklist', 'Latihan Soal / CBT', 'Kerjakan latihan soal atau simulasi CBT.'),
             ('skdi/', 'database', 'Database SKDI', 'Cari kompetensi dokter dan tandai progres belajar.'),
         )
         feature_rows = ''.join(

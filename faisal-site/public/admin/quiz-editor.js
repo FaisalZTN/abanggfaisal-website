@@ -28,7 +28,12 @@
       const { value, field, onChange, forID } = this.props;
       const questions = value?.toJS?.() ?? value ?? [];
       const recall = field.get('name') === 'recall';
-      const index = Math.min(this.state.index, Math.max(0, questions.length - 1));
+      const term = this.state.search.trim().toLowerCase();
+      const results = questions.flatMap((item, index) =>
+        !term || (/^\d+$/.test(term) ? String(index + 1) === term : item.question?.toLowerCase().includes(term))
+          ? [index] : []);
+      const position = Math.max(0, results.indexOf(this.state.index));
+      const index = results[position];
       const q = questions[index];
       const editable = field.get('allow_edit') !== false || this.state.added.includes(q?.id);
       const allowAdd = field.get('allow_add') === true;
@@ -50,18 +55,14 @@
       return h('section', { className:'quiz-writing', 'aria-label':recall ? 'Soal jawaban singkat' : 'Soal pilihan ganda' },
         h('div', { className:'quiz-writing-nav' },
           h('input',{type:'search',placeholder:'Cari teks atau nomor soal',value:this.state.search,'aria-label':'Cari soal',
-            onChange:e=>{
-              const search=e.target.value, term=search.trim().toLowerCase();
-              const match=questions.findIndex((item,i)=>String(i+1)===term || (!/^\d+$/.test(term)&&item.question?.toLowerCase().includes(term)));
-              if(term && match>=0)this.select(match);
-              this.setState({search});
-            }}),
+            onChange:event=>this.setState({search:event.target.value})}),
           h('label', null, 'Pilih soal',
-            h('select', { id:forID, value:index, disabled:!q, onChange:event=>{this.select(Number(event.target.value));this.setState({search:''});} },
-              q ? questions.map((item,i)=>this.state.search && !(String(i+1)===this.state.search || item.question?.toLowerCase().includes(this.state.search.toLowerCase()))?null:h('option',{key:item.id,value:i}, (i+1)+' · '+(item.question || 'Soal baru').slice(0,75))) : h('option',{value:0},'Belum ada soal'))),
+            h('select', { id:forID, value:index ?? '', disabled:!q, onChange:event=>this.select(Number(event.target.value)) },
+              results.length ? results.map(i=>h('option',{key:questions[i].id,value:i}, (i+1)+' · '+(questions[i].question || 'Soal baru').slice(0,75)))
+                : h('option',{value:''},term ? 'Tidak ada hasil' : 'Belum ada soal'))),
           h('div', { className:'quiz-writing-actions' },
-            h('button',{type:'button', title:'Sebelumnya (←)',disabled:index===0,onClick:()=>this.select(index-1)},'Sebelumnya'),
-            h('button',{type:'button', title:'Berikutnya (→)',disabled:index>=questions.length-1,onClick:()=>this.select(index+1)},'Berikutnya'),
+            h('button',{type:'button', title:'Sebelumnya (←)',disabled:position===0,onClick:()=>this.select(results[position-1])},'Sebelumnya'),
+            h('button',{type:'button', title:'Berikutnya (→)',disabled:position>=results.length-1,onClick:()=>this.select(results[position+1])},'Berikutnya'),
             allowAdd && h('button',{type:'button',className:'quiz-add',onClick:add},'+ Tambah soal'),
             allowRemove && q && h('button',{type:'button',className:'quiz-remove',onClick:async()=>{
               if(!await window.adminConfirm('Hapus soal '+(index+1)+'?', 'Perubahan berlaku setelah draf diterbitkan.'))return;
@@ -69,7 +70,7 @@
               this.select(Math.max(0,Math.min(index,questions.length-2)));
               this.setState({search:''});
             }},'Hapus soal'))),
-        !q && h('p',null,'Belum ada soal. Tambahkan soal untuk mulai menulis.'),
+        !q && h('p',{role:'status'},term ? 'Tidak ada soal yang cocok.' : 'Belum ada soal. Tambahkan soal untuk mulai menulis.'),
         q && h('div', { className:'quiz-writing-body', onFocus:()=>window.dispatchEvent(new CustomEvent('quiz-preview-selection', {detail:{index,section:field.get('name')}})) },
           h('h2',null,'Soal '+(index+1)+' dari '+questions.length),
           input('Pertanyaan','question',true),

@@ -712,6 +712,10 @@ quiz_dispatch = """if ((url.pathname === '/admin/' || url.pathname === '/admin/p
     const contentEnv = adminContentEnv(env, url);
     if (contentEnv && ['GET','HEAD'].includes(request.method)) {
       try {
+        if (url.pathname === '/ruang-belajar/' && request.method === 'GET') {
+          try { return await serveStudyRecipeSearch(request, contentEnv); }
+          catch { return env.ASSETS.fetch(request); }
+        }
         if (url.pathname.startsWith(previewRecipePath)) return await servePreviewRecipe(request, contentEnv, url);
         if (url.pathname.startsWith(previewImagePath)) return await publishedPreviewImage(contentEnv, url.pathname.slice(previewImagePath.length));
       } catch { return quizResponse({error:'preview_content_unavailable'},503); }
@@ -780,7 +784,7 @@ workroom_worker.write_bytes(subprocess.check_output(
 ))
 quiz_routes_path = D / '_routes.json'
 quiz_routes = json.loads(quiz_routes_path.read_text(encoding='utf-8'))
-quiz_routes['include'].extend(['/admin/', '/admin/preview-editor.html', '/admin/preview-editor', '/admin/site-editor', '/admin/site-editor.html', '/api/study-account', '/api/study-account/*', '/ruang-belajar/resep/*', '/quiz-images/admin-preview/*', *quiz_paths])
+quiz_routes['include'].extend(['/admin/', '/admin/preview-editor.html', '/admin/preview-editor', '/admin/site-editor', '/admin/site-editor.html', '/api/study-account', '/api/study-account/*', '/ruang-belajar/', '/ruang-belajar/resep/*', '/quiz-images/admin-preview/*', *quiz_paths])
 quiz_routes_path.write_text(json.dumps(quiz_routes, indent=2) + '\n', encoding='utf-8')
 write_quiz('/ruang-belajar/latihan-soal/',
       'Latihan Soal & CBT', 'Latihan soal dan simulasi CBT lintas mata kuliah: Metodologi Penelitian II, paket per departemen KSI, arsip ujian UB 2021–2023, serta UB 2021, 2022, 2024 dan pretest Skill Lab Neuropsikiatri.', metpen_page,
