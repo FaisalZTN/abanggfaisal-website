@@ -735,7 +735,8 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
 
     def link(path, title, *, css_class=''):
         class_attr = f' class="{e(css_class)}"' if css_class else ''
-        return f'<a{class_attr} href="{base}{path}">{e(title)}</a>'
+        url = path if path.startswith("/") else base + path
+        return f'<a{class_attr} href="{e(url)}">{e(title)}</a>'
 
     def page(path, title, intro, body):
         write(base + path, title, intro,
