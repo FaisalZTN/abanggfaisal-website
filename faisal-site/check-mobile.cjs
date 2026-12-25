@@ -544,7 +544,9 @@ async function checkPageTransition(browser) {
     assert.ok(await projects.getByRole('link', { name: 'Jadwal kuliah hari ini' }).isVisible());
     await projects.getByRole('link', { name: 'Journal', exact: true }).tap();
     await page.waitForURL('**/journal/');
-    assert.equal(await page.locator('link[href="/celestial.css"]').count(), 1);
+    const celestial = page.locator('link[rel="stylesheet"][href^="/celestial."]');
+    assert.equal(await celestial.count(), 1);
+    assert.match(await celestial.getAttribute('href'), /^\/celestial[.][a-f0-9]{12}[.]css$/);
     await page.waitForFunction(() => document.activeElement.matches('#main h1') &&
       document.querySelector('#site-route-status').textContent === 'Halaman Journal');
     await page.waitForFunction(() => document.documentElement.hasAttribute('data-page-cover-duration'));
