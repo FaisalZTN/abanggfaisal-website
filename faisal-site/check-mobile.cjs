@@ -1601,6 +1601,16 @@ async function checkPrescriptions(browser) {
       }
       assert.equal(await page.locator('.resep-list summary').filter({ hasText: /^Blefaritis/ }).count(), 0, 'Blefaritis tanpa sumber tidak boleh tayang');
       const card = page.locator('.resep-list details').filter({ has: page.locator('summary', { hasText: /^Impetigo/ }) });
+      if (width === 1440) {
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        assert.equal(await card.evaluate(el => getComputedStyle(el, '::details-content').transitionProperty),
+          'none', 'recipe details must not animate their content layout');
+        await card.locator('summary').press('Enter');
+        assert.equal(await card.evaluate(el => el.open), true);
+        await card.locator('summary').press('Enter');
+        assert.equal(await card.evaluate(el => el.open), false);
+        assert.ok(await card.locator('.resep-review-banner').isHidden(), 'collapsed recipe content must be hidden');
+      }
       await card.locator('summary').press('Enter');
       assert.ok(await card.locator('.resep-review-banner').isVisible(), 'status tinjauan terlihat di indeks');
       assert.ok(await card.locator('.resep-rx').first().isVisible());

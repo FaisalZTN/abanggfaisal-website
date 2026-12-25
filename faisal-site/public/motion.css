@@ -90,6 +90,14 @@
     }
     details[open]::details-content { block-size: auto; opacity: 1; }
 
+    /* Large recipe tables should take their final layout in a single step. */
+    .resep-list details::details-content {
+      block-size: auto;
+      opacity: 1;
+      overflow: visible;
+      transition: none;
+    }
+
     /* Fade the content while its height stays at its natural size. */
     :is(.study-material-disclosures > section > details, .study-module-chapters,
         .study-schedule-disclosures > details, details.study-shortcuts-more,
