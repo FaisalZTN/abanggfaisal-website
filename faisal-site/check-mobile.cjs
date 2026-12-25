@@ -41,6 +41,7 @@ async function checkStudyUpdate(browser) {
     await page.getByRole('button', { name: 'Lihat pembaruan' }).click();
     await dialog.waitFor();
     assert.equal(await dialog.evaluate(el => getComputedStyle(el).animationName), 'study-update-border-light');
+    assert.equal(await dialog.evaluate(el => getComputedStyle(el).animationIterationCount), 'infinite');
     await dialog.getByRole('link', { name: 'Buka Generator Resep' }).click();
     const notes = page.locator('#releaseNotes[open]');
     await notes.waitFor();
