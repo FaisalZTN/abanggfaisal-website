@@ -84,13 +84,13 @@
     const metaEl = document.getElementById("scoreMeta");
     if (!metaEl) return;
     const items = document.querySelectorAll("#topicContent .checklist-item, #topicContent [data-item-id]");
-    const scoredBtns = document.querySelectorAll("#topicContent .score-btn.active-0, #topicContent .score-btn.active-1, #topicContent .score-btn.active-2, #topicContent .score-btn[aria-pressed='true']");
+    const scoredBtns = document.querySelectorAll("#topicContent .score-btn.active-0, #topicContent .score-btn.active-1, #topicContent .score-btn.active-2, #topicContent .score-pill.active-0, #topicContent .score-pill.active-1, #topicContent .score-pill.active-2, #topicContent .score-btn[aria-pressed='true']");
     let totalItems = items.length;
     let scoredCount = 0;
     let rawPoints = 0;
     const seen = new Set();
     scoredBtns.forEach(btn => {
-      const key = btn.dataset.key || btn.dataset.item || btn.closest(".checklist-item")?.dataset.id || "";
+      const key = btn.dataset.key || btn.dataset.id || btn.dataset.item || btn.closest(".checklist-item")?.dataset.id || "";
       const val = Number(btn.dataset.scoreVal ?? btn.dataset.score ?? btn.dataset.val ?? (btn.textContent || "0").trim());
       if (key && !seen.has(key)) {
         seen.add(key);

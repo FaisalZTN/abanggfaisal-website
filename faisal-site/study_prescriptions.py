@@ -214,7 +214,7 @@ def render_index(entries, treatments, write, e):
             continue
         chips.append(f'<a href="#resep-{system}">{e(label)} <small>{len(group)}</small></a>')
         cards = ''.join(
-            f'<li><details><summary>{e(x["title"])}</summary>'
+            f'<li data-recipe-search-row><details><summary>{e(x["title"])}</summary>'
             f'<div class="resep-panel"><p>{e(x["summary"])}</p>{treatments[x["id"]]}'
             f'<a class="link-action" href="{RESEP_PATH}{x["id"]}/">Buka halaman {e(x["title"])} @@arrow-right@@</a>'
             '</div></details></li>' for x in group)
@@ -231,6 +231,11 @@ def render_index(entries, treatments, write, e):
         <h1>Resep Penyakit</h1>
         <p>Pilihan obat, dosis dewasa, dan contoh resep per penyakit untuk Blok Keluhan Sensoris dan Integumentum.</p>
         <p class="resep-disclaimer" role="note"><strong>Materi belajar.</strong> {e(DISCLAIMER)}</p>
+        <div class="study-search" data-recipe-filter hidden>
+          <label for="recipe-search">Cari penyakit atau obat</label>
+          <input id="recipe-search" type="search" autocomplete="off">
+          <p class="study-search-status" role="status"></p>
+        </div>
         {body}
       </div></div>
     </div>''', 'study')

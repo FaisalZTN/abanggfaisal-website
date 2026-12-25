@@ -141,7 +141,7 @@ async function quizSignIn(request, env, url) {
 function quizValidPackageVersion(key, version) {
   if (typeof version !== 'string') return false;
   if (packagePattern.test(key)) return version.startsWith(packageApi+'/'+key+':') && /^[a-f0-9-]{36}$/.test(version.split(':')[1]);
-  if (quizPackageKeys.has(key)) return /^\/[a-z0-9-]+\.[a-f0-9]{12}\.json$/.test(version);
+  if (quizPackageKeys.has(key)) return /^\/[a-z0-9-]+\.[a-f0-9]{12}\.json(?::[a-f0-9]{64})?$/.test(version);
   const id = /^impor-([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/.exec(key)?.[1];
   if (!id || !version.startsWith('/api/study-cbt/' + id + ':')) return false;
   return /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(version.split(':')[1]) &&
@@ -743,6 +743,8 @@ async function handleAdminPreviewLanding(request, env, url) {
     if (!editor.ok) return quizResponse({error:'preview_editor_missing'},503);
     const headers = new Headers(editor.headers);
     headers.set('Cache-Control','private, no-store');
+    headers.set('Content-Security-Policy', "frame-ancestors 'self'");
+    headers.set('X-Frame-Options', 'SAMEORIGIN');
     return new Response(editor.body,{status:200,headers});
   }
   const message = profile.status === 403 ? 'Akun ini belum diberi izin. Hubungi pemilik admin.'
@@ -753,7 +755,8 @@ async function handleAdminPreviewLanding(request, env, url) {
 <link rel="stylesheet" href="/design-tokens.css"><link rel="stylesheet" href="/admin/access/access.css">
 <body data-admin-foundation class="admin-login"><main><h1>Ruang admin</h1><p>${message}</p>
 <a href="${path}/login">${profile.ok ? 'Ganti akun Google' : 'Masuk dengan Google'}</a></main></html>`,
-    {headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store'}});
+    {headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store',
+      'Content-Security-Policy': "frame-ancestors 'none'", 'X-Frame-Options':'DENY'}});
 }
 
 

@@ -465,7 +465,11 @@
       totalXP = combinedXP();
     }
     const attempt = saved?.state;
-    if (saved?.version !== version || !attempt || !['practice', 'exam'].includes(attempt.mode)
+    if (attempt && saved.version !== version) {
+      el('bank-update').hidden = false;
+      return null;
+    }
+    if (!attempt || !['practice', 'exam'].includes(attempt.mode)
       || !Object.hasOwn(packageLabels, attempt.deck) || !Array.isArray(attempt.ids)
       || !attempt.ids.length || new Set(attempt.ids).size !== attempt.ids.length
       || !attempt.ids.every(id => questionsById.has(id))
@@ -1240,6 +1244,7 @@
 
   async function loadPackage() {
     mixedSession = null;
+    el('bank-update').hidden = true;
     el('package-help').hidden = !el('package').value.startsWith('ksi-ub-');
     el('package-help').textContent = packageHelp;
     if (accountMode === 'guest' || accountMode === 'unavailable') {
@@ -1427,7 +1432,18 @@
       ? (params.get('login') === 'failed' ? 'Login gagal atau dibatalkan. Coba masuk lagi.' :
         'Masuk dengan Google untuk mulai dan menyimpan progres di akunmu.')
       : accountMode === 'account' ? 'Progres tersinkron antarperangkat'
-        : 'Login sedang tidak tersedia. Muat ulang untuk mencoba lagi.';
+        : 'Login sedang tidak tersedia. Kamu bisa mencoba lagi atau berlatih dengan progres lokal.';
+    const recovery = el('account-recovery');
+    recovery.hidden = accountMode !== 'unavailable';
+    el('account-retry').onclick = () => location.reload();
+    el('account-local').onclick = async () => {
+      accountMode = 'local';
+      recovery.hidden = true;
+      el('account-note').textContent = 'Mode tamu · Progres tersimpan di browser ini.';
+      renderHistory();
+      await loadPackage();
+      focus('start');
+    };
     el('account-logout').hidden = accountMode !== 'account';
     el('profile-storage').textContent = accountMode === 'account' ? 'Profil akun' : 'Profil lokal';
     if (accountMode === 'account') {
