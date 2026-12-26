@@ -110,6 +110,8 @@ body .journal-index-hero, body .editorial-forest,
     background-size: 288px 48px;
     animation: celestial-ripple 15s steps(288) infinite;
   }
+  /* Opening the study panels resizes this page-height layer. Keep its wave static. */
+  body:has(.public-study) > .celestial-grid::after { animation: none; }
   @keyframes celestial-ripple {
     to { transform: translateX(288px); }
   }
