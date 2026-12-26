@@ -1,0 +1,77 @@
+{
+  "id": "gout-arthritis",
+  "block": "kms",
+  "system": "muskuloskeletal",
+  "title": "Gout arthritis",
+  "status": "published",
+  "review_status": "perlu-dicek",
+  "added_on": "2026-12-26",
+  "summary": "Akut: kolkisin (atau NSAID + PPI) bersama allopurinol; evaluasi terapi tiap 2–4 minggu.",
+  "definition": "Artritis kristal akibat deposisi monosodium urat (MSU). Gout arthritis ≠ hiperurisemia asimtomatis (hiperurisemia asimtomatis cukup modifikasi gaya hidup, kecuali MSU >9 mg/dL).",
+  "diagnosis": "Serangan nyeri sendi akut hebat, bengkak, merah, hangat (sering MTP-1/podagra), atau tofus pada fase kronis.",
+  "regimens": [
+    {
+      "title": "Lini pertama (kolkisin + allopurinol)",
+      "drugs": [
+        {
+          "name": "Kolkisin hari ke-1",
+          "dose": "2 tab langsung (1 mg), 1 jam kemudian tambah 1 tab (total 3 tab)",
+          "form": "Tablet 0,5 mg"
+        },
+        {
+          "name": "Kolkisin hari ke-2–14",
+          "dose": "1 × 0,5 mg/hari p.c.",
+          "form": "Tablet 0,5 mg"
+        },
+        {
+          "name": "Allopurinol",
+          "dose": "1 × 100 mg/hari p.c.",
+          "form": "Tablet 100 mg",
+          "rule": "Target asam urat <6 mg/dL (evaluasi tiap 2–4 minggu)"
+        }
+      ]
+    },
+    {
+      "title": "Pengganti kolkisin (bila kontraindikasi)",
+      "drugs": [
+        {
+          "name": "Natrium diklofenak",
+          "dose": "2 × 50 mg/hari p.c. (profilaksis diminum tiap hari bersama allopurinol)",
+          "form": "Tablet 50 mg"
+        },
+        {
+          "name": "Omeprazol",
+          "dose": "1 × 20 mg/hari a.c. (gastroprotektor)",
+          "form": "Kapsul 20 mg"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Kolkisin + Allopurinol",
+      "lines": [
+        "R/ Kolkisin tab 0,5 mg No. III  (Day 1)\nS. u.c. p.c.",
+        "R/ Kolkisin tab 0,5 mg No. XIII  (Day 2-14)\nS. s.d.d. tab I p.c.",
+        "R/ Allopurinol tab 100 mg No. XIV\nS. s.d.d. tab I p.c."
+      ]
+    },
+    {
+      "title": "Pengganti kolkisin",
+      "lines": [
+        "R/ Na diclofenac tab 50 mg No. XXX\nS. b.d.d. tab I p.c. (durdol)",
+        "R/ Omeprazole caps 20 mg No. XIV\nS. s.d.d. caps I a.c."
+      ]
+    }
+  ],
+  "notes": "- Kontraindikasi kolkisin: gangguan ginjal/hati berat, atau pemakaian siklosporin/klaritromisin.\n- Catatan PDF: Naproxen lebih ideal untuk gout tetapi tidak masuk Fornas/BPJS.",
+  "sources": [
+    {
+      "label": "Resep SWAV Muskuloskeletal 2026 (Gloria & Dimas), hlm. 4–5"
+    },
+    {
+      "label": "Guideline IRA Tata Laksana Gout & Hiperurisemia 2024"
+    }
+  ],
+  "catalogue_order": 3
+}

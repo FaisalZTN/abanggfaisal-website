@@ -1,0 +1,60 @@
+{
+  "id": "tetanus",
+  "block": "neuropsikiatri",
+  "system": "neuropsikiatri",
+  "title": "Tetanus",
+  "status": "published",
+  "review_status": "perlu-dicek",
+  "added_on": "2026-12-26",
+  "summary": "Pencegahan tetanus setelah luka dan pengenalan tetanus bergejala sebagai kegawatdaruratan.",
+  "definition": "Infeksi akut akibat toksin Clostridium tetani yang masuk melalui luka terkontaminasi. Manajemen vaksinasi luka akut (SKDI 3B) ditentukan berdasarkan risiko luka dan riwayat imunisasi tetanus primer.",
+  "diagnosis": "Trias tetanus: trismus (lockjaw), risus sardonikus (sardinian grin), dan opistotonus.",
+  "non_drug": "Nilai jenis luka dan riwayat imunisasi. Bersihkan luka dan singkirkan benda asing atau jaringan nekrotik. Tetanus bergejala memerlukan rawat inap dan penilaian jalan napas.",
+  "regimens": [
+    {
+      "title": "Pencegahan setelah luka",
+      "note": "Antibiotik tidak dianjurkan untuk mencegah tetanus setelah luka. Infeksi luka dinilai dan ditangani secara terpisah.",
+      "drugs": [
+        {
+          "name": "Vaksin yang mengandung toksoid tetanus",
+          "dose": "Sesuai jenis luka dan riwayat imunisasi."
+        },
+        {
+          "name": "Imunoglobulin tetanus (TIG)",
+          "dose": "Bila diindikasikan berdasarkan jenis luka dan riwayat imunisasi."
+        }
+      ]
+    },
+    {
+      "title": "Tetanus bergejala",
+      "drugs": [
+        {
+          "name": "Imunoglobulin tetanus (TIG)",
+          "dose": "Ikuti protokol rumah sakit dan pedoman terbaru."
+        },
+        {
+          "name": "Antibiotik dan pengendalian spasme",
+          "dose": "Ditentukan tim yang merawat sesuai kondisi pasien."
+        }
+      ]
+    }
+  ],
+  "notes": "Bagian profilaksis dan terapi diselaraskan dengan panduan CDC. Contoh resep tetanus dari lampiran perlu ditinjau sebelum digunakan sebagai latihan peresepan.",
+  "sources": [
+    {
+      "label": "SWAV Resep KNP by Fatim (Neuropsikiatri '23), hlm. 2–4"
+    },
+    {
+      "label": "PPK Neurologi 2016 / Permenkes No. 5 Tahun 2014"
+    },
+    {
+      "label": "CDC · Pencegahan tetanus setelah luka",
+      "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
+    },
+    {
+      "label": "CDC · Tata laksana tetanus",
+      "url": "https://www.cdc.gov/tetanus/hcp/clinical-care/index.html"
+    }
+  ],
+  "catalogue_order": 1
+}

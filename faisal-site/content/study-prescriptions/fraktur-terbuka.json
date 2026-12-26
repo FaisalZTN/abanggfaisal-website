@@ -1,0 +1,62 @@
+{
+  "id": "fraktur-terbuka",
+  "block": "kms",
+  "system": "muskuloskeletal",
+  "title": "Fraktur terbuka",
+  "status": "published",
+  "review_status": "perlu-dicek",
+  "added_on": "2026-12-26",
+  "summary": "Kedaruratan ortopedi: cairan IV + antibiotik IV (sefazolin ± gentamisin) + profilaksis tetanus (HTIG/ATS) + analgetik.",
+  "definition": "Fraktur dengan luka terbuka yang menghubungkan segmen tulang dengan lingkungan luar. Antibiotik mengikuti klasifikasi Gustilo-Anderson.",
+  "diagnosis": "Deformitas tulang disertai luka terbuka, perdarahan, kontaminasi jaringan lunak, dan risiko infeksi tinggi.",
+  "regimens": [
+    {
+      "title": "Penatalaksanaan awal IGD (s.i.m.m.)",
+      "drugs": [
+        {
+          "name": "IVFD RL 500 mL",
+          "dose": "3 botol",
+          "form": "Flacon"
+        },
+        {
+          "name": "Sefazolin 1 g",
+          "dose": "2 vial (Gram positif; Gustilo I–IIIC)",
+          "form": "Vial"
+        },
+        {
+          "name": "Gentamisin inj. 40 mg/mL",
+          "dose": "1 ampul (Gram negatif; Gustilo III)",
+          "form": "Ampul"
+        },
+        {
+          "name": "HTIG 250 IU + ATS 1000 IU",
+          "dose": "Masing-masing No. I (profilaksis tetanus)",
+          "form": "Prefilled syringe / ampul"
+        },
+        {
+          "name": "Ketorolac 30 mg + Ranitidine 50 mg + Ondansetron 4 mg",
+          "dose": "Ketorolac III, Ranitidine II, Ondansetron II",
+          "form": "Ampul injeksi"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Tatalaksana awal fraktur terbuka",
+      "lines": [
+        "R/ IVFD RL 500 mL fl No. III\nCefazolin 1 gram vial No. II\nGentamicin inj. sol. 40 mg/mL amp No. I\nHTIG 250 IU prefilled syringe No. I\nATS 1000 IU inj. sol. amp No. I\nKetorolac inj. sol. 30 mg/1 mL amp No. III\nRanitidine inj. sol. 50 mg/2 mL amp No. II\nOndansetron inj. sol. 4 mg/2 mL amp No. II\nS. i.m.m."
+      ]
+    }
+  ],
+  "notes": "- Bila ada kecurigaan kontaminasi tanah/pertanian (anaerob), pertimbangkan tambahan penisilin.",
+  "sources": [
+    {
+      "label": "Resep SWAV Muskuloskeletal 2026 (Gloria & Dimas), hlm. 7"
+    },
+    {
+      "label": "Orthobullets · Klasifikasi Gustilo-Anderson"
+    }
+  ],
+  "catalogue_order": 6
+}

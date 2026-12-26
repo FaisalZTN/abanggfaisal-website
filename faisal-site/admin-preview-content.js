@@ -4,7 +4,10 @@ const previewImagePath = '/quiz-images/admin-preview/';
 const adminImagePath = '/api/study-account/admin-preview/images/';
 const previewImageKey = /^[a-f0-9]{64}\.(?:jpg|png|webp)$/;
 const previewSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const previewRecipeSystems = {mata:'Mata',tht:'THT',kulit:'Kulit'};
+const previewRecipeSystems = {
+  mata: 'Mata', tht: 'THT', kulit: 'Kulit', neuropsikiatri: 'Neuropsikiatri', muskuloskeletal: 'Muskuloskeletal',
+};
+const importedRecipes = /* BUILD_IMPORTED_RECIPES */ {};
 const previewRecipeReview = {
   berlaku:'Sudah dicek dengan pedoman yang berlaku',
   'perlu-dicek':'Perlu dicek ulang dengan pedoman terbaru',
@@ -36,7 +39,8 @@ function previewRecipeError(recipe, blocks) {
   if (!previewText(recipe.summary) || !previewText(recipe.definition) || !previewText(recipe.diagnosis)) {
     return 'Isi Ringkasan, Definisi penyakit, dan Manifestasi klinis.';
   }
-  const date = recipe.reviewed_on ?? '';
+  const date = recipe.reviewed_on ||
+    (recipe.review_status === 'perlu-dicek' ? recipe.added_on : '') || '';
   const parsed = new Date(date);
   if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date) || !Number.isFinite(+parsed) || parsed.toISOString().slice(0, 10) !== date) {
     return 'Isi tanggal peninjauan yang valid.';
@@ -49,6 +53,9 @@ function previewRecipeError(recipe, blocks) {
     }
     if (source.url && !previewSourceUrl(source.url)) return 'URL sumber harus menggunakan HTTPS.';
   }
+  if (recipe.examples && (!Array.isArray(recipe.examples) || recipe.examples.some(example =>
+    !previewText(example?.title) || !Array.isArray(example.lines) || !example.lines.length || !example.lines.every(previewText)
+  ))) return 'Isi judul dan teks setiap contoh dari bahan kuliah.';
   if (!Array.isArray(recipe.regimens) || !recipe.regimens.length) return 'Isi minimal satu regimen.';
   for (const regimen of recipe.regimens) {
     if (!previewText(regimen?.title) || !Array.isArray(regimen.drugs) || !regimen.drugs.length) return 'Isi judul dan obat setiap regimen.';
@@ -116,9 +123,12 @@ function previewRenderRecipe(recipe) {
     regimen.drugs.map(renderDrug).join('') + '</ul></article>').join('');
   const examples = recipe.regimens.filter(regimen => regimen.prescriptions?.length).map(regimen =>
     '<article class="resep-rx"><div class="resep-rx-head"><h3>' + e(regimen.title) + '</h3>' +
-    '<button type="button" class="btn" data-copy-rx hidden>Salin resep</button></div><ol role="list">' +
+    '<button type="button" class="btn resep-copy-btn" data-copy-rx hidden>Salin resep</button></div><ol role="list">' +
     regimen.prescriptions.map(row => '<li><code>' + e(row.r) + '</code>\n<code>' + e(row.s) + '</code></li>').join('') +
-    '</ol></article>').join('');
+    '</ol></article>').join('') + (recipe.examples ?? []).map(example =>
+    '<article class="resep-rx"><div class="resep-rx-head"><h3>' + e(example.title) + '</h3>' +
+    '<button type="button" class="btn resep-copy-btn" data-copy-rx hidden>Salin resep</button></div><ol role="list">' +
+    example.lines.map(line => '<li><code>' + e(line) + '</code></li>').join('') + '</ol></article>').join('');
   const legacyGlaucomaPdf = 'https://jdih.kemkes.go.id/common/dokumen/KMK%20No.%20HK.01.07-MENKES-1488-2023%20ttg%20Pedoman%20Nasional%20Pelayanan%20Kedokteran%20Tata%20Laksana%20Glaukoma-signed.pdf';
   const sources = recipe.sources.map(source => {
     // Published records can still reference the old URL after the source file is corrected.
@@ -131,11 +141,15 @@ function previewRenderRecipe(recipe) {
   const review = previewRecipeReview[recipe.review_status];
   const banner = recipe.review_status === 'berlaku' ? '' :
     '<p class="resep-review-banner" role="note"><strong>Status: ' + e(review) +
-    '.</strong> Cocokkan dosis dengan PNPK atau pedoman profesi sebelum dipakai belajar.</p>';
+    '.</strong> ' + (recipe.added_on && !recipe.reviewed_on
+      ? 'Contoh dari bahan kuliah. Verifikasi obat, dosis, dan indikasi sebelum menggunakannya.'
+      : 'Cocokkan dosis dengan PNPK atau pedoman profesi sebelum dipakai belajar.') + '</p>';
   const practice = recipe.practice ? '<p><a class="btn" href="/ruang-belajar/latihan-soal/?blok=' +
     e(recipe.block ?? 'ksi') + '&amp;paket=' + e(recipe.practice) + '">Latihan soal terkait</a></p>' :
     '<p class="resep-note">Paket latihan soal untuk topik ini belum tersedia.</p>';
-  const reviewed = new Intl.DateTimeFormat('id-ID', {dateStyle:'long', timeZone:'UTC'}).format(new Date(recipe.reviewed_on));
+  const date = recipe.reviewed_on || recipe.added_on;
+  const dated = date ? '<p>' + (recipe.reviewed_on ? 'Terakhir ditinjau ' : 'Ditambahkan ') +
+    e(new Intl.DateTimeFormat('id-ID', {dateStyle:'long', timeZone:'UTC'}).format(new Date(date))) + '.</p>' : '';
   return banner + '<div class="osce-material-layout"><div class="osce-material-body resep-body">' +
     '<section><h2>Definisi penyakit</h2>' + prose(recipe.definition) + '</section>' +
     '<section><h2>Manifestasi klinis</h2>' + prose(recipe.diagnosis) + '</section>' +
@@ -144,7 +158,7 @@ function previewRenderRecipe(recipe) {
     '</section><section><h2>Catatan</h2>' + (recipe.notes ? prose(recipe.notes) : '') +
     '<p class="resep-note">' + e(review) + '.</p></section></div>' +
     '<aside class="osce-material-source resep-source"><h2>Sumber</h2><ul>' + sources +
-    '</ul><p>Terakhir ditinjau ' + e(reviewed) + '.</p>' + practice +
+    '</ul>' + dated + practice +
     '<p><a class="link-action" href="/ruang-belajar/generator-resep/">Latih penulisan resep</a></p></aside></div>';
 }
 
@@ -152,31 +166,41 @@ function previewRenderRecipeIndex(recipes) {
   const e = previewEscape;
   const sections = [];
   for (const [system, label] of Object.entries(previewRecipeSystems)) {
-    const items = recipes.filter(recipe => recipe.system === system).sort((a, b) => a.title.localeCompare(b.title, 'id'));
+    const items = recipes.filter(recipe => recipe.system === system).sort((a, b) => (a.catalogue_order || 100) - (b.catalogue_order || 100) || a.title.localeCompare(b.title, 'id'));
     if (!items.length) continue;
     const cards = items.map(recipe => {
       const level = previewRecipeSkdi[recipe.id];
-      const badge = level ? '<span class="resep-skdi">SKDI ' + e(level) + '</span>' : '';
-      return '<li data-recipe-search-row><details><summary><span>' + e(recipe.title) + '</span>' + badge +
+      const badge = '<span class="resep-skdi" data-skdi="' + e(level || '') + '">SKDI ' + e(level || '—') + '</span>';
+      return '<li data-recipe-search-row><details><summary><span class="resep-sum-title">' + e(recipe.title) + '</span>' + badge +
         '</summary><div class="resep-panel"><p>' + e(recipe.summary) + '</p>' +
         previewRenderRecipe(recipe) + '<a class="link-action" href="' + previewRecipePath + e(recipe.id) +
         '/">Buka halaman ' + e(recipe.title) + '</a></div></details></li>';
     }).join('');
-    sections.push('<section id="resep-' + system + '" aria-labelledby="resep-' + system + '-title"><h2 id="resep-' +
-      system + '-title">' + label + '</h2><ul class="resep-list">' + cards + '</ul></section>');
+    sections.push('<section id="resep-' + system + '" aria-labelledby="resep-' + system +
+      '-title"><div class="resep-sec-head"><h2 id="resep-' + system +
+      '-title">' + label + '</h2><span class="resep-sec-meta">' + items.length + ' penyakit</span></div>' +
+      '<ul class="resep-list">' + cards + '</ul></section>');
   }
   return sections.join('') || '<p>Belum ada resep yang diterbitkan.</p>';
 }
 
 async function publishedRecipes(env, id) {
   const query = id
-    ? env.ADMIN_PREVIEW_DB.prepare("SELECT published FROM study_admin_items WHERE feature='recipes' AND published IS NOT NULL AND json_extract(json_extract(published,'$.content'),'$.id')=?").bind(id)
-    : env.ADMIN_PREVIEW_DB.prepare("SELECT published FROM study_admin_items WHERE feature='recipes' AND published IS NOT NULL");
+    ? env.ADMIN_PREVIEW_DB.prepare("SELECT id, published FROM study_admin_items WHERE feature='recipes' AND (id=? OR json_extract(json_extract(published,'$.content'),'$.id')=?)").bind('recipes:' + id, id)
+    : env.ADMIN_PREVIEW_DB.prepare("SELECT id, published FROM study_admin_items WHERE feature='recipes'");
   const {results} = await query.all();
-  return results.map(row => {
-    const {content,title} = JSON.parse(row.published);
-    return {...JSON.parse(content),title};
-  }).filter(recipe=>!recipe.archived);
+  // Repository imports fill gaps. Database drafts, edits and archives take precedence.
+  const initial = id ? (Object.hasOwn(importedRecipes, id) ? [[id, importedRecipes[id]]] : []) : Object.entries(importedRecipes);
+  const recipes = new Map(initial);
+  for (const row of results) {
+    if (row.id.startsWith('recipes:')) recipes.delete(row.id.slice('recipes:'.length));
+    if (!row.published) continue;
+    const {content, title} = JSON.parse(row.published);
+    const recipe = JSON.parse(content);
+    if (recipe.archived) recipes.delete(recipe.id);
+    else recipes.set(recipe.id, {...recipe, title});
+  }
+  return [...recipes.values()];
 }
 
 async function serveStudyRecipeSearch(request, env) {
@@ -210,6 +234,7 @@ async function servePreviewRecipe(request, env, url) {
   if (id) {
     const recipe = recipes[0];
     rewriter
+      .on('[data-study-resep]', {element: el => el.removeAttribute('data-study-resep')})
       .on('.resep-toolbar, .resep-results, .resep-ref-strip', {element: el => el.remove()})
       .on('title', {element: el => el.setInnerContent('Resep ' + recipe.title + ' — abanggfaisal.')})
       .on('link[rel="canonical"]', {element: el => el.setAttribute('href',url.origin + previewRecipePath + id + '/')})

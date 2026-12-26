@@ -1407,7 +1407,9 @@ function initializePage(signal) {
       for (const group of [null, ...groups]) {
         const chip = document.createElement('button');
         chip.type = 'button';
-        chip.textContent = (group?.label || 'Semua') + ' ' + (group?.rows.length ?? allRows.length);
+        const count = document.createElement('small');
+        count.textContent = group?.rows.length ?? allRows.length;
+        chip.append((group?.label || 'Semua') + ' ', count);
         chip.addEventListener('click', () => {
           selected = group;
           if (expanded) expandRecipes(false);

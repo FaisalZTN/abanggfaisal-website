@@ -1,0 +1,57 @@
+{
+  "id": "osteoporosis",
+  "block": "kms",
+  "system": "muskuloskeletal",
+  "title": "Osteoporosis",
+  "status": "published",
+  "review_status": "perlu-dicek",
+  "added_on": "2026-12-26",
+  "summary": "Lini 1 bifosfonat mingguan (alendronat/risedronat) + suplementasi kalsium 1000 mg dan vitamin D 800 IU.",
+  "definition": "Penurunan massa dan kepadatan tulang sehingga meningkatkan risiko fraktur fragilitas.",
+  "diagnosis": "Sering asimtomatis hingga muncul fraktur vertebra/panggul/pergelangan tangan atau berkurangnya tinggi badan.",
+  "regimens": [
+    {
+      "title": "Lini pertama (bifosfonat + suplementasi)",
+      "drugs": [
+        {
+          "name": "Alendronat (atau Risedronat)",
+          "dose": "1× seminggu (S.u.c.)",
+          "form": "Tablet 70 mg (35 mg)",
+          "note": "Perut kosong + 2 gelas air putih; wajib duduk/berdiri tegak minimal 30 menit!"
+        },
+        {
+          "name": "Kalsium",
+          "dose": "1 × 1 tablet/hari p.c.",
+          "form": "Tablet 1000 mg",
+          "note": "Bila konsumsi tablet tambah darah (TTD), beri jeda minimal 3 jam."
+        },
+        {
+          "name": "Vitamin D",
+          "dose": "1 × 1 tablet/hari p.c.",
+          "form": "800 IU/hari",
+          "note": "Catatan: di foto resep tertulis '800 mg' (typo); dosis pedoman tabel PPK adalah 600–800 IU/hari."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Alendronat / Risedronat + Kalsium + Vit D",
+      "lines": [
+        "R/ Alendronate tab 70 mg No. IV  (atau Risedronate tab 35 mg No. IV)\nS. u.c.  (1x/minggu)",
+        "R/ Calcium 1000 mg No. XXX\nS. s.d.d. tab I p.c.",
+        "R/ Vitamin D 800 IU No. XXX\nS. s.d.d. tab I p.c."
+      ]
+    }
+  ],
+  "notes": "- Kontraindikasi bifosfonat oral: ketidakmampuan duduk/berdiri tegak minimal 30 menit (risiko esofagitis refluks).\n- Alternatif dosis harian: Alendronat 10 mg/hari atau Risedronat 5 mg/hari.",
+  "sources": [
+    {
+      "label": "Resep SWAV Muskuloskeletal 2026 (Gloria & Dimas), hlm. 10"
+    },
+    {
+      "label": "Buku PPK Rheumatologi 2025, hlm. 226"
+    }
+  ],
+  "catalogue_order": 9
+}

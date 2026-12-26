@@ -1,0 +1,59 @@
+{
+  "id": "tension-headache",
+  "block": "neuropsikiatri",
+  "system": "neuropsikiatri",
+  "title": "Tension headache (TTH)",
+  "status": "published",
+  "review_status": "perlu-dicek",
+  "added_on": "2026-12-26",
+  "summary": "Analgetik akut (ibuprofen, parasetamol, aspirin, atau OAINS) maksimal 2 hari/minggu; amitriptilin untuk tipe kronis.",
+  "definition": "Nyeri kepala primer bilateral seperti ditekan/diikat, intensitas ringan–sedang, durasi 30 menit hingga berhari-hari, tidak memberat dengan aktivitas rutin.",
+  "diagnosis": "Nyeri tumpul di seluruh kepala sering menjalar ke tengkuk tanpa gejala penyerta seperti mual/muntah atau fotofobia/fonofobia.",
+  "regimens": [
+    {
+      "title": "Serangan akut (≤ 2 hari/minggu)",
+      "drugs": [
+        {
+          "name": "Ibuprofen",
+          "dose": "800 mg/hari (contoh resep: 2 × 1 tab bila nyeri)",
+          "form": "Tablet 400 mg"
+        },
+        {
+          "name": "Aspirin / Asetaminofen",
+          "dose": "1000 mg/hari",
+          "form": "Tablet"
+        },
+        {
+          "name": "OAINS lain",
+          "dose": "Naproxen 660–750 mg/hari; Ketoprofen 25–50 mg/hari; Diklofenak 50–100 mg/hari",
+          "form": "Tablet"
+        }
+      ]
+    },
+    {
+      "title": "Tipe kronis / profilaksis",
+      "drugs": [
+        {
+          "name": "Amitriptilin",
+          "dose": "Antidepresan trisiklik sebagai terapi & pencegahan TTH kronis",
+          "form": "Tablet"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Serangan akut",
+      "lines": [
+        "R/ Ibuprofen tab 400 mg No. X\nS. prn bdd tab 1 pc (durdol)"
+      ]
+    }
+  ],
+  "notes": "- Hindari penggunaan analgetik akut > 2 hari/minggu untuk mencegah medication overuse headache.\n- Benzodiazepin dan butalbital tidak dianjurkan rutin karena risiko adiksi.",
+  "sources": [
+    {
+      "label": "SWAV Resep KNP by Fatim (Neuropsikiatri '23), hlm. 5–6"
+    }
+  ],
+  "catalogue_order": 2
+}

@@ -9,7 +9,8 @@ RESEP_PATH = BASE + 'resep/'
 QUIZ_PATH = BASE + 'latihan-soal/'
 SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
 DATE = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}')
-SYSTEMS = (('mata', 'Mata'), ('tht', 'THT'), ('kulit', 'Kulit'))
+SYSTEMS = (('mata', 'Mata'), ('tht', 'THT'), ('kulit', 'Kulit'),
+           ('neuropsikiatri', 'Neuropsikiatri'), ('muskuloskeletal', 'Muskuloskeletal'))
 # SKDI 2012, as indexed in public/skdi-2012.json.
 RECIPE_SKDI = {
     'blefaritis': '4A', 'glaukoma': '3B', 'hordeolum': '4A', 'keratitis': '3A',
@@ -17,6 +18,13 @@ RECIPE_SKDI = {
     'rinitis-alergika': '4A', 'rinitis-vasomotor': '4A', 'sinusitis': '3A',
     'dermatitis-atopik': '4A', 'impetigo': '4A', 'lepra': '4A',
     'pitiriasis-versikolor': '4A', 'tinea': '4A', 'varisela': '4A',
+    'tetanus': '4A', 'tension-headache': '4A', 'migrain': '4A',
+    'trigeminal-neuralgia': '3A', 'bells-palsy': '4A', 'penyakit-parkinson': '3A',
+    'epilepsi': '3A', 'intoksikasi-akut-zat-psikoaktif': '3B',
+    'gangguan-panik-cemas-menyeluruh-somatoform': '3A/4A', 'insomnia': '4A',
+    'ulkus-terbuka-vulnus': '4A', 'ulkus-varikosum': '4A', 'gout-arthritis': '3A',
+    'rheumatoid-arthritis': '3A', 'fraktur-tertutup': '3B', 'fraktur-terbuka': '3B',
+    'osteoarthritis': '3A', 'osteomyelitis': '3B', 'osteoporosis': '3A',
 }
 STATUSES = ('draft', 'published')
 REVIEW = {
@@ -49,7 +57,7 @@ def validate(entry, blocks, valid_date):
     if entry.get('block', 'ksi') not in blocks:
         raise ValueError(f'Resep {key}: blok tidak ditemukan.')
     if entry.get('system') not in dict(SYSTEMS):
-        raise ValueError(f'Resep {key}: sistem harus mata, tht, atau kulit.')
+        raise ValueError(f'Resep {key}: sistem tidak dikenal.')
     if entry.get('status') not in STATUSES:
         raise ValueError(f'Resep {key}: status harus draft atau published.')
     if entry.get('practice') and not SLUG.fullmatch(entry['practice']):
@@ -58,7 +66,9 @@ def validate(entry, blocks, valid_date):
         raise ValueError(f'Resep {key}: status tinjauan tidak dikenal.')
     if entry.get('status') != 'published':
         return
-    if not valid_date(entry.get('reviewed_on')):
+    if not valid_date(entry.get('reviewed_on')) and not (
+        entry['review_status'] == 'perlu-dicek' and not entry.get('reviewed_on') and valid_date(entry.get('added_on'))
+    ):
         raise ValueError(f'Resep {key}: tanggal peninjauan wajib diisi dengan benar.')
     if not entry.get('definition', '').strip() or not entry.get('diagnosis', '').strip():
         raise ValueError(f'Resep {key}: definisi dan manifestasi klinis wajib diisi.')
@@ -75,6 +85,11 @@ def validate(entry, blocks, valid_date):
     regimens = entry.get('regimens') or []
     if not regimens:
         raise ValueError(f'Resep {key}: minimal satu regimen wajib diisi.')
+    for example in entry.get('examples') or []:
+        if not example.get('title', '').strip() or not example.get('lines') or any(
+            not line.strip() for line in example['lines']
+        ):
+            raise ValueError(f'Resep {key}: contoh dari lampiran memerlukan judul dan isi.')
     for regimen in regimens:
         if not regimen.get('title', '').strip() or not regimen.get('drugs'):
             raise ValueError(f'Resep {key}: setiap regimen memerlukan judul dan obat.')
@@ -144,7 +159,14 @@ def render_example(regimen, e):
     rows = ''.join(f'<li><code>{line(x["r"])}</code>\n<code>{line(x["s"])}</code></li>\n'
                    for x in regimen['prescriptions'])
     return (f'<article class="resep-rx"><div class="resep-rx-head"><h3>{e(regimen["title"])}</h3>'
-            '<button type="button" class="btn" data-copy-rx hidden>Salin resep</button></div>'
+            '<button type="button" class="btn resep-copy-btn" data-copy-rx hidden>Salin resep</button></div>'
+            f'<ol role="list">{rows}</ol></article>')
+
+
+def render_reference_example(example, e):
+    rows = ''.join(f'<li><code>{e(line)}</code></li>' for line in example['lines'])
+    return (f'<article class="resep-rx"><div class="resep-rx-head"><h3>{e(example["title"])}</h3>'
+            '<button type="button" class="btn resep-copy-btn" data-copy-rx hidden>Salin resep</button></div>'
             f'<ol role="list">{rows}</ol></article>')
 
 
@@ -162,8 +184,10 @@ def practice_link(item):
 def review_banner(item):
     if item['review_status'] == 'berlaku':
         return ''
-    return (f'<p class="resep-review-banner" role="note"><strong>Status: {REVIEW[item["review_status"]]}.</strong> '
-            'Cocokkan dosis dengan PNPK atau pedoman profesi sebelum dipakai belajar.</p>')
+    note = ('Contoh dari bahan kuliah. Verifikasi obat, dosis, dan indikasi sebelum menggunakannya.'
+            if item.get('added_on') and not item.get('reviewed_on') else
+            'Cocokkan dosis dengan PNPK atau pedoman profesi sebelum dipakai belajar.')
+    return f'<p class="resep-review-banner" role="note"><strong>Status: {REVIEW[item["review_status"]]}.</strong> {note}</p>'
 
 
 def render_treatment(item, months, e, render_article):
@@ -176,6 +200,7 @@ def render_treatment(item, months, e, render_article):
     sections.extend(render_regimen(r, e) for r in item['regimens'])
     sections.append('</section><section><h2>Contoh resep</h2>')
     examples = [render_example(r, e) for r in item['regimens'] if r.get('prescriptions')]
+    examples.extend(render_reference_example(example, e) for example in item.get('examples') or [])
     sections.extend(examples or ['<p class="resep-note">Materi ini belum memuat contoh resep.</p>'])
     sections.append('</section><section><h2>Catatan</h2>')
     if item.get('notes', '').strip():
@@ -185,7 +210,8 @@ def render_treatment(item, months, e, render_article):
         '<li>' + (f'<a href="{e(s["url"])}">{e(s["label"])} @@external-link@@</a>' if s.get('url') else e(s['label'])) + '</li>'
         for s in item.get('sources') or [])
     reviewed = (f'<p>Terakhir ditinjau {e(format_date(item["reviewed_on"], months))}.</p>'
-                if item.get('reviewed_on') else '')
+                if item.get('reviewed_on') else
+                f'<p>Ditambahkan {e(format_date(item["added_on"], months))}.</p>' if item.get('added_on') else '')
     return f'''{review_banner(item)}
         <div class="osce-material-layout">
           <div class="osce-material-body resep-body">{"".join(sections)}</div>
@@ -218,37 +244,39 @@ def render_detail(item, blocks, treatment, write, e):
 def render_index(entries, treatments, write, e):
     groups = []
     for system, label in SYSTEMS:
-        group = sorted((x for x in entries if x['system'] == system), key=lambda x: x['title'].casefold())
+        group = sorted((x for x in entries if x['system'] == system), key=lambda x: (x.get('catalogue_order') or 100, x['title'].casefold()))
         if not group:
             continue
         cards = []
         for item in group:
             level = RECIPE_SKDI.get(item['id'])
-            badge = f'<span class="resep-skdi">SKDI {e(level)}</span>' if level else ''
+            badge = f'<span class="resep-skdi" data-skdi="{e(level or "")}">SKDI {e(level or "—")}</span>'
             cards.append(
-                f'<li data-recipe-search-row><details><summary><span>{e(item["title"])}</span>{badge}</summary>'
+                f'<li data-recipe-search-row><details><summary><span class="resep-sum-title">{e(item["title"])}</span>{badge}</summary>'
                 f'<div class="resep-panel"><p>{e(item["summary"])}</p>{treatments[item["id"]]}'
                 f'<a class="link-action" href="{RESEP_PATH}{item["id"]}/">Buka halaman {e(item["title"])} @@arrow-right@@</a>'
                 '</div></details></li>')
         cards = ''.join(cards)
         groups.append(f'<section id="resep-{system}" aria-labelledby="resep-{system}-title">'
-                      f'<h2 id="resep-{system}-title">{e(label)}</h2><ul class="resep-list">{cards}</ul></section>')
+                      f'<div class="resep-sec-head"><h2 id="resep-{system}-title">{e(label)}</h2>'
+                      f'<span class="resep-sec-meta">{len(group)} penyakit</span></div>'
+                      f'<ul class="resep-list">{cards}</ul></section>')
     body = ''.join(groups) or '<p>Belum ada resep yang diterbitkan.</p>'
     write(RESEP_PATH, 'Resep Penyakit',
-          'Obat, dosis dewasa, dan contoh resep per penyakit untuk Blok Keluhan Sensoris dan Integumentum.', f'''
+          'Obat, dosis dewasa, dan contoh resep per penyakit untuk blok Sensoris dan Integumentum, Neuropsikiatri, serta Muskuloskeletal.', f'''
     <div class="public-editorial study-osce study-resep" data-study-resep>
       <script defer src="/reading-motion.js"></script>
       <div class="editorial-forest"><div class="editorial-inner">
         <a class="link-action" href="{BASE}">@@arrow-left@@ Ruang Belajar</a>
         <h1>Resep Penyakit</h1>
-        <p>Pilihan obat, dosis dewasa, dan contoh resep per penyakit untuk Blok Keluhan Sensoris dan Integumentum.</p>
+        <p>Pilihan obat, dosis dewasa, dan contoh resep per penyakit untuk blok Sensoris dan Integumentum, Neuropsikiatri, serta Muskuloskeletal.</p>
         <p class="resep-disclaimer" role="note"><strong>Materi belajar.</strong> {e(DISCLAIMER)}</p>
         <div class="study-search resep-toolbar" data-recipe-filter hidden>
-          <label for="recipe-search">Cari penyakit, obat, gejala, atau SKDI</label>
+          <label class="visually-hidden" for="recipe-search">Cari penyakit, obat, gejala, atau SKDI</label>
           <div class="resep-toolbar-actions">
-            <input id="recipe-search" type="search" autocomplete="off">
-            <button type="button" class="btn" data-recipe-expand>Buka semua</button>
-            <button type="button" class="btn" data-recipe-reset>Reset</button>
+            <input id="recipe-search" type="search" autocomplete="off" placeholder="Cari penyakit, obat, gejala, atau SKDI">
+            <button type="button" class="resep-tool-btn" data-recipe-expand>Buka semua</button>
+            <button type="button" class="resep-tool-btn" data-recipe-reset>Reset</button>
           </div>
           <div class="resep-chips" role="group" aria-label="Filter sistem organ"></div>
           <p class="study-search-status" role="status"></p>

@@ -1,0 +1,69 @@
+{
+  "id": "ulkus-varikosum",
+  "block": "kms",
+  "system": "muskuloskeletal",
+  "title": "Ulkus varikosum",
+  "status": "published",
+  "review_status": "perlu-dicek",
+  "added_on": "2026-12-26",
+  "summary": "Kompres larutan perak nitrat, balut elastis di fasilitas kesehatan, dan seng sulfat oral dibawa pulang.",
+  "definition": "Ulkus tungkai kronis akibat insufisiensi vena kronis (sering disertai edema dan varises).",
+  "diagnosis": "Luka biasanya di sekitar maleolus medialis, kulit kecoklatan/bersisik, edema tungkai, pruritus, nyeri lebih ringan dibanding ulkus arterial.",
+  "regimens": [
+    {
+      "title": "Kompres & perawatan luka",
+      "drugs": [
+        {
+          "name": "Perak nitrat 20% + Aquadest 25 mL",
+          "dose": "Campur untuk kompres luka",
+          "form": "Racikan solutio"
+        },
+        {
+          "name": "NaCl 0,9% 500 mL + Kasa Soffratule + Plester + Elastic bandage 4 inchi",
+          "dose": "Masing-masing No. I (s.i.m.m.)",
+          "form": "Alkes"
+        }
+      ]
+    },
+    {
+      "title": "Terapi oral (bawa pulang)",
+      "drugs": [
+        {
+          "name": "Seng sulfat",
+          "dose": "2 × 200 mg/hari sesudah makan",
+          "form": "Tablet 200 mg"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Kompres luka",
+      "lines": [
+        "R/ Perak Nitrat 20% lag No. I\nAquadest 25 mL amp No. I\nm.f. solutio\nS. pro. kompres luka"
+      ]
+    },
+    {
+      "title": "Perawatan di faskes",
+      "lines": [
+        "R/ NaCl 0,9% 500 mL flac No. I\nKassa Soffratule No. I\nPlester No. I\nElastic bandage 4 inchi No. I\nS. i.m.m."
+      ]
+    },
+    {
+      "title": "Bawa pulang",
+      "lines": [
+        "R/ Seng Sulfat tab 200 mg No. X\nS. b.d.d. tab I p.c."
+      ]
+    }
+  ],
+  "notes": "- Kompresi vena (elastic bandage) membantu aliran balik vena tungkai.",
+  "sources": [
+    {
+      "label": "Resep SWAV Muskuloskeletal 2026 (Gloria & Dimas), hlm. 3"
+    },
+    {
+      "label": "Buku PPK Fasilitas Primer 2017, hlm. 356"
+    }
+  ],
+  "catalogue_order": 2
+}

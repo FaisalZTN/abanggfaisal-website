@@ -1682,7 +1682,7 @@ async function checkPrescriptions(browser) {
       await page.goto(base + '/ruang-belajar/resep/');
       assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), 'Resep Penyakit');
       assert.match(await page.locator('.resep-disclaimer').textContent(), /bukan pengganti pertimbangan klinis/);
-      for (const [system, count] of [['mata', 4], ['tht', 5], ['kulit', 6]]) {
+      for (const [system, count] of [['mata', 4], ['tht', 5], ['kulit', 6], ['neuropsikiatri', 10], ['muskuloskeletal', 10]]) {
         assert.equal(await page.locator('#resep-' + system + ' .resep-list summary').count(), count, system);
       }
       assert.equal(await page.locator('.resep-list summary').filter({ hasText: /^Blefaritis/ }).count(), 0, 'Blefaritis tanpa sumber tidak boleh tayang');
@@ -1699,7 +1699,7 @@ async function checkPrescriptions(browser) {
       assert.equal(await page.locator('.resep-results details[open]').count(), 0);
       await filter.getByRole('button', { name: 'Reset', exact: true }).press('Enter');
       await search.fill('glaukoma 3b');
-      assert.match(await filter.getByRole('status').textContent(), /1 dari 15/);
+      assert.match(await filter.getByRole('status').textContent(), /1 dari 35/);
       assert.equal(await page.locator('#resep-mata summary:visible').count(), 1);
       await filter.getByRole('button', { name: 'Reset', exact: true }).press('Enter');
       const card = page.locator('.resep-list details').filter({ has: page.locator('summary', { hasText: /^Impetigo/ }) });
@@ -1750,6 +1750,16 @@ async function checkPrescriptions(browser) {
       }
       await page.goto(base + '/ruang-belajar/resep/tinea/');
       assert.equal(await page.locator('.resep-regimen').count(), 7);
+      if (width === 1440) {
+        await page.goto(base + '/ruang-belajar/resep/tetanus/');
+        await page.getByRole('heading', { name: 'Tetanus', exact: true }).waitFor();
+        assert.match(await page.locator('.resep-review-banner').textContent(), /bahan kuliah/);
+        assert.equal(await page.getByRole('link', { name: /CDC.*Pencegahan tetanus/ }).count(), 1);
+        assert.equal(await page.locator('.resep-rx').count(), 0);
+        await page.goto(base + '/ruang-belajar/resep/gout-arthritis/');
+        assert.ok(await page.locator('.resep-rx code').count() > 0);
+        assert.match(await page.locator('.resep-source').textContent(), /Ditambahkan 26 Desember 2026/);
+      }
       await page.goto(base + '/ruang-belajar/resep/otitis-eksterna/');
       assert.equal(await page.getByRole('link', { name: /Latihan soal terkait/ }).count(), 0);
       assert.match(await page.locator('.resep-source').textContent(), /belum tersedia/);

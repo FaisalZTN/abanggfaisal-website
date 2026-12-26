@@ -1,0 +1,77 @@
+{
+  "id": "penyakit-parkinson",
+  "block": "neuropsikiatri",
+  "system": "neuropsikiatri",
+  "title": "Penyakit Parkinson",
+  "status": "published",
+  "review_status": "perlu-dicek",
+  "added_on": "2026-12-26",
+  "summary": "Sesuaikan pilihan awal dengan gejala dominan tremor dan usia pasien (<60 vs ≥60 tahun).",
+  "definition": "Gangguan neurodegeneratif kronis dengan gejala motorik TRAP (tremor at rest, rigidity, akinesia/bradykinesia, postural instability).",
+  "diagnosis": "Resting tremor asimetris, mask-like face, shuffling steps, reduced arm swing, freezing, serta gejala non-motorik (depresi, konstipasi, hiposmia, nyeri).",
+  "regimens": [
+    {
+      "title": "Dominan tremor",
+      "drugs": [
+        {
+          "name": "Triheksifenidil",
+          "dose": "3 × 1 tablet sesudah makan",
+          "form": "Tablet 2 mg"
+        }
+      ]
+    },
+    {
+      "title": "Tidak dominan tremor, usia ≥ 60 tahun",
+      "drugs": [
+        {
+          "name": "Levodopa",
+          "dose": "3 × 1 tablet sesudah makan",
+          "form": "Tablet 100 mg"
+        },
+        {
+          "name": "Benserazid",
+          "dose": "3 × 1 tablet sesudah makan",
+          "form": "Tablet 25 mg"
+        }
+      ]
+    },
+    {
+      "title": "Tidak dominan tremor, usia < 60 tahun",
+      "drugs": [
+        {
+          "name": "Pramipeksol",
+          "dose": "3 × 1 tablet sesudah makan",
+          "form": "Tablet 0,125 mg"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Dominan tremor",
+      "lines": [
+        "R/ Trihexyphenidyl tab 2 mg No. X\nS. tdd tab 1 pc"
+      ]
+    },
+    {
+      "title": "Tidak dominan tremor (≥ 60 tahun)",
+      "lines": [
+        "R/ Levodopa tab 100 mg No. XL\nS. tdd tab I pc",
+        "R/ Benserazide tab 25 mg No. XL\nS. tdd tab I pc"
+      ]
+    },
+    {
+      "title": "Tidak dominan tremor (< 60 tahun)",
+      "lines": [
+        "R/ Pramipexole tab 0,125 mg No. XL\nS. tdd tab 1 pc"
+      ]
+    }
+  ],
+  "notes": "- Pantau respons pengobatan: bila muncul wearing off pertimbangkan COMTI/DA agonis/kombinasi; bila diskinesia kurangi dosis L-dopa.",
+  "sources": [
+    {
+      "label": "SWAV Resep KNP by Fatim (Neuropsikiatri '23), hlm. 14–17"
+    }
+  ],
+  "catalogue_order": 6
+}

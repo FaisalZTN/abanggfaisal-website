@@ -1,0 +1,91 @@
+{
+  "id": "intoksikasi-akut-zat-psikoaktif",
+  "block": "neuropsikiatri",
+  "system": "neuropsikiatri",
+  "title": "Intoksikasi akut zat psikoaktif",
+  "status": "published",
+  "review_status": "perlu-dicek",
+  "added_on": "2026-12-26",
+  "summary": "Antidot spesifik: tiamin + cairan (alkohol), flumazenil (benzodiazepin), dan nalokson (opioid).",
+  "definition": "Kondisi kegawatdaruratan akibat penggunaan zat psikoaktif (depresan, stimulan, atau halusinogen) yang menyebabkan gangguan kesadaran atau tanda vital.",
+  "diagnosis": "Alkohol: euforia, cadel, ataksia, hipotensi, risiko ensefalopati Wernicke. BZD: mengantuk, dispnea, hiporefleksia. Opioid: miosis, depresi napas, penurunan kesadaran.",
+  "regimens": [
+    {
+      "title": "Intoksikasi alkohol",
+      "drugs": [
+        {
+          "name": "Tiamin (Vitamin B1)",
+          "dose": "1 ampul IV/IM (s.i.m.m.)",
+          "form": "Injeksi 100 mg ampul",
+          "rule": "Catatan tabel: 500 mg IV pada kasus berat/risiko Wernicke + dextrose bila hipoglikemia"
+        },
+        {
+          "name": "Infus NaCl 0,9%",
+          "dose": "2 kolf (s.i.m.m.)",
+          "form": "Kolf"
+        }
+      ]
+    },
+    {
+      "title": "Intoksikasi benzodiazepin (BZD)",
+      "drugs": [
+        {
+          "name": "Flumazenil",
+          "dose": "1 ampul IV (s.i.m.m.)",
+          "form": "Injeksi 0,5 mg/5 mL ampul"
+        },
+        {
+          "name": "Spuit 5 cc",
+          "dose": "1 buah (s.i.m.m.)",
+          "form": "Alat suntik"
+        }
+      ]
+    },
+    {
+      "title": "Intoksikasi opioid",
+      "drugs": [
+        {
+          "name": "Nalokson",
+          "dose": "1 ampul IV (s.i.m.m.)",
+          "form": "Injeksi 0,4 mg/mL ampul",
+          "rule": "Catatan tabel: 0,8 mg IV tiap 15 menit; naikkan bila belum ada respons"
+        },
+        {
+          "name": "Spuit 3 cc",
+          "dose": "1 buah (s.i.m.m.)",
+          "form": "Alat suntik"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Intoksikasi alkohol",
+      "lines": [
+        "R/ Thiamine inj 100 mg amp No. I\nS. i.m.m.",
+        "R/ Infus NaCl 0,9% kolf No. II\nS. i.m.m."
+      ]
+    },
+    {
+      "title": "Intoksikasi benzodiazepin",
+      "lines": [
+        "R/ Flumazenil inj 0,5 mg/5 mL amp No. I\nS. i.m.m.",
+        "R/ Spuit inj 5 cc No. I\nS. i.m.m."
+      ]
+    },
+    {
+      "title": "Intoksikasi opioid",
+      "lines": [
+        "R/ Naloxone inj 0,4 mg/mL amp No. I\nS. i.m.m.",
+        "R/ Spuit inj 3 cc No. I\nS. i.m.m."
+      ]
+    }
+  ],
+  "notes": "- Stimulan (amfetamin, kokain) dan halusinogen (LSD, PCP, mariyuana): tata laksana suportif sesuai klinis.",
+  "sources": [
+    {
+      "label": "SWAV Resep KNP by Fatim (Neuropsikiatri '23), hlm. 21–24"
+    }
+  ],
+  "catalogue_order": 8
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ulkus-terbuka-vulnus",
+  "block": "kms",
+  "system": "muskuloskeletal",
+  "title": "Ulkus terbuka / vulnus",
+  "status": "published",
+  "review_status": "perlu-dicek",
+  "added_on": "2026-12-26",
+  "summary": "Irigasi NaCl 0,9%, anestesi lokal lidokain 2%, penjahitan luka, dan penutup kasa sofratule.",
+  "definition": "Luka terbuka pada kulit atau jaringan lunak yang memerlukan pembersihan mekanik/irigasi steril, anestesi lokal, dan penutupan luka bila memungkinkan.",
+  "diagnosis": "Diskontinuitas jaringan dengan risiko kontaminasi dan perdarahan; periksa jaringan mati dan benda asing.",
+  "non_drug": "Antiseptik (povidon iodin 1%, klorheksidin 0,5%, alkohol 70%) hanya digunakan untuk membersihkan kulit di sekitar luka, bukan di dalam luka.",
+  "regimens": [
+    {
+      "title": "Tindakan luka steril (diserahkan ke dokter)",
+      "drugs": [
+        {
+          "name": "NaCl 0,9%",
+          "dose": "1 botol untuk irigasi luka (s.i.m.m.)",
+          "form": "Flacon 500 mL"
+        },
+        {
+          "name": "Lidokain 2%",
+          "dose": "2 ampul anestesi infiltrasi lokal",
+          "form": "Ampul injeksi"
+        },
+        {
+          "name": "Spuit 1 cc, Kasa Soffratule, Minor set bedah, Benang Silk",
+          "dose": "Spuit No. II; Kasa No. II; Minor set No. I; Benang Silk No. II",
+          "form": "Alkes"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Tindakan luka",
+      "lines": [
+        "R/ NaCl 0,9% flac 500 mL No. I\nR/ Inj. Lidokain 2% amp No. II\nR/ Spuit 1 cc No. II\nR/ Kassa Soffratule No. II\nR/ Minor set bedah No. I\nR/ Benang Silk No. II\nS. i.m.m."
+      ]
+    }
+  ],
+  "notes": "- Gunakan guyuran NaCl 0,9% untuk membilas bagian dalam luka.",
+  "sources": [
+    {
+      "label": "Resep SWAV Muskuloskeletal 2026 (Gloria & Dimas), hlm. 3"
+    },
+    {
+      "label": "Buku PPK Fasilitas Primer 2017, hlm. 177"
+    }
+  ],
+  "catalogue_order": 1
+}

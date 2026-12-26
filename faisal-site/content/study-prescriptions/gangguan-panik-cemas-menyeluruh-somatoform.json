@@ -1,0 +1,51 @@
+{
+  "id": "gangguan-panik-cemas-menyeluruh-somatoform",
+  "block": "neuropsikiatri",
+  "system": "neuropsikiatri",
+  "title": "Gangguan panik, cemas menyeluruh & somatoform",
+  "status": "published",
+  "review_status": "perlu-dicek",
+  "added_on": "2026-12-26",
+  "summary": "Lini pertama SSRI (fluoksetin, sertralin, escitalopram) ditambah benzodiazepin jangka pendek (lorazepam) bila perlu.",
+  "definition": "Gangguan panik (SKDI 3A), gangguan cemas menyeluruh/GAD (SKDI 3A), dan gangguan somatoform termasuk somatisasi, hipokondriasis, dan psikosomatis (SKDI 4A).",
+  "diagnosis": "Panik: palpitasi, sesak, pusing, gemetar, takut mati. GAD: kecemasan berlebih, ketegangan motorik, overaktivitas otonomik.",
+  "regimens": [
+    {
+      "title": "Terapi farmakologi lini pertama",
+      "drugs": [
+        {
+          "name": "Fluoksetin",
+          "dose": "10–20 mg/hari (contoh: 1 × 10 mg p.c.)",
+          "form": "Kapsul 10 mg"
+        },
+        {
+          "name": "Alternatif SSRI/SNRI",
+          "dose": "Escitalopram 5–20 mg/hari; Sertralin 25–200 mg/hari; Venlafaksin-XR 75–250 mg/hari",
+          "form": "Oral"
+        },
+        {
+          "name": "Lorazepam (jangka pendek)",
+          "dose": "1 × 1 mg sesudah makan",
+          "form": "Tablet 1 mg",
+          "duration": "5 hari pada contoh resep"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Contoh resep",
+      "lines": [
+        "R/ Fluoxetine caps 10 mg No. XIV\nS. sdd caps 1 pc",
+        "R/ Lorazepam tab 1 mg No. V\nS. sdd tab 1 pc"
+      ]
+    }
+  ],
+  "notes": "- Pada gangguan panik, buspiron, trazodon, propranolol, dan karbamazepin tidak direkomendasikan sesuai tabel PDF.",
+  "sources": [
+    {
+      "label": "SWAV Resep KNP by Fatim (Neuropsikiatri '23), hlm. 25–26"
+    }
+  ],
+  "catalogue_order": 9
+}
