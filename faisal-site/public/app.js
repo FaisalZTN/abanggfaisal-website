@@ -6,7 +6,7 @@ function setTheme(dark) {
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 function syncTheme() {
   let saved;
-  try { saved = localStorage.getItem('theme'); } catch {}
+  try { saved = localStorage.getItem('theme') || localStorage.getItem('osce_sl4_theme'); } catch {}
   setTheme(saved === 'dark' || (saved !== 'light' && systemTheme.matches));
 }
 syncTheme();
@@ -776,6 +776,13 @@ function initializePage(signal) {
       button.addEventListener('click', () => selectSemester(button.getAttribute('aria-controls')), { signal });
     }
   }
+  const shortcuts = document.querySelector('.study-shortcuts-more');
+  shortcuts?.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !shortcuts.open) return;
+    event.preventDefault();
+    shortcuts.open = false;
+    shortcuts.querySelector('summary').focus();
+  }, { signal });
   const picker = document.querySelector('.study-block-picker');
   if (picker) {
     const trigger = picker.querySelector('summary');

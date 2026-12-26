@@ -14,7 +14,7 @@ function collectionFor(file) {
     return path.endsWith('/') ? file.startsWith(path) && /^[a-z0-9_-]+\.json$/i.test(file.slice(path.length)) : path === file;
   });
 }
-async function collectionRows(db) {
+async function collectionRows(db, metadataOnly = false) {
   await db.prepare(`CREATE TABLE IF NOT EXISTS admin_collections (
     path TEXT PRIMARY KEY, feature TEXT NOT NULL, revision INTEGER NOT NULL,
     title TEXT NOT NULL, draft TEXT NOT NULL, queued INTEGER, snapshot TEXT)`).bind().run();
@@ -22,6 +22,7 @@ async function collectionRows(db) {
     time TEXT, actor TEXT, feature TEXT, action TEXT, title TEXT)`).bind().run();
   await db.prepare(`CREATE TABLE IF NOT EXISTS admin_builds (
     path TEXT PRIMARY KEY, revision INTEGER NOT NULL, started INTEGER NOT NULL, failure TEXT)`).bind().run();
+  if (metadataOnly) return (await db.prepare("SELECT path, feature, revision FROM admin_collections").bind().all()).results;
   return (await db.prepare(`SELECT c.*, b.started, b.failure FROM admin_collections c
     LEFT JOIN admin_builds b ON c.path=b.path AND c.revision=b.revision`).bind().all()).results;
 }

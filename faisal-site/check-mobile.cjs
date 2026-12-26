@@ -50,9 +50,10 @@ async function checkStudyUpdate(browser) {
     const dictionary = page.getByRole('dialog', { name: /Kamus Singkatan Latin/ });
     await dictionary.waitFor();
     await page.locator('#latinDictSearch').fill('ophth');
-    assert.ok(await page.locator('#latinDictBody .dict-row').count());
+    assert.ok(await dictionary.getByRole('button', { name: /^Salin / }).count());
     await page.keyboard.press('Escape');
     await dictionary.waitFor({ state: 'hidden' });
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'openDictBtn');
     await page.locator('#toggleEtiketBtn').click();
     await page.locator('#etiketPanel').waitFor();
     await page.locator('[data-field="qty"]').first().fill('14');

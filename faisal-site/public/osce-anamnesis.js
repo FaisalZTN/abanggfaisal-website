@@ -13,8 +13,8 @@
   const lightboxImg = document.getElementById('anLightboxImg');
   if (!dataEl || !openBtn || !reader) return;
 
-  const BLOCKS = JSON.parse(dataEl.textContent);
-  const ALL = BLOCKS.flatMap(b => b.scenarios);
+  let BLOCKS = dataEl.dataset.source ? [] : JSON.parse(dataEl.textContent);
+  let ALL = BLOCKS.flatMap(block => block.scenarios), request = null;
   let activeBlock = 'ALL';
   let query = '';
   let activeId = ALL[0]?.id || '';
@@ -82,9 +82,9 @@
 
   function renderDetail() {
     const list = filtered();
-    const sc = list.find(s => s.id === activeId) || ALL.find(s => s.id === activeId) || list[0];
+    const sc = list.find(s => s.id === activeId) || list[0];
     if (!sc) {
-      detail.innerHTML = '<p class="an-empty">Pilih skenario dari daftar di sebelah kiri.</p>';
+      detail.innerHTML = '<p class="an-empty">Tidak ada skenario yang cocok. Ubah filter atau kata kunci.</p>';
       return;
     }
     const idx = list.findIndex(s => s.id === sc.id);
@@ -146,15 +146,40 @@
     });
   }
 
-  function openReader() {
+  async function openReader() {
     reader.classList.add('is-open');
     reader.setAttribute('aria-hidden', 'false');
     document.body.classList.add('an-modal-open');
+    try { if (location.hash !== '#skenario-anamnesis') history.replaceState(null, '', '#skenario-anamnesis'); } catch (_) {}
+    closeBtn.focus();
+    if (!ALL.length) {
+      searchInput.disabled = true;
+      detail.textContent = 'Memuat skenario…';
+      try {
+        request ??= fetch(dataEl.dataset.source, { signal: AbortSignal.timeout(8000) }).then(response => {
+          if (!response.ok) throw Error('scenarios');
+          return response.json();
+        });
+        BLOCKS = await request;
+        ALL = BLOCKS.flatMap(block => block.scenarios);
+        activeId ||= ALL[0]?.id || '';
+      } catch {
+        request = null;
+        if (!reader.classList.contains('is-open')) return;
+        const retry = document.createElement('button');
+        retry.className = 'btn';
+        retry.textContent = 'Coba muat lagi';
+        retry.onclick = () => void openReader();
+        detail.replaceChildren('Skenario belum bisa dimuat. ', retry);
+        return;
+      } finally {
+        searchInput.disabled = false;
+      }
+    }
+    if (!reader.classList.contains('is-open')) return;
     renderTabs();
     renderSidebar();
     renderDetail();
-    try { if (location.hash !== '#skenario-anamnesis') history.replaceState(null, '', '#skenario-anamnesis'); } catch (_) {}
-    closeBtn.focus();
   }
 
   function closeReader() {

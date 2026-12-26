@@ -858,6 +858,15 @@ document.addEventListener("error", event => {
       } catch (_) {}
     }
 
+    function syncPublicTheme() {
+      try {
+        const saved = localStorage.getItem('theme') || localStorage.getItem('osce_sl4_theme');
+        if (saved === 'dark' || saved === 'light') state.theme = saved;
+      } catch {}
+      applyTheme();
+    }
+    window.addEventListener('storage', event => { if (event.key === 'theme' || !event.key) syncPublicTheme(); });
+
     function applyTheme() {
       document.documentElement.setAttribute("data-theme", state.theme);
       const btn = document.getElementById("themeToggleBtn");
@@ -1374,6 +1383,7 @@ document.addEventListener("error", event => {
 
     document.getElementById("themeToggleBtn").addEventListener("click", () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem('theme', state.theme); } catch {}
       applyTheme();
       saveState();
     });
@@ -1474,5 +1484,5 @@ document.addEventListener("error", event => {
     });
 
     // Init
-    applyTheme();
+    syncPublicTheme();
     renderTopic();

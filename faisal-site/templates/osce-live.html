@@ -1158,6 +1158,15 @@
       z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
+    dialog.modal-backdrop {
+      width: 100%; height: 100%; max-width: none; max-height: none;
+      margin: 0; border: 0; color: var(--text-primary);
+    }
+    @media (pointer: coarse), (max-width: 600px) {
+      button.btn-sm, button.skdi-chip, #themeToggleBtn, .examiner-prompt-form button {
+        min-width: 44px; min-height: 44px;
+      }
+    }
 
     .modal {
       width: 100%;
@@ -2668,6 +2677,7 @@
             </div>
             <button type="button" id="resumeAudio" class="btn-ghost" hidden>Aktifkan audio</button>
             <div id="audioNotice" role="status" hidden></div>
+            <button type="button" id="retryLiveAudio" class="btn-ghost" hidden>Sambungkan ulang suara</button>
             <div class="stage-controls">
               <button type="button" id="startSessionBtn" class="btn-primary">Mulai Konsultasi</button>
               <button type="button" id="muteBtn" class="btn-ghost" disabled>Matikan Mikrofon</button>
@@ -2809,7 +2819,7 @@
   </dialog>
 
   <!-- Completion Modal (Active Recall + Evaluasi) -->
-  <div id="doneModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+  <dialog id="doneModal" class="modal-backdrop" aria-labelledby="doneTitle">
     <div class="completion-layout">
     <div class="modal">
       <div class="modal-header">
@@ -2888,7 +2898,7 @@
         <a class="btn-primary" href="/study-support/qris-poster.webp" target="_blank" rel="noopener">Traktir admin kopi ↗</a>
       </aside>
     </div>
-  </div>
+  </dialog>
 
     </div>
   </div>
@@ -2902,7 +2912,7 @@
     </header>
     <div id="examPhotoContent"></div>
   </dialog>
-  <div id="examModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="examModalTitle">
+  <dialog id="examModal" class="modal-backdrop" aria-labelledby="examModalTitle">
     <div class="modal exam-modal">
       <div class="modal-header">
         <div>
@@ -2947,6 +2957,8 @@
         </div>
         <button type="button" id="endExamResumeBtn" class="btn-primary">Sudahi pemeriksaan</button>
       </div>
+    </div>
+  </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 </body>

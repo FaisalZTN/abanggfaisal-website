@@ -632,6 +632,25 @@ async function handleAdminPreviewAccount(request, env, url, path) {
       return row && (owner || permissions[row.feature]) ? quizResponse({state:row.state}) : quizResponse({error:'not_found'},404);
     }
     const allowed = collectionPermission(owner,permissions);
+    if (url.searchParams.get('count') === '1') {
+      const db = env.ADMIN_PREVIEW_DB;
+      const collections = await collectionRows(db, true);
+      let count = collections.filter(row => allowed(row.feature) && appliedVersions[row.path] !== row.revision).length;
+      if (allowed('cbt')) {
+        const store = await packageStore(db);
+        const banks = await store.prepare('SELECT count(*) AS count FROM admin_bank_names WHERE revision<>released').bind().first();
+        const packages = await store.prepare('SELECT count(*) AS count FROM admin_packages WHERE revision<>released').bind().first();
+        count += banks.count + packages.count;
+      }
+      const visible = ['recipes', 'cbt'].filter(feature => allowed(feature));
+      if (visible.length) {
+        const items = await db.prepare(`SELECT count(*) AS count FROM study_admin_items
+          WHERE feature IN (?,?) AND (published IS NULL OR json_extract(published,'$.content')<>content
+            OR json_extract(published,'$.title')<>title)`).bind(visible[0], visible[1] ?? null).first();
+        count += items.count;
+      }
+      return quizResponse({ count });
+    }
     const history=await env.ADMIN_PREVIEW_DB.prepare('SELECT item,actor,role,time FROM admin_changes WHERE seq IN (SELECT max(seq) FROM admin_changes GROUP BY item)').bind().all();
     const edits=new Map(history.results.map(row=>[row.item,row]));
     const pendingResponse=rows=>quizResponse(rows.map(row=>({...row,...edits.get(row.id),canDiscard:!row.queued && allowed(row.feature,'delete')})));

@@ -344,7 +344,7 @@ return [];
 }
 }
 let customCatalog = loadCustomCatalog();
-const STORAGE_THEME = 'osce_sl4_theme';
+const STORAGE_THEME = 'theme';
 const STORAGE_DRAFT = 'resep_generator_draft_v1';
 const STORAGE_SAVED = 'resep_generator_saved_v1';
 function todayISO() {
@@ -645,7 +645,7 @@ el.themeToggleBtn.setAttribute('aria-pressed', String(dark));
 }
 function syncTheme() {
 let saved = null;
-try { saved = localStorage.getItem(STORAGE_THEME); } catch {}
+try { saved = localStorage.getItem(STORAGE_THEME) || localStorage.getItem('osce_sl4_theme'); } catch {}
 applyTheme(saved === 'dark' || (saved !== 'light' && systemDark.matches));
 }
 syncTheme();
@@ -655,9 +655,12 @@ applyTheme(nextDark);
 try { localStorage.setItem(STORAGE_THEME, nextDark ? 'dark' : 'light'); } catch {}
 });
 systemDark.addEventListener('change', syncTheme);
+window.addEventListener('storage', event => { if (event.key === STORAGE_THEME || !event.key) syncTheme(); });
 // Toast
 let toastTimer = null;
 function showToast(msg) {
+const activeDialog = document.querySelector('dialog[open]');
+(activeDialog || document.body).append(el.toast);
 el.toast.textContent = msg;
 el.toast.classList.add('show');
 clearTimeout(toastTimer);
@@ -1675,8 +1678,27 @@ function canExportPrescription() {
 const savePngBtn = document.getElementById('savePngBtn');
 savePngBtn.addEventListener('click', () => { if (canExportPrescription()) void savePaperPng(savePngBtn); });
 
+function fitsQuarterSheet() {
+  const probe = document.createElement('div');
+  probe.className = 'rx-sheet-grid rx-print-probe';
+  probe.setAttribute('aria-hidden', 'true');
+  probe.append(el.paperContainer.firstElementChild.cloneNode(true));
+  document.body.append(probe);
+  const fits = probe.firstElementChild.getBoundingClientRect().height <= 139 * 96 / 25.4 + 1;
+  probe.remove();
+  return fits;
+}
+
 el.printBtn.addEventListener('click', () => {
-if (canExportPrescription()) window.print();
+if (!canExportPrescription()) return;
+if (state.printMode === 'grid' && !fitsQuarterSheet()) {
+  openConfirm('Resep melebihi seperempat A4', 'Isi resep bisa berlanjut ke halaman kedua. Gunakan mode tunggal agar seluruh isi tetap terbaca.', 'Cetak tunggal', () => {
+    el.modeSingleBtn.click();
+    window.print();
+  });
+  return;
+}
+window.print();
 });
 el.resetBtn.addEventListener('click', () => {
 openConfirm(
@@ -1802,31 +1824,33 @@ if (!rows.length) {
 body.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:16px;">Tidak ada istilah yang cocok.</td></tr>';
 return;
 }
-body.innerHTML = rows.map(([abbr, lat, mean, cat]) => `<tr class="dict-row" data-copy-abbr="${escapeHtml(abbr)}"><td class="dict-abbr">${escapeHtml(abbr)}</td><td class="dict-lat">${escapeHtml(lat)}</td><td>${escapeHtml(mean)}</td><td><span class="dict-cat">${escapeHtml(cat)}</span></td></tr>`).join('');
-body.querySelectorAll('tr[data-copy-abbr]').forEach((tr) => {
-tr.addEventListener('click', () => {
-const txt = tr.dataset.copyAbbr.split('/')[0].trim();
-copyText(txt);
-showToast(`Disalin: ${txt}`);
-});
-});
+body.innerHTML = rows.map(([abbr, lat, mean, cat]) => `<tr class="dict-row" data-copy-abbr="${escapeHtml(abbr)}"><td class="dict-abbr"><button type="button" class="dict-copy" aria-label="Salin ${escapeHtml(abbr)}">${escapeHtml(abbr)}</button></td><td class="dict-lat">${escapeHtml(lat)}</td><td>${escapeHtml(mean)}</td><td><span class="dict-cat">${escapeHtml(cat)}</span></td></tr>`).join('');
 }
-function openDict() {
-modal.classList.add('open');
-renderFilters();
-renderRows();
-setTimeout(() => search.focus(), 50);
-}
-function closeDict() {
-modal.classList.remove('open');
-}
-['openDictBtn', 'openDictHeadBtn'].forEach((id) => {
-const btn = document.getElementById(id);
-if (btn) btn.addEventListener('click', openDict);
+body.addEventListener('click', async event => {
+  const row = event.target.closest('tr[data-copy-abbr]');
+  if (!row) return;
+  const text = row.dataset.copyAbbr.split('/')[0].trim();
+  await copyText(text);
 });
-closeBtn.addEventListener('click', closeDict);
-modal.addEventListener('click', (e) => { if (e.target === modal) closeDict(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeDict(); });
+let dictionaryOpener;
+function openDict(event) {
+  dictionaryOpener = event.currentTarget;
+  renderFilters();
+  renderRows();
+  modal.showModal();
+  search.focus();
+}
+for (const id of ['openDictBtn', 'openDictHeadBtn']) {
+  document.getElementById(id)?.addEventListener('click', openDict);
+}
+closeBtn.addEventListener('click', () => modal.close());
+modal.addEventListener('close', () => dictionaryOpener?.focus({ preventScroll: true }));
+modal.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  event.preventDefault();
+  modal.close();
+});
+modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
 search.addEventListener('input', renderRows);
 })();
 

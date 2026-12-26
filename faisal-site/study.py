@@ -194,7 +194,7 @@ def build_study(root, output, write, head, escape, render_article, preview=False
     write(KSI_ATLAS_PATH, 'Atlas efloresensi', 'Skema lesi kulit untuk latihan OSCE Blok KSI.',
           render_ksi_atlas(escape), 'study')
     write(BASE + 'belajar-osce/', 'Belajar OSCE', 'Pilih semester dan blok untuk membuka Modul Skill Lab.',
-          render_osce(catalogue, escape), 'study')
+          render_osce(catalogue, escape, output), 'study')
 
     write(BASE + 'skdi/', 'Database SKDI',
           'Daftar penyakit dan topik klinis berdasarkan kompetensi dokter.', """
@@ -464,7 +464,7 @@ def render_osce_materials(catalogue, materials, write, e, render_article, previe
         raise ValueError(f'ID materi OSCE tidak ditemukan di katalog: {", ".join(sorted(unknown))}')
 
 
-def render_osce(catalogue, e):
+def render_osce(catalogue, e, output):
     root = Path(__file__).parent
     cases = (root / 'content/osce-anamnesis.json').read_text(encoding='utf-8')
     blocks_data = json.loads(cases)
@@ -515,7 +515,11 @@ def render_osce(catalogue, e):
                       f'<p class="osce-module">Modul Skill Lab {semester - 1}</p>{content}</div>')
 
     reader = (root / 'osce-anamnesis.html').read_text(encoding='utf-8').replace('@@ANAMNESIS_COUNT@@', str(total_cases))
-    cases = cases.replace('<', r'\u003c')
+    data = json.dumps(blocks_data, ensure_ascii=False, separators=(',', ':')).encode()
+    filename = 'osce-anamnesis-' + hashlib.sha256(data).hexdigest()[:16] + '.json'
+    script_version = hashlib.sha256((root / 'public/osce-anamnesis.js').read_bytes()).hexdigest()[:12]
+    (output / 'generated').mkdir(exist_ok=True)
+    (output / 'generated' / filename).write_bytes(data)
     return f'''
     <link rel="stylesheet" href="/osce-anamnesis.css">
     <div class="public-editorial study-osce" data-study-osce>
@@ -535,8 +539,8 @@ def render_osce(catalogue, e):
       </div>
     </div>
     {reader}
-    <script id="anamnesis-data" type="application/json">{cases}</script>
-    <script src="/osce-anamnesis.js" defer></script>'''
+    <meta id="anamnesis-data" data-source="/generated/{filename}">
+    <script src="/osce-anamnesis.js?v={script_version}" defer></script>'''
 
 
 def block_selector(blocks, current, e):

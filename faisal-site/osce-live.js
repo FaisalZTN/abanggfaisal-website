@@ -14,7 +14,7 @@
   }
   function sync() {
     let saved = null;
-    try { saved = localStorage.getItem('osce_sl4_theme'); } catch (e) {}
+    try { saved = localStorage.getItem('theme') || localStorage.getItem('osce_sl4_theme'); } catch (e) {}
     apply(saved === 'dark' || (saved !== 'light' && system.matches));
   }
   sync();
@@ -25,12 +25,12 @@
       btn.addEventListener('click', () => {
         const nextDark = root.dataset.theme !== 'dark';
         apply(nextDark);
-        try { localStorage.setItem('osce_sl4_theme', nextDark ? 'dark' : 'light'); } catch (e) {}
+        try { localStorage.setItem('theme', nextDark ? 'dark' : 'light'); } catch (e) {}
       });
     }
   });
   system.addEventListener('change', sync);
-  window.addEventListener('storage', event => { if (event.key === 'osce_sl4_theme') sync(); });
+  window.addEventListener('storage', event => { if (event.key === 'theme' || !event.key) sync(); });
 })();
 (function () {
   'use strict';
@@ -433,9 +433,11 @@
   }
 
   function setStatus(kind, label) {
+    document.getElementById('retryLiveAudio').hidden = kind !== 'fallback' || location.protocol === 'file:';
     el.statusChip.hidden = kind === 'idle';
     el.statusChip.className = 'status-badge' + (kind === 'live' ? ' live' : kind === 'error' ? ' error' : '');
     el.statusText.textContent = label;
+    refreshVisualizer();
   }
 
   function escapeHtml(str) {
@@ -2030,6 +2032,8 @@
     }
     renderExamModalTable();
     el.examModal.classList.add('open');
+    el.examModal.showModal();
+    el.examRequestInput.focus({ preventScroll: true });
     document.body.classList.add('modal-open');
     state.liveExam = location.protocol !== 'file:';
     state.examListening = !state.muted;
@@ -2057,6 +2061,7 @@
     state.isExaminerSpeaking = false;
     state.lastPlaybackEndedAt = Date.now();
     el.examModal.classList.remove('open');
+    if (el.examModal.open) el.examModal.close();
     if (!el.doneModal.classList.contains('open')) document.body.classList.remove('modal-open');
 
     if (announce) {
@@ -2237,8 +2242,29 @@
     if (changed) renderChecklist();
   }
 
-  function switchScenario(id) {
-    if (id === state.activeScenarioId) return;
+  let scenarioRequest = 0;
+  async function switchScenario(id) {
+    const request = ++scenarioRequest;
+    el.scenarioGrid.removeAttribute('aria-busy');
+    if (id === state.activeScenarioId) return false;
+    const scenario = SCENARIOS.find(item => item.id === id);
+    if (!scenario) return false;
+    if (scenario.detailsUrl) {
+      el.scenarioGrid.setAttribute('aria-busy', 'true');
+      try {
+        const response = await fetch(scenario.detailsUrl, { signal: AbortSignal.timeout(8000) });
+        if (!response.ok) throw Error('scenario');
+        const details = await response.json();
+        if (details.id !== id) throw Error('scenario');
+        Object.assign(scenario, details, { detailsUrl: null });
+      } catch {
+        if (request === scenarioRequest) showToast('Skenario belum bisa dimuat. Pilih ulang untuk mencoba lagi.');
+        return false;
+      } finally {
+        if (request === scenarioRequest) el.scenarioGrid.removeAttribute('aria-busy');
+      }
+      if (request !== scenarioRequest) return false;
+    }
     stopSession();
     state.activeScenarioId = id;
     delete state.checkedItems[id];
@@ -2265,6 +2291,7 @@
     el.stageCaption.textContent = 'Skenario berganti. Tekan Mulai Konsultasi untuk berbicara dengan pasien.';
     renderScenarios();
     renderActiveScenario();
+    return true;
   }
 
   function readDuration() {
@@ -2417,6 +2444,7 @@
     el.recallForm.hidden = false;
     el.evalResults.hidden = true;
     el.doneModal.classList.add('open');
+    el.doneModal.showModal();
     document.body.classList.add('modal-open');
     el.guessDxInput.focus({preventScroll: true});
     el.doneModal.querySelector('.completion-layout').scrollTop = 0;
@@ -2482,6 +2510,7 @@
     renderKey();
   }
 
+  let refreshVisualizer = () => {};
   function startVisualizer() {
     const canvas = el.audioCanvas;
     const ctx = canvas.getContext('2d');
@@ -2489,6 +2518,22 @@
     let phase = 0;
     let changedAt = 0;
     const waveform = new Uint8Array(128);
+    let visible = true;
+    const shouldAnimate = () => visible && !document.hidden && !reduceMotion.matches && state.sessionActive;
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      refresh();
+    });
+    observer.observe(canvas);
+    const refresh = () => {
+      cancelAnimationFrame(state.rafId);
+      state.rafId = null;
+      if (!shouldAnimate()) portrait.classList.remove('talking');
+      draw();
+    };
+    document.addEventListener('visibilitychange', refresh);
+    reduceMotion.addEventListener('change', refresh);
+    refreshVisualizer = refresh;
 
     function draw() {
       const w = canvas.width;
@@ -2530,8 +2575,7 @@
         let amp = 0.08;
         if (hasRealAudio) amp = Math.max(0.08, freqBuf[i % freqBuf.length] / 255);
         else if (state.isSpeakingSim) amp = 0.25 + 0.55 * Math.abs(Math.sin(phase * 1.8 + i * 0.45));
-        else if (state.sessionActive) amp = 0.1 + 0.1 * Math.sin(phase + i * 0.35);
-        else amp = 0.06 + 0.03 * Math.sin(phase + i * 0.3);
+        else if (shouldAnimate()) amp = 0.1 + 0.1 * Math.sin(phase + i * 0.35);
 
         const barH = Math.max(6, amp * (h - 22));
         const x = gap + i * (barW + gap);
@@ -2540,7 +2584,7 @@
         ctx.roundRect ? ctx.roundRect(x, y, barW, barH, 3) : ctx.rect(x, y, barW, barH);
         ctx.fill();
       }
-      state.rafId = requestAnimationFrame(draw);
+      state.rafId = shouldAnimate() ? requestAnimationFrame(draw) : null;
     }
     if (state.rafId) cancelAnimationFrame(state.rafId);
     draw();
@@ -2696,12 +2740,12 @@
     await connectLive(id, sc, payload);
   }
 
-  function useBrowserFallback() {
+  function useBrowserFallback(message = 'Koneksi suara pasien terputus.') {
     cleanupMedia();
     resumeAudio.hidden = true;
     el.startSessionBtn.disabled = false;
     el.muteBtn.disabled = true;
-    showToast('Kuota suara server sedang sibuk. Beralih ke suara browser.');
+    showToast(message + ' Beralih ke suara browser.');
     startBrowserSimSession();
   }
 
@@ -2712,6 +2756,7 @@
     el.startSessionBtn.disabled = false;
     if (!state.sessionActive) el.startSessionBtn.textContent = 'Batalkan';
     let auth;
+    let failure = 'Jaringan ke layanan suara tidak merespons.';
     const requestToken = () => fetch(SITE_CONFIG.tokenEndpoint, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload), signal: AbortSignal.timeout(10000)
@@ -2738,11 +2783,17 @@
         const next = liveModels[liveModels.indexOf(payload.model) + 1];
         if (next) return connectLive(id, sc, { ...payload, model: next });
       }
-      if (!res.ok) throw new Error('token');
+      if (!res.ok) {
+        failure = res.status === 429 || auth?.error === 'provider_quota'
+          ? 'Batas sesi atau kuota suara sedang penuh.'
+          : 'Layanan suara sedang tidak tersedia.';
+        throw new Error('token');
+      }
+      failure = 'Layanan suara mengirim respons yang tidak dapat digunakan.';
       if (!auth.token?.startsWith('auth_tokens/') || liveModels.indexOf(auth.model) < liveModels.indexOf(payload.model) || !auth.voice) throw new Error('token');
     } catch {
       if (id !== sessionId) return;
-      useBrowserFallback();
+      useBrowserFallback(failure);
       return;
     }
     if (id !== sessionId) return;
@@ -2759,6 +2810,10 @@
       }
     } catch {
       if (id !== sessionId) return;
+      if (state.sessionActive) {
+        useBrowserFallback('Izin mikrofon belum tersedia.');
+        return;
+      }
       stopSession();
       setStatus('error', 'Mikrofon tidak tersedia');
       el.stageCaption.textContent = 'Periksa izin mikrofon di browser, lalu mulai lagi.';
@@ -2970,7 +3025,7 @@
     }
     if (/\b(?:umur|usia)\w*/.test(question)) answers.push(companion ? null : sc.demographics.match(/\d+\s*tahun/i)?.[0]);
     if (/pekerjaan|kerja apa|bekerja sebagai/.test(question)) answers.push(companion ? null : sc.demographics.split('·')[1]?.trim());
-    if (/alamat|tinggal di|domisili/.test(question)) answers.push(companion ? null : sc.systemPrompt.match(/Alamat:\s*([^;\n]+)/i)?.[1]);
+    if (/alamat|tinggal di|domisili/.test(question)) answers.push(companion ? null : sc.systemPrompt.match(/Alamat:\s*([^;\n]+)/i)?.[1] || parseScenarioDemographics(sc).address);
     if (answers.length) return answers.some(Boolean) ? answers.filter(Boolean).join(', ') + ', Dok.' : 'Maksudnya data pasien, Dok?';
 
     if (!/lokasi|di\s*mana|sebelah|bagian|sejak|kapan|berapa|durasi|keluhan lain|menjalar|seperti apa|skala|pencetus/.test(question)
@@ -3207,13 +3262,12 @@
     });
   }
 
-  el.randomBtn.addEventListener('click', () => {
+  el.randomBtn.addEventListener('click', async () => {
     const pool = getFilteredScenarios();
     if (!pool.length) return;
     const choices = pool.length > 1 ? pool.filter(s => s.id !== state.activeScenarioId) : pool;
     const pick = choices[Math.floor(Math.random() * choices.length)];
-    switchScenario(pick.id);
-    showToast(`Stasi acak: ${pick.patientName} (${pick.blockCode})`);
+    if (await switchScenario(pick.id)) showToast(`Stasi acak: ${pick.patientName} (${pick.blockCode})`);
   });
 
   el.toggleGridBtn.addEventListener('click', () => {
@@ -3223,11 +3277,23 @@
     el.toggleGridBtn.setAttribute('aria-expanded', String(state.gridExpanded));
   });
 
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !photoDialog.open) {
-      closeResults();
-      if (state.examModalOpen) closeExamModalAndResume(true);
+  el.doneModal.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeResults();
+  });
+  el.examModal.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeExamModalAndResume(true);
+  });
+  document.getElementById('retryLiveAudio').addEventListener('click', () => {
+    if (!state.sessionActive || state.engine !== 'browser-sim') return;
+    if (state.recognition) {
+      const recognition = state.recognition;
+      state.recognition = null;
+      recognition.abort();
     }
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    void startGeminiLiveSession();
   });
   window.addEventListener('pagehide', () => stopSession());
   el.startSessionBtn.addEventListener('click', () => {
@@ -3375,6 +3441,10 @@
 
   function closeResults() {
     el.doneModal.classList.remove('open');
+    if (el.doneModal.open) {
+      el.doneModal.close();
+      if (document.activeElement === document.body) el.startSessionBtn.focus({ preventScroll: true });
+    }
     if (!state.examModalOpen) document.body.classList.remove('modal-open');
   }
   el.closeDoneBtn.addEventListener('click', closeResults);
