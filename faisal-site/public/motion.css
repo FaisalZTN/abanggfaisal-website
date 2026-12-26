@@ -90,8 +90,8 @@
     }
     details[open]::details-content { block-size: auto; opacity: 1; }
 
-    /* Large recipe tables should take their final layout in a single step. */
-    .resep-list details::details-content {
+    /* Dense study panels and recipe tables take their final layout in a single step. */
+    :is(.resep-list details, .study-material-disclosures details, #arsip-kelas)::details-content {
       block-size: auto;
       opacity: 1;
       overflow: visible;
@@ -99,8 +99,8 @@
     }
 
     /* Fade the content while its height stays at its natural size. */
-    :is(.study-material-disclosures > section > details, .study-module-chapters,
-        .study-schedule-disclosures > details, details.study-shortcuts-more,
+    :is(.study-module-chapters,
+        .study-schedule-disclosures > details:not(#arsip-kelas), details.study-shortcuts-more,
         details#sumber-belajar, details#beri-masukan, details#dukungan) {
       &::details-content {
         block-size: auto;
