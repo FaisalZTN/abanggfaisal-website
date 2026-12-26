@@ -1317,16 +1317,18 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             for target, icon, label, description in features
         )
         update_dialog = (
-            '<dialog class="study-update-dialog" data-study-update="latihan-dan-navigasi" aria-labelledby="study-update-title">'
-            '<div class="study-update-header"><h2 id="study-update-title">Pembaruan Ruang Belajar</h2>'
+            '<dialog class="study-update-dialog" data-study-update="2026-12-26" aria-labelledby="study-update-title">'
+            '<div class="study-update-header"><div><h2 id="study-update-title">Pembaruan Ruang Belajar</h2>'
+            '<time class="meta" datetime="2026-12-26">26 Desember 2026</time></div>'
             '<form method="dialog"><button class="study-update-close" type="submit" aria-label="Tutup" autofocus>'
             '<span aria-hidden="true">×</span></button></form></div>'
             '<dl class="study-update-list">'
-            '<div><dt>Generator Resep</dt><dd>Signa dan etiket mengikuti sediaan. Cetak empat salinan per A4 jika resep muat.</dd></div>'
-            '<div><dt>OSCE Live</dt><dd>42 skenario dengan rincian yang dimuat saat dipilih. Sambungkan ulang suara saat koneksi terputus.</dd></div>'
+            '<div><dt>Prioritas Ujian</dt><dd>Buka latihan praktikum, ujian praktikum, dan pretest Patologi Anatomi dari satu tempat.</dd></div>'
+            '<div><dt>Belajar OSCE</dt><dd>Tautan langsung ke skenario anamnesis sudah diperbaiki.</dd></div>'
+            '<div><dt>Resep Penyakit</dt><dd>Buka Generator Resep dari halaman penyakit. Tautan panduan resmi Glaukoma juga sudah diperbarui.</dd></div>'
             '</dl><div class="study-update-actions">'
             '<a class="btn" href="/ruang-belajar/generator-resep/">Buka Generator Resep</a>'
-            '<a class="study-update-link" href="/ruang-belajar/osce-live/">Lihat OSCE Live</a>'
+            '<a class="study-update-link" href="/ruang-belajar/belajar-osce/#skenario-anamnesis">Lihat skenario OSCE</a>'
             '<button class="study-update-dismiss" type="button" data-dismiss-study-update>'
             'Jangan tampilkan lagi</button></div></dialog>'
         ) if base == BASE else ''
