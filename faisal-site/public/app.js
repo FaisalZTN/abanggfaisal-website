@@ -1359,24 +1359,95 @@ function initializePage(signal) {
   if (recipeFilter) {
     const input = recipeFilter.querySelector('input');
     const status = recipeFilter.querySelector('[role="status"]');
-    const rows = Array.from(document.querySelectorAll('[data-recipe-search-row]'), row => ({
-      row, words: studySearchWords([
-        row.querySelector('summary')?.textContent || '',
-        ...Array.from(row.querySelectorAll('.resep-drug-name strong'), drug => drug.textContent)
-      ].join(' '))
+    const chips = recipeFilter.querySelector('.resep-chips');
+    const expand = recipeFilter.querySelector('[data-recipe-expand]');
+    const groups = [...document.querySelectorAll('.resep-results > section')].map(section => ({
+      section,
+      label: section.querySelector('h2').textContent,
+      rows: [...section.querySelectorAll('[data-recipe-search-row]')].map(row => ({
+        row,
+        details: row.querySelector('details'),
+        words: studySearchWords(row.textContent),
+      })),
     }));
-    if (rows.length) {
-      recipeFilter.hidden = false;
-      input.addEventListener('input', () => {
-        const terms = studySearchWords(input.value);
-        let count = 0;
-        for (const { row, words } of rows) {
-          row.hidden = !terms.every(term => words.some(word => word.includes(term)));
-          if (!row.hidden) count++;
+    const allRows = groups.flatMap(group => group.rows);
+    let selected = null;
+    let expanded = false;
+    function filterRecipes() {
+      const terms = studySearchWords(input.value);
+      let count = 0;
+      for (const group of groups) {
+        let matches = 0;
+        for (const { row, words, details } of group.rows) {
+          row.hidden = (selected !== null && selected !== group) ||
+            !terms.every(term => words.some(word => word.includes(term)));
+          if (row.hidden) details.open = false;
+          else matches++;
         }
-        status.textContent = !terms.length ? '' : count ? count + ' resep ditemukan' : 'Tidak ada resep yang cocok.';
+        group.section.hidden = matches === 0;
+        count += matches;
+      }
+      expand.disabled = count === 0;
+      status.textContent = count ? 'Menampilkan ' + count + ' dari ' + allRows.length + ' penyakit.'
+        : 'Tidak ada penyakit atau obat yang cocok.';
+      for (const [i, chip] of [...chips.children].entries()) {
+        chip.setAttribute('aria-pressed', String((groups[i - 1] ?? null) === selected));
+      }
+    }
+    function expandRecipes(open) {
+      expanded = open;
+      for (const { row, details } of allRows) {
+        if (open) details.removeAttribute('name');
+        details.open = open && !row.hidden;
+        if (!open) details.setAttribute('name', 'resep-penyakit');
+      }
+      expand.textContent = open ? 'Tutup semua' : 'Buka semua';
+    }
+    if (allRows.length) {
+      for (const group of [null, ...groups]) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.textContent = (group?.label || 'Semua') + ' ' + (group?.rows.length ?? allRows.length);
+        chip.addEventListener('click', () => {
+          selected = group;
+          if (expanded) expandRecipes(false);
+          filterRecipes();
+        }, { signal });
+        chips.append(chip);
+      }
+      recipeFilter.hidden = false;
+      expandRecipes(false);
+      filterRecipes();
+      expand.addEventListener('click', () => expandRecipes(!expanded), { signal });
+      input.addEventListener('input', () => {
+        if (expanded) expandRecipes(false);
+        filterRecipes();
+      }, { signal });
+      recipeFilter.querySelector('[data-recipe-reset]').addEventListener('click', () => {
+        input.value = '';
+        selected = null;
+        expandRecipes(false);
+        filterRecipes();
+        input.focus();
       }, { signal });
     }
+  }
+  for (const button of document.querySelectorAll('[data-copy-rx]')) {
+    button.hidden = false;
+    let feedback;
+    button.addEventListener('click', async () => {
+      const text = [...button.closest('.resep-rx').querySelectorAll('code')]
+        .map(line => line.textContent.trim()).join('\n');
+      clearTimeout(feedback);
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'Resep disalin';
+      } catch {
+        button.textContent = 'Gagal menyalin';
+      }
+      feedback = setTimeout(() => { button.textContent = 'Salin resep'; }, 1800);
+    }, { signal });
+    signal.addEventListener('abort', () => clearTimeout(feedback), { once: true });
   }
   const unifiedSearch = document.querySelector('#study-search');
   if (unifiedSearch) {

@@ -89,7 +89,7 @@ class PublishedContentTests(unittest.TestCase):
         self.assertIn('<code><b>R/</b> A &amp; B</code>', html)
         self.assertEqual(html.count('<code><b>S.</b> Aturan</code>'), 2)
         for title in ('Terapi A', 'Terapi B'):
-            self.assertIn(f'class="resep-rx"><h3>{title}</h3>', html)
+            self.assertIn(f'class="resep-rx-head"><h3>{title}</h3>', html)
 
     def test_repository_content_is_valid_and_complete(self):
         blocks = {'ksi': {}}

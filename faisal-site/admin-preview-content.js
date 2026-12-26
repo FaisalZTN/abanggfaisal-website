@@ -1,4 +1,5 @@
 const previewRecipePath = '/ruang-belajar/resep/';
+const previewRecipeSkdi = /* BUILD_RECIPE_SKDI */ {};
 const previewImagePath = '/quiz-images/admin-preview/';
 const adminImagePath = '/api/study-account/admin-preview/images/';
 const previewImageKey = /^[a-f0-9]{64}\.(?:jpg|png|webp)$/;
@@ -114,7 +115,8 @@ function previewRenderRecipe(recipe) {
     '<span>Dosis dan aturan pakai</span><span>Durasi</span></div><ul class="resep-drugs">' +
     regimen.drugs.map(renderDrug).join('') + '</ul></article>').join('');
   const examples = recipe.regimens.filter(regimen => regimen.prescriptions?.length).map(regimen =>
-    '<article class="resep-rx"><h3>' + e(regimen.title) + '</h3><ol role="list">' +
+    '<article class="resep-rx"><div class="resep-rx-head"><h3>' + e(regimen.title) + '</h3>' +
+    '<button type="button" class="btn" data-copy-rx hidden>Salin resep</button></div><ol role="list">' +
     regimen.prescriptions.map(row => '<li><code>' + e(row.r) + '</code>\n<code>' + e(row.s) + '</code></li>').join('') +
     '</ol></article>').join('');
   const legacyGlaucomaPdf = 'https://jdih.kemkes.go.id/common/dokumen/KMK%20No.%20HK.01.07-MENKES-1488-2023%20ttg%20Pedoman%20Nasional%20Pelayanan%20Kedokteran%20Tata%20Laksana%20Glaukoma-signed.pdf';
@@ -148,20 +150,22 @@ function previewRenderRecipe(recipe) {
 
 function previewRenderRecipeIndex(recipes) {
   const e = previewEscape;
-  const chips = [], sections = [];
+  const sections = [];
   for (const [system, label] of Object.entries(previewRecipeSystems)) {
     const items = recipes.filter(recipe => recipe.system === system).sort((a, b) => a.title.localeCompare(b.title, 'id'));
     if (!items.length) continue;
-    chips.push('<a href="#resep-' + system + '">' + label + ' <small>' + items.length + '</small></a>');
-    const cards = items.map(recipe =>
-      '<li data-recipe-search-row><details><summary>' + e(recipe.title) + '</summary><div class="resep-panel"><p>' + e(recipe.summary) + '</p>' +
-      previewRenderRecipe(recipe) + '<a class="link-action" href="' + previewRecipePath + e(recipe.id) +
-      '/">Buka halaman ' + e(recipe.title) + '</a></div></details></li>').join('');
+    const cards = items.map(recipe => {
+      const level = previewRecipeSkdi[recipe.id];
+      const badge = level ? '<span class="resep-skdi">SKDI ' + e(level) + '</span>' : '';
+      return '<li data-recipe-search-row><details><summary><span>' + e(recipe.title) + '</span>' + badge +
+        '</summary><div class="resep-panel"><p>' + e(recipe.summary) + '</p>' +
+        previewRenderRecipe(recipe) + '<a class="link-action" href="' + previewRecipePath + e(recipe.id) +
+        '/">Buka halaman ' + e(recipe.title) + '</a></div></details></li>';
+    }).join('');
     sections.push('<section id="resep-' + system + '" aria-labelledby="resep-' + system + '-title"><h2 id="resep-' +
       system + '-title">' + label + '</h2><ul class="resep-list">' + cards + '</ul></section>');
   }
-  return chips.length ? '<nav class="resep-chips" aria-label="Sistem organ">' + chips.join('') + '</nav>' + sections.join('') :
-    '<p>Belum ada resep yang diterbitkan.</p>';
+  return sections.join('') || '<p>Belum ada resep yang diterbitkan.</p>';
 }
 
 async function publishedRecipes(env, id) {
@@ -202,12 +206,11 @@ async function servePreviewRecipe(request, env, url) {
   if(id && !recipes.length)return new Response('Resep diarsipkan.',{status:404});
   const shell = await env.ASSETS.fetch(new Request(new URL(previewRecipePath,url)));
   if (!shell.ok) return shell;
-  const rewriter = new HTMLRewriter()
-    .on('.resep-chips', {element: el => el.remove()})
-    .on('.study-resep section[id^="resep-"]', {element: el => el.remove()});
+  const rewriter = new HTMLRewriter();
   if (id) {
     const recipe = recipes[0];
     rewriter
+      .on('.resep-toolbar, .resep-results, .resep-ref-strip', {element: el => el.remove()})
       .on('title', {element: el => el.setInnerContent('Resep ' + recipe.title + ' — abanggfaisal.')})
       .on('link[rel="canonical"]', {element: el => el.setAttribute('href',url.origin + previewRecipePath + id + '/')})
       .on('.study-resep .link-action', {element: el => {
@@ -224,7 +227,7 @@ async function servePreviewRecipe(request, env, url) {
       }})
       .on('.resep-disclaimer', {element: el => el.after(previewRenderRecipe(recipe), {html:true})});
   } else {
-    rewriter.on('.resep-disclaimer', {element: el => el.after(previewRenderRecipeIndex(recipes), {html:true})});
+    rewriter.on('.resep-results', {element: el => el.setInnerContent(previewRenderRecipeIndex(recipes), {html:true})});
   }
   const headers = new Headers(shell.headers);
   for (const name of ['ETag','Last-Modified','Content-Length','Content-Encoding']) headers.delete(name);

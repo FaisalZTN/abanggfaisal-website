@@ -1686,6 +1686,22 @@ async function checkPrescriptions(browser) {
         assert.equal(await page.locator('#resep-' + system + ' .resep-list summary').count(), count, system);
       }
       assert.equal(await page.locator('.resep-list summary').filter({ hasText: /^Blefaritis/ }).count(), 0, 'Blefaritis tanpa sumber tidak boleh tayang');
+      assert.match(await page.locator('#resep-tht summary').filter({ hasText: /^Sinusitis/ }).textContent(), /SKDI 3A/);
+      const filter = page.locator('[data-recipe-filter]');
+      const search = filter.getByRole('searchbox');
+      const skin = filter.getByRole('button', { name: 'Kulit 6', exact: true });
+      await skin.press('Enter');
+      assert.equal(await skin.getAttribute('aria-pressed'), 'true');
+      assert.equal(await page.locator('.resep-results section:visible').count(), 1);
+      await filter.getByRole('button', { name: 'Buka semua', exact: true }).press('Enter');
+      assert.equal(await page.locator('.resep-results details[open]').count(), 6);
+      await filter.getByRole('button', { name: 'Tutup semua', exact: true }).press('Enter');
+      assert.equal(await page.locator('.resep-results details[open]').count(), 0);
+      await filter.getByRole('button', { name: 'Reset', exact: true }).press('Enter');
+      await search.fill('glaukoma 3b');
+      assert.match(await filter.getByRole('status').textContent(), /1 dari 15/);
+      assert.equal(await page.locator('#resep-mata summary:visible').count(), 1);
+      await filter.getByRole('button', { name: 'Reset', exact: true }).press('Enter');
       const card = page.locator('.resep-list details').filter({ has: page.locator('summary', { hasText: /^Impetigo/ }) });
       if (width === 1440) {
         await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -1700,6 +1716,14 @@ async function checkPrescriptions(browser) {
       await card.locator('summary').press('Enter');
       assert.ok(await card.locator('.resep-review-banner').isVisible(), 'status tinjauan terlihat di indeks');
       assert.ok(await card.locator('.resep-rx').first().isVisible());
+      await page.evaluate(() => {
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+          writeText: async text => { window.copiedRecipe = text; },
+        } });
+      });
+      await card.getByRole('button', { name: 'Salin resep' }).first().press('Enter');
+      await card.getByRole('button', { name: 'Resep disalin' }).first().waitFor();
+      assert.match(await page.evaluate(() => window.copiedRecipe), /^R\//);
       if (width < 768) {
         const doses = card.locator('.resep-dose');
         assert.equal(await doses.locator('.resep-field-label').count(), await doses.count());
