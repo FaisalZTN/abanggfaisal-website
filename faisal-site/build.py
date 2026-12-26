@@ -4,6 +4,7 @@ from collection_build import apply_collections, sources
 from build_deps import ensure
 ensure()
 from study import build_study
+from study_prescriptions import RECIPE_SKDI
 from about_archive import render_archive
 from social import home_social_card, social_card
 from foundation import structured_data
@@ -698,7 +699,8 @@ quiz_worker = quiz_worker.replace('/* BUILD_MEDIA */ []', json.dumps([
     if image.suffix.lower() in {'.jpg','.jpeg','.png','.webp','.gif','.avif'}]))
 quiz_worker = quiz_worker.replace('/* BUILD_VERSIONS */ {}', json.dumps(collection_versions))
 quiz_worker = quiz_worker.replace('/* BUILD_COLLECTIONS */ {}', json.dumps(sources(P)))
-quiz_worker += '\n' + (P / 'admin-preview-content.js').read_text(encoding='utf-8') + '\n'
+quiz_worker += '\n' + (P / 'admin-preview-content.js').read_text(encoding='utf-8').replace(
+    '/* BUILD_RECIPE_SKDI */ {}', json.dumps(RECIPE_SKDI)) + '\n'
 quiz_worker += (P / 'study_account_worker.js').read_text(encoding='utf-8')
 quiz_worker = quiz_worker.replace('/* BUILD_RECIPE_BLOCKS */ {}', json.dumps({
     entry['id']: entry['title'] for source in (P / 'content/study-blocks').glob('*.json')

@@ -10,6 +10,14 @@ QUIZ_PATH = BASE + 'latihan-soal/'
 SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
 DATE = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}')
 SYSTEMS = (('mata', 'Mata'), ('tht', 'THT'), ('kulit', 'Kulit'))
+# SKDI 2012, as indexed in public/skdi-2012.json.
+RECIPE_SKDI = {
+    'blefaritis': '4A', 'glaukoma': '3B', 'hordeolum': '4A', 'keratitis': '3A',
+    'konjungtivitis': '4A', 'otitis-eksterna': '4A', 'otitis-media-akut': '4A',
+    'rinitis-alergika': '4A', 'rinitis-vasomotor': '4A', 'sinusitis': '3A',
+    'dermatitis-atopik': '4A', 'impetigo': '4A', 'lepra': '4A',
+    'pitiriasis-versikolor': '4A', 'tinea': '4A', 'varisela': '4A',
+}
 STATUSES = ('draft', 'published')
 REVIEW = {
     'berlaku': 'Sudah dicek dengan pedoman yang berlaku',
@@ -135,7 +143,8 @@ def render_example(regimen, e):
 
     rows = ''.join(f'<li><code>{line(x["r"])}</code>\n<code>{line(x["s"])}</code></li>\n'
                    for x in regimen['prescriptions'])
-    return (f'<article class="resep-rx"><h3>{e(regimen["title"])}</h3>'
+    return (f'<article class="resep-rx"><div class="resep-rx-head"><h3>{e(regimen["title"])}</h3>'
+            '<button type="button" class="btn" data-copy-rx hidden>Salin resep</button></div>'
             f'<ol role="list">{rows}</ol></article>')
 
 
@@ -208,21 +217,23 @@ def render_detail(item, blocks, treatment, write, e):
 
 def render_index(entries, treatments, write, e):
     groups = []
-    chips = []
     for system, label in SYSTEMS:
         group = sorted((x for x in entries if x['system'] == system), key=lambda x: x['title'].casefold())
         if not group:
             continue
-        chips.append(f'<a href="#resep-{system}">{e(label)} <small>{len(group)}</small></a>')
-        cards = ''.join(
-            f'<li data-recipe-search-row><details><summary>{e(x["title"])}</summary>'
-            f'<div class="resep-panel"><p>{e(x["summary"])}</p>{treatments[x["id"]]}'
-            f'<a class="link-action" href="{RESEP_PATH}{x["id"]}/">Buka halaman {e(x["title"])} @@arrow-right@@</a>'
-            '</div></details></li>' for x in group)
+        cards = []
+        for item in group:
+            level = RECIPE_SKDI.get(item['id'])
+            badge = f'<span class="resep-skdi">SKDI {e(level)}</span>' if level else ''
+            cards.append(
+                f'<li data-recipe-search-row><details><summary><span>{e(item["title"])}</span>{badge}</summary>'
+                f'<div class="resep-panel"><p>{e(item["summary"])}</p>{treatments[item["id"]]}'
+                f'<a class="link-action" href="{RESEP_PATH}{item["id"]}/">Buka halaman {e(item["title"])} @@arrow-right@@</a>'
+                '</div></details></li>')
+        cards = ''.join(cards)
         groups.append(f'<section id="resep-{system}" aria-labelledby="resep-{system}-title">'
                       f'<h2 id="resep-{system}-title">{e(label)}</h2><ul class="resep-list">{cards}</ul></section>')
-    body = ('<p>Belum ada resep yang diterbitkan.</p>' if not groups else
-            '<nav class="resep-chips" aria-label="Sistem organ">' + ''.join(chips) + '</nav>' + ''.join(groups))
+    body = ''.join(groups) or '<p>Belum ada resep yang diterbitkan.</p>'
     write(RESEP_PATH, 'Resep Penyakit',
           'Obat, dosis dewasa, dan contoh resep per penyakit untuk Blok Keluhan Sensoris dan Integumentum.', f'''
     <div class="public-editorial study-osce study-resep" data-study-resep>
@@ -232,12 +243,21 @@ def render_index(entries, treatments, write, e):
         <h1>Resep Penyakit</h1>
         <p>Pilihan obat, dosis dewasa, dan contoh resep per penyakit untuk Blok Keluhan Sensoris dan Integumentum.</p>
         <p class="resep-disclaimer" role="note"><strong>Materi belajar.</strong> {e(DISCLAIMER)}</p>
-        <div class="study-search" data-recipe-filter hidden>
-          <label for="recipe-search">Cari penyakit atau obat</label>
-          <input id="recipe-search" type="search" autocomplete="off">
+        <div class="study-search resep-toolbar" data-recipe-filter hidden>
+          <label for="recipe-search">Cari penyakit, obat, gejala, atau SKDI</label>
+          <div class="resep-toolbar-actions">
+            <input id="recipe-search" type="search" autocomplete="off">
+            <button type="button" class="btn" data-recipe-expand>Buka semua</button>
+            <button type="button" class="btn" data-recipe-reset>Reset</button>
+          </div>
+          <div class="resep-chips" role="group" aria-label="Filter sistem organ"></div>
           <p class="study-search-status" role="status"></p>
         </div>
-        {body}
+        <div class="resep-results">{body}</div>
+        <p class="resep-ref-strip"><strong>Daftar obat resmi</strong>
+          <a class="link-action" href="https://e-fornas.kemkes.go.id/guest/daftar-obat">e-Fornas Kemenkes RI</a>
+          <a class="link-action" href="https://satusehat.kemkes.go.id/kfa-browser">KFA Browser SatuSehat</a>
+        </p>
       </div></div>
     </div>''', 'study')
 
