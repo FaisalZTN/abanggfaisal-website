@@ -247,3 +247,8 @@ body :focus-visible { outline: 3px solid var(--accent-sage); outline-offset: 2px
   cursor: pointer;
 }
 :is(.module-kms, .module-knp) .theme-toggle-btn { float: right; margin-left: .5rem; }
+
+@media (pointer: coarse), (max-width: 600px) {
+  .osce-topbar button, #themeToggleBtn, #btnAllTwo, #btnReset,
+  .score-pill, .score-btn { min-width: 44px; min-height: 44px; }
+}

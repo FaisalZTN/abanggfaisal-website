@@ -12,7 +12,7 @@
 
   function sync() {
     let saved;
-    try { saved = localStorage.getItem('theme'); } catch {}
+    try { saved = localStorage.getItem('theme') || localStorage.getItem('osce_sl4_theme'); } catch {}
     apply(saved === 'dark' || (saved !== 'light' && system.matches));
   }
 

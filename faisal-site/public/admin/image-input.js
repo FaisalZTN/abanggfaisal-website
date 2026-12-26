@@ -33,24 +33,58 @@
     if(!res.ok)throw Error('Gambar gagal diunggah. Periksa izin dan coba lagi.');
     return res.json();
   };
-  const previews=new Map();
+  const previews = new Map();
+  function releasePreview(widget) {
+    const path = widget.previewPath;
+    widget.previewPath = null;
+    const entry = previews.get(path);
+    if (!entry) return;
+    entry.users.delete(widget);
+    if (!entry.users.size) {
+      previews.delete(path);
+      URL.revokeObjectURL(entry.url);
+    }
+  }
+  function retainPreview(widget, path, blob) {
+    if (widget.previewPath === path) return;
+    releasePreview(widget);
+    let entry = previews.get(path);
+    if (!entry && blob) {
+      entry = { url: URL.createObjectURL(blob), users: new Set() };
+      previews.set(path, entry);
+    }
+    if (entry) {
+      entry.users.add(widget);
+      widget.previewPath = path;
+    }
+  }
+  const previewUrl = path => previews.get(path)?.url || path;
   const ImageInput=window.createClass({
     getInitialState(){return {busy:false,drag:false,message:''};},
     async componentDidMount(){
       const {value,cover}=this.props;
-      if(!cover||!online||!value?.startsWith('/uploads/')||previews.has(value))return;
+      if (!cover || !online || !value?.startsWith('/uploads/')) return;
+      if (previews.has(value)) {
+        retainPreview(this, value);
+        return;
+      }
       try{
         const asset=await proxy('getMediaFile',{path:'faisal-site/public'+value});
-        if(!this.closed&&asset?.content){
+        if(!this.closed && this.props.value === value && asset?.content){
           const bytes=Uint8Array.from(atob(asset.content),c=>c.charCodeAt(0));
-          previews.set(value,URL.createObjectURL(new Blob([bytes])));
+          retainPreview(this, value, new Blob([bytes]));
           this.forceUpdate();
         }
       }catch{
         // A published file can still be served by the site's static assets.
       }
     },
-    componentWillUnmount(){this.closed=true;},
+    componentDidUpdate(previous){
+      if (previous.value === this.props.value || this.previewPath === this.props.value) return;
+      releasePreview(this);
+      void this.componentDidMount();
+    },
+    componentWillUnmount(){this.closed=true;releasePreview(this);},
     async upload(file){
       if(!file||this.state.busy||this.props.disabled)return;
       this.setState({busy:true,drag:false,message:'Menyiapkan gambar…'});
@@ -62,7 +96,7 @@
           const asset={path:'faisal-site/public/uploads/'+name,encoding:'base64',content:base64(new Uint8Array(await blob.arrayBuffer()))};
           await proxy('persistMedia',{asset});
           path='/uploads/'+name;
-          previews.set(path,URL.createObjectURL(blob));
+          if (!this.closed) retainPreview(this, path, blob);
         }else if(online){
           const res=await fetch(api+'/images',{method:'POST',body:blob});
           if(!res.ok)throw Error('Gambar gagal diunggah. Periksa izin dan coba lagi.');
@@ -78,7 +112,7 @@
       const {value,disabled,onChange}=this.props;
       const {drag,busy,message}=this.state;
       return h('div',{className:'upload-box'},
-        value&&h('img',{src:previews.get(value)||value,alt:'Pratinjau gambar'}),
+        value&&h('img',{src:previewUrl(value),alt:'Pratinjau gambar'}),
         !disabled&&h('button',{type:'button',className:'drop-area',disabled:busy,'data-drag':drag,
           onClick:()=>this.input.click(),onDragOver:e=>{e.preventDefault();this.setState({drag:true});},
           onDragLeave:()=>this.setState({drag:false}),onDrop:e=>{e.preventDefault();this.upload(e.dataTransfer.files[0]);}
@@ -91,7 +125,7 @@
     }
   });
   window.AdminImageInput=ImageInput;
-  window.adminImageURL=path=>previews.get(path)||path;
+  window.adminImageURL=previewUrl;
   CMS.registerWidget('journal-cover',window.createClass({
     render(){return h(ImageInput,{...this.props,cover:true});}
   }));

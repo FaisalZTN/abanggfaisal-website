@@ -129,7 +129,7 @@ theme_bootstrap = '''<script>
 (() => {
   let dark = matchMedia('(prefers-color-scheme: dark)').matches;
   try {
-    const saved = localStorage.getItem('theme');
+    const saved = localStorage.getItem('theme') || localStorage.getItem('osce_sl4_theme');
     if (saved === 'dark' || saved === 'light') dark = saved === 'dark';
     if (document.documentElement.dataset.journalReading && localStorage.getItem('journal-reading-mode') === 'standard') {
       delete document.documentElement.dataset.journalReading;
@@ -774,7 +774,18 @@ rx_page = (P / 'templates/generator-resep.html').read_text(encoding='utf-8')
 rx_page = rx_page.replace('@@RX_CSS@@', rx_css).replace('@@RX_JS@@', rx_js)
 write('/ruang-belajar/generator-resep/', 'Generator Resep',
       'Latihan menyusun dan mencetak resep untuk OSCE dengan katalog obat e-Fornas.', rx_page, 'study', standalone=True)
-live_js = (P / 'osce-live.js').read_text(encoding='utf-8').replace('/* SCENARIOS */ []', json.dumps(scenarios, ensure_ascii=False))
+live_catalogue = []
+live_list_fields = ('id', 'block', 'blockCode', 'patientName', 'neutralLabel', 'demographics',
+                    'skdi', 'isAllo', 'scenarioNo', 'source', 'sourceLabel', 'moduleReference')
+for scenario in scenarios:
+    if scenario['id'] == 'kms-07':
+        live_catalogue.append(scenario)
+        continue
+    url = asset('osce-case-' + scenario['id'] + '.json',
+                json.dumps(scenario, ensure_ascii=False, separators=(',', ':')).encode(), generated=True)
+    live_catalogue.append({**{k: scenario[k] for k in live_list_fields if k in scenario}, 'detailsUrl': url})
+live_js = (P / 'osce-live.js').read_text(encoding='utf-8').replace(
+    '/* SCENARIOS */ []', json.dumps(live_catalogue, ensure_ascii=False))
 live_url = asset('osce-live.js', live_js.encode(), generated=True)
 live_body = (P / 'templates/osce-live.html').read_text(encoding='utf-8').replace('@@LIVE_JS@@', live_url).replace('@@coffee@@', site_icon('coffee'))
 write('/ruang-belajar/osce-live/', 'OSCE Live', 'Latihan anamnesis interaktif dengan 42 skenario KMS, KSI, dan KNP, pemeriksaan, dan checklist.', live_body, 'study', standalone=True)

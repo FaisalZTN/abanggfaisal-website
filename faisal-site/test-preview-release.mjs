@@ -54,6 +54,9 @@ test('Decap preview: editor saves, owner reviews, publish permission checked aga
  assert.equal((await publicBank()).version,originalVersion);
  assert.equal((await send('owner','/release',{id:'recipes:blefaritis',revision:1})).status,422);
  const drafts=await (await send('owner','/pending')).json();
+ assert.deepEqual(await (await send('owner','/pending?count=1')).json(), {count:drafts.length});
+ const editorDrafts=await (await send('member','/pending')).json();
+ assert.deepEqual(await (await send('member','/pending?count=1')).json(), {count:editorDrafts.length});
  const change=drafts.find(x=>x.title==='Contoh uji');
  assert.ok(change.canPublish);
  assert.equal((await send('member','/release',change)).status,403);

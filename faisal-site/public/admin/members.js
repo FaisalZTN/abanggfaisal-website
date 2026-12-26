@@ -196,10 +196,16 @@ if (online || ['127.0.0.1','localhost'].includes(location.hostname)) {
     draftsLink.textContent = 'Tinjau draf';
     draftsLink.id='review-count';
     async function refreshCount() {
-      const rows=await fetch(endpoint+'/pending').then(r=>r.json()).catch(()=>null);
-      if (Array.isArray(rows)) {
-        draftsLink.textContent='Tinjau draf ('+rows.length+')';
-        homeDrafts.textContent=rows.length ? 'Tinjau '+rows.length+' draf' : 'Tinjau draf';
+      try {
+        const response = await fetch(endpoint + '/pending?count=1', { cache: 'no-store' });
+        if (!response.ok) return;
+        const payload = await response.json();
+        const count = Array.isArray(payload) ? payload.length : payload.count;
+        if (!Number.isSafeInteger(count) || count < 0) return;
+        draftsLink.textContent = count ? 'Tinjau draf (' + count + ')' : 'Tinjau draf';
+        homeDrafts.textContent = count ? 'Tinjau ' + count + ' draf' : 'Tinjau draf';
+      } catch {
+        // The review panel can still be opened to retry.
       }
     }
     draftsLink.setAttribute('aria-expanded','false');
