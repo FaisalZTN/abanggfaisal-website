@@ -5,9 +5,9 @@ const source = readFileSync('admin-changes.js','utf8')+'\n'+readFileSync('admin-
 const fixtureSource = source
   .replace('/* BUILD_MEDIA */ []','["ringkaspaham-logo.webp"]')
   .replace('/* BUILD_RECIPE_BLOCKS */ {}','{"ksi":"Keluhan Sensoris dan Integumentum"}');
-const {handleQuizAccount,quizHash,quizSignIn,adminAccess,quizCookie,servePreviewBank,servePreviewRecipe,publishedPreviewImage} = await import('data:text/javascript;base64,' +
-  Buffer.from(fixtureSource + '\nexport {handleQuizAccount,quizHash,quizSignIn,adminAccess,quizCookie,servePreviewBank,servePreviewRecipe,publishedPreviewImage};').toString('base64'));
-export {handleQuizAccount,quizHash,quizSignIn,adminAccess,quizCookie,servePreviewBank,servePreviewRecipe,publishedPreviewImage};
+const {handleQuizAccount,quizHash,quizSignIn,adminAccess,quizCookie,servePreviewBank,servePreviewRecipe,publishedPreviewImage,previewRenderRecipe} = await import('data:text/javascript;base64,' +
+  Buffer.from(fixtureSource + '\nexport {handleQuizAccount,quizHash,quizSignIn,adminAccess,quizCookie,servePreviewBank,servePreviewRecipe,publishedPreviewImage,previewRenderRecipe};').toString('base64'));
+export {handleQuizAccount,quizHash,quizSignIn,adminAccess,quizCookie,servePreviewBank,servePreviewRecipe,publishedPreviewImage,previewRenderRecipe};
 export function database(path=':memory:') {
   const sql = new DatabaseSync(path);
   if (!sql.prepare('PRAGMA user_version').get().user_version) {

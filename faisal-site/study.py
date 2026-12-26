@@ -507,7 +507,7 @@ def render_osce(catalogue, e, output):
                   @@arrow-right@@
                 </a></li></ul>''')
             content += f'''<ul class="osce-block-list osce-feedback-link" aria-label="Skenario Belajar Anamnesis">
-                <li><a href="#skenario-anamnesis" id="openAnamnesisBtn" role="button" aria-haspopup="dialog" aria-controls="anamnesisReader">
+                <li id="skenario-anamnesis"><a href="#skenario-anamnesis" id="openAnamnesisBtn" role="button" aria-haspopup="dialog" aria-controls="anamnesisReader">
                   <span>Skenario Belajar Anamnesis<small>{total_cases} kasus · Blok {e(block_counts)} · Lengkap tabel, MSE &amp; foto klinis</small></span>
                   @@arrow-right@@
                 </a></li></ul>'''
@@ -653,6 +653,9 @@ EXAM_PRACTICE = {
     'Farmakologi': (('Latihan Farmakologi', 'ksi-farmakologi'),),
     'Parasitologi': (('Latihan Parasitologi (Teori)', 'ksi-parasitologi-teori'),
                      ('Latihan Praktikum Parasitologi', 'ksi-parasitologi')),
+    'Patologi Anatomi': (('Latihan Praktikum PA', 'ksi-praktikum-pa'),
+                         ('Latihan Ujian Praktikum PA', 'ksi-uprak-pa'),
+                         ('Latihan Pretest PA', 'ksi-pretest-pa')),
 }
 
 
@@ -684,6 +687,9 @@ def render_exam_priorities(blueprint, lectures, teachers, base, e, *, compact=Fa
             f'<a class="link-action" href="{base}latihan-soal/?blok=ksi&amp;paket={pack}">{e(label)} @@arrow-right@@</a>'
             for label, pack in packs) + '</p>' if packs
             else '<p class="study-exam-practice meta">Paket belum tersedia</p>')
+        if item['name'] == 'Patologi Anatomi':
+            practice = ('<p class="meta">Paket teori belum tersedia. Gunakan latihan praktikum dan pretest berikut.</p>'
+                        + practice)
         rows.append(
             '<details class="study-topic" name="exam-department">'
             f'<summary><span>{e(item["name"])}</span>'
@@ -1148,7 +1154,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         *([('/ruang-belajar/latihan-soal/?blok=' + ('knp' if block_id == 'neuropsikiatri' else 'metpen') + '&masuk=1', 'Latihan Soal / CBT')]
           if block_id in {'neuropsikiatri', 'metodologi-riset-ii'} else []),
         *([] if course or editorial else [('#tutorial', 'Tutorial')]),
-        ('#guideline', 'Guideline'),
+        *([] if editorial else [('#guideline', 'Guideline')]),
         *([] if editorial else [('#sumber-belajar', 'Sumber belajar')]),
         ('#beri-masukan', 'Beri masukan'),
     )
@@ -1311,13 +1317,13 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             for target, icon, label, description in features
         )
         update_dialog = (
-            '<dialog class="study-update-dialog" data-study-update aria-labelledby="study-update-title">'
+            '<dialog class="study-update-dialog" data-study-update="latihan-dan-navigasi" aria-labelledby="study-update-title">'
             '<div class="study-update-header"><h2 id="study-update-title">Pembaruan Ruang Belajar</h2>'
             '<form method="dialog"><button class="study-update-close" type="submit" aria-label="Tutup" autofocus>'
             '<span aria-hidden="true">×</span></button></form></div>'
             '<dl class="study-update-list">'
-            '<div><dt>Generator Resep</dt><dd>Pilihan sediaan lebih lengkap, kamus singkatan Latin, arti etiket, dan konversi angka Romawi otomatis.</dd></div>'
-            '<div><dt>OSCE Live</dt><dd>Latih anamnesis dalam 42 skenario. Gunakan filter SKDI untuk memilih kompetensi.</dd></div>'
+            '<div><dt>Generator Resep</dt><dd>Signa dan etiket mengikuti sediaan. Cetak empat salinan per A4 jika resep muat.</dd></div>'
+            '<div><dt>OSCE Live</dt><dd>42 skenario dengan rincian yang dimuat saat dipilih. Sambungkan ulang suara saat koneksi terputus.</dd></div>'
             '</dl><div class="study-update-actions">'
             '<a class="btn" href="/ruang-belajar/generator-resep/">Buka Generator Resep</a>'
             '<a class="study-update-link" href="/ruang-belajar/osce-live/">Lihat OSCE Live</a>'

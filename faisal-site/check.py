@@ -1,15 +1,17 @@
 import subprocess,os,pathlib,json,re
 from html.parser import HTMLParser
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 P=pathlib.Path(__file__).parent
 class Parser(HTMLParser):
-    def __init__(self):super().__init__();self.links=[];self.ids=set();self.h1=0;self.meta={};self.canonical=None
+    def __init__(self):super().__init__();self.links=[];self.ids=set();self.h1=0;self.meta={};self.canonical=None;self.quiz_packages={}
     def handle_starttag(self,t,a):
         a=dict(a)
         if a.get('id'):self.ids.add(a['id'])
         if t=='a':self.links.append(a.get('href',''))
         if t=='h1':self.h1+=1
+        if t=='option' and a.get('data-bank'):
+            self.quiz_packages[a['value']] = a['data-block']
         if t=='meta' and (key := a.get('name') or a.get('property')):
             self.meta[key] = a.get('content')
         if t=='link' and a.get('rel') == 'canonical':
@@ -28,6 +30,8 @@ for preview in [False,True]:
     for name in ('Strict-Transport-Security', 'Permissions-Policy', 'Content-Security-Policy-Report-Only'):
         assert any(line.strip().startswith(name + ':') for line in root_block), name
     assert any('X-Robots-Tag: noindex' in line for line in header_rules[header_rules.index('/admin/*'):header_rules.index('/admin/*') + 4])
+    cbt = Parser()
+    cbt.feed((P / 'dist/ruang-belajar/latihan-soal/index.html').read_text(encoding='utf-8'))
     descriptions = {}
     canonical_urls = set()
     for f in files:
@@ -54,13 +58,22 @@ for preview in [False,True]:
             elif route.startswith('/shop/') and route != '/shop/':
                 assert data['@type'] == 'Product', f
         for u in p.links:
-            if not u.startswith('/') or u.startswith('//'):continue
-            target=urlsplit(u)
+            if not u:continue
+            base = '/' + f.relative_to(P / 'dist').as_posix().removesuffix('index.html')
+            target = urlsplit(urljoin('https://abanggfaisal.my.id' + base, u))
+            if target.scheme not in {'http', 'https'} or target.netloc != 'abanggfaisal.my.id':continue
+            if target.path == '/ruang-belajar/latihan-soal/':
+                query = parse_qs(target.query)
+                if 'paket' in query:
+                    package = query['paket'][0]
+                    assert package in cbt.quiz_packages, (f, u)
+                    if 'blok' in query:
+                        assert cbt.quiz_packages[package] == query['blok'][0], (f, u)
             if target.path == '/ruang-belajar/belajar-osce/feedback/':
                 assert target.path in json.loads((P/'dist/_routes.json').read_text())['include']
                 continue
             if target.path == '/workroom/':continue  # Served by the authenticated Worker.
-            path=P/'dist'/target.path.lstrip('/')
+            path=P/'dist'/unquote(target.path.lstrip('/'))
             if path.is_dir():path=path/'index.html'
             assert path.is_file(),(f,u)
             if target.fragment and path.suffix == '.html':

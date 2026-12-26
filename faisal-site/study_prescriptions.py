@@ -184,6 +184,7 @@ def render_treatment(item, months, e, render_article):
             <ul>{sources}</ul>
             {reviewed}
             {practice_link(item)}
+            <p><a class="link-action" href="/ruang-belajar/generator-resep/">Latih penulisan resep</a></p>
           </aside>
         </div>'''
 
