@@ -326,21 +326,21 @@ async function checkStudyPanelRendering(browser) {
     const visibleRows = catalogue.locator('.study-row:visible');
     const more = catalogue.getByRole('button', { name: 'Tampilkan lebih banyak' });
     await catalogue.locator('summary').first().press('Enter');
-    assert.equal(await visibleRows.count(), 12);
+    assert.equal(await visibleRows.count(), 6);
     const last = await rows.last().evaluate(row => ({ title: row.querySelector('h3').textContent, id: row.id }));
     assert.equal(await rows.last().isVisible(), false);
     await more.press('Enter');
-    assert.equal(await visibleRows.count(), 24);
+    assert.equal(await visibleRows.count(), 12);
     assert.equal(await page.evaluate(() => document.activeElement.matches('#results .study-row')), true);
     await catalogue.getByLabel('Urutkan').selectOption('date');
-    assert.equal(await visibleRows.count(), 12);
+    assert.equal(await visibleRows.count(), 6);
     const dates = await visibleRows.evaluateAll(cards => cards.map(card => card.dataset.sortDate || '9999'));
     assert.deepEqual(dates, [...dates].sort());
     await catalogue.getByRole('searchbox').fill(last.title);
     await catalogue.locator('#' + last.id).waitFor();
     await page.goto(base + '/ruang-belajar/#' + last.id);
     await page.waitForFunction(id => document.activeElement.closest('.study-row')?.id === id, last.id);
-    assert.ok(await visibleRows.count() <= 13);
+    assert.ok(await visibleRows.count() <= 7);
 
     const archive = page.locator('#arsip-kelas');
     const archiveSummary = archive.locator('summary').first();
