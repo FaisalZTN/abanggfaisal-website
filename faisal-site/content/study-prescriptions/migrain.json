@@ -1,0 +1,89 @@
+{
+  "id": "migrain",
+  "block": "neuropsikiatri",
+  "system": "neuropsikiatri",
+  "title": "Migrain",
+  "status": "published",
+  "review_status": "perlu-dicek",
+  "added_on": "2026-12-26",
+  "summary": "Abortif non-spesifik (NSAID/parasetamol) atau spesifik (triptan) ditambah antiemetik domperidon/metoklopramid.",
+  "definition": "Nyeri kepala primer episodik unilateral berdenyut, intensitas sedang–berat, durasi 4–72 jam, memberat dengan aktivitas fisik.",
+  "diagnosis": "Bisa disertai aura, mual/muntah, fotofobia, dan/atau fonofobia.",
+  "regimens": [
+    {
+      "title": "Abortif — belum konsumsi NSAID",
+      "drugs": [
+        {
+          "name": "Ibuprofen",
+          "dose": "400–800 mg per 6 jam bila nyeri (LOE A)",
+          "form": "Tablet 400 mg"
+        },
+        {
+          "name": "Domperidon",
+          "dose": "1 tablet sebelum makan bila mual/muntah (LOE B)",
+          "form": "Tablet 10 mg",
+          "rule": "Alternatif: metoklopramid 10 mg oral"
+        }
+      ]
+    },
+    {
+      "title": "Abortif — sudah NSAID & tidak membaik",
+      "drugs": [
+        {
+          "name": "Sumatriptan",
+          "dose": "1 kapsul/hari sesudah makan (LOE A)",
+          "form": "Kapsul/tablet 100 mg",
+          "rule": "Opsi lain: eletriptan 40–80 mg atau rizatriptan 10 mg"
+        },
+        {
+          "name": "Domperidon",
+          "dose": "1 tablet 3× sehari a.c. bila mual/muntah",
+          "form": "Tablet 10 mg"
+        }
+      ]
+    },
+    {
+      "title": "Profilaksis migrain",
+      "drugs": [
+        {
+          "name": "Propranolol (lini 1)",
+          "dose": "80–240 mg/hari (LOE A)",
+          "form": "Oral"
+        },
+        {
+          "name": "Topiramat / Asam valproat",
+          "dose": "Topiramat 25–200 mg/hari; Valproat 400–1000 mg/hari (LOE A)",
+          "form": "Oral"
+        },
+        {
+          "name": "Amitriptilin",
+          "dose": "10–75 mg/hari (LOE B)",
+          "form": "Oral"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Belum ada konsumsi NSAID",
+      "lines": [
+        "R/ Ibuprofen tab 400 mg No. X\nS. prn qdd tab II pc (durdol)",
+        "R/ Domperidone tab 10 mg No. X\nS. prn tdd tab 1 ac (nausea et vomitus)"
+      ]
+    },
+    {
+      "title": "Sudah konsumsi NSAID & tidak membaik",
+      "lines": [
+        "R/ Sumatriptan caps 100 mg No. X\nS. sdd caps 1 pc",
+        "R/ Domperidone tab 10 mg No. X\nS. prn tdd tab 1 ac (nausea et vomitus)"
+      ]
+    }
+  ],
+  "notes": "- Ergotamin tidak direkomendasikan untuk migrain akut (LOE A).\n- Evaluasi profilaksis dilakukan setelah 6–8 minggu titrasi dan diturunkan bertahap setelah 6–12 bulan efektif.",
+  "sources": [
+    {
+      "label": "SWAV Resep KNP by Fatim (Neuropsikiatri '23), hlm. 7–9"
+    }
+  ],
+  "catalogue_order": 3
+}

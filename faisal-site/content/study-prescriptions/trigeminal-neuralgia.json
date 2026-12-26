@@ -1,0 +1,46 @@
+{
+  "id": "trigeminal-neuralgia",
+  "block": "neuropsikiatri",
+  "system": "neuropsikiatri",
+  "title": "Trigeminal neuralgia",
+  "status": "published",
+  "review_status": "perlu-dicek",
+  "added_on": "2026-12-26",
+  "summary": "Lini pertama karbamazepin oral dosis bertahap untuk nyeri neuropatik distribusi nervus V.",
+  "definition": "Sindrom nyeri neuropatik paroksismal hebat pada distribusi satu atau lebih cabang nervus trigeminus (V1, V2, V3).",
+  "diagnosis": "Nyeri unilateral seperti tersengat listrik, mendadak, dipicu stimulus ringan (angin dingin, mengunyah, menyikat gigi, berbicara).",
+  "non_drug": "Rehabilitasi medik. Jika farmakoterapi adekuat gagal atau tampak kompresi vaskular, pertimbangkan ablasi radiofrekuensi ganglion gasseri, glycerol rhizolysis, atau konsul bedah saraf.",
+  "regimens": [
+    {
+      "title": "Antikonvulsan",
+      "drugs": [
+        {
+          "name": "Karbamazepin",
+          "dose": "200–1200 mg/hari titrasi bertahap",
+          "form": "Tablet 200 mg",
+          "rule": "Dapat dikurangi bertahap saat periode remisi"
+        },
+        {
+          "name": "Alternatif lain",
+          "dose": "Okskarbazepin 600–3000 mg/hari; Gabapentin 300–3600 mg/hari; Pregabalin 50–75 mg/hari; Fenitoin 100–200 mg/hari",
+          "form": "Oral"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Terapi awal",
+      "lines": [
+        "R/ Carbamazepine tab 200 mg No. X\nS. sdd tab 1 pc"
+      ]
+    }
+  ],
+  "notes": "- Dapat ditambahkan mecobalamin 500–1000 mcg/hari sebagai terapi penunjang sesuai catatan PDF.",
+  "sources": [
+    {
+      "label": "SWAV Resep KNP by Fatim (Neuropsikiatri '23), hlm. 10–11"
+    }
+  ],
+  "catalogue_order": 4
+}

@@ -22,7 +22,7 @@ def base(**changes):
 
 
 class PrescriptionValidationTests(unittest.TestCase):
-    blocks = {'ksi': {}}
+    blocks = {'ksi': {}, 'kms': {}, 'neuropsikiatri': {}}
 
     def check(self, **changes):
         validate(base(**changes), self.blocks, valid_date)
@@ -92,28 +92,30 @@ class PublishedContentTests(unittest.TestCase):
             self.assertIn(f'class="resep-rx-head"><h3>{title}</h3>', html)
 
     def test_repository_content_is_valid_and_complete(self):
-        blocks = {'ksi': {}}
+        blocks = {'ksi': {}, 'kms': {}, 'neuropsikiatri': {}}
         items = load_prescriptions(ROOT, blocks, valid_date)
-        self.assertEqual(len(items), 16)
+        self.assertEqual(len(items), 36)
         counts = {}
         for item in items.values():
             if item['status'] != 'published':
                 self.assertEqual(item['id'], 'blefaritis')  # belum ada sumber; tetap draft
                 continue
             counts[item['system']] = counts.get(item['system'], 0) + 1
-        self.assertEqual(counts, {'mata': 4, 'tht': 5, 'kulit': 6})
+        self.assertEqual(counts, {'mata': 4, 'tht': 5, 'kulit': 6, 'neuropsikiatri': 10, 'muskuloskeletal': 10})
 
     def test_practice_packages_exist_in_quiz(self):
         quiz = (ROOT / 'templates/metpen-quiz.html').read_text(encoding='utf-8')
-        for item in load_prescriptions(ROOT, {'ksi': {}}, valid_date).values():
+        for item in load_prescriptions(ROOT, {'ksi': {}, 'kms': {}, 'neuropsikiatri': {}}, valid_date).values():
             if item.get('practice'):
                 self.assertIn(f'value="{item["practice"]}"', quiz, item['id'])
 
     def test_no_pediatric_dosing_in_prescriptions(self):
-        text = ' '.join(path.read_text(encoding='utf-8').lower()
-                        for path in (ROOT / 'content/study-prescriptions').glob('*.json'))
-        for marker in ('mg/kgbb', 'mg/kg', 'puyer', 'pulv', 'u/kgbb', 'dry syr'):
-            self.assertNotIn(marker, text)
+        for path in (ROOT / 'content/study-prescriptions').glob('*.json'):
+            text = path.read_text(encoding='utf-8').lower()
+            for marker in ('puyer', 'pulv', 'u/kgbb', 'dry syr'):
+                self.assertNotIn(marker, text, path.name)
+            if path.stem not in {'bells-palsy', 'epilepsi'}:  # These adult protocols include weight-based dosing.
+                self.assertNotIn('mg/kg', text, path.name)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,62 @@
+{
+  "id": "rheumatoid-arthritis",
+  "block": "kms",
+  "system": "muskuloskeletal",
+  "title": "Rheumatoid arthritis (RA)",
+  "status": "published",
+  "review_status": "perlu-dicek",
+  "added_on": "2026-12-26",
+  "summary": "Metotreksat mingguan + asam folat 24–48 jam sesudahnya + bridging metilprednisolon + opsional kalsium/vit D3.",
+  "definition": "Penyakit autoimun inflamasi kronis simetris pada sendi kecil yang membutuhkan csDMARD (metotreksat) sebagai terapi dasar.",
+  "diagnosis": "Nyeri, bengkak, dan kaku sendi pagi hari terutama sendi tangan/pergelangan tangan; efek optimal MTX umumnya mulai terlihat dalam 3 bulan.",
+  "regimens": [
+    {
+      "title": "Terapi csDMARD + bridging",
+      "drugs": [
+        {
+          "name": "Metotreksat (MTX)",
+          "dose": "7,5 mg (3 tab) 1× seminggu p.c.",
+          "form": "Tablet 2,5 mg",
+          "note": "Misal tiap Jumat"
+        },
+        {
+          "name": "Asam folat",
+          "dose": "5 mg 1× seminggu p.c.",
+          "form": "Tablet 5 mg",
+          "note": "Wajib diminum 24–48 jam setelah MTX (misal Sabtu)"
+        },
+        {
+          "name": "Metilprednisolon",
+          "dose": "1 × 4 mg/hari p.c. (bridging sementara)",
+          "form": "Tablet 4 mg"
+        },
+        {
+          "name": "Kalsium 1500 mg + Vit D3 400 IU (opsional)",
+          "dose": "1 × 1 tablet/hari p.c. (non-BPJS)",
+          "form": "Tablet"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Terapi RA",
+      "lines": [
+        "R/ Metotrexate tab 2,5 mg No. VI\nS. s.d.d. tab III p.c.  (1x/minggu)",
+        "R/ Asam folat tab 5 mg No. II\nS. s.d.d. tab I p.c.  (24-48 jam setelah MTX)",
+        "R/ Metilprednisolon tab 4 mg No. XIV\nS. s.d.d. tab I p.c.",
+        "R/ Calcium 1500 mg + Vit D3 400 IU No. XIV  (opsional)\nS. s.d.d. tab I p.c."
+      ]
+    }
+  ],
+  "notes": "- Pantau risiko efek samping MTX (mual, hepatotoksisitas, supresi sumsum tulang) dan suplementasi asam folat wajib untuk mencegah toksisitas.",
+  "sources": [
+    {
+      "label": "Resep SWAV Muskuloskeletal 2026 (Gloria & Dimas), hlm. 6"
+    },
+    {
+      "label": "EULAR 2025 · Guideline RA IRA 2021 · Buku Saku Reumatologi 2020"
+    }
+  ],
+  "catalogue_order": 4
+}

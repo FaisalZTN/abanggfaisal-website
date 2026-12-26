@@ -207,7 +207,7 @@ collections:
         hint: "Huruf kecil dan tanda hubung, misalnya impetigo. Menjadi bagian URL."
         pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Gunakan huruf kecil, angka, dan tanda hubung.']
       - {label: Blok, name: block, widget: string, default: ksi}
-      - {label: Sistem, name: system, widget: select, options: [{label: Mata, value: mata}, {label: THT, value: tht}, {label: Kulit, value: kulit}]}
+      - {label: Sistem, name: system, widget: select, options: [{label: Mata, value: mata}, {label: THT, value: tht}, {label: Kulit, value: kulit}, {label: Neuropsikiatri, value: neuropsikiatri}, {label: Muskuloskeletal, value: muskuloskeletal}]}
       - {label: Judul, name: title, widget: string}
       - {label: Ringkasan, name: summary, widget: text}
       - {label: Definisi penyakit, name: definition, widget: markdown, editor_components: [], buttons: [bold, italic, bulleted-list, numbered-list]}
@@ -243,6 +243,17 @@ collections:
               - {label: Baris R/, name: r, widget: string}
               - {label: Baris S., name: s, widget: string}
       - {label: Catatan, name: notes, widget: markdown, editor_components: [], required: false, buttons: [bold, italic, bulleted-list]}
+      - label: Contoh dari bahan kuliah
+        name: examples
+        widget: list
+        required: false
+        summary: "{{fields.title}}"
+        fields:
+          - {label: Judul contoh, name: title, widget: string}
+          - label: Teks resep
+            name: lines
+            widget: list
+            field: {label: Baris, name: text, widget: text}
       - {label: ID paket latihan soal, name: practice, widget: string, required: false, hint: "Contoh: ksi-kulit-kelamin atau ksi-mata. Kosongkan bila belum ada."}
       - label: Sumber
         name: sources
@@ -251,6 +262,8 @@ collections:
         fields:
           - {label: Label, name: label, widget: string}
           - {label: URL HTTPS, name: url, widget: string, required: false}
+      - {label: Posisi di katalog, name: catalogue_order, widget: number, value_type: int, min: 1, required: false}
+      - {label: Ditambahkan, name: added_on, widget: string, required: false, hint: "Tanggal impor materi yang masih perlu dicek."}
       - {label: Terakhir ditinjau, name: reviewed_on, widget: string, required: false, hint: "Format 2026-12-13. Wajib untuk status published.", pattern: ['^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$', 'Gunakan format YYYY-MM-DD.']}
       - {label: Status tinjauan, name: review_status, widget: select, options: [{label: Perlu dicek, value: perlu-dicek}, {label: Berlaku, value: berlaku}, {label: Digantikan, value: digantikan}], default: perlu-dicek}
       - {label: Status, name: status, widget: select, options: [draft, published], default: draft}

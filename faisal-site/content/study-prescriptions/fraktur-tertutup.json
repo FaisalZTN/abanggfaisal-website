@@ -1,0 +1,79 @@
+{
+  "id": "fraktur-tertutup",
+  "block": "kms",
+  "system": "muskuloskeletal",
+  "title": "Fraktur tertutup",
+  "status": "published",
+  "review_status": "perlu-dicek",
+  "added_on": "2026-12-26",
+  "summary": "Resusitasi cairan + analgetik IV bila rencana operasi reduktif; NSAID oral bila non-operatif.",
+  "definition": "Diskontinuitas tulang tanpa hubungan langsung antara area fraktur dengan dunia luar (kulit utuh).",
+  "diagnosis": "Nyeri hebat, bengkak, deformitas, krepitasi, dan keterbatasan gerak ekstremitas tanpa luka terbuka.",
+  "regimens": [
+    {
+      "title": "Bila rencana operasi reduktif (s.i.m.m.)",
+      "drugs": [
+        {
+          "name": "IVFD RL 500 mL",
+          "dose": "3 botol",
+          "form": "Flacon"
+        },
+        {
+          "name": "Ketorolac inj. sol. 30 mg/mL",
+          "dose": "3 ampul (analgetik)",
+          "form": "Ampul"
+        },
+        {
+          "name": "Ranitidine inj. sol. 50 mg/2 mL",
+          "dose": "2 ampul (gastroprotektor)",
+          "form": "Ampul"
+        },
+        {
+          "name": "Ondansetron inj. sol. 4 mg/2 mL",
+          "dose": "2 ampul (opsional)",
+          "form": "Ampul"
+        }
+      ]
+    },
+    {
+      "title": "Bila penanganan non-operatif",
+      "drugs": [
+        {
+          "name": "Natrium diklofenak",
+          "dose": "2 × 1 tablet p.c. bila nyeri",
+          "form": "Tablet 50 mg"
+        },
+        {
+          "name": "Alternatif: Ibuprofen",
+          "dose": "3 × 2 tablet p.c. bila nyeri",
+          "form": "Tablet 400 mg"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Rencana operasi reduktif",
+      "lines": [
+        "R/ IVFD RL 500 mL fl No. III\nKetorolac inj. sol. 30 mg/1 mL amp No. III\nRanitidine inj. sol. 50 mg/2 mL amp No. II\nOndansetron inj. sol. 4 mg/2 mL amp No. II\nS. i.m.m."
+      ]
+    },
+    {
+      "title": "Non-operatif",
+      "lines": [
+        "R/ Na diclofenac tab 50 mg No. X\nS. prn bdd tab I pc (durdol)",
+        "atau R/ Ibuprofen tab 400 mg No. XIV\nS. prn 3dd tab II pc (durdol)"
+      ]
+    }
+  ],
+  "notes": "- Stabilisasi/imobilisasi ekstremitas dan evaluasi neurovaskular distal wajib dilakukan.",
+  "sources": [
+    {
+      "label": "Resep SWAV Muskuloskeletal 2026 (Gloria & Dimas), hlm. 7"
+    },
+    {
+      "label": "Orthobullets"
+    }
+  ],
+  "catalogue_order": 5
+}

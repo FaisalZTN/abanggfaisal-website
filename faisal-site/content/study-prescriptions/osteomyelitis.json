@@ -1,0 +1,76 @@
+{
+  "id": "osteomyelitis",
+  "block": "kms",
+  "system": "muskuloskeletal",
+  "title": "Osteomyelitis",
+  "status": "published",
+  "review_status": "perlu-dicek",
+  "added_on": "2026-12-26",
+  "summary": "Antibiotik IV 4 minggu (MSSA: seftriakson; MRSA: vankomisin) dilarutkan dalam NaCl 0,9%, lanjut oral 2–3 minggu.",
+  "definition": "Infeksi tulang dan sumsum tulang (myelum/bone marrow). Terapi empiris dibagi berdasarkan dugaan patogen MSSA vs MRSA.",
+  "diagnosis": "Nyeri tulang terlokalisir, bengkak, hangat, demam, dan gangguan fungsi ekstremitas.",
+  "regimens": [
+    {
+      "title": "Dugaan bakteri MSSA",
+      "drugs": [
+        {
+          "name": "Seftriakson inj. 1 g",
+          "dose": "1 vial dilarutkan dalam NaCl 0,9% 500 mL (s.i.m.m.)",
+          "form": "Vial",
+          "note": "JANGAN larutkan dengan RL karena kandungan Ca2+ membentuk endapan!"
+        },
+        {
+          "name": "Alkes infus",
+          "dose": "Infusion set, IV Cath 16G, Kasa steril (No. I); Spuit 3 cc (No. I)",
+          "form": "Set"
+        }
+      ]
+    },
+    {
+      "title": "Dugaan bakteri MRSA & nyeri",
+      "drugs": [
+        {
+          "name": "Vankomisin inj. 500 mg",
+          "dose": "4 vial (2 g) dalam NaCl 0,9% 500 mL (s.i.m.m.)",
+          "form": "Vial"
+        },
+        {
+          "name": "Ketorolac inj. 30 mg (bila nyeri)",
+          "dose": "1 ampul + Spuit 3 cc + Alcohol swab",
+          "form": "Ampul"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "MSSA",
+      "lines": [
+        "R/ Inj. Ceftriaxone vial 1 gr No. I\nR/ NaCl 0,9% flac 500 mL No. I\nR/ Spuit 3 cc No. I\nS. i.m.m.",
+        "R/ Infusion set No. I\nR/ IV Cath 16G No. I\nR/ Kasa steril No. I"
+      ]
+    },
+    {
+      "title": "MRSA",
+      "lines": [
+        "R/ Inj. Vancomisin vial 500 mg No. IV\nR/ NaCl 0,9% flac 500 mL No. I\nR/ Infusion set No. I\nR/ IV Cath 16G No. I\nR/ Kasa steril No. I"
+      ]
+    },
+    {
+      "title": "Bila nyeri (+)",
+      "lines": [
+        "R/ Inj. Ketorolac amp 30 mg No. I\nR/ Spuit 3 cc No. I\nR/ Alcohol swab"
+      ]
+    }
+  ],
+  "notes": "- Durasi terapi PDF: antibiotik IV 4 minggu, dilanjutkan oral 2–3 minggu.\n- Peringatan penting: Seftriakson tidak boleh dicampur dengan Ringer Laktat (RL) karena membentuk endapan kalsium.",
+  "sources": [
+    {
+      "label": "Resep SWAV Muskuloskeletal 2026 (Gloria & Dimas), hlm. 9"
+    },
+    {
+      "label": "Buku PPK Rheumatologi 2025, hlm. 217 · PAPDI 2024"
+    }
+  ],
+  "catalogue_order": 8
+}

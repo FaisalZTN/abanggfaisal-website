@@ -1,0 +1,57 @@
+{
+  "id": "tenosinovitis-supuratif",
+  "block": "kms",
+  "system": "muskuloskeletal",
+  "title": "Tenosinovitis supuratif",
+  "status": "published",
+  "review_status": "perlu-dicek",
+  "added_on": "2026-12-26",
+  "summary": "Kedaruratan ortopedi (Kanavel's signs +): cairan IV + ampisilin-sulbaktam + analgetik/antipiretik IV.",
+  "definition": "Disebut juga pyogenic flexor tenosynovitis; infeksi akut selubung tendon fleksor jari tangan (sering riwayat tertusuk jarum/benda tajam).",
+  "diagnosis": "4 tanda Kanavel: sausage digit (daktilitis), nyeri tekan sepanjang selubung tendon fleksor, nyeri saat ekstensi pasif, dan jari tertahan dalam posisi fleksi pasif.",
+  "regimens": [
+    {
+      "title": "Terapi rawat inap / pra-operasi (s.i.m.m.)",
+      "drugs": [
+        {
+          "name": "IVFD RL 500 mL",
+          "dose": "3 botol",
+          "form": "Flacon"
+        },
+        {
+          "name": "Ampisilin-Sulbaktam 1,5 g",
+          "dose": "4 vial (antibiotik empiris IV)",
+          "form": "Vial"
+        },
+        {
+          "name": "Ketorolac 30 mg + Ranitidine 50 mg + Ondansetron 4 mg",
+          "dose": "Ketorolac III, Ranitidine II, Ondansetron II",
+          "form": "Ampul injeksi"
+        },
+        {
+          "name": "Parasetamol inj. 1 g/100 mL",
+          "dose": "1 botol (bila demam)",
+          "form": "Flacon"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Tatalaksana awal IV",
+      "lines": [
+        "R/ IVFD RL 500 mL fl No. III\nAmpicillin-Sulbactam 1,5 gram vial No. IV\nKetorolac inj. sol. 30 mg/1 mL amp No. III\nRanitidine inj. sol. 50 mg/2 mL amp No. II\nOndansetron inj. sol. 4 mg/2 mL amp No. II\nParacetamol inj. sol. 1 gram/100 mL fl No. I\nS. i.m.m."
+      ]
+    }
+  ],
+  "notes": "- Kedaruratan bedah tangan: ambang rendah untuk I&D (insisi & drainase) bila tidak membaik dalam 24 jam terapi non-operatif atau presentasi lanjut.",
+  "sources": [
+    {
+      "label": "Resep SWAV Muskuloskeletal 2026 (Gloria & Dimas), hlm. 11"
+    },
+    {
+      "label": "Orthobullets · Pyogenic flexor tenosynovitis"
+    }
+  ],
+  "catalogue_order": 10
+}

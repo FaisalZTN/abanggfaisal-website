@@ -1,0 +1,82 @@
+{
+  "id": "osteoarthritis",
+  "block": "kms",
+  "system": "muskuloskeletal",
+  "title": "Osteoarthritis (OA)",
+  "status": "published",
+  "review_status": "perlu-dicek",
+  "added_on": "2026-12-26",
+  "summary": "VAS <7: OAINS + PPI (selecoxib/naproxen + omeprazol) atau parasetamol; VAS 7–10: tramadol awal.",
+  "definition": "Penyakit sendi degeneratif kronis pada tangan, lutut, atau panggul. Pemilihan OAINS disesuaikan risiko gastrointestinal dan kardiovaskular (IRA 2023).",
+  "diagnosis": "Nyeri sendi yang memberat saat aktivitas, kaku pagi singkat, krepitasi, dan keterbatasan gerak.",
+  "regimens": [
+    {
+      "title": "VAS < 7 — Lini 1 (OAINS + PPI)",
+      "drugs": [
+        {
+          "name": "Celecoxib (BPJS)",
+          "dose": "1 × 200 mg/hari p.c.",
+          "form": "Kapsul 200 mg"
+        },
+        {
+          "name": "Alternatif: Naproxen (non-BPJS)",
+          "dose": "1 × ½ tablet (250 mg)/hari p.c.",
+          "form": "Tablet 500 mg"
+        },
+        {
+          "name": "Omeprazol",
+          "dose": "1 × 20 mg/hari a.c. (protektor lambung)",
+          "form": "Kapsul 20 mg"
+        }
+      ]
+    },
+    {
+      "title": "Alternatif VAS < 7 & VAS 7–10",
+      "drugs": [
+        {
+          "name": "Parasetamol (lini 2 VAS < 7)",
+          "dose": "2 × 2 tablet/hari p.c.",
+          "form": "Tablet 500 mg"
+        },
+        {
+          "name": "Tramadol (VAS 7–10)",
+          "dose": "1 × 50 mg/hari p.c. (hari ke-1–2, lalu lanjut OAINS)",
+          "form": "Kapsul 50 mg"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "BPJS (Celecoxib + Omeprazol)",
+      "lines": [
+        "R/ Celecoxib caps 200 mg No. XIV\nS. s.d.d. caps I p.c.",
+        "R/ Omeprazole caps 20 mg No. XIV\nS. s.d.d. caps I a.c."
+      ]
+    },
+    {
+      "title": "Non-BPJS (Naproxen + Omeprazol)",
+      "lines": [
+        "R/ Naproxen tab 500 mg No. VII\nS. s.d.d. tab 1/2 p.c.",
+        "R/ Omeprazole caps 20 mg No. XIV\nS. s.d.d. caps I a.c."
+      ]
+    },
+    {
+      "title": "Parasetamol / Tramadol",
+      "lines": [
+        "R/ Paracetamol tab 500 mg No. XIV\nS. b.d.d. tab II p.c.",
+        "R/ Tramadol caps 50 mg No. II\nS. s.d.d. caps I p.c.  (lanjut OAINS hari 3-14)"
+      ]
+    }
+  ],
+  "notes": "- Lini ke-3 VAS < 7 sesuai catatan PDF: kortikosteroid intraartikular injeksi.",
+  "sources": [
+    {
+      "label": "Resep SWAV Muskuloskeletal 2026 (Gloria & Dimas), hlm. 8"
+    },
+    {
+      "label": "Diagnosis & Tata Laksana OA 2023 by IRA"
+    }
+  ],
+  "catalogue_order": 7
+}

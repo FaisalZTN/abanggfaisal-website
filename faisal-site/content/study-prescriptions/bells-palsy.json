@@ -1,0 +1,57 @@
+{
+  "id": "bells-palsy",
+  "block": "neuropsikiatri",
+  "system": "neuropsikiatri",
+  "title": "Bell's palsy",
+  "status": "published",
+  "review_status": "perlu-dicek",
+  "added_on": "2026-12-26",
+  "summary": "Kortikosteroid (prednison) dalam 72 jam onset + lubrikasi mata; tambahkan asiklovir bila derajat IV–V atau curiga virus.",
+  "definition": "Kelemahan/paralisis otot wajah unilateral perifer (N. VII) akut onset <48 jam. Derajat keparahan dinilai memakai klasifikasi House-Brackmann (I–VI).",
+  "diagnosis": "Kerutan dahi hilang, kelopak mata sulit menutup/kering/epifora, sudut mulut jatuh, dan perubahan sensasi pengecapan.",
+  "non_drug": "Perawatan mata (air mata buatan siang hari, proteksi kornea) dan fisioterapi/akupunktur untuk mempercepat pemulihan serta mencegah sekuele.",
+  "regimens": [
+    {
+      "title": "Terapi awal (derajat I–IV)",
+      "drugs": [
+        {
+          "name": "Prednison",
+          "dose": "1 mg/kgBB atau 60 mg/hari",
+          "form": "Tablet 5 mg",
+          "duration": "6 hari lalu tapering sampai hari ke-10"
+        },
+        {
+          "name": "Karboksimetilselulosa (CMC)",
+          "dose": "1 tetes 3× sehari pada mata terdampak (OD/OS)",
+          "form": "Tetes mata 5 mL botol"
+        },
+        {
+          "name": "Asiklovir (bila curiga virus / HB IV–V)",
+          "dose": "5 × 400 mg/hari (HSV) atau 5 × 800 mg/hari (VZV)",
+          "form": "Tablet 400 mg",
+          "duration": "10 hari"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Terapi utama + opsi ec virus",
+      "lines": [
+        "R/ Prednisone tab 5 mg No. C\nS. 6dd tab II pc",
+        "R/ Carboxymethyl cellulose eyedrop 5 mL fl No. I\nS. tdd gtt 1 OD/OS",
+        "R/ Acyclovir tab 400 mg No. L\nS. 5dd tab 1 pc  (jika ec virus)"
+      ]
+    }
+  ],
+  "notes": "- Kortikosteroid paling efektif bila diberikan dalam 72 jam pertama onset (AAN Level A).\n- House-Brackmann derajat V–VI: rujuk ke spesialis.",
+  "sources": [
+    {
+      "label": "SWAV Resep KNP by Fatim (Neuropsikiatri '23), hlm. 12–13"
+    },
+    {
+      "label": "American Academy of Neurology (AAN) 2012"
+    }
+  ],
+  "catalogue_order": 5
+}

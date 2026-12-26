@@ -1,0 +1,64 @@
+{
+  "id": "insomnia",
+  "block": "neuropsikiatri",
+  "system": "neuropsikiatri",
+  "title": "Insomnia",
+  "status": "published",
+  "review_status": "perlu-dicek",
+  "added_on": "2026-12-26",
+  "summary": "Bedakan early/middle (lorazepam atau zolpidem h.s.) dan late insomnia (antidepresan trisiklik amitriptilin).",
+  "definition": "Disomnia berupa kesulitan memulai atau mempertahankan tidur minimal 3× seminggu selama >1 bulan.",
+  "diagnosis": "Early insomnia: sulit memulai tidur (sering pada gangguan cemas). Middle insomnia: sulit mempertahankan tidur. Late insomnia: bangun terlalu dini & sulit tidur lagi (sering pada depresi).",
+  "regimens": [
+    {
+      "title": "Early & middle insomnia",
+      "drugs": [
+        {
+          "name": "Lorazepam (Puskesmas)",
+          "dose": "1 tablet sebelum tidur (h.s.)",
+          "form": "Tablet 1 mg",
+          "duration": "14 hari"
+        },
+        {
+          "name": "Zolpidem (non-Puskesmas)",
+          "dose": "1 tablet sebelum tidur (h.s.)",
+          "form": "Tablet 10 mg",
+          "duration": "14 hari"
+        }
+      ]
+    },
+    {
+      "title": "Late insomnia",
+      "drugs": [
+        {
+          "name": "Amitriptilin",
+          "dose": "3 × 1 tablet p.c. (sesuai contoh resep PDF)",
+          "form": "Tablet 25 mg",
+          "duration": "14 hari"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Early & middle insomnia",
+      "lines": [
+        "R/ Lorazepam tab 1 mg No. XIV  (Puskesmas)\nS. sdd tab 1 hs",
+        "R/ Zolpidem tab 10 mg No. XIV  (selain Puskesmas)\nS. sdd tab 1 hs"
+      ]
+    },
+    {
+      "title": "Late insomnia",
+      "lines": [
+        "R/ Amitriptyline tab 25 mg No. XLII\nS. tdd tab 1 pc"
+      ]
+    }
+  ],
+  "notes": "- Catatan PDF: semua SSRI dapat menimbulkan insomnia, agitasi, sedasi, gangguan saluran cerna, dan disfungsi seksual.",
+  "sources": [
+    {
+      "label": "SWAV Resep KNP by Fatim (Neuropsikiatri '23), hlm. 27–29"
+    }
+  ],
+  "catalogue_order": 10
+}

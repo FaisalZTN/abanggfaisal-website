@@ -117,6 +117,7 @@ cbt_css = D / 'admin/cbt-import.css'
 cbt_css.write_text(cbt_css.read_text().replace('/fonts/inter-latin.woff2', inter_url))
 style_data = (P / 'public/style.css').read_bytes().replace(b'/fonts/inter-latin.woff2', inter_url.encode())
 style_data += b'\n' + (P / 'public/motion.css').read_bytes()
+style_data += b'\n' + (P / 'public/resep-index.css').read_bytes()
 style_url = asset('style.css', style_data)
 celestial_css = (P / 'public/celestial.css').read_bytes()
 celestial_url = asset('celestial.css', celestial_css)
@@ -699,8 +700,15 @@ quiz_worker = quiz_worker.replace('/* BUILD_MEDIA */ []', json.dumps([
     if image.suffix.lower() in {'.jpg','.jpeg','.png','.webp','.gif','.avif'}]))
 quiz_worker = quiz_worker.replace('/* BUILD_VERSIONS */ {}', json.dumps(collection_versions))
 quiz_worker = quiz_worker.replace('/* BUILD_COLLECTIONS */ {}', json.dumps(sources(P)))
-quiz_worker += '\n' + (P / 'admin-preview-content.js').read_text(encoding='utf-8').replace(
-    '/* BUILD_RECIPE_SKDI */ {}', json.dumps(RECIPE_SKDI)) + '\n'
+recipe_imports = {
+    row['id']: row for source in (P / 'content/study-prescriptions').glob('*.json')
+    for row in [json.loads(source.read_text(encoding='utf-8'))]
+    if row.get('status') == 'published' and row.get('added_on')
+}
+recipe_worker = (P / 'admin-preview-content.js').read_text(encoding='utf-8')
+recipe_worker = recipe_worker.replace('/* BUILD_RECIPE_SKDI */ {}', json.dumps(RECIPE_SKDI))
+recipe_worker = recipe_worker.replace('/* BUILD_IMPORTED_RECIPES */ {}', json.dumps(recipe_imports))
+quiz_worker += '\n' + recipe_worker + '\n'
 quiz_worker += (P / 'study_account_worker.js').read_text(encoding='utf-8')
 quiz_worker = quiz_worker.replace('/* BUILD_RECIPE_BLOCKS */ {}', json.dumps({
     entry['id']: entry['title'] for source in (P / 'content/study-blocks').glob('*.json')

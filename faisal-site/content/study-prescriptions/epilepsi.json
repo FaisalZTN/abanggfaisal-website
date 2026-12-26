@@ -1,0 +1,57 @@
+{
+  "id": "epilepsi",
+  "block": "neuropsikiatri",
+  "system": "neuropsikiatri",
+  "title": "Epilepsi",
+  "status": "published",
+  "review_status": "perlu-dicek",
+  "added_on": "2026-12-26",
+  "summary": "Asam valproat untuk bangkitan umum/absans dan karbamazepin untuk bangkitan fokal (parsial).",
+  "definition": "Penyakit otak dengan minimal 2 bangkitan tanpa provokasi berjarak >24 jam, atau 1 bangkitan tanpa provokasi dengan risiko rekurensi ≥60%, atau sindrom epilepsi.",
+  "diagnosis": "Klasifikasi mencakup bangkitan umum (absans, mioklonik, atonik, tonik, tonik-klonik) dan bangkitan fokal (autonomik, behavior arrest, kognitif, emosional, sensorik).",
+  "regimens": [
+    {
+      "title": "Bangkitan umum (generalized) & absans",
+      "drugs": [
+        {
+          "name": "Asam valproat",
+          "dose": "Awal 400–500 mg/hari (10–15 mg/kgBB/hari), rumatan 500–2500 mg/hari",
+          "form": "Tablet 250 mg",
+          "rule": "Alternatif absans: etosuksimid 500 mg/hari atau lamotrigin"
+        }
+      ]
+    },
+    {
+      "title": "Bangkitan fokal (partial)",
+      "drugs": [
+        {
+          "name": "Karbamazepin",
+          "dose": "Awal 400–600 mg/hari, rumatan 400–1600 mg/hari",
+          "form": "Tablet 200 mg",
+          "rule": "Alternatif: lamotrigin, okskarbazepin, asam valproat"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Generalized / Absans",
+      "lines": [
+        "R/ Valproic acid tab 250 mg No. XX\nS. bdd tab 1 pc"
+      ]
+    },
+    {
+      "title": "Partial (Fokal)",
+      "lines": [
+        "R/ Carbamazepine tab 200 mg No. X\nS. bdd tab 1 pc"
+      ]
+    }
+  ],
+  "notes": "- Mulai monoterapi dari dosis efektif terendah dan naikkan bertahap sesuai kontrol bangkitan dan tolerabilitas.",
+  "sources": [
+    {
+      "label": "SWAV Resep KNP by Fatim (Neuropsikiatri '23), hlm. 18–20"
+    }
+  ],
+  "catalogue_order": 7
+}
