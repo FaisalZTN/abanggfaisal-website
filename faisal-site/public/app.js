@@ -293,17 +293,20 @@ function initializeStudyAgenda(agenda, schedule, signal) {
     shownRemainingCount = count;
   }
 
-  let shownPastCount = -1;
+  const pastCount = pastClasses?.querySelector('[data-past-count]');
+  const pastEmpty = pastClasses?.querySelector('[data-past-empty]');
   const pastList = pastClasses?.querySelector('[data-past-list]');
   const pastMore = pastClasses?.querySelector('[data-past-more]');
   const pastBatchSize = 12;
   let pastDays = [];
+  let cachedPastCount = -1;
+  let shownPastCount = -1;
   let renderedPastDays = 0;
 
   function appendPastClasses(moveFocus = false) {
     const groups = [];
     let classes = 0;
-    while (renderedPastDays < pastDays.length && classes < pastBatchSize) {
+    while (renderedPastDays < pastDays.length && (moveFocus ? classes < pastBatchSize : !groups.length)) {
       const [day, finished] = pastDays[renderedPastDays++];
       classes += finished.length;
       const group = document.createElement('div');
@@ -340,19 +343,25 @@ function initializeStudyAgenda(agenda, schedule, signal) {
       days.push([day, finished]);
       count += finished.length;
     }
-    pastClasses.querySelector('[data-past-count]').textContent = `${count} kelas`;
+    if (count !== cachedPastCount) {
+      cachedPastCount = count;
+      pastDays = days.reverse();
+      pastCount.textContent = `${count} kelas`;
+    }
     pastClasses.hidden = false;
-    if (!pastClasses.open || count === shownPastCount) return;
+    renderPastClasses();
+  }
 
-    pastDays = days.reverse();
+  function renderPastClasses() {
+    if (!pastClasses.open || cachedPastCount === shownPastCount) return;
     renderedPastDays = 0;
     pastList.replaceChildren();
     appendPastClasses();
-    pastClasses.querySelector('[data-past-empty]').hidden = count > 0;
-    shownPastCount = count;
+    pastEmpty.hidden = cachedPastCount > 0;
+    shownPastCount = cachedPastCount;
   }
 
-  pastClasses?.addEventListener('toggle', () => { if (pastClasses.open) refreshAgenda(); }, { signal });
+  pastClasses?.addEventListener('toggle', renderPastClasses, { signal });
   remaining?.addEventListener('toggle', () => { if (remaining.open) refreshAgenda(); }, { signal });
 
   let shownDay;
@@ -1108,6 +1117,7 @@ function initializePage(signal) {
       : null;
     const step = Number(results.dataset.pageSize) || cards.length || 1;
     let limit = step;
+    let linkedTarget;
     const hasMaterial = document.querySelector('#has-material');
     const chips = document.querySelector('[data-filter-chips]');
     const clear = document.querySelector('[data-filter-reset]');
@@ -1144,23 +1154,29 @@ function initializePage(signal) {
       const terms = studyWords ? studySearchWords(query) : [];
       const selectedCategory = journalCategories?.querySelector(':checked')?.value ?? category?.value;
       let count = 0;
-      for (const card of cards) {
+      let visibleCount = 0;
+      for (const card of sort ? results.children : cards) {
         const matches = (!hasMaterial?.checked || withMaterial.has(card)) && (!selectedCategory || card.dataset.category === selectedCategory)
           && (studyWords
             ? Number.isFinite(studyMatchScore(terms, studyWords.get(card)))
             : (card.dataset.search + ' ' + card.dataset.category).toLocaleLowerCase('id').includes(query));
-        card.hidden = !matches || ++count > limit;
+        card.hidden = !matches || (++count > limit && card !== linkedTarget);
+        if (!card.hidden) visibleCount++;
       }
       document.querySelector('#empty').hidden = count > 0;
       document.querySelector('#count').textContent = count > limit
         ? limit + ' dari ' + count + ' hasil' : count + (journalCategories ? ' tulisan' : ' hasil');
       if (hasMaterial) {
-        document.querySelector('#count').textContent = 'Menampilkan ' + count + ' dari ' + cards.length + ' kuliah';
+        document.querySelector('#count').textContent = 'Menampilkan ' + visibleCount + ' dari ' + count + ' hasil · ' + cards.length + ' kuliah';
         syncFilters();
       }
       if (more) more.hidden = count <= limit;
     }
-    function reset() { limit = step; filter(); }
+    function reset() {
+      limit = step;
+      linkedTarget = undefined;
+      filter();
+    }
     function revealLinkedCard() {
       if (location.hash === '#prioritas-ujian') {
         const examPanel = document.querySelector('.study-exam-panel');
@@ -1169,6 +1185,10 @@ function initializePage(signal) {
       const target = cards.find(card => card.id && '#' + card.id === location.hash);
       if (catalogue && (target || location.hash === '#kuliah')) catalogue.open = true;
       if (!target) {
+        if (linkedTarget) {
+          linkedTarget = undefined;
+          filter();
+        }
         const section = location.hash === '#kuliah' ? lectures : location.hash === '#prioritas-ujian' ? exam : null;
         if (section) {
           section.querySelector('summary').focus({ preventScroll: true });
@@ -1176,10 +1196,18 @@ function initializePage(signal) {
         }
         return;
       }
-      if (!hasMaterial || target.hidden) {
+      if (catalogue) {
+        linkedTarget = target;
+        filter();
+        if (target.hidden) {
+          search.value = '';
+          category.value = '';
+          hasMaterial.checked = false;
+          filter();
+        }
+      } else if (target.hidden) {
         search.value = '';
         category.value = '';
-        if (hasMaterial) hasMaterial.checked = false;
         limit = Math.max(limit, cards.indexOf(target) + 1);
         filter();
       }
@@ -1218,11 +1246,10 @@ function initializePage(signal) {
           ? [...cards].sort((left, right) => (left.dataset.sortDate || '9999').localeCompare(right.dataset.sortDate || '9999'))
           : sort.value === 'material' ? [...cards].sort((a, b) => withMaterial.has(b) - withMaterial.has(a)) : cards;
         results.append(...ordered);
-        filter();
+        reset();
       }
       sort.addEventListener('change', reorder, { signal });
       reorder();
-      window.addEventListener('hashchange', revealLinkedCard, { signal });
       document.addEventListener('click', event => {
         const anchor = event.target.closest('a[href]');
         if (!anchor || anchor.pathname !== location.pathname || anchor.origin !== location.origin || !anchor.hash
@@ -1247,19 +1274,19 @@ function initializePage(signal) {
     }
     if (more) {
       more.addEventListener('click', () => {
-        const previous = cards.filter(card => !card.hidden).length;
+        const previous = new Set([...results.children].filter(card => !card.hidden));
         limit += step;
         filter();
-        const next = cards.filter(card => !card.hidden)[previous];
+        const next = [...results.children].find(card => !card.hidden && !previous.has(card));
         if (next) {
           next.tabIndex = -1;
           next.focus();
         }
       });
-      window.addEventListener('hashchange', revealLinkedCard, { signal });
     }
-    filter();
+    if (!sort) filter();
     if (more || sort) {
+      window.addEventListener('hashchange', revealLinkedCard, { signal });
       revealLinkedCard();
       if (location.hash && document.readyState !== 'complete') {
         window.addEventListener('pageshow', revealLinkedCard, { once: true, signal });

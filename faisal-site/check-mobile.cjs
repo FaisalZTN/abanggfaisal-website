@@ -316,6 +316,63 @@ async function checkExamPriorities(page, width) {
   await page.waitForFunction(() => document.activeElement.matches('#dermatitis-eksematosa h3'));
 }
 
+async function checkStudyPanelRendering(browser) {
+  const page = await newPageWithStudyUpdateDismissed(browser, { viewport: { width: 390, height: 800 } });
+  try {
+    await page.clock.setFixedTime(new Date('2026-12-26T02:00:00Z'));
+    await page.goto(base + '/ruang-belajar/');
+    const catalogue = page.locator('#study-catalogue');
+    const rows = catalogue.locator('.study-row');
+    const visibleRows = catalogue.locator('.study-row:visible');
+    const more = catalogue.getByRole('button', { name: 'Tampilkan lebih banyak' });
+    await catalogue.locator('summary').first().press('Enter');
+    assert.equal(await visibleRows.count(), 12);
+    const last = await rows.last().evaluate(row => ({ title: row.querySelector('h3').textContent, id: row.id }));
+    assert.equal(await rows.last().isVisible(), false);
+    await more.press('Enter');
+    assert.equal(await visibleRows.count(), 24);
+    assert.equal(await page.evaluate(() => document.activeElement.matches('#results .study-row')), true);
+    await catalogue.getByLabel('Urutkan').selectOption('date');
+    assert.equal(await visibleRows.count(), 12);
+    const dates = await visibleRows.evaluateAll(cards => cards.map(card => card.dataset.sortDate || '9999'));
+    assert.deepEqual(dates, [...dates].sort());
+    await catalogue.getByRole('searchbox').fill(last.title);
+    await catalogue.locator('#' + last.id).waitFor();
+    await page.goto(base + '/ruang-belajar/#' + last.id);
+    await page.waitForFunction(id => document.activeElement.closest('.study-row')?.id === id, last.id);
+    assert.ok(await visibleRows.count() <= 13);
+
+    const archive = page.locator('#arsip-kelas');
+    const archiveSummary = archive.locator('summary').first();
+    await archiveSummary.waitFor();
+    assert.equal(await archive.locator('[data-past-list] > div').count(), 0);
+    await archiveSummary.press('Enter');
+    const groups = archive.locator('[data-past-list] > div');
+    await groups.first().waitFor();
+    assert.equal(await groups.count(), 1);
+    await archive.getByRole('button', { name: 'Tampilkan kelas sebelumnya' }).press('Enter');
+    const expandedGroups = await groups.count();
+    assert.ok(expandedGroups > 1);
+    await archiveSummary.press('Enter');
+    await archiveSummary.press('Enter');
+    assert.equal(await groups.count(), expandedGroups);
+
+    const exam = page.locator('.study-exam-panel');
+    await exam.locator(':scope > summary').press('Enter');
+    const pa = exam.locator('details.study-topic').filter({ hasText: 'Patologi Anatomi' }).first();
+    await pa.locator(':scope > summary').press('Enter');
+    assert.equal(await pa.getByRole('link', { name: 'Latihan Pretest PA' }).isVisible(), true);
+    for (const panel of [catalogue, archive, exam, pa]) {
+      assert.equal(await panel.evaluate(el => !CSS.supports('selector(::details-content)') ||
+        getComputedStyle(el, '::details-content').transitionProperty === 'none'), true);
+    }
+    await checkWidth(page, 'Panel belajar dan arsip', 390);
+    console.log('PASS katalog bertahap, arsip, dan panel Prioritas Ujian');
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkCurrentBlockArchive(page, width) {
   await page.goto(base + '/ruang-belajar/#jadwal-kuliah');
   const archive = page.locator('#arsip-kelas');
@@ -1915,6 +1972,7 @@ async function main() {
   const browser = await chromium.launch(chromiumPath ? { executablePath: chromiumPath } : { channel: 'chrome' });
   try {
     await checkStudyUpdate(browser);
+    await checkStudyPanelRendering(browser);
     for (const width of [360, 1440]) await checkStudyDesign(browser, width);
     await checkStudyReflow(browser);
     await checkSimulationExpiry(browser);
