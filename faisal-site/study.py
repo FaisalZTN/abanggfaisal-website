@@ -998,7 +998,8 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         filters = (f'<p>{available} dari {len(active)} kuliah punya materi</p>'
                    '<div class="study-chips" data-filter-chips></div>'
                    '<button type="button" class="btn" data-filter-reset hidden>Reset filter</button>') if catalogue else ''
-        pagination = ' data-page-size="12"' if catalogue else ' data-page-size="9"'
+        page_size = (6 if editorial else 12) if catalogue else 9
+        pagination = f' data-page-size="{page_size}"'
         more = ('<button type="button" class="btn study-more" id="study-more" hidden>'
                 'Tampilkan lebih banyak</button>')
         category_label = 'Jenis sesi' if course and catalogue else 'Departemen'
