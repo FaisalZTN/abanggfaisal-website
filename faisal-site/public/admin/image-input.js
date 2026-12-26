@@ -1,4 +1,5 @@
 (() => {
+  if (!window.CMS || !window.createClass) return;
   const h=window.h, limit=1024*1024;
   const size=n=>n>=limit?(n/limit).toLocaleString('id-ID',{maximumFractionDigits:1})+' MB':Math.ceil(n/1024)+' KB';
   async function compress(file){

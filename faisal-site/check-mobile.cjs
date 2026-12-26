@@ -37,6 +37,17 @@ async function checkStudyUpdate(browser) {
     await dialog.waitFor({ state: 'hidden' });
     await page.reload();
     assert.equal(await page.locator('[data-study-update]').evaluate(el => el.open), false);
+    const hub = base + '/ruang-belajar/';
+    await page.route(hub, async route => {
+      const response = await route.fetch();
+      const body = (await response.text()).replace(/data-study-update="[^"]+"/, 'data-study-update="uji-versi-baru"');
+      await route.fulfill({ response, body });
+    });
+    await page.reload();
+    await dialog.waitFor();
+    await page.unroute(hub);
+    await page.reload();
+    assert.equal(await page.locator('[data-study-update]').evaluate(el => el.open), false);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.getByRole('button', { name: 'Lihat pembaruan' }).click();
     await dialog.waitFor();

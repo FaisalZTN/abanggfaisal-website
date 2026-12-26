@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {database,quizHash,handleQuizAccount,servePreviewBank,servePreviewRecipe} from './admin-db.mjs';
+import {runInNewContext} from 'node:vm';
+import {database,quizHash,handleQuizAccount,servePreviewBank,servePreviewRecipe,previewRenderRecipe} from './admin-db.mjs';
 import {readFileSync} from 'node:fs';
 import {seed} from './admin-content.mjs';
 
@@ -344,4 +345,22 @@ test('Collection grants allow lecture drafts but block direct publication and pr
  assert.ok((await (await send('member','/links?id=ksi')).json()).count>0);
  await grant({});
  assert.equal((await decap('getEntry',{path:file})).status,403);
+});
+
+test('Published Glaukoma recipe rewrites only the retired source and preserves its page', () => {
+  const recipe = JSON.parse(readFileSync('content/study-prescriptions/glaukoma.json', 'utf8'));
+  recipe.sources = [{label: 'Sumber resmi', url: 'https://jdih.kemkes.go.id/common/dokumen/KMK%20No.%20HK.01.07-MENKES-1488-2023%20ttg%20Pedoman%20Nasional%20Pelayanan%20Kedokteran%20Tata%20Laksana%20Glaukoma-signed.pdf#page=11'},
+    {label: 'Sumber lain', url: 'https://example.org/reference'}];
+  const html = previewRenderRecipe(recipe);
+  assert.match(html, /href="https:\/\/jdih\.kemkes\.go\.id\/storage\/documents\/pdfs\/2023kepmenkes1488\.pdf#page=11"/);
+  assert.match(html, /href="https:\/\/example\.org\/reference"/);
+  assert.match(html, /href="\/ruang-belajar\/generator-resep\/"/);
+  assert.doesNotMatch(html, /common\/dokumen/);
+});
+
+test('The upload widget waits for the Decap runtime', () => {
+  const script = readFileSync('public/admin/image-input.js', 'utf8');
+  for (const window of [{}, {CMS: {}}]) {
+    assert.doesNotThrow(() => runInNewContext(script, {window}));
+  }
 });

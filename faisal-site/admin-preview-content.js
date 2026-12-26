@@ -117,8 +117,15 @@ function previewRenderRecipe(recipe) {
     '<article class="resep-rx"><h3>' + e(regimen.title) + '</h3><ol role="list">' +
     regimen.prescriptions.map(row => '<li><code>' + e(row.r) + '</code>\n<code>' + e(row.s) + '</code></li>').join('') +
     '</ol></article>').join('');
-  const sources = recipe.sources.map(source => '<li>' + (previewSourceUrl(source.url)
-    ? '<a href="' + e(source.url) + '">' + e(source.label) + '</a>' : e(source.label)) + '</li>').join('');
+  const legacyGlaucomaPdf = 'https://jdih.kemkes.go.id/common/dokumen/KMK%20No.%20HK.01.07-MENKES-1488-2023%20ttg%20Pedoman%20Nasional%20Pelayanan%20Kedokteran%20Tata%20Laksana%20Glaukoma-signed.pdf';
+  const sources = recipe.sources.map(source => {
+    // Published records can still reference the old URL after the source file is corrected.
+    const url = source.url?.split('#')[0] === legacyGlaucomaPdf
+      ? source.url.replace(legacyGlaucomaPdf, 'https://jdih.kemkes.go.id/storage/documents/pdfs/2023kepmenkes1488.pdf')
+      : source.url;
+    return '<li>' + (previewSourceUrl(url)
+      ? '<a href="' + e(url) + '">' + e(source.label) + '</a>' : e(source.label)) + '</li>';
+  }).join('');
   const review = previewRecipeReview[recipe.review_status];
   const banner = recipe.review_status === 'berlaku' ? '' :
     '<p class="resep-review-banner" role="note"><strong>Status: ' + e(review) +
@@ -135,7 +142,8 @@ function previewRenderRecipe(recipe) {
     '</section><section><h2>Catatan</h2>' + (recipe.notes ? prose(recipe.notes) : '') +
     '<p class="resep-note">' + e(review) + '.</p></section></div>' +
     '<aside class="osce-material-source resep-source"><h2>Sumber</h2><ul>' + sources +
-    '</ul><p>Terakhir ditinjau ' + e(reviewed) + '.</p>' + practice + '</aside></div>';
+    '</ul><p>Terakhir ditinjau ' + e(reviewed) + '.</p>' + practice +
+    '<p><a class="link-action" href="/ruang-belajar/generator-resep/">Latih penulisan resep</a></p></aside></div>';
 }
 
 function previewRenderRecipeIndex(recipes) {

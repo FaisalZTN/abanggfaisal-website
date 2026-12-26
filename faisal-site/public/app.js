@@ -643,8 +643,7 @@ function initializeHomeMusic(signal) {
   if (enabled) playMusic();
 }
 
-const studyUpdateDismissKey = 'study-update-dismissed';
-let studyUpdateDismissed = false;
+const dismissedStudyUpdates = new Set();
 
 function initializePage(signal) {
   if (document.querySelector('main .public-home')) initializeHomeMusic(signal);
@@ -687,17 +686,19 @@ function initializePage(signal) {
   const studyUpdate = document.querySelector('[data-study-update]');
   const studyUpdateTrigger = document.querySelector('[data-open-study-update]');
   if (studyUpdate?.showModal && studyUpdateTrigger) {
+    const release = studyUpdate.dataset.studyUpdate;
+    const dismissKey = 'study-update-dismissed:' + release;
     studyUpdate.addEventListener('close', () => {
       studyUpdateTrigger.focus({ preventScroll: true });
     }, { signal });
     studyUpdateTrigger.addEventListener('click', () => studyUpdate.showModal(), { signal });
     studyUpdate.querySelector('[data-dismiss-study-update]')?.addEventListener('click', () => {
-      studyUpdateDismissed = true;
-      try { localStorage.setItem(studyUpdateDismissKey, 'true'); } catch {}
+      dismissedStudyUpdates.add(release);
+      try { localStorage.setItem(dismissKey, 'true'); } catch {}
       studyUpdate.close();
     }, { signal });
-    try { studyUpdateDismissed ||= localStorage.getItem(studyUpdateDismissKey) === 'true'; } catch {}
-    if (!studyUpdateDismissed) studyUpdate.showModal();
+    try { if (localStorage.getItem(dismissKey) === 'true') dismissedStudyUpdates.add(release); } catch {}
+    if (!dismissedStudyUpdates.has(release)) studyUpdate.showModal();
   }
 
   const support = document.querySelector('[data-study-support]');

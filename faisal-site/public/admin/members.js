@@ -42,6 +42,11 @@ function deny() {
   dialog.close();
 }
 
+const review = document.getElementById('drafts-dialog');
+const notice = review.querySelector('[role=status]');
+const list = document.getElementById('draft-rows');
+let viewRequest = 0;
+
 let membersTrigger;
 open.onclick = async () => {
   const menu = open.closest('[popover]');
@@ -341,6 +346,10 @@ if (online || ['127.0.0.1','localhost'].includes(location.hostname)) {
       location.hash = '/collections/' + savedCollection;
     };
     function closeDrafts() {
+      viewRequest++;
+      list.removeAttribute('aria-busy');
+      list.inert = false;
+      review.dataset.publishing = 'false';
       panel.hidden = true;
       home.hidden = true;
       homeLink.setAttribute('aria-expanded','false');
@@ -443,10 +452,6 @@ if (online || ['127.0.0.1','localhost'].includes(location.hostname)) {
   }
 }
 
-const review = document.getElementById('drafts-dialog');
-const notice = review.querySelector('[role=status]');
-const list = document.getElementById('draft-rows');
-let viewRequest = 0;
 const activityFilter = document.getElementById('activity-filter');
 const activityRange = activityFilter.querySelector('select');
 activityRange.addEventListener('change', showActivity);
@@ -514,7 +519,7 @@ async function showDrafts(change, selectedDraft, action = 'publish') {
   const current = ++viewRequest;
   list.inert = true;
   review.dataset.publishing = String(Boolean(change) && action === 'publish');
-  list.setAttribute('aria-busy', String(Boolean(change)));
+  list.setAttribute('aria-busy', 'true');
   notice.textContent = change ? (action==='discard' ? 'Membuang draf…' : online?`Menerbitkan ke ${siteLabel}…`:'Menyiapkan pratinjau lokal…') : 'Memuat draf…';
   try {
     if (change) {
@@ -566,24 +571,27 @@ async function showDrafts(change, selectedDraft, action = 'publish') {
       const selected=[...selection.values()];
       if(!await confirmAction(verb+' '+selected.length+' perubahan?',discard?'Draf pilihan akan hilang. Versi terbit tetap tersedia.':'Hanya draf pilihan yang akan terbit di '+siteLabel+'.',verb))return;
       list.inert=true;
+      list.setAttribute('aria-busy','true');
       review.dataset.publishing='true';
       let done=0,queued=0;
       try {
         for(const draft of selected) {
-          notice.textContent=(discard?'Membuang ':'Menerbitkan ')+(done+1)+' dari '+selected.length+'…';
+          if (current === viewRequest) notice.textContent=(discard?'Membuang ':'Menerbitkan ')+(done+1)+' dari '+selected.length+'…';
           const result=await fetch(endpoint+(discard?'/discard':online?'/release':'/publish'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(draft)});
           const data=await result.json().catch(()=>({}));
           if(!result.ok)throw Error(result.status===403?'Izin telah berubah.':data.reason||data.error||'Periksa draf yang tersisa.');
           if(data.state==='queued')queued++;
           done++;
         }
+        if (current !== viewRequest) return;
         await showDrafts();
         notice.textContent=discard?done+' draf dibuang.':(done-queued)+' berhasil terbit.'+(queued?' '+queued+' sedang diproses Cloudflare.':'');
       } catch(e) {
+        if (current !== viewRequest) return;
         await showDrafts();
         notice.textContent=done+' dari '+selected.length+' diproses. '+e.message;
       } finally {
-        list.inert=false;review.dataset.publishing='false';window.dispatchEvent(new Event('admin-refresh'));
+        window.dispatchEvent(new Event('admin-refresh'));
       }
     }
     const bulk=button('Terbitkan pilihan',()=>batch(),'admin-create');
@@ -699,8 +707,10 @@ async function showDrafts(change, selectedDraft, action = 'publish') {
       feedback.textContent = message;
     }
   } finally {
-    list.inert = false;
-    review.dataset.publishing = 'false';
-    review.setAttribute('aria-busy','false');
+    if (current === viewRequest) {
+      list.inert = false;
+      review.dataset.publishing = 'false';
+      list.removeAttribute('aria-busy');
+    }
   }
 }
