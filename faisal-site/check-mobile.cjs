@@ -56,7 +56,9 @@ async function checkStudyUpdate(browser) {
     const dialog = page.getByRole('dialog', { name: 'Pembaruan Ruang Belajar' });
     await dialog.waitFor();
     assert.equal(await dialog.locator('time').getAttribute('datetime'), await dialog.getAttribute('data-study-update'));
+    assert.match(await dialog.textContent(), /Fitur Baru: Simulasi Station OSCE/);
     assert.match(await dialog.textContent(), /Patologi Anatomi/);
+    assert.equal(await dialog.getByRole('link', { name: 'Buka Simulasi Station' }).getAttribute('href'), '/ruang-belajar/simulasi-station-osce/');
     assert.equal(await dialog.getByRole('link', { name: 'Lihat skenario OSCE' }).getAttribute('href'), '/ruang-belajar/belajar-osce/#skenario-anamnesis');
     await dialog.getByRole('button', { name: 'Tutup' }).click();
     await dialog.waitFor({ state: 'hidden' });
