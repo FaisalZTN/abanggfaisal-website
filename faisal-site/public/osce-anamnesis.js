@@ -15,6 +15,30 @@
 
   let BLOCKS = dataEl.dataset.source ? [] : JSON.parse(dataEl.textContent);
   let ALL = BLOCKS.flatMap(block => block.scenarios), request = null;
+  const newCases = new Set(['kms-14', 'kms-15', 'knp-16', 'knp-17']);
+  const doneKey = 'osce_sl4_done_v2';
+  const progress = document.getElementById('anProgress');
+  let done = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(doneKey));
+    if (Array.isArray(saved)) done = new Set(saved);
+  } catch {}
+
+  function studiedCount() {
+    return ALL.filter(sc => done.has(sc.id)).length;
+  }
+
+  function stripTags(text) {
+    const cell = document.createElement('template');
+    cell.innerHTML = text;
+    return cell.content.textContent.trim();
+  }
+
+  function diagnosisRow(sc) {
+    return sc.tables.flatMap(table => table.rows.slice(1))
+      .find(row => /Cara Diagnosis|Kriteria Diagnostik/i.test(stripTags(row[0])));
+  }
+
   let activeBlock = 'ALL';
   let query = '';
   let activeId = ALL[0]?.id || '';
@@ -26,16 +50,22 @@
   function filtered() {
     const q = query.trim().toLowerCase();
     return ALL.filter(sc => {
-      if (activeBlock !== 'ALL' && sc.block !== activeBlock) return false;
+      if (activeBlock === 'TODO' ? done.has(sc.id) : activeBlock !== 'ALL' && sc.block !== activeBlock) return false;
       if (!q) return true;
-      return (sc.title + ' ' + sc.category + ' ' + sc.patientHint + ' ' + sc.complaint + ' ' + sc.skdi + ' ' + sc.block).toLowerCase().includes(q);
+      return [sc.title, sc.category, sc.patientHint, sc.complaint, sc.skdi, sc.block,
+        stripTags(diagnosisRow(sc)?.[1] || '')].join(' ').toLowerCase().includes(q);
     });
   }
 
   function renderTabs() {
+    const completed = studiedCount();
+    progress.value = completed;
+    progress.max = ALL.length || 1;
+    document.getElementById('anProgressText').textContent = `${completed} / ${ALL.length} dipelajari`;
     const tabs = [
       { code: 'ALL', label: 'Semua', count: ALL.length },
-      ...BLOCKS.map(b => ({ code: b.code, label: b.code, count: b.count }))
+      ...BLOCKS.map(b => ({ code: b.code, label: b.code, count: b.count })),
+      { code: 'TODO', label: 'Belum dipelajari', count: ALL.length - completed }
     ];
     filterBar.innerHTML = tabs.map(t =>
       `<button type="button" role="tab" class="an-tab${activeBlock === t.code ? ' active' : ''}" aria-selected="${activeBlock === t.code}" data-block="${t.code}">${esc(t.label)} <span class="an-tab-count">(${t.count})</span></button>`
@@ -46,6 +76,7 @@
         const list = filtered();
         if (list.length && !list.some(s => s.id === activeId)) activeId = list[0].id;
         renderTabs();
+        filterBar.querySelector('[aria-selected="true"]').focus();
         renderSidebar();
         renderDetail();
       });
@@ -63,7 +94,7 @@
       const levels = [...new Set(sc.skdi.match(/\b(?:1|2|3[AB]|4A?)\b/g) || [])];
       const skdiLabel = moduleReference ? 'Modul SL4' : levels.length ? 'SKDI ' + levels.join(' / ') : '';
       return `<button type="button" class="an-case-btn${sc.id === activeId ? ' active' : ''}" data-id="${sc.id}">
-        <span class="an-case-meta"><span>${esc(sc.block)} · #${sc.num}</span>${skdiLabel ? `<span class="an-case-skdi" title="${esc(sc.skdi)}">${esc(skdiLabel)}</span>` : ''}</span>
+        <span class="an-case-meta"><span>${esc(sc.block)} · #${sc.num}${done.has(sc.id) ? ' · Dipelajari' : ''}${newCases.has(sc.id) ? ' · Baru' : ''}</span>${skdiLabel ? `<span class="an-case-skdi" title="${esc(sc.skdi)}">${esc(skdiLabel)}</span>` : ''}</span>
         <span class="an-case-title">${esc(sc.title)}</span>
         <span class="an-case-sub">${esc(sc.complaint || sc.category)}</span>
       </button>`;
@@ -91,9 +122,14 @@
     const prev = idx > 0 ? list[idx - 1] : null;
     const next = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
 
+    const diagnosis = diagnosisRow(sc);
+    const diagnosisHtml = diagnosis ? `<div class="an-card an-diagnosis">
+      <div class="an-card-head">Cara diagnosis dan kriteria diagnostik</div>
+      <div class="an-diagnosis-body">${diagnosis[1]}</div>
+    </div>` : '';
     const tablesHtml = sc.tables.map(t => {
       const head = t.rows[0] || [];
-      const bodyRows = t.rows.slice(1).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
+      const bodyRows = t.rows.slice(1).filter(row => row !== diagnosis).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
       return `<div class="an-card">
         <div class="an-card-head">${esc(t.title)}</div>
         <div class="an-table-wrap">
@@ -119,7 +155,9 @@
         </div>
         <h3 class="an-detail-title">${esc(sc.title)}</h3>
         ${sc.category ? `<p class="an-detail-cat">${esc(sc.category)}</p>` : ''}
+        <button type="button" class="an-nav-btn" id="anDoneBtn" aria-pressed="${done.has(sc.id)}">Tandai dipelajari</button>
       </div>
+      ${diagnosisHtml}
       ${tablesHtml}
       ${photosHtml}
       <div class="an-nav-footer">
@@ -127,6 +165,16 @@
         <button type="button" class="an-nav-btn" id="anNextBtn"${next ? '' : ' disabled'}>${next ? `Berikutnya: #${next.num}` : 'Selesai'} →</button>
       </div>
     </div>`;
+
+    detail.querySelector('#anDoneBtn').addEventListener('click', () => {
+      if (done.has(sc.id)) done.delete(sc.id);
+      else done.add(sc.id);
+      try { localStorage.setItem(doneKey, JSON.stringify([...done])); } catch {}
+      renderTabs();
+      renderSidebar();
+      renderDetail();
+      (detail.querySelector('#anDoneBtn') || filterBar.querySelector('[aria-selected="true"]')).focus({preventScroll: true});
+    });
 
     detail.querySelectorAll('.an-photo-fig img').forEach(img => {
       img.addEventListener('click', () => {

@@ -22,6 +22,33 @@ async function newPageWithStudyUpdateDismissed(browser, options) {
   return page;
 }
 
+async function checkAnamnesisReader(browser) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await page.goto(base + '/ruang-belajar/belajar-osce/#skenario-anamnesis');
+    const reader = page.getByRole('dialog', { name: 'Skenario Belajar Anamnesis' });
+    await reader.getByRole('tab', { name: 'Semua (45)' }).waitFor();
+    await reader.getByRole('tab', { name: 'KNP (17)' }).click();
+    await reader.getByRole('searchbox').fill('Gangguan Panik');
+    await reader.locator('[data-id="knp-17"]').waitFor({ state: 'attached' });
+    await reader.getByRole('searchbox').fill('F41.0');
+    await reader.locator('.an-detail-title').filter({ hasText: 'Gangguan Panik' }).waitFor();
+    await reader.getByText('Cara diagnosis dan kriteria diagnostik', { exact: true }).waitFor();
+    const mark = reader.getByRole('button', { name: 'Tandai dipelajari' });
+    await mark.click();
+    assert.equal(await mark.getAttribute('aria-pressed'), 'true');
+    assert.equal(await reader.locator('#anProgressText').textContent(), '1 / 45 dipelajari');
+    await page.reload();
+    await reader.getByRole('tab', { name: 'Belum dipelajari (44)' }).click();
+    assert.equal(await reader.locator('[data-id="knp-17"]').count(), 0);
+    await page.keyboard.press('Escape');
+    await reader.waitFor({ state: 'hidden' });
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'openAnamnesisBtn');
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkStudyUpdate(browser) {
   const page = await browser.newPage({ viewport: { width: 390, height: 780 }, reducedMotion: 'reduce' });
   try {
@@ -2006,6 +2033,7 @@ async function main() {
   const browser = await chromium.launch(chromiumPath ? { executablePath: chromiumPath } : { channel: 'chrome' });
   try {
     await checkStudyUpdate(browser);
+    await checkAnamnesisReader(browser);
     await checkStudyPanelRendering(browser);
     for (const width of [360, 1440]) await checkStudyDesign(browser, width);
     await checkStudyReflow(browser);

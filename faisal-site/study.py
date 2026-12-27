@@ -518,10 +518,11 @@ def render_osce(catalogue, e, output):
     data = json.dumps(blocks_data, ensure_ascii=False, separators=(',', ':')).encode()
     filename = 'osce-anamnesis-' + hashlib.sha256(data).hexdigest()[:16] + '.json'
     script_version = hashlib.sha256((root / 'public/osce-anamnesis.js').read_bytes()).hexdigest()[:12]
+    css_version = hashlib.sha256((root / 'public/osce-anamnesis.css').read_bytes()).hexdigest()[:12]
     (output / 'generated').mkdir(exist_ok=True)
     (output / 'generated' / filename).write_bytes(data)
     return f'''
-    <link rel="stylesheet" href="/osce-anamnesis.css">
+    <link rel="stylesheet" href="/osce-anamnesis.css?v={css_version}">
     <div class="public-editorial study-osce" data-study-osce>
       <div class="celestial-hero">
         <div class="editorial-inner">
