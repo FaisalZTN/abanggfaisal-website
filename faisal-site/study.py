@@ -1304,33 +1304,46 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             (schedule_path, 'calendar-day', 'Jadwal Kuliah', 'Cek waktu, lokasi, dan pengajar dalam WITA.'),
             ('belajar-osce/', 'stethoscope', 'Belajar OSCE', 'Pelajari materi keterampilan klinis dan persiapan OSCE.'),
             *([('osce-live/', 'message-circle', 'OSCE Live', 'Latih anamnesis dengan suara dalam 46 skenario.')] if base == BASE else []),
+            *([('simulasi-station-osce/', 'timer', 'Simulasi Station OSCE',
+                '6 station (2 KSI · 2 KMS · 2 KNP) dengan timer & bel OSCE asli, 56 skenario (termasuk 6 kasus fraktur/dislokasi + X-Ray AP-Lateral), lembar soal A4 landscape siap cetak/PNG/PDF, dan checklist penguji NBL 70%.')]
+              if base == BASE else []),
             *([('#prioritas-ujian', 'target', 'Prioritas Ujian', 'Lihat topik dan distribusi soal dari blueprint ujian.')] if blueprint else []),
             *([('resep/', 'file-text', 'Resep Penyakit', 'Pelajari obat, dosis dewasa, dan contoh resep per penyakit.')] if prescriptions else []),
             *([('generator-resep/', 'file-text', 'Generator Resep', 'Susun dan cetak resep latihan dengan katalog obat e-Fornas.')] if base == BASE else []),
             (practice_path + '?blok=ksi&amp;masuk=1', 'checklist', 'Latihan Soal / CBT', 'Kerjakan latihan soal atau simulasi CBT.'),
             ('skdi/', 'database', 'Database SKDI', 'Cari kompetensi dokter dan tandai progres belajar.'),
         )
+        feature_badges = {
+            'simulasi-station-osce/': 'Baru · Skill Lab 4',
+            'osce-live/': 'Fitur baru',
+            'generator-resep/': 'Fitur baru',
+        }
+        feature_ids = {
+            'generator-resep/': 'rx-generator',
+            'simulasi-station-osce/': 'simulasi-station-osce',
+        }
         feature_rows = ''.join(
             '<li>'
-            + ('<span class="study-feature-badge">Fitur baru</span>' if target in {'osce-live/', 'generator-resep/'} else '')
+            + (f'<span class="study-feature-badge">{e(feature_badges[target])}</span>' if target in feature_badges else '')
             + f'<a class="study-feature-link" href="{base}{target}">'
-            f'<span class="study-feature-title" id="study-feature-{'rx-generator' if target == 'generator-resep/' else icon}">@@{icon}@@ {e(label)}</span>'
+            f'<span class="study-feature-title" id="study-feature-{feature_ids.get(target, icon)}">@@{icon}@@ {e(label)}</span>'
             f'<span class="study-feature-description">{e(description)}</span>@@arrow-right@@</a></li>'
             for target, icon, label, description in features
         )
         update_dialog = (
-            '<dialog class="study-update-dialog" data-study-update="2026-12-26" aria-labelledby="study-update-title">'
+            '<dialog class="study-update-dialog" data-study-update="2026-12-28" aria-labelledby="study-update-title">'
             '<div class="study-update-header"><div><h2 id="study-update-title">Pembaruan Ruang Belajar</h2>'
-            '<time class="meta" datetime="2026-12-26">26 Desember 2026</time></div>'
+            '<time class="meta" datetime="2026-12-28">28 Desember 2026</time></div>'
             '<form method="dialog"><button class="study-update-close" type="submit" aria-label="Tutup" autofocus>'
             '<span aria-hidden="true">×</span></button></form></div>'
             '<dl class="study-update-list">'
+            '<div><dt>Fitur Baru: Simulasi Station OSCE</dt><dd>Latihan rotasi 6 station ala ujian asli lengkap dengan audio bel (15 dtk duduk, 1 mnt baca soal, 8 mnt ujian, lonceng 3 mnt &amp; 10× tet), lembar depan pintu A4 Landscape (PNG/PDF/Fullscreen), kartu PF &amp; X-Ray AP-Lateral yang langsung terbuka untuk penguji, dan penilaian checklist NBL 70%.</dd></div>'
             '<div><dt>Prioritas Ujian</dt><dd>Buka latihan praktikum, ujian praktikum, dan pretest Patologi Anatomi dari satu tempat.</dd></div>'
-            '<div><dt>Belajar OSCE</dt><dd>Tautan langsung ke skenario anamnesis sudah diperbaiki.</dd></div>'
+            '<div><dt>Belajar OSCE</dt><dd>Tautan langsung ke skenario anamnesis sudah diperbaiki. <a href="/ruang-belajar/belajar-osce/#skenario-anamnesis">Lihat skenario OSCE</a>.</dd></div>'
             '<div><dt>Resep Penyakit</dt><dd>Buka Generator Resep dari halaman penyakit. Tautan panduan resmi Glaukoma juga sudah diperbarui.</dd></div>'
             '</dl><div class="study-update-actions">'
-            '<a class="btn" href="/ruang-belajar/generator-resep/">Buka Generator Resep</a>'
-            '<a class="study-update-link" href="/ruang-belajar/belajar-osce/#skenario-anamnesis">Lihat skenario OSCE</a>'
+            '<a class="btn" href="/ruang-belajar/simulasi-station-osce/">Buka Simulasi Station</a>'
+            '<a class="study-update-link" href="/ruang-belajar/generator-resep/">Buka Generator Resep</a>'
             '<button class="study-update-dismiss" type="button" data-dismiss-study-update>'
             'Jangan tampilkan lagi</button></div></dialog>'
         ) if base == BASE else ''

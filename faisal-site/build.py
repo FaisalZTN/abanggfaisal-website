@@ -40,6 +40,9 @@ public_icon_url = asset('site-icons.svg', ('<svg xmlns="http://www.w3.org/2000/s
     <symbol id="message-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4 16a9 9 0 1 1 4 4l-5 1zM8 10h8M8 14h5"/>
     </symbol>
+    <symbol id="timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6M12 2v3"/>
+    </symbol>
     <symbol id="journal-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 1 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
     <symbol id="journal-up" viewBox="0 0 24 24"><path d="M12 3 3 12h5v8h8v-8h5Z"/></symbol>
     <symbol id="journal-share" viewBox="0 0 24 24"><path d="m13 4 8 7-8 7v-4c-4.4 0-7.3 1.1-10 5 0-6.3 3.8-10 10-11Z"/></symbol>
@@ -267,7 +270,7 @@ def write(path,title,desc,body,section='home',item=None, *, template_only=False,
         <button id="back-to-top" type="button">{site_icon("arrow-up")} Ke atas</button>
       </div>
     </footer><div class="celestial-grid" aria-hidden="true"></div>{analytics}</body></html>'''
-    page = re.sub(r'@@(arrow-left|arrow-right|external-link|chevron-left|chevron-right|stethoscope|database|calendar-day|target|checklist|file-text|coffee|message-circle)@@',
+    page = re.sub(r'@@(arrow-left|arrow-right|external-link|chevron-left|chevron-right|stethoscope|database|calendar-day|target|checklist|file-text|coffee|message-circle|timer)@@',
                   lambda match: site_icon(match[1]), page)
     for src in re.findall(r'<img[^>]+src="([^"]+)"',body):
         if not (D/html.unescape(src).lstrip('/')).is_file():raise ValueError('Missing rendered image: '+src)
@@ -799,6 +802,11 @@ live_js = (P / 'osce-live.js').read_text(encoding='utf-8').replace(
 live_url = asset('osce-live.js', live_js.encode(), generated=True)
 live_body = (P / 'templates/osce-live.html').read_text(encoding='utf-8').replace('@@LIVE_JS@@', live_url).replace('@@coffee@@', site_icon('coffee'))
 write('/ruang-belajar/osce-live/', 'OSCE Live', 'Latihan anamnesis interaktif dengan 46 skenario KMS, KSI, dan KNP, pemeriksaan, dan checklist.', live_body, 'study', standalone=True)
+sim_js = asset('simulasi-station-osce.js', (P / 'simulasi-station-osce.js').read_bytes(), generated=True)
+sim_page = (P / 'templates/simulasi-station-osce.html').read_text(encoding='utf-8').replace('@@SIM_JS@@', sim_js)
+write('/ruang-belajar/simulasi-station-osce/', 'Simulasi Station OSCE',
+      'Simulasi rotasi 6 station OSCE (2 KSI, 2 KMS, 2 KNP) dengan timer dan bel asli, 56 skenario Skill Lab 4, lembar A4 landscape siap cetak, dan checklist penguji NBL 70%.',
+      sim_page, 'study', standalone=True)
 workroom_worker.write_bytes(subprocess.check_output(
     [str(editor_bundler), '--bundle', '--format=esm', '--sourcefile=_worker.js', '--loader=js', '--loader:.html=text'],
     input=worker_source.encode(), cwd=P,
