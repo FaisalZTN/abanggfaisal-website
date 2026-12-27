@@ -45,6 +45,15 @@
   });
 
   const liveModels = ['gemini-live-1', 'gemini-4-live', 'gemini-3.8-live'];
+  const examinerModels = liveModels.filter(m => m !== 'gemini-live-1');
+  const modelShortTags = {
+    'gemini-live-1': 'GL1',
+    'gemini-4-live': 'G4L',
+    'gemini-3.8-live': 'G3.8L'
+  };
+  function shortModelTag(model) {
+    return modelShortTags[model] || '';
+  }
   const voiceOptions = {
     male: ['Achird', 'Algenib', 'Algieba', 'Alnilam', 'Charon', 'Enceladus', 'Fenrir', 'Iapetus', 'Orus', 'Puck', 'Rasalgethi', 'Sadachbia', 'Sadaltager', 'Schedar', 'Umbriel', 'Zubenelgenubi'],
     female: ['Achernar', 'Aoede', 'Autonoe', 'Callirrhoe', 'Despina', 'Erinome', 'Gacrux', 'Kore', 'Laomedeia', 'Leda', 'Pulcherrima', 'Sulafat', 'Vindemiatrix', 'Zephyr']
@@ -492,7 +501,7 @@
   }
 
   // Face coordinates in percent. In a pair only the informant on the left speaks.
-  const companionRoles = { 'ksi-05': 'Ibu', 'ksi-11': 'Ibu', 'knp-06': 'Istri', 'knp-07': 'Anak', 'knp-12': 'Ibu', 'knp-13': 'Ibu', 'knp-14': 'Adik', 'knp-15': 'Istri' };
+  const companionRoles = { 'kms-15': 'Ibu', 'ksi-05': 'Ibu', 'ksi-11': 'Ibu', 'knp-06': 'Istri', 'knp-07': 'Anak', 'knp-12': 'Ibu', 'knp-13': 'Ibu', 'knp-14': 'Adik', 'knp-15': 'Istri' };
   const portraits = {
     'kms-01-ian': ['dpr-ian', 50, 42, 57],
     'kms-09': ['elder-hijab', 51, 38, 60],
@@ -1505,6 +1514,8 @@
   }
 
   function examinerFailed(message) {
+    const exTagEl = document.getElementById('examinerModelTag');
+    if (exTagEl) { exTagEl.textContent = ''; exTagEl.style.display = 'none'; }
     endExamConnection();
     state.examListening = false;
     examStatus(message);
@@ -1557,7 +1568,7 @@
         auth = await response.json();
         if (examiner !== current) return;
         if (!auth.instruction || !auth.token?.startsWith('auth_tokens/') ||
-            liveModels.indexOf(auth.model) < liveModels.indexOf(model)) throw new Error();
+            examinerModels.indexOf(auth.model) < examinerModels.indexOf(model)) throw new Error();
         current.ws = createLiveSocket(auth);
       } catch {
         if (examiner === current) examinerFailed('Koneksi penguji gagal. Aktifkan kembali mikrofon untuk mencoba lagi.');
@@ -1573,7 +1584,7 @@
         ws.close();
         clearQueuedAudio();
         examStatus('Menyambungkan ulang penguji…');
-        attempt(liveModels[liveModels.indexOf(auth.model) + 1]);
+        attempt(examinerModels[examinerModels.indexOf(auth.model) + 1]);
       };
       current.timeout = setTimeout(retry, 15000);
       ws.onclose = ws.onerror = retry;
@@ -1591,6 +1602,10 @@
         if (msg.setupComplete) {
           clearTimeout(current.timeout);
           current.ready = true;
+          current.model = auth.model;
+          const exTagEl = document.getElementById('examinerModelTag');
+          const exTag = shortModelTag(auth.model);
+          if (exTagEl) { exTagEl.textContent = exTag; exTagEl.style.display = exTag ? 'inline-block' : 'none'; }
           examStatus();
           for (const text of current.pending.splice(0)) sendExamText(text);
           return;
@@ -1638,7 +1653,7 @@
         }
       };
     }
-    await attempt(state.liveModel || liveModels[0]);
+    await attempt(examinerModels.includes(state.liveModel) ? state.liveModel : examinerModels[0]);
   }
 
   function sendExamText(text) {
@@ -2875,7 +2890,8 @@
         state.liveReady = true;
         state.liveModel = auth.model;
         console.info('OSCE Live', auth.model);
-        setStatus('live', 'Gemini Live Aktif');
+        const pTag = shortModelTag(auth.model);
+        setStatus('live', pTag || 'Live');
         el.startSessionBtn.textContent = 'Akhiri Sesi';
         el.startSessionBtn.className = 'btn-danger';
         el.muteBtn.disabled = false;

@@ -76,7 +76,7 @@ test('hanya halaman latihan yang mengizinkan mikrofon', async () => {
   }
 });
 
-test('halaman dan rute terbangun dengan 42 skenario tanpa jalur API key klien', () => {
+test('halaman dan rute terbangun dengan 46 skenario tanpa jalur API key klien', () => {
   const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
   const live = '/ruang-belajar/osce-live/';
   const routes = JSON.parse(read('dist/_routes.json')).include;
@@ -86,14 +86,20 @@ test('halaman dan rute terbangun dengan 42 skenario tanpa jalur API key klien', 
   const script = read('dist' + page.match(/src="(\/generated\/osce-live\.[a-f0-9]+\.js)"/)[1]);
   assert.doesNotMatch(page + script, /apiKeyInput|engineSelect|GEMINI_API_KEY|[?&]key=|AIza[\w-]{35}/);
   const cases = JSON.parse(read('osce-live.json'));
-  assert.equal(new Set(cases.map(sc => sc.id)).size, 42);
+  assert.equal(new Set(cases.map(sc => sc.id)).size, 46);
   for (const block of ['KMS','KSI','KNP']) {
-    assert.equal(cases.filter(sc => sc.block === block).length, {KMS:14, KSI:13, KNP:15}[block]);
+    assert.equal(cases.filter(sc => sc.block === block).length, {KMS:16, KSI:13, KNP:17}[block]);
   }
   for (const sc of cases) {
     assert.ok(script.includes(JSON.stringify(sc.id)));
     assert.match(sc.briefComplaint, /^[^.!?]+, Dok\.$/);
-    assert.ok(script.includes(sc.briefComplaint));
+    if (sc.id === 'kms-07') {
+      assert.ok(script.includes(sc.briefComplaint));
+    } else {
+      const detailMatch = script.match(new RegExp(`"id":\\s*${JSON.stringify(sc.id)}[^}]*"detailsUrl":\\s*"([^"]+)"`));
+      assert.ok(detailMatch, sc.id);
+      assert.ok(read('dist' + detailMatch[1]).includes(sc.briefComplaint), sc.id);
+    }
     assert.doesNotMatch(sc.systemPrompt, /Kalimat yang harus dimunculkan|Saat momen yang relevan/);
     assert.ok(sc.defaultVoice && sc.systemPrompt && sc.evalKeywords.length && sc.exams.length);
   }
@@ -112,13 +118,13 @@ test('model tidak tersedia beralih ke alternatif tanpa mengubah batas sesi', asy
   assert.deepEqual(calls[1], calls[0]);
 });
 
-test('42 skenario memakai suara sesuai narasumber dan token', async t => {
+test('46 skenario memakai suara sesuai narasumber dan token', async t => {
   const cases = JSON.parse(readFileSync('osce-live.json','utf8'));
   const groups = {
     female: 'Leda Zephyr Autonoe Laomedeia Sulafat Callirrhoe Aoede Despina Erinome Pulcherrima Achernar Vindemiatrix Gacrux Kore'.split(' '),
     male: 'Puck Zubenelgenubi Sadachbia Fenrir Achird Umbriel Iapetus Schedar Alnilam Rasalgethi Sadaltager Charon Orus Algieba Algenib Enceladus'.split(' ')
   };
-  assert.equal(cases.length, 42);
+  assert.equal(cases.length, 46);
   const young = ['Puck','Sadachbia','Zubenelgenubi','Achird','Iapetus'];
   for (const sc of cases.filter(s => s.gender === 'male')) {
     const age = Number(sc.demographics.match(/\d+/)[0]);
@@ -126,7 +132,7 @@ test('42 skenario memakai suara sesuai narasumber dan token', async t => {
     else if (sc.id === 'knp-07' || age <= 30) assert.ok(young.includes(sc.defaultVoice), sc.id);
   }
   assert.deepEqual(cases.filter(s => s.isAllo).map(s => [s.id,s.gender]), [
-    ['ksi-05','female'],['ksi-11','female'],['knp-06','female'],['knp-07','male'],['knp-12','female'],['knp-13','female'],['knp-14','female'],['knp-15','female']
+    ['kms-15','female'],['ksi-05','female'],['ksi-11','female'],['knp-06','female'],['knp-07','male'],['knp-12','female'],['knp-13','female'],['knp-14','female'],['knp-15','female']
   ]);
   let name;
   t.mock.method(globalThis,'fetch',async (_, options) => {

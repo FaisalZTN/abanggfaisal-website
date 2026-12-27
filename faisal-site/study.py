@@ -1302,7 +1302,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
         features = (
             (schedule_path, 'calendar-day', 'Jadwal Kuliah', 'Cek waktu, lokasi, dan pengajar dalam WITA.'),
             ('belajar-osce/', 'stethoscope', 'Belajar OSCE', 'Pelajari materi keterampilan klinis dan persiapan OSCE.'),
-            *([('osce-live/', 'message-circle', 'OSCE Live', 'Latih anamnesis dengan suara dalam 42 skenario.')] if base == BASE else []),
+            *([('osce-live/', 'message-circle', 'OSCE Live', 'Latih anamnesis dengan suara dalam 46 skenario.')] if base == BASE else []),
             *([('#prioritas-ujian', 'target', 'Prioritas Ujian', 'Lihat topik dan distribusi soal dari blueprint ujian.')] if blueprint else []),
             *([('resep/', 'file-text', 'Resep Penyakit', 'Pelajari obat, dosis dewasa, dan contoh resep per penyakit.')] if prescriptions else []),
             *([('generator-resep/', 'file-text', 'Generator Resep', 'Susun dan cetak resep latihan dengan katalog obat e-Fornas.')] if base == BASE else []),

@@ -69,6 +69,12 @@
         "items": [
           "Pemeriksaan pencitraan (X-Ray/MRI) tidak diperlukan karena tidak ada trauma akut, defisit neurologis, maupun tanda infeksi/keganasan."
         ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis mekanis akut: Nyeri leher posterior/bahu lokal terkait postur atau beban statis berulang, diperberat gerakan leher atau posisi menunduk lama, spasme otot lokal tanpa defisit neurologis, dan tanpa tanda bahaya (red flags negatif; Spurling test negatif, kaku kuduk negatif)."
+        ]
       }
     ],
     "simRules": [
@@ -419,6 +425,12 @@
         "items": [
           "Pemeriksaan pencitraan (X-Ray/MRI) tidak diperlukan karena tidak ada trauma akut, defisit neurologis, maupun tanda infeksi/keganasan."
         ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis mekanis akut: Nyeri leher posterior/bahu lokal terkait postur atau beban statis berulang, diperberat gerakan leher atau posisi menunduk lama, spasme otot lokal tanpa defisit neurologis, dan tanpa tanda bahaya (red flags negatif; Spurling test negatif, kaku kuduk negatif)."
+        ]
       }
     ],
     "simRules": [
@@ -768,6 +780,12 @@
         "title": "5. Pemeriksaan Penunjang Spesifik",
         "items": [
           "X-Ray/MRI lumbosakral tidak diindikasikan pada nyeri punggung bawah akut nonspesifik (< 4-6 minggu) tanpa red flags (umumnya self-limiting)."
+        ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis LBP mekanis akut (< 4–6 minggu): Nyeri tumpul lokal area lumbal, dipicu beban/aktivitas fisik, membaik saat istirahat, tidak menjalar melewati lutut, Straight Leg Raise (SLR) / Lasegue test negatif, dan seluruh red flags negatif (tidak ada demam, penurunan berat badan, defisit motorik, saddle anesthesia, atau inkontinensia)."
         ]
       }
     ],
@@ -1120,6 +1138,12 @@
         "items": [
           "X-Ray pergelangan kaki tidak diindikasikan karena Ottawa Ankle Rules negatif (mampu berjalan > 4 langkah dan tidak ada nyeri tekan tulang di zona kritis). Penanganan awal mengikuti prinsip PRICE (Protection, Rest, Ice, Compression, Elevation)."
         ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis trauma inversi tanpa robekan total: Nyeri dan bengkak ringan di ligamen talofibular anterior (ATFL), sendi stabil (anterior drawer dan talar tilt test negatif), serta penapisan fraktur menggunakan Ottawa Ankle Rules (foto rontgen tidak diindikasikan bila pasien mampu berjalan > 4 langkah dan tidak ada nyeri tekan tulang pada tepi posterior maleolus lateralis/medialis, basis metatarsal V, atau navikular)."
+        ]
       }
     ],
     "simRules": [
@@ -1470,6 +1494,12 @@
         "items": [
           "X-Ray Pedis Lateral (hanya bila tidak membaik dengan terapi konservatif atau curiga fraktur stres): Umumnya normal atau dapat tampak heel spur sebagai temuan insidental."
         ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis khas: Nyeri tajam pada tumit plantar-medial terutama pada beberapa langkah pertama saat bangun tidur di pagi hari (post-static dyskinesia), berkurang setelah dipakai berjalan beberapa saat, terdapat nyeri tekan fokal pada tuberositas medial kalkaneus, dan Windlass test positif."
+        ]
       }
     ],
     "simRules": [
@@ -1817,6 +1847,12 @@
         "title": "5. Pemeriksaan Penunjang Spesifik",
         "items": [
           "USG muskuloskeletal (opsional bila tidak membaik): Penebalan selubung tendon dan cairan minimal pada kompartemen ekstensor dorsal I; X-Ray pergelangan tangan tidak diperlukan tanpa riwayat trauma."
+        ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis kompartemen dorsal I: Nyeri pada sisi radial pergelangan tangan yang dipicu aktivitas menggenggam, menggendong bayi, atau memeras kain, disertai nyeri tekan fokal di atas prosesus stiloideus radii, Finkelstein test positif, serta Tinel sign dan Phalen test negatif."
         ]
       }
     ],
@@ -2171,6 +2207,12 @@
           "USG muskuloskeletal paha posterior: Robekan parsial (Grade II) serabut otot biceps femoris dekat myotendinous junction proksimal dengan hematoma kecil terlokalisasi.",
           "X-Ray pelvis/paha proksimal (bila curiga avulsi tulang): Tidak tampak fraktur avulsi tuberositas ischii."
         ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis cedera otot akut: Onset mendadak rasa tertarik/robek saat sprint atau akselerasi cepat tanpa pemanasan, ekimosis dan bengkak lokal ringan, nyeri tekan proksimal atau pada belly hamstring, penurunan kekuatan fleksi lutut (4/5) akibat nyeri tanpa defect robekan total atau fraktur avulsi (konfirmasi dengan USG muskuloskeletal bila diperlukan)."
+        ]
       }
     ],
     "simRules": [
@@ -2524,6 +2566,12 @@
         "items": [
           "Elektroneurografi / Nerve Conduction Study (NCS): Pemanjangan latensi distal sensorik dan motorik nervus medianus kanan melewati canalis carpi, sesuai CTS derajat sedang.",
           "USG pergelangan tangan: Peningkatan luas penampang nervus medianus di terowongan karpal (> 10 mm²)."
+        ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis kompresi n. medianus: Gejala kesemutan, rasa terbakar, atau nyeri pada distribusi palmar jari I, II, III, dan setengah radial jari IV, memburuk pada malam hari dan membaik saat dikibas-kibaskan (flick sign), serta Tinel sign dan/atau Phalen test positif; konfirmasi penunjang dengan NCS (pemanjangan latensi distal) atau USG muskuloskeletal (luas penampang nervus > 10 mm²)."
         ]
       }
     ],
@@ -2882,6 +2930,12 @@
           "X-Ray bahu sinistra AP/Axial: Celah sendi glenohumeralis baik, tidak tampak fraktur, dislokasi, kalsifikasi tendon, maupun osteofit signifikan.",
           "USG muskuloskeletal bahu: Penebalan kapsul sendi dan ligamen korakohumeralis tanpa robekan komplit tendon rotator cuff."
         ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis restriksi kapsular global: Nyeri tumpul bahu kronis (memburuk malam hari) disertai keterbatasan berat lingkup gerak sendi (ROM) aktif MAUPUN pasif pada seluruh bidang gerak (terutama rotasi eksternal dan abduksi), adanya faktor risiko sistemik seperti diabetes melitus atau imobilisasi lama, serta foto rontgen bahu normal (menyingkirkan osteoarthritis, fraktur, atau kalsifikasi)."
+        ]
       }
     ],
     "simRules": [
@@ -3235,6 +3289,12 @@
         "title": "5. Pemeriksaan Penunjang Spesifik",
         "items": [
           "X-Ray genu bilateral AP/Lateral posisi berdiri (weight-bearing): Penyempitan celah sendi kompartemen medial kanan, osteofit marginal (+), sklerosis subkondral (+), kista subkondral minimal (+). Kesan: Osteoartritis genu kanan Kellgren-Lawrence Grade 3, kiri Grade 2."
+        ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria Klinis ACR (American College of Rheumatology) OA Lutut: Nyeri lutut disertai minimal 3 dari 6 kriteria: (1) usia > 50 tahun, (2) kaku sendi pagi hari < 30 menit, (3) krepitasi pada gerak aktif, (4) nyeri tekan tulang (bony tenderness), (5) pembesaran tulang (bony enlargement), (6) tidak teraba hangat pada perabaan. Derajat keparahan radiologis dikonfirmasi dengan skala Kellgren-Lawrence (Grade 1–4)."
         ]
       }
     ],
@@ -3591,6 +3651,12 @@
           "X-Ray vertebra servikalis AP/Lateral/Oblique: Pelurusan kurva lordosis servikalis (muscle spasm), penyempitan ringan diskus C5-C6, tanpa fraktur/lesi litik.",
           "MRI vertebra servikalis: Protusio/herniasi diskus posterolateral kanan C5-C6 yang menekan radiks saraf C6 kanan."
         ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis radikular C5–C6: Nyeri leher yang menjalar sesuai dermatom ke bahu, lengan lateral, hingga ibu jari, diperberat gerakan ekstensi/rotasi leher atau peningkatan tekanan intra-toraks (batuk/bersin), Spurling test positif, disertai defisit sensorik, motorik, atau penurunan refleks biseps (C5–C6); konfirmasi definitif dengan MRI vertebra servikalis."
+        ]
       }
     ],
     "simRules": [
@@ -3943,6 +4009,12 @@
         "items": [
           "X-Ray vertebra lumbosakral AP/Lateral: Alignment baik, penyempitan ringan ruang diskus L4-L5, tanpa fraktur kompresi/lesi litik.",
           "MRI vertebra lumbosakral: Ekstrusi/protrusio diskus L4-L5 posterolateral kiri yang menekan radiks saraf L5 kiri."
+        ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis radikular lumbosakral: Nyeri punggung bawah yang menjalar melewati lutut ke tungkai bawah/kaki (sciatica), diperberat posisi membungkuk, batuk, atau mengejan, tes provokasi lumbosakral (Straight Leg Raise / Lasegue dan Bragard) positif, disertai defisit neurologis dermatomal L4–L5 atau L5–S1; wajib menyingkirkan tanda bahaya sindrom kauda ekuina (inkontinensia, saddle anesthesia, paresis bilateral progresif)."
         ]
       }
     ],
@@ -4298,6 +4370,12 @@
         "items": [
           "USG muskuloskeletal tendon Achilles: Diskontinuitas komplit serabut tendon Achilles kanan ± 4 cm proksimal insersi kalkaneus dengan retraksi ujung tendon dan hematoma.",
           "X-Ray pergelangan kaki lateral: Tidak tampak fraktur avulsi kalkaneus atau fraktur maleolus; Kager's fat pad kabur."
+        ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis ruptur tendon: Terdengar bunyi letupan (pop) mendadak saat tolakan melompat atau push-off, teraba celah (gap sign mental) 2–6 cm proksimal insersi kalkaneus, ketidakmampuan melakukan single heel rise, dan Thompson test positif (hilangnya plantarfleksi pasif saat betis diremas); konfirmasi penunjang dengan USG atau MRI muskuloskeletal bila temuan meragukan."
         ]
       }
     ],
@@ -4659,6 +4737,12 @@
           "Aspirasi cairan sendi (artrosentesis — baku emas): Mikroskop cahaya terpolarisasi menunjukkan kristal monosodium urat (MSU) berbentuk jarum, negatif birefringence, pewarnaan Gram & kultur negatif.",
           "X-Ray Pedis: Pada serangan pertama umumnya normal atau hanya pembengkakan jaringan lunak."
         ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis khas & penunjang: Monoartritis akut ekstrem (< 24 jam mencapai puncak nyeri), eritema, pembengkakan nyata, dan nyeri tekan hebat pada sendi MTP-1 (podagra) dengan riwayat hiperurisemia atau pencetus diet tinggi purin. Baku emas definitif: Analisis aspirasi cairan sendi menemukan kristal monosodium urat (MSU) intraseluler berbentuk jarum dengan birefringence negatif kuat di bawah mikroskop polarisasi. Pendekatan klinis terstandarisasi mengacu kriteria klasifikasi ACR/EULAR 2015 (skor ≥ 8 mengonfirmasi artritis gout)."
+        ]
       }
     ],
     "simRules": [
@@ -4871,6 +4955,589 @@
     ]
   },
   {
+    "id": "kms-14",
+    "block": "KMS",
+    "num": 14,
+    "blockCode": "KMS · Vertebra · SKEN 14",
+    "skdi": "3A (Sistem Saraf; SKDI 2019: 3B)",
+    "neutralLabel": "Nyeri punggung tengah-bawah kronis progresif dan kedua kaki terasa berat saat berjalan",
+    "patientName": "Tn. Ahmad Fauzi",
+    "speakerLabel": "Tn. Ahmad Fauzi (Pasien)",
+    "demographics": "Laki-laki, 34 Tahun · Pekerja serabutan / buruh bangunan · Jln. Belitung Darat No. 15, Banjarmasin",
+    "defaultVoice": "Rasalgethi",
+    "gender": "male",
+    "isAllo": false,
+    "speakerAgeGroup": "adult",
+    "speakerAgeLabel": "Dewasa",
+    "mood": "pain",
+    "moodLabel": "Menahan nyeri",
+    "briefComplaint": "Punggung saya sudah empat bulan sakit terus nggak sembuh-sembuh dan minggu ini kedua kaki rasanya agak berat kalau jalan, Dok.",
+    "doorNote": "Pasien datang ke poliklinik dengan keluhan utama: Nyeri punggung tengah-bawah yang semakin memberat sejak 4 bulan dan kedua kaki terasa berat saat berjalan. Lakukan anamnesis terarah, gali tanda bahaya nyeri punggung kronis, faktor risiko infeksi kronis/TB, serta tentukan diagnosis banding dan stabilisasi awal.",
+    "mustSay": "Dok, punggung saya sudah empat bulan sakit terus nggak sembuh-sembuh, badan makin kurus dan keringetan tiap malam, terus minggu ini kaki rasanya agak berat kalau jalan.",
+    "diagnosis": "Spondilitis TB (Pott's Disease) Regio Torakolumbal",
+    "differentials": [
+      "1. Spondilitis piogenik (bakterial non-TB)",
+      "2. Metastasis tulang belakang / keganasan vertebra",
+      "3. Hernia nukleus pulposus (HNP) berat / fraktur kompresi osteoporosis"
+    ],
+    "management": "• Stabilisasi awal & imobilisasi (SKDI 3A; SKDI 2019: 3B): Tirah baring posisi terlentang di kasur padat/rata, pasang korset/ortosis imobilisasi tulang belakang (TLSO), edukasi mutlak untuk HINDARI pemijatan atau manipulasi fisik vertebra karena risiko fraktur patologis dan lesi korda spinalis.\n• Medikamentosa: Analgetik adekuat untuk nyeri; inisiasi Paduan Obat Anti Tuberkulosis (OAT) lini pertama kategori TB ekstraparu (2RHZE / 7–10 RHE, durasi total 9–12 bulan) setelah konfirmasi diagnostik terkoordinasi.\n• Rujukan segera: Rujuk ke Sp.OT konsultan tulang belakang (Spine) atau Sp.BS/Sp.N untuk pertimbangan dekompresi bedah cito bila terdapat ancaman paraparesis progresif atau instabilitas kolumna spinalis berat.",
+    "systemPrompt": "Kamu adalah Tn. Ahmad Fauzi (Laki-laki, 34 tahun, pekerja serabutan / buruh bangunan, alamat Jln. Belitung Darat No. 15, Banjarmasin). Kamu sedang berada di poliklinik untuk simulasi latihan anamnesis OSCE Skill Lab FKIK ULM.\n\nPERAN & GAYA BICARA:\n- Gunakan bahasa Indonesia sehari-hari yang alami, sopan, dan tampak lelah/menahan nyeri.\n- JANGAN PERNAH menyebut istilah medis seperti 'spondilitis TB', 'Pott's disease', 'gibbus', 'cold abscess', atau 'paraparesis'.\n- Pada giliran pertama, cukup sampaikan keluhan singkat: 'Punggung saya sudah empat bulan sakit terus nggak sembuh-sembuh, Dok, dan minggu ini kedua kaki rasanya agak berat kalau jalan.'\n\nDATA KLINIS YANG BOLEH DIJAWAB BILA DITANYA:\n- Identitas: Ahmad Fauzi, 34 tahun, laki-laki, pekerja serabutan / buruh bangunan, Jln. Belitung Darat No. 15, Banjarmasin.\n- Onset & kronologi: Nyeri punggung tengah-bawah dirasakan terus-menerus sejak 4 bulan lalu dan makin berat. Sejak 1 minggu terakhir kedua kaki terasa berat, kaku, kesemutan, dan cepat lelah saat melangkah.\n- Sifat keluhan: Nyeri tumpul dalam dan pegal berat (skala 7/10), tidak membaik saat istirahat, makin ngilu malam hari. Ada bagian tulang punggung yang terasa makin menonjol bengkok ke belakang.\n- Gejala konstitusional/penyerta: Demam sumeng sore/malam, keringat malam tanpa aktivitas fisik, nafsu makan turun drastis, berat badan turun 6 kg dalam 3 bulan, batuk kering sesekali, rasa kebas dari perut bawah ke kedua kaki.\n- Fungsi fisiologis: Tidur sangat terganggu nyeri punggung dan keringat malam. Buang air kecil masih bisa dirasakan dan dikontrol, tidak ada BAB bocor.\n- Aktivitas & upaya: Sudah tidak mampu bekerja buruh sejak 1 bulan lalu. Sempat minum jamu pegal linu dan parasetamol, serta diurut punggungnya 2 kali oleh dukun pijat tapi malah makin sakit dan kaki makin lemah.\n- Riwayat kontak/penyakit lain: Paman yang tinggal serumah pernah batuk lama dan berobat TB paru 6 bulan sekitar 1 tahun lalu. Tidak ada riwayat keganasan, HIV, maupun diabetes melitus. Tidak ada keluarga yang lumpuh saraf atau tumor tulang belakang.\n- Kebiasaan: Merokok 1 bungkus/hari sejak muda, tinggal di lingkungan padat penduduk dengan ventilasi rumah kurang baik, pola makan tidak teratur.\n\nResponlah lega namun waspada ketika dokter menjelaskan bahaya pijat punggung dan perlunya pemeriksaan lanjut serta rujukan.",
+    "exams": [
+      {
+        "title": "1. Keadaan Umum dan Tanda Vital",
+        "items": [
+          "Kesadaran: Compos Mentis (GCS E4V5M6)",
+          "Keadaan Umum: Tampak sakit sedang, kurus (kahektik ringan), gaya berjalan kaku berhati-hati",
+          "Antropometri: TB 165 cm, BB 50 kg (IMT 18,4 kg/m² — underweight)",
+          "TD: 112/72 mmHg | Nadi: 90 x/menit, reguler | RR: 20 x/menit | Suhu: 37,8 °C (subfebris) | SpO2: 98% room air"
+        ]
+      },
+      {
+        "title": "2. Pemeriksaan Fisik (Head-to-Toe)",
+        "items": [
+          "Kepala & Leher: Konjungtiva sedikit anemis (+/+), sklera ikterik (-/-), pembesaran KGB colli/supraklavikula (-).",
+          "Thorax (Jantung & Paru): Simetris, retraksi (-), vocal fremitus simetris, sonor kedua lapang paru, vesikuler (+/+), ronkhi basah halus apeks kanan minimal (-/+), wheezing (-/-), S1–S2 tunggal reguler.",
+          "Abdomen: Datar, supel, bising usus (+) normal, massa intraabdomen/psoas (-).",
+          "Ekstremitas: Akral hangat, CRT < 2 detik, edema tungkai (-/-)."
+        ]
+      },
+      {
+        "title": "3. Status Lokalis: Regio Kolumna Vertebralis Torakolumbal & Neurologis",
+        "items": [
+          "Inspeksi: Deformitas angulasi kifotik fokal (gibbus ringan) setinggi vertebra torakolumbal (T11–L1), eritema (-), sinus/fistula kulit (-).",
+          "Palpasi: Nyeri tekan fokal dan nyeri ketok prosesus spinosus T12 (+), spasme otot paravertebral lumbal bilateral (+), tidak teraba fluktuasi abses subkutan superfisial.",
+          "ROM Vertebra: Gerakan fleksi dan ekstensi punggung sangat terbatas akibat nyeri kaku.",
+          "Pemeriksaan Neurologis: Hipestesi ringan setinggi dermatom T12 ke bawah bilateral; kekuatan motorik tungkai bawah 4+/5 bilateral; refleks fisiologis patela meningkat (+3/+3) dan refleks Achilles (+2/+2); klonus pergelangan kaki (-); refleks patologis Babinski (-/-); tonus sfingter ani intak (tidak ada saddle anesthesia)."
+        ]
+      },
+      {
+        "title": "4. Laboratorium Darah Rutin & Kimia Darah",
+        "items": [
+          "Hb: 10,8 g/dL (Anemia penyakit kronis) | Leukosit: 9.400 /µL (Normal tinggi) | Trombosit: 360.000 /µL (Normal).",
+          "LED: 78 mm/jam (Meningkat tajam) | CRP: 42 mg/L (Meningkat bermakna).",
+          "TCM / GeneXpert MTB/RIF dahak: Terdeteksi Mycobacterium tuberculosis, sensitif rifampisin."
+        ]
+      },
+      {
+        "title": "5. Pemeriksaan Penunjang Spesifik",
+        "items": [
+          "X-Ray vertebra torakolumbal AP/Lateral: Penyempitan celah diskus intervertebralis T11–T12, destruksi litik korpus vertebra anterior T11–T12 membentuk anterior wedging disertai kolaps kifotik (gibbus), bayangan fusi jaringan lunak paravertebral fusiform (cold abscess).",
+          "MRI vertebra torakolumbal dengan kontras (baku emas): Destruksi diskus dan korpus vertebra T11–T12 dengan abses subligamen paravertebral dan penonjolan massa jaringan granulasi ke canalis spinalis yang mendesak tekal sakus medula spinalis."
+        ]
+      },
+      {
+        "title": "6. Tata Laksana Awal & Edukasi",
+        "items": [
+          "Stabilisasi awal & imobilisasi (SKDI 3A): Tirah baring posisi terlentang di kasur padat/rata, korset/ortosis TLSO, HINDARI pemijatan/manipulasi fisik vertebra (risiko fraktur patologis & lesi korda spinalis).",
+          "Medikamentosa: Analgetik adekuat; inisiasi OAT lini pertama kategori TB ekstraparu (2RHZE / 7–10 RHE, total 9–12 bulan) setelah konfirmasi diagnostik terkoordinasi.",
+          "Rujukan segera: Sp.OT Spine atau Sp.BS/Sp.N untuk pertimbangan dekompresi bedah cito bila ancaman paraparesis progresif/instabilitas berat."
+        ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis & penunjang: (a) Nyeri punggung kronis progresif (> 6 minggu) yang tidak membaik dengan istirahat; (b) Tanda konstitusional tuberkulosis (demam subfebris, keringat malam, kaheksia/penurunan BB, riwayat kontak TB); (c) Tanda patognomonik lokal: deformitas kifosis anguler (gibbus), nyeri tekan vertebra fokal, abses dingin (cold abscess), atau defisit neurologis radikular/mielopati; (d) Penunjang: LED/CRP melonjak tinggi, foto rontgen/MRI menunjukkan destruksi korpus vertebra anterior dan penyempitan celah diskus yang berdekatan (keterlibatan paradiskal khas), serta konfirmasi mikrobiologis TCM GeneXpert/kultur atau biopsi histopatologi granuloma kaseosa."
+        ]
+      }
+    ],
+    "simRules": [
+      {
+        "keys": [
+          "nama",
+          "umur",
+          "usia",
+          "pekerjaan",
+          "alamat",
+          "identitas"
+        ],
+        "text": "Ahmad Fauzi, 34 tahun, pekerja serabutan atau buruh bangunan, tinggal di Jln. Belitung Darat No. 15, Banjarmasin."
+      },
+      {
+        "keys": [
+          "kapan",
+          "mulai",
+          "sejak",
+          "onset",
+          "lama",
+          "durasi",
+          "kronologi"
+        ],
+        "text": "Nyeri punggungnya sudah 4 bulan nggak sembuh-sembuh, makin lama makin berat. Seminggu terakhir kedua kaki rasanya berat, kaku, dan kesemutan saat jalan."
+      },
+      {
+        "keys": [
+          "sifat",
+          "skala",
+          "malam",
+          "istirahat",
+          "benjol",
+          "bengkok",
+          "menonjol"
+        ],
+        "text": "Nyeri tumpul dalam dan pegal berat skala 7/10, tetap sakit walau berbaring istirahat, malah makin ngilu malam hari. Ada bagian tulang punggung yang terasa makin menonjol bengkok ke belakang."
+      },
+      {
+        "keys": [
+          "demam",
+          "keringat",
+          "berat badan",
+          "kurus",
+          "batuk",
+          "nafsu makan"
+        ],
+        "text": "Iya Dok, sering demam sumeng sore atau malam, keringatan malam padahal nggak ngapa-ngapain, nafsu makan turun drastis, badan turun 6 kg dalam 3 bulan, dan kadang batuk kering."
+      },
+      {
+        "keys": [
+          "bak",
+          "bab",
+          "kencing",
+          "bocor",
+          "selangkangan",
+          "kebas",
+          "lumpuh"
+        ],
+        "text": "BAK masih bisa dirasakan dan ditahan normal, BAB juga tidak bocor. Cuma ada rasa kebas dari perut bawah ke kedua kaki dan kaki terasa agak berat."
+      },
+      {
+        "keys": [
+          "tb",
+          "tbc",
+          "paru",
+          "paman",
+          "kontak",
+          "keluarga",
+          "hiv",
+          "kanker",
+          "diabetes"
+        ],
+        "text": "Paman saya yang tinggal serumah dulu batuk lama dan berobat TB paru 6 bulan sekitar setahun lalu. Tidak ada riwayat kanker, HIV, atau kencing manis."
+      },
+      {
+        "keys": [
+          "obat",
+          "jamu",
+          "urut",
+          "pijat",
+          "upaya",
+          "parasetamol"
+        ],
+        "text": "Saya sempat minum jamu pegal linu sama parasetamol, terus punggung saya diurut 2 kali sama tukang pijat. Habis diurut malah tambah sakit dan kaki makin lemah."
+      },
+      {
+        "keys": [
+          "rokok",
+          "rumah",
+          "ventilasi",
+          "kebiasaan"
+        ],
+        "text": "Merokok 1 bungkus sehari sejak muda, rumah di lingkungan padat penduduk dan ventilasinya kurang."
+      }
+    ],
+    "evalKeywords": [
+      {
+        "label": "Salam & identitas pasien",
+        "keys": [
+          "selamat",
+          "halo",
+          "assalamualaikum",
+          "nama",
+          "umur",
+          "usia",
+          "buruh",
+          "alamat"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Nyeri punggung kronis progresif & tidak membaik istirahat",
+        "keys": [
+          "4 bulan",
+          "kronis",
+          "malam",
+          "istirahat",
+          "menonjol",
+          "bengkok",
+          "gibbus"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Gejala konstitusional TB (demam, keringat malam, BB turun)",
+        "keys": [
+          "demam",
+          "keringat malam",
+          "berat badan",
+          "kurus",
+          "6 kg",
+          "batuk",
+          "nafsu makan"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Riwayat kontak erat TB paru serumah",
+        "keys": [
+          "paman",
+          "kontak",
+          "tb",
+          "tbc",
+          "serumah",
+          "paru",
+          "6 bulan"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Defisit neurologis & penapisan sfingter (BAK/BAB)",
+        "keys": [
+          "berat",
+          "kesemutan",
+          "kebas",
+          "lemah",
+          "bak",
+          "bab",
+          "kencing",
+          "inkontinensia"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Riwayat manipulasi/pijat & bahaya cedera vertebra",
+        "keys": [
+          "pijat",
+          "urut",
+          "dukun",
+          "jangan",
+          "hindari",
+          "bahaya"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Diagnosis & DD (spondilitis TB, piogenik, metastasis, HNP)",
+        "keys": [
+          "spondilitis",
+          "pott",
+          "piogenik",
+          "metastasis",
+          "keganasan",
+          "hnp"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Imobilisasi (TLSO), OAT ekstraparu & rujukan Sp.OT/Sp.BS",
+        "keys": [
+          "tlso",
+          "korset",
+          "imobilisasi",
+          "oat",
+          "2rhze",
+          "rujuk",
+          "spine",
+          "mri",
+          "tcm"
+        ],
+        "weight": 2,
+        "critical": true
+      }
+    ]
+  },
+  {
+    "id": "kms-15",
+    "block": "KMS",
+    "num": 15,
+    "blockCode": "KMS · Infeksi Tulang · SKEN 15",
+    "skdi": "3B (Sistem Muskuloskeletal)",
+    "neutralLabel": "Nyeri hebat pada tulang kering kaki kanan disertai demam tinggi dan bengkak",
+    "patientName": "An. Rafi Pratama",
+    "speakerLabel": "Ibu dari An. Rafi Pratama",
+    "demographics": "Laki-laki, 11 Tahun · Pelajar SD (didampingi ibu) · Jln. Sungai Miai Dalam No. 22, Banjarmasin",
+    "defaultVoice": "Sulafat",
+    "gender": "female",
+    "isAllo": true,
+    "speakerAgeGroup": "adult",
+    "speakerAgeLabel": "Dewasa",
+    "mood": "anxious",
+    "moodLabel": "Sangat cemas",
+    "briefComplaint": "Kaki kanan anak saya bengkak merah dan sakit sekali sampai nggak mau napak lantai, badannya juga panas tinggi, Dok.",
+    "doorNote": "Pasien anak datang digendong ibunya dengan keluhan utama: Nyeri hebat pada tulang kering kaki kanan disertai demam tinggi dan bengkak sejak 3 hari lalu. Lakukan alloanamnesis/heteroanamnesis terarah, gali port d'entrée infeksi, tanda bahaya gawat darurat muskuloskeletal, serta tentukan diagnosis banding dan tatalaksana awal.",
+    "mustSay": "Dok, kaki kanan anak saya bengkak merah dan sakit sekali sampai nggak mau napak lantai sejak tiga hari lalu, badannya juga panas tinggi menggigil.",
+    "diagnosis": "Osteomielitis Akut Hematogen / Kontiguitas Tibia Dekstra",
+    "differentials": [
+      "1. Artritis septik sendi genu dekstra",
+      "2. Selulitis berat regio kruris dekstra",
+      "3. Sarkoma Ewing / keganasan tulang akut"
+    ],
+    "management": "• Penanganan gawat darurat infeksi tulang (SKDI 3B): Amankan ABC; pasang akses IV dan resusitasi cairan kristaloid bila ada dehidrasi/tanda sepsis.\n• Spesimen & antibiotik empiris IV: Ambil kultur darah (2 botol) segera, lalu langsung berikan antibiotik empiris IV spektrum luas mencakup Staphylococcus aureus (seperti cefazolin IV atau kloksasilin IV; vankomisin IV bila curiga MRSA) tanpa menunda rujukan.\n• Imobilisasi & analgetik: Pasang bidai/spalk tungkai kanan posisi fungsional; berikan analgetik-antipiretik parenteral (parasetamol infus atau NSAID IV bila terhidrasi baik).\n• Rujukan SEGERA (CITO): Rujuk darurat ke IGD RS rujukan dengan fasilitas Sp.OT untuk dekompresi/debridemen/drainase abses subperiosteal.",
+    "systemPrompt": "Kamu adalah Ibu kandung dari An. Rafi Pratama (Laki-laki, 11 tahun, pelajar SD, alamat Jln. Sungai Miai Dalam No. 22, Banjarmasin). Kamu sedang berada di IGD untuk melakukan alloanamnesis/heteroanamnesis dengan dokter pada simulasi OSCE Skill Lab FKIK ULM.\n\nPERAN & GAYA BICARA:\n- Gunakan bahasa Indonesia sehari-hari sebagai seorang ibu yang sangat cemas melihat anaknya menangis kesakitan dan demam tinggi.\n- JANGAN PERNAH menyebut istilah medis seperti 'osteomielitis', 'metafisis', 'pseudoparalisis', 'abses subperiosteal', atau 'sepsis'.\n- Pada giliran pertama, cukup sampaikan keluhan singkat: 'Kaki kanan anak saya bengkak merah dan sakit sekali sampai nggak mau napak lantai, badannya juga panas tinggi, Dok.'\n\nDATA KLINIS YANG BOLEH DIJAWAB BILA DITANYA:\n- Identitas pasien: Rafi Pratama, 11 tahun, laki-laki, pelajar SD, alamat Jln. Sungai Miai Dalam No. 22, Banjarmasin.\n- Onset & sifat nyeri: Sejak 3 hari lalu mendadak memburuk cepat. Nyerinya terus-menerus, berdenyut dalam, hebat sekali (skala 9/10) di tulang kering kaki kanan bawah lutut. Bengkak merah, teraba panas, disentuh sedikit saja menjerit menangis, dan sama sekali tidak mau menginjakkan kaki kanan ke lantai.\n- Demam & gejala penyerta: Demam tinggi menggigil sejak 3 hari lalu, berkeringat, rewel, gelisah, tidak bisa tidur, nafsu makan turun, mual, muntah 1 kali kemarin. Tidak ada sesak napas, kejang, atau ruam seluruh tubuh.\n- Riwayat trauma/luka masuk: Sekitar 1 minggu sebelumnya sempat jatuh saat main bola tanpa pelindung tulang kering di lapangan tanah berpasir, ada luka lecet kotor di tulang kering kanan yang sempat bernanah dan cuma diobati alkohol.\n- Upaya yang dilakukan: Sudah dikasih sirup parasetamol 250 mg tiap 4 jam, tapi demam cuma turun sebentar lalu naik lagi, nyeri tulangnya sama sekali nggak berkurang.\n- RPD & keluarga: Belum pernah infeksi tulang sebelumnya; tidak ada penyakit kronis, kelainan darah, imunodefisiensi, atau alergi obat. Tidak ada riwayat kanker tulang di keluarga.\n\nKooperatiflah bila dokter menenangkan dan menjelaskan bahwa anak harus segera dirawat/dirujuk ke RS dengan antibiotik infus.",
+    "exams": [
+      {
+        "title": "1. Keadaan Umum dan Tanda Vital",
+        "items": [
+          "Kesadaran: Compos Mentis (GCS E4V5M6)",
+          "Keadaan Umum: Tampak sakit berat, gelisah kesakitan, menangis saat tungkai disentuh",
+          "Antropometri: TB 142 cm, BB 36 kg (IMT 17,8 kg/m²)",
+          "TD: 100/65 mmHg | Nadi: 118 x/menit (takikardia reaktif demam/nyeri) | RR: 24 x/menit | Suhu: 39,1 °C (febris tinggi) | SpO2: 98% room air"
+        ]
+      },
+      {
+        "title": "2. Pemeriksaan Fisik (Head-to-Toe)",
+        "items": [
+          "Kepala & Leher: Bibir kering, konjungtiva anemis (-/-), sklera ikterik (-/-), faring hiperemis (-), KGB leher normal.",
+          "Thorax (Jantung & Paru): Simetris, fremitus taktil simetris, sonor, vesikuler (+/+), ronkhi (-/-), wheezing (-/-), takikardia reguler, murmur (-).",
+          "Abdomen: Datar, supel, bising usus (+) normal, hepar/lien tidak membesar.",
+          "Ekstremitas: Nadi a. dorsalis pedis dan a. tibialis posterior kanan teraba kuat, CRT < 2 detik, akral perifer hangat."
+        ]
+      },
+      {
+        "title": "3. Status Lokalis: Regio Kruris Dekstra (Metafisis Tibia Proksimal)",
+        "items": [
+          "Inspeksi: Edema fokal berbatas tidak tegas pada sepertiga proksimal kruris kanan, eritema mengilap (+), bekas luka lecet kering 1 × 1 cm dengan krusta kekuningan minimal; tidak ada deformitas patah tulang kasar.",
+          "Palpasi: Kulit teraba sangat hangat/panas lokal, nyeri tekan fokal tulang sangat tajam/hebat (point tenderness) tepat di atas metafisis proksimal os tibia kanan; fluktuasi abses subperiosteal awal (-/+).",
+          "ROM: Gerak aktif tungkai kanan ditolak pasien (pseudoparalisis); gerak fleksi-ekstensi pasif sendi lutut kanan masih dapat dilakukan perlahan terbatas ringan tanpa nyeri intraartikular masif (membedakan dari artritis septik genu murni).",
+          "Neurologis: Sensibilitas kutaneus distal dan fungsi motorik jari kaki intak."
+        ]
+      },
+      {
+        "title": "4. Laboratorium Darah Rutin & Kimia Darah",
+        "items": [
+          "Hb: 12,2 g/dL (Normal) | Leukosit: 17.800 /µL (Leukositosis berat, shift to the left, neutrofil 84%) | Trombosit: 320.000 /µL (Normal).",
+          "LED: 64 mm/jam (Meningkat tajam) | CRP: 86 mg/L (Meningkat sangat tajam).",
+          "Kultur darah (2 botol sebelum antibiotik IV): Dalam proses pengerjaan (curiga isolasi Staphylococcus aureus)."
+        ]
+      },
+      {
+        "title": "5. Pemeriksaan Penunjang Spesifik",
+        "items": [
+          "X-Ray kruris proksimal dekstra AP/Lateral: Fase akut awal (< 7–10 hari) korteks tulang masih tampak normal/hanya pembengkakan jaringan lunak (reaksi periosteal/lisis/sekuestrum baru muncul setelah 10–14 hari).",
+          "MRI tibia dekstra dengan kontras (baku emas paling sensitif): Edema sumsum tulang (bone marrow edema) fokal metafisis tibia kanan dan elevasi periosteum dengan koleksi cairan abses subperiosteal."
+        ]
+      },
+      {
+        "title": "6. Tata Laksana Awal & Edukasi",
+        "items": [
+          "Gawat darurat infeksi tulang (SKDI 3B): ABC, akses IV & resusitasi kristaloid bila dehidrasi/sepsis.",
+          "Spesimen & antibiotik IV: Kultur darah segera, langsung antibiotik empiris IV spektrum luas mencakup S. aureus (cefazolin/kloksasilin IV; vankomisin IV bila curiga MRSA) tanpa menunda rujukan.",
+          "Imobilisasi & analgetik: Bidai/spalk tungkai kanan posisi fungsional, analgetik-antipiretik parenteral.",
+          "Rujukan SEGERA (CITO) ke IGD RS dengan Sp.OT untuk dekompresi/debridemen/drainase abses subperiosteal."
+        ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis & penunjang: (a) Trias klinis kardinal: demam tinggi akut toksik + nyeri tulang fokal sangat hebat (point tenderness di metafisis tulang panjang) + eritema/bengkak/hangat lokal atau penolakan menumpu beban tubuh (pseudoparalisis); (b) Riwayat predisposisi: adanya luka lecet terinfeksi, bakteremia, trauma tumpul, atau kondisi imunosupresi; (c) Parameter inflamasi akut: leukositosis berat bergeser ke kiri, serta lonjakan cepat C-reactive protein (CRP) dan LED; (d) Penunjang pencitraan: foto rontgen awal sering negatif/normal palsu pada minggu pertama, sedangkan MRI atau USG beresolusi tinggi mampu mendeteksi edema sumsum tulang dan abses subperiosteal sejak 24–48 jam pertama; baku emas etiologi ditegakkan melalui isolasi mikroorganisme dari kultur darah atau aspirasi tulang."
+        ]
+      }
+    ],
+    "simRules": [
+      {
+        "keys": [
+          "nama",
+          "umur",
+          "usia",
+          "pekerjaan",
+          "alamat",
+          "identitas",
+          "siapa"
+        ],
+        "text": "Saya ibunya. Nama anak saya Rafi Pratama, 11 tahun, pelajar SD, alamat Jln. Sungai Miai Dalam No. 22, Banjarmasin."
+      },
+      {
+        "keys": [
+          "kapan",
+          "mulai",
+          "sejak",
+          "onset",
+          "lama",
+          "durasi",
+          "kronologi"
+        ],
+        "text": "Sudah 3 hari lalu, Dok, mendadak memburuk cepat. Badannya langsung panas tinggi menggigil dan kaki kanannya makin bengkak merah serta sakit sekali."
+      },
+      {
+        "keys": [
+          "nyeri",
+          "sakit",
+          "skala",
+          "napak",
+          "jalan",
+          "berdiri",
+          "sentuh",
+          "bengkak"
+        ],
+        "text": "Nyerinya berdenyut dalam hebat sekali skala 9/10 di tulang kering bawah lutut kanan. Disentuh sedikit saja nangis menjerit, sama sekali nggak mau napak lantai, harus digendong terus."
+      },
+      {
+        "keys": [
+          "luka",
+          "jatuh",
+          "bola",
+          "lecet",
+          "nanah",
+          "trauma",
+          "pemicu",
+          "awal"
+        ],
+        "text": "Seminggu sebelumnya dia sempat jatuh pas main bola tanpa pelindung tulang kering di lapangan tanah berpasir. Ada luka lecet kotor yang sempat bernanah, cuma saya obati alkohol."
+      },
+      {
+        "keys": [
+          "demam",
+          "menggigil",
+          "muntah",
+          "mual",
+          "nafsu makan",
+          "tidur",
+          "kejang"
+        ],
+        "text": "Panasnya tinggi menggigil, nggak bisa tidur kesakitan, nafsu makan turun, mual, dan kemarin muntah 1 kali. Tidak ada sesak napas, kejang, atau ruam seluruh tubuh."
+      },
+      {
+        "keys": [
+          "obat",
+          "parasetamol",
+          "sirup",
+          "upaya",
+          "alergi"
+        ],
+        "text": "Sudah saya kasih sirup parasetamol 250 mg tiap 4 jam, tapi demam cuma turun sebentar lalu naik lagi, nyeri tulangnya sama sekali nggak mereda. Tidak ada alergi obat."
+      },
+      {
+        "keys": [
+          "riwayat",
+          "penyakit",
+          "keluarga",
+          "kanker",
+          "darah"
+        ],
+        "text": "Belum pernah infeksi tulang sebelumnya, tidak ada penyakit kronis atau kelainan darah. Di keluarga juga tidak ada riwayat keganasan tulang."
+      }
+    ],
+    "evalKeywords": [
+      {
+        "label": "Salam, identitas pasien & pendamping (alloanamnesis)",
+        "keys": [
+          "selamat",
+          "halo",
+          "assalamualaikum",
+          "nama",
+          "umur",
+          "usia",
+          "ibu",
+          "alamat"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Onset akut, demam tinggi menggigil & nyeri tulang hebat",
+        "keys": [
+          "3 hari",
+          "demam",
+          "panas",
+          "menggigil",
+          "nyeri hebat",
+          "9/10",
+          "bengkak"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Penolakan menumpu beban (pseudoparalisis) & lokasi metafisis",
+        "keys": [
+          "napak",
+          "menumpu",
+          "pseudoparalisis",
+          "tulang kering",
+          "tibia",
+          "bawah lutut"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Faktor predisposisi / port d'entrée (luka lecet bernanah)",
+        "keys": [
+          "luka",
+          "lecet",
+          "jatuh",
+          "bola",
+          "nanah",
+          "kotor",
+          "seminggu"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Penapisan gejala sistemik/sepsis & DD (artritis septik, selulitis, Ewing)",
+        "keys": [
+          "artritis septik",
+          "selulitis",
+          "ewing",
+          "muntah",
+          "kejang",
+          "sesak"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Pemeriksaan penunjang (leukosit, LED/CRP, kultur darah, MRI)",
+        "keys": [
+          "kultur darah",
+          "leukosit",
+          "crp",
+          "led",
+          "mri",
+          "x-ray",
+          "rontgen"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Stabilisasi ABC, antibiotik empiris IV & bidai/spalk",
+        "keys": [
+          "abc",
+          "cefazolin",
+          "kloksasilin",
+          "vankomisin",
+          "antibiotik iv",
+          "bidai",
+          "spalk",
+          "imobilisasi"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Rujukan CITO ke Sp.OT",
+        "keys": [
+          "rujuk",
+          "cito",
+          "sp.ot",
+          "ortopedi",
+          "orthopaedi",
+          "drainase",
+          "debridemen"
+        ],
+        "weight": 1,
+        "critical": false
+      }
+    ]
+  },
+  {
     "id": "ksi-01",
     "block": "KSI",
     "num": 1,
@@ -4942,6 +5609,12 @@
         "items": [
           "Topikal (SKDI 4A): Sampo ketokonazol 2% atau selenium sulfida 2,5% dioleskan pada area lesi dan sekitar, didiamkan 10-15 menit lalu dibilas, 1 kali sehari selama 5-7 hari (atau krim mikonazol 2% 2 kali sehari selama 2 minggu).",
           "Edukasi: Menjaga kulit tetap kering, segera mengganti pakaian basah karena keringat, tidak berbagi handuk, menggunakan pakaian berbahan katun yang menyerap keringat, dan menjelaskan bahwa hipopigmentasi membutuhkan waktu beberapa minggu hingga bulan untuk kembali normal."
+        ]
+      },
+      {
+        "title": "6. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis: makula hipopigmentasi/hiperpigmentasi/eritematosa bersisik halus (pitiriasiformis) pada area seboroik (leher/punggung/dada), finger nail sign (Besnier sign) positif, sensibilitas normal (menyingkirkan kusta). Konfirmasi penunjang: Lampu Wood menunjukkan fluoresensi kuning keemasan (golden yellow) dan kerokan KOH 10% memperlihatkan hifa pendek bengkok disertai kelompok spora bulat bertunas (gambaran spaghetti and meatballs)."
         ]
       }
     ],
@@ -5300,6 +5973,12 @@
           "Topikal (SKDI 4A): Hentikan penggunaan kortikosteroid topikal. Berikan krim mikonazol 2% atau ketokonazol 2% dioleskan 2 kali sehari (meluas 2 cm di luar tepi lesi) hingga minimal 1-2 minggu setelah lesi sembuh (total 2-4 minggu).",
           "Sistemik (bila lesi luas atau gagal topikal): Griseofulvin 500 mg/hari atau terbinafin 250 mg/hari selama 2-4 minggu sesuai evaluasi klinis.",
           "Edukasi: Tidak menggaruk lesi, mencuci pakaian/handuk dengan air hangat terpisah, mengobati tinea pedis suami, dan memeriksakan kucing peliharaan ke dokter hewan."
+        ]
+      },
+      {
+        "title": "6. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis: lesi anular/ovoid eritematosa berbatas tegas dengan tepi aktif yang sedikit meninggi/bersisik disertai bagian tengah yang menyembuh (central healing), terasa sangat gatal terutama saat berkeringat. Konfirmasi: pemeriksaan mikroskopis kerokan KOH 10% dari tepi lesi aktif menunjukkan hifa panjang bersepta dan bercabang serta artrospora; pemeriksaan Lampu Wood negatif."
         ]
       }
     ],
@@ -5660,6 +6339,12 @@
           "Topikal (SKDI 3A): Kompres basah terbuka dengan NaCl 0,9% selama 15-20 menit (2-3 kali sehari) pada lesi yang membasah/vesikel. Setelah kering, berikan kortikosteroid topikal potensi sedang-kuat (misalnya mometason furoat 0,1% atau betametason valerat 0,1% krim) 1-2 kali sehari selama 7-14 hari.",
           "Sistemik: Antihistamin oral (setirizin 10 mg 1 kali sehari malam hari) untuk mengurangi gatal. Rujuk ke Sp.DVE untuk uji tempel atau bila keluhan tidak membaik."
         ]
+      },
+      {
+        "title": "6. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis: riwayat kontak dengan alergen spesifik (reaksi hipersensitivitas tipe IV tertunda 24–72 jam pasca pajanan), lesi ekzematosa akut/subakut (eritema, edema, vesikel, erosi/krusta) yang terlokalisasi sesuai area kontak fisik, rasa gatal hebat. Konfirmasi: baku emas uji tempel (patch test) setelah fase akut mereda; sediaan KOH negatif untuk menyingkirkan infeksi dermatofita."
+        ]
       }
     ],
     "simRules": [
@@ -6018,6 +6703,12 @@
           "Antivirus sistemik (SKDI 4A, optimal diberikan < 72 jam sejak onset ruam): Asiklovir oral 5 x 800 mg/hari selama 7 hari (atau valasiklovir 3 x 1000 mg/hari selama 7 hari).",
           "Analgetik & perawatan topikal: Parasetamol 500-1000 mg bila nyeri/demam (bila nyeri neuropatik berat pertimbangkan gabapentin/amitriptilin sesuai evaluasi), kompres NaCl 0,9% bila vesikel pecah/basah, dan bedak/losion kalamin ringan pada lesi utuh.",
           "Edukasi: Menjaga lesi tetap bersih dan kering agar tidak infeksi sekunder, tutup lesi dengan pakaian longgar, dan hindari kontak langsung cairan vesikel dengan cucu/anak atau ibu hamil yang belum pernah cacar air hingga seluruh lesi mengering menjadi krusta (menularkan virus varisela-zoster)."
+        ]
+      },
+      {
+        "title": "6. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis khas: didahului nyeri radikuler prodromal (seperti terbakar, menusuk, atau alodinia), diikuti erupsi vesikel berkelompok (herpetiformis) di atas dasar makula eritematosa yang tersusun secara segmental mengikuti dermatom unilateral serta tidak menyeberang garis tengah tubuh (linea mediana). Konfirmasi (bila meragukan): tes Tzanck dari kerokan dasar vesikel memperlihatkan sel datia berinti banyak (multinucleated giant cells)."
         ]
       }
     ],
@@ -6383,6 +7074,12 @@
           "Farmakologis: Antibiotik topikal tetes mata kloramfenikol 0,5% (atau tobramisin/gentamisin 0,3%) 1 tetes setiap 4-6 jam selama 5-7 hari pada kedua mata, serta salep mata antibiotik malam hari untuk mencegah kelopak lengket. Bersihkan sekret dengan NaCl 0,9% / air matang hangat sebelum meneteskan obat.",
           "Edukasi: Tidak mengucek mata, mencuci tangan pakai sabun sesering mungkin, memisahkan handuk/bantal, tidak menggunakan air daun sirih, dan istirahat sementara dari sekolah hingga sekret berkurang (sekitar 24-48 jam pasca terapi antibiotik) agar tidak menulari teman."
         ]
+      },
+      {
+        "title": "6. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis: mata merah dengan visus tetap normal (setelah sekret dibersihkan), injeksi konjungtiva perifer dominan tanpa injeksi siliaris, sekret mukopurulen kental kekuningan dengan kelopak mata lengket saat bangun pagi, kornea jernih (uji fluoresen negatif), tidak disertai nyeri hebat atau fotofobia bermakna, serta tampak reaksi papilar ringan pada konjungtiva tarsalis."
+        ]
       }
     ],
     "simRules": [
@@ -6745,6 +7442,12 @@
           "Farmakologis: Salep mata antibiotik (kloramfenikol 1% atau eritromisin 0,5%) dioleskan 3 kali sehari selama 5-7 hari; parasetamol 500 mg bila nyeri.",
           "Edukasi: DILARANG memencet/memecahkan benjolan sendiri karena risiko penyebaran infeksi (selulitis preseptal/orbita); hentikan pemakaian riasan mata dan lensa kontak sementara hingga sembuh. Bila tidak membaik dalam 1-2 minggu atau sangat besar, pertimbangkan insisi dan kuretase oleh dokter."
         ]
+      },
+      {
+        "title": "6. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis: nodul eritematosa akut dengan nyeri tekan lokal pada tepi luar (margo anterior) kelopak mata (infeksi kelenjar Zeis atau Moll), tampak titik pustul/supurasi di folikel bulu mata, eversi palpebra menunjukkan konjungtiva tarsalis normal (membedakan dari hordeolum internum), visus normal, dan tidak ada tanda keterlibatan orbita (nyeri gerak bola mata negatif, proptosis negatif)."
+        ]
       }
     ],
     "simRules": [
@@ -7106,6 +7809,12 @@
         "items": [
           "Rujukan (SKDI 2): Rujuk non-emergensi ke Poli Mata (Sp.M) untuk evaluasi dan rencana operasi ekstraksi katarak (fakoemulsifikasi + pemasangan IOL / lensa intraokular).",
           "Edukasi: Jelaskan bahwa belum ada obat tetes mata atau herbal yang terbukti menyembuhkan katarak secara medis; terapi definitif adalah operasi yang relatif aman dan efektif. Anjurkan memakai kacamata hitam anti-UV di luar ruangan, hati-hati risiko jatuh di rumah, dan kontrol tekanan darah rutin."
+        ]
+      },
+      {
+        "title": "6. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis: penurunan tajam penglihatan bilateral kronis progresif tanpa mata merah dan tanpa rasa nyeri, sensasi pandangan berkabut/berembun serta silau (glare), tajam penglihatan tidak membaik dengan pinhole, kekeruhan lensa yang belum menyeluruh, dan uji bayangan iris (iris shadow test) positif (+) karena masih terdapat lapisan korteks anterior lensa yang jernih (membedakan dari katarak matur yang negatif)."
         ]
       }
     ],
@@ -7476,6 +8185,12 @@
           "○ Simtomatik: Antiemetik (ondansetron IV) dan analgetik adekuat.",
           "Rujukan CITO: RUJUK SEGERA ke Sp.M untuk terapi definitif (iridotomi perifer laser bilateral, termasuk mata kiri sebagai profilaksis). JANGAN memberikan obat midriatikum/antikolinergik!"
         ]
+      },
+      {
+        "title": "6. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis gawat darurat: mata merah disertai penurunan visus mendadak, persepsi lingkaran pelangi (halo) di sekitar cahaya, nyeri bola mata yang sangat hebat menjalar ke kepala ipsilateral, disertai mual dan muntah. Temuan objektif khas: injeksi campuran (konjungtiva dan siliaris), kornea edema dan suram, bilik mata depan (COA) sangat dangkal, pupil mid-dilatasi non-reaktif terhadap cahaya, serta tekanan intraokular palpasi teraba sangat keras (N+3) atau tonometri > 40 mmHg."
+        ]
       }
     ],
     "simRules": [
@@ -7841,6 +8556,12 @@
           "Ekstraksi Serumen (SKDI 4A): Bila serumen keras/padat, lunakkan terlebih dahulu dengan tetes telinga karbogliserin 10% (atau NaCl 0,9%/minyak zaitun medis) 3 x 3 tetes/hari selama 3-5 hari, lalu lakukan irigasi/spuling telinga dengan air hangat suhu tubuh (±37 °C) diarahkan ke dinding atas-belakang liang telinga (pastikan tidak ada kontraindikasi perforasi membran timpani!). Bila serumen lunak, dapat diambil dengan pengait serumen (cerumen hook) atau suction di bawah visualisasi lampu kepala/otoskop.",
           "Edukasi: Hentikan kebiasaan mengorek telinga dengan cotton bud atau jepit rambut karena telinga memiliki mekanisme pembersihan mandiri; keringkan telinga dengan lembut setelah mandi/berenang; kontrol rutin ke dokter THT/puskesmas bila produksi serumen berlebih."
         ]
+      },
+      {
+        "title": "6. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis: sensasi telinga tersumbat/penuh (aural fullness) dan penurunan pendengaran akut terutama setelah kemasukan air atau manipulasi cotton bud, tanpa otalgia hebat maupun otore. Otoskopi memperlihatkan gumpalan massa serumen berwarna cokelat kehitaman yang mengoklusi liang telinga. Tes garpu tala (512 Hz) menunjukkan tanda tuli konduktif (Rinne negatif pada telinga sakit, Weber lateralisasi ke telinga sakit, Schwabach memanjang). Wajib dilakukan otoskopi ulang pasca ekstraksi."
+        ]
       }
     ],
     "simRules": [
@@ -8199,6 +8920,12 @@
           "Penghindaran alergen (pilar utama): Lepas karpet berbulu di kamar kos, cuci seprai dengan air panas seminggu sekali, bersihkan debu secara basah (bukan sapu kering), pakai masker saat membersihkan kamar, dan hindari asap rokok.",
           "Farmakologis (SKDI 4A): Kortikosteroid intranasal (flutikason furoat atau mometason furoat 1-2 semprot/lubang hidung 1 kali sehari) sebagai pilihan paling efektif untuk rinitis alergika persisten sedang-berat + antihistamin oral generasi kedua non-sedatif (setirizin 10 mg atau loratadin 10 mg 1 kali sehari) untuk keluhan bersin/gatal. Hindari pemakaian dekongestan semprot hidung > 5 hari agar tidak terjadi rinitis medikamentosa.",
           "Bilas hidung (nasal saline irrigation) dengan larutan NaCl 0,9% bila perlu."
+        ]
+      },
+      {
+        "title": "6. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis (ARIA): bersin beruntun (> 5 kali), rinore encer jernih, hidung tersumbat, dan rasa gatal di hidung/mata dengan riwayat atopi personal/keluarga. Rinoskopi anterior memperlihatkan mukosa hidung pucat kebiruan (livid) dan edema dengan konka bengkak (berbeda dari mukosa hiperemis pada rinitis infeksi). Klasifikasi ARIA dinilai dari durasi (intermiten vs persisten > 4 hari/minggu & > 4 minggu) dan derajat keparahan (ringan vs sedang–berat). Konfirmasi alergen spesifik: uji tusuk kulit (skin prick test) atau IgE spesifik."
         ]
       }
     ],
@@ -8561,6 +9288,12 @@
           "Analgetik & antipiretik (sangat penting!): Parasetamol 10-15 mg/kgBB/dosis (±200-250 mg tiap 4-6 jam bila demam/nyeri) atau ibuprofen 5-10 mg/kgBB/dosis.",
           "Edukasi & Tanda Bahaya: Jangan memberi obat tetes telinga sembarangan saat membran timpani belum dinilai/berisiko ruptur; hentikan kebiasaan minum susu botol sambil berbaring telentang; hindarkan anak dari paparan asap rokok; kontrol ulang 48-72 jam bila demam/nyeri tidak membaik atau SEGERA kembali bila keluar cairan telinga, muncul bengkak merah di belakang telinga, muntah proyektil, atau anak tampak sangat lemas/penurunan kesadaran (curiga komplikasi intratemporal/intrakranial)."
         ]
+      },
+      {
+        "title": "6. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis: riwayat ISPA mendahului, otalgia akut hebat, demam tinggi, anak gelisah/rewel, serta penurunan pendengaran konduktif. Otoskopi memperlihatkan membran timpani hiperemis difus, keruh, menebal, dan menonjol ke arah luar (bulging) dengan refleks cahaya yang hilang akibat akumulasi eksudat purulen di kavum timpani tanpa perforasi."
+        ]
       }
     ],
     "simRules": [
@@ -8922,6 +9655,12 @@
           "Langkah 3 (Hemostasis Lokal bila perlu): Bila titik perdarahan terlihat jelas pada pleksus Kiesselbach, lakukan kaustik kimia dengan AgNO3 20-30% (atau TCA 100%) pada satu sisi septum saja (jangan bilateral bersamaan karena risiko perforasi septum). Bila perdarahan difus atau masih berlanjut, pasang tampon anterior (kasa berpita dengan salep antibiotik/boorzalf) yang dipertahankan 1-2 hari (dengan antibiotik profilaksis bila diperlukan). Rujuk ke Sp.THT-KL bila dicurigai epistaksis posterior (memerlukan tampon posterior Belloque) atau gagal dikontrol.",
           "Tata Laksana Penyerta & Edukasi: Kontrol ulang tekanan darah setelah perdarahan berhenti dan pasien tenang (jangan langsung menurunkan TD terlalu agresif), edukasi kepatuhan obat hipertensi, hindari mengorek hidung/bersin kuat/minuman panas/mandi air panas selama 24-48 jam, dan oleskan petroleum jelly tipis pada septum anterior agar mukosa tidak kering."
         ]
+      },
+      {
+        "title": "6. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis: perdarahan aktif darah segar yang menetes keluar dari kavum nasi anterior (tidak dominan mengalir deras ke orofaring posterior). Rinoskopi anterior (setelah evakuasi bekuan darah) mengidentifikasi sumber perdarahan aktif atau titik erosi rapuh pada mukosa septum anterior di area pleksus Kiesselbach (Little's area). Menyingkirkan epistaksis posterior (perdarahan masif ke dinding posterior faring, riwayat hipertensi menahun berat/usia lanjut)."
+        ]
       }
     ],
     "simRules": [
@@ -9224,7 +9963,7 @@
     "speakerAgeLabel": "Dewasa muda",
     "mood": "calm",
     "moodLabel": "Tenang",
-    "briefComplaint": "Mata saya merah, Dok.",
+    "briefComplaint": "Mata kiri saya merah dan berair terus sejak empat hari lalu, Dok.",
     "doorNote": "Pasien datang ke poliklinik dengan keluhan utama: Mata kiri merah, berair terus-menerus, dan terasa perih mengganjal sejak 4 hari lalu. Lakukan anamnesis terarah, gali faktor risiko, tanda bahaya mata merah, serta tentukan diagnosis banding dan tatalaksana awal.",
     "mustSay": "Dok, mata kiri saya merah banget sama berair terus kayak orang nangis, rasanya perih mengganjal. Bisa nggak dikasih tetes mata steroid biar merahnya cepat hilang?",
     "diagnosis": "Konjungtivitis Viral Akut (Adenovirus — OS)",
@@ -9287,6 +10026,12 @@
           "○ Kompres dingin di atas kelopak mata tertutup 10–15 menit.",
           "○ HINDARI kortikosteroid topikal sembarangan (risiko memperburuk infeksi virus/herpes dan meningkatkan TIO).",
           "Pencegahan penularan: Tidak mengucek mata, rajin cuci tangan pakai sabun, pisahkan handuk/sarung bantal/kacamata selama 7–14 hari. Segera kembali bila pandangan kabur, sangat silau, atau nyeri mata hebat."
+        ]
+      },
+      {
+        "title": "6. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kriteria klinis: mata merah dengan visus normal, injeksi konjungtiva difus, sekret encer/serous jernih (watery discharge), sensasi berpasir/mengganjal, sering didahului riwayat infeksi saluran pernapasan atas (ISPA) atau kontak erat dengan penderita, tampak reaksi folikular pada konjungtiva tarsalis, serta sering disertai limfadenopati preaurikular ipsilateral yang nyeri tekan ringan."
         ]
       }
     ],
@@ -9579,6 +10324,12 @@
         "title": "5. Pemeriksaan Penunjang Spesifik",
         "items": [
           "CT-Scan/MRI kepala tidak diindikasikan karena pemeriksaan neurologis normal dan tidak ada red flags nyeri kepala sekunder."
+        ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Minimal 10 episode, durasi 30 menit–7 hari; memenuhi minimal 2 dari 4 sifat (bilateral, menekan/mengikat, ringan–sedang, tak memberat dengan aktivitas rutin); tanpa mual/muntah; maksimal satu dari fotofobia atau fonofobia; tanpa red flags."
         ]
       }
     ],
@@ -9945,6 +10696,12 @@
         "items": [
           "Pencitraan otak (CT-Scan/MRI) tidak rutin diindikasikan pada BPPV tipikal tanpa defisit neurologis fokal. Tata laksana definitif berupa manuver reposisi kanalit (Epley maneuver)."
         ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Vertigo berputar singkat (< 1 menit) dipicu perubahan posisi kepala tanpa defisit neurologis fokal atau tuli; konfirmasi dengan manuver Dix-Hallpike positif (nistagmus torsional/up-beating, berjeda laten, dan cepat mereda)."
+        ]
       }
     ],
     "simRules": [
@@ -10306,6 +11063,12 @@
         "title": "5. Pemeriksaan Penunjang Spesifik",
         "items": [
           "CT-Scan/MRI kepala tidak diperlukan karena memenuhi kriteria klinis migren tanpa aura, pemeriksaan neurologis normal, dan tidak ada red flags."
+        ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Minimal 5 serangan berdurasi 4–72 jam; memenuhi minimal 2 dari 4 sifat (satu sisi, berdenyut, sedang–berat, memberat saat aktivitas) ditambah minimal satu gejala penyerta berupa mual/muntah atau kombinasi fotofobia dan fonofobia."
         ]
       }
     ],
@@ -10671,6 +11434,12 @@
         "title": "5. Pemeriksaan Penunjang Spesifik",
         "items": [
           "CT-Scan/MRI kepala tidak rutin diperlukan pada Bell's palsy tipikal akut (lesi LMN terisolasi). Pemeriksaan dilakukan hanya bila muncul tanda atipikal, kelemahan ekstremitas, atau tidak ada perbaikan bermakna dalam beberapa minggu."
+        ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Kelemahan akut saraf wajah VII tipe perifer (dahi maupun mulut sesisi ikut lemah) dalam 24–72 jam, tanpa keterlibatan saraf kranial lain atau ekstremitas, serta tidak ditemukan vesikel di daun telinga."
         ]
       }
     ],
@@ -11040,6 +11809,12 @@
           "CT-Scan/MRI otak (bila diperlukan untuk menyingkirkan parkinsonism vaskular/lesi struktural): Tidak tampak infark lakunar luas, tumor, atau hidrosefalus",
           "Diagnosis ditegakkan secara klinis berdasarkan gejala kardinal TRAP (Tremor, Rigidity, Akinesia/Bradykinesia, Postural instability)"
         ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Berbasis gejala kardinal TRAP — perlambatan gerak (bradikinesia) wajib ada, ditambah minimal satu dari tremor saat istirahat (pill-rolling), kekakuan roda gigi (cogwheel rigidity), atau gangguan keseimbangan postural."
+        ]
       }
     ],
     "simRules": [
@@ -11408,6 +12183,12 @@
         "items": [
           "Elektroensefalografi (EEG): Tampak gelombang epileptiform umum (spike-and-wave discharge) bilateral simetris",
           "MRI otak (disarankan pada epilepsi awitan dewasa): Menyingkirkan lesi struktural/tumor/fokus sklerosis"
+        ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Minimal 2 kali kejang tanpa pencetus yang terpisah > 24 jam (atau 1 kali dengan risiko kambuh tinggi), gerakan kaku diikuti kelojotan simetris seluruh tubuh, hilang kesadaran, fase bingung pascakejang, didukung EEG (spike-and-wave umum)."
         ]
       }
     ],
@@ -11783,6 +12564,12 @@
           "CT-Scan Kepala Non-Kontras (segera di IGD): Tidak tampak lesi hiperdens (perdarahan intrakranial disingkirkan); tampak hipodensitas dini samar pada kapsula interna/korteks frontal kiri sesuai infark iskemik akut",
           "Rujukan/evaluasi segera tim stroke/neurologi untuk tatalaksana emergensi (terapi trombolisis bila memenuhi kriteria)"
         ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Defisit neurologis fokal mendadak tipe UMN akibat gangguan aliran darah otak; pemeriksaan CT-Scan kepala tanpa kontras wajib dilakukan segera untuk memastikan bukan perdarahan intrakranial sebelum terapi lanjutan."
+        ]
       }
     ],
     "simRules": [
@@ -12153,6 +12940,12 @@
           "Sleep diary (catatan harian tidur) selama 2 minggu untuk mengevaluasi pola tidur dan efektivitas sleep hygiene",
           "Polisomnografi tidak diindikasikan kecuali dicurigai sleep apnea"
         ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Insomnia Nonorganik (F51.0 — PPDGJ-III): Seluruh 4 syarat terpenuhi: (1) sulit mulai tidur, sulit mempertahankan tidur, atau kualitas tidur buruk; (2) minimal 3 malam/minggu selama minimal 1 bulan; (3) terus memikirkan masalah tidur dan dampaknya; (4) mengganggu fungsi sosial/pekerjaan."
+        ]
       }
     ],
     "simRules": [
@@ -12519,6 +13312,12 @@
         "title": "5. Pemeriksaan Penunjang Spesifik",
         "items": [
           "EKG dan USG abdomen sebelumnya menunjukkan hasil normal (tidak disarankan mengulang pemeriksaan invasif tanpa indikasi objektif baru)"
+        ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Gangguan Somatoform/Somatisasi (F45.0 — PPDGJ-III): Ketiga syarat terpenuhi: (1) banyak keluhan fisik beragam tanpa dasar kelainan organik selama minimal 2 tahun; (2) menolak penjelasan beberapa dokter bahwa hasil pemeriksaan normal; (3) menurunkan fungsi sehari-hari dalam keluarga/pekerjaan."
         ]
       }
     ],
@@ -12891,6 +13690,13 @@
           "Skrining kuesioner GAD-7: Skor 13 (ansietas derajat sedang)",
           "EKG: Irama sinus normal (menyingkirkan aritmia jantung)"
         ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "• PPDGJ-III (F41.1): Kecemasan menyeluruh tanpa pemicu spesifik hampir setiap hari selama beberapa minggu–bulan, mencakup unsur kekhawatiran psikis, ketegangan otot/motorik, dan gejala otonomik (berdebar, berkeringat, pusing, keluhan lambung).",
+          "• DSM-5-TR: Cemas berlebihan dan sulit dikendalikan lebih dari separuh waktu selama minimal 6 bulan, disertai minimal 3 dari 6 gejala (gelisah, mudah lelah, sulit fokus, mudah marah, otot tegang, gangguan tidur), mengganggu aktivitas, dan bukan akibat zat/penyakit medis."
+        ]
       }
     ],
     "simRules": [
@@ -13262,6 +14068,15 @@
           "Skrining kuesioner PHQ-9: Skor 7 (depresi ringan)",
           "Skrining risiko bunuh diri dilakukan wajib pada setiap kunjungan (edukasi rencana keamanan / safety plan dan dukungan keluarga)"
         ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Episode Depresif Ringan (F32.0 — PPDGJ-III):",
+          "• 3 Gejala Mayor (Utama): suasana hati depresif, hilang minat/kegembiraan, serta mudah lelah/berkurang energi.",
+          "• 7 Gejala Minor (Lainnya): konsentrasi turun, percaya diri turun, rasa bersalah/tidak berguna, pesimistis, ide menyakiti diri/bunuh diri, tidur terganggu, nafsu makan turun.",
+          "• Syarat F32.0 Ringan: minimal 2 mayor ditambah minimal 2 minor, tanpa gejala berat, durasi minimal 2 minggu, hanya sedikit hambatan aktivitas (tambahkan .00 tanpa gejala somatik atau .01 dengan gejala somatik)."
+        ]
       }
     ],
     "simRules": [
@@ -13631,6 +14446,14 @@
         "items": [
           "Skrining toksikologi urine (amfetamin, metamfetamin, ganja, opioid): Negatif (menyingkirkan psikosis akibat zat)",
           "Rujukan dan tata laksana psikiatri terpadu (edukasi keluarga, antipsikotik, dan observasi keamanan pasien/lingkungan)"
+        ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Skizofrenia Paranoid (F20.0 — PPDGJ-III):",
+          "• Syarat Umum (durasi ≥ 1 bulan + penurunan fungsi): minimal 1 gejala sangat jelas dari kelompok utama (gema/sisipan/siaran pikiran, waham dikendalikan/dipengaruhi/persepsi waham, halusinasi suara berkomentar atau berdiskusi, waham menetap tak masuk akal) ATAU minimal 2 gejala dari kelompok sekunder (halusinasi menetap panca-indera lain, alur pikir kacau/neologisme, perilaku katatonik, gejala negatif).",
+          "• Ciri Khusus Tipe Paranoid: didominasi halusinasi (terutama suara yang mengancam/memerintah) dan/atau waham kejar maupun waham dikendalikan; gangguan afek dan katatonik tidak menonjol."
         ]
       }
     ],
@@ -14007,6 +14830,12 @@
           "CT-Scan Kepala Non-Kontras: Tidak tampak lesi desak ruang/abses atau herniasi.",
           "Pungsi Lumbal / Analisis LCS (baku emas): LCS keruh/purulen, tekanan pembukaan > 200 mmH2O, pleositosis > 1.000/µL dominasi PMN/neutrofil, protein tinggi (> 100 mg/dL), glukosa RENDAH (< 40 mg/dL atau rasio LCS/serum < 0,4), pewarnaan Gram & kultur positif kuman penyebab."
         ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Klinis demam tinggi, nyeri kepala hebat, kaku kuduk/rangsang meningeal positif, atau kesadaran menurun; konfirmasi lewat analisis cairan serebrospinal (keruh, dominan sel PMN, protein naik, glukosa rendah < 40% GDS, Gram/kultur)."
+        ]
       }
     ],
     "simRules": [
@@ -14231,7 +15060,7 @@
     "speakerAgeLabel": "Dewasa muda",
     "mood": "anxious",
     "moodLabel": "Sangat cemas",
-    "briefComplaint": "Kakak saya sakit kepala, Dok.",
+    "briefComplaint": "Kakak saya sakit kepala berat, demam terus, dan tiga hari ini mulai bingung sama mengantuk, Dok.",
     "doorNote": "Pasien datang bersama adik kandungnya dengan keluhan utama: Sakit kepala berat menyeluruh, demam hilang-timbul, dan mengantuk disertai bingung sejak 3 hari lalu. Lakukan alloanamnesis/heteroanamnesis terarah, gali faktor risiko imunokompromais, tanda bahaya TIK/meningeal, dan tentukan diagnosis banding serta stabilisasi awal.",
     "mustSay": "Dok, sudah tiga mingguan kakak saya demam sama sakit kepala makin parah, badannya kurus banget, sariawan nggak sembuh-sembuh. Tiga hari ini lehernya kaku dan ngomongnya mulai bingung.",
     "diagnosis": "Meningoensefalitis e.c. HIV (Susp. Meningoensefalitis Kriptokokus / Oportunistik SSP)",
@@ -14295,6 +15124,12 @@
           "Terapi kriptokokus (oleh Sp.N/Sp.PD): Induksi amfoterisin B IV + flusitosin (atau flukonazol dosis tinggi bila tidak tersedia), plus PL terapeutik berulang bila TIK sangat tinggi. Mulai terapi empiris TB/bakterial bila belum dapat disingkirkan.",
           "Tunda inisiasi ARV sementara (4–6 minggu pasca antijamur) untuk mencegah IRIS yang fatal.",
           "Edukasi keluarga secara empatik & jaga kerahasiaan medis (konfidensialitas HIV)."
+        ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Pasien HIV/CD4 rendah dengan kombinasi gejala meningeal (nyeri kepala subakut-kronis, demam, kaku kuduk) dan gejala parenkim otak (penurunan kesadaran/kejang); konfirmasi lewat cairan otak (CrAg/tinta India untuk kriptokokus, TCM untuk TB) dan pencitraan otak."
         ]
       }
     ],
@@ -14514,7 +15349,7 @@
     "speakerAgeLabel": "Dewasa",
     "mood": "anxious",
     "moodLabel": "Sangat cemas",
-    "briefComplaint": "Suami saya kejang, Dok.",
+    "briefComplaint": "Suami saya sebulan ini jadi pelupa dan bengong terus, terus pagi tadi mendadak kejang, Dok.",
     "doorNote": "Pasien datang bersama istrinya dengan keluhan utama: Perubahan perilaku, bicara melantur, demam ringan, dan kejang 1 kali sejak 2 hari lalu. Lakukan alloanamnesis/heteroanamnesis terarah, gali riwayat HIV/kepatuhan ARV, faktor risiko infeksi oportunistik, dan bedakan ensefalitis dari meningitis.",
     "mustSay": "Dok, suami saya memang pernah dibilang HIV positif tapi sudah 10 bulan berhenti minum obat. Sebulan ini dia jadi pelupa dan bengong terus, terus pagi tadi mendadak kejang.",
     "diagnosis": "Ensefalitis e.c. HIV (Susp. Toksoplasmosis Serebri / HIV Encephalitis)",
@@ -14577,6 +15412,12 @@
           "Terapi toksoplasmosis serebri (oleh Sp.N/Sp.PD): Pirimetamin + sulfadiazin + asam folinat (atau TMP-SMX dosis tinggi), evaluasi respons klinis/radiologis dalam 2 minggu. Deksametason hanya bila ada edema serebral bermakna/risiko herniasi.",
           "Mulai ulang ARV secara terpadu setelah stabilisasi infeksi oportunistik (hindari IRIS) + profilaksis kotrimoksazol setelah pulih.",
           "Edukasi keluarga: Jaga kerahasiaan status HIV, pemantauan kejang, kepatuhan ARV seumur hidup."
+        ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Pasien HIV dengan gangguan perilaku/kognitif, kejang, atau defisit neurologis fokal; evaluasi CT/MRI kontras (misal lesi cincin multipel pada toksoplasmosis), serologi toksoplasma IgG, dan analisis cairan otak."
         ]
       }
     ],
@@ -14766,6 +15607,579 @@
           "sulfadiazin",
           "tmp-smx",
           "arv"
+        ],
+        "weight": 2,
+        "critical": true
+      }
+    ]
+  },
+  {
+    "id": "knp-16",
+    "block": "KNP",
+    "num": 16,
+    "blockCode": "KNP · Psikiatri · SKEN 16",
+    "skdi": "3A (Penanda DSM-5-TR)",
+    "neutralLabel": "Jantung berdebar kencang, napas terasa tercekik, dan rasa takut mati mendadak",
+    "patientName": "Nn. Larasati",
+    "speakerLabel": "Nn. Larasati (Pasien)",
+    "demographics": "Perempuan, 21 Tahun · Mahasiswi kedokteran · Jln. S. Parman No. 8, Banjarmasin",
+    "defaultVoice": "Leda",
+    "gender": "female",
+    "isAllo": false,
+    "speakerAgeGroup": "young",
+    "speakerAgeLabel": "Dewasa muda",
+    "mood": "calm",
+    "moodLabel": "Tenang",
+    "briefComplaint": "Tadi sebelum presentasi jantung saya mendadak berdebar kencang sekali dan napas terasa tercekik, Dok.",
+    "doorNote": "Pasien datang pascaserangan dengan keluhan utama: Jantung berdebar kencang, napas terasa tercekik, dan rasa takut mati mendadak 2 jam lalu. Lakukan anamnesis psikiatri & penapisan penyebab organik secara terarah, gali Status Mental (MSE), serta tentukan diagnosis banding dan edukasi awal.",
+    "mustSay": "Dok, tadi sebelum presentasi jantung saya mendadak berdebar kencang sekali, napas terasa tercekik, tangan gemetar dingin, sampai saya takut pingsan atau meninggal saat itu juga.",
+    "diagnosis": "Serangan Panik (Panic Attack terpicu situasi / cued — Specifier DSM-5-TR)",
+    "differentials": [
+      "1. Gangguan panik (bila berulang + cemas antisipatorik ≥ 1 bulan)",
+      "2. Aritmia jantung (SVT) / hipertiroidisme",
+      "3. Hipoglikemia / serangan asma akut"
+    ],
+    "management": "• Penanganan awal & stabilisasi: Tenangkan pasien di lingkungan yang tenang dan nyaman, lakukan latihan pernapasan lambat (pernapasan diafragma) dan teknik penjangkaran (grounding techniques).\n• Edukasi (acuan DSM-5-TR Panic Attack Specifier; SKDI 2012 bila berulang menjadi Gangguan Panik: 3A): Jelaskan bahwa gejala serangan panik merupakan lonjakan sistem saraf simpatis yang tidak berbahaya dan tidak mengancam nyawa; kurangi konsumsi kafein dan hindari begadang; pantau apakah serangan berulang di kemudian hari atau timbul kecemasan terus-menerus (bila berulang, evaluasi ke arah Gangguan Panik).",
+    "systemPrompt": "Kamu adalah Nn. Larasati (Perempuan, 21 tahun, mahasiswi kedokteran, alamat Jln. S. Parman No. 8, Banjarmasin). Kamu sedang berada di poliklinik/IGD untuk simulasi latihan anamnesis OSCE Skill Lab FKIK ULM.\n\n[PETUNJUK AKTING & STATUS MENTAL (PS)]\n- Penampilan & perilaku: Rapi, bersih, tenang pascaserangan (napas sudah teratur), kontak mata baik, sikap sangat kooperatif.\n- Mood & afek: Mood lega pascaserangan namun masih sedikit cemas; afek serasi.\n- Persepsi: Halusinasi (-), ilusi (-). Jika ditanya saat puncak serangan, akui sempat merasa agak tidak nyata/seperti terlepas sesaat, tapi sekarang sudah jernih sepenuhnya.\n- Pembicaraan & pikiran: Spontan, artikulasi jelas, koheren, tempo dan volume normal. Tidak ada waham atau ide bunuh diri.\n- Sensorium, kognitif & tilikan: Compos mentis jernih, orientasi/memori/konsentrasi baik, tilikan derajat 6 (sadar penuh dan ingin memastikan bukan penyakit jantung/asma).\n\nPERAN & GAYA BICARA:\n- JANGAN PERNAH menyebut istilah 'serangan panik', 'panic attack', atau 'hiperventilasi' duluan.\n- Pada giliran pertama, sampaikan singkat: 'Dok, tadi sebelum presentasi jantung saya mendadak berdebar kencang sekali dan napas terasa tercekik.'\n\nDATA KLINIS YANG BOLEH DIJAWAB BILA DITANYA:\n- Identitas: Larasati, 21 tahun, mahasiswi kedokteran, Jln. S. Parman No. 8, Banjarmasin.\n- Onset, pemicu & durasi: Sekitar 2 jam lalu saat berada di ruang sempit sebelum presentasi penting. Memuncak dalam 5 menit, mereda sendiri setelah ± 15 menit setelah keluar ke tempat lapang dan duduk mengatur napas.\n- Frekuensi: Baru 1 kali ini seumur hidup (bukan berulang).\n- Gejala saat serangan: Dada berdebar kencang, sesak terasa tercekik, kedua tangan gemetar dingin, keringat dingin membasahi baju, kepala melayang seperti mau pingsan, takut sekali mati saat itu juga, dan ujung jari kedua tangan sempat kesemutan/baal ringan. Tidak pingsan sejati, tidak muntah, tidak kejang, tidak ada nyeri dada menjalar, demam, batuk, atau mengi.\n- Upaya: Duduk istirahat, minum air putih hangat, coba tarik napas dalam. Belum minum obat dokter.\n- Pencetus gaya hidup: Minum kopi instan 2 cangkir pagi ini dan semalam kurang tidur (± 3 jam) persiapan presentasi.\n- RPD & RPK: Tidak ada riwayat asma, penyakit jantung, aritmia, hipertiroidisme, hipoglikemia, atau epilepsi. Tidak ada riwayat jantung muda atau gangguan cemas berat di keluarga.\n\nResponlah lega bila dokter mengonfirmasi GDS/EKG normal dan menjelaskan respons cemas akut yang tidak mengancam nyawa.",
+    "exams": [
+      {
+        "title": "1. Keadaan Umum dan Tanda Vital",
+        "items": [
+          "Kesadaran: Compos Mentis (GCS E4V5M6)",
+          "Keadaan Umum: Tampak sehat, tenang pascaserangan",
+          "Antropometri: TB 160 cm, BB 51 kg (IMT 19,9 kg/m²)",
+          "TD: 122/78 mmHg | Nadi: 90 x/menit, reguler | RR: 18 x/menit | Suhu: 36,6 °C | SpO2: 99% room air"
+        ]
+      },
+      {
+        "title": "2. Pemeriksaan Fisik (Head-to-Toe)",
+        "items": [
+          "Kepala & Leher: Konjungtiva anemis (-/-), sklera ikterik (-/-), tiroid tidak membesar, pembesaran KGB (-).",
+          "Thorax (Jantung & Paru): Simetris bilateral, vocal fremitus simetris, sonor, vesikuler (+/+), wheezing (-/-), rhonki (-/-), S1–S2 tunggal reguler, murmur (-).",
+          "Abdomen: Datar, supel, bising usus (+) normal, nyeri tekan (-).",
+          "Ekstremitas: Akral hangat, CRT < 2 detik, tremor halus minimal (-/+), edema (-/-)."
+        ]
+      },
+      {
+        "title": "3. Status Mental (MSE sesuai Modul KNP)",
+        "items": [
+          "Deskripsi Umum: Penampilan rapi, bersih, sesuai situasi; psikomotor tenang pascaserangan; kontak mata baik; sikap sangat kooperatif.",
+          "Mood dan Afek: Mood lega pascaserangan namun masih sedikit cemas; afek serasi.",
+          "Gangguan Persepsi: Halusinasi (-), ilusi (-), depersonalisasi/derealisasi saat puncak serangan (-/+), saat wawancara (-).",
+          "Pembicaraan: Spontan, artikulasi jelas, koheren, tempo dan volume normal.",
+          "Pikiran: Proses pikir logis koheren; isi pikir tidak ada waham, tidak ada ide bunuh diri.",
+          "Sensorium & Kognitif: Kesadaran compos mentis jernih; orientasi, memori, dan konsentrasi baik; perawatan diri baik.",
+          "Daya Nilai & Tilikan: Daya nilai baik; tilikan derajat 6 (sadar penuh).",
+          "Taraf Dapat Dipercaya: Dapat dipercaya."
+        ]
+      },
+      {
+        "title": "4. Laboratorium Darah Rutin & Kimia Darah",
+        "items": [
+          "GDS: 94 mg/dL (Normal — menyingkirkan hipoglikemia)."
+        ]
+      },
+      {
+        "title": "5. Pemeriksaan Penunjang Spesifik",
+        "items": [
+          "EKG 12 sadapan: Irama sinus normal (frekuensi 88 x/menit, tidak ada aritmia/SVT, tidak ada tanda iskemia)."
+        ]
+      },
+      {
+        "title": "6. Tata Laksana Awal & Edukasi",
+        "items": [
+          "Tenangkan pasien di lingkungan tenang dan nyaman, lakukan latihan pernapasan lambat (diafragma) dan teknik penjangkaran (grounding techniques).",
+          "Edukasi: Jelaskan bahwa gejala serangan panik merupakan lonjakan sistem saraf simpatis yang tidak berbahaya dan tidak mengancam nyawa; kurangi kafein dan hindari begadang; pantau apakah serangan berulang (bila berulang, evaluasi ke arah Gangguan Panik)."
+        ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Acuan DSM-5-TR (Panic Attack Specifier) — lonjakan rasa takut atau tidak nyaman yang mendadak memuncak dalam beberapa menit, disertai minimal 4 dari 13 gejala: berdebar/takikardia, berkeringat, gemetar, sesak napas, sensasi tercekik, nyeri/tidak nyaman dada, mual/keluhan perut, pusing/melayang/hendak pingsan, menggigil atau rasa panas, kesemutan/baal, rasa terlepas dari diri atau lingkungan, takut kehilangan kontrol, dan takut mati. (Bila < 4 gejala disebut serangan gejala terbatas.)"
+        ]
+      }
+    ],
+    "simRules": [
+      {
+        "keys": [
+          "nama",
+          "umur",
+          "usia",
+          "pekerjaan",
+          "alamat",
+          "identitas"
+        ],
+        "text": "Larasati, 21 tahun, mahasiswi kedokteran, alamat Jln. S. Parman No. 8, Banjarmasin."
+      },
+      {
+        "keys": [
+          "kapan",
+          "mulai",
+          "sejak",
+          "onset",
+          "durasi",
+          "lama",
+          "pemicu"
+        ],
+        "text": "Sekitar 2 jam lalu pas di ruang sempit sebelum presentasi penting. Memuncak cepat dalam 5 menit, lalu mereda sendiri sekitar 15 menit setelah keluar ke tempat lapang."
+      },
+      {
+        "keys": [
+          "berapa kali",
+          "sering",
+          "pernah",
+          "sebelumnya",
+          "berulang"
+        ],
+        "text": "Baru pertama kali ini seumur hidup, Dok. Sebelumnya tidak pernah."
+      },
+      {
+        "keys": [
+          "gejala",
+          "berdebar",
+          "sesak",
+          "tercekik",
+          "gemetar",
+          "keringat",
+          "kesemutan",
+          "takut mati"
+        ],
+        "text": "Dada berdebar kencang, napas terasa tercekik, tangan gemetar dingin, keringat dingin membasahi baju, kepala melayang mau pingsan, takut sekali meninggal saat itu juga, dan ujung jari sempat kesemutan."
+      },
+      {
+        "keys": [
+          "pingsan",
+          "kejang",
+          "nyeri dada",
+          "menjalar",
+          "mengi",
+          "batuk",
+          "demam"
+        ],
+        "text": "Tidak sampai pingsan, tidak muntah, tidak kejang, tidak ada nyeri dada menjalar, demam, batuk, maupun mengi."
+      },
+      {
+        "keys": [
+          "kopi",
+          "kafein",
+          "tidur",
+          "begadang",
+          "kebiasaan"
+        ],
+        "text": "Pagi ini saya minum kopi instan 2 cangkir buat persiapan presentasi, dan semalam cuma tidur sekitar 3 jam."
+      },
+      {
+        "keys": [
+          "riwayat",
+          "asma",
+          "jantung",
+          "tiroid",
+          "gula",
+          "epilepsi",
+          "keluarga",
+          "halusinasi",
+          "bunuh diri"
+        ],
+        "text": "Tidak ada riwayat asma, penyakit jantung, tiroid, hipoglikemia, atau epilepsi. Di keluarga juga tidak ada. Sekarang pikiran saya sudah tenang, tidak ada halusinasi maupun niat menyakiti diri."
+      }
+    ],
+    "evalKeywords": [
+      {
+        "label": "Salam & identitas pasien",
+        "keys": [
+          "selamat",
+          "halo",
+          "assalamualaikum",
+          "nama",
+          "umur",
+          "usia",
+          "mahasiswi",
+          "alamat"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Onset akut memuncak cepat & durasi (±15 menit)",
+        "keys": [
+          "2 jam",
+          "5 menit",
+          "15 menit",
+          "mendadak",
+          "memuncak",
+          "presentasi",
+          "ruang sempit"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Frekuensi tunggal (membedakan dari Gangguan Panik)",
+        "keys": [
+          "baru 1 kali",
+          "pertama kali",
+          "seumur hidup",
+          "berulang"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Gejala otonom/kognitif serangan panik (≥ 4 dari 13 gejala)",
+        "keys": [
+          "berdebar",
+          "sesak",
+          "tercekik",
+          "gemetar",
+          "keringat",
+          "pusing",
+          "kesemutan",
+          "takut mati"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Penapisan penyebab organik (jantung, tiroid, asma, hipoglikemia) & kafein",
+        "keys": [
+          "kopi",
+          "kafein",
+          "tidur",
+          "jantung",
+          "ekg",
+          "tiroid",
+          "asma",
+          "gds",
+          "hipoglikemia"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Penapisan status mental (persepsi, waham, ide bunuh diri)",
+        "keys": [
+          "halusinasi",
+          "waham",
+          "bunuh diri",
+          "menyakiti diri",
+          "realitas"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Diagnosis Serangan Panik (bukan gangguan tersendiri) & DD",
+        "keys": [
+          "serangan panik",
+          "panic attack",
+          "gangguan panik",
+          "aritmia",
+          "svt",
+          "hipertiroid"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Relaksasi napas diafragma, grounding & psikoedukasi",
+        "keys": [
+          "diafragma",
+          "napas",
+          "grounding",
+          "tidak berbahaya",
+          "tidak mengancam",
+          "kurangi kafein",
+          "pantau"
+        ],
+        "weight": 2,
+        "critical": true
+      }
+    ]
+  },
+  {
+    "id": "knp-17",
+    "block": "KNP",
+    "num": 17,
+    "blockCode": "KNP · Psikiatri · SKEN 17",
+    "skdi": "3A (Psikiatri)",
+    "neutralLabel": "Serangan berdebar kencang, sesak napas, dan takut mati mendadak yang berulang tanpa sebab jelas",
+    "patientName": "Tn. Reza Mahendra",
+    "speakerLabel": "Tn. Reza Mahendra (Pasien)",
+    "demographics": "Laki-laki, 29 Tahun · Akuntan swasta · Jln. Ahmad Yani Km 7 No. 12, Banjarmasin",
+    "defaultVoice": "Sadachbia",
+    "gender": "male",
+    "isAllo": false,
+    "speakerAgeGroup": "young",
+    "speakerAgeLabel": "Dewasa muda",
+    "mood": "anxious",
+    "moodLabel": "Cemas / tegang",
+    "briefComplaint": "Saya sering mendadak deg-degan dan sesak kayak mau mati tanpa sebab, sekarang takut terus mau kambuh, Dok.",
+    "doorNote": "Pasien datang dengan keluhan utama: Serangan berdebar kencang, sesak napas, dan takut mati mendadak yang berulang sejak 2 bulan lalu tanpa sebab jelas. Lakukan anamnesis psikiatri lengkap, gali cemas antisipatorik, perilaku menghindar, Status Mental (MSE), serta tentukan diagnosis banding dan tatalaksana awal.",
+    "mustSay": "Dok, serangan deg-degan dan sesak kayak mau mati itu datang tiba-tiba tanpa sebab beberapa kali sebulan, sekarang saya tiap hari takut kambuh sampai nggak berani nyetir sendiri.",
+    "diagnosis": "Gangguan Panik (Panic Disorder, F41.0)",
+    "differentials": [
+      "1. Gangguan cemas menyeluruh (GAD)",
+      "2. Agorafobia / fobia spesifik",
+      "3. Aritmia jantung atau hipertiroidisme / efek stimulan"
+    ],
+    "management": "• Psikoedukasi & intervensi non-farmakologis (SKDI 3A): Jelaskan respons 'fight-or-flight' tubuh yang salah aktif dan bahwa serangan tidak fatal; latih relaksasi napas dalam serta intervensi kognitif untuk mengatasi cemas antisipatorik; hentikan konsumsi kafein, stimulan, dan rokok.\n• Farmakologis lini pertama jangka panjang: Antidepresan golongan SSRI (mis. sertralin atau escitalopram); hindari penggunaan jangka panjang benzodiazepin untuk mencegah toleransi dan ketergantungan.\n• Rujukan: Rujuk ke Sp.KJ untuk psikoterapi kognitif-perilaku (CBT) terstruktur dan pemantauan titrasi obat.",
+    "systemPrompt": "Kamu adalah Tn. Reza Mahendra (Laki-laki, 29 tahun, akuntan swasta, menikah, pendidikan S1, beragama Islam, alamat Jln. Ahmad Yani Km 7 No. 12, Banjarmasin). Kamu sedang berada di poliklinik untuk simulasi latihan anamnesis OSCE Skill Lab FKIK ULM.\n\n[PETUNJUK AKTING & STATUS MENTAL (PS)]\n- Penampilan & perilaku: Rapi, bersih, sesuai usia; psikomotor tampak agak waspada/tegang; kontak mata baik; sikap kooperatif.\n- Mood & afek: Mood cemas antisipatorik (takut serangan kambuh tiba-tiba); afek cemas, serasi.\n- Persepsi: Halusinasi (-), ilusi (-), depersonalisasi/derealisasi saat wawancara (-).\n- Pembicaraan & pikiran: Spontan, artikulasi jelas, koheren, relevan, tempo normal. Isi pikir preokupasi kekhawatiran serangan kambuh mendadak; tidak ada waham atau ide bunuh diri.\n- Sensorium, kognitif & tilikan: Compos mentis, orientasi/memori/konsentrasi baik, tilikan derajat 5 (tilikan intelektual — sudah mulai sadar hasil EKG & lab normal tapi masih sulit mengendalikan rasa takut kambuh).\n\nPERAN & GAYA BICARA:\n- JANGAN PERNAH menyebut istilah 'gangguan panik', 'panic disorder', 'cemas antisipatorik', atau 'agorafobia' duluan.\n- Pada giliran pertama, cukup sampaikan singkat: 'Dok, saya sering mendadak deg-degan dan sesak kayak mau mati tanpa sebab, sekarang takut terus mau kambuh.'\n\nDATA KLINIS YANG BOLEH DIJAWAB BILA DITANYA:\n- Identitas: Reza Mahendra, 29 tahun, akuntan swasta, sudah menikah, tinggal di Jln. Ahmad Yani Km 7 No. 12, Banjarmasin.\n- Onset, frekuensi & durasi: Sejak 2 bulan lalu, 4–5 kali sebulan, datang tiba-tiba tanpa pemicu/ancaman nyata. Serangan aktif 10–20 menit, memuncak dalam 10 menit pertama.\n- Gejala saat serangan: Dada berdebar kencang, napas sesak serasa tercekik, dada terasa tertekan, pusing melayang, telapak tangan basah keringat dingin, gemetar, takut mati mendadak/serangan jantung.\n- Cemas antisipatorik & menghindar: Di luar serangan terus-menerus takut kambuh. Sekarang tidak berani menyetir mobil sendiri di jalan raya dan enggan ke tempat umum ramai karena takut tidak sempat tertolong.\n- Upaya & hasil pemeriksaan sebelumnya: Sudah 2 kali dibawa ke IGD RS saat serangan, direkam jantung (EKG) dan tes darah selalu normal, tapi kekhawatiran tetap tidak mereda.\n- Dampak fisiologis: Tidur sering terganggu takut kambuh saat tidur, nafsu makan agak menurun. Kadang pusing melayang dan tegang otot leher ringan di antara serangan.\n- Kebiasaan & RPK: Minum kopi 2 cangkir sehari di kantor dengan deadline ketat. Tidak ada hipertensi, penyakit jantung, aritmia, asma, tiroid, NAPZA, atau alkohol. Kakak perempuan punya riwayat keluhan cemas berlebih.\n\nBersikaplah kooperatif dan sedikit lega bila dokter menjelaskan tentang respons fight-or-flight, SSRI/CBT, serta menghindari ketergantungan obat penenang jangka panjang.",
+    "exams": [
+      {
+        "title": "1. Keadaan Umum dan Tanda Vital",
+        "items": [
+          "Kesadaran: Compos Mentis (GCS E4V5M6)",
+          "Keadaan Umum: Tampak sehat, tegang ringan",
+          "Antropometri: TB 173 cm, BB 70 kg (IMT 23,4 kg/m²)",
+          "TD: 128/82 mmHg | Nadi: 88 x/menit, reguler | RR: 18 x/menit | Suhu: 36,5 °C | SpO2: 99% room air"
+        ]
+      },
+      {
+        "title": "2. Pemeriksaan Fisik (Head-to-Toe)",
+        "items": [
+          "Kepala & Leher: Konjungtiva anemis (-/-), sklera ikterik (-/-), tiroid tidak membesar, pembesaran KGB (-).",
+          "Thorax (Jantung & Paru): Simetris, vocal fremitus simetris, sonor, vesikuler (+/+), rhonki (-/-), wheezing (-/-), S1–S2 tunggal reguler, murmur (-).",
+          "Abdomen: Datar, supel, bising usus (+) normal, nyeri tekan (-).",
+          "Ekstremitas: Akral hangat, CRT < 2 detik, edema (-/-)."
+        ]
+      },
+      {
+        "title": "3. Status Mental (MSE sesuai Modul KNP)",
+        "items": [
+          "Deskripsi Umum: Penampilan rapi, bersih, sesuai usia; psikomotor tampak agak waspada/tegang; kontak mata baik; sikap kooperatif.",
+          "Mood dan Afek: Mood cemas antisipatorik; afek cemas, serasi.",
+          "Gangguan Persepsi: Halusinasi (-), ilusi (-), depersonalisasi/derealisasi saat wawancara (-).",
+          "Pembicaraan: Spontan, artikulasi jelas, koheren, relevan, tempo normal.",
+          "Pikiran: Arus pikir koheren; isi pikir preokupasi kekhawatiran serangan panik kambuh mendadak, tidak ada waham, tidak ada ide bunuh diri.",
+          "Sensorium & Kognitif: Kesadaran compos mentis; orientasi waktu/tempat/orang baik; memori dan konsentrasi baik; perawatan diri baik.",
+          "Daya Nilai & Tilikan: Daya nilai baik; tilikan derajat 5 (tilikan intelektual).",
+          "Taraf Dapat Dipercaya: Dapat dipercaya."
+        ]
+      },
+      {
+        "title": "4. Laboratorium Darah Rutin & Kimia Darah",
+        "items": [
+          "Hb: 14,1 g/dL (Normal) | Leukosit: 6.800 /µL (Normal) | GDS: 96 mg/dL (Normal) | TSH: 1,8 mIU/L (Normal — menyingkirkan hipertiroidisme)."
+        ]
+      },
+      {
+        "title": "5. Pemeriksaan Penunjang Spesifik",
+        "items": [
+          "EKG 12 sadapan: Irama sinus normal (menyingkirkan aritmia/iskemia kardiak)."
+        ]
+      },
+      {
+        "title": "6. Tata Laksana Awal & Edukasi",
+        "items": [
+          "Psikoedukasi (SKDI 3A): Respons 'fight-or-flight' yang salah aktif dan serangan tidak fatal; latih relaksasi napas dalam & intervensi kognitif; hentikan kafein, stimulan, dan rokok.",
+          "Farmakologis lini pertama jangka panjang: Antidepresan SSRI (sertralin atau escitalopram); hindari benzodiazepin jangka panjang (risiko toleransi & ketergantungan).",
+          "Rujukan: Rujuk ke Sp.KJ untuk CBT terstruktur dan pemantauan titrasi obat."
+        ]
+      },
+      {
+        "title": "7. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "• PPDGJ-III (F41.0): Ditegakkan bila tidak ada gangguan fobia sebagai diagnosis utama; terdapat beberapa serangan anxietas otonomik berat dalam sekitar 1 bulan pada situasi yang sebenarnya aman, muncul tak terduga, dengan periode relatif bebas gejala di antara serangan (sering ada cemas antisipatorik).",
+          "• DSM-5-TR (F41.0): Serangan panik berulang dan tak terduga (≥ 4 dari 13 gejala), dengan minimal satu serangan diikuti ≥ 1 bulan kekhawatiran persisten akan serangan ulang atau perubahan perilaku menghindar, serta bukan disebabkan zat/kondisi medis maupun gangguan jiwa lain."
+        ]
+      }
+    ],
+    "simRules": [
+      {
+        "keys": [
+          "nama",
+          "umur",
+          "usia",
+          "pekerjaan",
+          "alamat",
+          "identitas"
+        ],
+        "text": "Reza Mahendra, 29 tahun, akuntan swasta, sudah menikah, tinggal di Jln. Ahmad Yani Km 7 No. 12, Banjarmasin."
+      },
+      {
+        "keys": [
+          "kapan",
+          "mulai",
+          "sejak",
+          "onset",
+          "frekuensi",
+          "sering",
+          "durasi",
+          "lama"
+        ],
+        "text": "Sudah sejak 2 bulan lalu, muncul 4–5 kali sebulan tiba-tiba tanpa sebab jelas. Setiap serangan berlangsung 10–20 menit, memuncak dalam 10 menit pertama."
+      },
+      {
+        "keys": [
+          "gejala",
+          "berdebar",
+          "sesak",
+          "tercekik",
+          "pusing",
+          "keringat",
+          "gemetar",
+          "takut mati"
+        ],
+        "text": "Saat serangan dada berdebar kencang, napas sesak serasa tercekik, dada tertekan, pusing melayang, tangan basah keringat dingin, gemetar, dan takut sekali mati mendadak kena serangan jantung."
+      },
+      {
+        "keys": [
+          "nyetir",
+          "menghindar",
+          "ramai",
+          "aktivitas",
+          "antisipatorik",
+          "kambuh",
+          "tidur"
+        ],
+        "text": "Di antara serangan saya terus-menerus takut kambuh, Dok. Jadi nggak berani nyetir mobil sendiri, malas ke tempat ramai, dan tidur pun sering terganggu takut terserang waktu tidur."
+      },
+      {
+        "keys": [
+          "igd",
+          "ekg",
+          "tes",
+          "darah",
+          "obat",
+          "upaya"
+        ],
+        "text": "Sudah 2 kali dibawa ke IGD pas serangan, hasil EKG sama tes darah selalu normal. Tapi rasa khawatir saya tetap nggak hilang."
+      },
+      {
+        "keys": [
+          "kopi",
+          "kafein",
+          "stres",
+          "kerja",
+          "napza",
+          "alkohol",
+          "rokok",
+          "tiroid",
+          "jantung"
+        ],
+        "text": "Saya minum kopi 2 cangkir sehari di kantor dengan deadline ketat. Tidak ada riwayat jantung, hipertensi, asma, tiroid, NAPZA, atau alkohol."
+      },
+      {
+        "keys": [
+          "keluarga",
+          "sedih",
+          "halusinasi",
+          "waham",
+          "bunuh diri"
+        ],
+        "text": "Kakak perempuan saya punya riwayat keluhan cemas berlebih. Tidak ada sedih mendalam terus-menerus, tidak ada halusinasi, waham, ataupun pikiran bunuh diri."
+      }
+    ],
+    "evalKeywords": [
+      {
+        "label": "Salam & identitas pasien",
+        "keys": [
+          "selamat",
+          "halo",
+          "assalamualaikum",
+          "nama",
+          "umur",
+          "usia",
+          "akuntan",
+          "alamat"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Serangan berulang tak terduga (≥ 2 bulan, 4–5x/bulan)",
+        "keys": [
+          "2 bulan",
+          "4–5 kali",
+          "berulang",
+          "tiba-tiba",
+          "tanpa sebab",
+          "10–20 menit"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Gejala otonom & takut mati saat serangan (≥ 4 gejala)",
+        "keys": [
+          "berdebar",
+          "sesak",
+          "tercekik",
+          "pusing",
+          "keringat",
+          "gemetar",
+          "takut mati"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Cemas antisipatorik & perilaku menghindar",
+        "keys": [
+          "takut kambuh",
+          "antisipatorik",
+          "menghindar",
+          "nyetir",
+          "tempat ramai",
+          "tidur"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Penapisan organik (EKG, TSH, GDS normal), kafein & NAPZA",
+        "keys": [
+          "ekg",
+          "tsh",
+          "tiroid",
+          "jantung",
+          "gds",
+          "kopi",
+          "kafein",
+          "napza",
+          "alkohol"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Penapisan status mental (persepsi, waham, ide bunuh diri)",
+        "keys": [
+          "halusinasi",
+          "waham",
+          "bunuh diri",
+          "sedih",
+          "depresi"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Diagnosis Gangguan Panik (F41.0) & DD (GAD, agorafobia, aritmia)",
+        "keys": [
+          "gangguan panik",
+          "f41.0",
+          "panic disorder",
+          "gad",
+          "agorafobia",
+          "aritmia",
+          "hipertiroid"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "SSRI lini pertama, hindari benzodiazepin kronis, CBT & rujuk Sp.KJ",
+        "keys": [
+          "ssri",
+          "sertralin",
+          "escitalopram",
+          "benzodiazepin",
+          "ketergantungan",
+          "cbt",
+          "rujuk",
+          "sp.kj",
+          "fight-or-flight"
         ],
         "weight": 2,
         "critical": true
