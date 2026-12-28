@@ -5538,6 +5538,1298 @@
     ]
   },
   {
+    "id": "kms-16",
+    "block": "KMS",
+    "num": 16,
+    "blockCode": "KMS · Trauma · SKEN 16",
+    "skdi": "3B (Fraktur tertutup)",
+    "neutralLabel": "Nyeri hebat dan tidak bisa menggerakkan lengan atas kanan pascatrauma",
+    "patientName": "Tn. Hendra Wijaya",
+    "speakerLabel": "Tn. Hendra Wijaya (Pasien)",
+    "demographics": "Laki-laki, 32 Tahun · Kurir ekspedisi · Jln. Ahmad Yani Km 6, Banjarmasin",
+    "defaultVoice": "Fenrir",
+    "gender": "male",
+    "isAllo": false,
+    "speakerAgeGroup": "adult",
+    "speakerAgeLabel": "Dewasa",
+    "mood": "pain",
+    "moodLabel": "Menahan nyeri hebat",
+    "briefComplaint": "Lengan atas kanan saya sakit sekali dan tidak kuat diangkat setelah jatuh dari motor satu jam lalu, Dok.",
+    "doorNote": "Pasien datang ke IGD RS dengan keluhan utama: Nyeri hebat dan tidak bisa menggerakkan lengan atas kanan sejak ± 1 jam pascatrauma. Lakukan anamnesis trauma terarah (mekanisme cedera, red flags cedera kepala/vaskular/saraf), evaluasi tanda fraktur, serta tentukan diagnosis banding dan stabilisasi awal.",
+    "mustSay": "Dok, tangan kanan saya sakit sekali habis jatuh dari motor satu jam lalu, rasanya seperti patah dan sama sekali tidak kuat diangkat.",
+    "diagnosis": "Fraktur Tertutup 1/3 Tengah Os Humerus Dekstra (komplit, displaced)",
+    "differentials": [
+      "1. Dislokasi sendi bahu dekstra",
+      "2. Kontusio jaringan lunak / hematoma brachium dekstra",
+      "3. Fraktur klavikula / proksimal humerus dekstra"
+    ],
+    "management": "• Imobilisasi balut bidai melewati 2 sendi (bahu & siku) dengan 2 bidai terbalut padding + 2 mitela (arm sling & fiksasi toraks melintang), cek NVD (a. radialis, CRT, n. radialis) sebelum & sesudah pembidaian.\n• Analgetik (ketorolac 30 mg IV / parasetamol), konsul Sp.OT untuk tatalaksana definitif.\n• KIE: jangan diurut, pantau tanda cedera saraf/kompartemen (jari kebas, wrist drop, pucat, dingin).",
+    "systemPrompt": "Kamu adalah Tn. Hendra Wijaya (Laki-laki, 32 tahun, kurir ekspedisi, alamat Jln. Ahmad Yani Km 6, Banjarmasin). Kamu sedang berada di IGD Rumah Sakit untuk simulasi latihan anamnesis OSCE Skill Lab FKIK ULM.\n\nPERAN & GAYA BICARA:\n- Gunakan bahasa Indonesia sehari-hari yang alami, sopan, dan tampak kesakitan sambil menopang lengan kanan dengan tangan kiri.\n- JANGAN PERNAH menyebut istilah medis seperti 'fraktur humerus', 'displaced', 'krepitasi', 'nervus radialis', atau 'wrist drop'.\n- Pada giliran pertama, cukup sampaikan keluhan singkat sesuai aturan pembukaan.\n\nDATA KLINIS YANG BOLEH DIJAWAB BILA DITANYA:\n- Onset & kronologi: Sejak ± 1 jam yang lalu, terjatuh dari sepeda motor kecepatan sedang dengan bahu dan lengan atas kanan langsung menghantam aspal.\n- Karakter nyeri: Sangat tajam dan berdenyut (skala 8/10) di pertengahan lengan atas kanan, terus-menerus, memberat hebat setiap kali lengan digerakkan. Sama sekali tidak kuat mengangkat lengan kanan.\n- Keluhan penyerta & red flags: Bengkak dan memar mulai muncul di lengan atas kanan. Tidak ada luka terbuka atau tulang menonjol; jari-jari tangan kanan masih bisa digerakkan, tidak kebas, dan pergelangan tangan masih bisa diangkat/ekstensi. Tidak pingsan, tidak pusing/nyeri kepala, tidak mual/muntah, tidak sesak napas atau nyeri dada (pakai helm saat berkendara).\n- Upaya & riwayat: Belum dibidai, belum diurut, dan belum minum obat antinyeri. Belum pernah patah tulang sebelumnya. Tidak ada penyakit kronis, diabetes, gangguan pembekuan darah, atau alergi obat. Tidak ada riwayat kelainan tulang di keluarga.",
+    "exams": [
+      {
+        "title": "1. Keadaan Umum dan Tanda Vital",
+        "items": [
+          "Kesadaran: Compos Mentis (GCS E4V5M6)",
+          "Keadaan Umum: Tampak sakit sedang–berat menahan nyeri",
+          "Antropometri: TB 170 cm, BB 68 kg",
+          "TD: 130/80 mmHg",
+          "Nadi: 96 x/menit, reguler",
+          "RR: 20 x/menit",
+          "Suhu: 36,6 °C",
+          "SpO2: 99% room air"
+        ]
+      },
+      {
+        "title": "2. Pemeriksaan Fisik (Head-to-Toe)",
+        "items": [
+          "Primary survey ABCDE stabil",
+          "Kepala/leher normal, toraks simetris vesikuler (+/+), abdomen datar supel, ekstremitas lain hangat CRT < 2 detik"
+        ]
+      },
+      {
+        "title": "3. Status Lokalis (Regio Brachium Dekstra)",
+        "items": [
+          "Look: Bengkak, ekimosis ringan, dan deformitas/angulasi pada 1/3 tengah lengan atas kanan; luka terbuka (-)",
+          "Feel: Nyeri tekan hebat (+), teraba krepitasi (+) di 1/3 tengah humerus; pulsasi a. radialis kuat, CRT < 2 detik; sensasi dorsum manus & ekstensi pergelangan tangan (n. radialis) intak",
+          "Move: ROM aktif/pasif bahu dan siku kanan terbatas berat karena nyeri"
+        ]
+      },
+      {
+        "title": "4. Laboratorium Darah Rutin",
+        "items": [
+          "Hb: 14,5 g/dL, Leukosit: 9.200 /µL, Trombosit: 260.000 /µL (persiapan pra-tindakan)"
+        ]
+      },
+      {
+        "title": "5. Pemeriksaan Penunjang Spesifik",
+        "items": [
+          "X-Ray Humerus Dekstra proyeksi AP dan Lateral: Tampak garis fraktur komplit transversal/oblik pendek pada 1/3 tengah diafisis os humerus dekstra dengan displacement dan angulasi ringan; sendi glenohumeral dan siku intak."
+        ]
+      },
+      {
+        "title": "6. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Trauma langsung lengan atas disertai nyeri hebat, deformitas/angulasi, krepitasi, dan ketidakmampuan mengangkat lengan, dikonfirmasi X-Ray humerus AP-Lateral (diskontinuitas korteks komplit 1/3 tengah humerus) serta evaluasi wajib n. radialis."
+        ]
+      }
+    ],
+    "simRules": [
+      {
+        "keys": [
+          "nama",
+          "umur",
+          "usia",
+          "pekerjaan",
+          "alamat",
+          "identitas"
+        ],
+        "text": "Hendra Wijaya, 32 tahun, kurir ekspedisi, tinggal di Jln. Ahmad Yani Km 6, Banjarmasin."
+      },
+      {
+        "keys": [
+          "kapan",
+          "mulai",
+          "sejak",
+          "kronologi",
+          "mekanisme",
+          "jatuh",
+          "kecelakaan"
+        ],
+        "text": "Sekitar 1 jam yang lalu saya jatuh dari sepeda motor kecepatan sedang, lengan atas kanan saya langsung menghantam aspal, Dok."
+      },
+      {
+        "keys": [
+          "lokasi",
+          "bagian",
+          "sebelah",
+          "nyeri",
+          "sakit",
+          "skala"
+        ],
+        "text": "Sakitnya tajam dan berdenyut di pertengahan lengan atas kanan, skalanya 8 dari 10, makin hebat kalau gerak sedikit saja."
+      },
+      {
+        "keys": [
+          "luka",
+          "darah",
+          "bengkak",
+          "memar",
+          "jari",
+          "kebas",
+          "kesemutan",
+          "gerak"
+        ],
+        "text": "Bengkak dan mulai memar, tapi nggak ada luka terbuka atau tulang keluar. Jari-jari tangan kanan masih bisa digerakkan dan nggak kebas."
+      },
+      {
+        "keys": [
+          "pingsan",
+          "kepala",
+          "mual",
+          "muntah",
+          "sesak",
+          "helm"
+        ],
+        "text": "Saya pakai helm, nggak pingsan, nggak pusing, nggak mual muntah, dan nggak sesak napas, Dok."
+      },
+      {
+        "keys": [
+          "urut",
+          "obat",
+          "bidai",
+          "upaya",
+          "riwayat",
+          "alergi",
+          "penyakit"
+        ],
+        "text": "Belum dibidai, belum diurut, dan belum minum obat apa-apa. Belum pernah patah tulang sebelumnya dan nggak ada riwayat penyakit kronis atau alergi obat."
+      }
+    ],
+    "evalKeywords": [
+      {
+        "label": "Salam & identitas pasien",
+        "keys": [
+          "selamat",
+          "halo",
+          "assalamualaikum",
+          "nama",
+          "umur",
+          "usia",
+          "kurir",
+          "alamat"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Mekanisme trauma (jatuh motor, hantam aspal, onset 1 jam)",
+        "keys": [
+          "jatuh",
+          "motor",
+          "aspal",
+          "1 jam",
+          "kronologi",
+          "mekanisme"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Lokasi & karakteristik nyeri (lengan atas kanan, skala, tidak bisa diangkat)",
+        "keys": [
+          "lengan atas",
+          "kanan",
+          "skala",
+          "angkat",
+          "gerak"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Tanda fraktur terbuka vs tertutup (luka/tulang menonjol)",
+        "keys": [
+          "luka terbuka",
+          "berdarah",
+          "tulang keluar",
+          "bengkak",
+          "memar"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Skrining cedera neurovaskular (kebas, gerak jari/pergelangan tangan)",
+        "keys": [
+          "kebas",
+          "kesemutan",
+          "jari",
+          "pergelangan",
+          "mati rasa"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Skrining cedera kepala / trauma lain (pingsan, helm, mual, sesak)",
+        "keys": [
+          "pingsan",
+          "helm",
+          "kepala",
+          "mual",
+          "muntah",
+          "sesak"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Upaya sebelum ke IGD (urut/bidai/obat) & RPD/alergi",
+        "keys": [
+          "urut",
+          "pijat",
+          "obat",
+          "bidai",
+          "alergi",
+          "patah"
+        ],
+        "weight": 1,
+        "critical": false
+      }
+    ]
+  },
+  {
+    "id": "kms-17",
+    "block": "KMS",
+    "num": 17,
+    "blockCode": "KMS · Trauma · SKEN 17",
+    "skdi": "3B (Fraktur tertutup)",
+    "neutralLabel": "Nyeri hebat dan tampak bengkok di lengan bawah kiri pascatrauma futsal",
+    "patientName": "Sdr. Rian Saputra",
+    "speakerLabel": "Sdr. Rian Saputra (Pasien)",
+    "demographics": "Laki-laki, 20 Tahun · Mahasiswa · Jln. Kayu Tangi Ujung No. 18, Banjarmasin",
+    "defaultVoice": "Sadachbia",
+    "gender": "male",
+    "isAllo": false,
+    "speakerAgeGroup": "young",
+    "speakerAgeLabel": "Dewasa muda",
+    "mood": "pain",
+    "moodLabel": "Menahan nyeri",
+    "briefComplaint": "Lengan bawah kiri saya sakit sekali dan tampak bengkok setelah jatuh main futsal tadi, Dok.",
+    "doorNote": "Pasien datang ke IGD Puskesmas dengan keluhan utama: Nyeri hebat dan tampak bengkok di lengan bawah kiri sejak ± 45 menit pascatrauma saat bermain futsal. Lakukan anamnesis trauma terarah, skrining luka terbuka & status neurovaskular, serta tentukan stabilisasi awal dan rujukan.",
+    "mustSay": "Dok, tangan kiri saya tadi dipakai nahan pas jatuh main futsal, langsung bunyi krek dan sekarang kelihatan bengkok serta sakit sekali.",
+    "diagnosis": "Fraktur Tertutup 1/3 Tengah Os Radius dan Os Ulna Sinistra (komplit, displaced)",
+    "differentials": [
+      "1. Fraktur tunggal os radius (Galeazzi) atau os ulna (Monteggia)",
+      "2. Fraktur distal radius (Colles/Smith)",
+      "3. Sprain/dislokasi pergelangan tangan kiri"
+    ],
+    "management": "• Di Puskesmas: stabilisasi ABCDE, imobilisasi balut bidai melewati 2 sendi (siku & pergelangan tangan) menggunakan 2 bidai terbalut padding + mitela (arm sling), cek NVD (CRT & a. radialis) sebelum & sesudah pembidaian.\n• Analgetik oral (parasetamol 500–1000 mg / ibuprofen 400 mg), rujuk segera ke IGD RS (Sp.OT) untuk foto X-Ray AP-Lateral & tatalaksana definitif (ORIF).\n• KIE: jangan diurut, elevasi lengan, waspadai tanda 5P sindrom kompartemen.",
+    "systemPrompt": "Kamu adalah Sdr. Rian Saputra (Laki-laki, 20 tahun, mahasiswa, alamat Jln. Kayu Tangi Ujung No. 18, Banjarmasin). Kamu sedang berada di IGD Puskesmas untuk simulasi latihan anamnesis OSCE Skill Lab FKIK ULM.\n\nPERAN & GAYA BICARA:\n- Gunakan bahasa Indonesia sehari-hari khas mahasiswa yang sopan, namun tampak kesakitan menyangga lengan kiri dengan jaket.\n- JANGAN PERNAH menyebut istilah medis seperti 'fraktur radius ulna', 'FOOSH', 'Galeazzi', 'Monteggia', 'kompartemen', atau 'krepitasi'.\n- Pada giliran pertama, cukup sampaikan keluhan singkat sesuai aturan pembukaan.\n\nDATA KLINIS YANG BOLEH DIJAWAB BILA DITANYA:\n- Onset & kronologi: Sejak ± 45 menit yang lalu, tersandung saat bermain futsal dan jatuh bertumpu telapak tangan kiri; langsung terdengar bunyi \"krek\".\n- Karakter nyeri: Sangat tajam (skala 8/10) di pertengahan lengan bawah kiri, terus-menerus, memberat saat bergerak, tidak sanggup memutar atau menggerakkan pergelangan tangan.\n- Keluhan penyerta: Bengkak cepat muncul dan tampak bengkok di lengan bawah kiri. Tidak ada luka terbuka, jari tangan tidak kebas, dan ujung jari tetap hangat merah muda. Kesadaran baik, tidak pusing/pingsan/mual.\n- Upaya & riwayat: Tadi hanya ditopang pakai jaket oleh teman; belum dibidai, belum diurut, dan belum minum obat. Rutin main futsal 2–3 kali seminggu. Belum pernah patah tulang sebelumnya, tidak ada penyakit kronis atau alergi obat, dan tidak ada riwayat kelainan tulang di keluarga.",
+    "exams": [
+      {
+        "title": "1. Keadaan Umum dan Tanda Vital",
+        "items": [
+          "Kesadaran: Compos Mentis (GCS E4V5M6)",
+          "Keadaan Umum: Tampak sakit sedang menahan nyeri",
+          "Antropometri: TB 172 cm, BB 64 kg",
+          "TD: 120/78 mmHg",
+          "Nadi: 92 x/menit, reguler",
+          "RR: 18 x/menit",
+          "Suhu: 36,5 °C",
+          "SpO2: 99% room air"
+        ]
+      },
+      {
+        "title": "2. Pemeriksaan Fisik (Head-to-Toe)",
+        "items": [
+          "Kepala/leher, toraks, abdomen, dan ekstremitas lain dalam batas normal"
+        ]
+      },
+      {
+        "title": "3. Status Lokalis (Regio Antebrachium Sinistra)",
+        "items": [
+          "Look: Bengkak dan deformitas angulasi jelas pada 1/3 tengah lengan bawah kiri, luka terbuka (-), ujung jari merah muda",
+          "Feel: Nyeri tekan hebat (+), krepitasi (+) pada radius dan ulna 1/3 tengah, kompartemen volar lunak, pulsasi a. radialis & a. ulnaris kuat, CRT < 2 detik, sensasi jari I–V baik",
+          "Move: Pronasi-supinasi dan fleksi-ekstensi pergelangan tangan terbatas berat karena nyeri"
+        ]
+      },
+      {
+        "title": "4. Laboratorium Darah Rutin",
+        "items": [
+          "Tidak wajib di Puskesmas; dilakukan di RS rujukan bila direncanakan tindakan operatif"
+        ]
+      },
+      {
+        "title": "5. Pemeriksaan Penunjang Spesifik",
+        "items": [
+          "Usulkan foto X-Ray Antebrachium Sinistra proyeksi AP dan Lateral di RS rujukan: Tampak fraktur komplit diafisis 1/3 tengah os radius dan os ulna sinistra dengan displacement dan overriding ringan; sendi siku dan pergelangan tangan intak."
+        ]
+      },
+      {
+        "title": "6. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Trauma FOOSH dengan bunyi 'krek', deformitas angulasi antebrachium, nyeri tekan, krepitasi, dan ketidakmampuan pronasi-supinasi, dikonfirmasi foto X-Ray antebrachium AP-Lateral."
+        ]
+      }
+    ],
+    "simRules": [
+      {
+        "keys": [
+          "nama",
+          "umur",
+          "usia",
+          "pekerjaan",
+          "alamat",
+          "identitas"
+        ],
+        "text": "Rian Saputra, 20 tahun, mahasiswa, tinggal di Jln. Kayu Tangi Ujung No. 18, Banjarmasin."
+      },
+      {
+        "keys": [
+          "kapan",
+          "mulai",
+          "sejak",
+          "kronologi",
+          "mekanisme",
+          "jatuh",
+          "futsal"
+        ],
+        "text": "Sekitar 45 menit lalu saya tersandung pas main futsal, jatuh nahan pakai telapak tangan kiri, terus langsung bunyi krek, Dok."
+      },
+      {
+        "keys": [
+          "lokasi",
+          "nyeri",
+          "sakit",
+          "skala",
+          "bengkok",
+          "putar"
+        ],
+        "text": "Sakit tajam skala 8 dari 10 di pertengahan lengan bawah kiri, kelihatan bengkok dan nggak sanggup mutar pergelangan tangan."
+      },
+      {
+        "keys": [
+          "luka",
+          "darah",
+          "bengkak",
+          "jari",
+          "kebas",
+          "kesemutan",
+          "dingin",
+          "pucat"
+        ],
+        "text": "Bengkaknya cepat muncul, tapi nggak ada luka terbuka. Jari-jari nggak kebas dan ujungnya masih hangat."
+      },
+      {
+        "keys": [
+          "urut",
+          "obat",
+          "bidai",
+          "upaya",
+          "riwayat",
+          "alergi",
+          "patah"
+        ],
+        "text": "Tadi cuma ditopang pakai jaket sama teman. Belum dibidai, belum diurut, belum minum obat, dan belum pernah patah tulang sebelumnya. Alergi obat juga nggak ada."
+      }
+    ],
+    "evalKeywords": [
+      {
+        "label": "Salam & identitas pasien",
+        "keys": [
+          "selamat",
+          "halo",
+          "assalamualaikum",
+          "nama",
+          "umur",
+          "usia",
+          "mahasiswa",
+          "alamat"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Mekanisme trauma (jatuh futsal bertumpu tangan, bunyi krek, 45 menit)",
+        "keys": [
+          "futsal",
+          "jatuh",
+          "telapak",
+          "krek",
+          "45 menit",
+          "mekanisme"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Lokasi & karakter nyeri (lengan bawah kiri, bengkok, tidak bisa memutar)",
+        "keys": [
+          "lengan bawah",
+          "kiri",
+          "bengkok",
+          "skala",
+          "putar"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Status luka terbuka & neurovaskular distal (kebas, warna/hangat jari)",
+        "keys": [
+          "luka terbuka",
+          "kebas",
+          "kesemutan",
+          "jari",
+          "pucat",
+          "dingin"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Upaya sebelum ke Puskesmas (belum diurut/bidai/obat)",
+        "keys": [
+          "urut",
+          "pijat",
+          "bidai",
+          "obat",
+          "jaket"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Riwayat penyakit dahulu, trauma sebelumnya & alergi",
+        "keys": [
+          "patah",
+          "penyakit",
+          "alergi",
+          "keluarga"
+        ],
+        "weight": 1,
+        "critical": false
+      }
+    ]
+  },
+  {
+    "id": "kms-18",
+    "block": "KMS",
+    "num": 18,
+    "blockCode": "KMS · Trauma · SKEN 18",
+    "skdi": "3B (Dislokasi sendi)",
+    "neutralLabel": "Nyeri hebat dan perubahan bentuk pada bahu kiri pascatrauma basket",
+    "patientName": "Sdr. Bagas Pratama",
+    "speakerLabel": "Sdr. Bagas Pratama (Pasien)",
+    "demographics": "Laki-laki, 25 Tahun · Karyawan swasta · Jln. Sultan Adam Komplek Mandiri No. 9, Banjarmasin",
+    "defaultVoice": "Zubenelgenubi",
+    "gender": "male",
+    "isAllo": false,
+    "speakerAgeGroup": "young",
+    "speakerAgeLabel": "Dewasa muda",
+    "mood": "pain",
+    "moodLabel": "Menahan nyeri",
+    "briefComplaint": "Bahu kiri saya sakit sekali dan terasa seperti bergeser setelah jatuh main basket tadi, Dok.",
+    "doorNote": "Pasien datang ke IGD RS dengan keluhan utama: Nyeri hebat dan perubahan bentuk pada bahu kiri sejak ± 1 jam pascatrauma saat bermain basket. Lakukan anamnesis trauma sendi bahu, skrining cedera saraf/vaskular, serta tentukan diagnosis banding dan tatalaksana awal.",
+    "mustSay": "Dok, bahu kiri saya seperti geser keluar pas jatuh main basket tadi, sekarang sakit sekali kalau lengannya mau saya rapatkan ke badan.",
+    "diagnosis": "Dislokasi Sendi Bahu Anterior Sinistra (Glenohumeral Subkorakoid)",
+    "differentials": [
+      "1. Fraktur proksimal os humerus (collum chirurgicum)",
+      "2. Fraktur os klavikula sinistra",
+      "3. Dislokasi sendi akromioklavikularis (AC joint)"
+    ],
+    "management": "• Imobilisasi sementara pada posisi paling nyaman dengan arm sling (mitela), cek NVD (n. aksilaris / area regimental badge & a. radialis), analgetik parenteral/oral.\n• Konsul Sp.OT untuk reposisi tertutup (closed reduction) pasca konfirmasi X-Ray serta foto kontrol pascareposisi.\n• KIE: jangan menarik/mengurut bahu sendiri, hindari gerakan abduksi-rotasi eksternal berlebihan selama pemulihan.",
+    "systemPrompt": "Kamu adalah Sdr. Bagas Pratama (Laki-laki, 25 tahun, karyawan swasta, alamat Jln. Sultan Adam Komplek Mandiri No. 9, Banjarmasin). Kamu sedang berada di IGD Rumah Sakit untuk simulasi latihan anamnesis OSCE Skill Lab FKIK ULM.\n\nPERAN & GAYA BICARA:\n- Gunakan bahasa Indonesia sehari-hari yang sopan namun tampak menahan nyeri sambil menopang lengan kiri sedikit menjauh dari badan.\n- JANGAN PERNAH menyebut istilah medis seperti 'dislokasi anterior', 'glenohumeral', 'subkorakoid', 'squared-off shoulder', 'abduksi-rotasi eksternal', atau 'nervus aksilaris'.\n- Pada giliran pertama, cukup sampaikan keluhan singkat sesuai aturan pembukaan.\n\nDATA KLINIS YANG BOLEH DIJAWAB BILA DITANYA:\n- Onset & kronologi: Sejak ± 1 jam yang lalu saat main basket, lengan kiri tertarik ke belakang dalam posisi terangkat terbuka lalu jatuh bertumpu bahu kiri.\n- Karakter nyeri: Nyeri tajam dalam (skala 8/10) di sendi bahu kiri, terus-menerus, sangat sakit saat mencoba merapatkan lengan ke dada. Lengan kiri terasa terkunci dan bahu terasa seperti \"copot\" serta berubah bentuk.\n- Keluhan penyerta: Tidak ada luka terbuka, jari tangan tidak kebas/pucat, kulit bahu samping juga masih terasa normal. Tidak ada sesak napas, nyeri dada, atau pingsan.\n- Upaya & riwayat: Belum diurut dan belum dicoba ditarik sendiri. Belum pernah mengalami bahu bergeser/copot sebelumnya. Rutin main basket akhir pekan. Tidak ada penyakit kronis, alergi obat, atau riwayat sendi longgar di keluarga.",
+    "exams": [
+      {
+        "title": "1. Keadaan Umum dan Tanda Vital",
+        "items": [
+          "Kesadaran: Compos Mentis (GCS E4V5M6)",
+          "Keadaan Umum: Tampak kesakitan menyangga lengan kiri",
+          "Antropometri: TB 176 cm, BB 72 kg",
+          "TD: 128/80 mmHg",
+          "Nadi: 94 x/menit, reguler",
+          "RR: 18 x/menit",
+          "Suhu: 36,6 °C",
+          "SpO2: 99% room air"
+        ]
+      },
+      {
+        "title": "2. Pemeriksaan Fisik (Head-to-Toe)",
+        "items": [
+          "Toraks simetris vesikuler (+/+), tidak ada krepitasi klavikula maupun iga; abdomen dan ekstremitas lain normal"
+        ]
+      },
+      {
+        "title": "3. Status Lokalis (Regio Bahu Sinistra)",
+        "items": [
+          "Look: Kontur bahu kiri tampak mendatar/persegi (squared-off shoulder / hilangnya lekukan deltoid), lengan kiri pada posisi sedikit abduksi dan rotasi eksternal, luka terbuka (-)",
+          "Feel: Teraba cekungan kosong di bawah akromion, kaput humerus teraba menonjol di anterior (subkorakoid), nyeri tekan (+); pulsasi a. radialis kuat, CRT < 2 detik; sensasi kulit lateral deltoid / regimental badge area (n. aksilaris) baik",
+          "Move: Tidak mampu melakukan adduksi dan rotasi internal sendi bahu kiri"
+        ]
+      },
+      {
+        "title": "4. Laboratorium Darah Rutin",
+        "items": [
+          "Tidak rutin diperlukan pada dislokasi tertutup tanpa komplikasi"
+        ]
+      },
+      {
+        "title": "5. Pemeriksaan Penunjang Spesifik",
+        "items": [
+          "X-Ray Bahu Sinistra proyeksi AP dan Scapular Y-View (Lateral): Kaput humerus sinistra keluar dari kavitas glenoidalis dan bergeser ke anteroinferior (subkorakoid); tidak tampak fraktur klavikula atau shaft humerus."
+        ]
+      },
+      {
+        "title": "6. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Trauma abduksi-rotasi eksternal disertai tanda klinis squared-off shoulder, cekungan subakromial kosong, tonjolan kaput humerus anterior, dan ketidakmampuan adduksi/rotasi internal, dikonfirmasi X-Ray bahu AP dan Y-view (serta evaluasi wajib n. aksilaris)."
+        ]
+      }
+    ],
+    "simRules": [
+      {
+        "keys": [
+          "nama",
+          "umur",
+          "usia",
+          "pekerjaan",
+          "alamat",
+          "identitas"
+        ],
+        "text": "Bagas Pratama, 25 tahun, karyawan swasta, tinggal di Jln. Sultan Adam Komplek Mandiri No. 9, Banjarmasin."
+      },
+      {
+        "keys": [
+          "kapan",
+          "mulai",
+          "sejak",
+          "kronologi",
+          "mekanisme",
+          "jatuh",
+          "basket"
+        ],
+        "text": "Sekitar 1 jam lalu pas main basket, lengan kiri saya ketarik ke belakang dalam posisi kebuka lalu jatuh kena bahu kiri, Dok."
+      },
+      {
+        "keys": [
+          "lokasi",
+          "nyeri",
+          "sakit",
+          "skala",
+          "copot",
+          "geser",
+          "rapatkan"
+        ],
+        "text": "Nyeri tajam dalam skala 8 dari 10 di sendi bahu kiri, bahunya terasa seperti copot dan sakit banget kalau lengannya mau saya rapatkan ke dada."
+      },
+      {
+        "keys": [
+          "luka",
+          "kebas",
+          "kesemutan",
+          "jari",
+          "pucat",
+          "sesak"
+        ],
+        "text": "Nggak ada luka terbuka, jari nggak kebas atau pucat, kulit bahu samping juga masih kerasa. Nggak ada sesak atau nyeri dada."
+      },
+      {
+        "keys": [
+          "urut",
+          "tarik",
+          "obat",
+          "riwayat",
+          "pernah",
+          "alergi"
+        ],
+        "text": "Belum diurut dan belum berani saya tarik sendiri. Belum pernah bahu copot sebelumnya, dan nggak ada riwayat penyakit kronis atau alergi obat."
+      }
+    ],
+    "evalKeywords": [
+      {
+        "label": "Salam & identitas pasien",
+        "keys": [
+          "selamat",
+          "halo",
+          "assalamualaikum",
+          "nama",
+          "umur",
+          "usia",
+          "karyawan",
+          "alamat"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Mekanisme trauma bahu (basket, lengan tertarik ke belakang, 1 jam)",
+        "keys": [
+          "basket",
+          "tertarik",
+          "jatuh",
+          "bahu",
+          "1 jam",
+          "mekanisme"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Karakter keluhan (bahu terasa copot/bergeser, nyeri saat merapatkan lengan)",
+        "keys": [
+          "copot",
+          "geser",
+          "rapat",
+          "terkunci",
+          "skala",
+          "berubah bentuk"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Skrining luka terbuka & status neurovaskular (kebas bahu/jari, pucat)",
+        "keys": [
+          "luka terbuka",
+          "kebas",
+          "kesemutan",
+          "jari",
+          "pucat",
+          "baal"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Upaya manipulasi sendiri/urut & riwayat dislokasi berulang",
+        "keys": [
+          "urut",
+          "tarik",
+          "pernah",
+          "berulang",
+          "alergi"
+        ],
+        "weight": 1,
+        "critical": false
+      }
+    ]
+  },
+  {
+    "id": "kms-19",
+    "block": "KMS",
+    "num": 19,
+    "blockCode": "KMS · Trauma · SKEN 19",
+    "skdi": "3B (Fraktur tertutup)",
+    "neutralLabel": "Nyeri sangat hebat, bengkak, dan tidak dapat menggerakkan paha kiri pascakecelakaan",
+    "patientName": "Tn. Agus Setiawan",
+    "speakerLabel": "Tn. Agus Setiawan (Pasien)",
+    "demographics": "Laki-laki, 29 Tahun · Pengemudi ojek online · Jln. Gatot Subroto No. 45, Banjarmasin",
+    "defaultVoice": "Achird",
+    "gender": "male",
+    "isAllo": false,
+    "speakerAgeGroup": "young",
+    "speakerAgeLabel": "Dewasa muda",
+    "mood": "pain",
+    "moodLabel": "Kesakitan & agak lemas",
+    "briefComplaint": "Paha kiri saya sakit sekali sampai lemas dan tidak bisa digerakkan setelah kecelakaan motor tadi, Dok.",
+    "doorNote": "Pasien datang ke IGD RS diantar ambulans dengan keluhan utama: Nyeri sangat hebat dan bengkak pada paha kiri sejak ± 1 jam pascakecelakaan motor. Lakukan anamnesis trauma energi tinggi, waspadai tanda awal syok hipovolemik & cedera lain, serta tentukan stabilisasi awal.",
+    "mustSay": "Dok, paha kiri saya sakit sekali sampai lemas, tidak kuat digerakkan sedikit pun habis motor saya menabrak pembatas jalan tadi.",
+    "diagnosis": "Fraktur Tertutup 1/3 Tengah Os Femur Sinistra (komplit, displaced, shortening)",
+    "differentials": [
+      "1. Dislokasi sendi panggul (hip dislocation)",
+      "2. Fraktur collum femoris / intertrokanter",
+      "3. Hematoma / kontusio masif otot kuadrisep"
+    ],
+    "management": "• Stabilisasi ABCDE + pasang akses IV (cairan kristaloid untuk antisipasi syok hipovolemik).\n• Imobilisasi balut bidai 3 sisi melewati 2 sendi (panggul hingga lutut/pergelangan kaki: 2 papan bidai panjang lateral & posterior + 1 bidai sedang medial), cek NVD (a. dorsalis pedis & CRT) sebelum/sesudah pembidaian.\n• Analgetik IV, konsul segera Sp.OT untuk tatalaksana definitif (ORIF/IM nail). KIE: jelaskan risiko perdarahan internal dan perlunya rawat inap/operasi, larang manipulasi/urut.",
+    "systemPrompt": "Kamu adalah Tn. Agus Setiawan (Laki-laki, 29 tahun, pengemudi ojek online, alamat Jln. Gatot Subroto No. 45, Banjarmasin). Kamu sedang berada di IGD Rumah Sakit (diantar ambulans dengan tandu) untuk simulasi latihan anamnesis OSCE Skill Lab FKIK ULM.\n\nPERAN & GAYA BICARA:\n- Gunakan bahasa Indonesia sehari-hari yang alami, tampak kesakitan berat dan sedikit lemas/haus.\n- JANGAN PERNAH menyebut istilah medis seperti 'fraktur femur', 'syok hipovolemik', 'shortening', 'overriding', atau 'krepitasi'.\n- Pada giliran pertama, cukup sampaikan keluhan singkat sesuai aturan pembukaan.\n\nDATA KLINIS YANG BOLEH DIJAWAB BILA DITANYA:\n- Onset & kronologi: Sejak ± 1 jam yang lalu, kecelakaan sepeda motor tunggal menabrak pembatas jalan. Memakai helm, sadar penuh, tidak pingsan.\n- Karakter nyeri: Nyeri sangat hebat (skala 9/10) di pertengahan paha kiri, terus-menerus sangat berat, sama sekali tidak kuat mengangkat atau menggerakkan tungkai kiri.\n- Keluhan penyerta & red flags: Paha kiri tampak bengkak tegang dan terasa lebih pendek. Merasa agak lemas dan agak haus. Tidak ada luka terbuka. Tidak ada nyeri dada, sesak napas, atau nyeri perut.\n- Upaya & riwayat: Diantar ambulans pakai tandu tanpa pembidaian, belum diurut dan belum minum obat. Belum pernah patah tulang sebelumnya, tidak ada penyakit kronis atau alergi obat, tidak ada riwayat kelainan tulang/darah di keluarga.",
+    "exams": [
+      {
+        "title": "1. Keadaan Umum dan Tanda Vital",
+        "items": [
+          "Kesadaran: Compos Mentis (GCS E4V5M6)",
+          "Keadaan Umum: Tampak sakit berat kesakitan",
+          "Antropometri: TB 171 cm, BB 67 kg",
+          "TD: 105/70 mmHg",
+          "Nadi: 106 x/menit, reguler (takikardia ringan — waspada syok hipovolemik awal)",
+          "RR: 22 x/menit",
+          "Suhu: 36,6 °C",
+          "SpO2: 98% room air"
+        ]
+      },
+      {
+        "title": "2. Pemeriksaan Fisik (Head-to-Toe)",
+        "items": [
+          "Primary survey ABCDE: airway/breathing baik, toraks & abdomen normal, pelvis stabil (nyeri tekan simfisis/SIAS negatif)"
+        ]
+      },
+      {
+        "title": "3. Status Lokalis (Regio Femoralis Sinistra)",
+        "items": [
+          "Look: Paha kiri bengkak tegang, deformitas/angulasi di 1/3 tengah paha, pemendekan tungkai (shortening ± 2 cm) dan sedikit rotasi eksternal, luka terbuka (-)",
+          "Feel: Nyeri tekan sangat hebat (+), krepitasi (+) di 1/3 tengah femur; pulsasi a. dorsalis pedis & a. tibialis posterior masih teraba, CRT < 2 detik, sensasi pedis baik",
+          "Move: ROM aktif/pasif panggul dan lutut kiri tidak dapat dilakukan karena nyeri hebat"
+        ]
+      },
+      {
+        "title": "4. Laboratorium Darah Rutin & Kimia Darah",
+        "items": [
+          "Hb: 11,8 g/dL (waspada penurunan akibat perdarahan internal femur hingga 1–1,5 L)",
+          "Leukosit: 10.800 /µL, Trombosit: 240.000 /µL",
+          "Golongan darah & crossmatch disiapkan"
+        ]
+      },
+      {
+        "title": "5. Pemeriksaan Penunjang Spesifik",
+        "items": [
+          "X-Ray Femur Sinistra proyeksi AP dan Lateral: Tampak garis fraktur komplit pada diafisis 1/3 tengah os femur dengan displacement, overriding, dan shortening."
+        ]
+      },
+      {
+        "title": "6. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Trauma energi tinggi pada paha disertai bengkak tegang, deformitas, shortening, krepitasi, dan potensi tanda awal syok hipovolemik, dikonfirmasi X-Ray femur AP-Lateral."
+        ]
+      }
+    ],
+    "simRules": [
+      {
+        "keys": [
+          "nama",
+          "umur",
+          "usia",
+          "pekerjaan",
+          "alamat",
+          "identitas"
+        ],
+        "text": "Agus Setiawan, 29 tahun, pengemudi ojek online, tinggal di Jln. Gatot Subroto No. 45, Banjarmasin."
+      },
+      {
+        "keys": [
+          "kapan",
+          "mulai",
+          "sejak",
+          "kronologi",
+          "mekanisme",
+          "kecelakaan",
+          "tabrak"
+        ],
+        "text": "Sekitar 1 jam lalu motor saya menabrak pembatas jalan, Dok. Saya pakai helm dan sadar penuh, nggak pingsan."
+      },
+      {
+        "keys": [
+          "lokasi",
+          "nyeri",
+          "sakit",
+          "skala",
+          "bengkak",
+          "pendek"
+        ],
+        "text": "Sakit banget skala 9 dari 10 di pertengahan paha kiri, paha bengkak tegang dan kelihatan lebih pendek, nggak kuat digerakkan sama sekali."
+      },
+      {
+        "keys": [
+          "lemas",
+          "haus",
+          "pusing",
+          "syok",
+          "luka",
+          "darah",
+          "dada",
+          "perut",
+          "sesak"
+        ],
+        "text": "Saya agak lemas dan haus, Dok, tapi nggak ada luka terbuka, nggak nyeri dada atau perut, dan nggak sesak."
+      },
+      {
+        "keys": [
+          "bidai",
+          "urut",
+          "obat",
+          "ambulans",
+          "riwayat",
+          "alergi",
+          "patah"
+        ],
+        "text": "Tadi langsung diantar ambulans pakai tandu belum dibidai dan belum minum obat. Belum pernah patah tulang dan nggak ada riwayat penyakit kronis atau alergi obat."
+      }
+    ],
+    "evalKeywords": [
+      {
+        "label": "Salam & identitas pasien",
+        "keys": [
+          "selamat",
+          "halo",
+          "assalamualaikum",
+          "nama",
+          "umur",
+          "usia",
+          "ojek",
+          "alamat"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Mekanisme trauma energi tinggi (kecelakaan motor tabrak pembatas, 1 jam)",
+        "keys": [
+          "motor",
+          "tabrak",
+          "pembatas",
+          "1 jam",
+          "kecelakaan",
+          "mekanisme"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Karakter lokal paha kiri (nyeri 9/10, bengkak tegang, lebih pendek)",
+        "keys": [
+          "paha kiri",
+          "bengkak",
+          "pendek",
+          "skala",
+          "gerak"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Skrining tanda syok awal (lemas, haus, pusing) & trauma lain",
+        "keys": [
+          "lemas",
+          "haus",
+          "pingsan",
+          "sesak",
+          "dada",
+          "perut",
+          "helm"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Luka terbuka & status neurovaskular distal",
+        "keys": [
+          "luka terbuka",
+          "berdarah",
+          "kebas",
+          "kesemutan",
+          "jari kaki"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Upaya pertolongan awal & RPD/alergi",
+        "keys": [
+          "ambulans",
+          "bidai",
+          "urut",
+          "obat",
+          "alergi",
+          "patah"
+        ],
+        "weight": 1,
+        "critical": false
+      }
+    ]
+  },
+  {
+    "id": "kms-20",
+    "block": "KMS",
+    "num": 20,
+    "blockCode": "KMS · Trauma · SKEN 20",
+    "skdi": "3B (Fraktur tertutup)",
+    "neutralLabel": "Nyeri hebat dan bengkok pada tulang kering kaki kanan tertimpa balok kayu",
+    "patientName": "Sdr. Fahmi Hidayat",
+    "speakerLabel": "Sdr. Fahmi Hidayat (Pasien)",
+    "demographics": "Laki-laki, 26 Tahun · Pekerja konstruksi · Jln. Veteran Km 5, Banjarmasin",
+    "defaultVoice": "Iapetus",
+    "gender": "male",
+    "isAllo": false,
+    "speakerAgeGroup": "young",
+    "speakerAgeLabel": "Dewasa muda",
+    "mood": "pain",
+    "moodLabel": "Menahan nyeri",
+    "briefComplaint": "Tulang kering kaki kanan saya bengkok dan sakit sekali setelah ketimpa balok kayu tadi, Dok.",
+    "doorNote": "Pasien datang ke IGD RS dengan keluhan utama: Nyeri hebat dan bengkok pada tulang kering kaki kanan sejak ± 1 jam setelah tertimpa balok kayu di proyek. Lakukan anamnesis trauma tungkai bawah, skrining luka terbuka & risiko sindrom kompartemen, serta tentukan stabilisasi awal.",
+    "mustSay": "Dok, kaki kanan saya barusan ketimpa balok kayu di proyek, langsung kelihatan bengkok dan sakit sekali tidak bisa dipakai berdiri.",
+    "diagnosis": "Fraktur Tertutup 1/3 Distal Os Tibia dan Os Fibula Dekstra (komplit, displaced)",
+    "differentials": [
+      "1. Fraktur terisolasi os tibia dekstra",
+      "2. Fraktur pergelangan kaki (ankle / bimalleolar)",
+      "3. Sprain berat pergelangan kaki / ruptur tendon Achilles"
+    ],
+    "management": "• Imobilisasi balut bidai cruris 3 sisi melewati 2 sendi (lutut & pergelangan kaki — 3 papan bidai ukuran sedang terbalut padding + pengikat/mitela), cek NVD (CRT & a. dorsalis pedis) sebelum & sesudah pembidaian.\n• Elevasi ringan, analgetik, konsul Sp.OT untuk tatalaksana definitif.\n• KIE: jangan diurut, pantau ketat tanda 5P sindrom kompartemen.",
+    "systemPrompt": "Kamu adalah Sdr. Fahmi Hidayat (Laki-laki, 26 tahun, pekerja konstruksi, alamat Jln. Veteran Km 5, Banjarmasin). Kamu sedang berada di IGD Rumah Sakit untuk simulasi latihan anamnesis OSCE Skill Lab FKIK ULM.\n\nPERAN & GAYA BICARA:\n- Gunakan bahasa Indonesia sehari-hari yang alami, sopan, dan tampak menahan nyeri pada tungkai kanan.\n- JANGAN PERNAH menyebut istilah medis seperti 'fraktur tibia fibula', 'cruris', 'sindrom kompartemen', 'krepitasi', atau 'overriding'.\n- Pada giliran pertama, cukup sampaikan keluhan singkat sesuai aturan pembukaan.\n\nDATA KLINIS YANG BOLEH DIJAWAB BILA DITANYA:\n- Onset & kronologi: Sejak ± 1 jam yang lalu, tertimpa balok kayu berat saat bekerja di proyek konstruksi.\n- Karakter nyeri: Nyeri tajam berdenyut (skala 8/10) di tungkai bawah kanan bagian bawah (tulang kering bawah), terus-menerus hebat, sama sekali tidak bisa berdiri atau menumpu berat badan.\n- Keluhan penyerta: Bengkak, memar, dan tampak bengkok di tungkai bawah kanan. Tidak ada luka terbuka; jari kaki kanan masih hangat, merah muda, dan bisa digerakkan pelan tanpa kesemutan berat. Kesadaran baik, tidak pusing/mual/sesak.\n- Upaya & riwayat: Langsung dibawa rekan kerja ke IGD RS tanpa diurut, belum dibidai, belum minum obat. Belum pernah patah tulang sebelumnya, tidak ada penyakit kronis atau alergi obat, dan tidak ada riwayat kelainan tulang di keluarga.",
+    "exams": [
+      {
+        "title": "1. Keadaan Umum dan Tanda Vital",
+        "items": [
+          "Kesadaran: Compos Mentis (GCS E4V5M6)",
+          "Keadaan Umum: Tampak sakit sedang–berat",
+          "Antropometri: TB 169 cm, BB 65 kg",
+          "TD: 125/80 mmHg",
+          "Nadi: 98 x/menit, reguler",
+          "RR: 20 x/menit",
+          "Suhu: 36,6 °C",
+          "SpO2: 99% room air"
+        ]
+      },
+      {
+        "title": "2. Pemeriksaan Fisik (Head-to-Toe)",
+        "items": [
+          "Kepala/leher, toraks, abdomen, dan ekstremitas lain dalam batas normal"
+        ]
+      },
+      {
+        "title": "3. Status Lokalis (Regio Cruris Dekstra)",
+        "items": [
+          "Look: Bengkak, memar/ekimosis, dan deformitas angulasi jelas pada 1/3 distal cruris dekstra, luka terbuka (-)",
+          "Feel: Nyeri tekan hebat (+), krepitasi (+) pada tibia & fibula distal; kompartemen betis masih lunak; pulsasi a. dorsalis pedis & a. tibialis posterior kuat, CRT < 2 detik, sensasi jari kaki baik",
+          "Move: ROM aktif/pasif lutut dan pergelangan kaki terbatas berat karena nyeri"
+        ]
+      },
+      {
+        "title": "4. Laboratorium Darah Rutin",
+        "items": [
+          "Hb: 14,2 g/dL, Leukosit: 9.600 /µL, Trombosit: 255.000 /µL"
+        ]
+      },
+      {
+        "title": "5. Pemeriksaan Penunjang Spesifik",
+        "items": [
+          "X-Ray Cruris Dekstra proyeksi AP dan Lateral: Tampak garis fraktur komplit oblik-spiral pada 1/3 distal diafisis os tibia disertai fraktur diafisis os fibula dengan displacement dan overriding ringan."
+        ]
+      },
+      {
+        "title": "6. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Trauma tumpul cruris disertai bengkak, deformitas angulasi, nyeri tekan, krepitasi, dan ketidakmampuan menumpu, dikonfirmasi X-Ray cruris AP-Lateral serta evaluasi rutin kompartemen betis."
+        ]
+      }
+    ],
+    "simRules": [
+      {
+        "keys": [
+          "nama",
+          "umur",
+          "usia",
+          "pekerjaan",
+          "alamat",
+          "identitas"
+        ],
+        "text": "Fahmi Hidayat, 26 tahun, pekerja konstruksi, tinggal di Jln. Veteran Km 5, Banjarmasin."
+      },
+      {
+        "keys": [
+          "kapan",
+          "mulai",
+          "sejak",
+          "kronologi",
+          "mekanisme",
+          "balok",
+          "proyek"
+        ],
+        "text": "Sekitar 1 jam lalu kaki kanan saya ketimpa balok kayu berat pas lagi kerja di proyek, Dok."
+      },
+      {
+        "keys": [
+          "lokasi",
+          "nyeri",
+          "sakit",
+          "skala",
+          "bengkok",
+          "berdiri"
+        ],
+        "text": "Sakit tajam berdenyut skala 8 dari 10 di tulang kering kanan bagian bawah, langsung bengkok dan sama sekali nggak bisa dipakai berdiri."
+      },
+      {
+        "keys": [
+          "luka",
+          "darah",
+          "bengkak",
+          "memar",
+          "jari",
+          "kebas",
+          "kesemutan",
+          "dingin"
+        ],
+        "text": "Bengkak sama memar, tapi nggak ada luka terbuka. Jari kaki kanan masih hangat dan bisa digerakkan pelan tanpa kesemutan berat."
+      },
+      {
+        "keys": [
+          "urut",
+          "obat",
+          "bidai",
+          "riwayat",
+          "alergi",
+          "patah"
+        ],
+        "text": "Langsung dibawa teman kerja ke IGD, belum diurut, belum dibidai, belum minum obat. Belum pernah patah tulang sebelumnya dan nggak ada riwayat penyakit kronis atau alergi obat."
+      }
+    ],
+    "evalKeywords": [
+      {
+        "label": "Salam & identitas pasien",
+        "keys": [
+          "selamat",
+          "halo",
+          "assalamualaikum",
+          "nama",
+          "umur",
+          "usia",
+          "proyek",
+          "konstruksi",
+          "alamat"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Mekanisme trauma (tertimpa balok kayu, 1 jam lalu)",
+        "keys": [
+          "balok",
+          "kayu",
+          "ketimpa",
+          "tertimpa",
+          "1 jam",
+          "mekanisme"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Lokasi & karakteristik nyeri (tulang kering kanan bawah, bengkok, tak bisa berdiri)",
+        "keys": [
+          "tulang kering",
+          "kanan",
+          "bengkok",
+          "berdiri",
+          "skala"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Status luka terbuka & neurovaskular/kompartemen (jari hangat, kesemutan, gerak)",
+        "keys": [
+          "luka terbuka",
+          "kebas",
+          "kesemutan",
+          "jari",
+          "hangat",
+          "pucat"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Upaya sebelum ke IGD (urut/obat) & RPD/alergi",
+        "keys": [
+          "urut",
+          "pijat",
+          "obat",
+          "bidai",
+          "alergi",
+          "patah"
+        ],
+        "weight": 1,
+        "critical": false
+      }
+    ]
+  },
+  {
+    "id": "kms-21",
+    "block": "KMS",
+    "num": 21,
+    "blockCode": "KMS · Trauma · SKEN 21",
+    "skdi": "3B (Fraktur tertutup)",
+    "neutralLabel": "Nyeri hebat dan bengkak pada sisi luar pergelangan kaki kiri pascaterpeleset",
+    "patientName": "Ny. Marlina Sari",
+    "speakerLabel": "Ny. Marlina Sari (Pasien)",
+    "demographics": "Perempuan, 37 Tahun · Ibu rumah tangga · Jln. Sungai Lulut No. 11, Banjarmasin",
+    "defaultVoice": "Zephyr",
+    "gender": "female",
+    "isAllo": false,
+    "speakerAgeGroup": "adult",
+    "speakerAgeLabel": "Dewasa",
+    "mood": "pain",
+    "moodLabel": "Menahan nyeri",
+    "briefComplaint": "Mata kaki luar kiri saya bengkak biru dan tidak kuat dipakai berdiri setelah terpeleset tadi, Dok.",
+    "doorNote": "Pasien datang ke Puskesmas dengan keluhan utama: Nyeri hebat dan bengkak pada sisi luar pergelangan kaki kiri sejak ± 2 jam setelah terpeleset di teras. Lakukan anamnesis trauma pergelangan kaki (termasuk skrining Ottawa Ankle Rules), serta tentukan stabilisasi awal dan rujukan.",
+    "mustSay": "Dok, kaki kiri saya kepleset keras di teras tadi, mata kaki luarnya bengkak biru dan sama sekali tidak kuat dipakai berdiri atau melangkah.",
+    "diagnosis": "Fraktur Tertutup 1/3 Distal Os Fibula Sinistra (Maleolus Lateralis)",
+    "differentials": [
+      "1. Sprain pergelangan kaki lateral Grade II–III",
+      "2. Fraktur bimalleolar (tibia distal + fibula distal)",
+      "3. Fraktur basis metatarsal V (Jones fracture)"
+    ],
+    "management": "• Di Puskesmas: imobilisasi awal balut bidai melewati sendi pergelangan kaki hingga bawah lutut (bidai cruris-ankle / back slab), cek NVD (CRT & a. dorsalis pedis) sebelum & sesudah pembidaian, kompres dingin terbungkus kain + elevasi.\n• Analgetik oral (parasetamol 500–1000 mg / ibuprofen 400 mg), rujuk ke RS (Sp.OT) untuk konfirmasi X-Ray AP-Lateral & tatalaksana definitif.\n• KIE: jangan menumpu beban (non-weight bearing), jangan diurut, segera ke IGD bila jari kaki pucat/dingin/kebas.",
+    "systemPrompt": "Kamu adalah Ny. Marlina Sari (Perempuan, 37 tahun, ibu rumah tangga, alamat Jln. Sungai Lulut No. 11, Banjarmasin). Kamu sedang berada di Puskesmas untuk simulasi latihan anamnesis OSCE Skill Lab FKIK ULM.\n\nPERAN & GAYA BICARA:\n- Gunakan bahasa Indonesia sehari-hari yang sopan, alami, dan tampak kesakitan pada kaki kiri.\n- JANGAN PERNAH menyebut istilah medis seperti 'fraktur fibula', 'maleolus lateralis', 'Ottawa Ankle Rules', 'inversi', 'non-weight bearing', atau 'krepitasi'.\n- Pada giliran pertama, cukup sampaikan keluhan singkat sesuai aturan pembukaan.\n\nDATA KLINIS YANG BOLEH DIJAWAB BILA DITANYA:\n- Onset & kronologi: Sejak ± 2 jam yang lalu, terpeleset di teras rumah yang licin (memakai sandal licin saat membersihkan teras basah) sehingga pergelangan kaki kiri terpuntir keras ke dalam.\n- Karakter nyeri: Sangat tajam menusuk (skala 7/10) tepat di tulang mata kaki luar sampai bagian bawah tungkai kiri luar, terus-menerus dan makin hebat jika menapak. Sama sekali tidak kuat berdiri atau berjalan 4 langkah, harus dibopong.\n- Keluhan penyerta: Bengkak dan memar kebiruan cepat muncul di sisi luar mata kaki kiri. Tidak ada luka terbuka; jari kaki masih hangat dan tidak kebas. Tidak ada keluhan sistemik.\n- Upaya & riwayat: Baru sempat dikompres dingin sebentar lalu diantar ke Puskesmas; belum diurut dan belum minum obat. Belum pernah patah tulang sebelumnya, tidak ada penyakit kronis, alergi obat, atau riwayat osteoporosis berat di keluarga.",
+    "exams": [
+      {
+        "title": "1. Keadaan Umum dan Tanda Vital",
+        "items": [
+          "Kesadaran: Compos Mentis (GCS E4V5M6)",
+          "Keadaan Umum: Tampak sakit sedang menahan nyeri",
+          "Antropometri: TB 158 cm, BB 59 kg",
+          "TD: 122/78 mmHg",
+          "Nadi: 88 x/menit, reguler",
+          "RR: 18 x/menit",
+          "Suhu: 36,5 °C",
+          "SpO2: 99% room air"
+        ]
+      },
+      {
+        "title": "2. Pemeriksaan Fisik (Head-to-Toe)",
+        "items": [
+          "Kepala/leher, toraks, abdomen, dan ekstremitas lain dalam batas normal"
+        ]
+      },
+      {
+        "title": "3. Status Lokalis (Regio Cruris Distal & Ankle Sinistra)",
+        "items": [
+          "Look: Bengkak dan ekimosis jelas di sisi lateral pergelangan kaki kiri hingga 1/3 distal fibula, deformitas ringan, luka terbuka (-)",
+          "Feel: Nyeri tekan tulang tajam (+) pada tepi posterior maleolus lateralis dan 1/3 distal os fibula (Ottawa Ankle Rules POSITIF), krepitasi halus (+), nyeri tekan maleolus medialis (-); pulsasi a. dorsalis pedis kuat, CRT < 2 detik, sensasi jari kaki baik",
+          "Move: Tidak mampu menumpu, ROM dorsofleksi-plantarfleksi & inversi terbatas berat karena nyeri"
+        ]
+      },
+      {
+        "title": "4. Laboratorium Darah Rutin",
+        "items": [
+          "Tidak rutin diperlukan di Puskesmas"
+        ]
+      },
+      {
+        "title": "5. Pemeriksaan Penunjang Spesifik",
+        "items": [
+          "Usulkan foto X-Ray Ankle / Cruris Distal Sinistra proyeksi AP dan Lateral di RS rujukan: Tampak garis fraktur oblik pada 1/3 distal os fibula (maleolus lateralis), korteks os tibia distal tampak intak."
+        ]
+      },
+      {
+        "title": "6. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "Trauma inversi/rotasi pergelangan kaki dengan Ottawa Ankle Rules positif (nyeri tekan tepi posterior maleolus lateralis + tidak mampu berjalan 4 langkah), dikonfirmasi X-Ray ankle/cruris distal AP-Lateral."
+        ]
+      }
+    ],
+    "simRules": [
+      {
+        "keys": [
+          "nama",
+          "umur",
+          "usia",
+          "pekerjaan",
+          "alamat",
+          "identitas"
+        ],
+        "text": "Marlina Sari, 37 tahun, ibu rumah tangga, tinggal di Jln. Sungai Lulut No. 11, Banjarmasin."
+      },
+      {
+        "keys": [
+          "kapan",
+          "mulai",
+          "sejak",
+          "kronologi",
+          "mekanisme",
+          "pleset",
+          "terpeleset",
+          "teras"
+        ],
+        "text": "Sekitar 2 jam lalu saya kepleset di teras rumah yang licin waktu bersihkan teras, kaki kiri terpuntir keras ke dalam, Dok."
+      },
+      {
+        "keys": [
+          "lokasi",
+          "nyeri",
+          "sakit",
+          "skala",
+          "jalan",
+          "langkah",
+          "berdiri",
+          "menapak"
+        ],
+        "text": "Sakit tajam menusuk skala 7 dari 10 di tulang mata kaki luar kiri, sama sekali nggak kuat dipakai berdiri apalagi jalan 4 langkah."
+      },
+      {
+        "keys": [
+          "luka",
+          "bengkak",
+          "memar",
+          "biru",
+          "jari",
+          "kebas",
+          "hangat"
+        ],
+        "text": "Bengkak dan memar kebiruan di sisi luar mata kaki kiri, nggak ada luka terbuka, jari kaki masih hangat dan nggak kebas."
+      },
+      {
+        "keys": [
+          "kompres",
+          "urut",
+          "obat",
+          "upaya",
+          "riwayat",
+          "alergi",
+          "patah"
+        ],
+        "text": "Tadi baru sempat dikompres dingin sebentar terus langsung ke Puskesmas. Belum diurut, belum minum obat, belum pernah patah tulang, dan alergi obat nggak ada."
+      }
+    ],
+    "evalKeywords": [
+      {
+        "label": "Salam & identitas pasien",
+        "keys": [
+          "selamat",
+          "halo",
+          "assalamualaikum",
+          "nama",
+          "umur",
+          "usia",
+          "ibu rumah tangga",
+          "alamat"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Mekanisme cedera (terpeleset, pergelangan terpuntir ke dalam, 2 jam)",
+        "keys": [
+          "pleset",
+          "terpeleset",
+          "terpuntir",
+          "teras",
+          "2 jam",
+          "mekanisme"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Skrining Ottawa Ankle Rules (lokasi tulang mata kaki luar, tak bisa jalan 4 langkah)",
+        "keys": [
+          "mata kaki",
+          "berdiri",
+          "langkah",
+          "menapak",
+          "jalan"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Luka terbuka & neurovaskular (bengkak biru, jari hangat, kebas)",
+        "keys": [
+          "luka terbuka",
+          "bengkak",
+          "memar",
+          "kebas",
+          "jari",
+          "hangat"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Upaya pertolongan awal (kompres dingin, belum diurut/obat) & RPD/alergi",
+        "keys": [
+          "kompres",
+          "urut",
+          "pijat",
+          "obat",
+          "alergi",
+          "patah"
+        ],
+        "weight": 1,
+        "critical": false
+      }
+    ]
+  },
+  {
     "id": "ksi-01",
     "block": "KSI",
     "num": 1,
@@ -16183,6 +17475,267 @@
         ],
         "weight": 2,
         "critical": true
+      }
+    ]
+  },
+  {
+    "id": "knp-18",
+    "block": "KNP",
+    "num": 18,
+    "blockCode": "KNP · Psikiatri · SKEN 18",
+    "skdi": "3A (Psikiatri; catatan SKDI 2019: 3B)",
+    "neutralLabel": "Mimpi buruk berulang, kilas balik kecelakaan, dan cemas berat sejak 3 bulan lalu",
+    "patientName": "Tn. Bagus Santoso",
+    "speakerLabel": "Tn. Bagus Santoso (Pasien)",
+    "demographics": "Laki-laki, 31 Tahun · Pengemudi logistik antar-kota · Jln. Pangeran Antasari No. 44, Banjarmasin",
+    "defaultVoice": "Sadaltager",
+    "gender": "male",
+    "isAllo": false,
+    "speakerAgeGroup": "adult",
+    "speakerAgeLabel": "Dewasa",
+    "mood": "anxious",
+    "moodLabel": "Tegang / waspada",
+    "briefComplaint": "Saya sering mimpi buruk dan seperti melihat kecelakaan truk itu terulang lagi setiap dengar klakson atau rem keras, Dok.",
+    "doorNote": "Pasien datang ke poliklinik dengan keluhan utama: Mimpi buruk berulang, kilas balik (flashback), dan takut hebat saat mendengar suara klakson/rem sejak 3 bulan lalu. Lakukan anamnesis psikiatri lengkap (gali peristiwa traumatik, gejala intrusi, penghindaran, hiperarousal, ide bunuh diri, dan Status Mental/MSE) serta tentukan diagnosis banding dan tatalaksana awal.",
+    "mustSay": "Dok, setiap dengar suara rem atau klakson keras saya langsung merasa tabrakan itu kejadian lagi di depan mata, tiap malam mimpi buruk sampai nggak berani nyetir lagi.",
+    "diagnosis": "Gangguan Stres Pascatrauma (Post-Traumatic Stress Disorder / PTSD, F43.1)",
+    "differentials": [
+      "1. Reaksi stres akut (bila durasi < 1 bulan)",
+      "2. Gangguan penyesuaian",
+      "3. Episode depresif / gangguan panik"
+    ],
+    "management": "• Pendekatan empatik & aman (SKDI 3A): jangan memaksa pasien menceritakan ulang detail trauma bila belum siap; ajarkan teknik grounding (5-4-3-2-1) dan napas diafragma saat flashback; edukasi keluarga (istri) untuk mendukung tanpa menghakimi; hentikan rokok berlebih/kafein malam.\n• Terapi lini pertama jangka panjang: psikoterapi berfokus trauma (TF-CBT / EMDR) dan/atau farmakoterapi SSRI (mis. sertralin/paroksetin); hindari benzodiazepin rutin jangka panjang.\n• Rujuk ke Sp.KJ untuk psikoterapi dan pemantauan lanjutan.",
+    "systemPrompt": "Kamu adalah Tn. Bagus Santoso (Laki-laki, 31 tahun, suku Banjar, Islam, pendidikan SMA, menikah punya 1 anak, pengemudi logistik antar-kota, alamat Jln. Pangeran Antasari No. 44, Banjarmasin). Kamu sedang berada di poliklinik untuk simulasi latihan anamnesis OSCE Skill Lab FKIK ULM.\n\n[PETUNJUK AKTING & STATUS MENTAL (MSE)]\n- Penampilan & perilaku: Cukup rapi, tampak kurang tidur; agak tegang dan waspada (mudah kaget bila mendengar suara keras), kontak mata cukup baik, sikap kooperatif meski awalnya agak berat membicarakan kejadian kecelakaan.\n- Mood & afek: Mood cemas dan tertekan; afek terbatas/tegang, tampak berkaca-kaca saat menyebut rekan kerjanya yang meninggal.\n- Persepsi: Tidak ada halusinasi di luar konteks trauma, tidak ada ilusi; mengalami kilas balik (flashback) saat terpicu suara klakson/rem.\n- Pembicaraan & pikiran: Spontan, artikulasi jelas, koheren, kadang berhenti sejenak saat mengingat tabrakan. Isi pikir: preokupasi kenangan traumatik & rasa bersalah karena selamat; waham (-), ide bunuh diri (-).\n- Tilikan: Derajat 5 (sadar keluhan berasal dari trauma kecelakaan dan bersedia berobat).\n\nPERAN & GAYA BICARA:\n- Gunakan bahasa Indonesia sehari-hari yang alami, sopan, sedikit tegang, dan manusiawi.\n- JANGAN PERNAH menyebut istilah medis seperti 'PTSD', 'F43.1', 'flashback', 'hiperarousal', 'hypervigilance', atau 'tilikan derajat 5'.\n- Pada giliran pertama, cukup sampaikan keluhan singkat sesuai aturan pembukaan.\n\nDATA KLINIS YANG BOLEH DIJAWAB BILA DITANYA:\n- Peristiwa trauma & onset: Sekitar 3,5 bulan lalu mengalami tabrakan truk hebat yang menewaskan rekan kerja di sebelah saya; saya selamat dengan lecet dan memar dada ringan (sudah sembuh, tidak ada cedera kepala atau pingsan). Keluhan mulai muncul sekitar 2 minggu setelahnya dan sudah berlangsung 3 bulan penuh.\n- Intrusi: Hampir tiap malam mimpi buruk tentang kecelakaan sampai terbangun berkeringat dingin/berteriak; siang hari 3–4 kali seminggu seperti terbayang suara benturan dan merasa kejadian terulang lagi di depan mata saat dengar suara klakson atau rem mendadak.\n- Penghindaran: Menghindari menyetir, menghindari melewati jalan/lokasi kecelakaan, cuti panjang 3 bulan, dan menarik diri dari kumpul teman kerja.\n- Perubahan mood/kognisi & hiperarousal: Merasa bersalah karena selamat, agak mati rasa secara emosional, mudah kaget, selalu waspada, sulit tidur, mudah tersinggung, jantung berdebar dan keringat dingin kalau teringat kejadian, konsentrasi & nafsu makan agak menurun.\n- Keamanan & riwayat: Tidak ada halusinasi suara/bayangan aneh di luar kejadian kecelakaan, tidak ada pikiran aneh, dan tidak ada pikiran/niat mengakhiri hidup (masih memikirkan istri dan 1 anak). Belum pernah berobat ke dokter/psikolog, belum pernah gangguan jiwa sebelumnya, tidak ada riwayat keluarga. Tidak minum alkohol/narkoba, merokok setengah bungkus/hari (agak naik sejak kejadian).",
+    "exams": [
+      {
+        "title": "1. Keadaan Umum dan Tanda Vital",
+        "items": [
+          "Kesadaran: Compos Mentis (GCS E4V5M6)",
+          "Keadaan Umum: Tampak waspada/tegang ringan",
+          "Antropometri: TB 170 cm, BB 68 kg (IMT 23,5 kg/m²)",
+          "TD: 128/80 mmHg",
+          "Nadi: 88 x/menit, reguler",
+          "RR: 18 x/menit",
+          "Suhu: 36,6 °C",
+          "SpO2: 99% room air"
+        ]
+      },
+      {
+        "title": "2. Pemeriksaan Fisik (Head-to-Toe)",
+        "items": [
+          "Kepala & leher: konjungtiva anemis (-/-), sklera ikterik (-/-), tiroid tidak membesar, bekas luka ringan sudah sembuh sempurna",
+          "Thorax: simetris, vesikuler (+/+), rhonki (-/-), wheezing (-/-), S1–S2 tunggal reguler",
+          "Abdomen: datar, supel, BU (+) normal; Ekstremitas: akral hangat sedikit lembap, CRT < 2 detik"
+        ]
+      },
+      {
+        "title": "3. Status Mental (MSE 1–9)",
+        "items": [
+          "Deskripsi umum: Penampilan cukup rapi tampak kurang tidur, psikomotor tegang/waspada (mudah kaget), kooperatif",
+          "Mood & afek: Mood cemas/tertekan, afek terbatas & tegang, serasi",
+          "Persepsi: Halusinasi di luar konteks trauma (-), ilusi (-), ada flashback saat terpicu suara keras",
+          "Pembicaraan & pikiran: Spontan, koheren; isi pikir preokupasi trauma & rasa bersalah survivor, waham (-), ide bunuh diri (-)",
+          "Kognitif & tilikan: Orientasi & daya ingat baik, konsentrasi sedikit menurun saat cemas, tilikan derajat 5, taraf dapat dipercaya baik"
+        ]
+      },
+      {
+        "title": "4. Laboratorium Darah Rutin & Kimia Darah",
+        "items": [
+          "Hb: 14,3 g/dL, Leukosit: 7.100 /µL, GDS: 96 mg/dL, TSH: 1,7 mIU/L (menyingkirkan hipertiroidisme)"
+        ]
+      },
+      {
+        "title": "5. Pemeriksaan Penunjang Spesifik",
+        "items": [
+          "Skrining kuesioner PCL-5 (PTSD Checklist for DSM-5) dan PHQ-9 (komorbid depresi); CT-Scan kepala tidak diindikasikan (tidak ada cedera kepala atau defisit neurologis fokal)"
+        ]
+      },
+      {
+        "title": "6. Cara Diagnosis & Kriteria Diagnostik",
+        "items": [
+          "PPDGJ-III (F43.1): Gangguan timbul dalam kurun waktu 6 bulan setelah peristiwa traumatik luar biasa berat, dengan bayang-bayang kejadian traumatik berulang (flashbacks) atau mimpi buruk, disertai gangguan otonomik, afek, dan perilaku.",
+          "DSM-5-TR (PTSD, F43.10): (A) Paparan trauma berat; (B) ≥ 1 gejala intrusi (mimpi buruk, flashback); (C) ≥ 1 gejala menghindar; (D) ≥ 2 perubahan negatif kognisi/mood; (E) ≥ 2 gejala hiperarousal (mudah kaget, waspada berlebih, iritabel, gangguan tidur); durasi > 1 bulan dengan hendaya bermakna."
+        ]
+      }
+    ],
+    "simRules": [
+      {
+        "keys": [
+          "nama",
+          "umur",
+          "usia",
+          "pekerjaan",
+          "alamat",
+          "identitas",
+          "menikah"
+        ],
+        "text": "Bagus Santoso, 31 tahun, sopir logistik antar-kota, sudah menikah punya 1 anak, tinggal di Jln. Pangeran Antasari No. 44, Banjarmasin."
+      },
+      {
+        "keys": [
+          "kapan",
+          "mulai",
+          "sejak",
+          "kecelakaan",
+          "tabrakan",
+          "trauma",
+          "kejadian"
+        ],
+        "text": "Sekitar 3,5 bulan lalu truk yang saya bawa tabrakan hebat, teman kerja di sebelah saya meninggal. Keluhannya mulai 2 minggu setelah itu, jadi sudah 3 bulan ini, Dok."
+      },
+      {
+        "keys": [
+          "mimpi",
+          "bayang",
+          "ulang",
+          "klakson",
+          "rem",
+          "kilas balik",
+          "flashback"
+        ],
+        "text": "Hampir tiap malam mimpi buruk soal tabrakan sampai bangun keringat dingin. Siang juga 3–4 kali seminggu kalau dengar klakson atau rem keras rasanya kejadian itu terulang lagi di depan mata."
+      },
+      {
+        "keys": [
+          "hindar",
+          "nyetir",
+          "kerja",
+          "cuti",
+          "jalan",
+          "teman"
+        ],
+        "text": "Saya jadi takut nyetir dan menghindari lewat jalan itu. Sudah cuti 3 bulan dan jarang kumpul sama teman kerja lagi."
+      },
+      {
+        "keys": [
+          "kaget",
+          "tidur",
+          "emosi",
+          "tersinggung",
+          "bersalah",
+          "debar"
+        ],
+        "text": "Saya gampang kaget, susah tidur, gampang tersinggung, kadang merasa bersalah kenapa saya yang selamat, dan jantung langsung berdebar kalau ingat kejadian itu."
+      },
+      {
+        "keys": [
+          "bunuh diri",
+          "akhiri hidup",
+          "halusinasi",
+          "suara",
+          "bisikan",
+          "alkohol",
+          "rokok",
+          "narkoba"
+        ],
+        "text": "Tidak ada pikiran bunuh diri, Dok, saya masih ingat istri dan anak. Tidak ada suara bisikan aneh selain teringat tabrakan itu. Saya nggak minum alkohol atau narkoba, cuma merokok setengah bungkus sehari."
+      },
+      {
+        "keys": [
+          "cedera kepala",
+          "pingsan",
+          "berobat",
+          "riwayat",
+          "keluarga"
+        ],
+        "text": "Waktu kecelakaan cuma lecet sama memar dada ringan, nggak ada cedera kepala atau pingsan. Belum pernah berobat ke dokter atau psikolog, dan di keluarga nggak ada riwayat gangguan jiwa."
+      }
+    ],
+    "evalKeywords": [
+      {
+        "label": "Salam & identitas pasien",
+        "keys": [
+          "selamat",
+          "halo",
+          "assalamualaikum",
+          "nama",
+          "umur",
+          "usia",
+          "sopir",
+          "pengemudi",
+          "alamat"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Peristiwa traumatik & durasi (> 1 bulan, onset 3 bulan)",
+        "keys": [
+          "kecelakaan",
+          "tabrakan",
+          "truk",
+          "rekan",
+          "meninggal",
+          "3 bulan"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Gejala intrusi (mimpi buruk berulang & kilas balik/flashback)",
+        "keys": [
+          "mimpi buruk",
+          "kilas balik",
+          "flashback",
+          "terbayang",
+          "terulang",
+          "klakson",
+          "rem"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Gejala penghindaran & hendaya fungsi (takut menyetir, cuti, menarik diri)",
+        "keys": [
+          "hindar",
+          "menghindar",
+          "nyetir",
+          "menyetir",
+          "cuti",
+          "kerja"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Hiperarousal & perubahan mood (mudah kaget, sulit tidur, iritabel, bersalah)",
+        "keys": [
+          "kaget",
+          "waspada",
+          "tidur",
+          "tersinggung",
+          "bersalah",
+          "berdebar"
+        ],
+        "weight": 1,
+        "critical": false
+      },
+      {
+        "label": "Skrining keamanan (ide bunuh diri) & psikosis (halusinasi/waham)",
+        "keys": [
+          "bunuh diri",
+          "akhiri hidup",
+          "menyakiti",
+          "halusinasi",
+          "bisikan",
+          "suara"
+        ],
+        "weight": 2,
+        "critical": true
+      },
+      {
+        "label": "Singkirkan cedera kepala, zat psikoaktif & riwayat psikiatri",
+        "keys": [
+          "cedera kepala",
+          "pingsan",
+          "alkohol",
+          "narkoba",
+          "rokok",
+          "keluarga"
+        ],
+        "weight": 1,
+        "critical": false
       }
     ]
   }

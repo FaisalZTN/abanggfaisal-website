@@ -76,7 +76,7 @@ test('hanya halaman latihan yang mengizinkan mikrofon', async () => {
   }
 });
 
-test('halaman dan rute terbangun dengan 46 skenario tanpa jalur API key klien', () => {
+test('halaman dan rute terbangun dengan 53 skenario tanpa jalur API key klien', () => {
   const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
   const live = '/ruang-belajar/osce-live/';
   const routes = JSON.parse(read('dist/_routes.json')).include;
@@ -86,9 +86,9 @@ test('halaman dan rute terbangun dengan 46 skenario tanpa jalur API key klien', 
   const script = read('dist' + page.match(/src="(\/generated\/osce-live\.[a-f0-9]+\.js)"/)[1]);
   assert.doesNotMatch(page + script, /apiKeyInput|engineSelect|GEMINI_API_KEY|[?&]key=|AIza[\w-]{35}/);
   const cases = JSON.parse(read('osce-live.json'));
-  assert.equal(new Set(cases.map(sc => sc.id)).size, 46);
+  assert.equal(new Set(cases.map(sc => sc.id)).size, 53);
   for (const block of ['KMS','KSI','KNP']) {
-    assert.equal(cases.filter(sc => sc.block === block).length, {KMS:16, KSI:13, KNP:17}[block]);
+    assert.equal(cases.filter(sc => sc.block === block).length, {KMS:22, KSI:13, KNP:18}[block]);
   }
   for (const sc of cases) {
     assert.ok(script.includes(JSON.stringify(sc.id)));
@@ -118,13 +118,13 @@ test('model tidak tersedia beralih ke alternatif tanpa mengubah batas sesi', asy
   assert.deepEqual(calls[1], calls[0]);
 });
 
-test('46 skenario memakai suara sesuai narasumber dan token', async t => {
+test('53 skenario memakai suara sesuai narasumber dan token', async t => {
   const cases = JSON.parse(readFileSync('osce-live.json','utf8'));
   const groups = {
     female: 'Leda Zephyr Autonoe Laomedeia Sulafat Callirrhoe Aoede Despina Erinome Pulcherrima Achernar Vindemiatrix Gacrux Kore'.split(' '),
     male: 'Puck Zubenelgenubi Sadachbia Fenrir Achird Umbriel Iapetus Schedar Alnilam Rasalgethi Sadaltager Charon Orus Algieba Algenib Enceladus'.split(' ')
   };
-  assert.equal(cases.length, 46);
+  assert.equal(cases.length, 53);
   const young = ['Puck','Sadachbia','Zubenelgenubi','Achird','Iapetus'];
   for (const sc of cases.filter(s => s.gender === 'male')) {
     const age = Number(sc.demographics.match(/\d+/)[0]);
