@@ -15,7 +15,11 @@
 
   let BLOCKS = dataEl.dataset.source ? [] : JSON.parse(dataEl.textContent);
   let ALL = BLOCKS.flatMap(block => block.scenarios), request = null;
-  const newCases = new Set(['kms-14', 'kms-15', 'knp-16', 'knp-17']);
+  const newCases = new Set(['kms-16', 'kms-17', 'kms-18', 'kms-19', 'kms-20', 'kms-21', 'knp-18']);
+  const knpPsychIds = new Set(['knp-08', 'knp-09', 'knp-10', 'knp-11', 'knp-12', 'knp-16', 'knp-17', 'knp-18']);
+  const isKnpPsych = sc => sc.block === 'KNP' && knpPsychIds.has(sc.id);
+  const sidebarHandle = document.getElementById('anSidebarHandle');
+  const collapseKey = 'osce_sl4_sidebar_collapsed';
   const doneKey = 'osce_sl4_done_v2';
   const progress = document.getElementById('anProgress');
   let done = new Set();
@@ -49,12 +53,16 @@
 
   function filtered() {
     const q = query.trim().toLowerCase();
-    return ALL.filter(sc => {
+    const list = ALL.filter(sc => {
       if (activeBlock === 'TODO' ? done.has(sc.id) : activeBlock !== 'ALL' && sc.block !== activeBlock) return false;
       if (!q) return true;
       return [sc.title, sc.category, sc.patientHint, sc.complaint, sc.skdi, sc.block,
         stripTags(diagnosisRow(sc)?.[1] || '')].join(' ').toLowerCase().includes(q);
     });
+    if (activeBlock === 'KNP') {
+      return [...list.filter(sc => !isKnpPsych(sc)), ...list.filter(isKnpPsych)];
+    }
+    return list;
   }
 
   function renderTabs() {
@@ -83,22 +91,39 @@
     });
   }
 
+  function renderCaseBtn(sc) {
+    const moduleReference = /mengacu modul/i.test(sc.skdi);
+    const levels = [...new Set(sc.skdi.match(/\b(?:1|2|3[AB]|4A?)\b/g) || [])];
+    const skdiLabel = moduleReference ? 'Modul SL4' : levels.length ? 'SKDI ' + levels.join(' / ') : '';
+    return `<button type="button" class="an-case-btn${sc.id === activeId ? ' active' : ''}" data-id="${sc.id}">
+      <span class="an-case-meta"><span>${esc(sc.block)} · #${sc.num}${done.has(sc.id) ? ' · Dipelajari' : ''}${newCases.has(sc.id) ? ' · Baru' : ''}</span>${skdiLabel ? `<span class="an-case-skdi" title="${esc(sc.skdi)}">${esc(skdiLabel)}</span>` : ''}</span>
+      <span class="an-case-title">${esc(sc.title)}</span>
+      <span class="an-case-sub">${esc(sc.complaint || sc.category)}</span>
+    </button>`;
+  }
+
   function renderSidebar() {
     const list = filtered();
     if (!list.length) {
       sidebar.innerHTML = '<p class="an-empty">Tidak ada skenario yang cocok.</p>';
       return;
     }
-    sidebar.innerHTML = list.map(sc => {
-      const moduleReference = /mengacu modul/i.test(sc.skdi);
-      const levels = [...new Set(sc.skdi.match(/\b(?:1|2|3[AB]|4A?)\b/g) || [])];
-      const skdiLabel = moduleReference ? 'Modul SL4' : levels.length ? 'SKDI ' + levels.join(' / ') : '';
-      return `<button type="button" class="an-case-btn${sc.id === activeId ? ' active' : ''}" data-id="${sc.id}">
-        <span class="an-case-meta"><span>${esc(sc.block)} · #${sc.num}${done.has(sc.id) ? ' · Dipelajari' : ''}${newCases.has(sc.id) ? ' · Baru' : ''}</span>${skdiLabel ? `<span class="an-case-skdi" title="${esc(sc.skdi)}">${esc(skdiLabel)}</span>` : ''}</span>
-        <span class="an-case-title">${esc(sc.title)}</span>
-        <span class="an-case-sub">${esc(sc.complaint || sc.category)}</span>
-      </button>`;
-    }).join('');
+    if (activeBlock === 'KNP') {
+      const neuro = list.filter(sc => !isKnpPsych(sc));
+      const psych = list.filter(isKnpPsych);
+      let htmlOut = '';
+      if (neuro.length) {
+        htmlOut += `<div class="an-group-divider"><span>Neurologi</span><span class="an-group-count">(${neuro.length})</span></div>`;
+        htmlOut += neuro.map(renderCaseBtn).join('');
+      }
+      if (psych.length) {
+        htmlOut += `<div class="an-group-divider"><span>Psikiatri</span><span class="an-group-count">(${psych.length})</span></div>`;
+        htmlOut += psych.map(renderCaseBtn).join('');
+      }
+      sidebar.innerHTML = htmlOut;
+    } else {
+      sidebar.innerHTML = list.map(renderCaseBtn).join('');
+    }
     sidebar.querySelectorAll('.an-case-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         activeId = btn.dataset.id;
@@ -122,15 +147,28 @@
     const prev = idx > 0 ? list[idx - 1] : null;
     const next = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
 
+    const tocItems = [];
+    const shortLabel = title => {
+      if (/Anamnesis & Diagnosis/i.test(title)) return 'Anamnesis & Diagnosis';
+      if (/Pemeriksaan Fisik/i.test(title)) return 'PF & Tatalaksana';
+      if (/Anamnesis Lengkap/i.test(title)) return 'Anamnesis Psikiatri';
+      if (/Pemeriksaan Mental 1/i.test(title)) return 'Status Mental (MSE)';
+      if (/Cara Diagnosis/i.test(title)) return 'Kriteria Diagnosis';
+      return title.length > 24 ? title.slice(0, 22) + '…' : title;
+    };
+
     const diagnosis = diagnosisRow(sc);
-    const diagnosisHtml = diagnosis ? `<div class="an-card an-diagnosis">
+    if (diagnosis) tocItems.push({ id: 'sec-diag', label: 'Kriteria Diagnosis' });
+    const diagnosisHtml = diagnosis ? `<section id="sec-diag" class="an-card an-diagnosis" data-toc-sec="sec-diag">
       <div class="an-card-head">Cara diagnosis dan kriteria diagnostik</div>
       <div class="an-diagnosis-body">${diagnosis[1]}</div>
-    </div>` : '';
-    const tablesHtml = sc.tables.map(t => {
+    </section>` : '';
+    const tablesHtml = sc.tables.map((t, ti) => {
+      const secId = `sec-tbl-${ti}`;
+      tocItems.push({ id: secId, label: shortLabel(t.title) });
       const head = t.rows[0] || [];
       const bodyRows = t.rows.slice(1).filter(row => row !== diagnosis).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
-      return `<div class="an-card">
+      return `<section id="${secId}" class="an-card" data-toc-sec="${secId}">
         <div class="an-card-head">${esc(t.title)}</div>
         <div class="an-table-wrap">
           <table class="an-table">
@@ -138,33 +176,63 @@
             <tbody>${bodyRows}</tbody>
           </table>
         </div>
-      </div>`;
+      </section>`;
     }).join('');
 
+    if (sc.images.length) tocItems.push({ id: 'sec-photos', label: 'Foto Klinis' });
     const photosHtml = sc.images.length
-      ? `<div class="an-card"><div class="an-card-head">Foto Klinis</div><div class="an-photos">${
+      ? `<section id="sec-photos" class="an-card" data-toc-sec="sec-photos"><div class="an-card-head">Foto Klinis</div><div class="an-photos">${
           sc.images.map(im => `<figure class="an-photo-fig"><img src="${im.src}" alt="${esc(im.caption || sc.title)}" loading="lazy">${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ''}</figure>`).join('')
-        }</div></div>`
+        }</div></section>`
       : '';
 
-    detail.innerHTML = `<div class="an-detail-inner">
-      <div class="an-detail-head">
-        <div class="an-badges">
-          <span class="an-pill">${esc(sc.blockLabel)} · Skenario ${sc.num}</span>
-          ${sc.skdi ? `<span class="an-pill skdi">${/mengacu modul/i.test(sc.skdi) ? esc(sc.skdi) : `SKDI: ${esc(sc.skdi)}`}</span>` : ''}
+    const tocHtml = tocItems.map((it, i) =>
+      `<button type="button" class="an-toc-link${i === 0 ? ' active' : ''}" data-target="${it.id}"><span class="an-toc-dot" aria-hidden="true"></span><span>${esc(it.label)}</span></button>`
+    ).join('');
+
+    detail.innerHTML = `<div class="an-detail-grid">
+      <div class="an-detail-main">
+        <div class="an-detail-head">
+          <div class="an-badges">
+            <span class="an-pill">${esc(sc.blockLabel)} · Skenario ${sc.num}</span>
+            ${sc.skdi ? `<span class="an-pill skdi">${/mengacu modul/i.test(sc.skdi) ? esc(sc.skdi) : `SKDI: ${esc(sc.skdi)}`}</span>` : ''}
+          </div>
+          <h3 class="an-detail-title">${esc(sc.title)}</h3>
+          ${sc.category ? `<p class="an-detail-cat">${esc(sc.category)}</p>` : ''}
+          <button type="button" class="an-nav-btn" id="anDoneBtn" aria-pressed="${done.has(sc.id)}">Tandai dipelajari</button>
         </div>
-        <h3 class="an-detail-title">${esc(sc.title)}</h3>
-        ${sc.category ? `<p class="an-detail-cat">${esc(sc.category)}</p>` : ''}
-        <button type="button" class="an-nav-btn" id="anDoneBtn" aria-pressed="${done.has(sc.id)}">Tandai dipelajari</button>
+        ${diagnosisHtml}
+        ${tablesHtml}
+        ${photosHtml}
+        <div class="an-nav-footer">
+          <button type="button" class="an-nav-btn" id="anPrevBtn"${prev ? '' : ' disabled'}>← Sebelumnya${prev ? `: #${prev.num}` : ''}</button>
+          <button type="button" class="an-nav-btn" id="anNextBtn"${next ? '' : ' disabled'}>${next ? `Berikutnya: #${next.num}` : 'Selesai'} →</button>
+        </div>
       </div>
-      ${diagnosisHtml}
-      ${tablesHtml}
-      ${photosHtml}
-      <div class="an-nav-footer">
-        <button type="button" class="an-nav-btn" id="anPrevBtn"${prev ? '' : ' disabled'}>← Sebelumnya${prev ? `: #${prev.num}` : ''}</button>
-        <button type="button" class="an-nav-btn" id="anNextBtn"${next ? '' : ' disabled'}>${next ? `Berikutnya: #${next.num}` : 'Selesai'} →</button>
-      </div>
+      <nav class="an-toc" aria-label="Tracker posisi bagian">
+        <div class="an-toc-track">${tocHtml}</div>
+      </nav>
     </div>`;
+
+    const tocLinks = [...detail.querySelectorAll('.an-toc-link')];
+    const tocSecs = [...detail.querySelectorAll('[data-toc-sec]')];
+    tocLinks.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.dataset.target);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        tocLinks.forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+    if (detail._scrollHandler) detail.removeEventListener('scroll', detail._scrollHandler);
+    detail._scrollHandler = () => {
+      const containerTop = detail.getBoundingClientRect().top;
+      let currentId = tocSecs[0]?.id || '';
+      for (const sec of tocSecs) {
+        if (sec.getBoundingClientRect().top - containerTop <= 120) currentId = sec.id;
+      }
+      tocLinks.forEach(b => b.classList.toggle('active', b.dataset.target === currentId));
+    };
+    detail.addEventListener('scroll', detail._scrollHandler, { passive: true });
 
     detail.querySelector('#anDoneBtn').addEventListener('click', () => {
       if (done.has(sc.id)) done.delete(sc.id);
@@ -249,6 +317,24 @@
     renderSidebar();
     renderDetail();
   });
+  function toggleDesktopSidebar() {
+    const collapsed = bodyEl.classList.toggle('sidebar-collapsed');
+    if (sidebarHandle) {
+      sidebarHandle.setAttribute('aria-expanded', String(!collapsed));
+      sidebarHandle.setAttribute('title', collapsed ? 'Buka daftar (pintasan: [)' : 'Tutup daftar (pintasan: [)');
+    }
+    try { localStorage.setItem(collapseKey, collapsed ? '1' : '0'); } catch {}
+  }
+  if (sidebarHandle) {
+    try {
+      if (localStorage.getItem(collapseKey) === '1') {
+        bodyEl.classList.add('sidebar-collapsed');
+        sidebarHandle.setAttribute('aria-expanded', 'false');
+        sidebarHandle.setAttribute('title', 'Buka daftar (pintasan: [)');
+      }
+    } catch {}
+    sidebarHandle.addEventListener('click', toggleDesktopSidebar);
+  }
   listToggle.addEventListener('click', () => {
     const open = bodyEl.classList.toggle('list-open');
     listToggle.setAttribute('aria-expanded', String(open));
