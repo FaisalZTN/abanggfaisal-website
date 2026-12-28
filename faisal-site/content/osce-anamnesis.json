@@ -2,7 +2,7 @@
   {
     "code": "KMS",
     "label": "Blok KMS (Muskuloskeletal)",
-    "count": 15,
+    "count": 21,
     "scenarios": [
       {
         "id": "kms-01",
@@ -2217,12 +2217,958 @@
               ],
               [
                 "<p>7. Cara Diagnosis &amp; Kriteria Diagnostik</p>",
-                "<ul class=\"an-cell-list\"><li>Kriteria klinis &amp; penunjang: (a) Trias klinis kardinal: demam tinggi akut toksik + nyeri tulang fokal sangat hebat (<em>point tenderness</em> di metafisis tulang panjang) + eritema/bengkak/hangat lokal atau penolakan menumpu beban tubuh (<em>pseudoparalisis</em>); (b) Riwayat predisposisi: adanya luka lecet terinfeksi, bakteremia, trauma tumpul, atau kondisi imunosupresi; (c) Parameter inflamasi akut: leukositosis berat bergeser ke kiri, serta lonjakan cepat <em>C-reactive protein</em> (CRP) dan LED; (d) Penunjang pencitraan: foto rontgen awal sering negatif/normal palsu pada minggu pertama, sedangkan MRI dapat mendeteksi edema sumsum tulang secara dini, sedangkan USG dapat membantu mendeteksi abses subperiosteal; baku emas etiologi ditegakkan melalui isolasi mikroorganisme dari kultur darah atau aspirasi tulang.</li></ul>"
+                "<ul class=\"an-cell-list\"><li>Kriteria klinis &amp; penunjang: (a) Trias klinis kardinal: demam tinggi akut toksik + nyeri tulang fokal sangat hebat (<em>point tenderness</em> di metafisis tulang panjang) + eritema/bengkak/hangat lokal atau penolakan menumpu beban tubuh (<em>pseudoparalisis</em>); (b) Riwayat predisposisi: adanya luka lecet terinfeksi, bakteremia, trauma tumpul, atau kondisi imunosupresi; (c) Parameter inflamasi akut: leukositosis berat bergeser ke kiri, serta lonjakan cepat <em>C-reactive protein</em> (CRP) dan LED; (d) Penunjang pencitraan: foto rontgen awal sering negatif/normal palsu pada minggu pertama, sedangkan MRI atau USG beresolusi tinggi mampu mendeteksi edema sumsum tulang dan abses subperiosteal sejak 24–48 jam pertama; baku emas etiologi ditegakkan melalui isolasi mikroorganisme dari kultur darah atau aspirasi tulang.</li></ul>"
               ]
             ]
           }
         ],
         "images": []
+      },
+      {
+        "id": "kms-16",
+        "block": "KMS",
+        "blockLabel": "Blok KMS (Muskuloskeletal)",
+        "num": 16,
+        "title": "Fraktur Tertutup 1/3 Tengah Os Humerus Dekstra (Brachium)",
+        "skdi": "3B (Fraktur tertutup)",
+        "category": "Nyeri Hebat & Deformitas Lengan Atas Kanan (IGD RS)",
+        "patientHint": "Tn. Hendra Wijaya",
+        "complaint": "Nyeri hebat dan tidak bisa menggerakkan lengan atas kanan",
+        "tables": [
+          {
+            "title": "Anamnesis & Diagnosis",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>Nama</p>",
+                "<p>Tn. Hendra Wijaya</p>"
+              ],
+              [
+                "<p>Umur</p>",
+                "<p>32 Tahun</p>"
+              ],
+              [
+                "<p>Jenis kelamin</p>",
+                "<p>Laki-laki</p>"
+              ],
+              [
+                "<p>Alamat</p>",
+                "<p>Jln. Ahmad Yani Km 6, Banjarmasin</p>"
+              ],
+              [
+                "<p>Pekerjaan</p>",
+                "<p>Kurir ekspedisi</p>"
+              ],
+              [
+                "<p>Setting layanan</p>",
+                "<p>IGD Rumah Sakit</p>"
+              ],
+              [
+                "<p>Keluhan utama</p>",
+                "<p>Nyeri hebat dan tidak bisa menggerakkan lengan atas kanan</p>"
+              ],
+              [
+                "<p>Mulai kapan</p>",
+                "<p>Sejak ± 1 jam yang lalu</p>"
+              ],
+              [
+                "<p>Berapa sering</p>",
+                "<p>Terus-menerus, memberat hebat setiap kali lengan digerakkan</p>"
+              ],
+              [
+                "<p>Sifat munculnya</p>",
+                "<p>Akut mendadak pascatrauma</p>"
+              ],
+              [
+                "<p>Durasi</p>",
+                "<p>± 1 jam</p>"
+              ],
+              [
+                "<p>Sifat keluhan</p>",
+                "<p>Nyeri terasa sangat tajam dan berdenyut (skala 8/10) pada pertengahan lengan atas kanan setelah terjatuh dari sepeda motor kecepatan sedang dengan bahu/lengan kanan langsung menghantam aspal. Pasien menopang lengan kanannya dengan tangan kiri. Tidak ada pingsan, nyeri kepala, mual, atau muntah.</p>"
+              ],
+              [
+                "<p>Lokasi</p>",
+                "<p>Regio brachium dekstra (1/3 tengah lengan atas kanan)</p>"
+              ],
+              [
+                "<p>Hubungan dengan fungsi fisiologis</p>",
+                "<p>Tidak ada sesak napas, nyeri dada, atau gangguan kesadaran.</p>"
+              ],
+              [
+                "<p>Akibat terhadap aktivitas</p>",
+                "<p>Pasien sama sekali tidak mampu mengangkat lengan kanan.</p>"
+              ],
+              [
+                "<p>Upaya yang dilakukan</p>",
+                "<p>Belum dibidai, belum diurut, dan belum minum obat antinyeri.</p>"
+              ],
+              [
+                "<p>Penyakit serupa</p>",
+                "<p>Belum pernah mengalami patah tulang sebelumnya.</p>"
+              ],
+              [
+                "<p>Penyakit lain</p>",
+                "<p>Tidak ada riwayat penyakit kronis, diabetes, gangguan pembekuan darah, atau alergi obat.</p>"
+              ],
+              [
+                "<p>Riwayat penyakit keluarga</p>",
+                "<p>Tidak ada riwayat kelainan tulang atau pembekuan darah di keluarga.</p>"
+              ],
+              [
+                "<p>Keluhan penyerta</p>",
+                "<p>Bengkak dan memar mulai muncul di lengan atas kanan. Tidak ada luka terbuka/tulang menonjol; jari-jari tangan kanan masih bisa digerakkan, tidak kebas, dan pergelangan tangan masih bisa ekstensi.</p>"
+              ],
+              [
+                "<p>Riwayat kebiasaan</p>",
+                "<p>Berkendara motor harian menggunakan helm.</p>"
+              ],
+              [
+                "<p>Kalimat yang harus dimunculkan</p>",
+                "<p>&quot;Dok, tangan kanan saya sakit sekali habis jatuh dari motor satu jam lalu, rasanya seperti patah dan sama sekali tidak kuat diangkat.&quot;</p>"
+              ],
+              [
+                "<p>Diagnosis</p>",
+                "<p>Fraktur Tertutup 1/3 Tengah Os Humerus Dekstra (komplit, displaced) — SKDI 3B. Diagnosis Banding (urut dari paling mungkin): 1. Dislokasi sendi bahu dekstra; 2. Kontusio jaringan lunak / hematoma brachium dekstra; 3. Fraktur klavikula / proksimal humerus dekstra.</p>"
+              ]
+            ]
+          },
+          {
+            "title": "Pemeriksaan Fisik, Penunjang & Tata Laksana",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>1. Keadaan Umum dan Tanda Vital</p>",
+                "<p>Kesadaran: Compos Mentis (GCS E4V5M6). Keadaan umum: Tampak sakit sedang–berat menahan nyeri. TB 170 cm, BB 68 kg. TD: 130/80 mmHg, Nadi: 96 x/menit reguler, RR: 20 x/menit, Suhu: 36,6 °C, SpO2: 99% room air.</p>"
+              ],
+              [
+                "<p>2. Pemeriksaan Fisik (Head-to-Toe)</p>",
+                "<p>Primary survey ABCDE stabil; kepala/leher normal, toraks simetris vesikuler (+/+), abdomen datar supel, ekstremitas lain hangat CRT &lt; 2 detik.</p>"
+              ],
+              [
+                "<p>3. Status Lokalis: Regio Brachium Dekstra</p>",
+                "<p>Look: Bengkak, ekimosis ringan, dan deformitas/angulasi pada 1/3 tengah lengan atas kanan; luka terbuka (-). Feel: Nyeri tekan hebat (+), teraba krepitasi (+) di 1/3 tengah humerus; pulsasi a. radialis kuat, CRT &lt; 2 detik; sensasi dorsum manus &amp; ekstensi pergelangan tangan (n. radialis) intak. Move: ROM aktif/pasif bahu dan siku kanan terbatas berat karena nyeri.</p>"
+              ],
+              [
+                "<p>4. Laboratorium Darah Rutin &amp; Kimia Darah</p>",
+                "<p>Hb 14,5 g/dL, Leukosit 9.200 /µL, Trombosit 260.000 /µL (persiapan pra-tindakan).</p>"
+              ],
+              [
+                "<p>5. Pemeriksaan Penunjang Spesifik</p>",
+                "<p>Usulkan X-Ray Humerus Dekstra proyeksi AP dan Lateral. Hasil: Tampak garis fraktur komplit transversal/oblik pendek pada 1/3 tengah diafisis os humerus dekstra dengan displacement dan angulasi ringan; sendi glenohumeral dan siku intak.</p>"
+              ],
+              [
+                "<p>6. Tata Laksana Awal &amp; Edukasi</p>",
+                "<p>Imobilisasi balut bidai melewati 2 sendi (bahu &amp; siku) dengan 2 bidai terbalut padding + 2 mitela (arm sling &amp; fiksasi toraks melintang), cek NVD (a. radialis, CRT, n. radialis) sebelum &amp; sesudah pembidaian, analgetik (ketorolac 30 mg IV / parasetamol), konsul Sp.OT. KIE: jangan diurut, pantau tanda cedera saraf/kompartemen (jari kebas, wrist drop, pucat, dingin).</p>"
+              ],
+              [
+                "<p>7. Cara Diagnosis &amp; Kriteria Diagnostik</p>",
+                "<p>Trauma langsung lengan atas disertai nyeri hebat, deformitas/angulasi, krepitasi, dan ketidakmampuan mengangkat lengan, dikonfirmasi X-Ray humerus AP-Lateral (diskontinuitas korteks komplit 1/3 tengah humerus) serta evaluasi wajib n. radialis.</p>"
+              ]
+            ]
+          }
+        ],
+        "images": [
+          {
+            "src": "https://www.handsurgeryresource.net/sites/default/files/images/Humerus%20Shaft%201%20%26%202.png",
+            "caption": "X-Ray Humerus Dekstra AP & Lateral: Fraktur komplit 1/3 tengah diafisis os humerus dekstra."
+          }
+        ]
+      },
+      {
+        "id": "kms-17",
+        "block": "KMS",
+        "blockLabel": "Blok KMS (Muskuloskeletal)",
+        "num": 17,
+        "title": "Fraktur Tertutup 1/3 Tengah Os Radius & Ulna Sinistra (Antebrachium)",
+        "skdi": "3B (Fraktur tertutup)",
+        "category": "Nyeri Hebat & Bengkok Lengan Bawah Kiri (Puskesmas)",
+        "patientHint": "Sdr. Rian Saputra",
+        "complaint": "Nyeri hebat dan tampak bengkok di lengan bawah kiri",
+        "tables": [
+          {
+            "title": "Anamnesis & Diagnosis",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>Nama</p>",
+                "<p>Sdr. Rian Saputra</p>"
+              ],
+              [
+                "<p>Umur</p>",
+                "<p>20 Tahun</p>"
+              ],
+              [
+                "<p>Jenis kelamin</p>",
+                "<p>Laki-laki</p>"
+              ],
+              [
+                "<p>Alamat</p>",
+                "<p>Jln. Kayu Tangi Ujung No. 18, Banjarmasin</p>"
+              ],
+              [
+                "<p>Pekerjaan</p>",
+                "<p>Mahasiswa</p>"
+              ],
+              [
+                "<p>Setting layanan</p>",
+                "<p>IGD Puskesmas (Layanan Primer — Rujuk ke RS)</p>"
+              ],
+              [
+                "<p>Keluhan utama</p>",
+                "<p>Nyeri hebat dan tampak bengkok di lengan bawah kiri</p>"
+              ],
+              [
+                "<p>Mulai kapan</p>",
+                "<p>Sejak ± 45 menit yang lalu</p>"
+              ],
+              [
+                "<p>Berapa sering</p>",
+                "<p>Terus-menerus, memberat saat lengan bergerak</p>"
+              ],
+              [
+                "<p>Sifat munculnya</p>",
+                "<p>Akut mendadak pascatrauma</p>"
+              ],
+              [
+                "<p>Durasi</p>",
+                "<p>± 45 menit</p>"
+              ],
+              [
+                "<p>Sifat keluhan</p>",
+                "<p>Nyeri sangat tajam (skala 8/10) di pertengahan lengan bawah kiri setelah tersandung saat bermain futsal dan jatuh bertumpu telapak tangan kiri (FOOSH); terdengar bunyi &quot;krek&quot;. Tidak sanggup memutar pergelangan tangan.</p>"
+              ],
+              [
+                "<p>Lokasi</p>",
+                "<p>Regio antebrachium sinistra (1/3 tengah lengan bawah kiri)</p>"
+              ],
+              [
+                "<p>Hubungan dengan fungsi fisiologis</p>",
+                "<p>Kesadaran baik, tidak ada keluhan sistemik.</p>"
+              ],
+              [
+                "<p>Akibat terhadap aktivitas</p>",
+                "<p>Tidak dapat menggerakkan lengan bawah dan pergelangan tangan kiri.</p>"
+              ],
+              [
+                "<p>Upaya yang dilakukan</p>",
+                "<p>Lengan hanya ditopang jaket oleh teman; belum dibidai, belum diurut, dan belum minum obat.</p>"
+              ],
+              [
+                "<p>Penyakit serupa</p>",
+                "<p>Belum pernah patah tulang sebelumnya.</p>"
+              ],
+              [
+                "<p>Penyakit lain</p>",
+                "<p>Tidak ada riwayat penyakit kronis atau alergi obat.</p>"
+              ],
+              [
+                "<p>Riwayat penyakit keluarga</p>",
+                "<p>Tidak ada riwayat kelainan tulang di keluarga.</p>"
+              ],
+              [
+                "<p>Keluhan penyerta</p>",
+                "<p>Bengkak cepat muncul di lengan bawah kiri. Tidak ada luka terbuka, jari tangan tidak kebas, dan ujung jari tetap hangat merah muda.</p>"
+              ],
+              [
+                "<p>Riwayat kebiasaan</p>",
+                "<p>Aktif bermain futsal 2–3 kali seminggu.</p>"
+              ],
+              [
+                "<p>Kalimat yang harus dimunculkan</p>",
+                "<p>&quot;Dok, tangan kiri saya tadi dipakai nahan pas jatuh main futsal, langsung bunyi krek dan sekarang kelihatan bengkok serta sakit sekali.&quot;</p>"
+              ],
+              [
+                "<p>Diagnosis</p>",
+                "<p>Fraktur Tertutup 1/3 Tengah Os Radius dan Os Ulna Sinistra (komplit, displaced) — SKDI 3B. Diagnosis Banding (urut dari paling mungkin): 1. Fraktur tunggal os radius (Galeazzi) atau os ulna (Monteggia); 2. Fraktur distal radius (Colles/Smith); 3. Sprain/dislokasi pergelangan tangan kiri.</p>"
+              ]
+            ]
+          },
+          {
+            "title": "Pemeriksaan Fisik, Penunjang & Tata Laksana",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>1. Keadaan Umum dan Tanda Vital</p>",
+                "<p>Kesadaran: Compos Mentis (GCS E4V5M6). Keadaan umum: Tampak sakit sedang menahan nyeri. TB 172 cm, BB 64 kg. TD: 120/78 mmHg, Nadi: 92 x/menit reguler, RR: 18 x/menit, Suhu: 36,5 °C, SpO2: 99%.</p>"
+              ],
+              [
+                "<p>2. Pemeriksaan Fisik (Head-to-Toe)</p>",
+                "<p>Kepala/leher, toraks, abdomen, dan ekstremitas lain dalam batas normal.</p>"
+              ],
+              [
+                "<p>3. Status Lokalis: Regio Antebrachium Sinistra</p>",
+                "<p>Look: Bengkak dan deformitas angulasi jelas pada 1/3 tengah lengan bawah kiri, luka terbuka (-), ujung jari merah muda. Feel: Nyeri tekan hebat (+), krepitasi (+) pada radius dan ulna 1/3 tengah, kompartemen volar lunak, pulsasi a. radialis &amp; a. ulnaris kuat, CRT &lt; 2 detik, sensasi jari I–V baik. Move: Pronasi-supinasi dan fleksi-ekstensi pergelangan tangan terbatas berat karena nyeri.</p>"
+              ],
+              [
+                "<p>4. Laboratorium Darah Rutin &amp; Kimia Darah</p>",
+                "<p>Tidak wajib di Puskesmas; dilakukan di RS rujukan bila direncanakan tindakan operatif.</p>"
+              ],
+              [
+                "<p>5. Pemeriksaan Penunjang Spesifik</p>",
+                "<p>Usulkan foto X-Ray Antebrachium Sinistra proyeksi AP dan Lateral di RS rujukan. Hasil: Tampak fraktur komplit diafisis 1/3 tengah os radius dan os ulna sinistra dengan displacement dan overriding ringan; sendi siku dan pergelangan tangan intak.</p>"
+              ],
+              [
+                "<p>6. Tata Laksana Awal &amp; Edukasi</p>",
+                "<p>Di Puskesmas: stabilisasi ABCDE, imobilisasi balut bidai melewati 2 sendi (siku &amp; pergelangan tangan) menggunakan 2 bidai terbalut padding + mitela (arm sling), cek NVD (CRT &amp; a. radialis) sebelum &amp; sesudah pembidaian, analgetik oral (parasetamol 500–1000 mg / ibuprofen 400 mg), rujuk segera ke IGD RS (Sp.OT) untuk foto X-Ray AP-Lateral &amp; tatalaksana definitif (ORIF). KIE: jangan diurut, elevasi lengan, waspadai tanda 5P sindrom kompartemen.</p>"
+              ],
+              [
+                "<p>7. Cara Diagnosis &amp; Kriteria Diagnostik</p>",
+                "<p>Trauma FOOSH dengan bunyi &quot;krek&quot;, deformitas angulasi antebrachium, nyeri tekan, krepitasi, dan ketidakmampuan pronasi-supinasi, dikonfirmasi foto X-Ray antebrachium AP-Lateral.</p>"
+              ]
+            ]
+          }
+        ],
+        "images": [
+          {
+            "src": "https://upload.orthobullets.com/topic/1025/images/ap%20and%20lateral%20radiographs%20of%20the%20forearm.jpg",
+            "caption": "X-Ray Antebrachium Sinistra AP (a) & Lateral (b): Fraktur komplit 1/3 tengah os radius & os ulna."
+          }
+        ]
+      },
+      {
+        "id": "kms-18",
+        "block": "KMS",
+        "blockLabel": "Blok KMS (Muskuloskeletal)",
+        "num": 18,
+        "title": "Dislokasi Sendi Bahu Anterior Sinistra (Glenohumeral)",
+        "skdi": "3B (Dislokasi sendi)",
+        "category": "Nyeri Hebat & Bahu Kiri Tampak Mendatar (IGD RS)",
+        "patientHint": "Sdr. Bagas Pratama",
+        "complaint": "Nyeri hebat dan perubahan bentuk pada bahu kiri",
+        "tables": [
+          {
+            "title": "Anamnesis & Diagnosis",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>Nama</p>",
+                "<p>Sdr. Bagas Pratama</p>"
+              ],
+              [
+                "<p>Umur</p>",
+                "<p>25 Tahun</p>"
+              ],
+              [
+                "<p>Jenis kelamin</p>",
+                "<p>Laki-laki</p>"
+              ],
+              [
+                "<p>Alamat</p>",
+                "<p>Jln. Sultan Adam Komplek Mandiri No. 9, Banjarmasin</p>"
+              ],
+              [
+                "<p>Pekerjaan</p>",
+                "<p>Karyawan swasta</p>"
+              ],
+              [
+                "<p>Setting layanan</p>",
+                "<p>IGD Rumah Sakit</p>"
+              ],
+              [
+                "<p>Keluhan utama</p>",
+                "<p>Nyeri hebat dan perubahan bentuk pada bahu kiri</p>"
+              ],
+              [
+                "<p>Mulai kapan</p>",
+                "<p>Sejak ± 1 jam yang lalu</p>"
+              ],
+              [
+                "<p>Berapa sering</p>",
+                "<p>Terus-menerus, sangat nyeri saat mencoba merapatkan lengan ke dada</p>"
+              ],
+              [
+                "<p>Sifat munculnya</p>",
+                "<p>Akut mendadak pascatrauma</p>"
+              ],
+              [
+                "<p>Durasi</p>",
+                "<p>± 1 jam</p>"
+              ],
+              [
+                "<p>Sifat keluhan</p>",
+                "<p>Nyeri tajam dalam (skala 8/10) di sendi bahu kiri setelah lengan kiri tertarik ke belakang dalam posisi abduksi-rotasi eksternal lalu jatuh bertumpu bahu saat bermain basket. Pasien menopang lengan kiri sedikit menjauh dari badan.</p>"
+              ],
+              [
+                "<p>Lokasi</p>",
+                "<p>Sendi bahu (glenohumeral) sinistra</p>"
+              ],
+              [
+                "<p>Hubungan dengan fungsi fisiologis</p>",
+                "<p>Tidak ada sesak napas, nyeri dada, atau gangguan kesadaran.</p>"
+              ],
+              [
+                "<p>Akibat terhadap aktivitas</p>",
+                "<p>Lengan kiri terkunci dan tidak dapat digerakkan.</p>"
+              ],
+              [
+                "<p>Upaya yang dilakukan</p>",
+                "<p>Belum diurut dan belum dicoba ditarik sendiri.</p>"
+              ],
+              [
+                "<p>Penyakit serupa</p>",
+                "<p>Belum pernah mengalami dislokasi bahu sebelumnya.</p>"
+              ],
+              [
+                "<p>Penyakit lain</p>",
+                "<p>Tidak ada riwayat penyakit kronis atau alergi obat.</p>"
+              ],
+              [
+                "<p>Riwayat penyakit keluarga</p>",
+                "<p>Tidak ada riwayat penyakit sendi/hipermobilitas di keluarga.</p>"
+              ],
+              [
+                "<p>Keluhan penyerta</p>",
+                "<p>Bahu kiri terasa &quot;copot&quot; dan tampak berubah bentuk. Tidak ada luka terbuka, jari tidak kebas/pucat.</p>"
+              ],
+              [
+                "<p>Riwayat kebiasaan</p>",
+                "<p>Rutin bermain basket akhir pekan.</p>"
+              ],
+              [
+                "<p>Kalimat yang harus dimunculkan</p>",
+                "<p>&quot;Dok, bahu kiri saya seperti geser keluar pas jatuh main basket tadi, sekarang sakit sekali kalau lengannya mau saya rapatkan ke badan.&quot;</p>"
+              ],
+              [
+                "<p>Diagnosis</p>",
+                "<p>Dislokasi Sendi Bahu Anterior Sinistra (Glenohumeral Subkorakoid) — SKDI 3B. Diagnosis Banding (urut dari paling mungkin): 1. Fraktur proksimal os humerus (collum chirurgicum); 2. Fraktur os klavikula sinistra; 3. Dislokasi sendi akromioklavikularis (AC joint).</p>"
+              ]
+            ]
+          },
+          {
+            "title": "Pemeriksaan Fisik, Penunjang & Tata Laksana",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>1. Keadaan Umum dan Tanda Vital</p>",
+                "<p>Kesadaran: Compos Mentis (GCS E4V5M6). Keadaan umum: Tampak kesakitan menyangga lengan kiri. TB 176 cm, BB 72 kg. TD: 128/80 mmHg, Nadi: 94 x/menit reguler, RR: 18 x/menit, Suhu: 36,6 °C, SpO2: 99%.</p>"
+              ],
+              [
+                "<p>2. Pemeriksaan Fisik (Head-to-Toe)</p>",
+                "<p>Toraks simetris vesikuler (+/+), tidak ada krepitasi klavikula maupun iga; abdomen dan ekstremitas lain normal.</p>"
+              ],
+              [
+                "<p>3. Status Lokalis: Regio Bahu Sinistra</p>",
+                "<p>Look: Kontur bahu kiri tampak mendatar/persegi (squared-off shoulder / hilangnya lekukan deltoid), lengan kiri pada posisi sedikit abduksi dan rotasi eksternal, luka terbuka (-). Feel: Teraba cekungan kosong di bawah akromion, kaput humerus teraba menonjol di anterior (subkorakoid), nyeri tekan (+); pulsasi a. radialis kuat, CRT &lt; 2 detik; sensasi kulit lateral deltoid / regimental badge area (n. aksilaris) baik. Move: Tidak mampu melakukan adduksi dan rotasi internal sendi bahu kiri.</p>"
+              ],
+              [
+                "<p>4. Laboratorium Darah Rutin &amp; Kimia Darah</p>",
+                "<p>Tidak rutin diperlukan pada dislokasi tertutup tanpa komplikasi.</p>"
+              ],
+              [
+                "<p>5. Pemeriksaan Penunjang Spesifik</p>",
+                "<p>Usulkan X-Ray Bahu Sinistra proyeksi AP dan Scapular Y-View (Lateral). Hasil: Kaput humerus sinistra keluar dari kavitas glenoidalis dan bergeser ke anteroinferior (subkorakoid); tidak tampak fraktur klavikula atau shaft humerus.</p>"
+              ],
+              [
+                "<p>6. Tata Laksana Awal &amp; Edukasi</p>",
+                "<p>Imobilisasi sementara pada posisi paling nyaman dengan arm sling (mitela), cek NVD (n. aksilaris &amp; a. radialis), analgetik parenteral/oral, konsul Sp.OT untuk reposisi tertutup (closed reduction) pasca konfirmasi X-Ray serta foto kontrol pascareposisi. KIE: jangan menarik/mengurut bahu sendiri, hindari gerakan abduksi-rotasi eksternal berlebihan selama pemulihan.</p>"
+              ],
+              [
+                "<p>7. Cara Diagnosis &amp; Kriteria Diagnostik</p>",
+                "<p>Trauma abduksi-rotasi eksternal disertai tanda klinis squared-off shoulder, cekungan subakromial kosong, tonjolan kaput humerus anterior, dan ketidakmampuan adduksi/rotasi internal, dikonfirmasi X-Ray bahu AP dan Y-view (serta evaluasi wajib n. aksilaris).</p>"
+              ]
+            ]
+          }
+        ],
+        "images": [
+          {
+            "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Shoulder_dislocation,_anteroposterior_before_reduction.jpg?width=800",
+            "caption": "X-Ray Bahu Sinistra AP: Kaput humerus keluar dari glenoid ke arah subkorakoid."
+          },
+          {
+            "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Shoulder_dislocation,_Y-projection_before_reduction.jpg?width=800",
+            "caption": "X-Ray Bahu Sinistra Scapular Y-View (Lateral): Konfirmasi dislokasi anterior."
+          }
+        ]
+      },
+      {
+        "id": "kms-19",
+        "block": "KMS",
+        "blockLabel": "Blok KMS (Muskuloskeletal)",
+        "num": 19,
+        "title": "Fraktur Tertutup 1/3 Tengah Os Femur Sinistra",
+        "skdi": "3B (Fraktur tertutup)",
+        "category": "Nyeri Sangat Hebat, Bengkak & Pemendekan Paha Kiri (IGD RS)",
+        "patientHint": "Tn. Agus Setiawan",
+        "complaint": "Nyeri sangat hebat dan bengkak pada paha kiri",
+        "tables": [
+          {
+            "title": "Anamnesis & Diagnosis",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>Nama</p>",
+                "<p>Tn. Agus Setiawan</p>"
+              ],
+              [
+                "<p>Umur</p>",
+                "<p>29 Tahun</p>"
+              ],
+              [
+                "<p>Jenis kelamin</p>",
+                "<p>Laki-laki</p>"
+              ],
+              [
+                "<p>Alamat</p>",
+                "<p>Jln. Gatot Subroto No. 45, Banjarmasin</p>"
+              ],
+              [
+                "<p>Pekerjaan</p>",
+                "<p>Pengemudi ojek online</p>"
+              ],
+              [
+                "<p>Setting layanan</p>",
+                "<p>IGD Rumah Sakit</p>"
+              ],
+              [
+                "<p>Keluhan utama</p>",
+                "<p>Nyeri sangat hebat dan bengkak pada paha kiri</p>"
+              ],
+              [
+                "<p>Mulai kapan</p>",
+                "<p>Sejak ± 1 jam yang lalu</p>"
+              ],
+              [
+                "<p>Berapa sering</p>",
+                "<p>Terus-menerus sangat berat</p>"
+              ],
+              [
+                "<p>Sifat munculnya</p>",
+                "<p>Akut mendadak pascatrauma energi tinggi</p>"
+              ],
+              [
+                "<p>Durasi</p>",
+                "<p>± 1 jam</p>"
+              ],
+              [
+                "<p>Sifat keluhan</p>",
+                "<p>Nyeri sangat hebat (skala 9/10) di pertengahan paha kiri setelah kecelakaan sepeda motor tunggal menabrak pembatas jalan. Pasien memakai helm, sadar penuh, tidak ada pingsan atau sesak, namun sama sekali tidak sanggup menggerakkan tungkai kiri.</p>"
+              ],
+              [
+                "<p>Lokasi</p>",
+                "<p>Regio femoralis sinistra (1/3 tengah paha kiri)</p>"
+              ],
+              [
+                "<p>Hubungan dengan fungsi fisiologis</p>",
+                "<p>Merasa agak lemas dan haus ringan (waspada perdarahan internal/syok awal). Tidak ada nyeri dada atau perut.</p>"
+              ],
+              [
+                "<p>Akibat terhadap aktivitas</p>",
+                "<p>Tidak dapat mengangkat atau menggerakkan tungkai kiri sama sekali.</p>"
+              ],
+              [
+                "<p>Upaya yang dilakukan</p>",
+                "<p>Diantar ambulans menggunakan tandu tanpa pembidaian.</p>"
+              ],
+              [
+                "<p>Penyakit serupa</p>",
+                "<p>Belum pernah patah tulang sebelumnya.</p>"
+              ],
+              [
+                "<p>Penyakit lain</p>",
+                "<p>Tidak ada riwayat penyakit kronis atau alergi obat.</p>"
+              ],
+              [
+                "<p>Riwayat penyakit keluarga</p>",
+                "<p>Tidak ada riwayat kelainan tulang/darah di keluarga.</p>"
+              ],
+              [
+                "<p>Keluhan penyerta</p>",
+                "<p>Paha kiri tampak bengkak tegang dan lebih pendek. Tidak ada luka terbuka.</p>"
+              ],
+              [
+                "<p>Riwayat kebiasaan</p>",
+                "<p>Berkendara motor harian.</p>"
+              ],
+              [
+                "<p>Kalimat yang harus dimunculkan</p>",
+                "<p>&quot;Dok, paha kiri saya sakit sekali sampai lemas, tidak kuat digerakkan sedikit pun habis motor saya menabrak pembatas jalan tadi.&quot;</p>"
+              ],
+              [
+                "<p>Diagnosis</p>",
+                "<p>Fraktur Tertutup 1/3 Tengah Os Femur Sinistra (komplit, displaced, shortening) — SKDI 3B. Diagnosis Banding (urut dari paling mungkin): 1. Dislokasi sendi panggul (hip dislocation); 2. Fraktur collum femoris / intertrokanter; 3. Hematoma / kontusio masif otot kuadrisep.</p>"
+              ]
+            ]
+          },
+          {
+            "title": "Pemeriksaan Fisik, Penunjang & Tata Laksana",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>1. Keadaan Umum dan Tanda Vital</p>",
+                "<p>Kesadaran: Compos Mentis (GCS E4V5M6). Keadaan umum: Tampak sakit berat kesakitan. TB 171 cm, BB 67 kg. TD: 105/70 mmHg, Nadi: 106 x/menit reguler (takikardia ringan — waspada syok hipovolemik awal), RR: 22 x/menit, Suhu: 36,6 °C, SpO2: 98% room air.</p>"
+              ],
+              [
+                "<p>2. Pemeriksaan Fisik (Head-to-Toe)</p>",
+                "<p>Primary survey ABCDE: airway/breathing baik, toraks &amp; abdomen normal, pelvis stabil (nyeri tekan simfisis/SIAS negatif).</p>"
+              ],
+              [
+                "<p>3. Status Lokalis: Regio Femoralis Sinistra</p>",
+                "<p>Look: Paha kiri bengkak tegang, deformitas/angulasi di 1/3 tengah paha, pemendekan tungkai (shortening ± 2 cm) dan sedikit rotasi eksternal, luka terbuka (-). Feel: Nyeri tekan sangat hebat (+), krepitasi (+) di 1/3 tengah femur; pulsasi a. dorsalis pedis &amp; a. tibialis posterior masih teraba, CRT &lt; 2 detik, sensasi pedis baik. Move: ROM aktif/pasif panggul dan lutut kiri tidak dapat dilakukan karena nyeri hebat.</p>"
+              ],
+              [
+                "<p>4. Laboratorium Darah Rutin &amp; Kimia Darah</p>",
+                "<p>Hb 11,8 g/dL (waspada penurunan akibat perdarahan internal femur hingga 1–1,5 L), Leukosit 10.800 /µL, Trombosit 240.000 /µL, golongan darah &amp; crossmatch.</p>"
+              ],
+              [
+                "<p>5. Pemeriksaan Penunjang Spesifik</p>",
+                "<p>Usulkan X-Ray Femur Sinistra proyeksi AP dan Lateral. Hasil: Tampak garis fraktur komplit pada diafisis 1/3 tengah os femur dengan displacement, overriding, dan shortening.</p>"
+              ],
+              [
+                "<p>6. Tata Laksana Awal &amp; Edukasi</p>",
+                "<p>Stabilisasi ABCDE + pasang akses IV (cairan kristaloid untuk antisipasi syok hipovolemik); imobilisasi balut bidai 3 sisi melewati 2 sendi (panggul hingga lutut/pergelangan kaki: 2 papan bidai panjang lateral &amp; posterior + 1 bidai sedang medial), cek NVD (a. dorsalis pedis &amp; CRT) sebelum/sesudah pembidaian; analgetik IV; konsul segera Sp.OT untuk tatalaksana definitif (ORIF/IM nail). KIE: jelaskan risiko perdarahan internal dan perlunya rawat inap/operasi, larang manipulasi/urut.</p>"
+              ],
+              [
+                "<p>7. Cara Diagnosis &amp; Kriteria Diagnostik</p>",
+                "<p>Trauma energi tinggi pada paha disertai bengkak tegang, deformitas, shortening, krepitasi, dan potensi tanda awal syok hipovolemik, dikonfirmasi X-Ray femur AP-Lateral.</p>"
+              ]
+            ]
+          }
+        ],
+        "images": [
+          {
+            "src": "https://media.aofoundation.org/-/jssmedia/surgery/p32/p32_x002_i060.png?w=620",
+            "caption": "X-Ray Femur AP & Lateral: Fraktur komplit 1/3 tengah diafisis os femur dengan displacement & overriding."
+          }
+        ]
+      },
+      {
+        "id": "kms-20",
+        "block": "KMS",
+        "blockLabel": "Blok KMS (Muskuloskeletal)",
+        "num": 20,
+        "title": "Fraktur Tertutup 1/3 Distal Os Tibia & Fibula Dekstra (Cruris)",
+        "skdi": "3B (Fraktur tertutup)",
+        "category": "Nyeri Hebat & Deformitas Tungkai Bawah Kanan (IGD RS)",
+        "patientHint": "Sdr. Fahmi Hidayat",
+        "complaint": "Nyeri hebat dan bengkok pada tulang kering kaki kanan",
+        "tables": [
+          {
+            "title": "Anamnesis & Diagnosis",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>Nama</p>",
+                "<p>Sdr. Fahmi Hidayat</p>"
+              ],
+              [
+                "<p>Umur</p>",
+                "<p>26 Tahun</p>"
+              ],
+              [
+                "<p>Jenis kelamin</p>",
+                "<p>Laki-laki</p>"
+              ],
+              [
+                "<p>Alamat</p>",
+                "<p>Jln. Veteran Km 5, Banjarmasin</p>"
+              ],
+              [
+                "<p>Pekerjaan</p>",
+                "<p>Pekerja konstruksi</p>"
+              ],
+              [
+                "<p>Setting layanan</p>",
+                "<p>IGD Rumah Sakit</p>"
+              ],
+              [
+                "<p>Keluhan utama</p>",
+                "<p>Nyeri hebat dan bengkok pada tulang kering kaki kanan</p>"
+              ],
+              [
+                "<p>Mulai kapan</p>",
+                "<p>Sejak ± 1 jam yang lalu</p>"
+              ],
+              [
+                "<p>Berapa sering</p>",
+                "<p>Terus-menerus hebat</p>"
+              ],
+              [
+                "<p>Sifat munculnya</p>",
+                "<p>Akut mendadak pascatrauma tumpul berat</p>"
+              ],
+              [
+                "<p>Durasi</p>",
+                "<p>± 1 jam</p>"
+              ],
+              [
+                "<p>Sifat keluhan</p>",
+                "<p>Nyeri tajam berdenyut (skala 8/10) pada tungkai bawah kanan bagian bawah setelah tertimpa balok kayu di proyek. Pasien tidak sanggup berdiri atau menumpu berat badan.</p>"
+              ],
+              [
+                "<p>Lokasi</p>",
+                "<p>Regio cruris dekstra (1/3 distal tungkai bawah kanan)</p>"
+              ],
+              [
+                "<p>Hubungan dengan fungsi fisiologis</p>",
+                "<p>Kesadaran baik, tidak ada keluhan sistemik.</p>"
+              ],
+              [
+                "<p>Akibat terhadap aktivitas</p>",
+                "<p>Tidak dapat berdiri atau berjalan sama sekali.</p>"
+              ],
+              [
+                "<p>Upaya yang dilakukan</p>",
+                "<p>Langsung dibawa rekan kerja ke IGD RS tanpa diurut.</p>"
+              ],
+              [
+                "<p>Penyakit serupa</p>",
+                "<p>Belum pernah patah tulang sebelumnya.</p>"
+              ],
+              [
+                "<p>Penyakit lain</p>",
+                "<p>Tidak ada riwayat penyakit kronis atau alergi obat.</p>"
+              ],
+              [
+                "<p>Riwayat penyakit keluarga</p>",
+                "<p>Tidak ada riwayat kelainan tulang di keluarga.</p>"
+              ],
+              [
+                "<p>Keluhan penyerta</p>",
+                "<p>Bengkak dan memar di tungkai bawah kanan. Tidak ada luka terbuka; jari kaki kanan masih hangat, merah muda, dan dapat digerakkan pelan tanpa kesemutan berat.</p>"
+              ],
+              [
+                "<p>Riwayat kebiasaan</p>",
+                "<p>Bekerja di proyek konstruksi.</p>"
+              ],
+              [
+                "<p>Kalimat yang harus dimunculkan</p>",
+                "<p>&quot;Dok, kaki kanan saya barusan ketimpa balok kayu di proyek, langsung kelihatan bengkok dan sakit sekali tidak bisa dipakai berdiri.&quot;</p>"
+              ],
+              [
+                "<p>Diagnosis</p>",
+                "<p>Fraktur Tertutup 1/3 Distal Os Tibia dan Os Fibula Dekstra (komplit, displaced) — SKDI 3B. Diagnosis Banding (urut dari paling mungkin): 1. Fraktur terisolasi os tibia dekstra; 2. Fraktur pergelangan kaki (ankle / bimalleolar); 3. Sprain berat pergelangan kaki / ruptur tendon Achilles.</p>"
+              ]
+            ]
+          },
+          {
+            "title": "Pemeriksaan Fisik, Penunjang & Tata Laksana",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>1. Keadaan Umum dan Tanda Vital</p>",
+                "<p>Kesadaran: Compos Mentis (GCS E4V5M6). Keadaan umum: Tampak sakit sedang–berat. TB 169 cm, BB 65 kg. TD: 125/80 mmHg, Nadi: 98 x/menit reguler, RR: 20 x/menit, Suhu: 36,6 °C, SpO2: 99%.</p>"
+              ],
+              [
+                "<p>2. Pemeriksaan Fisik (Head-to-Toe)</p>",
+                "<p>Kepala/leher, toraks, abdomen, dan ekstremitas lain dalam batas normal.</p>"
+              ],
+              [
+                "<p>3. Status Lokalis: Regio Cruris Dekstra</p>",
+                "<p>Look: Bengkak, memar/ekimosis, dan deformitas angulasi jelas pada 1/3 distal cruris dekstra, luka terbuka (-). Feel: Nyeri tekan hebat (+), krepitasi (+) pada tibia &amp; fibula distal; kompartemen betis masih lunak; pulsasi a. dorsalis pedis &amp; a. tibialis posterior kuat, CRT &lt; 2 detik, sensasi jari kaki baik. Move: ROM aktif/pasif lutut dan pergelangan kaki terbatas berat karena nyeri.</p>"
+              ],
+              [
+                "<p>4. Laboratorium Darah Rutin &amp; Kimia Darah</p>",
+                "<p>Hb 14,2 g/dL, Leukosit 9.600 /µL, Trombosit 255.000 /µL.</p>"
+              ],
+              [
+                "<p>5. Pemeriksaan Penunjang Spesifik</p>",
+                "<p>Usulkan X-Ray Cruris Dekstra proyeksi AP dan Lateral. Hasil: Tampak garis fraktur komplit oblik-spiral pada 1/3 distal diafisis os tibia disertai fraktur diafisis os fibula dengan displacement dan overriding ringan.</p>"
+              ],
+              [
+                "<p>6. Tata Laksana Awal &amp; Edukasi</p>",
+                "<p>Imobilisasi balut bidai cruris 3 sisi melewati 2 sendi (lutut &amp; pergelangan kaki — 3 papan bidai ukuran sedang terbalut padding + pengikat/mitela), cek NVD (CRT &amp; a. dorsalis pedis) sebelum &amp; sesudah pembidaian, elevasi ringan, analgetik, konsul Sp.OT. KIE: jangan diurut, pantau ketat tanda 5P sindrom kompartemen.</p>"
+              ],
+              [
+                "<p>7. Cara Diagnosis &amp; Kriteria Diagnostik</p>",
+                "<p>Trauma tumpul cruris disertai bengkak, deformitas angulasi, nyeri tekan, krepitasi, dan ketidakmampuan menumpu, dikonfirmasi X-Ray cruris AP-Lateral serta evaluasi rutin kompartemen betis.</p>"
+              ]
+            ]
+          }
+        ],
+        "images": [
+          {
+            "src": "https://media.aofoundation.org/-/jssmedia/surgery/p42/p42_x020_i010.png?w=620",
+            "caption": "X-Ray Cruris AP & Lateral: Fraktur komplit 1/3 distal diafisis os tibia dan os fibula."
+          }
+        ]
+      },
+      {
+        "id": "kms-21",
+        "block": "KMS",
+        "blockLabel": "Blok KMS (Muskuloskeletal)",
+        "num": 21,
+        "title": "Fraktur Tertutup 1/3 Distal Os Fibula Sinistra",
+        "skdi": "3B (Fraktur tertutup)",
+        "category": "Nyeri Hebat Mata Kaki Luar & Tidak Mampu Berjalan (Puskesmas)",
+        "patientHint": "Ny. Marlina Sari",
+        "complaint": "Nyeri hebat dan bengkak pada sisi luar pergelangan kaki kiri",
+        "tables": [
+          {
+            "title": "Anamnesis & Diagnosis",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>Nama</p>",
+                "<p>Ny. Marlina Sari</p>"
+              ],
+              [
+                "<p>Umur</p>",
+                "<p>37 Tahun</p>"
+              ],
+              [
+                "<p>Jenis kelamin</p>",
+                "<p>Perempuan</p>"
+              ],
+              [
+                "<p>Alamat</p>",
+                "<p>Jln. Sungai Lulut No. 11, Banjarmasin</p>"
+              ],
+              [
+                "<p>Pekerjaan</p>",
+                "<p>Ibu rumah tangga</p>"
+              ],
+              [
+                "<p>Setting layanan</p>",
+                "<p>Puskesmas (Layanan Primer — Rujuk ke RS)</p>"
+              ],
+              [
+                "<p>Keluhan utama</p>",
+                "<p>Nyeri hebat dan bengkak pada sisi luar pergelangan kaki kiri</p>"
+              ],
+              [
+                "<p>Mulai kapan</p>",
+                "<p>Sejak ± 2 jam yang lalu</p>"
+              ],
+              [
+                "<p>Berapa sering</p>",
+                "<p>Terus-menerus, memberat hebat bila kaki menapak</p>"
+              ],
+              [
+                "<p>Sifat munculnya</p>",
+                "<p>Akut mendadak pascatrauma</p>"
+              ],
+              [
+                "<p>Durasi</p>",
+                "<p>± 2 jam</p>"
+              ],
+              [
+                "<p>Sifat keluhan</p>",
+                "<p>Nyeri sangat tajam menusuk (skala 7/10) tepat di tulang mata kaki luar hingga 1/3 distal tungkai bawah kiri setelah terpeleset di teras rumah yang licin dengan pergelangan kaki kiri terpuntir keras ke dalam. Sama sekali tidak sanggup berjalan 4 langkah.</p>"
+              ],
+              [
+                "<p>Lokasi</p>",
+                "<p>Regio cruris distal lateral &amp; maleolus lateralis sinistra</p>"
+              ],
+              [
+                "<p>Hubungan dengan fungsi fisiologis</p>",
+                "<p>Tidak ada keluhan sistemik.</p>"
+              ],
+              [
+                "<p>Akibat terhadap aktivitas</p>",
+                "<p>Tidak mampu berdiri/menumpu (non-weight bearing) dan harus dibopong.</p>"
+              ],
+              [
+                "<p>Upaya yang dilakukan</p>",
+                "<p>Baru sempat dikompres dingin sebentar lalu diantar ke Puskesmas; belum diurut dan belum minum obat.</p>"
+              ],
+              [
+                "<p>Penyakit serupa</p>",
+                "<p>Belum pernah patah tulang sebelumnya.</p>"
+              ],
+              [
+                "<p>Penyakit lain</p>",
+                "<p>Tidak ada riwayat penyakit kronis atau alergi obat.</p>"
+              ],
+              [
+                "<p>Riwayat penyakit keluarga</p>",
+                "<p>Tidak ada riwayat osteoporosis berat atau kelainan tulang di keluarga.</p>"
+              ],
+              [
+                "<p>Keluhan penyerta</p>",
+                "<p>Bengkak dan memar kebiruan cepat muncul di sisi luar mata kaki kiri. Tidak ada luka terbuka; jari kaki hangat dan tidak kebas.</p>"
+              ],
+              [
+                "<p>Riwayat kebiasaan</p>",
+                "<p>Memakai sandal licin saat membersihkan teras basah.</p>"
+              ],
+              [
+                "<p>Kalimat yang harus dimunculkan</p>",
+                "<p>&quot;Dok, kaki kiri saya kepleset keras di teras tadi, mata kaki luarnya bengkak biru dan sama sekali tidak kuat dipakai berdiri atau melangkah.&quot;</p>"
+              ],
+              [
+                "<p>Diagnosis</p>",
+                "<p>Fraktur Tertutup 1/3 Distal Os Fibula Sinistra (Maleolus Lateralis) — SKDI 3B. Diagnosis Banding (urut dari paling mungkin): 1. Sprain pergelangan kaki lateral Grade II–III; 2. Fraktur bimalleolar (tibia distal + fibula distal); 3. Fraktur basis metatarsal V (Jones fracture).</p>"
+              ]
+            ]
+          },
+          {
+            "title": "Pemeriksaan Fisik, Penunjang & Tata Laksana",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>1. Keadaan Umum dan Tanda Vital</p>",
+                "<p>Kesadaran: Compos Mentis (GCS E4V5M6). Keadaan umum: Tampak sakit sedang menahan nyeri. TB 158 cm, BB 59 kg. TD: 122/78 mmHg, Nadi: 88 x/menit reguler, RR: 18 x/menit, Suhu: 36,5 °C, SpO2: 99%.</p>"
+              ],
+              [
+                "<p>2. Pemeriksaan Fisik (Head-to-Toe)</p>",
+                "<p>Kepala/leher, toraks, abdomen, dan ekstremitas lain dalam batas normal.</p>"
+              ],
+              [
+                "<p>3. Status Lokalis: Regio Cruris Distal &amp; Ankle Sinistra</p>",
+                "<p>Look: Bengkak dan ekimosis jelas di sisi lateral pergelangan kaki kiri hingga 1/3 distal fibula, deformitas ringan, luka terbuka (-). Feel: Nyeri tekan tulang tajam (+) pada tepi posterior maleolus lateralis dan 1/3 distal os fibula (Ottawa Ankle Rules POSITIF), krepitasi halus (+), nyeri tekan maleolus medialis (-); pulsasi a. dorsalis pedis kuat, CRT &lt; 2 detik, sensasi jari kaki baik. Move: Tidak mampu menumpu, ROM dorsofleksi-plantarfleksi &amp; inversi terbatas berat karena nyeri.</p>"
+              ],
+              [
+                "<p>4. Laboratorium Darah Rutin &amp; Kimia Darah</p>",
+                "<p>Tidak rutin diperlukan di Puskesmas.</p>"
+              ],
+              [
+                "<p>5. Pemeriksaan Penunjang Spesifik</p>",
+                "<p>Usulkan foto X-Ray Ankle / Cruris Distal Sinistra proyeksi AP dan Lateral di RS rujukan. Hasil: Tampak garis fraktur oblik pada 1/3 distal os fibula (maleolus lateralis), korteks os tibia distal tampak intak.</p>"
+              ],
+              [
+                "<p>6. Tata Laksana Awal &amp; Edukasi</p>",
+                "<p>Di Puskesmas: imobilisasi awal balut bidai melewati sendi pergelangan kaki hingga bawah lutut (bidai cruris-ankle / back slab), cek NVD (CRT &amp; a. dorsalis pedis) sebelum &amp; sesudah pembidaian, kompres dingin terbungkus kain + elevasi, analgetik oral (parasetamol 500–1000 mg / ibuprofen 400 mg), rujuk ke RS (Sp.OT) untuk konfirmasi X-Ray AP-Lateral &amp; tatalaksana definitif. KIE: jangan menumpu beban (non-weight bearing), jangan diurut, segera ke IGD bila jari kaki pucat/dingin/kebas.</p>"
+              ],
+              [
+                "<p>7. Cara Diagnosis &amp; Kriteria Diagnostik</p>",
+                "<p>Trauma inversi/rotasi pergelangan kaki dengan Ottawa Ankle Rules positif (nyeri tekan tepi posterior maleolus lateralis + tidak mampu berjalan 4 langkah), dikonfirmasi X-Ray ankle/cruris distal AP-Lateral.</p>"
+              ]
+            ]
+          }
+        ],
+        "images": [
+          {
+            "src": "https://f6publishing.blob.core.windows.net/c108528c-14f8-4105-851b-11403c177e2a/WJO-12-254-g006.png",
+            "caption": "X-Ray Cruris Distal & Fibula AP & Lateral: Fraktur oblik 1/3 distal os fibula (maleolus lateralis)."
+          }
+        ]
       }
     ]
   },
@@ -2356,7 +3302,7 @@
               ],
               [
                 "<p>3. Status Lokalis / Pemeriksaan Khusus Kulit</p>",
-                "<p>• Lokasi &amp; Distribusi: Regio colli posterior (leher belakang) hingga punggung atas bagian tengah, dominan pangkal leher kanan, multipel, sebagian besar konfluen.</p><p>• Efloresensi (UKK): Makula hipopigmentasi multipel berwarna lebih pucat dari kulit sekitar, ukuran lentikular hingga numular dengan area konfluen berbentuk geografis, batas cukup tegas (sirkumskripta), permukaan tertutup skuama halus tipis (pitiriasiformis) yang lebih jelas saat diregangkan (<em>finger nail sign</em> / <em>besnier sign</em> positif).</p><p>• Palpasi &amp; Tes Sensibilitas: Tidak ada indurasi, tidak ada nyeri tekan, sensibilitas raba/nyeri/suhu normal (menyingkirkan <em>Morbus Hansen</em>).</p>"
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">1. Lokasi:</span> Regio <em>colli posterior</em> (leher bagian belakang) hingga punggung atas bagian tengah, dominan pangkal leher kanan.</li><li><span class=\"an-kv-key\">2. Efloresensi / UKK:</span><ul class=\"an-nested-list\"><li><strong>Primer:</strong> Makula hipopigmentasi multipel (berwarna lebih pucat dari kulit sekitar).</li><li><strong>Sekunder:</strong> Skuama halus tipis (<em>pitiriasiformis</em>) di atas permukaan lesi.</li><li><strong>Warna &amp; permukaan:</strong> Hipopigmentasi keputihan pucat; permukaan datar tertutup sisik halus tipis.</li></ul></li><li><span class=\"an-kv-key\">3. Ukuran lesi:</span> Lentikular hingga numular, sebagian menyatu membentuk plakat lebar.</li><li><span class=\"an-kv-key\">4. Bentuk / susunan:</span> Bentuk tidak teratur (geografis) dengan susunan tepi sambung-menyambung (<em>polisiklik</em>).</li><li><span class=\"an-kv-key\">5. Distribusi:</span> Multipel, sebagian besar konfluen, lokalisata–regional (<em>trunkal</em> / <em>colli posterior</em>).</li><li><span class=\"an-kv-key\">6. Batas:</span> Tegas (<em>sirkumskripta</em>).</li><li><span class=\"an-kv-key\">7. Palpasi &amp; tes khusus:</span> Lesi tidak meninggi (datar), permukaan halus berskuama tipis (<em>finger nail sign</em> / <em>Besnier sign</em> positif saat diregangkan atau digores ringan), konsistensi lunak tanpa indurasi, nyeri tekan negatif, suhu normal; sensibilitas raba, nyeri, dan suhu normal (menyingkirkan <em>Morbus Hansen</em>).</li></ul>"
               ],
               [
                 "<p>4. Pemeriksaan Penunjang / Rencana Pemeriksaan</p>",
@@ -2505,7 +3451,7 @@
               ],
               [
                 "<p>3. Status Lokalis / Pemeriksaan Khusus Kulit</p>",
-                "<p>• Lokasi &amp; Distribusi: Regio ekstremitas atas/lengan bawah, lesi soliter besar berbentuk lonjong/anular–ovoid.</p><p>• Efloresensi (UKK): Plakat eritematosa tunggal ukuran plakat lebar (±6–8 cm), batas tegas (sirkumskripta), dengan tepi aktif yang sedikit meninggi, lebih eritematosa, disertai skuama halus melingkar di perifer serta gambaran central healing (bagian tengah tampak lebih tenang/pucat). Tampak satu titik ekskoriasi kecil disertai krusta hemoragik di area tengah-bawah lesi akibat garukan.</p><p>• Palpasi: Tepi lesi terasa sedikit meninggi dan kasar (skuama), tidak hangat, nyeri tekan minimal.</p>"
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">1. Lokasi:</span> Regio ekstremitas atas / lengan bawah kanan (<em>antebrachii dekstra</em>).</li><li><span class=\"an-kv-key\">2. Efloresensi / UKK:</span><ul class=\"an-nested-list\"><li><strong>Primer:</strong> Plakat eritematosa tunggal (soliter) dengan tepi aktif lebih eritematosa dan sedikit meninggi.</li><li><strong>Sekunder:</strong> Skuama halus melingkar di perifer dengan <em>central healing</em> (bagian tengah lebih tenang/pucat), disertai satu titik ekskoriasi kecil dengan krusta hemoragik di area tengah-bawah akibat garukan.</li><li><strong>Warna &amp; permukaan:</strong> Tepi eritematosa kemerahan, tengah lebih pucat kecokelatan; permukaan tepi berskuama halus.</li></ul></li><li><span class=\"an-kv-key\">3. Ukuran lesi:</span> Plakat lebar (± 6–8 cm, lebih besar dari numular).</li><li><span class=\"an-kv-key\">4. Bentuk / susunan:</span> Bentuk teratur oval–lonjong dengan susunan <em>sirsinar</em> / <em>anular</em> (menyerupai cincin dengan <em>central healing</em>).</li><li><span class=\"an-kv-key\">5. Distribusi:</span> Soliter (tunggal), unilateral, lokalisata (ekstremitas atas kanan).</li><li><span class=\"an-kv-key\">6. Batas:</span> Tegas (<em>sirkumskripta</em>).</li><li><span class=\"an-kv-key\">7. Palpasi &amp; tes khusus:</span> Tepi lesi terasa sedikit meninggi dan kasar (skuama), bagian tengah lebih rata dan halus, konsistensi tanpa indurasi dalam, tidak teraba hangat lokal, nyeri tekan minimal.</li></ul>"
               ],
               [
                 "<p>4. Pemeriksaan Penunjang / Rencana Pemeriksaan</p>",
@@ -2654,7 +3600,7 @@
               ],
               [
                 "<p>3. Status Lokalis / Pemeriksaan Khusus Kulit</p>",
-                "<p>• Lokasi &amp; Distribusi: Regio pergelangan tangan kiri sisi volar–radial (lokalisata, membentuk pita melingkar sesuai area kontak tali jam tangan/smartwatch).</p><p>• Efloresensi (UKK): Plakat eritematosa berbatas cukup tegas membentuk pita selebar tali jam dengan edema ringan lokal. Pada sisi sentral-volar tampak fokus kecil erosi dangkal/vesikel pecah dengan krusta kekuningan tipis fokal (stadium akut ringan–sedang). Tidak tampak bula besar, pus, maupun tanda selulitis luas.</p><p>• Palpasi: Sedikit hangat lokal, edema ringan, nyeri tekan minimal.</p>"
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">1. Lokasi:</span> Regio pergelangan tangan kiri sisi <em>volar–radial</em> (sesuai area kontak tali <em>smartwatch</em> / jam tangan).</li><li><span class=\"an-kv-key\">2. Efloresensi / UKK:</span><ul class=\"an-nested-list\"><li><strong>Primer:</strong> Plakat eritematosa disertai edema ringan lokal (dan bekas vesikel); tidak tampak bula besar maupun pustula.</li><li><strong>Sekunder:</strong> Fokus kecil erosi dangkal dengan krusta kekuningan tipis fokal (stadium akut ringan–sedang).</li><li><strong>Warna &amp; permukaan:</strong> Eritematosa kemerahan dengan krusta kekuningan fokal; permukaan sedikit meninggi dan sebagian lembap/erosif ringan.</li></ul></li><li><span class=\"an-kv-key\">3. Ukuran lesi:</span> Plakat (membentuk pita selebar tali jam tangan).</li><li><span class=\"an-kv-key\">4. Bentuk / susunan:</span> Bentuk tidak teratur, susunan linier melingkar mengikuti bentuk benda kontak (<em>contact pattern</em>).</li><li><span class=\"an-kv-key\">5. Distribusi:</span> Soliter/konfluen membentuk satu pita, unilateral, lokalisata, akral (pergelangan tangan kiri).</li><li><span class=\"an-kv-key\">6. Batas:</span> Tegas (<em>sirkumskripta</em>).</li><li><span class=\"an-kv-key\">7. Palpasi &amp; tes khusus:</span> Sedikit meninggi (edema ringan lokal), konsistensi lunak–tegang ringan, teraba sedikit hangat lokal, nyeri tekan minimal; uji diaskopi memucat (eritema, bukan purpura).</li></ul>"
               ],
               [
                 "<p>4. Pemeriksaan Penunjang / Rencana Pemeriksaan</p>",
@@ -2803,7 +3749,7 @@
               ],
               [
                 "<p>3. Status Lokalis / Pemeriksaan Khusus Kulit</p>",
-                "<p>• Lokasi &amp; Distribusi: Regio hemitoraks sinistra setinggi dermatom T4–T5 (mengelilingi papila mammae dan areola kiri serta memanjang horizontal ke lateral hingga linea aksilaris sinistra), unilateral, berhenti tegas di linea mediana anterior (tidak menyeberang garis tengah). Tampak 1–2 lesi papul eritematosa satelit tipis di kulit toraks kiri bawah.</p><p>• Efloresensi (UKK): Plakat eritematosa lebar membentuk pita dermatomal dengan papul dan vesikel multipel berkelompok (herpetiformis) berisi cairan jernih hingga sedikit keruh. Beberapa lesi di sisi medial-bawah dan lateral mulai pecah membentuk krusta kecil kecokelatan. Tidak tampak bula besar maupun tanda selulitis berat.</p><p>• Palpasi: Hiperestesia dan alodinia (+) pada area dermatom yang terkena.</p>"
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">1. Lokasi:</span> Regio hemitoraks sinistra setinggi dermatom T4–T5 (mengelilingi papila mammae dan areola kiri, memanjang horizontal ke lateral hingga linea aksilaris sinistra; disertai 1–2 lesi satelit tipis di kulit toraks kiri bawah).</li><li><span class=\"an-kv-key\">2. Efloresensi / UKK:</span><ul class=\"an-nested-list\"><li><strong>Primer:</strong> Plakat eritematosa sebagai dasar dengan papula dan vesikel multipel (&lt; 0,5 cm) berisi cairan jernih hingga sedikit keruh; tidak tampak bula besar maupun pustula luas/selulitis.</li><li><strong>Sekunder:</strong> Sebagian lesi di sisi medial-bawah dan lateral mulai pecah membentuk krusta kecil kecokelatan.</li><li><strong>Warna &amp; permukaan:</strong> Dasar eritematosa dengan vesikel jernih/keruh dan krusta kecokelatan fokal; permukaan meninggi berkelompok.</li></ul></li><li><span class=\"an-kv-key\">3. Ukuran lesi:</span> Papula dan vesikel berukuran milier hingga lentikular (&lt; 0,5 cm), berkelompok membentuk pita plakat dermatomal.</li><li><span class=\"an-kv-key\">4. Bentuk / susunan:</span> Bentuk tidak teratur membentuk pita dermatomal dengan susunan <em>herpetiform</em> (vesikel berkelompok/bergerombol di atas dasar eritema).</li><li><span class=\"an-kv-key\">5. Distribusi:</span> Unilateral (berhenti tegas di linea mediana anterior, tidak menyeberang garis tengah), <em>dermatomal</em> (T4–T5 sinistra), multipel, berkelompok/<em>herpetiformis</em>, sebagian konfluen, regional/<em>trunkal</em>.</li><li><span class=\"an-kv-key\">6. Batas:</span> Tegas (<em>sirkumskripta</em>) pada dasar plakat dan di sepanjang linea mediana anterior.</li><li><span class=\"an-kv-key\">7. Palpasi &amp; tes khusus:</span> Vesikel lunak berisi cairan/sebagian berkrusta, nyeri tekan positif, terdapat hiperestesia dan alodinia (+) pada area dermatom yang terkena.</li></ul>"
               ],
               [
                 "<p>4. Pemeriksaan Penunjang / Rencana Pemeriksaan</p>",
@@ -2969,7 +3915,12 @@
             ]
           }
         ],
-        "images": []
+        "images": [
+          {
+            "src": "https://upload.medbullets.com/topic/120497/images/bacterial_conjunctivitis.jpg",
+            "caption": "Gambaran klinis Konjungtivitis Bakterialis Akut: injeksi konjungtiva difus disertai sekret mukopurulen kekuningan di bulu mata."
+          }
+        ]
       },
       {
         "id": "ksi-06",
@@ -3113,7 +4064,12 @@
             ]
           }
         ],
-        "images": []
+        "images": [
+          {
+            "src": "https://mdsearchlight.com/wp-content/uploads/2024/08/29591-1724351178219.jpg",
+            "caption": "Gambaran klinis Hordeolum Eksternum: nodul eritematosa edematosa dengan titik pustul pada margo palpebra."
+          }
+        ]
       },
       {
         "id": "ksi-07",
@@ -3257,7 +4213,12 @@
             ]
           }
         ],
-        "images": []
+        "images": [
+          {
+            "src": "https://www.news-medical.net/image-handler/picture/2014/3/3365137_mv-v18-1283-f2.jpg",
+            "caption": "Gambaran klinis Katarak Senilis Imatur: kekeruhan lensa parsial berwarna putih keabuan pada pupil (shadow test positif)."
+          }
+        ]
       },
       {
         "id": "ksi-08",
@@ -3401,7 +4362,12 @@
             ]
           }
         ],
-        "images": []
+        "images": [
+          {
+            "src": "https://gpeyes.co.nz/wp-content/uploads/2017/09/dia_0012-2-1030x694.jpeg",
+            "caption": "Gambaran klinis Glaukoma Akut Sudut Tertutup: injeksi siliar/perikornea, kornea suram (edema), dan pupil mid-dilatasi."
+          }
+        ]
       },
       {
         "id": "ksi-09",
@@ -3545,7 +4511,12 @@
             ]
           }
         ],
-        "images": []
+        "images": [
+          {
+            "src": "https://www.researchgate.net/publication/312103958/figure/fig2/AS:667896229408773@1536250278346/Otoscopic-view-of-impacted-cerumen-mixed-with-hair-completely-obstructing-the-ear.jpg",
+            "caption": "Otoskopi Serumen Prop: massa serumen padat kecokelatan yang menyumbat total liang telinga luar (membran timpani tidak tampak)."
+          }
+        ]
       },
       {
         "id": "ksi-10",
@@ -3689,7 +4660,12 @@
             ]
           }
         ],
-        "images": []
+        "images": [
+          {
+            "src": "https://doctorlib.org/pediatric/pediatric-otorhinolaryngology-diagnosis-treatment/pediatric-otorhinolaryngology-diagnosis-treatment.files/image030.jpg",
+            "caption": "Rinoskopi Anterior Rinitis Alergika: mukosa kavum nasi pucat/livid, konka inferior edema hipertrofi, dan sekret serosa bening."
+          }
+        ]
       },
       {
         "id": "ksi-11",
@@ -3833,7 +4809,12 @@
             ]
           }
         ],
-        "images": []
+        "images": [
+          {
+            "src": "https://www.pediatrics.wisc.edu/wp-content/uploads/2019/06/Severe-Bulging-AOM.jpg",
+            "caption": "Otoskopi OMA Stadium Supurasi: membran timpani hiperemis hebat dan menonjol (bulging) dengan hilangnya refleks cahaya."
+          }
+        ]
       },
       {
         "id": "ksi-12",
@@ -3977,7 +4958,12 @@
             ]
           }
         ],
-        "images": []
+        "images": [
+          {
+            "src": "https://drganent.com/assets/img/old-site/endoscopy-septal-blood-vessels-2x.webp",
+            "caption": "Rinoskopi Anterior Epistaksis Anterior: pembuluh darah superfisial prominen pada septum nasi anterior (Pleksus Kiesselbach / Area Little)."
+          }
+        ]
       },
       {
         "id": "ksi-13",
@@ -4133,7 +5119,7 @@
   {
     "code": "KNP",
     "label": "Blok KNP (Neuro & Psikiatri)",
-    "count": 17,
+    "count": 18,
     "scenarios": [
       {
         "id": "knp-01",
@@ -5315,6 +6301,84 @@
                 "<p>Insomnia Nonorganik (F51.0 — PPDGJ-III): Seluruh 4 syarat terpenuhi: (1) sulit mulai tidur, sulit mempertahankan tidur, atau kualitas tidur buruk; (2) minimal 3 malam/minggu selama minimal 1 bulan; (3) terus memikirkan masalah tidur dan dampaknya; (4) mengganggu fungsi sosial/pekerjaan.</p>"
               ]
             ]
+          },
+          {
+            "title": "Instrumen Status Mental — Anamnesis Lengkap (Modul Blok KNP)",
+            "rows": [
+              [
+                "<p>Komponen Modul</p>",
+                "<p>Data Pasien</p>"
+              ],
+              [
+                "<p>1. Identitas Pasien (Lengkap Modul)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Nama:</span> Sdr. Kevin Pratama</li><li><span class=\"an-kv-key\">b. Umur:</span> 24 tahun</li><li><span class=\"an-kv-key\">c. Jenis kelamin:</span> Laki-laki</li><li><span class=\"an-kv-key\">d. Suku bangsa:</span> Banjar</li><li><span class=\"an-kv-key\">e. Agama:</span> Islam</li><li><span class=\"an-kv-key\">f. Pendidikan:</span> S1</li><li><span class=\"an-kv-key\">g. Pekerjaan:</span> Staf pemasaran digital</li><li><span class=\"an-kv-key\">h. Status:</span> Belum menikah</li><li><span class=\"an-kv-key\">i. Alamat:</span> Jln. Sutoyo S. No. 112, Banjarmasin</li></ul>"
+              ],
+              [
+                "<p>2. Tanggal Pemeriksaan</p>",
+                "<p>28 Desember 2026</p>"
+              ],
+              [
+                "<p>3. Keluhan Utama (KU)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Pasien:</span> \"Saya susah tidur dan sering kebangun tengah malam sejak sebulan ini, Dok.\"</li><li><span class=\"an-kv-key\">b. Keluarga (alasan utama):</span> Tidak didampingi (datang sendiri).</li></ul>"
+              ],
+              [
+                "<p>4. Riwayat Gangguan Sekarang (RGS)</p>",
+                "<p>a. Autoanamnesis: Onset 1 bulan lalu, frekuensi 4–5 malam/minggu, durasi tidur hanya 3–4 jam/malam, sifat bertahap. Pencetus: beban target kerja bulanan meningkat. Gejala prodromal: mulai sering <em>overthinking</em> pekerjaan menjelang tidur; tidak ada halusinasi/waham. Upaya pengobatan: susu hangat & herbal tidur bebas (sedikit membantu). Keluhan medis: kantuk & lelah siang hari, tidak ada nyeri dada/sesak.</p><p>b. Heteroanamnesis: Tidak ada (pasien datang mandiri).</p>"
+              ],
+              [
+                "<p>5. Riwayat Gangguan Sebelumnya</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Riwayat gangguan jiwa:</span> Belum pernah mengalami gangguan psikiatri/insomnia kronis.</li><li><span class=\"an-kv-key\">b. Riwayat penyakit fisik:</span> Tidak ada trauma kepala, kejang, cedera dengan hilang kesadaran, maupun penyakit tiroid.</li><li><span class=\"an-kv-key\">c. Zat psikoaktif:</span> Kopi susu 2–3 gelas/hari (terakhir pukul 19.00); alkohol/narkoba/rokok disangkal.</li><li><span class=\"an-kv-key\">d. Kepribadian sebelumnya:</span> Rajin, cukup ramah, mudah fokus saat bekerja.</li></ul>"
+              ],
+              [
+                "<p>6. Riwayat Kehidupan Pribadi</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Prenatal & perinatal:</span> Lahir cukup bulan, spontan, tanpa komplikasi.</li><li><span class=\"an-kv-key\">b. Masa anak-anak:</span> Tumbuh kembang normal, tidak ada riwayat kekerasan fisik atau tinggal kelas.</li><li><span class=\"an-kv-key\">c. Masa remaja:</span> Mudah bergaul, aktif organisasi sekolah, banyak teman.</li><li><span class=\"an-kv-key\">d. Masa dewasa:</span><ul class=\"an-nested-list\"><li><span class=\"an-kv-key\">(1) Pendidikan:</span> Tamat S1 tepat waktu</li><li><span class=\"an-kv-key\">(2) Pekerjaan:</span> Staf pemasaran digital 2 tahun, belum pernah absen berat namun produktivitas agak turun</li><li><span class=\"an-kv-key\">(3) Perkawinan:</span> Belum menikah</li><li><span class=\"an-kv-key\">(4) Keagamaan:</span> Islam, ibadah rutin cukup baik, tidak ada perubahan keyakinan ekstrem</li><li><span class=\"an-kv-key\">(5) Psikoseksual:</span> Perkembangan pubertas normal, tidak ada gangguan seksual</li><li><span class=\"an-kv-key\">(6) Aktivitas sosial:</span> Hubungan dengan rekan kerja & teman baik</li><li><span class=\"an-kv-key\">(7) Hukum:</span> Tidak pernah bermasalah dengan hukum</li><li><span class=\"an-kv-key\">(8) Waktu luang:</span> Bermain gim di ponsel hingga larut malam</li><li><span class=\"an-kv-key\">(9) Kehidupan sekarang:</span> Tinggal di rumah kos bersih & nyaman</li><li><span class=\"an-kv-key\">(10) Keluarga:</span> Anak ke-1 dari 2 bersaudara, orang tua lengkap & harmonis, tidak ada riwayat gangguan jiwa di keluarga</li><li><span class=\"an-kv-key\">(11) Persepsi tentang kehidupannya:</span> Cukup puas namun merasa kewalahan dengan tenggat kerja</li><li><span class=\"an-kv-key\">(12) Impian, fantasi & nilai:</span> Ingin naik jabatan tahun depan, gemar main gim & nonton film, menilai kekerasan tanpa sebab tidak dapat dibenarkan.</li></ul></li></ul>"
+              ]
+            ]
+          },
+          {
+            "title": "Instrumen Status Mental — Pemeriksaan Mental 1–9 (Modul Blok KNP)",
+            "rows": [
+              [
+                "<p>Domain MSE</p>",
+                "<p>Temuan Pemeriksaan</p>"
+              ],
+              [
+                "<p>1. Deskripsi Umum</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Penampilan:</span> Rapi, bersih, berpakaian kemeja kasual sopan, sesuai usia 24 tahun, tampak sedikit kantung mata ringan.</li><li><span class=\"an-kv-key\">b. Perilaku & psikomotor:</span> Tenang, kontak mata adekuat, tidak ada stereotipi/kompulsi/mutisme.</li><li><span class=\"an-kv-key\">c. Sikap terhadap pemeriksa:</span> Kooperatif dan ramah.</li></ul>"
+              ],
+              [
+                "<p>2. <em>Mood</em> dan Afek</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. <em>Mood</em>:</span> Lelah dan khawatir ringan mengenai tidurnya.</li><li><span class=\"an-kv-key\">b. Afek:</span> Terbatas ringan (ekspresi agak datar karena lelah).</li><li><span class=\"an-kv-key\">c. Keserasian:</span> Serasi (sesuai antara <em>mood</em> dan afek).</li></ul>"
+              ],
+              [
+                "<p>3. Gangguan Persepsi</p>",
+                "<p>Halusinasi auditorik/visual/olfaktorik/taktil/gustatorik (-), ilusi (-), depersonalisasi (-), derealisasi (-).</p>"
+              ],
+              [
+                "<p>4. Pembicaraan</p>",
+                "<p>Spontan, lancar, elaboratif, volume cukup jelas, artikulasi baik, irama normal, <em>logorrhea</em> (-), <em>blocking</em> (-).</p>"
+              ],
+              [
+                "<p>5. Pikiran</p>",
+                "<ul class=\"an-pretty-list\"><li>Proses pikir: Bentuk pikir realistik, arus pikir koheren (tidak ada inkoherensi, asosiasi longgar, neologisme, sirkumstansial, maupun tangensial).</li><li>Isi pikir: Preokupasi ringan tentang sulit tidur dan target kerja; waham (-), obsesi (-), <em>ideas of reference</em> (-), ide bunuh diri (-).</li></ul>"
+              ],
+              [
+                "<p>6. Sensorium dan Kognitif</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Kesadaran:</span> <em>Compos mentis</em> (GCS 15).</li><li><span class=\"an-kv-key\">b. Orientasi:</span><ul class=\"an-nested-list\"><li><span class=\"an-kv-key\">(1) Waktu:</span> baik</li><li><span class=\"an-kv-key\">(2) Tempat:</span> baik</li><li><span class=\"an-kv-key\">(3) Orang:</span> baik.</li></ul></li><li><span class=\"an-kv-key\">c. Daya ingat:</span><ul class=\"an-nested-list\"><li><span class=\"an-kv-key\">(1) Jangka segera:</span> baik (mampu menyebut ulang nama pemeriksa)</li><li><span class=\"an-kv-key\">(2) Jangka pendek:</span> baik (ingat menu sarapan/kegiatan pagi)</li><li><span class=\"an-kv-key\">(3) Jangka menengah:</span> baik (ingat proyek bulan lalu)</li><li><span class=\"an-kv-key\">(4) Jangka panjang:</span> baik (ingat nama SD & masa kecil).</li></ul></li><li><span class=\"an-kv-key\">d. Konsentrasi & perhatian:</span> Cukup (<em>serial</em> 7 selesai dalam 1 menit 40 detik dengan 1 kesalahan ringan; mengeja mundur D-U-N-I-A lancar).</li><li><span class=\"an-kv-key\">e. Membaca & menulis:</span> Baik, mampu menggambar segitiga & lingkaran.</li><li><span class=\"an-kv-key\">f. Visiospasial:</span> Baik (mampu menyentuh telinga kiri dengan tangan kanan).</li><li><span class=\"an-kv-key\">g. Pikiran abstrak:</span> Baik (mampu menjelaskan beda dan persamaan apel & jeruk).</li><li><span class=\"an-kv-key\">h. Kapasitas intelegensia:</span> Sesuai tingkat pendidikan S1 (tahu jumlah hari dalam seminggu/bulan).</li><li><span class=\"an-kv-key\">i. Bakat kreatif:</span> Mampu mendesain poster sederhana.</li><li><span class=\"an-kv-key\">j. Kemampuan menolong diri sendiri:</span> Baik (mandi, makan, berpakaian mandiri).</li></ul>"
+              ],
+              [
+                "<p>7. Kemampuan Mengendalikan Impuls</p>",
+                "<p>Baik (mampu menahan emosi selama wawancara, tidak impulsif).</p>"
+              ],
+              [
+                "<p>8. Daya Nilai dan Tilikan</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Daya nilai sosial:</span> Baik (memahami norma masyarakat).</li><li><span class=\"an-kv-key\">b. Uji daya nilai:</span> Baik (menyatakan akan memasukkan surat berprangko yang ditemukan ke kotak pos/mengantarkannya).</li><li><span class=\"an-kv-key\">c. Penilaian realitas:</span> Baik.</li><li><span class=\"an-kv-key\">d. Tilikan:</span> Derajat 6 (tilikan emosional — sadar penuh bahwa kebiasaan kafein & layar malam memicu keluhannya serta terbuka mengubah kebiasaan).</li></ul>"
+              ],
+              [
+                "<p>9. Taraf Dapat Dipercaya</p>",
+                "<p>Dapat dipercaya (jawaban konsisten, tidak ada kesan berpura-pura/<em>malingering</em>).</p>"
+              ]
+            ]
           }
         ],
         "images": []
@@ -5463,6 +6527,84 @@
                 "<p>Gangguan Somatoform/Somatisasi (F45.0 — PPDGJ-III): Ketiga syarat terpenuhi: (1) banyak keluhan fisik beragam tanpa dasar kelainan organik selama minimal 2 tahun; (2) menolak penjelasan beberapa dokter bahwa hasil pemeriksaan normal; (3) menurunkan fungsi sehari-hari dalam keluarga/pekerjaan.</p>"
               ]
             ]
+          },
+          {
+            "title": "Instrumen Status Mental — Anamnesis Lengkap (Modul Blok KNP)",
+            "rows": [
+              [
+                "<p>Komponen Modul</p>",
+                "<p>Data Pasien</p>"
+              ],
+              [
+                "<p>1. Identitas Pasien (Lengkap Modul)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Nama:</span> Ny. Fitriani</li><li><span class=\"an-kv-key\">b. Umur:</span> 36 tahun</li><li><span class=\"an-kv-key\">c. Jenis kelamin:</span> Perempuan</li><li><span class=\"an-kv-key\">d. Suku bangsa:</span> Banjar</li><li><span class=\"an-kv-key\">e. Agama:</span> Islam</li><li><span class=\"an-kv-key\">f. Pendidikan:</span> SMA</li><li><span class=\"an-kv-key\">g. Pekerjaan:</span> Ibu rumah tangga</li><li><span class=\"an-kv-key\">h. Status:</span> Menikah (2 anak)</li><li><span class=\"an-kv-key\">i. Alamat:</span> Jln. Kelayan A No. 15, Banjarmasin</li></ul>"
+              ],
+              [
+                "<p>2. Tanggal Pemeriksaan</p>",
+                "<p>28 Desember 2026</p>"
+              ],
+              [
+                "<p>3. Keluhan Utama (KU)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Pasien:</span> \"Badan saya sakit pindah-pindah terus, Dok—perut perih, kepala berat, tangan kesemutan—pasti ada penyakit serius.\"</li><li><span class=\"an-kv-key\">b. Keluarga (alasan utama):</span> Suami mengeluhkan pasien sering bolak-balik minta diantar periksa walau hasil lab selalu normal.</li></ul>"
+              ],
+              [
+                "<p>4. Riwayat Gangguan Sekarang (RGS)</p>",
+                "<p>a. Autoanamnesis: Onset 2 tahun lalu, makin sering 3 bulan terakhir, frekuensi hampir tiap minggu, sifat kronis berulang. Pencetus: perselisihan rumah tangga & beban biaya sekolah anak. Gejala prodromal: mudah cemas/stres sejak lama; tidak ada halusinasi/waham. Upaya pengobatan: 4 dokter berbeda dalam 1 tahun terakhir, obat maag, vitamin & herbal. Keluhan medis: nyeri epigastrium, dada panas ringan, kepala berat, kesemutan lengan. b. Heteroanamnesis (suami): Hasil lab, EKG, dan USG perut sebelumnya normal, namun pasien tetap cemas & menunda pekerjaan rumah.</p>"
+              ],
+              [
+                "<p>5. Riwayat Gangguan Sebelumnya</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Riwayat gangguan jiwa:</span> Belum pernah didiagnosis psikiatri.</li><li><span class=\"an-kv-key\">b. Riwayat penyakit fisik:</span> Gastritis ringan 3 tahun lalu; tidak ada trauma kepala, kejang, atau hilang kesadaran.</li><li><span class=\"an-kv-key\">c. Zat psikoaktif:</span> Alkohol/narkoba/rokok disangkal.</li><li><span class=\"an-kv-key\">d. Kepribadian sebelumnya:</span> Pendiam, sensitif, cenderung memendam masalah.</li></ul>"
+              ],
+              [
+                "<p>6. Riwayat Kehidupan Pribadi</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Prenatal & perinatal:</span> Lahir cukup bulan tanpa komplikasi.</li><li><span class=\"an-kv-key\">b. Masa anak-anak:</span> Normal, namun dibesarkan di keluarga yang sering mengekspresikan stres melalui keluhan fisik.</li><li><span class=\"an-kv-key\">c. Masa remaja:</span> Cukup mudah bergaul, tidak pernah tinggal kelas.</li><li><span class=\"an-kv-key\">d. Masa dewasa:</span><ul class=\"an-nested-list\"><li><span class=\"an-kv-key\">(1) Pendidikan:</span> Tamat SMA</li><li><span class=\"an-kv-key\">(2) Pekerjaan:</span> Ibu rumah tangga</li><li><span class=\"an-kv-key\">(3) Perkawinan:</span> Menikah 13 tahun, sesekali cekcok masalah ekonomi</li><li><span class=\"an-kv-key\">(4) Keagamaan:</span> Islam, rajin beribadah</li><li><span class=\"an-kv-key\">(5) Psikoseksual:</span> <em>Menarche</em> normal, tidak ada kelainan seksual</li><li><span class=\"an-kv-key\">(6) Aktivitas sosial:</span> Cukup aktif di pengajian namun berkurang 3 bulan ini</li><li><span class=\"an-kv-key\">(7) Hukum:</span> Tidak ada</li><li><span class=\"an-kv-key\">(8) Waktu luang:</span> Menonton TV dan mencari info penyakit di ponsel</li><li><span class=\"an-kv-key\">(9) Kehidupan sekarang:</span> Tinggal bersama suami & 2 anak di lingkungan padat namun aman</li><li><span class=\"an-kv-key\">(10) Keluarga:</span> Anak ke-2 dari 3 bersaudara, ibu sering mengeluh sakit badan saat stres, tidak ada riwayat keganasan</li><li><span class=\"an-kv-key\">(11) Persepsi tentang kehidupannya:</span> Merasa terbebani dan takut jatuh sakit parah</li><li><span class=\"an-kv-key\">(12) Impian, fantasi & nilai:</span> Ingin melihat kedua anak tamat kuliah, menjunjung kejujuran & tanggung jawab keluarga.</li></ul></li></ul>"
+              ]
+            ]
+          },
+          {
+            "title": "Instrumen Status Mental — Pemeriksaan Mental 1–9 (Modul Blok KNP)",
+            "rows": [
+              [
+                "<p>Domain MSE</p>",
+                "<p>Temuan Pemeriksaan</p>"
+              ],
+              [
+                "<p>1. Deskripsi Umum</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Penampilan:</span> Rapi, bersih, berkerudung sopan, sesuai usia 36 tahun.</li><li><span class=\"an-kv-key\">b. Perilaku & psikomotor:</span> Tenang namun sesekali meremas tangan dan memegang ulu hati, kontak mata cukup baik.</li><li><span class=\"an-kv-key\">c. Sikap terhadap pemeriksa:</span> Kooperatif namun berulang kali meminta kepastian medis.</li></ul>"
+              ],
+              [
+                "<p>2. <em>Mood</em> dan Afek</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. <em>Mood</em>:</span> Cemas/khawatir mengenai kondisi fisiknya.</li><li><span class=\"an-kv-key\">b. Afek:</span> Cemas.</li><li><span class=\"an-kv-key\">c. Keserasian:</span> Serasi.</li></ul>"
+              ],
+              [
+                "<p>3. Gangguan Persepsi</p>",
+                "<p>Halusinasi (-), ilusi (-), depersonalisasi (-), derealisasi (-).</p>"
+              ],
+              [
+                "<p>4. Pembicaraan</p>",
+                "<p>Spontan, lancar, cukup produktif, agak menekan saat menceritakan keluhan badan, artikulasi jelas, <em>logorrhea</em> (-), <em>blocking</em> (-).</p>"
+              ],
+              [
+                "<p>5. Pikiran</p>",
+                "<ul class=\"an-pretty-list\"><li>Proses pikir: Bentuk pikir realistik, arus pikir koheren (sedikit sirkumstansial saat merinci daftar gejala).</li><li>Isi pikir: Preokupasi berlebih terhadap penyakit fisik; waham somatik <em>bizarre</em> (-), obsesi (-), ide bunuh diri (-).</li></ul>"
+              ],
+              [
+                "<p>6. Sensorium dan Kognitif</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Kesadaran:</span> <em>Compos mentis</em> (GCS 15).</li><li><span class=\"an-kv-key\">b. Orientasi:</span> Waktu baik, tempat baik, orang baik.</li><li><span class=\"an-kv-key\">c. Daya ingat:</span> Segera baik, pendek baik, menengah baik, panjang baik.</li><li><span class=\"an-kv-key\">d. Konsentrasi & perhatian:</span> Baik (<em>serial</em> 7 & eja mundur D-U-N-I-A lancar).</li><li><span class=\"an-kv-key\">e. Membaca & menulis:</span> Baik.</li><li><span class=\"an-kv-key\">f. Visiospasial:</span> Baik.</li><li><span class=\"an-kv-key\">g. Pikiran abstrak:</span> Baik.</li><li><span class=\"an-kv-key\">h. Kapasitas intelegensia:</span> Sesuai pendidikan SMA.</li><li><span class=\"an-kv-key\">i. Bakat kreatif:</span> Terampil memasak/membuat kue.</li><li><span class=\"an-kv-key\">j. Kemampuan menolong diri sendiri:</span> Baik.</li></ul>"
+              ],
+              [
+                "<p>7. Kemampuan Mengendalikan Impuls</p>",
+                "<p>Baik.</p>"
+              ],
+              [
+                "<p>8. Daya Nilai dan Tilikan</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Daya nilai sosial:</span> Baik.</li><li><span class=\"an-kv-key\">b. Uji daya nilai:</span> Baik (akan mengembalikan/mengirim surat berprangko).</li><li><span class=\"an-kv-key\">c. Penilaian realitas:</span> Baik.</li><li><span class=\"an-kv-key\">d. Tilikan:</span> Derajat 3 (sadar dirinya terganggu namun masih menyalahkan penyakit fisik organik yang belum terdeteksi).</li></ul>"
+              ],
+              [
+                "<p>9. Taraf Dapat Dipercaya</p>",
+                "<p>Dapat dipercaya (tidak berpura-pura, gejala dirasakan nyata oleh pasien).</p>"
+              ]
+            ]
           }
         ],
         "images": []
@@ -5609,6 +6751,84 @@
               [
                 "<p>7. Cara Diagnosis & Kriteria Diagnostik</p>",
                 "<p>• PPDGJ-III (F41.1): Kecemasan menyeluruh tanpa pemicu spesifik hampir setiap hari selama beberapa minggu–bulan, mencakup unsur kekhawatiran psikis, ketegangan otot/motorik, dan gejala otonomik (berdebar, berkeringat, pusing, keluhan lambung).</p><p>• DSM-5-TR: Cemas berlebihan dan sulit dikendalikan lebih dari separuh waktu selama minimal 6 bulan, disertai minimal 3 dari 6 gejala (gelisah, mudah lelah, sulit fokus, mudah marah, otot tegang, gangguan tidur), mengganggu aktivitas, dan bukan akibat zat/penyakit medis.</p>"
+              ]
+            ]
+          },
+          {
+            "title": "Instrumen Status Mental — Anamnesis Lengkap (Modul Blok KNP)",
+            "rows": [
+              [
+                "<p>Komponen Modul</p>",
+                "<p>Data Pasien</p>"
+              ],
+              [
+                "<p>1. Identitas Pasien (Lengkap Modul)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Nama:</span> Tn. Fikri Hakim</li><li><span class=\"an-kv-key\">b. Umur:</span> 32 tahun</li><li><span class=\"an-kv-key\">c. Jenis kelamin:</span> Laki-laki</li><li><span class=\"an-kv-key\">d. Suku bangsa:</span> Banjar</li><li><span class=\"an-kv-key\">e. Agama:</span> Islam</li><li><span class=\"an-kv-key\">f. Pendidikan:</span> S1</li><li><span class=\"an-kv-key\">g. Pekerjaan:</span> Manajer proyek konstruksi</li><li><span class=\"an-kv-key\">h. Status:</span> Menikah (1 anak)</li><li><span class=\"an-kv-key\">i. Alamat:</span> Jln. Ahmad Yani Km 6 No. 41, Banjarmasin</li></ul>"
+              ],
+              [
+                "<p>2. Tanggal Pemeriksaan</p>",
+                "<p>28 Desember 2026</p>"
+              ],
+              [
+                "<p>3. Keluhan Utama (KU)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Pasien:</span> \"Pikiran saya nggak bisa berhenti khawatir hal buruk tiap hari, badan tegang, dan jantung sering deg-degan.\"</li><li><span class=\"an-kv-key\">b. Keluarga (alasan utama):</span> Tidak didampingi.</li></ul>"
+              ],
+              [
+                "<p>4. Riwayat Gangguan Sekarang (RGS)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Autoanamnesis:</span> Onset 8 bulan lalu, frekuensi hampir setiap hari, durasi ± 8 bulan (≥ 6 bulan), sifat kronis menetap. Pencetus: tanggung jawab proyek konstruksi & kekhawatiran finansial keluarga. Gejala prodromal: mudah cemas sejak remaja tanpa serangan panik singkat. Upaya pengobatan: joging sesekali & teh herbal (belum ke dokter). Keluhan medis: otot bahu tegang, tangan lembap, sulit memulai tidur, nafsu makan turun ringan.</li><li><span class=\"an-kv-key\">b. Heteroanamnesis:</span> Belum tersedia.</li></ul>"
+              ],
+              [
+                "<p>5. Riwayat Gangguan Sebelumnya</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Riwayat gangguan jiwa:</span> Belum pernah berobat psikiatri.</li><li><span class=\"an-kv-key\">b. Riwayat penyakit fisik:</span> Tidak ada penyakit jantung, asma, hipertiroidisme, trauma kepala, maupun kejang.</li><li><span class=\"an-kv-key\">c. Zat psikoaktif:</span> Kopi hitam 2 cangkir/hari; alkohol/narkoba/rokok disangkal.</li><li><span class=\"an-kv-key\">d. Kepribadian sebelumnya:</span> Perfeksionis, bertanggung jawab, cenderung mudah khawatir.</li></ul>"
+              ],
+              [
+                "<p>6. Riwayat Kehidupan Pribadi</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Prenatal & perinatal:</span> Lahir cukup bulan tanpa komplikasi.</li><li><span class=\"an-kv-key\">b. Masa anak-anak:</span> Berprestasi, tidak pernah tinggal kelas, dituntut disiplin tinggi oleh orang tua.</li><li><span class=\"an-kv-key\">c. Masa remaja:</span> Cukup aktif, mudah merasa gugup menjelang ujian.</li><li><span class=\"an-kv-key\">d. Masa dewasa:</span><ul class=\"an-nested-list\"><li><span class=\"an-kv-key\">(1) Pendidikan:</span> Tamat S1 Teknik Sipil</li><li><span class=\"an-kv-key\">(2) Pekerjaan:</span> Manajer proyek 5 tahun, tidak pernah absen namun kini ragu mengambil keputusan</li><li><span class=\"an-kv-key\">(3) Perkawinan:</span> Menikah 4 tahun, hubungan cukup baik meski akhir-akhir ini mudah tersinggung</li><li><span class=\"an-kv-key\">(4) Keagamaan:</span> Islam, ibadah rutin</li><li><span class=\"an-kv-key\">(5) Psikoseksual:</span> Normal</li><li><span class=\"an-kv-key\">(6) Aktivitas sosial:</span> Baik, berkurang akhir pekan</li><li><span class=\"an-kv-key\">(7) Hukum:</span> Tidak ada</li><li><span class=\"an-kv-key\">(8) Waktu luang:</span> Jarang relaksasi, sering mengecek laporan kerja</li><li><span class=\"an-kv-key\">(9) Kehidupan sekarang:</span> Rumah pribadi nyaman di lingkungan tertib</li><li><span class=\"an-kv-key\">(10) Keluarga:</span> Anak tunggal, ibu mudah cemas, tidak ada riwayat psikotik/bipolar</li><li><span class=\"an-kv-key\">(11) Persepsi tentang kehidupannya:</span> Merasa selalu waspada dan lelah mental</li><li><span class=\"an-kv-key\">(12) Impian, fantasi & nilai:</span> Ingin proyek berjalan aman dan keluarga sejahtera, menyukai dokumenter teknik, menjunjung tinggi tanggung jawab.</li></ul></li></ul>"
+              ]
+            ]
+          },
+          {
+            "title": "Instrumen Status Mental — Pemeriksaan Mental 1–9 (Modul Blok KNP)",
+            "rows": [
+              [
+                "<p>Domain MSE</p>",
+                "<p>Temuan Pemeriksaan</p>"
+              ],
+              [
+                "<p>1. Deskripsi Umum</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Penampilan:</span> Rapi, bersih, berpakaian kemeja kerja, sesuai usia 32 tahun.</li><li><span class=\"an-kv-key\">b. Perilaku & psikomotor:</span> Tampak agak gelisah (sesekali mengetukkan jari dan menggerakkan kaki), kontak mata cukup baik.</li><li><span class=\"an-kv-key\">c. Sikap terhadap pemeriksa:</span> Kooperatif.</li></ul>"
+              ],
+              [
+                "<p>2. <em>Mood</em> dan Afek</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. <em>Mood</em>:</span> Cemas.</li><li><span class=\"an-kv-key\">b. Afek:</span> Cemas/tegang.</li><li><span class=\"an-kv-key\">c. Keserasian:</span> Serasi.</li></ul>"
+              ],
+              [
+                "<p>3. Gangguan Persepsi</p>",
+                "<p>Halusinasi (-), ilusi (-), depersonalisasi (-), derealisasi (-).</p>"
+              ],
+              [
+                "<p>4. Pembicaraan</p>",
+                "<p>Spontan, lancar, tempo agak cepat, volume cukup, artikulasi jelas, <em>logorrhea</em> (-), <em>blocking</em> (-).</p>"
+              ],
+              [
+                "<p>5. Pikiran</p>",
+                "<ul class=\"an-pretty-list\"><li>Proses pikir: Bentuk pikir realistik, arus pikir koheren.</li><li>Isi pikir: Preokupasi kekhawatiran berlebihan mengenai pekerjaan, keuangan, dan keselamatan keluarga; waham (-), obsesi ritualistik (-), ide bunuh diri (-).</li></ul>"
+              ],
+              [
+                "<p>6. Sensorium dan Kognitif</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Kesadaran:</span> <em>Compos mentis</em> (GCS 15).</li><li><span class=\"an-kv-key\">b. Orientasi:</span> Waktu baik, tempat baik, orang baik.</li><li><span class=\"an-kv-key\">c. Daya ingat:</span> Segera baik, pendek baik, menengah baik, panjang baik.</li><li><span class=\"an-kv-key\">d. Konsentrasi & perhatian:</span> Sedikit menurun saat cemas (<em>serial</em> 7 selesai dalam 1 menit 45 detik dengan 2 kesalahan kecil; eja mundur D-U-N-I-A benar).</li><li><span class=\"an-kv-key\">e. Membaca & menulis:</span> Baik.</li><li><span class=\"an-kv-key\">f. Visiospasial:</span> Baik.</li><li><span class=\"an-kv-key\">g. Pikiran abstrak:</span> Baik.</li><li><span class=\"an-kv-key\">h. Kapasitas intelegensia:</span> Baik sesuai pendidikan S1.</li><li><span class=\"an-kv-key\">i. Bakat kreatif:</span> Mampu membuat sketsa/perancangan struktur.</li><li><span class=\"an-kv-key\">j. Kemampuan menolong diri sendiri:</span> Baik.</li></ul>"
+              ],
+              [
+                "<p>7. Kemampuan Mengendalikan Impuls</p>",
+                "<p>Baik.</p>"
+              ],
+              [
+                "<p>8. Daya Nilai dan Tilikan</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Daya nilai sosial:</span> Baik.</li><li><span class=\"an-kv-key\">b. Uji daya nilai:</span> Baik.</li><li><span class=\"an-kv-key\">c. Penilaian realitas:</span> Baik.</li><li><span class=\"an-kv-key\">d. Tilikan:</span> Derajat 5 (tilikan intelektual — sadar bahwa kecemasannya berlebihan namun belum tahu cara mengendalikannya dalam keseharian).</li></ul>"
+              ],
+              [
+                "<p>9. Taraf Dapat Dipercaya</p>",
+                "<p>Dapat dipercaya.</p>"
               ]
             ]
           }
@@ -5804,6 +7024,84 @@
                 "<p>Dapat dipercaya (pasien kooperatif, tidak terdapat gangguan kognitif maupun realitas yang bermakna, dan jawaban konsisten sepanjang wawancara).</p>"
               ]
             ]
+          },
+          {
+            "title": "Instrumen Status Mental — Anamnesis Lengkap (Modul Blok KNP)",
+            "rows": [
+              [
+                "<p>Komponen Modul</p>",
+                "<p>Data Pasien</p>"
+              ],
+              [
+                "<p>1. Identitas Pasien (Lengkap Modul)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Nama:</span> Nn. Citra Wulandari</li><li><span class=\"an-kv-key\">b. Umur:</span> 27 tahun</li><li><span class=\"an-kv-key\">c. Jenis kelamin:</span> Perempuan</li><li><span class=\"an-kv-key\">d. Suku bangsa:</span> Jawa</li><li><span class=\"an-kv-key\">e. Agama:</span> Islam</li><li><span class=\"an-kv-key\">f. Pendidikan:</span> S1</li><li><span class=\"an-kv-key\">g. Pekerjaan:</span> Pegawai administrasi swasta</li><li><span class=\"an-kv-key\">h. Status:</span> Belum menikah</li><li><span class=\"an-kv-key\">i. Alamat:</span> Jln. Pramuka No. 66, Banjarmasin</li></ul>"
+              ],
+              [
+                "<p>2. Tanggal Pemeriksaan</p>",
+                "<p>28 Desember 2026</p>"
+              ],
+              [
+                "<p>3. Keluhan Utama (KU)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Pasien:</span> \"Belakangan ini saya merasa murung, cepat capek, dan kurang semangat melakukan apa-apa, Dok.\"</li><li><span class=\"an-kv-key\">b. Keluarga (alasan utama):</span> Tidak didampingi.</li></ul>"
+              ],
+              [
+                "<p>4. Riwayat Gangguan Sekarang (RGS)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Autoanamnesis:</span> Onset 3 minggu lalu (≥ 2 minggu), frekuensi hampir tiap hari, sifat subakut bertahap. Pencetus: beban pekerjaan meningkat dan rencana pertunangan tertunda. Gejala prodromal: mulai menarik diri ringan dari hobi memasak; tidak ada halusinasi/waham. Upaya pengobatan: belum berobat dokter/herbal. Keluhan medis: mudah lelah (anergia), nafsu makan sedikit turun, sulit fokus ringan.</li><li><span class=\"an-kv-key\">b. Heteroanamnesis:</span> Belum tersedia.</li></ul>"
+              ],
+              [
+                "<p>5. Riwayat Gangguan Sebelumnya</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Riwayat gangguan jiwa:</span> Belum pernah mengalami depresi/mania sebelumnya.</li><li><span class=\"an-kv-key\">b. Riwayat penyakit fisik:</span> Tidak ada trauma kepala, kejang, atau penyakit tiroid.</li><li><span class=\"an-kv-key\">c. Zat psikoaktif:</span> Alkohol/narkoba/rokok disangkal.</li><li><span class=\"an-kv-key\">d. Kepribadian sebelumnya:</span> Ceria, teliti, hangat kepada keluarga.</li></ul>"
+              ],
+              [
+                "<p>6. Riwayat Kehidupan Pribadi</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Prenatal & perinatal:</span> Lahir cukup bulan, normal.</li><li><span class=\"an-kv-key\">b. Masa anak-anak:</span> Normal, tidak ada kekerasan/masalah belajar.</li><li><span class=\"an-kv-key\">c. Masa remaja:</span> Punya banyak teman dekat, aktif ekstrakurikuler.</li><li><span class=\"an-kv-key\">d. Masa dewasa:</span><ul class=\"an-nested-list\"><li><span class=\"an-kv-key\">(1) Pendidikan:</span> Tamat S1</li><li><span class=\"an-kv-key\">(2) Pekerjaan:</span> Pegawai administrasi 4 tahun, tetap hadir bekerja meski lebih lambat</li><li><span class=\"an-kv-key\">(3) Perkawinan:</span> Belum menikah (rencana pertunangan tertunda)</li><li><span class=\"an-kv-key\">(4) Keagamaan:</span> Islam, ibadah tetap dijalankan walau sempat merasa lesu</li><li><span class=\"an-kv-key\">(5) Psikoseksual:</span> Normal</li><li><span class=\"an-kv-key\">(6) Aktivitas sosial:</span> Sedikit berkurang tapi masih mau berbincang dengan keluarga</li><li><span class=\"an-kv-key\">(7) Hukum:</span> Tidak ada</li><li><span class=\"an-kv-key\">(8) Waktu luang:</span> Sebelumnya gemar memasak, kini lebih sering istirahat di kamar</li><li><span class=\"an-kv-key\">(9) Kehidupan sekarang:</span> Tinggal bersama orang tua di lingkungan baik</li><li><span class=\"an-kv-key\">(10) Keluarga:</span> Anak ke-2 dari 2 bersaudara, hubungan harmonis, tidak ada riwayat gangguan jiwa/bunuh diri</li><li><span class=\"an-kv-key\">(11) Persepsi tentang kehidupannya:</span> Merasa agak kecewa namun masih berharap membaik</li><li><span class=\"an-kv-key\">(12) Impian, fantasi & nilai:</span> Ingin segera tenang dan melanjutkan rencana masa depan, gemar membaca novel ringan, menolak kekerasan maupun menyakiti diri.</li></ul></li></ul>"
+              ]
+            ]
+          },
+          {
+            "title": "Instrumen Status Mental — Pemeriksaan Mental 1–9 (Modul Blok KNP)",
+            "rows": [
+              [
+                "<p>Domain MSE</p>",
+                "<p>Temuan Pemeriksaan</p>"
+              ],
+              [
+                "<p>1. Deskripsi Umum</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Penampilan:</span> Rapi, bersih, berpakaian sopan warna lembut, sesuai usia 27 tahun.</li><li><span class=\"an-kv-key\">b. Perilaku & psikomotor:</span> Gerak sedikit melambat ringan, kontak mata cukup baik.</li><li><span class=\"an-kv-key\">c. Sikap terhadap pemeriksa:</span> Kooperatif dan sopan.</li></ul>"
+              ],
+              [
+                "<p>2. <em>Mood</em> dan Afek</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. <em>Mood</em>:</span> Depresif ringan / murung.</li><li><span class=\"an-kv-key\">b. Afek:</span> Sedih/terbatas ringan (masih bisa tersenyum tipis sesaat saat membicarakan keluarga).</li><li><span class=\"an-kv-key\">c. Keserasian:</span> Serasi.</li></ul>"
+              ],
+              [
+                "<p>3. Gangguan Persepsi</p>",
+                "<p>Halusinasi (-), ilusi (-), depersonalisasi (-), derealisasi (-).</p>"
+              ],
+              [
+                "<p>4. Pembicaraan</p>",
+                "<p>Spontan, lancar namun tempo sedikit lambat, volume agak pelan, artikulasi jelas, <em>logorrhea</em> (-), <em>blocking</em> (-).</p>"
+              ],
+              [
+                "<p>5. Pikiran</p>",
+                "<ul class=\"an-pretty-list\"><li>Proses pikir: Bentuk pikir realistik, arus pikir koheren.</li><li>Isi pikir: Rasa kecewa dan kurang percaya diri ringan; waham dosa/nihilistik (-), ide menyakiti diri atau ide bunuh diri (-).</li></ul>"
+              ],
+              [
+                "<p>6. Sensorium dan Kognitif</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Kesadaran:</span> <em>Compos mentis</em> (GCS 15).</li><li><span class=\"an-kv-key\">b. Orientasi:</span> Waktu baik, tempat baik, orang baik.</li><li><span class=\"an-kv-key\">c. Daya ingat:</span> Segera baik, pendek baik, menengah baik, panjang baik.</li><li><span class=\"an-kv-key\">d. Konsentrasi & perhatian:</span> Sedikit menurun ringan namun masih mampu menyelesaikan <em>serial</em> 7 dengan 1 kesalahan kecil dan eja mundur D-U-N-I-A benar.</li><li><span class=\"an-kv-key\">e. Membaca & menulis:</span> Baik.</li><li><span class=\"an-kv-key\">f. Visiospasial:</span> Baik.</li><li><span class=\"an-kv-key\">g. Pikiran abstrak:</span> Baik.</li><li><span class=\"an-kv-key\">h. Kapasitas intelegensia:</span> Baik sesuai S1.</li><li><span class=\"an-kv-key\">i. Bakat kreatif:</span> Gemar memasak & merangkai bunga.</li><li><span class=\"an-kv-key\">j. Kemampuan menolong diri sendiri:</span> Baik (mandiri penuh).</li></ul>"
+              ],
+              [
+                "<p>7. Kemampuan Mengendalikan Impuls</p>",
+                "<p>Baik.</p>"
+              ],
+              [
+                "<p>8. Daya Nilai dan Tilikan</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Daya nilai sosial:</span> Baik.</li><li><span class=\"an-kv-key\">b. Uji daya nilai:</span> Baik.</li><li><span class=\"an-kv-key\">c. Penilaian realitas:</span> Baik.</li><li><span class=\"an-kv-key\">d. Tilikan:</span> Derajat 6 (tilikan emosional — menyadari perasaan murung muncul terkait stres kerja & penundaan rencana, serta bersedia mengikuti terapi).</li></ul>"
+              ],
+              [
+                "<p>9. Taraf Dapat Dipercaya</p>",
+                "<p>Dapat dipercaya.</p>"
+              ]
+            ]
           }
         ],
         "images": []
@@ -5950,6 +7248,84 @@
               [
                 "<p>7. Cara Diagnosis & Kriteria Diagnostik</p>",
                 "<p>Skizofrenia Paranoid (F20.0 — PPDGJ-III):</p><p>• Syarat Umum (durasi ≥ 1 bulan + penurunan fungsi): minimal 1 gejala sangat jelas dari kelompok utama (gema/sisipan/siaran pikiran, waham dikendalikan/dipengaruhi/persepsi waham, halusinasi suara berkomentar atau berdiskusi, waham menetap tak masuk akal) ATAU minimal 2 gejala dari kelompok sekunder (halusinasi menetap panca-indera lain, alur pikir kacau/neologisme, perilaku katatonik, gejala negatif).</p><p>• Ciri Khusus Tipe Paranoid: didominasi halusinasi (terutama suara yang mengancam/memerintah) dan/atau waham kejar maupun waham dikendalikan; gangguan afek dan katatonik tidak menonjol.</p>"
+              ]
+            ]
+          },
+          {
+            "title": "Instrumen Status Mental — Anamnesis Lengkap (Modul Blok KNP)",
+            "rows": [
+              [
+                "<p>Komponen Modul</p>",
+                "<p>Data Pasien</p>"
+              ],
+              [
+                "<p>1. Identitas Pasien (Lengkap Modul)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Nama:</span> Tn. Wahyu Hidayat</li><li><span class=\"an-kv-key\">b. Umur:</span> 24 tahun</li><li><span class=\"an-kv-key\">c. Jenis kelamin:</span> Laki-laki</li><li><span class=\"an-kv-key\">d. Suku bangsa:</span> Banjar</li><li><span class=\"an-kv-key\">e. Agama:</span> Islam</li><li><span class=\"an-kv-key\">f. Pendidikan:</span> SMA (berhenti kuliah semester 6)</li><li><span class=\"an-kv-key\">g. Pekerjaan:</span> Tidak bekerja</li><li><span class=\"an-kv-key\">h. Status:</span> Belum menikah</li><li><span class=\"an-kv-key\">i. Alamat:</span> Jln. Alalak Utara No. 52, Banjarmasin</li></ul>"
+              ],
+              [
+                "<p>2. Tanggal Pemeriksaan</p>",
+                "<p>28 Desember 2026</p>"
+              ],
+              [
+                "<p>3. Keluhan Utama (KU)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Pasien:</span> \"Saya nggak sakit, Dok. Ada suara-suara yang ngawasin saya dan tetangga pasang alat di rumah.\"</li><li>b. Keluarga (ibu kandung / alasan utama): Pasien gelisah, bicara dan tertawa sendiri, curiga berlebihan, dan tidak mau keluar kamar sejak 2 bulan terakhir.</li></ul>"
+              ],
+              [
+                "<p>4. Riwayat Gangguan Sekarang (RGS)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Autoanamnesis:</span> Pasien merasa yakin ada komplotan yang memata-matai dan mendengar suara laki-laki yang mengomentari serta memerintahnya sejak 3 bulan terakhir (durasi ≥ 1 bulan).</li><li><span class=\"an-kv-key\">b. Heteroanamnesis (ibu kandung):</span> Onset perubahan perilaku sejak ± 3 bulan lalu (prodromal melamun & menarik diri sejak 8 bulan lalu saat berhenti kuliah), frekuensi suara hampir setiap hari. Pencetus: tekanan kuliah & penolakan sosial. Upaya pengobatan: sempat dibawa ke orang pintar 2 kali (tidak membaik). Keluhan medis: sulit tidur malam, makan tidak teratur, tidak ada demam/kejang.</li></ul>"
+              ],
+              [
+                "<p>5. Riwayat Gangguan Sebelumnya</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Riwayat gangguan jiwa:</span> Belum pernah dirawat RS jiwa/mendapat antipsikotik.</li><li><span class=\"an-kv-key\">b. Riwayat penyakit fisik:</span> Tidak ada trauma kepala berat, kejang, maupun cedera hilang kesadaran.</li><li><span class=\"an-kv-key\">c. Zat psikoaktif:</span> Alkohol/narkoba disangkal; merokok sesekali.</li><li><span class=\"an-kv-key\">d. Kepribadian sebelumnya:</span> Pendiam, agak pemalu, senang menyendiri sejak SMA.</li></ul>"
+              ],
+              [
+                "<p>6. Riwayat Kehidupan Pribadi</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Prenatal & perinatal:</span> Lahir cukup bulan, normal.</li><li><span class=\"an-kv-key\">b. Masa anak-anak:</span> Perkembangan motorik/bahasa normal, cukup pendiam.</li><li><span class=\"an-kv-key\">c. Masa remaja:</span> Teman sedikit, pernah diejek di sekolah.</li><li><span class=\"an-kv-key\">d. Masa dewasa:</span><ul class=\"an-nested-list\"><li><span class=\"an-kv-key\">(1) Pendidikan:</span> Berhenti kuliah 8 bulan lalu</li><li><span class=\"an-kv-key\">(2) Pekerjaan:</span> Belum bekerja</li><li><span class=\"an-kv-key\">(3) Perkawinan:</span> Belum menikah</li><li><span class=\"an-kv-key\">(4) Keagamaan:</span> Islam, akhir-akhir ini jarang salat berjamaah karena takut diawasi</li><li><span class=\"an-kv-key\">(5) Psikoseksual:</span> Tidak ada kelainan seksual yang diketahui</li><li><span class=\"an-kv-key\">(6) Aktivitas sosial:</span> Menarik diri drastis dari teman & tetangga</li><li><span class=\"an-kv-key\">(7) Hukum:</span> Tidak pernah bermasalah dengan hukum</li><li><span class=\"an-kv-key\">(8) Waktu luang:</span> Mengurung diri di kamar, melamun</li><li><span class=\"an-kv-key\">(9) Kehidupan sekarang:</span> Tinggal bersama ibu kandung</li><li><span class=\"an-kv-key\">(10) Keluarga:</span> Anak ke-1 dari 2 bersaudara, paman dari ibu memiliki riwayat gangguan jiwa serupa</li><li><span class=\"an-kv-key\">(11) Persepsi tentang kehidupannya:</span> Merasa terancam dan tidak aman di rumah sendiri</li><li><span class=\"an-kv-key\">(12) Impian, fantasi & nilai:</span> Sulit diungkap jelas karena terpaku pada waham kejar.</li></ul></li></ul>"
+              ]
+            ]
+          },
+          {
+            "title": "Instrumen Status Mental — Pemeriksaan Mental 1–9 (Modul Blok KNP)",
+            "rows": [
+              [
+                "<p>Domain MSE</p>",
+                "<p>Temuan Pemeriksaan</p>"
+              ],
+              [
+                "<p>1. Deskripsi Umum</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Penampilan:</span> Kurang rapi, rambut agak acak-acakan, kuku sedikit panjang, pakaian kusut.</li><li><span class=\"an-kv-key\">b. Perilaku & psikomotor:</span> Tampak waspada/gelisah ringan, sering menoleh ke sekitar ruangan, kontak mata kurang konsisten.</li><li><span class=\"an-kv-key\">c. Sikap terhadap pemeriksa:</span> Awalnya curiga/defensif, perlahan agak kooperatif setelah diyakinkan.</li></ul>"
+              ],
+              [
+                "<p>2. <em>Mood</em> dan Afek</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. <em>Mood</em>:</span> Cemas/waspada (curiga).</li><li><span class=\"an-kv-key\">b. Afek:</span> Terbatas/tumpul ringan, sesekali tegang.</li><li><span class=\"an-kv-key\">c. Keserasian:</span> Kurang serasi sesaat (sempat tersenyum tipis saat menyebut dirinya diawasi).</li></ul>"
+              ],
+              [
+                "<p>3. Gangguan Persepsi</p>",
+                "<p>Halusinasi auditorik (+) berupa suara laki-laki yang mengomentari dan memberi perintah saat tidak ada orang lain; halusinasi visual/olfaktorik/taktil (-); ilusi (-); depersonalisasi/derealisasi (-).</p>"
+              ],
+              [
+                "<p>4. Pembicaraan</p>",
+                "<p>Kurang spontan (lebih banyak bicara saat ditanya), kelancaran cukup namun sesekali berhenti singkat (<em>blocking</em> ringan -/+), volume sedang cenderung pelan saat membicarakan tetangga, <em>logorrhea</em> (-).</p>"
+              ],
+              [
+                "<p>5. Pikiran</p>",
+                "<ul class=\"an-pretty-list\"><li>Proses pikir: Bentuk pikir non-realistik, arus pikir kadang longgar/sirkumstansial ringan (relatif masih dapat diikuti pada topik sederhana).</li><li>Isi pikir: Waham kejar (+) dan waham dikendalikan/dipengaruhi (+), <em>ideas of reference</em> (+) (merasa TV/tetangga menyindirnya); ide bunuh diri/mencederai orang lain saat ini (-), tetap wajib dipantau.</li></ul>"
+              ],
+              [
+                "<p>6. Sensorium dan Kognitif</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Kesadaran:</span> <em>Compos mentis</em> (GCS 15).</li><li><span class=\"an-kv-key\">b. Orientasi:</span> Waktu baik, tempat baik, orang baik.</li><li><span class=\"an-kv-key\">c. Daya ingat:</span> Segera cukup baik, pendek baik, menengah cukup baik, panjang baik.</li><li><span class=\"an-kv-key\">d. Konsentrasi & perhatian:</span> Mudah teralih (<em>serial</em> 7 lambat dengan 3 kesalahan; eja mundur D-U-N-I-A agak terputus).</li><li><span class=\"an-kv-key\">e. Membaca & menulis:</span> Baik.</li><li><span class=\"an-kv-key\">f. Visiospasial:</span> Baik.</li><li><span class=\"an-kv-key\">g. Pikiran abstrak:</span> Cukup konkret (menjawab perbedaan apel & jeruk hanya dari warna).</li><li><span class=\"an-kv-key\">h. Kapasitas intelegensia:</span> Sesuai SMA namun terpengaruh kondisi psikotik.</li><li><span class=\"an-kv-key\">i. Bakat kreatif:</span> Dulu suka menggambar.</li><li><span class=\"an-kv-key\">j. Kemampuan menolong diri sendiri:</span> Menurun ringan (perlu diingatkan mandi dan makan teratur oleh ibu).</li></ul>"
+              ],
+              [
+                "<p>7. Kemampuan Mengendalikan Impuls</p>",
+                "<p>Cukup baik saat wawancara namun perlu pengawasan karena adanya suara perintah.</p>"
+              ],
+              [
+                "<p>8. Daya Nilai dan Tilikan</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Daya nilai sosial:</span> Terganggu ringan (curiga & menarik diri dari norma interaksi warga).</li><li><span class=\"an-kv-key\">b. Uji daya nilai:</span> Kurang tepat.</li><li><span class=\"an-kv-key\">c. Penilaian realitas:</span> Terganggu (tidak mampu membedakan suara halusinasi/waham dari kenyataan).</li><li><span class=\"an-kv-key\">d. Tilikan:</span> Derajat 1 (penyangkalan penuh bahwa dirinya sakit jiwa).</li></ul>"
+              ],
+              [
+                "<p>9. Taraf Dapat Dipercaya</p>",
+                "<p>Kurang dapat dipercaya terkait isi keyakinan waham (perlu konfirmasi heteroanamnesis ibu kandung).</p>"
               ]
             ]
           }
@@ -6544,6 +7920,84 @@
                 "<p>Acuan DSM-5-TR (<em>Panic Attack Specifier</em>) — lonjakan rasa takut atau tidak nyaman yang mendadak memuncak dalam beberapa menit, disertai minimal 4 dari 13 gejala: berdebar/takikardia, berkeringat, gemetar, sesak napas, sensasi tercekik, nyeri/tidak nyaman dada, mual/keluhan perut, pusing/melayang/hendak pingsan, menggigil atau rasa panas, kesemutan/baal, rasa terlepas dari diri atau lingkungan, takut kehilangan kontrol, dan takut mati. (Bila &lt; 4 gejala disebut serangan gejala terbatas.)</p>"
               ]
             ]
+          },
+          {
+            "title": "Instrumen Status Mental — Anamnesis Lengkap (Modul Blok KNP)",
+            "rows": [
+              [
+                "<p>Komponen Modul</p>",
+                "<p>Data Pasien</p>"
+              ],
+              [
+                "<p>1. Identitas Pasien (Lengkap Modul)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Nama:</span> Nn. Larasati</li><li><span class=\"an-kv-key\">b. Umur:</span> 21 tahun</li><li><span class=\"an-kv-key\">c. Jenis kelamin:</span> Perempuan</li><li><span class=\"an-kv-key\">d. Suku bangsa:</span> Banjar</li><li><span class=\"an-kv-key\">e. Agama:</span> Islam</li><li><span class=\"an-kv-key\">f. Pendidikan:</span> S1 (mahasiswi kedokteran semester akhir)</li><li><span class=\"an-kv-key\">g. Pekerjaan:</span> Mahasiswi</li><li><span class=\"an-kv-key\">h. Status:</span> Belum menikah</li><li><span class=\"an-kv-key\">i. Alamat:</span> Jln. S. Parman No. 8, Banjarmasin</li></ul>"
+              ],
+              [
+                "<p>2. Tanggal Pemeriksaan</p>",
+                "<p>28 Desember 2026</p>"
+              ],
+              [
+                "<p>3. Keluhan Utama (KU)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Pasien:</span> \"Tadi sebelum presentasi jantung saya mendadak berdebar kencang, napas terasa tercekik, tangan gemetar, takut pingsan atau meninggal saat itu juga.\"</li><li><span class=\"an-kv-key\">b. Keluarga (alasan utama):</span> Tidak didampingi (diantar teman kuliah).</li></ul>"
+              ],
+              [
+                "<p>4. Riwayat Gangguan Sekarang (RGS)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Autoanamnesis:</span> Onset 2 jam lalu, memuncak dalam ± 5 menit, durasi ± 15 menit lalu mereda sendiri; frekuensi baru 1 kali episode ini (<em>expected/cued</em>). Pencetus: berada di ruangan sempit sebelum presentasi penting. Gejala prodromal: tegang sejak semalam. Upaya pengobatan: duduk tenang dan minum air putih. Keluhan medis: saat ini sudah membaik, tidak ada nyeri dada menetap.</li><li><span class=\"an-kv-key\">b. Heteroanamnesis (teman):</span> Membenarkan pasien tampak pucat, berkeringat dingin, dan bernapas cepat selama ± 10–15 menit.</li></ul>"
+              ],
+              [
+                "<p>5. Riwayat Gangguan Sebelumnya</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Riwayat gangguan jiwa:</span> Belum pernah mengalami serangan panik/gangguan cemas sebelumnya.</li><li><span class=\"an-kv-key\">b. Riwayat penyakit fisik:</span> Tidak ada penyakit jantung, asma, tiroid, trauma kepala, maupun kejang.</li><li><span class=\"an-kv-key\">c. Zat psikoaktif:</span> Kopi 1 cangkir tadi pagi; alkohol/narkoba/rokok disangkal.</li><li><span class=\"an-kv-key\">d. Kepribadian sebelumnya:</span> Ceria, ambisius, perfeksionis.</li></ul>"
+              ],
+              [
+                "<p>6. Riwayat Kehidupan Pribadi</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Prenatal & perinatal:</span> Lahir cukup bulan tanpa komplikasi.</li><li><span class=\"an-kv-key\">b. Masa anak-anak:</span> Normal, tidak pernah tinggal kelas.</li><li><span class=\"an-kv-key\">c. Masa remaja:</span> Aktif, mudah bergaul.</li><li><span class=\"an-kv-key\">d. Masa dewasa:</span><ul class=\"an-nested-list\"><li><span class=\"an-kv-key\">(1) Pendidikan:</span> Sedang menyelesaikan S1 Kedokteran</li><li><span class=\"an-kv-key\">(2) Pekerjaan:</span> Mahasiswi</li><li><span class=\"an-kv-key\">(3) Perkawinan:</span> Belum menikah</li><li><span class=\"an-kv-key\">(4) Keagamaan:</span> Islam, ibadah rutin</li><li><span class=\"an-kv-key\">(5) Psikoseksual:</span> Normal</li><li><span class=\"an-kv-key\">(6) Aktivitas sosial:</span> Baik, banyak teman kampus</li><li><span class=\"an-kv-key\">(7) Hukum:</span> Tidak ada</li><li><span class=\"an-kv-key\">(8) Waktu luang:</span> Belajar kelompok & olahraga ringan</li><li><span class=\"an-kv-key\">(9) Kehidupan sekarang:</span> Tinggal bersama keluarga di lingkungan baik</li><li><span class=\"an-kv-key\">(10) Keluarga:</span> Anak ke-2 dari 3 bersaudara, tidak ada riwayat gangguan jiwa/mati muda di keluarga</li><li><span class=\"an-kv-key\">(11) Persepsi tentang kehidupannya:</span> Cukup puas, hanya sempat takut saat serangan tadi</li><li><span class=\"an-kv-key\">(12) Impian, fantasi & nilai:</span> Ingin lulus dokter tepat waktu, menyukai buku fiksi, menjunjung kejujuran.</li></ul></li></ul>"
+              ]
+            ]
+          },
+          {
+            "title": "Instrumen Status Mental — Pemeriksaan Mental 1–9 (Modul Blok KNP)",
+            "rows": [
+              [
+                "<p>Domain MSE</p>",
+                "<p>Temuan Pemeriksaan</p>"
+              ],
+              [
+                "<p>1. Deskripsi Umum</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Penampilan:</span> Rapi, bersih, berpakaian kemeja kampus, sesuai usia 21 tahun.</li><li><span class=\"an-kv-key\">b. Perilaku & psikomotor:</span> Saat ini tenang (kelelahan ringan pasca serangan), kontak mata baik.</li><li><span class=\"an-kv-key\">c. Sikap terhadap pemeriksa:</span> Kooperatif.</li></ul>"
+              ],
+              [
+                "<p>2. <em>Mood</em> dan Afek</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. <em>Mood</em>:</span> Cemas ringan pasca kejadian.</li><li><span class=\"an-kv-key\">b. Afek:</span> Cemas ringan, mulai tenang.</li><li><span class=\"an-kv-key\">c. Keserasian:</span> Serasi.</li></ul>"
+              ],
+              [
+                "<p>3. Gangguan Persepsi</p>",
+                "<p>Saat wawancara: halusinasi (-), ilusi (-), depersonalisasi (-), derealisasi (-).</p>"
+              ],
+              [
+                "<p>4. Pembicaraan</p>",
+                "<p>Spontan, lancar, elaboratif, volume cukup jelas, artikulasi baik, <em>logorrhea</em> (-), <em>blocking</em> (-).</p>"
+              ],
+              [
+                "<p>5. Pikiran</p>",
+                "<ul class=\"an-pretty-list\"><li>Proses pikir: Bentuk pikir realistik, arus pikir koheren.</li><li>Isi pikir: Masih teringat rasa takut saat serangan tadi namun sadar saat ini tidak dalam bahaya; waham (-), ide bunuh diri (-).</li></ul>"
+              ],
+              [
+                "<p>6. Sensorium dan Kognitif</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Kesadaran:</span> <em>Compos mentis</em> (GCS 15).</li><li><span class=\"an-kv-key\">b. Orientasi:</span> Waktu baik, tempat baik, orang baik.</li><li><span class=\"an-kv-key\">c. Daya ingat:</span> Segera baik, pendek baik, menengah baik, panjang baik.</li><li><span class=\"an-kv-key\">d. Konsentrasi & perhatian:</span> Baik (<em>serial</em> 7 & eja mundur D-U-N-I-A lancar).</li><li><span class=\"an-kv-key\">e. Membaca & menulis:</span> Baik.</li><li><span class=\"an-kv-key\">f. Visiospasial:</span> Baik.</li><li><span class=\"an-kv-key\">g. Pikiran abstrak:</span> Baik.</li><li><span class=\"an-kv-key\">h. Kapasitas intelegensia:</span> Baik sesuai mahasiswa S1.</li><li><span class=\"an-kv-key\">i. Bakat kreatif:</span> Pandai menulis/presentasi.</li><li><span class=\"an-kv-key\">j. Kemampuan menolong diri sendiri:</span> Baik.</li></ul>"
+              ],
+              [
+                "<p>7. Kemampuan Mengendalikan Impuls</p>",
+                "<p>Baik.</p>"
+              ],
+              [
+                "<p>8. Daya Nilai dan Tilikan</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Daya nilai sosial:</span> Baik.</li><li><span class=\"an-kv-key\">b. Uji daya nilai:</span> Baik.</li><li><span class=\"an-kv-key\">c. Penilaian realitas:</span> Baik.</li><li><span class=\"an-kv-key\">d. Tilikan:</span> Derajat 6 (tilikan emosional — sadar keluhan dipicu kecemasan presentasi dan terbuka belajar teknik relaksasi).</li></ul>"
+              ],
+              [
+                "<p>9. Taraf Dapat Dipercaya</p>",
+                "<p>Dapat dipercaya.</p>"
+              ]
+            ]
           }
         ],
         "images": []
@@ -6692,9 +8146,313 @@
                 "<p>• PPDGJ-III (F41.0): Ditegakkan bila tidak ada gangguan fobia sebagai diagnosis utama; terdapat beberapa serangan anxietas otonomik berat dalam sekitar 1 bulan pada situasi yang sebenarnya aman, muncul tak terduga, dengan periode relatif bebas gejala di antara serangan (sering ada cemas antisipatorik).</p><p>• DSM-5-TR (F41.0): Serangan panik berulang dan tak terduga (≥ 4 dari 13 gejala), dengan minimal satu serangan diikuti ≥ 1 bulan kekhawatiran persisten akan serangan ulang atau perubahan perilaku menghindar, serta bukan disebabkan zat/kondisi medis maupun gangguan jiwa lain.</p>"
               ]
             ]
+          },
+          {
+            "title": "Instrumen Status Mental — Anamnesis Lengkap (Modul Blok KNP)",
+            "rows": [
+              [
+                "<p>Komponen Modul</p>",
+                "<p>Data Pasien</p>"
+              ],
+              [
+                "<p>1. Identitas Pasien (Lengkap Modul)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Nama:</span> Tn. Reza Mahendra</li><li><span class=\"an-kv-key\">b. Umur:</span> 29 tahun</li><li><span class=\"an-kv-key\">c. Jenis kelamin:</span> Laki-laki</li><li><span class=\"an-kv-key\">d. Suku bangsa:</span> Banjar</li><li><span class=\"an-kv-key\">e. Agama:</span> Islam</li><li><span class=\"an-kv-key\">f. Pendidikan:</span> S1</li><li><span class=\"an-kv-key\">g. Pekerjaan:</span> Akuntan swasta</li><li><span class=\"an-kv-key\">h. Status:</span> Menikah</li><li><span class=\"an-kv-key\">i. Alamat:</span> Jln. Ahmad Yani Km 7 No. 12, Banjarmasin</li></ul>"
+              ],
+              [
+                "<p>2. Tanggal Pemeriksaan</p>",
+                "<p>28 Desember 2026</p>"
+              ],
+              [
+                "<p>3. Keluhan Utama (KU)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Pasien:</span> \"Serangan deg-degan dan sesak kayak mau mati itu datang tiba-tiba beberapa kali sebulan, sekarang saya tiap hari takut kambuh.\"</li><li><span class=\"an-kv-key\">b. Keluarga (alasan utama):</span> Tidak didampingi.</li></ul>"
+              ],
+              [
+                "<p>4. Riwayat Gangguan Sekarang (RGS)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Autoanamnesis:</span> Onset 2 bulan lalu, frekuensi 4–5 kali/bulan, durasi tiap serangan ± 10–20 menit, sifat mendadak tak terduga (<em>unexpected</em>). Faktor pencetus: tidak ada bahaya objektif. Gejala prodromal: tidak ada; di antara serangan muncul cemas antisipatorik dan perilaku menghindar (takut menyetir sendiri / ke mal ramai). Upaya pengobatan: 2 kali ke IGD (EKG & lab normal). Keluhan medis: nyeri dada & sesak hanya saat serangan, saat ini tenang.</li><li><span class=\"an-kv-key\">b. Heteroanamnesis:</span> Belum tersedia.</li></ul>"
+              ],
+              [
+                "<p>5. Riwayat Gangguan Sebelumnya</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Riwayat gangguan jiwa:</span> Belum pernah didiagnosis psikiatri sebelumnya.</li><li><span class=\"an-kv-key\">b. Riwayat penyakit fisik:</span> Tidak ada penyakit jantung, hipertiroidisme, trauma kepala, maupun kejang.</li><li><span class=\"an-kv-key\">c. Zat psikoaktif:</span> Alkohol/narkoba/rokok disangkal; kopi 1 cangkir/hari (sudah mulai dikurangi).</li><li><span class=\"an-kv-key\">d. Kepribadian sebelumnya:</span> Rapi, teliti, mudah merasa waspada terhadap gejala fisik.</li></ul>"
+              ],
+              [
+                "<p>6. Riwayat Kehidupan Pribadi</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Prenatal & perinatal:</span> Lahir cukup bulan tanpa komplikasi.</li><li><span class=\"an-kv-key\">b. Masa anak-anak:</span> Normal, tidak pernah tinggal kelas.</li><li><span class=\"an-kv-key\">c. Masa remaja:</span> Cukup mudah bergaul, tidak ada masalah perilaku.</li><li><span class=\"an-kv-key\">d. Masa dewasa:</span><ul class=\"an-nested-list\"><li><span class=\"an-kv-key\">(1) Pendidikan:</span> Tamat S1 Akuntansi</li><li><span class=\"an-kv-key\">(2) Pekerjaan:</span> Akuntan swasta 4 tahun, sempat izin kerja 2 kali karena serangan panik</li><li><span class=\"an-kv-key\">(3) Perkawinan:</span> Menikah 2 tahun, hubungan harmonis dan istri mendukung</li><li><span class=\"an-kv-key\">(4) Keagamaan:</span> Islam, ibadah rutin</li><li><span class=\"an-kv-key\">(5) Psikoseksual:</span> Normal</li><li><span class=\"an-kv-key\">(6) Aktivitas sosial:</span> Berkurang (menghindari tempat ramai)</li><li><span class=\"an-kv-key\">(7) Hukum:</span> Tidak ada</li><li><span class=\"an-kv-key\">(8) Waktu luang:</span> Lebih banyak di rumah</li><li><span class=\"an-kv-key\">(9) Kehidupan sekarang:</span> Tinggal bersama istri di perumahan aman</li><li><span class=\"an-kv-key\">(10) Keluarga:</span> Anak ke-1 dari 2 bersaudara, tidak ada riwayat gangguan jiwa/kematian mendadak kardiak</li><li><span class=\"an-kv-key\">(11) Persepsi tentang kehidupannya:</span> Merasa terkekang oleh ketakutan serangan berikutnya</li><li><span class=\"an-kv-key\">(12) Impian, fantasi & nilai:</span> Ingin kembali berani menyetir dan beraktivitas normal, menjunjung kejujuran & kesehatan keluarga.</li></ul></li></ul>"
+              ]
+            ]
+          },
+          {
+            "title": "Instrumen Status Mental — Pemeriksaan Mental 1–9 (Modul Blok KNP)",
+            "rows": [
+              [
+                "<p>Domain MSE</p>",
+                "<p>Temuan Pemeriksaan</p>"
+              ],
+              [
+                "<p>1. Deskripsi Umum</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Penampilan:</span> Rapi, bersih, berpakaian kemeja kasual sopan, sesuai usia 29 tahun.</li><li><span class=\"an-kv-key\">b. Perilaku & psikomotor:</span> Tampak agak tegang/waspada ringan, kontak mata baik.</li><li><span class=\"an-kv-key\">c. Sikap terhadap pemeriksa:</span> Kooperatif.</li></ul>"
+              ],
+              [
+                "<p>2. <em>Mood</em> dan Afek</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. <em>Mood</em>:</span> Cemas antisipatorik.</li><li><span class=\"an-kv-key\">b. Afek:</span> Cemas/tegang.</li><li><span class=\"an-kv-key\">c. Keserasian:</span> Serasi.</li></ul>"
+              ],
+              [
+                "<p>3. Gangguan Persepsi</p>",
+                "<p>Saat wawancara: halusinasi (-), ilusi (-), depersonalisasi (-), derealisasi (-).</p>"
+              ],
+              [
+                "<p>4. Pembicaraan</p>",
+                "<p>Spontan, lancar, elaboratif, tempo sedikit cepat saat menceritakan serangan, volume cukup, artikulasi jelas, <em>logorrhea</em> (-), <em>blocking</em> (-).</p>"
+              ],
+              [
+                "<p>5. Pikiran</p>",
+                "<ul class=\"an-pretty-list\"><li>Proses pikir: Bentuk pikir realistik, arus pikir koheren.</li><li>Isi pikir: Preokupasi takut serangan berulang & takut mati mendadak saat serangan; waham (-), ide bunuh diri (-).</li></ul>"
+              ],
+              [
+                "<p>6. Sensorium dan Kognitif</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Kesadaran:</span> <em>Compos mentis</em> (GCS 15).</li><li><span class=\"an-kv-key\">b. Orientasi:</span> Waktu baik, tempat baik, orang baik.</li><li><span class=\"an-kv-key\">c. Daya ingat:</span> Segera baik, pendek baik, menengah baik, panjang baik.</li><li><span class=\"an-kv-key\">d. Konsentrasi & perhatian:</span> Baik (<em>serial</em> 7 & eja mundur D-U-N-I-A lancar).</li><li><span class=\"an-kv-key\">e. Membaca & menulis:</span> Baik.</li><li><span class=\"an-kv-key\">f. Visiospasial:</span> Baik.</li><li><span class=\"an-kv-key\">g. Pikiran abstrak:</span> Baik.</li><li><span class=\"an-kv-key\">h. Kapasitas intelegensia:</span> Baik sesuai S1.</li><li><span class=\"an-kv-key\">i. Bakat kreatif:</span> Teliti dalam analisis angka/keuangan.</li><li><span class=\"an-kv-key\">j. Kemampuan menolong diri sendiri:</span> Baik (mandiri, hanya menghindari menyetir sendiri).</li></ul>"
+              ],
+              [
+                "<p>7. Kemampuan Mengendalikan Impuls</p>",
+                "<p>Baik.</p>"
+              ],
+              [
+                "<p>8. Daya Nilai dan Tilikan</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Daya nilai sosial:</span> Baik.</li><li><span class=\"an-kv-key\">b. Uji daya nilai:</span> Baik.</li><li><span class=\"an-kv-key\">c. Penilaian realitas:</span> Baik.</li><li><span class=\"an-kv-key\">d. Tilikan:</span> Derajat 5 (tilikan intelektual — sadar hasil EKG/lab normal dan keluhan berasal dari rasa panik, namun masih kesulitan menghentikan kebiasaan menghindar).</li></ul>"
+              ],
+              [
+                "<p>9. Taraf Dapat Dipercaya</p>",
+                "<p>Dapat dipercaya.</p>"
+              ]
+            ]
           }
         ],
         "images": []
+      },
+      {
+        "id": "knp-18",
+        "block": "KNP",
+        "blockLabel": "Blok KNP (Neuro & Psikiatri)",
+        "num": 18,
+        "title": "Gangguan Stres Pascatrauma (PTSD, F43.1)",
+        "skdi": "3A (Psikiatri; catatan SKDI 2019: 3B)",
+        "category": "Mimpi Buruk, Kilas Balik & Menghindar Pascatrauma (Psikiatri — Sedang–Berat)",
+        "patientHint": "Tn. Bagus Santoso",
+        "complaint": "Mimpi buruk berulang, kilas balik kecelakaan, dan cemas berat sejak 3 bulan lalu",
+        "images": [],
+        "tables": [
+          {
+            "title": "Anamnesis & Diagnosis",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>Nama</p>",
+                "<p>Tn. Bagus Santoso</p>"
+              ],
+              [
+                "<p>Umur</p>",
+                "<p>31 Tahun</p>"
+              ],
+              [
+                "<p>Jenis kelamin</p>",
+                "<p>Laki-laki</p>"
+              ],
+              [
+                "<p>Alamat</p>",
+                "<p>Jln. Pangeran Antasari No. 44, Banjarmasin</p>"
+              ],
+              [
+                "<p>Pekerjaan</p>",
+                "<p>Pengemudi logistik antar-kota</p>"
+              ],
+              [
+                "<p>Keluhan utama</p>",
+                "<p>Mimpi buruk berulang, kilas balik (<em>flashback</em>), dan takut hebat saat mendengar suara klakson/rem</p>"
+              ],
+              [
+                "<p>Mulai kapan</p>",
+                "<p>Sejak 3 bulan yang lalu (± 2 minggu setelah kecelakaan lalu lintas berat)</p>"
+              ],
+              [
+                "<p>Berapa sering</p>",
+                "<p>Hampir setiap malam (mimpi buruk) dan 3–4 kali seminggu (kilas balik siang hari)</p>"
+              ],
+              [
+                "<p>Sifat munculnya</p>",
+                "<p>Subakut–kronis (bertahan &gt; 1 bulan, onset &lt; 6 bulan pascatrauma)</p>"
+              ],
+              [
+                "<p>Durasi</p>",
+                "<p>± 3 bulan</p>"
+              ],
+              [
+                "<p>Sifat keluhan</p>",
+                "<p>Sekitar 3,5 bulan lalu pasien mengalami tabrakan truk hebat yang menewaskan rekan kerja di sebelahnya; pasien selamat dengan luka ringan. Sejak itu pasien terus terbayang suara benturan dan merasa seolah kejadian terulang kembali (<em>flashback</em>), sering mimpi buruk tentang kecelakaan, sangat terpicu saat melihat jalan raya atau mendengar rem mendadak, serta menghindari mengemudi maupun melewati lokasi kejadian. Pasien juga menjadi mudah kaget (<em>hypervigilance</em>), sulit tidur, mudah tersinggung, dan merasa mati rasa secara emosional.</p>"
+              ],
+              [
+                "<p>Lokasi</p>",
+                "<p>Gangguan terkait stres berat / trauma (area psikiatri — disertai reaksi otonomik)</p>"
+              ],
+              [
+                "<p>Hubungan dengan fungsi fisiologis</p>",
+                "<p>Tidur malam terganggu berat (sering terbangun berkeringat dingin akibat mimpi buruk), nafsu makan sedikit menurun, konsentrasi kerja turun.</p>"
+              ],
+              [
+                "<p>Akibat terhadap aktivitas</p>",
+                "<p>Pasien cuti panjang dan belum berani kembali mengemudikan mobil logistik, serta menarik diri dari pertemuan rekan kerja.</p>"
+              ],
+              [
+                "<p>Upaya yang dilakukan</p>",
+                "<p>Pasien mencoba mengalihkan pikiran dengan berdiam diri di kamar dan sesekali minum teh hangat. Belum pernah berkonsultasi ke dokter atau psikolog.</p>"
+              ],
+              [
+                "<p>Penyakit serupa</p>",
+                "<p>Belum pernah mengalami gangguan stres pascatrauma atau gangguan cemas sebelumnya.</p>"
+              ],
+              [
+                "<p>Penyakit lain</p>",
+                "<p>Cedera lecet dan memar dada ringan saat kecelakaan (sudah sembuh total). Tidak ada trauma kepala/hilang kesadaran saat kecelakaan, tidak ada kejang atau penyakit tiroid.</p>"
+              ],
+              [
+                "<p>Riwayat penyakit keluarga</p>",
+                "<p>Tidak ada riwayat gangguan jiwa atau bunuh diri di keluarga.</p>"
+              ],
+              [
+                "<p>Keluhan penyerta</p>",
+                "<p>Jantung berdebar dan berkeringat dingin bila teringat kejadian. Tidak ada halusinasi di luar konteks trauma, tidak ada waham, dan tidak ada ide bunuh diri.</p>"
+              ],
+              [
+                "<p>Riwayat kebiasaan</p>",
+                "<p>Tidak mengonsumsi alkohol atau narkoba; merokok ½ bungkus/hari (meningkat sedikit sejak kecelakaan).</p>"
+              ],
+              [
+                "<p>Kalimat yang harus dimunculkan</p>",
+                "<p>\"Dok, setiap dengar suara rem atau klakson keras saya langsung merasa tabrakan itu kejadian lagi di depan mata, tiap malam mimpi buruk sampai nggak berani nyetir lagi.\"</p>"
+              ],
+              [
+                "<p>Diagnosis</p>",
+                "<p>Gangguan Stres Pascatrauma (<em>Post-Traumatic Stress Disorder</em> / PTSD, F43.1 — SKDI 2012: 3A; catatan SKDI 2019: 3B). Diagnosis Banding (urut dari paling mungkin): 1. Reaksi stres akut (bila &lt; 1 bulan); 2. Gangguan penyesuaian; 3. Episode depresif / gangguan panik.</p>"
+              ]
+            ]
+          },
+          {
+            "title": "Pemeriksaan Fisik, Penunjang & Tata Laksana",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>1. Keadaan Umum dan Tanda Vital</p>",
+                "<p>Kesadaran: <em>Compos Mentis</em> (GCS E4V5M6) · Keadaan umum: tampak waspada/tegang ringan · TB 170 cm, BB 68 kg (IMT 23,5 kg/m²) · TD 128/80 mmHg · Nadi 88 x/menit reguler · RR 18 x/menit · Suhu 36,6 °C · SpO2 99% <em>room air</em></p>"
+              ],
+              [
+                "<p>2. Pemeriksaan Fisik (Head-to-Toe)</p>",
+                "<p>Kepala &amp; leher: konjungtiva anemis (-/-), sklera ikterik (-/-), tiroid tidak membesar, bekas luka ringan sudah sembuh sempurna. Thorax (jantung &amp; paru): simetris, vesikuler (+/+), <em>rhonki</em> (-/-), <em>wheezing</em> (-/-), S1–S2 tunggal reguler. Abdomen: datar, supel, BU (+) normal. Ekstremitas: akral hangat sedikit lembap, CRT &lt; 2 detik.</p>"
+              ],
+              [
+                "<p>3. Status Mental (MSE Ringkas)</p>",
+                "<p>Penampilan cukup rapi namun tampak kurang tidur; psikomotor sedikit tegang/waspada (mudah terkejut saat suara pintu); <em>mood</em> cemas/tertekan dengan afek terbatas/serasi; persepsi tidak ada halusinasi di luar konteks trauma (ada <em>flashback</em> saat terpicu); arus pikir koheren, isi pikir preokupasi kenangan kecelakaan &amp; rasa bersalah <em>survivor</em>, ide bunuh diri (-); kognitif baik; tilikan derajat 5.</p>"
+              ],
+              [
+                "<p>4. Laboratorium Darah Rutin &amp; Kimia Darah</p>",
+                "<p>Hb 14,3 g/dL (Normal) · Leukosit 7.100 /µL (Normal) · GDS 96 mg/dL (Normal) · TSH 1,7 mIU/L (Normal — menyingkirkan hipertiroidisme).</p>"
+              ],
+              [
+                "<p>5. Pemeriksaan Penunjang Spesifik</p>",
+                "<p>Skrining kuesioner PCL-5 (<em>PTSD Checklist for DSM-5</em>) dan penapisan komorbid depresi (PHQ-9). CT-<em>Scan</em> kepala tidak diindikasikan karena tidak ada riwayat cedera kepala atau defisit neurologis fokal.</p>"
+              ],
+              [
+                "<p>6. Tata Laksana Awal &amp; Edukasi</p>",
+                "<p>SKDI 2012: 3A — ciptakan lingkungan aman dan empatik (jangan memaksa pasien menceritakan ulang detail trauma bila belum siap), ajarkan teknik <em>grounding</em> (5-4-3-2-1) dan napas diafragma saat <em>flashback</em>, edukasi keluarga untuk mendukung tanpa menghakimi, serta hentikan rokok berlebih/kafein malam. Terapi lini pertama jangka panjang: psikoterapi berfokus trauma (TF-CBT / EMDR) dan/atau farmakoterapi SSRI (mis. sertralin/paroksetin); hindari benzodiazepin rutin jangka panjang. Rujuk ke Sp.KJ untuk psikoterapi dan pemantauan lanjutan.</p>"
+              ],
+              [
+                "<p>7. Cara Diagnosis &amp; Kriteria Diagnostik</p>",
+                "<p>PPDGJ-III (F43.1 — sumber: <em>Ringkasan PPDGJ-3</em> Dr. Rusdi Maslim): Gangguan timbul dalam kurun waktu 6 bulan setelah peristiwa traumatik yang luar biasa berat (bisa &gt; 6 bulan bila gejala khas). Bukti tambahan utama: bayang-bayang kejadian traumatik secara berulang (<em>flashbacks</em>) atau mimpi buruk; gangguan otonomik, gangguan afek, dan kelainan tingkah laku dapat mewarnai diagnosis.</p><p>DSM-5-TR (<em>PTSD</em>, F43.10): (A) Paparan trauma berat (kematian/ancaman kematian/cedera serius); (B) ≥ 1 gejala intrusi (memori berulang, mimpi buruk, <em>flashback</em>); (C) ≥ 1 gejala menghindar (pikiran/tempat terkait trauma); (D) ≥ 2 perubahan negatif kognisi/<em>mood</em>; (E) ≥ 2 gejala hiperarousal/reaktivitas (mudah kaget, waspada berlebih, iritabel, gangguan tidur); durasi gejala <strong>&gt; 1 bulan</strong>, menimbulkan distres/hendaya bermakna, dan bukan akibat zat/kondisi medis lain.</p>"
+              ]
+            ]
+          },
+          {
+            "title": "Instrumen Status Mental — Anamnesis Lengkap (Modul Blok KNP)",
+            "rows": [
+              [
+                "<p>Komponen Modul</p>",
+                "<p>Data Pasien</p>"
+              ],
+              [
+                "<p>1. Identitas Pasien (Lengkap Modul)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Nama:</span> Tn. Bagus Santoso</li><li><span class=\"an-kv-key\">b. Umur:</span> 31 tahun</li><li><span class=\"an-kv-key\">c. Jenis kelamin:</span> Laki-laki</li><li><span class=\"an-kv-key\">d. Suku bangsa:</span> Banjar</li><li><span class=\"an-kv-key\">e. Agama:</span> Islam</li><li><span class=\"an-kv-key\">f. Pendidikan:</span> SMA</li><li><span class=\"an-kv-key\">g. Pekerjaan:</span> Pengemudi logistik antar-kota</li><li><span class=\"an-kv-key\">h. Status:</span> Menikah (1 anak)</li><li><span class=\"an-kv-key\">i. Alamat:</span> Jln. Pangeran Antasari No. 44, Banjarmasin</li></ul>"
+              ],
+              [
+                "<p>2. Tanggal Pemeriksaan</p>",
+                "<p>28 Desember 2026</p>"
+              ],
+              [
+                "<p>3. Keluhan Utama (KU)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Pasien:</span> \"Setiap dengar rem atau klakson keras saya langsung merasa tabrakan itu kejadian lagi, tiap malam mimpi buruk.\"</li><li><span class=\"an-kv-key\">b. Keluarga (istri):</span> Pasien sering terbangun berteriak malam hari, mudah kaget, dan mengurung diri sejak kecelakaan 3,5 bulan lalu.</li></ul>"
+              ],
+              [
+                "<p>4. Riwayat Gangguan Sekarang (RGS)</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Autoanamnesis:</span> Onset 3 bulan lalu (± 2 minggu pascakecelakaan), durasi 3 bulan (&gt; 1 bulan), frekuensi mimpi buruk hampir tiap malam &amp; <em>flashback</em> 3–4x/minggu. Faktor pencetus: kecelakaan truk berat yang menewaskan rekan kerja. Gejala prodromal: cemas &amp; sulit tidur sejak minggu pertama pascakecelakaan. Upaya pengobatan: belum pernah ke dokter/psikolog. Keluhan medis: berdebar &amp; keringat dingin saat terpicu.</li><li><span class=\"an-kv-key\">b. Heteroanamnesis (istri):</span> Membenarkan pasien berubah drastis, menghindari jalan raya, dan mudah tersinggung.</li></ul>"
+              ],
+              [
+                "<p>5. Riwayat Gangguan Sebelumnya</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Riwayat gangguan jiwa:</span> Belum pernah mengalami gangguan psikiatri sebelumnya.</li><li><span class=\"an-kv-key\">b. Riwayat penyakit fisik:</span> Cedera ringan dada saat kecelakaan (sembuh); tidak ada trauma kepala, kejang, atau hilang kesadaran.</li><li><span class=\"an-kv-key\">c. Zat psikoaktif:</span> Merokok ½ bungkus/hari; alkohol/narkoba disangkal.</li><li><span class=\"an-kv-key\">d. Kepribadian sebelumnya:</span> Ceria, pekerja keras, senang bergaul dengan sesama pengemudi.</li></ul>"
+              ],
+              [
+                "<p>6. Riwayat Kehidupan Pribadi</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Prenatal &amp; perinatal:</span> Lahir cukup bulan, normal.</li><li><span class=\"an-kv-key\">b. Masa anak-anak:</span> Tumbuh kembang normal, tidak ada riwayat kekerasan/tinggal kelas.</li><li><span class=\"an-kv-key\">c. Masa remaja:</span> Mudah bergaul, aktif olahraga futsal.</li><li><span class=\"an-kv-key\">d. Masa dewasa:</span><ul class=\"an-nested-list\"><li><span class=\"an-kv-key\">(1) Pendidikan:</span> Tamat SMA</li><li><span class=\"an-kv-key\">(2) Pekerjaan:</span> Pengemudi logistik 7 tahun; cuti panjang 3 bulan terakhir</li><li><span class=\"an-kv-key\">(3) Perkawinan:</span> Menikah 5 tahun, istri sangat mendukung</li><li><span class=\"an-kv-key\">(4) Keagamaan:</span> Islam, ibadah rutin</li><li><span class=\"an-kv-key\">(5) Psikoseksual:</span> Normal</li><li><span class=\"an-kv-key\">(6) Aktivitas sosial:</span> Menurun (menghindari kumpul rekan kerja)</li><li><span class=\"an-kv-key\">(7) Hukum:</span> Tidak ada</li><li><span class=\"an-kv-key\">(8) Waktu luang:</span> Berdiam di kamar, menonton TV pelan</li><li><span class=\"an-kv-key\">(9) Kehidupan sekarang:</span> Tinggal bersama istri &amp; 1 anak di lingkungan tenang</li><li><span class=\"an-kv-key\">(10) Keluarga:</span> Anak ke-2 dari 3 bersaudara, tidak ada riwayat gangguan jiwa</li><li><span class=\"an-kv-key\">(11) Persepsi tentang kehidupannya:</span> Merasa bersalah karena selamat dan takut gagal menafkahi keluarga</li><li><span class=\"an-kv-key\">(12) Impian, fantasi &amp; nilai:</span> Ingin sembuh agar bisa bekerja kembali, menyayangi keluarga, menolak kekerasan</li></ul></li></ul>"
+              ]
+            ]
+          },
+          {
+            "title": "Instrumen Status Mental — Pemeriksaan Mental 1–9 (Modul Blok KNP)",
+            "rows": [
+              [
+                "<p>Domain MSE</p>",
+                "<p>Temuan Pemeriksaan</p>"
+              ],
+              [
+                "<p>1. Deskripsi Umum</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Penampilan:</span> Cukup rapi, bersih, tampak kelelahan/kantung mata ringan, sesuai usia 31 tahun.</li><li><span class=\"an-kv-key\">b. Perilaku &amp; psikomotor:</span> Tampak tegang dan waspada (mudah terkejut saat suara pintu tertutup keras), kontak mata cukup baik.</li><li><span class=\"an-kv-key\">c. Sikap terhadap pemeriksa:</span> Kooperatif meski awalnya ragu membicarakan kecelakaan.</li></ul>"
+              ],
+              [
+                "<p>2. <em>Mood</em> dan Afek</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. <em>Mood</em>:</span> Cemas/tertekan.</li><li><span class=\"an-kv-key\">b. Afek:</span> Terbatas dan tegang (tampak berkaca-kaca saat menyebut rekan kerja).</li><li><span class=\"an-kv-key\">c. Keserasian:</span> Serasi.</li></ul>"
+              ],
+              [
+                "<p>3. Gangguan Persepsi</p>",
+                "<p>Halusinasi di luar konteks trauma (-), ilusi (-), depersonalisasi (-), derealisasi (-); terdapat <em>flashback</em> (mengalami kembali peristiwa traumatik) saat terpicu suara keras.</p>"
+              ],
+              [
+                "<p>4. Pembicaraan</p>",
+                "<p>Spontan, cukup lancar namun sempat berhenti sejenak saat menceritakan momen tabrakan, volume sedang, artikulasi jelas, <em>logorrhea</em> (-).</p>"
+              ],
+              [
+                "<p>5. Pikiran</p>",
+                "<p>Proses pikir: Bentuk pikir realistik, arus pikir koheren. · Isi pikir: Preokupasi kenangan traumatik &amp; rasa bersalah <em>survivor</em>; waham (-), ide bunuh diri (-).</p>"
+              ],
+              [
+                "<p>6. Sensorium dan Kognitif</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Kesadaran:</span> <em>Compos mentis</em> (GCS 15)</li><li><span class=\"an-kv-key\">b. Orientasi:</span> Waktu baik, tempat baik, orang baik</li><li><span class=\"an-kv-key\">c. Daya ingat:</span> Segera baik, pendek baik, menengah baik, panjang baik</li><li><span class=\"an-kv-key\">d. Konsentrasi &amp; perhatian:</span> Sedikit menurun saat cemas (<em>serial</em> 7 selesai 1m50d, 2 salah kecil; eja mundur D-U-N-I-A lancar)</li><li><span class=\"an-kv-key\">e. Membaca &amp; menulis:</span> Baik</li><li><span class=\"an-kv-key\">f. Visiospasial:</span> Baik</li><li><span class=\"an-kv-key\">g. Pikiran abstrak:</span> Baik</li><li><span class=\"an-kv-key\">h. Kapasitas intelegensia:</span> Sesuai SMA</li><li><span class=\"an-kv-key\">i. Bakat kreatif:</span> Terampil memperbaiki mesin ringan</li><li><span class=\"an-kv-key\">j. Kemampuan menolong diri sendiri:</span> Baik (mandiri, hanya menghindari jalan raya)</li></ul>"
+              ],
+              [
+                "<p>7. Kemampuan Mengendalikan Impuls</p>",
+                "<p>Baik (tidak agresif saat wawancara meski mudah kaget).</p>"
+              ],
+              [
+                "<p>8. Daya Nilai dan Tilikan</p>",
+                "<ul class=\"an-pretty-list\"><li><span class=\"an-kv-key\">a. Daya nilai sosial:</span> Baik</li><li><span class=\"an-kv-key\">b. Uji daya nilai:</span> Baik</li><li><span class=\"an-kv-key\">c. Penilaian realitas:</span> Baik (saat tenang sadar kecelakaan telah berlalu)</li><li><span class=\"an-kv-key\">d. Tilikan:</span> Derajat 5 (tilikan intelektual — sadar keluhan berasal dari trauma kecelakaan dan bersedia memulai terapi)</li></ul>"
+              ],
+              [
+                "<p>9. Taraf Dapat Dipercaya</p>",
+                "<p>Dapat dipercaya (selaras dengan keterangan istri).</p>"
+              ]
+            ]
+          }
+        ]
       }
     ]
   }
