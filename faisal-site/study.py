@@ -1305,7 +1305,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             ('belajar-osce/', 'stethoscope', 'Belajar OSCE', 'Pelajari materi keterampilan klinis dan persiapan OSCE.'),
             *([('osce-live/', 'message-circle', 'OSCE Live', 'Latih anamnesis dengan suara dalam 46 skenario.')] if base == BASE else []),
             *([('simulasi-station-osce/', 'timer', 'Simulasi Station OSCE',
-                '6 station (2 KSI · 2 KMS · 2 KNP) dengan timer & bel OSCE asli, 56 skenario (termasuk 6 kasus fraktur/dislokasi + X-Ray AP-Lateral), lembar soal A4 landscape siap cetak/PNG/PDF, dan checklist penguji NBL 70%.')]
+                'Latih 6 station dengan bel asli, soal A4, dan checklist.')]
               if base == BASE else []),
             *([('#prioritas-ujian', 'target', 'Prioritas Ujian', 'Lihat topik dan distribusi soal dari blueprint ujian.')] if blueprint else []),
             *([('resep/', 'file-text', 'Resep Penyakit', 'Pelajari obat, dosis dewasa, dan contoh resep per penyakit.')] if prescriptions else []),
@@ -1314,7 +1314,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             ('skdi/', 'database', 'Database SKDI', 'Cari kompetensi dokter dan tandai progres belajar.'),
         )
         feature_badges = {
-            'simulasi-station-osce/': 'Baru · Skill Lab 4',
+            'simulasi-station-osce/': 'Fitur baru',
             'osce-live/': 'Fitur baru',
             'generator-resep/': 'Fitur baru',
         }

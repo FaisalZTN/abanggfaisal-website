@@ -3848,7 +3848,8 @@ body:has([data-full-schedule], .study-tutorial)::before { content: none; }
 
 .public-study .study-feature-list {
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px 12px;
+  grid-auto-rows: 1fr;
+  gap: 18px 16px;
 }
 .public-study .study-feature-list > li {
   display: flex;
@@ -3857,25 +3858,48 @@ body:has([data-full-schedule], .study-tutorial)::before { content: none; }
 }
 .public-study .study-feature-list .study-feature-link {
   width: 100%;
-  min-height: 108px;
+  height: 100%;
+  min-height: 112px;
+  padding: 16px 18px;
   align-content: start;
+  gap: 6px 10px;
+}
+.public-study .study-feature-title {
+  min-width: 0;
+  gap: 8px;
+  align-items: center;
+}
+.public-study .study-feature-title > svg,
+.public-study .study-feature-link > svg {
+  flex-shrink: 0;
+}
+.public-study .study-feature-link > svg {
+  align-self: center;
 }
 .study-feature-badge {
   position: absolute;
-  top: -0.6rem;
-  right: 0.75rem;
-  padding: 0.125rem 0.5rem;
+  top: -0.625rem;
+  inset-inline-end: 0.75rem;
+  padding: 0.15rem 0.55rem;
   border: 1px solid var(--accent);
   border-radius: 999px;
   background: var(--wash);
   color: var(--ink);
   font-size: 0.6875rem;
   font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
   pointer-events: none;
 }
-@media (min-width: 600px) {
+@media (min-width: 600px) and (max-width: 1023px) {
   .public-study .study-feature-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .public-study .study-feature-list > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 599px) {
+  .public-study .study-feature-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  .public-study .study-feature-list > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .public-study .study-feature-list .study-feature-link { min-height: 76px; padding: 12px; }
 }
 @media (min-width: 1024px) {
-  .public-study .study-feature-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .public-study .study-feature-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

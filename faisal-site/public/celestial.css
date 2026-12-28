@@ -418,7 +418,9 @@ body .osce-header .osce-title { clear: both; max-inline-size: none; overflow-wra
   border: 1px solid var(--line);
   border-radius: 12px;
 }
-.public-study .study-feature-list .study-feature-link:hover { background: var(--wash); border-color: var(--edge); }
+@media (hover: hover) {
+  .public-study .study-feature-list .study-feature-link:hover { background: var(--wash); border-color: var(--edge); }
+}
 .public-study .study-index { background: var(--paper); border-block: 1px solid var(--line); }
 .public-study .study-agenda-day {
   background: var(--surface);
