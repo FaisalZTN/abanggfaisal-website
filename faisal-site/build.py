@@ -801,7 +801,7 @@ live_js = (P / 'osce-live.js').read_text(encoding='utf-8').replace(
     '/* SCENARIOS */ []', json.dumps(live_catalogue, ensure_ascii=False))
 live_url = asset('osce-live.js', live_js.encode(), generated=True)
 live_body = (P / 'templates/osce-live.html').read_text(encoding='utf-8').replace('@@LIVE_JS@@', live_url).replace('@@coffee@@', site_icon('coffee'))
-write('/ruang-belajar/osce-live/', 'OSCE Live', 'Latihan anamnesis interaktif dengan 46 skenario KMS, KSI, dan KNP, pemeriksaan, dan checklist.', live_body, 'study', standalone=True)
+write('/ruang-belajar/osce-live/', 'OSCE Live', 'Latihan anamnesis interaktif dengan 53 skenario KMS, KSI, dan KNP, pemeriksaan, dan checklist.', live_body, 'study', standalone=True)
 sim_js = asset('simulasi-station-osce.js', (P / 'simulasi-station-osce.js').read_bytes(), generated=True)
 sim_page = (P / 'templates/simulasi-station-osce.html').read_text(encoding='utf-8').replace('@@SIM_JS@@', sim_js)
 write('/ruang-belajar/simulasi-station-osce/', 'Simulasi Station OSCE',
