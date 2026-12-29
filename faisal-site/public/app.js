@@ -762,13 +762,27 @@ function initializePage(signal) {
   }
   const osce = document.querySelector('[data-study-osce]');
   if (osce) {
+    const dropdown = osce.querySelector('[data-osce-semester-picker]');
+    const activeLabel = osce.querySelector('[data-osce-active-label]');
+    const activeModule = osce.querySelector('[data-osce-active-module] strong');
     const semesters = osce.querySelectorAll('.osce-semester-buttons button');
     function selectSemester(id) {
+      let chosen = null;
       for (const button of semesters) {
         const panelId = button.getAttribute('aria-controls');
-        button.setAttribute('aria-pressed', String(panelId === id));
-        document.getElementById(panelId).hidden = panelId !== id;
+        const active = panelId === id;
+        button.setAttribute('aria-pressed', String(active));
+        document.getElementById(panelId).hidden = !active;
+        if (active) chosen = button;
       }
+      if (chosen && activeLabel) {
+        activeLabel.textContent = chosen.dataset.semesterLabel || chosen.textContent.trim();
+      }
+      const num = Number(id.replace('osce-semester-', ''));
+      if (activeModule && Number.isFinite(num) && num > 1) {
+        activeModule.textContent = `Skill Lab ${num - 1}`;
+      }
+      if (dropdown?.open) dropdown.open = false;
     }
     const query = new URLSearchParams(location.search);
     const legacyBlock = [...osce.querySelectorAll('[data-osce-block]')]
@@ -784,6 +798,17 @@ function initializePage(signal) {
     }
     for (const button of semesters) {
       button.addEventListener('click', () => selectSemester(button.getAttribute('aria-controls')), { signal });
+    }
+    if (dropdown) {
+      dropdown.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !dropdown.open) return;
+        event.preventDefault();
+        dropdown.open = false;
+        dropdown.querySelector('summary')?.focus();
+      }, { signal });
+      document.addEventListener('click', event => {
+        if (dropdown.open && !dropdown.contains(event.target)) dropdown.open = false;
+      }, { signal });
     }
   }
   const shortcuts = document.querySelector('.study-shortcuts-more');

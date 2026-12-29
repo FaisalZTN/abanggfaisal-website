@@ -475,18 +475,22 @@ def render_osce(catalogue, e, output):
     def picker_button(label, panel, selected, available=True):
         if not available:
             return (f'<button type="button" disabled aria-controls="{panel}" aria-pressed="false">'
-                    f'{e(label)} <small>Segera hadir</small></button>')
-        return (f'<button type="button" aria-controls="{panel}" '
-                f'aria-pressed="{str(selected).lower()}">{e(label)}<small>Terpilih</small></button>')
+                    f'<span>{e(label)}</span><small>Segera hadir</small></button>')
+        return (f'<button type="button" data-semester-label="{e(label)}" aria-controls="{panel}" '
+                f'aria-pressed="{str(selected).lower()}"><span>{e(label)}</span><small>Aktif</small></button>')
 
     semesters = []
     panels = []
+    active_label = 'Semester 5'
     for entry in catalogue:
         semester = entry['semester']
         active = semester == 5
         panel = f'osce-semester-{semester}'
         has_content = any(block.get('interactive_url') for block in entry['blocks'])
-        semesters.append(picker_button(f'Semester {semester}', panel, active, has_content))
+        label = f'Semester {semester}'
+        if active:
+            active_label = label
+        semesters.append(picker_button(label, panel, active, has_content))
         hidden = '' if active else ' hidden'
         blocks = []
         for block in entry['blocks']:
@@ -501,14 +505,13 @@ def render_osce(catalogue, e, output):
         content = (f'<ul class="osce-block-list" aria-label="Blok">{"".join(blocks)}</ul>'
                    if blocks else '<p class="osce-unavailable">Modul belum tersedia</p>')
         if semester == 5:
-            content += ('''<ul class="osce-block-list osce-feedback-link" aria-label="Feedback">
-                <li><a href="/ruang-belajar/belajar-osce/feedback/">
-                  <span>Feedback OSCE Skill Lab 4<small>Angkatan 2023 · Hari 1 dan 2</small></span>
+            content += f'''<ul class="osce-block-list osce-bento-row" aria-label="Latihan dan Feedback">
+                <li id="skenario-anamnesis" class="osce-bento-feature"><a href="#skenario-anamnesis" id="openAnamnesisBtn" role="button" aria-haspopup="dialog" aria-controls="anamnesisReader">
+                  <span><em class="osce-bento-badge">Paling sering dibuka</em><strong>Skenario Belajar Anamnesis</strong><small>{total_cases} kasus lengkap lintas {e(block_counts)} dengan tabel, MSE, dan foto klinis.</small></span>
                   @@arrow-right@@
-                </a></li></ul>''')
-            content += f'''<ul class="osce-block-list osce-feedback-link" aria-label="Skenario Belajar Anamnesis">
-                <li id="skenario-anamnesis"><a href="#skenario-anamnesis" id="openAnamnesisBtn" role="button" aria-haspopup="dialog" aria-controls="anamnesisReader">
-                  <span>Skenario Belajar Anamnesis<small>{total_cases} kasus · Blok {e(block_counts)} · Lengkap tabel, MSE &amp; foto klinis</small></span>
+                </a></li>
+                <li class="osce-bento-secondary"><a href="/ruang-belajar/belajar-osce/feedback/">
+                  <span><strong>Feedback OSCE</strong><small>Angkatan 2023 · Hari 1 dan 2</small></span>
                   @@arrow-right@@
                 </a></li></ul>'''
         panels.append(f'<div id="{panel}" data-osce-semester{hidden}>'
@@ -521,20 +524,36 @@ def render_osce(catalogue, e, output):
     css_version = hashlib.sha256((root / 'public/osce-anamnesis.css').read_bytes()).hexdigest()[:12]
     (output / 'generated').mkdir(exist_ok=True)
     (output / 'generated' / filename).write_bytes(data)
+    chevron = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+               'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+               '<path d="m6 9 6 6 6-6"/></svg>')
     return f'''
     <link rel="stylesheet" href="/osce-anamnesis.css?v={css_version}">
     <div class="public-editorial study-osce" data-study-osce>
       <div class="celestial-hero">
         <div class="editorial-inner">
-          <a class="link-action" href="{BASE}">@@arrow-left@@ Ruang Belajar</a>
-          <h1>Belajar OSCE</h1>
+          <div class="osce-hero-toolbar">
+            <a class="link-action osce-back-btn" href="{BASE}">@@arrow-left@@ Ruang Belajar</a>
+            <details class="osce-semester-dropdown" data-osce-semester-picker>
+              <summary aria-label="Pilih semester OSCE">
+                <span>Semester</span>
+                <strong data-osce-active-label>{e(active_label)}</strong>
+                {chevron}
+              </summary>
+              <div class="osce-semester-panel" role="group" aria-label="Semester">
+                <p>Pilih semester OSCE</p>
+                <div class="osce-semester-buttons">{"".join(semesters)}</div>
+              </div>
+            </details>
+          </div>
+          <div class="osce-hero-heading">
+            <h1>Belajar OSCE</h1>
+            <p class="osce-hero-meta" data-osce-active-module>Modul aktif: <strong>Skill Lab 4</strong></p>
+          </div>
         </div>
       </div>
       <div class="editorial-forest">
         <div class="editorial-inner">
-          <div class="osce-picker" role="group" aria-label="Semester">
-            <p>Semester</p><div class="osce-semester-buttons">{"".join(semesters)}</div>
-          </div>
           {"".join(panels)}
         </div>
       </div>

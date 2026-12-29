@@ -199,6 +199,7 @@
           </div>
           <h3 class="an-detail-title">${esc(sc.title)}</h3>
           ${sc.category ? `<p class="an-detail-cat">${esc(sc.category)}</p>` : ''}
+          ${sc.definition ? `<p class="an-def-box"><strong>Definisi:</strong> ${esc(sc.definition)}</p>` : ''}
           <button type="button" class="an-nav-btn" id="anDoneBtn" aria-pressed="${done.has(sc.id)}">Tandai dipelajari</button>
         </div>
         ${diagnosisHtml}
