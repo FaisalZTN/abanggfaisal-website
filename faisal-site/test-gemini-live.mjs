@@ -68,11 +68,12 @@ test('konfigurasi alternatif dan respons gagal tidak membocorkan kredensial', as
   assert.deepEqual(await failed.json(),{error:'provider_denied'});
 });
 
-test('hanya halaman latihan yang mengizinkan mikrofon', async () => {
+test('mikrofon dibatasi ke origin sendiri di dashboard dan halaman latihan', async () => {
   const fetch = async () => new Response('asset',{headers:{'Permissions-Policy':'microphone=()'}});
-  for (const path of ['/ruang-belajar/osce-live/', '/ruang-belajar/']) {
+  for (const path of ['/ruang-belajar/osce-live/', '/ruang-belajar/', '/about/']) {
     const res = await worker.fetch(new Request(origin + path),{ASSETS:{fetch}},{});
-    assert.equal(res.headers.get('Permissions-Policy').includes('microphone=(self)'),path.endsWith('osce-live/'));
+    assert.equal(res.headers.get('Permissions-Policy').includes('microphone=(self)'),path !== '/about/');
+    if (path.endsWith('osce-live/')) assert.match(res.headers.get('Content-Security-Policy'), /frame-ancestors 'self'/);
   }
 });
 

@@ -1412,7 +1412,7 @@
     else await loadAccount();
     el('account-choice').addEventListener('close', async () => {
       if (el('account-choice').returnValue === 'google') {
-        location.assign(accountPath + '/login?return=' + accountReturn());
+        window.top.location.href = accountPath + '/login?return=' + accountReturn();
       } else if (el('account-choice').returnValue === 'guest') {
         accountMode = 'local';
         el('account-note').textContent = 'Mode tamu · Progres tersimpan di browser ini.';
@@ -1452,6 +1452,7 @@
         event.preventDefault();
         const form = event.currentTarget;
         if (await flushAccountSave()) {
+          form.target = '_top';
           form.action = accountPath + '/logout?return=' + accountReturn();
           form.submit();
         }
