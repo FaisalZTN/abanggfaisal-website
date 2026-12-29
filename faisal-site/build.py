@@ -805,7 +805,7 @@ write('/ruang-belajar/osce-live/', 'OSCE Live', 'Latihan anamnesis interaktif de
 sim_js = asset('simulasi-station-osce.js', (P / 'simulasi-station-osce.js').read_bytes(), generated=True)
 sim_page = (P / 'templates/simulasi-station-osce.html').read_text(encoding='utf-8').replace('@@SIM_JS@@', sim_js)
 write('/ruang-belajar/simulasi-station-osce/', 'Simulasi Station OSCE',
-      'Simulasi rotasi 6 station OSCE (2 KSI, 2 KMS, 2 KNP) dengan timer dan bel asli, 56 skenario Skill Lab 4, lembar A4 landscape siap cetak, dan checklist penguji NBL 70%.',
+      'Simulasi rotasi 6 station OSCE (2 KSI, 2 KMS, 2 KNP) dengan timer dan bel asli, 58 skenario Skill Lab 4, lembar A4 landscape siap cetak, dan checklist penguji NBL 70%.',
       sim_page, 'study', standalone=True)
 workroom_worker.write_bytes(subprocess.check_output(
     [str(editor_bundler), '--bundle', '--format=esm', '--sourcefile=_worker.js', '--loader=js', '--loader:.html=text'],

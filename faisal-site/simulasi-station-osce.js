@@ -11,8 +11,8 @@
     { id: 'kms-anam', block: 'KMS', label: 'KMS · Anamnesis + PF MSK', pool: ['kms-01','kms-02','kms-03','kms-04','kms-05','kms-06','kms-07','kms-08','kms-09','kms-10','kms-11','kms-12','kms-13','kms-14','kms-15'] },
     { id: 'kms-hecting', block: 'KMS', label: 'KMS · Tindakan Hecting (Mandiri)', pool: ['hec-lengan','hec-dahi','hec-kaki'] },
     { id: 'kms-balut-bidai', block: 'KMS', label: 'KMS · Balut & Bidai (Mandiri)', pool: ['bb-sendi','bb-humerus','bb-antebrachii','bb-bahu','bb-femur','bb-tungkai','bb-fibula'] },
-    { id: 'knp-neuro', block: 'KNP', label: 'KNP · Anamnesis + PF Neurologi', pool: ['knp-01','knp-02','knp-03','knp-04','knp-05','knp-06','knp-07','knp-13','knp-14','knp-15'] },
-    { id: 'knp-psikiatri', block: 'KNP', label: 'KNP · Status Mental (Psikiatri)', pool: ['knp-08','knp-09','knp-10','knp-11','knp-12','knp-16','knp-17','knp-18'] }
+    { id: 'knp-neuro', block: 'KNP', label: 'KNP · Anamnesis + PF Neurologi', pool: ['knp-01','knp-02','knp-03','knp-04','knp-05','knp-06','knp-07','knp-13','knp-14','knp-15','knp-20'] },
+    { id: 'knp-psikiatri', block: 'KNP', label: 'KNP · Status Mental (Psikiatri)', pool: ['knp-08','knp-09','knp-10','knp-11','knp-12','knp-16','knp-17','knp-18','knp-21'] }
   ];
   const GROUP_MAP = Object.fromEntries(SKILL_GROUPS.map(g => [g.id, g]));
 
