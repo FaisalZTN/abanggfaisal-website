@@ -674,6 +674,7 @@
           </div>
           <h2 class="detail-title">${escapeHtml(s.title)}</h2>
           <p class="detail-sub">${escapeHtml(s.category || '')} ${s.complaint ? '· ' + escapeHtml(s.complaint) : ''}</p>
+          ${s.definition ? `<p class="detail-def"><strong>Definisi:</strong> ${escapeHtml(s.definition)}</p>` : ''}
         </div>
         <button type="button" class="btn btn-ghost btn-sm" id="btnDetailRoll">↻ Ganti Kasus Acak</button>
       </div>

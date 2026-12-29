@@ -308,6 +308,23 @@ body.an-modal-open { overflow: hidden; }
   font-size: 0.9rem;
   color: var(--an-muted);
 }
+.an-def-box {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(180, 217, 252, 0.08);
+  border-left: 3px solid var(--an-accent, #b4d9fc);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--an-text, #eef3ff);
+}
+[data-theme="light"] .an-def-box {
+  background: rgba(27, 47, 122, 0.06);
+  border-left-color: #1b2f7a;
+  color: #1b2f7a;
+}
+.an-def-box strong { color: var(--an-accent, #b4d9fc); font-weight: 700; margin-right: 4px; }
+[data-theme="light"] .an-def-box strong { color: #1b2f7a; }
 
 .an-card {
   background: var(--an-surface);

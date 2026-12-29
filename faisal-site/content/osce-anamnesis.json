@@ -150,7 +150,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Ketegangan atau spasme lokal pada otot leher posterior dan trapezius akibat beban postur statis berulang (seperti menunduk menatap layar atau posisi tidur tidak ergonomis), tanpa kelainan struktural tulang belakang maupun penekanan saraf."
       },
       {
         "id": "kms-02",
@@ -298,7 +299,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Nyeri punggung bawah akut akibat regangan atau cedera ringan pada otot paravertebral dan ligamen lumbal (muscle strain) karena beban mekanis, tanpa penjalaran radikular ke tungkai maupun tanda bahaya (red flags)."
       },
       {
         "id": "kms-03",
@@ -446,7 +448,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Cedera peregangan ringan (robekan mikroskopis tanpa robekan makroskopis) pada ligamen lateral pergelangan kaki—terutama ligamen talofibular anterior (ATFL)—akibat gerakan terpuntir ke dalam (inversi), dengan sendi tetap stabil."
       },
       {
         "id": "kms-04",
@@ -594,7 +597,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Peradangan atau degenerasi kronis pada fascia plantaris (jaringan ikat tebal di telapak kaki yang menopang lengkung kaki) di perlekatannya pada tulang tumit (kalkaneus), khas menimbulkan nyeri tajam pada langkah pertama saat bangun pagi."
       },
       {
         "id": "kms-05",
@@ -742,7 +746,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Peradangan pada selubung tendon kompartemen ekstensor dorsal I pergelangan tangan (m. abduktor pollicis longus dan m. ekstensor pollicis brevis) akibat gerakan ibu jari/pergelangan tangan berulang, khas ditandai nyeri sisi radial dan Finkelstein test positif."
       },
       {
         "id": "kms-06",
@@ -890,7 +895,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Robekan parsial serabut otot paha belakang (kelompok hamstring: biceps femoris, semitendinosus, semimembranosus) akibat kontraksi eksentrik cepat saat berlari/sprint, menimbulkan nyeri tajam mendadak, memar lokal, dan penurunan kekuatan fleksi lutut."
       },
       {
         "id": "kms-07",
@@ -1038,7 +1044,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Neuropati kompresif akibat terjepitnya nervus medianus saat melewati terowongan karpal di pergelangan tangan, khas menimbulkan nyeri dan kesemutan pada ibu jari, telunjuk, jari tengah, dan sisi radial jari manis yang memburuk malam hari."
       },
       {
         "id": "kms-08",
@@ -1186,7 +1193,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Kapsulitis adhesiva adalah peradangan dan penebalan fibrotik kapsul sendi bahu (glenohumeral) yang menyebabkan nyeri tumpul kronis serta keterbatasan berat gerak bahu baik aktif maupun pasif di segala arah; sering berkaitan dengan diabetes melitus."
       },
       {
         "id": "kms-09",
@@ -1339,7 +1347,8 @@
             "src": "https://www.researchgate.net/publication/321739090/figure/fig1/AS:570558807015424@1513043228286/The-Kellgren-Lawrence-radiographic-grading-criteria-A-Grade-1-doubtful-narrowing-of.png",
             "caption": "X-Ray Genu AP (Skala Kellgren-Lawrence Grade 1–4): tampak progresivitas penyempitan celah sendi medial, osteofit marginal, dan sklerosis subkondral pada Osteoartritis Genu. Sumber: ResearchGate."
           }
-        ]
+        ],
+        "definition": "Penyakit sendi degeneratif kronis akibat kerusakan progresif tulang rawan sendi (kartilago artikular), pembentukan osteofit, dan sklerosis tulang subkondral pada sendi lutut; khas nyeri mekanis memberat saat beraktivitas dengan kaku pagi < 30 menit."
       },
       {
         "id": "kms-10",
@@ -1487,7 +1496,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Gangguan saraf akibat iritasi atau kompresi radiks saraf servikalis (paling sering karena herniasi diskus/HNP atau osteofit), menimbulkan nyeri leher yang menjalar sesuai dermatom ke bahu/lengan disertai kesemutan, kelemahan, dan Spurling test positif."
       },
       {
         "id": "kms-11",
@@ -1640,7 +1650,8 @@
             "src": "https://www.researchgate.net/profile/Mohamad-Moussa-3/publication/348434865/figure/fig1/AS:980660479082497@1610819086287/Sequential-sagittal-T2-weighted-MRI-images-showing-large-L4-L5-disc-herniation-a-left.jpg",
             "caption": "MRI Vertebra Lumbosakral Sagital T2-Weighted: tampak herniasi diskus intervertebralis L4–L5 ke posterior yang menekan kanalis spinalis/radiks saraf. Sumber: Moussa et al. (ResearchGate)."
           }
-        ]
+        ],
+        "definition": "Penonjolan (herniasi) nukleus pulposus diskus intervertebralis lumbal menembus anulus fibrosus sehingga menekan radiks saraf lumbosakral, khas menyebabkan nyeri punggung bawah yang menjalar sepanjang saraf iskiadikus (sciatica) dan Lasegue/SLR positif."
       },
       {
         "id": "kms-12",
@@ -1788,7 +1799,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Robekan parsial atau total pada tendon Achilles (penghubung otot betis gastrocnemius-soleus ke tulang tumit) akibat tolakan mendadak, khas terdengar bunyi 'pop', teraba celah di atas tumit, tidak mampu berjinjit, dan Thompson test positif."
       },
       {
         "id": "kms-13",
@@ -1941,7 +1953,8 @@
             "src": "https://images.ctfassets.net/xxv4b9mbhlgd/img_9484/2c90b555f61d7fc1ad1462eb7a33bb8f/a6757c46-8bbf-42a1-bbb8-07d44a8a39da.jpg",
             "caption": "Foto klinis Artritis Gout Akut (Podagra): sendi MTP I tampak bengkak nyata, eritematosa mengkilap, dan nyeri tekan hebat dibanding sisi kontralateral. Sumber: Patient.info."
           }
-        ]
+        ],
+        "definition": "Radang sendi akut akibat penumpukan dan kristalisasi monosodium urat di dalam rongga sendi (paling klasik pada sendi ibu jari kaki/MTP I atau podagra), menimbulkan serangan nyeri hebat mendadak, bengkak merah mengkilap, dan hangat."
       },
       {
         "id": "kms-14",
@@ -2098,7 +2111,8 @@
             "src": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/4f73/3691403/2890f43eb36c/586_2012_2333_Fig4_HTML.jpg",
             "caption": "MRI Vertebra Torakalis Sagital & Aksial: destruksi korpus vertebra, abses dingin paraspinal/epidural, dan kompresi medula spinalis. Sumber: European Spine Journal (PMC3691403)."
           }
-        ]
+        ],
+        "definition": "Infeksi bakteri Mycobacterium tuberculosis pada tulang belakang (Pott's disease) yang merusak korpus vertebra dan diskus intervertebralis, dapat membentuk abses dingin, deformitas bungkuk tajam (gibbus), hingga penekanan saraf/medula spinalis."
       },
       {
         "id": "kms-15",
@@ -2246,7 +2260,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Infeksi bakteri akut pada jaringan tulang dan sumsum tulang (umumnya Staphylococcus aureus melalui aliran darah/hematogen atau luka terbuka), merupakan kegawatdaruratan yang ditandai nyeri tulang hebat berdenyut, bengkak merah panas, dan demam tinggi."
       },
       {
         "id": "kms-16",
@@ -2403,7 +2418,8 @@
             "src": "https://www.handsurgeryresource.net/sites/default/files/images/Humerus%20Shaft%201%20%26%202.png",
             "caption": "X-Ray Humerus Dekstra AP & Lateral: Fraktur komplit 1/3 tengah diafisis os humerus dekstra."
           }
-        ]
+        ],
+        "definition": "Terputusnya kontinuitas tulang lengan atas (diafisis 1/3 tengah os humerus) tanpa luka terbuka yang berhubungan dengan fragmen tulang; wajib mewaspadai cedera nervus radialis (wrist drop) yang melintas tepat di sulkus radialis humerus."
       },
       {
         "id": "kms-17",
@@ -2560,7 +2576,8 @@
             "src": "https://upload.orthobullets.com/topic/1025/images/ap%20and%20lateral%20radiographs%20of%20the%20forearm.jpg",
             "caption": "X-Ray Antebrachium Sinistra AP (a) & Lateral (b): Fraktur komplit 1/3 tengah os radius & os ulna."
           }
-        ]
+        ],
+        "definition": "Terputusnya kontinuitas kedua tulang lengan bawah (diafisis os radius dan os ulna) secara tertutup tanpa luka menembus tulang, umumnya akibat jatuh bertumpu tangan (FOOSH) atau benturan langsung; memerlukan imobilisasi 2 sendi dan rujukan Sp.OT."
       },
       {
         "id": "kms-18",
@@ -2721,7 +2738,8 @@
             "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Shoulder_dislocation,_Y-projection_before_reduction.jpg?width=800",
             "caption": "X-Ray Bahu Sinistra Scapular Y-View (Lateral): Konfirmasi dislokasi anterior."
           }
-        ]
+        ],
+        "definition": "Keluarnya kaput os humerus dari mangkuk sendi skapula (kavitas glenoidalis) ke arah depan-bawah (anterior/subkorakoid), khas tampak kontur bahu mendatar persegi (squared-off shoulder) dan wajib dievaluasi cedera nervus aksilaris."
       },
       {
         "id": "kms-19",
@@ -2878,7 +2896,8 @@
             "src": "https://media.aofoundation.org/-/jssmedia/surgery/p32/p32_x002_i060.png?w=620",
             "caption": "X-Ray Femur AP & Lateral: Fraktur komplit 1/3 tengah diafisis os femur dengan displacement & overriding."
           }
-        ]
+        ],
+        "definition": "Terputusnya kontinuitas tulang paha (diafisis os femur) secara tertutup akibat trauma energi tinggi; ditandai bengkak tegang, pemendekan tungkai (shortening), dan berisiko tinggi menimbulkan perdarahan internal masif (1–1,5 liter) hingga syok hipovolemik."
       },
       {
         "id": "kms-20",
@@ -3035,7 +3054,8 @@
             "src": "https://media.aofoundation.org/-/jssmedia/surgery/p42/p42_x020_i010.png?w=620",
             "caption": "X-Ray Cruris AP & Lateral: Fraktur komplit 1/3 distal diafisis os tibia dan os fibula."
           }
-        ]
+        ],
+        "definition": "Terputusnya kontinuitas tulang kering (os tibia) dan tulang betis (os fibula) pada tungkai bawah secara tertutup; memerlukan pembidaian 3 sisi melewati 2 sendi serta pemantauan ketat risiko sindrom kompartemen (tanda 5P)."
       },
       {
         "id": "kms-21",
@@ -3192,7 +3212,8 @@
             "src": "https://f6publishing.blob.core.windows.net/c108528c-14f8-4105-851b-11403c177e2a/WJO-12-254-g006.png",
             "caption": "X-Ray Cruris Distal & Fibula AP & Lateral: Fraktur oblik 1/3 distal os fibula (maleolus lateralis)."
           }
-        ]
+        ],
+        "definition": "Terputusnya kontinuitas tulang betis bagian bawah (1/3 distal os fibula / maleolus lateralis) akibat cedera puntiran pergelangan kaki; ditandai nyeri tekan tulang tajam dan ketidakmampuan berjalan 4 langkah (Ottawa Ankle Rules positif)."
       },
       {
         "id": "kms-22",
@@ -3345,7 +3366,8 @@
             "src": "https://www.researchgate.net/publication/255987447/figure/fig1/AS:267707836792880@1440837930654/AP-and-lateral-X-ray-right-ankle-with-soft-tissue-swelling.png",
             "caption": "X-Ray Ankle Dekstra AP & Lateral: Pembengkakan jaringan lunak lateral tanpa garis fraktur (tulang tibia, fibula, dan talus intak)."
           }
-        ]
+        ],
+        "definition": "Cedera robekan parsial (Grade II) pada ligamen lateral pergelangan kaki (ATFL/CFL) akibat trauma inversi berat, ditandai bengkak sedang, memar/ekimosis, laksitas ringan, dan foto X-Ray tanpa garis fraktur."
       },
       {
         "id": "kms-23",
@@ -3498,7 +3520,8 @@
             "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Lower_Leg_Tib_Fib_Right_x-ray_0000_-_no_info.jpg?width=800",
             "caption": "X-Ray Cruris Dekstra: Tulang tibia dan fibula tampak intak tanpa garis fraktur (menyingkirkan fraktur tulang pada cedera jaringan lunak/strain betis)."
           }
-        ]
+        ],
+        "definition": "Robekan parsial serabut otot betis (kaput medial m. gastrocnemius, dikenal sebagai Tennis Leg) akibat tolakan mendadak saat olahraga, berbeda dengan ruptur Achilles karena tendon Achilles tetap utuh dan Thompson test negatif."
       },
       {
         "id": "kms-24",
@@ -3651,7 +3674,8 @@
             "src": "https://www.researchgate.net/publication/280585394/figure/fig2/AS:267391783403533@1440762577266/Colles-fracture-Lateral-a-and-AP-b-wrist-radiographs-Transverse-distal-radial.png",
             "caption": "X-Ray Wrist Lateral (A) & AP (B): Fraktur transversal distal os radius dengan angulasi dorsal (Colles fracture)."
           }
-        ]
+        ],
+        "definition": "Fraktur transversal pada ujung bawah tulang pengumpil (distal os radius) dengan pergeseran fragmen ke arah punggung tangan (Colles fracture), umumnya akibat jatuh menumpu telapak tangan (FOOSH) pada usia lanjut/osteoporosis dengan gambaran khas dinner fork deformity."
       },
       {
         "id": "kms-25",
@@ -3804,7 +3828,8 @@
             "src": "https://www.researchgate.net/publication/280585394/figure/fig5/AS:267625104146460@1440818205900/Monteggia-fracture-PA-a-and-lateral-b-radiographs-of-the-forearm-demonstrate.png",
             "caption": "X-Ray Antebrachium & Siku Sinistra AP (A) & Lateral (B): Fraktur 1/3 proksimal os ulna disertai dislokasi kaput radius (Fraktur-Dislokasi Monteggia)."
           }
-        ]
+        ],
+        "definition": "Fraktur pada 1/3 proksimal tulang hasta (os ulna) yang disertai dislokasi kaput tulang pengumpil (os radius) pada sendi siku (Fraktur-Dislokasi Monteggia); wajib dievaluasi foto X-Ray mencakup sendi siku dan fungsi nervus interosseus posterior."
       }
     ]
   },
@@ -3960,7 +3985,8 @@
             "src": "/osce-anamnesis/photos/ksi-01-1.webp",
             "caption": "Foto klinis 1. Sumber: Skin Deep (DFTBSkinDeep)."
           }
-        ]
+        ],
+        "definition": "Infeksi jamur superfisial kronis yang tidak menular pada lapisan tanduk kulit akibat pertumbuhan berlebih ragi Malassezia furfur, ditandai bercak hipo/hiperpigmentasi bersisik halus (skuama pitiriasiformis) yang gatal saat berkeringat."
       },
       {
         "id": "ksi-02",
@@ -4109,7 +4135,8 @@
             "src": "/osce-anamnesis/photos/ksi-02-1.webp",
             "caption": "Foto klinis 2. Sumber: Journal of the Mississippi State Medical Association (JMSMA)."
           }
-        ]
+        ],
+        "definition": "Infeksi jamur dermatofita (Trichophyton, Microsporum, Epidermophyton) pada kulit tidak berambut (glabrosa) di badan/ekstremitas, khas membentuk plak bulat/polisiklik dengan tepi aktif kemerahan dan bagian tengah tampak lebih tenang (central healing)."
       },
       {
         "id": "ksi-03",
@@ -4258,7 +4285,8 @@
             "src": "/osce-anamnesis/photos/ksi-03-1.webp",
             "caption": "Foto klinis 3. Dokumentasi lesi dermatitis kontak pada pergelangan tangan."
           }
-        ]
+        ],
+        "definition": "Peradangan kulit akibat reaksi hipersensitivitas tipe lambat (tipe IV) terhadap zat alergen tertentu yang berkontak langsung dengan kulit (seperti nikel jam tangan, karet, atau kosmetik), menimbulkan bercak merah gatal, papul, atau vesikel tepat di area kontak."
       },
       {
         "id": "ksi-04",
@@ -4407,7 +4435,8 @@
             "src": "/osce-anamnesis/photos/ksi-04-1.webp",
             "caption": "Foto klinis 4. Sumber: Journal of Education & Teaching in Emergency Medicine (JETem)."
           }
-        ]
+        ],
+        "definition": "Infeksi kulit akut akibat reaktivasi virus Varicella-Zoster (VZV) yang sebelumnya dorman di ganglion saraf sensorik, khas berupa vesikel berkelompok di atas kulit kemerahan yang tersusun unilateral sesuai satu dermatom dan terasa nyeri panas seperti terbakar."
       },
       {
         "id": "ksi-05",
@@ -4556,7 +4585,8 @@
             "src": "https://upload.medbullets.com/topic/120497/images/bacterial_conjunctivitis.jpg",
             "caption": "Gambaran klinis Konjungtivitis Bakterialis Akut: injeksi konjungtiva difus disertai sekret mukopurulen kekuningan di bulu mata."
           }
-        ]
+        ],
+        "definition": "Peradangan akut selaput bening mata (konjungtiva) akibat infeksi bakteri (seperti Staphylococcus aureus, Streptococcus pneumoniae, atau Haemophilus influenzae), ditandai mata merah (injeksi konjungtiva) dengan sekret kental kekuningan (mukopurulen) tanpa penurunan visus."
       },
       {
         "id": "ksi-06",
@@ -4705,7 +4735,8 @@
             "src": "https://mdsearchlight.com/wp-content/uploads/2024/08/29591-1724351178219.jpg",
             "caption": "Gambaran klinis Hordeolum Eksternum: nodul eritematosa edematosa dengan titik pustul pada margo palpebra."
           }
-        ]
+        ],
+        "definition": "Infeksi bakteri akut bernanah (umumnya Staphylococcus aureus) pada kelenjar minyak/keringat di tepi luar kelopak mata (kelenjar Zeis atau Moll), tampak sebagai benjolan merah nyeri berbatas tegas menyerupai bintitan/pustul di pangkal bulu mata."
       },
       {
         "id": "ksi-07",
@@ -4854,7 +4885,8 @@
             "src": "https://www.news-medical.net/image-handler/picture/2014/3/3365137_mv-v18-1283-f2.jpg",
             "caption": "Gambaran klinis Katarak Senilis Imatur: kekeruhan lensa parsial berwarna putih keabuan pada pupil (shadow test positif)."
           }
-        ]
+        ],
+        "definition": "Kekeruhan sebagian (parsial) pada lensa mata akibat proses penuaan degeneratif yang menyebabkan penglihatan kabur perlahan seperti berkabut/berasap tanpa mata merah atau nyeri, dengan shadow test masih positif."
       },
       {
         "id": "ksi-08",
@@ -5003,7 +5035,8 @@
             "src": "https://gpeyes.co.nz/wp-content/uploads/2017/09/dia_0012-2-1030x694.jpeg",
             "caption": "Gambaran klinis Glaukoma Akut Sudut Tertutup: injeksi siliar/perikornea, kornea suram (edema), dan pupil mid-dilatasi."
           }
-        ]
+        ],
+        "definition": "Kegawatdaruratan mata akibat sumbatan mendadak aliran keluar cairan akuos di sudut bilik mata depan sehingga tekanan bola mata (TIO) melonjak tajam, ditandai mata merah, nyeri hebat menjalar ke kepala, mual-muntah, melihat halo pelangi, kornea suram, dan pupil mid-dilatasi."
       },
       {
         "id": "ksi-09",
@@ -5152,7 +5185,8 @@
             "src": "https://www.researchgate.net/publication/312103958/figure/fig2/AS:667896229408773@1536250278346/Otoscopic-view-of-impacted-cerumen-mixed-with-hair-completely-obstructing-the-ear.jpg",
             "caption": "Otoskopi Serumen Prop: massa serumen padat kecokelatan yang menyumbat total liang telinga luar (membran timpani tidak tampak)."
           }
-        ]
+        ],
+        "definition": "Penumpukan kotoran telinga (serumen) yang mengeras dan menyumbat liang telinga luar (kanalis akustikus eksternus), sering diperparah kebiasaan mengorek telinga dengan cotton bud, sehingga menimbulkan tuli konduktif ringan dan rasa penuh di telinga."
       },
       {
         "id": "ksi-10",
@@ -5301,7 +5335,8 @@
             "src": "https://doctorlib.org/pediatric/pediatric-otorhinolaryngology-diagnosis-treatment/pediatric-otorhinolaryngology-diagnosis-treatment.files/image030.jpg",
             "caption": "Rinoskopi Anterior Rinitis Alergika: mukosa kavum nasi pucat/livid, konka inferior edema hipertrofi, dan sekret serosa bening."
           }
-        ]
+        ],
+        "definition": "Peradangan mukosa hidung yang diperantarai antibodi IgE setelah terpapar alergen hirup (seperti debu tungau atau serbuk sari), khas menimbulkan bersin beruntun, hidung meler encer, hidung gatal, tersumbat, dan mukosa hidung tampak pucat/livid."
       },
       {
         "id": "ksi-11",
@@ -5450,7 +5485,8 @@
             "src": "https://www.pediatrics.wisc.edu/wp-content/uploads/2019/06/Severe-Bulging-AOM.jpg",
             "caption": "Otoskopi OMA Stadium Supurasi: membran timpani hiperemis hebat dan menonjol (bulging) dengan hilangnya refleks cahaya."
           }
-        ]
+        ],
+        "definition": "Infeksi akut rongga telinga tengah yang telah memasuki fase penumpukan nanah (eksudat purulen), ditandai nyeri telinga hebat (otalgia), demam tinggi, dan pada otoskopi tampak membran timpani merah terang menonjol (bulging) sebelum pecah/perforasi."
       },
       {
         "id": "ksi-12",
@@ -5599,7 +5635,8 @@
             "src": "https://drganent.com/assets/img/old-site/endoscopy-septal-blood-vessels-2x.webp",
             "caption": "Rinoskopi Anterior Epistaksis Anterior: pembuluh darah superfisial prominen pada septum nasi anterior (Pleksus Kiesselbach / Area Little)."
           }
-        ]
+        ],
+        "definition": "Perdarahan aktif dari rongga hidung bagian depan yang paling sering berasal dari pecahnya anyaman pembuluh darah superfisial di septum nasi anterior (Pleksus Kiesselbach / Area Little), dapat dipicu trauma ringan, udara kering, atau hipertensi."
       },
       {
         "id": "ksi-13",
@@ -5748,7 +5785,8 @@
             "src": "/osce-anamnesis/photos/ksi-13-1.webp",
             "caption": "Foto klinis 5. Sumber: Wikimedia Commons (Adenoviral keratoconjunctivitis)."
           }
-        ]
+        ],
+        "definition": "Peradangan akut konjungtiva akibat infeksi virus (paling sering Adenovirus), sangat menular, ditandai mata merah berair jernih (sekret serosa/watery), sensasi mengganjal, reaksi folikular konjungtiva, dan sering disertai pembesaran KGB preaurikular."
       },
       {
         "id": "ksi-14",
@@ -5897,7 +5935,8 @@
             "src": "https://assets.medlink.com/content/article-media/rgnl1.jpg",
             "caption": "Gambaran klinis Morbus Hansen / Lepra tipe PB: makula/plak hipopigmentasi berbatas tegas, kering, dan anestesi pada leher belakang."
           }
-        ]
+        ],
+        "definition": "Penyakit infeksi kronis menular ringan akibat bakteri Mycobacterium leprae yang terutama menyerang kulit dan saraf tepi; tipe Pausibasiler (PB) ditandai ≤ 5 bercak hipopigmentasi mati rasa (anestesi), keterlibatan maksimal 1 saraf tepi, dan hasil BTA negatif."
       }
     ]
   },
@@ -6052,7 +6091,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Nyeri kepala primer paling umum yang bersifat tumpul seperti ditekan atau diikat di kedua sisi kepala (bilateral) dengan intensitas ringan–sedang, tidak berdenyut, tidak diperberat aktivitas fisik rutin, dan tanpa mual/muntah hebat."
       },
       {
         "id": "knp-02",
@@ -6200,7 +6240,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Gangguan keseimbangan telinga dalam (vertigo perifer) akibat lepasnya kristal kalsium karbonat (otokonia) masuk ke kanal semisirkularis, khas menimbulkan sensasi berputar singkat (< 1 menit) setiap kali kepala berubah posisi tanpa gangguan pendengaran."
       },
       {
         "id": "knp-03",
@@ -6348,7 +6389,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Nyeri kepala primer berulang yang umumnya menyerang satu sisi kepala (unilateral), terasa berdenyut sedang–berat, memberat saat beraktivitas fisik, dan disertai mual/muntah atau sensitif terhadap cahaya (fotofobia) dan suara (fonofobia) tanpa gejala aura sebelumnya."
       },
       {
         "id": "knp-04",
@@ -6501,7 +6543,8 @@
             "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Bellspalsy.JPG/960px-Bellspalsy.JPG",
             "caption": "Foto klinis Bell's Palsy Dekstra (paresis N. VII perifer/LMN): kerutan dahi kanan menghilang, lipatan nasolabial kanan mendatar, dan sudut mulut tertarik ke sisi sehat (kiri). Sumber: Wikimedia Commons (James Heilman, MD)."
           }
-        ]
+        ],
+        "definition": "Kelumpuhan akut saraf wajah (nervus fasialis / N. VII) tipe perifer (LMN) yang bersifat idiopatik, menyebabkan kelemahan otot separuh wajah sisi yang sama mulai dari dahi (tidak bisa dikerutkan), kelopak mata (sulit menutup/lagoftalmus), hingga sudut mulut."
       },
       {
         "id": "knp-05",
@@ -6654,7 +6697,8 @@
             "src": "https://movementdisorders.ufhealth.org/files/2012/03/IMG_4448.jpg",
             "caption": "Foto klinis Penyakit Parkinson: postur tubuh membungkuk ke depan (stooped/flexed posture) khas gangguan ekstrapiramidal. Sumber: UF Health Norman Fixel Institute."
           }
-        ]
+        ],
+        "definition": "Penyakit neurodegeneratif kronis progresif akibat berkurangnya neuron penghasil dopamin di substansia nigra otak, ditandai gejala kardinal TRAP: tremor istirahat (pill-rolling), kekakuan otot (cogwheel rigidity), perlambatan gerak (bradikinesia), dan gangguan postur/keseimbangan."
       },
       {
         "id": "knp-06",
@@ -6807,7 +6851,8 @@
             "src": "https://www.researchgate.net/profile/Elizabeth-Thiele/publication/5871203/figure/fig5/AS:278660817932299@1443449324600/EEG-tracing-showing-a-generalized-3-Hz-spike-and-wave-discharge-lasting-6-seconds-in-a.png",
             "caption": "EEG Epilepsi Generalisata: tampak letupan gelombang epileptiform umum (generalized spike-and-wave discharge) bilateral simetris. Sumber: Thiele et al. (ResearchGate)."
           }
-        ]
+        ],
+        "definition": "Gangguan neurologis kronis berupa kecenderungan kejang berulang tanpa pencetus akut akibat aktivitas listrik abnormal yang meluas serentak di kedua belahan otak, ditandai hilang kesadaran mendadak, fase kaku (tonik) diikuti kelojotan seluruh tubuh (klonik), dan fase bingung pascakejang."
       },
       {
         "id": "knp-07",
@@ -6960,7 +7005,8 @@
             "src": "https://www.radiology.expert/content/images/modules/CVA%20-%20interventional%20radiology/ENG/resized/RadiologyExpert_English_module_Interventional%20radiology_stroke_patient_fig12_hemorrhagic_vs_ischemic_stroke_BLANCO_640x0.jpg",
             "caption": "CT-Scan Kepala Non-Kontras: perbandingan stroke hemoragik (lesi hiperdens putih, kiri) vs stroke iskemik (area hipodens gelap tanpa perdarahan, kanan). Sumber: Radiology.Expert."
           }
-        ]
+        ],
+        "definition": "Kegawatdaruratan neurologis akibat sumbatan mendadak pembuluh darah otak (trombus/embolus) yang menghentikan aliran oksigen ke jaringan otak, menimbulkan defisit neurologis fokal mendadak seperti lumpuh separuh badan (hemiparesis) dan bicara pelo."
       },
       {
         "id": "knp-08",
@@ -7186,7 +7232,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Gangguan tidur primer tanpa penyebab penyakit fisik atau zat tertentu, ditandai kesulitan memulai tidur, mempertahankan tidur, atau kualitas tidur yang buruk minimal 3 malam per minggu selama ≥ 1 bulan hingga mengganggu aktivitas siang hari."
       },
       {
         "id": "knp-09",
@@ -7412,7 +7459,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Gangguan psikiatri yang ditandai berbagai keluhan fisik nyata yang berulang dan berpindah-pindah di beberapa sistem organ tanpa ditemukan kelainan organik yang cukup menjelaskannya, disertai kekhawatiran berlebih dan perilaku sering berganti dokter (doctor shopping)."
       },
       {
         "id": "knp-10",
@@ -7638,7 +7686,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Gangguan kecemasan kronis berupa rasa khawatir berlebihan yang sulit dikendalikan mengenai berbagai hal sehari-hari (free-floating anxiety) selama minimal 6 bulan, disertai gejala ketegangan otot, mudah lelah, sulit konsentrasi, dan gangguan tidur."
       },
       {
         "id": "knp-11",
@@ -7909,7 +7958,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Gangguan suasana perasaan (mood) selama minimal 2 minggu yang ditandai gejala utama afek depresif (murung), hilangnya minat/kesenangan (anhedonia), dan mudah lelah (anergia), namun pada derajat ringan pasien masih mampu menjalankan sebagian besar aktivitas hariannya."
       },
       {
         "id": "knp-12",
@@ -8135,7 +8185,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Gangguan psikotik kronis berat yang mengganggu penilaian realitas, pada tipe paranoid didominasi waham (keyakinan salah yang tidak tergoyahkan, seperti merasa dikejar/diawasi) dan halusinasi auditorik (mendengar suara bisikan/komentar) yang menetap."
       },
       {
         "id": "knp-13",
@@ -8283,7 +8334,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Kegawatdaruratan infeksi bakteri akut pada selaput pembungkus otak dan sumsum tulang belakang (meninges), ditandai trias klasik demam tinggi mendadak, sakit kepala hebat, kaku kuduk, serta dapat disertai penurunan kesadaran."
       },
       {
         "id": "knp-14",
@@ -8436,7 +8488,8 @@
             "src": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Cryptococcus_neoformans_using_a_light_India_ink_staining_preparation_PHIL_3771_lores.jpg",
             "caption": "Mikroskopi LCS Pengecatan Tinta India (India Ink): tampak sel ragi berkapsul tebal jernih (halo terang) khas Cryptococcus neoformans. Sumber: CDC PHIL #3771 / Wikimedia Commons."
           }
-        ]
+        ],
+        "definition": "Infeksi oportunistik berat yang mengenai selaput otak sekaligus jaringan otak (meningoensefalitis) pada pasien imunokompromais/HIV lanjut—paling khas akibat jamur Cryptococcus neoformans—menimbulkan sakit kepala subakut berat, demam, kaku leher, dan penurunan kesadaran."
       },
       {
         "id": "knp-15",
@@ -8589,7 +8642,8 @@
             "src": "https://www.ccjm.org/content/ccjom/84/2/104/F1.large.jpg",
             "caption": "MRI Kepala T1+Kontras (A) & FLAIR (B): tampak lesi multipel penyengatan cincin (multiple ring-enhancing lesions) disertai edema perifokal khas Toksoplasmosis Serebri. Sumber: Cleveland Clinic Journal of Medicine."
           }
-        ]
+        ],
+        "definition": "Peradangan jaringan parenkim otak (ensefalitis) atau infeksi oportunistik massa otak (seperti Toksoplasmosis serebri) pada pasien HIV/AIDS, ditandai perubahan perilaku, kebingungan, kejang, demam ringan, atau defisit neurologis fokal."
       },
       {
         "id": "knp-16",
@@ -8815,7 +8869,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Episode lonjakan rasa takut atau ketidaknyamanan hebat yang muncul mendadak dan mencapai puncak dalam hitungan menit, disertai gejala otonom kuat seperti jantung berdebar, sesak napas, keringat dingin, pusing, dan rasa takut mati atau kehilangan kendali."
       },
       {
         "id": "knp-17",
@@ -9041,7 +9096,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Gangguan kecemasan yang ditandai serangan panik berulang dan tidak terduga, diikuti kekhawatiran menetap (≥ 1 bulan) akan datangnya serangan berikutnya (cemas antisipatorik) atau perubahan perilaku menghindar dari tempat tertentu."
       },
       {
         "id": "knp-18",
@@ -9267,7 +9323,8 @@
               ]
             ]
           }
-        ]
+        ],
+        "definition": "Gangguan psikiatri yang muncul setelah mengalami atau menyaksikan peristiwa traumatis berat yang mengancam nyawa/keselamatan, ditandai gejala intrusi (kilas balik/mimpi buruk), perilaku menghindar pemicu trauma, perubahan mood negatif, dan kewaspadaan berlebih (hyperarousal) selama > 1 bulan."
       },
       {
         "id": "knp-19",
@@ -9407,7 +9464,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Infeksi bakteri Mycobacterium tuberculosis pada selaput otak yang berkembang subakut pada pasien dengan daya tahan tubuh lemah (HIV/AIDS), ditandai demam sumeng berminggu-minggu, sakit kepala progresif, kaku kuduk, penurunan kesadaran, dan risiko kelumpuhan saraf kranial."
       },
       {
         "id": "knp-20",
@@ -9556,7 +9614,8 @@
             "src": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/4f73/3691403/2890f43eb36c/586_2012_2333_Fig4_HTML.jpg",
             "caption": "MRI Vertebra Torakalis Sagital (A, B) & Aksial (C, D): destruksi korpus vertebra, abses epidural/paraspinal dingin, dan kompresi medula spinalis. Sumber: European Spine Journal (PMC3691403)."
           }
-        ]
+        ],
+        "definition": "Infeksi tuberkulosis pada tulang belakang (Pott's disease) yang menyebabkan destruksi korpus vertebra, deformitas kifosis angular (gibbus), dan abses dingin paraspinal/epidural yang menekan medula spinalis sehingga menimbulkan kelemahan kedua tungkai tipe UMN (paraparesis inferior)."
       },
       {
         "id": "knp-21",
@@ -9770,7 +9829,8 @@
             ]
           }
         ],
-        "images": []
+        "images": [],
+        "definition": "Gangguan kecemasan terhadap penyakit (Illness Anxiety Disorder / F45.2) berupa keyakinan atau ketakutan menetap (≥ 6 bulan) bahwa diri sendiri mengidap penyakit berat (seperti kanker/jantung) meski gejala fisiknya minimal dan hasil pemeriksaan medis berulang kali normal."
       }
     ]
   }
