@@ -327,3 +327,39 @@ test('Live admin reuses the registered Google callback and keeps study sessions 
   assert.equal((await (await open(account,studyCookie)).json()).mode,'guest');
   assert.equal((await open(adminPath+'/login','','GET',{...env,ADMIN_SITE_DB:undefined})).status,404);
 });
+
+test('Dashboard sync uses the study session, isolates accounts and preserves CBT revisions',async()=>{
+  const {database,handleQuizAccount,quizHash}=await import('./admin-db.mjs');
+  const {sql,db}=database();
+  const origin='https://abanggfaisal.my.id';
+  const env={STUDY_ACCOUNTS_ENABLED:'1',STUDY_ACCOUNTS_DB:db,STUDY_GOOGLE_ORIGIN:origin,
+    STUDY_GOOGLE_CLIENT_ID:'test',STUDY_GOOGLE_CLIENT_SECRET:'fixture'};
+  for(const [letter,user] of [['a','one'],['b','one'],['c','two']]){
+    sql.prepare('INSERT INTO quiz_login(token_hash,user_id,expires) VALUES(?,?,?)')
+      .run(await quizHash(letter.repeat(64)),user,Date.now()+60000);
+  }
+  function send(letter,data,scope='?scope=dashboard',source=origin){
+    const url=new URL(origin+'/api/study-account'+scope);
+    return handleQuizAccount(new Request(url,{method:data?'PUT':'GET',
+      headers:{Cookie:'__Host-study-session='+letter.repeat(64),Origin:source,'Content-Type':'application/json'},
+      body:JSON.stringify(data)}),env,url);
+  }
+  const data={accountRef:'one',revision:0,profile:{username:'student',uni:'Kampus',role:'Mahasiswa',semester:8},
+    grades:{0:{rows:[['OSCE','100',87]],scale:[['A',85],['B',0]],target:85}}};
+  assert.equal((await send('d',data)).status,401);
+  assert.equal((await send('c',data)).status,409);
+  assert.equal((await send('a',data,undefined,'https://other.invalid')).status,403);
+  assert.equal((await send('a',{...data,profile:{...data.profile,semester:9}})).status,400);
+  assert.equal((await send('a',{...data,grades:{0:{}}})).status,400);
+  assert.equal((await send('a',data)).status,200);
+  assert.equal((await send('b',data)).status,409);
+  assert.equal((await send('a',{accountRef:'one',revision:0,sessions:{},history:[]},'')).status,200);
+  const second=await (await send('b')).json();
+  assert.deepEqual(second.grades,data.grades);
+  assert.deepEqual(second.profile,data.profile);
+  assert.equal((await (await send('c')).json()).revision,0);
+  assert.equal((await (await send('a',undefined,'')).json()).profile,undefined);
+  assert.equal((await send('b',{...data,revision:1,profile:{...data.profile,role:'Dokter',semester:null}})).status,200);
+  assert.equal((await (await send('a')).json()).profile.role,'Dokter');
+  sql.close();
+});

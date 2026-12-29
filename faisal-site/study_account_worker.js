@@ -148,6 +148,27 @@ function quizValidPackageVersion(key, version) {
     version.split(':').length === 2;
 }
 
+function validDashboard(data) {
+  const {profile, grades, revision} = data;
+  const record = value => value && typeof value === 'object' && !Array.isArray(value);
+  const field = value => typeof value === 'string' && value.length <= 40;
+  // Empty scores and unfinished scales are valid drafts.
+  const score = value => value === '' || ((typeof value === 'number' || field(value)) &&
+    Number.isFinite(Number(value)) && Number(value) >= 0 && Number(value) <= 100);
+  const list = (rows, count) => Array.isArray(rows) && rows.length > 0 && rows.length <= 100 &&
+    rows.every(row => Array.isArray(row) && row.length === count && field(row[0]) && row.slice(1).every(score));
+  return Number.isSafeInteger(revision) && revision >= 0 &&
+    record(profile) && Object.keys(profile).length === 4 &&
+    typeof profile.username === 'string' && /^[a-zA-Z0-9_.]{3,24}$/.test(profile.username) &&
+    typeof profile.uni === 'string' && !!profile.uni.trim() && profile.uni.length <= 95 &&
+    (profile.role === 'Mahasiswa'
+      ? Number.isInteger(profile.semester) && profile.semester >= 1 && profile.semester <= 8
+      : ['Koas', 'Dokter'].includes(profile.role) && profile.semester === null) &&
+    record(grades) && Object.entries(grades).every(([block, grade]) =>
+      /^[0-3]$/.test(block) && record(grade) && Object.keys(grade).length === 3 &&
+      list(grade.rows, 3) && list(grade.scale, 2) && typeof grade.target === 'number' && score(grade.target));
+}
+
 function quizValidProgress(data) {
   if (!data || typeof data !== 'object' || !Number.isSafeInteger(data.revision) || data.revision < 0 ||
       !data.sessions || typeof data.sessions !== 'object' || Array.isArray(data.sessions) ||
@@ -200,11 +221,15 @@ async function handleQuizAccount(request, env, url) {
   const db = env.STUDY_ACCOUNTS_DB;
   if ([quizAccountPath + '/admin', quizAccountPath + '/admin/items'].includes(url.pathname)) return adminAccess(request, env, url);
   const account = await quizUser(request, db);
+  // Google user IDs are hashes. A fixed prefix gives dashboard saves their own
+  // revision without changing the quiz schema or accepting a client-supplied key.
+  const dashboard = url.searchParams.get('scope') === 'dashboard';
+  const storageKey = dashboard ? 'dashboard:' + account?.user_id : account?.user_id;
   if (url.pathname === quizAccountPath && request.method === 'GET') {
     if (!account) return quizResponse({ mode: 'guest' });
-    const row = await db.prepare('SELECT revision, payload FROM quiz_progress WHERE user_id = ?').bind(account.user_id).first();
+    const row = await db.prepare('SELECT revision, payload FROM quiz_progress WHERE user_id = ?').bind(storageKey).first();
     return quizResponse({ mode: 'account', accountRef: account.user_id, accountHint: account.account_hint ?? account.user_id.slice(0, 8),
-      revision: row?.revision ?? 0, ...(row ? JSON.parse(row.payload) : { sessions: {}, history: [] }) });
+      revision: row?.revision ?? 0, ...(row ? JSON.parse(row.payload) : dashboard ? {profile:null,grades:{}} : { sessions: {}, history: [] }) });
   }
   if (!account) return quizResponse({ error: 'sign_in_required' }, 401);
   if (request.headers.get('Origin') !== url.origin) return quizResponse({ error: 'origin' }, 403);
@@ -215,7 +240,7 @@ async function handleQuizAccount(request, env, url) {
   }
   if (url.pathname !== quizAccountPath || request.method !== 'PUT') return quizResponse({ error: 'not_found' }, 404);
   if (request.headers.get('Content-Type') !== 'application/json') return quizResponse({ error: 'media_type' }, 415);
-  const maximum = 512 * 1024;
+  const maximum = (dashboard ? 96 : 512) * 1024;
   const reader = request.body?.getReader();
   if (!reader) return quizResponse({ error: 'invalid_progress' }, 400);
   const decoder = new TextDecoder();
@@ -233,14 +258,14 @@ async function handleQuizAccount(request, env, url) {
   let data;
   try { data = JSON.parse(input + decoder.decode()); } catch { return quizResponse({ error: 'bad_json' }, 400); }
   if (data?.accountRef !== account.user_id) return quizResponse({ error: 'account_changed' }, 409);
-  if (!quizValidProgress(data)) return quizResponse({ error: 'invalid_progress' }, 400);
-  const payload = JSON.stringify({ sessions: data.sessions, history: data.history });
+  if (dashboard ? !validDashboard(data) : !quizValidProgress(data)) return quizResponse({ error: 'invalid_progress' }, 400);
+  const payload = JSON.stringify(dashboard ? {profile:data.profile, grades:data.grades} : { sessions: data.sessions, history: data.history });
   // Do not overwrite a newer snapshot that was written by another device.
   const change = data.revision === 0
     ? await db.prepare('INSERT INTO quiz_progress (user_id, revision, payload) VALUES (?, 1, ?) ON CONFLICT(user_id) DO NOTHING')
-      .bind(account.user_id, payload).run()
+      .bind(storageKey, payload).run()
     : await db.prepare('UPDATE quiz_progress SET revision = revision + 1, payload = ? WHERE user_id = ? AND revision = ?')
-      .bind(payload, account.user_id, data.revision).run();
+      .bind(payload, storageKey, data.revision).run();
   if (!change.meta.changes) return quizResponse({ error: 'conflict' }, 409);
   return quizResponse({ revision: data.revision + 1 });
 }

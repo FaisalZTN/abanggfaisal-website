@@ -10,3 +10,9 @@ Latihan dan CBT dapat dikerjakan sebagai tamu dengan progres lokal atau setelah 
 4. Aktifkan `STUDY_ACCOUNTS_ENABLED=1` di preview. Uji login dengan akun uji, pindah antardua browser, logout, akses latihan sebagai tamu, dan penolakan akses progres akun tanpa sesi. Terapkan konfigurasi produksi setelah hasil ditinjau.
 
 Progres browser yang lama tidak diunggah otomatis. Timer CBT memakai waktu akhir sesi yang sama di semua perangkat. Saat ada perubahan yang bersaing, server menerima penulisan pertama dan meminta perangkat yang tertinggal memuat ulang. Untuk mengembalikan akses lama, nonaktifkan flag dan terbitkan ulang konfigurasi Pages. Data akun akan tersedia lagi setelah fitur diaktifkan.
+
+## Profil dan rekap nilai
+
+Dashboard menggunakan sesi Google yang sama melalui GET dan PUT `/api/study-account?scope=dashboard`. D1 menyimpan satu salinan profil dan rekap semua blok pada kunci `dashboard:<hash pengguna>` di tabel `quiz_progress`. Kunci progres CBT tetap berupa hash pengguna tanpa prefiks. Kedua catatan memiliki revisi independen. Tidak ada migrasi atau variabel baru.
+
+Saat masuk, browser memulihkan data akun atau mengunggah profil lokal lama jika akun masih kosong. Perubahan yang belum terkirim tetap di cache per akun bila penyimpanan browser tersedia. Jika revisi bertabrakan, pengguna memilih salinan akun atau perangkat untuk profil dan seluruh rekap. Simulasi nilai tidak ikut disimpan.
