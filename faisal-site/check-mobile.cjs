@@ -2045,9 +2045,19 @@ async function checkStudyShell(browser) {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     let mode = 'guest';
-    await page.route('**/api/study-account', route => route.fulfill({
-      json: mode === 'guest' ? { mode } : { mode, accountRef: 'fixture' },
-    }));
+    let snapshot = {revision:0, profile:null, grades:{}};
+    async function account(route) {
+      const req = route.request();
+      if (mode === 'guest') return route.fulfill({json:{mode}});
+      if (req.method() === 'GET') return route.fulfill({json:{...snapshot,mode,accountRef:'fixture'}});
+      const data = req.postDataJSON();
+      assert.equal(data.accountRef,'fixture');
+      if (data.revision !== snapshot.revision) return route.fulfill({status:409,json:{error:'conflict'}});
+      snapshot = {revision:data.revision+1,profile:data.profile,grades:data.grades};
+      return route.fulfill({json:{revision:snapshot.revision}});
+    }
+    const endpoint = '**/api/study-account?scope=dashboard';
+    await page.route(endpoint, account);
     const act = action => page.locator('[data-do="' + action + '"]:visible').first().click();
     try {
       await page.goto(base + '/ruang-belajar/');
@@ -2079,6 +2089,30 @@ async function checkStudyShell(browser) {
       await form.getByRole('button',{name:'Simpan dan lanjutkan'}).click();
       await page.locator('#greet').waitFor();
       await checkWidth(page, 'Dashboard', width);
+      const saved = page.getByText('Tersimpan di akun',{exact:true});
+      await saved.waitFor();
+      if (width === 360) await act('toggle');
+      await act('grade');
+      const score = page.locator('[data-field="rows,0,2"]');
+      await score.fill('87');
+      await page.waitForResponse(r => r.request().method() === 'PUT' && r.url().endsWith('?scope=dashboard'));
+      await saved.waitFor();
+      const second = await browser.newPage();
+      try {
+        await second.route(endpoint, account);
+        await second.goto(base + '/ruang-belajar/');
+        await second.locator('#greet').waitFor();
+        assert.match(await second.locator('#greet').locator('..').textContent(), /tester/);
+        await second.locator('[data-do="grade"]').click();
+        assert.equal(await second.locator('[data-field="rows,0,2"]').inputValue(),'87');
+        await second.locator('[data-field="rows,0,2"]').fill('91');
+        await second.getByText('Tersimpan di akun',{exact:true}).waitFor();
+        await score.fill('82');
+        await act('resolve');
+        await act('useRemote');
+        await page.locator('#greet').waitFor();
+        assert.equal(snapshot.grades[0].rows[0][2],'91');
+      } finally { await second.close(); }
       await page.reload();
       await page.locator('#greet').waitFor();
       assert.deepEqual(errors, []);

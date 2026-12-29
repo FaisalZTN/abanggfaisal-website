@@ -15,11 +15,131 @@ const accountPath = '/api/study-account'
 const authReturn = '?return=' + encodeURIComponent(base)
 const blockPaths = ['', 'blok/kms/', 'blok/neuropsikiatri/', 'blok/metodologi-riset-ii/']
 let key = ''
-function save(){
-  try {
-    if (key) localStorage.setItem(key, JSON.stringify({block:state.block, slim:state.slim, grades:state.grades, profile:state.profile}))
+const dashboardURL=accountPath+'?scope=dashboard'
+let revision=0, baseline='', saving=false, pending=false, conflict=false, timer
+const snapshot=()=>JSON.stringify({profile:state.profile,grades:state.grades})
+const syncBar=document.createElement('div')
+syncBar.className='sync-bar'
+syncBar.hidden=true
+syncBar.setAttribute('role','status')
+
+
+function statusSync(message, action='', label=''){
+  syncBar.hidden=!message
+  syncBar.replaceChildren(document.createTextNode(message))
+  if(action){
+    const button=document.createElement('button')
+    button.dataset.do=action
+    button.textContent=label
+    syncBar.append(button)
+  }
+}
+function cache(){
+  try{
+    if(key) localStorage.setItem(key, JSON.stringify({block:state.block,slim:state.slim,
+      grades:state.grades,profile:state.profile,revision,pending}))
     else localStorage.setItem('study-guest-block',String(state.block))
-  } catch {}
+  }catch{}
+}
+function refreshAccount(){
+  // Keep the old account's draft in its own cache, never submit it under a new session.
+  clearTimeout(timer)
+  pending=false
+  location.reload()
+}
+function warnConflict(){
+  conflict=true
+  statusSync('Data akun berbeda. Perubahan di perangkat ini belum tersinkron.','resolve','Tinjau')
+}
+function save(){
+  if(signed && state.profile && !simulation && snapshot()!==baseline){
+    pending=true
+    if(!conflict){
+      clearTimeout(timer)
+      statusSync('Menyimpan ke akun…')
+      timer=setTimeout(flush,450)
+    }
+  }
+  cache()
+}
+async function flush(){
+  clearTimeout(timer)
+  if(!pending || saving || conflict || !key)return
+  saving=true
+  const sent=snapshot()
+  try{
+    const response=await fetch(dashboardURL,{method:'PUT',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({...JSON.parse(sent),revision,accountRef:key.slice('study-v3:'.length)}),
+      signal:AbortSignal.timeout(12000),keepalive:sent.length<15000})
+    const reply=await response.json()
+    if(response.status===409 && reply.error==='conflict'){warnConflict();return}
+    if(response.status===401 || reply.error==='account_changed'){refreshAccount();return}
+    if(response.status===400 || response.status===413){
+      statusSync('Belum tersimpan. Periksa nilai 0–100 dan batas 100 baris per daftar.','retrySync','Coba lagi')
+      return
+    }
+    if(!response.ok || reply.revision!==revision+1)throw Error()
+    revision=reply.revision
+    baseline=sent
+    pending=snapshot()!==sent
+    cache()
+    if(pending)timer=setTimeout(flush,100)
+    else{
+      statusSync('Tersimpan di akun')
+      timer=setTimeout(()=>statusSync(''),1900)
+    }
+  }catch{
+    statusSync('Belum tersinkron. Periksa koneksi.','retrySync','Coba lagi')
+  }finally{saving=false}
+}
+window.addEventListener('online',flush)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()})
+window.addEventListener('beforeunload',event=>{
+  if(!pending)return
+  flush()
+  event.preventDefault()
+  event.returnValue=true
+})
+function restoreDashboard(account,stored){
+  revision=account.revision
+  if(!Number.isSafeInteger(revision))return
+  const remote=JSON.stringify({profile:account.profile,grades:account.grades})
+  const draft=stored?.profile && (stored.pending || stored.revision===undefined)
+  if(draft && remote!==snapshot()){
+    pending=true
+    baseline=remote
+    if(revision!==(stored.revision??0)){
+      revision=stored.revision??0
+      warnConflict()
+    }else flush()
+    return
+  }
+  state.profile=account.profile
+  state.grades=account.grades||{}
+  baseline=snapshot()
+  cache()
+}
+async function resolveConflict(){
+  const remote=await session()
+  if(!remote){statusSync('Akun belum bisa dihubungi.','resolve','Coba lagi');return}
+  if(remote.mode!=='account'||key!=='study-v3:'+remote.accountRef){refreshAccount();return}
+  popup('Pilih data yang ingin disimpan',
+    '<p>Profil dan rekap semua blok akan mengikuti satu salinan. Salinan lain akan diganti.</p>'+
+    btn('Pakai akun · @'+esc(remote.profile?.username || 'Profil kosong'),'useRemote')+
+    btn('Pakai perangkat ini · @'+esc(state.profile.username),'useLocal',true)+btn('Batal','close',true))
+  for(const id of ['useRemote','useLocal']){
+    modal.querySelector('[data-do="'+id+'"]').onclick=event=>{
+      event.stopPropagation()
+      modal.close()
+      revision=remote.revision
+      conflict=false
+      if(id==='useLocal'){flush();return}
+      pending=false
+      restoreDashboard(remote,null)
+      statusSync('')
+      go('home')
+    }
+  }
 }
 function loadState(account){
   signed = account?.mode === 'account' && typeof account.accountRef === 'string' && !!account.accountRef
@@ -32,10 +152,11 @@ function loadState(account){
   state = {grades:stored?.grades || {},profile:signed ? stored?.profile:null,
     dark:document.documentElement.classList.contains('dark'),slim:!!stored?.slim,
     block:Number.isInteger(stored?.block) && blockPaths[stored.block]!==undefined ? stored.block : 0}
+  if(signed)restoreDashboard(account,stored)
 }
 async function session(){
   try {
-    const res = await fetch(accountPath,{cache:'no-store',signal:AbortSignal.timeout(7000)})
+    const res = await fetch(dashboardURL,{cache:'no-store',signal:AbortSignal.timeout(7000)})
     if(res.ok) return await res.json()
   } catch {}
   return null
@@ -381,7 +502,7 @@ function greeting(hour=new Date().getHours()){return 'Selamat '+(hour>=4&&hour<1
 setInterval(()=>{const n=$('#greet');if(n)n.textContent=greeting()},30000)
 function profile(){
 const u=person()
-return `<div role="main" class="profile3"><form id="profileForm" class="panel stack"><div class="row">${brand}${theme()}</div><div><h1>Lengkapi profilmu</h1><p>Profil dan rekap nilai tersimpan di browser ini untuk akun Google kamu.</p></div>
+return `<div role="main" class="profile3"><form id="profileForm" class="panel stack"><div class="row">${brand}${theme()}</div><div><h1>Lengkapi profilmu</h1><p>Profil dan rekap nilai tersinkron lewat akun Google yang sama untuk akun Google kamu.</p></div>
 <label>Username<input required name="username" minlength="3" maxlength="24" pattern="[a-zA-Z0-9_.]{3,24}" title="3–24 huruf, angka, titik atau garis bawah" value="${esc(u.username)}"></label>
 <label>Asal universitas<input required name="uni" maxlength="95" value="${esc(u.uni)}"></label>
 <fieldset><legend>Status pendidikan</legend>${['Mahasiswa','Koas','Dokter'].map(s=>'<label><input type="radio" name="role" value="'+s+'" '+(u.role===s?'checked':'')+'><span class="btn">'+s+'</span></label>').join('')}</fieldset>
@@ -408,12 +529,12 @@ ${preview()}<section id="harga" class="price"><div class="meta">Harga</div><h2>S
 ['Bagaimana cara masuk atau daftar?','Pilih Masuk atau Daftar, lalu gunakan akun Google yang sama dengan Latihan Soal.'],
 ['Apakah ada fitur berbayar?','Semua fitur gratis. Belum ada paket berlangganan.'],
 ['Bisa dipakai di HP dan laptop?','Bisa. Di HP, ketuk ikon di kiri atas untuk membuka menu. Di laptop, kamu bisa meringkas sidebar.'],
-['Di mana progres saya disimpan?','Saat masuk, progres CBT mengikuti akun Latihan Soal. Profil, rekap nilai, dan progres lokal lainnya tersimpan di browser ini.']
+['Di mana progres saya disimpan?','Saat masuk, progres CBT mengikuti akun Latihan Soal. Profil dan rekap nilai bisa dibuka di perangkat lain dengan akun Google yang sama. Data tamu tetap di browser ini.']
 ].map(([q,a])=>'<details name="faq"><summary>'+q+'</summary><p>'+a+'</p></details>').join('')}</section></div></div>
 <section class="cta"><h2>Siap latihan satu kasus?</h2><p>Mulai dari anamnesis, lalu cek pertanyaan yang terlewat.</p>${btn('Coba Belajar OSCE','feature1')}</section></main>
 ${support()}`}
 function auth(){const reg=route==='signup';return `<div role="main" class="auth"><div class="sky">${brand}<h1>${reg?'Mulai latihan pertamamu':'Lanjut dari langkah terakhir'}</h1><article class="panel"><div class="meta">Contoh progres OSCE</div><h3>Pemeriksaan telinga</h3>${meter(6)}<p>6 dari 10 langkah selesai</p></article></div><div class="stack"><div class="row">${link('‹ Kembali ke beranda','landing')}${theme()}</div><div class="panel stack"><div class="tabs"><button data-do="login" class="${reg?'':'active'}">Masuk</button><button data-do="signup" class="${reg?'active':''}">Daftar</button></div><h2>${reg?'Buat akun gratis':'Masuk ke Ruang Belajar'}</h2>${btn((reg?'Daftar':'Masuk')+' dengan Google','google',true)}
-<small>Gunakan akun Google yang sama dengan Latihan Soal. Profil dan rekap nilai tersimpan di browser ini.</small>${link('Lanjut sebagai tamu','guest')}</div></div></div>`}
+<small>Gunakan akun Google yang sama dengan Latihan Soal. Profil dan rekap nilai tersinkron lewat akun Google yang sama.</small>${link('Lanjut sebagai tamu','guest')}</div></div></div>`}
 const navs=[['home','Dashboard','home'],['features','Fitur belajar','book-open'],['grade','Rekap nilai','file-text'],['rank','Peringkat','target']]
 function shell(content){return `<header class="mobile row">${fold}${brand}${theme()}</header><div class="shade" data-do="toggle"></div>
 <aside id="side"><div class="row">${brand}${fold}</div>${(signed?navs:[["landing","Beranda","home"],navs[1]]).map(([id,s,i])=>`<button class="${id===route||id==='features'&&(route.startsWith('feature')||route==='guest')?'active':''}" title="${s}" data-do="${id}">${icon(i)}<span>${s}</span></button>`).join('')}${!signed?'<button class="user" data-do="login"><b>T</b><span>Tamu<small>Masuk atau daftar</small></span></button>':'<button class="user" title="Profil" data-do="account"><b>'+uname()[0].toUpperCase()+'</b><span>'+uname()+'<small>Akun gratis</small></span></button>'}</aside>
@@ -426,7 +547,7 @@ switch(route){
 case 'home':return dashboard()
 case 'features':return catalogue()
 case 'grade':return grades()
-case 'account':return `<div class="stack"><h1>Pengaturan akun</h1><div class="panel row"><div><small>Akun Google</small><h3 class="wrap3">@${esc(person().username)}</h3><p class="wrap3">${esc(person().uni)}</p><p>${person().role}${person().role==='Mahasiswa'?' · Semester '+person().semester:''}</p>${link("Edit profil","editProfile")}</div>${btn('Keluar','logout',true)}</div><h3>Tampilan</h3><div class="flex">${btn('Awan putih','light',state.dark)}${btn('Malam','dark',!state.dark)}${btn('Ikuti perangkat','system',true)}</div><h3>Progres belajar</h3><p>Profil dan rekap nilai disimpan secara lokal di browser ini.</p>${link('Kembali ke Dashboard','home')}</div>`
+case 'account':return `<div class="stack"><h1>Pengaturan akun</h1><div class="panel row"><div><small>Akun Google</small><h3 class="wrap3">@${esc(person().username)}</h3><p class="wrap3">${esc(person().uni)}</p><p>${person().role}${person().role==='Mahasiswa'?' · Semester '+person().semester:''}</p>${link("Edit profil","editProfile")}</div>${btn('Keluar','logout',true)}</div><h3>Tampilan</h3><div class="flex">${btn('Awan putih','light',state.dark)}${btn('Malam','dark',!state.dark)}${btn('Ikuti perangkat','system',true)}</div><h3>Progres belajar</h3><p>Profil dan rekap nilai tersimpan di akun Ruang Belajar.</p>${link('Kembali ke Dashboard','home')}</div>`
 case 'rank':return '<div class="sky stack"><h1>Peringkat</h1><p>Peringkat belum tersedia. Kamu tetap bisa melihat hasil latihanmu di Dashboard.</p><div>'+btn('Buka Dashboard','home')+'</div></div>'
 }}
 function switchAuth(id){
@@ -510,6 +631,8 @@ if(!simulation)save();update()}
 document.addEventListener('click',async e=>{
 const t=e.target.closest('[data-do]');if(!t)return
 const id=t.dataset.do
+if(id==='resolve'){resolveConflict();return}
+if(id==='retrySync'){flush();return}
 if(['login','signup'].includes(id)&&['login','signup'].includes(route)&&!reduce.matches){switchAuth(id);return}
 if(['landing','login','signup','guest'].includes(id)){go(id);return}
 if(navs.some(r=>r[0]===id)||id==='account'){go(id);return}
@@ -533,17 +656,18 @@ if(id==='google'){
  const user=await session()
  if(!t.isConnected)return
  t.disabled=false
- if(user?.mode==='account'){location.reload();return}
+ if(user?.mode==='account'){refreshAccount();return}
  if(user?.mode==='guest'){location.assign(accountPath+'/login'+authReturn);return}
  popup('Login belum tersedia','<p>Coba lagi nanti atau buka materi sebagai tamu.</p>'+btn('Lanjut sebagai tamu','guest'))
  return
 }
 
 if(id==='logout'){
+ if(pending){if(conflict)resolveConflict();else flush();return}
  popup('Keluar dari akun?', '<form method="post" action="'+accountPath+'/logout'+authReturn+'"><button type="submit" class="btn primary">Keluar</button></form>'+btn('Batal','close',true));return
 }
 if(id==='toggle'){if(narrow.matches){drawer(!document.body.classList.contains('open'));return}state.slim=!state.slim;save();document.body.classList.toggle('slim',state.slim);syncNav();return}
-if(id==='privacy'||id==='terms'){popup(t.textContent,'<p>'+(id==='privacy'?'Login menggunakan akun Google Latihan Soal. Progres CBT mengikuti akun. Profil dan rekap nilai berada di browser ini. Jangan simpan data pasien asli.':'Materi ditujukan untuk belajar. Gunakan pedoman resmi untuk keputusan klinis dan periksa aturan kampus untuk penilaian.')+'</p>'+btn('Tutup','close'));return}
+if(id==='privacy'||id==='terms'){popup(t.textContent,'<p>'+(id==='privacy'?'Login menggunakan akun Google Latihan Soal. Progres CBT mengikuti akun. Profil dan rekap nilai tersimpan di akun dan di browser ini. Jangan simpan data pasien asli.':'Materi ditujukan untuk belajar. Gunakan pedoman resmi untuk keputusan klinis dan periksa aturan kampus untuk penilaian.')+'</p>'+btn('Tutup','close'));return}
 if(id==='block'){choose();return}
 if(/^block\d/.test(id)){state.block=+id.slice(-1);modal.close();simulation=false}
 if(id==='theme'){state.dark=!state.dark;setTheme();save();document.body.classList.toggle('dark',state.dark);paintFrame($('#reader')?.contentDocument);document.querySelectorAll('[data-do=theme]').forEach(b=>b.setAttribute('aria-label',state.dark?'Mode terang':'Mode gelap'));return}
@@ -560,6 +684,7 @@ save();render()
 })
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open&&document.body.classList.contains('open'))drawer(false)})
 function start(){
+  document.body.append(syncBar)
   const account = session()
   loadState(null)
   render()
@@ -582,7 +707,12 @@ function start(){
   window.addEventListener('focus',async()=>{
     if(!signed || document.hidden)return
     const next=await session()
-    if(next && (next.mode!=='account'||key!=='study-v3:'+next.accountRef))location.reload()
+    if(!next)return
+    if(next.mode!=='account'||key!=='study-v3:'+next.accountRef){refreshAccount();return}
+    if(next.revision>revision && !pending && !saving && !modal.open && !simulation && route!=='profile'){
+      restoreDashboard(next,null)
+      if(!$('#reader'))render()
+    }
   })
   window.addEventListener('hashchange',()=>{if(location.hash && location.hash!=='#fitur' && location.hash!=='#harga' && location.hash!=='#faq')location.reload()})
 }
