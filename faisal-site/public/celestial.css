@@ -307,6 +307,8 @@ body .site-footer .site-visitors dt { color: var(--muted); }
   transition: border-color .16s ease, background-color .16s ease;
 }
 .osce-semester-dropdown > summary::-webkit-details-marker { display: none; }
+.osce-semester-dropdown > summary::before,
+.osce-semester-dropdown > summary::after { content: none; display: none; }
 .osce-semester-dropdown > summary span { color: var(--muted); font-weight: 400; }
 .osce-semester-dropdown > summary strong { font-weight: 600; }
 .osce-semester-dropdown > summary svg { color: var(--muted); transition: transform .18s ease; }
