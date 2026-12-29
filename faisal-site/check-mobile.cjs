@@ -1427,6 +1427,10 @@ async function checkStudyDesign(browser, width) {
       .getByRole('link', { name: /^Belajar OSCE\b/ }).click();
     await page.getByRole('heading', { name: 'Belajar OSCE' }).waitFor();
     await checkWidth(page, 'Belajar OSCE', width);
+    const semesterDropdown = page.locator('[data-osce-semester-picker]');
+    const semesterSummary = semesterDropdown.locator('> summary');
+    assert.match(await semesterSummary.textContent(), /Semester 5/);
+    await semesterSummary.click();
     const semesterButton = number => page.getByRole('button', { name: 'Semester ' + number });
     const visibleBlocks = page.locator('[data-osce-semester]:visible [data-osce-block]');
     const pickerUrl = base + '/ruang-belajar/belajar-osce/';
@@ -1439,6 +1443,8 @@ async function checkStudyDesign(browser, width) {
       assert.equal(await semesterButton(5).getAttribute('aria-pressed'), 'true');
       assert.equal(await visibleBlocks.getByRole('link').count(), 3);
     }
+    await page.keyboard.press('Escape');
+    assert.equal(await semesterDropdown.getAttribute('open'), null);
     await page.goto(pickerUrl + 'ksi-1/');
     await page.getByRole('heading', { name: 'Sumber belajar' }).waitFor();
     assert.equal(await page.getByRole('link', { name: 'Buka halaman modul' }).getAttribute('href'),
@@ -1967,7 +1973,7 @@ async function checkStudyReflow(browser) {
     assert.equal(before.length, 2);
     assert.ok(before.every((x, i) => Math.abs(x - after[i]) < 2), 'agenda controls jumped horizontally');
 
-    for (const [path, ready] of [['', '[data-day-filter]'], ['skdi/', '.skdi-row'], ['belajar-osce/', '.osce-semester-buttons']]) {
+    for (const [path, ready] of [['', '[data-day-filter]'], ['skdi/', '.skdi-row'], ['belajar-osce/', '.osce-semester-dropdown > summary']]) {
       if (path) await page.goto(study + path);
       await page.locator(ready).first().waitFor();
       await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
