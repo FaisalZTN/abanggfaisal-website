@@ -723,12 +723,19 @@ quiz_dispatch = """if ((url.pathname === '/admin/' || url.pathname === '/admin/p
       return handleAdminPreviewLanding(request, env, url);
     }
     const contentEnv = adminContentEnv(env, url);
+    if (url.pathname === '/ruang-belajar/' && request.method === 'GET') {
+      let page;
+      if (contentEnv) {
+        try { page = await serveStudyRecipeSearch(request, contentEnv); }
+        catch { /* Use the static study page when recipe search is unavailable. */ }
+      }
+      page ??= await env.ASSETS.fetch(request);
+      const headers = new Headers(page.headers);
+      headers.set('Permissions-Policy', 'camera=(), microphone=(self), geolocation=()');
+      return new Response(page.body, { status: page.status, headers });
+    }
     if (contentEnv && ['GET','HEAD'].includes(request.method)) {
       try {
-        if (url.pathname === '/ruang-belajar/' && request.method === 'GET') {
-          try { return await serveStudyRecipeSearch(request, contentEnv); }
-          catch { return env.ASSETS.fetch(request); }
-        }
         if (url.pathname.startsWith(previewRecipePath)) return await servePreviewRecipe(request, contentEnv, url);
         if (url.pathname.startsWith(previewImagePath)) return await publishedPreviewImage(contentEnv, url.pathname.slice(previewImagePath.length));
       } catch { return quizResponse({error:'preview_content_unavailable'},503); }

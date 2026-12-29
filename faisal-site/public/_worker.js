@@ -3113,7 +3113,7 @@ export default {
       const headers = new Headers(asset.headers);
       headers.set('Permissions-Policy', 'camera=(), microphone=(self), geolocation=()');
       headers.delete('Content-Security-Policy-Report-Only');
-      headers.set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' wss://generativelanguage.googleapis.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+      headers.set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' wss://generativelanguage.googleapis.com; frame-ancestors 'self'; base-uri 'none'; form-action 'none'");
       return new Response(asset.body, {status: asset.status, headers});
     }
     if (url.pathname === osceFeedbackPath) return osceFeedback(request, env);

@@ -52,7 +52,7 @@ async function checkAnamnesisReader(browser) {
 async function checkStudyUpdate(browser) {
   const page = await browser.newPage({ viewport: { width: 390, height: 780 }, reducedMotion: 'reduce' });
   try {
-    await page.goto(base + '/ruang-belajar/');
+    await page.goto(base + '/ruang-belajar/?tampilan=blok');
     const dialog = page.getByRole('dialog', { name: 'Pembaruan Ruang Belajar' });
     await dialog.waitFor();
     assert.equal(await dialog.locator('time').getAttribute('datetime'), await dialog.getAttribute('data-study-update'));
@@ -70,7 +70,7 @@ async function checkStudyUpdate(browser) {
     await dialog.waitFor({ state: 'hidden' });
     await page.reload();
     assert.equal(await page.locator('[data-study-update]').evaluate(el => el.open), false);
-    const hub = base + '/ruang-belajar/';
+    const hub = base + '/ruang-belajar/?tampilan=blok';
     await page.route(hub, async route => {
       const response = await route.fetch();
       const body = (await response.text()).replace(/data-study-update="[^"]+"/, 'data-study-update="uji-versi-baru"');
@@ -116,7 +116,7 @@ async function checkStudyUpdate(browser) {
 
 async function checkResponsivePages(browser) {
   const routes = ['/', '/about/', '/journal/', '/journal/awal-dari-segalanya/',
-    '/ruang-belajar/', '/ruang-belajar/jadwal-lengkap/',
+    '/ruang-belajar/?tampilan=blok', '/ruang-belajar/jadwal-lengkap/',
     '/ruang-belajar/pengajar/', '/ruang-belajar/tutorial/kusta/', '/ruang-belajar/belajar-osce/',
     '/ruang-belajar/belajar-osce/ksi-1/', '/ruang-belajar/skdi/', '/ruang-belajar/blok/kms/',
     '/ruang-belajar/latihan-soal/', '/ruang-belajar/resep/', '/ruang-belajar/resep/impetigo/', '/404.html'];
@@ -303,7 +303,7 @@ async function checkStudyFlow(page, width) {
 }
 
 async function checkExamPriorities(page, width) {
-  await page.goto(base + '/ruang-belajar/');
+  await page.goto(base + '/ruang-belajar/?tampilan=blok');
   const panel = page.locator('.study-exam-panel');
   const heading = panel.locator(':scope > summary');
   assert.equal(await page.locator('#study-exam-heading').textContent(), 'Prioritas Ujian CBT KSI');
@@ -350,7 +350,7 @@ async function checkStudyPanelRendering(browser) {
   const page = await newPageWithStudyUpdateDismissed(browser, { viewport: { width: 390, height: 800 } });
   try {
     await page.clock.setFixedTime(new Date('2026-12-26T02:00:00Z'));
-    await page.goto(base + '/ruang-belajar/');
+    await page.goto(base + '/ruang-belajar/?tampilan=blok');
     const catalogue = page.locator('#study-catalogue');
     const rows = catalogue.locator('.study-row');
     const visibleRows = catalogue.locator('.study-row:visible');
@@ -427,7 +427,7 @@ async function checkCurrentBlockArchive(page, width) {
 }
 
 async function checkKmsAndResearch(page, width) {
-  await page.goto(base + '/ruang-belajar/');
+  await page.goto(base + '/ruang-belajar/?tampilan=blok');
   await chooseBlock(page, 'Keluhan Muskuloskeletal (KMS) Arsip');
   await checkWidth(page, 'Arsip KMS', width);
   await page.locator('#jadwal-kuliah').getByRole('link', { name: /Lihat jadwal lengkap/ }).click();
@@ -466,7 +466,7 @@ async function checkKmsAndResearch(page, width) {
 }
 
 async function checkDashboardOverview(page, width) {
-  await page.goto(base + '/ruang-belajar/');
+  await page.goto(base + '/ruang-belajar/?tampilan=blok');
   await page.clock.setFixedTime(new Date('2026-11-19T01:30:00Z'));
   await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
   const today = page.locator('[data-study-next]');
@@ -595,7 +595,7 @@ async function checkHeader(page, width) {
   assert.equal(await header.locator('a[aria-current="page"]').textContent(), 'About');
   await checkWidth(page, 'Navigasi halaman About', width);
 
-  await page.goto(base + '/ruang-belajar/');
+  await page.goto(base + '/ruang-belajar/?tampilan=blok');
   const footer = page.locator('.site-footer');
   const backToTop = footer.getByRole('button', { name: 'Ke atas', exact: true });
   assert.equal(await page.locator('#back-to-top').count(), 1);
@@ -663,11 +663,12 @@ async function checkPageTransition(browser) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.locator('.project-pair a[href="/ruang-belajar/"]').tap();
     await page.waitForURL('**/ruang-belajar/');
+    await page.locator('.landing .materi').click();
     const search = page.getByRole('searchbox', { name: 'Cari di Ruang Belajar' });
     await search.fill('agng');
     assert.match(await page.locator('#study-search-results').textContent(), /Agung Biworo/i);
-    assert.ok(await page.evaluate(() => window.originalHeader === document.querySelector('header')));
-    console.log('PASS mobile navigation: document retained, overlap, history, and study search');
+    assert.equal(new URL(page.url()).search, '?tampilan=blok');
+    console.log('PASS mobile navigation: history, dashboard, and study search');
   } finally {
     await page.close();
   }
@@ -692,8 +693,8 @@ async function checkDesktopNavCapsule(browser) {
         return transition;
       };
     });
-    await nav.getByRole('link', { name: 'Ruang Belajar', exact: true }).click();
-    await page.waitForURL('**/ruang-belajar/');
+    await nav.getByRole('link', { name: 'Journal', exact: true }).click();
+    await page.waitForURL('**/journal/');
     await page.waitForFunction(() => document.documentElement.dataset.capsuleAnimated === 'true');
     const after = await capsule.boundingBox();
     const current = await nav.locator('a[aria-current="page"]').boundingBox();
@@ -738,7 +739,7 @@ async function checkInteractiveAccessibility(browser) {
       await page.route('**/api/study-comments', route => route.fulfill({
         json: { comments: [{ name: 'Pembaca', message: 'Materinya membantu.' }] },
       }));
-      await page.goto(base + '/ruang-belajar/');
+      await page.goto(base + '/ruang-belajar/?tampilan=blok');
       const search = page.getByRole('searchbox', { name: 'Cari di Ruang Belajar' });
       await search.fill('agung');
       await page.locator('#study-search-results a').first().waitFor();
@@ -898,7 +899,7 @@ async function checkAuditRepairs(browser) {
     assert.ok(await page.getByRole('link', { name: 'Kembali ke ringkasan jadwal' }).isVisible());
 
     await page.clock.setFixedTime(new Date('2026-12-09T04:15:00Z'));
-    await page.goto(base + '/ruang-belajar/');
+    await page.goto(base + '/ruang-belajar/?tampilan=blok');
     await page.locator('[data-next-title]').getByText(/perioperatif serta PACU/).waitFor();
     await page.locator('[data-next-confirmation]').getByText('Pasti', { exact: true }).waitFor();
     await checkWidth(page, 'Ringkasan Jadwal PACU', 400);
@@ -912,6 +913,7 @@ async function checkAuditRepairs(browser) {
     await page.goto(base + '/');
     await page.locator('.project-pair a[href="/ruang-belajar/"]').click();
     await page.waitForURL('**/ruang-belajar/');
+    await page.locator('.landing .materi').click();
     await page.getByRole('heading', { name: 'Skill Lab 4', exact: true }).waitFor();
     await page.goto(base + '/');
     assert.equal(await page.locator('a[href^="/shop"]').count(), 0);
@@ -934,7 +936,7 @@ async function checkAuditRepairs(browser) {
     assert.match(await first.ariaSnapshot(), /Manusia terlahir/);
     await checkWidth(page, 'Journal', 400);
 
-    await page.goto(base + '/ruang-belajar/');
+    await page.goto(base + '/ruang-belajar/?tampilan=blok');
     await page.getByRole('link', { name: 'Latihan Soal / CBT', exact: true }).click();
     await page.waitForURL(url => url.pathname === '/ruang-belajar/latihan-soal/');
     await page.getByRole('heading', { name: 'Siapkan sesi' }).waitFor();
@@ -1125,7 +1127,7 @@ async function checkRemainingClasses(browser) {
   });
   try {
     await page.clock.setFixedTime(new Date('2026-12-06T23:00:00Z'));
-    await page.goto(base + '/ruang-belajar/');
+    await page.goto(base + '/ruang-belajar/?tampilan=blok');
     await page.locator('#ringkasan-jadwal').getByRole('link', { name: 'Sisa Kelas' }).click();
     assert.match(page.url(), /#sisa-kelas$/);
     const panel = page.locator('#sisa-kelas');
@@ -1206,7 +1208,7 @@ async function checkSkdiTracker(browser) {
   for (const width of [360, 1440]) {
     const page = await newPageWithStudyUpdateDismissed(browser, { viewport: { width, height: 800 }, isMobile: width === 360, hasTouch: width === 360 });
     try {
-      await page.goto(base + '/ruang-belajar/');
+      await page.goto(base + '/ruang-belajar/?tampilan=blok');
       await page.getByRole('link', { name: /^Database SKDI\b/ }).click();
       await page.waitForURL('**/ruang-belajar/skdi/');
       await page.getByRole('heading', { name: 'Database SKDI', exact: true }).waitFor();
@@ -1282,7 +1284,7 @@ async function checkStudyDesign(browser, width) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   try {
-    await page.goto(base + '/ruang-belajar/');
+    await page.goto(base + '/ruang-belajar/?tampilan=blok');
     await page.evaluate(() => document.fonts.ready);
     await page.locator('[data-agenda-clock]').waitFor();
     const picker = page.locator('.study-block-picker');
@@ -1961,7 +1963,7 @@ async function checkStudyReflow(browser) {
       await pending;
       await route.continue();
     }, { times: 1 });
-    await page.goto(study, { waitUntil: 'domcontentloaded' });
+    await page.goto(study + '?tampilan=blok', { waitUntil: 'domcontentloaded' });
     await page.locator('[data-study-next][aria-busy]').waitFor();
     await page.evaluate(() => document.fonts.ready);
     const positions = () => page.locator('.study-next-actions, .study-shortcuts-more')
@@ -2037,10 +2039,60 @@ async function checkSimulationExpiry(browser) {
   }
 }
 
+async function checkStudyShell(browser) {
+  for (const width of [360, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 820 } });
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    let mode = 'guest';
+    await page.route('**/api/study-account', route => route.fulfill({
+      json: mode === 'guest' ? { mode } : { mode, accountRef: 'fixture' },
+    }));
+    const act = action => page.locator('[data-do="' + action + '"]:visible').first().click();
+    try {
+      await page.goto(base + '/ruang-belajar/');
+      await act('login');
+      await act('signup');
+      await page.getByRole('heading', { name: 'Buat akun gratis' }).waitFor();
+      await act('guest');
+      for (let i = 0; i < 9; i++) {
+        await act('feature' + i);
+        const reader = page.frameLocator('#reader');
+        await reader.locator('html.rb-module').waitFor();
+        await reader.locator('body').evaluate(async body => {
+          await body.ownerDocument.fonts.ready;
+          if (!body.innerText.trim() || body.scrollWidth > body.clientWidth + 1) throw Error(body.ownerDocument.title);
+        });
+        await act('features');
+      }
+      mode = 'account';
+      await page.reload();
+      const form = page.locator('#profileForm');
+      await form.waitFor();
+      assert.equal(await form.locator('option').count(), 8);
+      await form.locator('[name=username]').fill('tester');
+      await form.locator('[name=uni]').fill('Universitas Contoh');
+      for (const label of ['Koas','Dokter']) {
+        await form.getByRole('radio', {name:label}).check();
+        assert.ok(await form.locator('select').isDisabled());
+      }
+      await form.getByRole('button',{name:'Simpan dan lanjutkan'}).click();
+      await page.locator('#greet').waitFor();
+      await checkWidth(page, 'Dashboard', width);
+      await page.reload();
+      await page.locator('#greet').waitFor();
+      assert.deepEqual(errors, []);
+    } finally {
+      await page.close();
+    }
+  }
+}
+
 async function main() {
   const chromiumPath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
   const browser = await chromium.launch(chromiumPath ? { executablePath: chromiumPath } : { channel: 'chrome' });
   try {
+    await checkStudyShell(browser);
     await checkStudyUpdate(browser);
     await checkAnamnesisReader(browser);
     await checkStudyPanelRendering(browser);

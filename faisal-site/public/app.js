@@ -1,3 +1,9 @@
+// Keep deep links and the complete block catalogue accessible without the dashboard.
+if (location.pathname === '/ruang-belajar/' && !location.hash && !location.search && window.self === window.top) {
+  import('/study-v3.js').then(module => module.startStudy()).catch(() => {
+    location.replace('/ruang-belajar/?tampilan=blok');
+  });
+} else {
 const theme = document.querySelector('#theme');
 function setTheme(dark) {
   document.documentElement.classList.toggle('dark', dark);
@@ -707,7 +713,7 @@ function initializePage(signal) {
       studyUpdate.close();
     }, { signal });
     try { if (localStorage.getItem(dismissKey) === 'true') dismissedStudyUpdates.add(release); } catch {}
-    if (!dismissedStudyUpdates.has(release)) studyUpdate.showModal();
+    if (window.self === window.top && !dismissedStudyUpdates.has(release)) studyUpdate.showModal();
   }
 
   const support = document.querySelector('[data-study-support]');
@@ -1553,7 +1559,7 @@ else if (/^article\/[a-z0-9-]+$/.test(old)) location.replace('/journal/' + old.s
 let pageLifecycle = new AbortController();
 initializePage(pageLifecycle.signal);
 
-const primaryRoutes = new Set(['/', '/journal/', '/ruang-belajar/', '/about/']);
+const primaryRoutes = new Set(['/', '/journal/', '/about/']);
 const loadedPages = new Map();
 const navigationCacheLifetime = 5 * 60 * 1000;
 const scrollPositions = new Map();
@@ -1728,6 +1734,7 @@ if (journalStory) {
   });
 }
 
+}
 const siteVisitors = document.querySelector('.site-visitors');
 if (siteVisitors) {
   const endpoint = '/api/site-visitors';

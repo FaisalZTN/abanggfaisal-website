@@ -308,6 +308,10 @@ test('Live admin reuses the registered Google callback and keeps study sessions 
   const callback = await open(account+'/callback?state='+google.searchParams.get('state'), flowCookie);
   assert.equal(callback.headers.get('location'),'/admin/?login=failed');
   assert.match(callback.headers.get('set-cookie'),/^__Host-admin-login=/);
+  const hubLogin = await open(account+'/login?return=%2Fruang-belajar%2F');
+  assert.match(hubLogin.headers.get('set-cookie'), /[.]%2Fruang-belajar%2F;/);
+  const otherLogin = await open(account+'/login?return='+encodeURIComponent('https://example.org/'));
+  assert.match(otherLogin.headers.get('set-cookie'), /[.]%2Fruang-belajar%2Flatihan-soal%2F;/);
   const studyLogin = await open(account+'/login');
   assert.match(studyLogin.headers.get('set-cookie'),/^__Host-study-login=/);
   assert.equal((await open(adminPath+'/session',studyCookie)).status,401);
@@ -318,5 +322,8 @@ test('Live admin reuses the registered Google callback and keeps study sessions 
   assert.match(logout.headers.get('set-cookie'),/^__Host-admin-session=/);
   assert.equal((await open(adminPath+'/session',adminCookie)).status,401);
   assert.equal((await (await open(account,studyCookie)).json()).mode,'account');
+  const hubLogout = await open(account+'/logout?return=%2Fruang-belajar%2F',studyCookie,'POST');
+  assert.equal(hubLogout.headers.get('location'),'/ruang-belajar/');
+  assert.equal((await (await open(account,studyCookie)).json()).mode,'guest');
   assert.equal((await open(adminPath+'/login','','GET',{...env,ADMIN_SITE_DB:undefined})).status,404);
 });
