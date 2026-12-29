@@ -576,7 +576,10 @@ def block_selector(blocks, current, e):
             links.append(f'<span class="study-selector-disabled" aria-disabled="true">{e(block["title"])}{badge}</span>')
         else:
             group = courses if course else links
-            group.append(f'<a href="{block_path(block["id"])}"{selected}>{e(block["title"])}{badge}</a>')
+            destination = block_path(block["id"])
+            if destination == '/ruang-belajar/':
+                destination += '?tampilan=blok'
+            group.append(f'<a href="{destination}"{selected}>{e(block["title"])}{badge}</a>')
     content = f'<div class="study-selector-group"><div>{"".join(links)}</div></div>'
     if courses:
         content += ('<div class="study-selector-group"><p>Jadwal mata kuliah</p>'

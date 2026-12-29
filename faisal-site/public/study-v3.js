@@ -83,6 +83,11 @@ function mount(i){
           }
         }
         node.hidden=false
+        // Linked lectures and references can live outside the isolated panel.
+        frame.contentWindow.addEventListener('hashchange', () => {
+          doc.querySelectorAll('[data-isolated]').forEach(el => delete el.dataset.isolated)
+          doc.getElementById(doc.location.hash.slice(1))?.scrollIntoView()
+        }, {once:true})
         const details=node.matches('details')?node:node.querySelector('details')
         if(details) details.open=true
         style.onload=()=>frame.contentWindow.scrollTo(0,0)
