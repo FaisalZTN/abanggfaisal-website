@@ -2,7 +2,7 @@
   {
     "code": "KMS",
     "label": "Blok KMS (Muskuloskeletal)",
-    "count": 21,
+    "count": 25,
     "scenarios": [
       {
         "id": "kms-01",
@@ -1334,7 +1334,12 @@
             ]
           }
         ],
-        "images": []
+        "images": [
+          {
+            "src": "https://www.researchgate.net/publication/321739090/figure/fig1/AS:570558807015424@1513043228286/The-Kellgren-Lawrence-radiographic-grading-criteria-A-Grade-1-doubtful-narrowing-of.png",
+            "caption": "X-Ray Genu AP (Skala Kellgren-Lawrence Grade 1–4): tampak progresivitas penyempitan celah sendi medial, osteofit marginal, dan sklerosis subkondral pada Osteoartritis Genu. Sumber: ResearchGate."
+          }
+        ]
       },
       {
         "id": "kms-10",
@@ -1630,7 +1635,12 @@
             ]
           }
         ],
-        "images": []
+        "images": [
+          {
+            "src": "https://www.researchgate.net/profile/Mohamad-Moussa-3/publication/348434865/figure/fig1/AS:980660479082497@1610819086287/Sequential-sagittal-T2-weighted-MRI-images-showing-large-L4-L5-disc-herniation-a-left.jpg",
+            "caption": "MRI Vertebra Lumbosakral Sagital T2-Weighted: tampak herniasi diskus intervertebralis L4–L5 ke posterior yang menekan kanalis spinalis/radiks saraf. Sumber: Moussa et al. (ResearchGate)."
+          }
+        ]
       },
       {
         "id": "kms-12",
@@ -1926,7 +1936,12 @@
             ]
           }
         ],
-        "images": []
+        "images": [
+          {
+            "src": "https://images.ctfassets.net/xxv4b9mbhlgd/img_9484/2c90b555f61d7fc1ad1462eb7a33bb8f/a6757c46-8bbf-42a1-bbb8-07d44a8a39da.jpg",
+            "caption": "Foto klinis Artritis Gout Akut (Podagra): sendi MTP I tampak bengkak nyata, eritematosa mengkilap, dan nyeri tekan hebat dibanding sisi kontralateral. Sumber: Patient.info."
+          }
+        ]
       },
       {
         "id": "kms-14",
@@ -2074,7 +2089,16 @@
             ]
           }
         ],
-        "images": []
+        "images": [
+          {
+            "src": "https://s3.amazonaws.com/HMP/c360/imported/Screen%20Shot%202016-12-07%20at%203.52.54%20PM.png",
+            "caption": "Foto klinis Spondilitis TB (Pott's Disease): tampak deformitas kifosis angular menonjol pada punggung (gibbus). Sumber: Consultant360."
+          },
+          {
+            "src": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/4f73/3691403/2890f43eb36c/586_2012_2333_Fig4_HTML.jpg",
+            "caption": "MRI Vertebra Torakalis Sagital & Aksial: destruksi korpus vertebra, abses dingin paraspinal/epidural, dan kompresi medula spinalis. Sumber: European Spine Journal (PMC3691403)."
+          }
+        ]
       },
       {
         "id": "kms-15",
@@ -3169,13 +3193,625 @@
             "caption": "X-Ray Cruris Distal & Fibula AP & Lateral: Fraktur oblik 1/3 distal os fibula (maleolus lateralis)."
           }
         ]
+      },
+      {
+        "id": "kms-22",
+        "block": "KMS",
+        "blockLabel": "Blok KMS (Muskuloskeletal)",
+        "num": 22,
+        "title": "Ankle Sprain Lateral Grade II Dekstra (Robekan Parsial ATFL)",
+        "skdi": "3A (Trauma sendi)",
+        "category": "Cedera Pergelangan Kaki · IGD RS / Puskesmas",
+        "patientHint": "Sdr. Kevin Ramadhan",
+        "complaint": "Pergelangan kaki kanan bengkak, memar, dan nyeri hebat setelah mendarat terkilir saat basket",
+        "tables": [
+          {
+            "title": "Anamnesis & Diagnosis",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>Nama</p>",
+                "<p>Sdr. Kevin Ramadhan</p>"
+              ],
+              [
+                "<p>Umur</p>",
+                "<p>22 Tahun</p>"
+              ],
+              [
+                "<p>Jenis kelamin</p>",
+                "<p>Laki-laki</p>"
+              ],
+              [
+                "<p>Alamat</p>",
+                "<p>Jln. Brigjen H. Hasan Basry No. 18, Banjarmasin</p>"
+              ],
+              [
+                "<p>Pekerjaan</p>",
+                "<p>Mahasiswa</p>"
+              ],
+              [
+                "<p>Setting layanan</p>",
+                "<p>IGD Rumah Sakit</p>"
+              ],
+              [
+                "<p>Keluhan utama</p>",
+                "<p>Nyeri, bengkak, dan memar di pergelangan kaki kanan bagian luar</p>"
+              ],
+              [
+                "<p>Mulai kapan</p>",
+                "<p>Sejak ± 2 jam yang lalu</p>"
+              ],
+              [
+                "<p>Berapa sering</p>",
+                "<p>Terus-menerus, bertambah nyeri hebat saat menumpu atau inversi</p>"
+              ],
+              [
+                "<p>Sifat munculnya</p>",
+                "<p>Akut mendadak pascatrauma inversi</p>"
+              ],
+              [
+                "<p>Durasi</p>",
+                "<p>± 2 jam</p>"
+              ],
+              [
+                "<p>Sifat keluhan</p>",
+                "<p>Nyeri terasa tajam dan berdenyut (skala 6/10) di sisi luar pergelangan kaki kanan sesaat setelah mendarat dari lompatan basket dengan posisi telapak kaki tertekuk ke dalam (inversi). Pasien merasa sensasi seperti tarikan keras namun tidak ada deformitas tulang yang bengkok.</p>"
+              ],
+              [
+                "<p>Lokasi</p>",
+                "<p>Anterolateral pergelangan kaki kanan (area ligamen talofibular anterior / ATFL dan kalkaneofibular / CFL)</p>"
+              ],
+              [
+                "<p>Hubungan dengan fungsi fisiologis</p>",
+                "<p>Tidak ada demam atau keluhan sistemik.</p>"
+              ],
+              [
+                "<p>Akibat terhadap aktivitas</p>",
+                "<p>Sangat pincang saat mencoba menapak dan tidak dapat melanjutkan pertandingan.</p>"
+              ],
+              [
+                "<p>Upaya yang dilakukan</p>",
+                "<p>Sempat dikompres es di pinggir lapangan selama 15 menit lalu diantar teman ke IGD.</p>"
+              ],
+              [
+                "<p>Penyakit serupa</p>",
+                "<p>Pernah keseleo ringan di kaki yang sama 1 tahun lalu.</p>"
+              ],
+              [
+                "<p>Penyakit lain</p>",
+                "<p>Tidak ada riwayat penyakit kronis atau alergi obat.</p>"
+              ],
+              [
+                "<p>Riwayat penyakit keluarga</p>",
+                "<p>Tidak ada riwayat kelainan tulang/pembekuan darah di keluarga.</p>"
+              ],
+              [
+                "<p>Keluhan penyerta</p>",
+                "<p>Bengkak sedang dan memar (ekimosis) ringan di anterolateral ankle kanan. Tidak ada luka terbuka, tidak ada kebas di jari kaki.</p>"
+              ],
+              [
+                "<p>Kalimat yang harus dimunculkan</p>",
+                "<p>&quot;Dok, tadi kaki kanan saya nekuk ke dalam waktu mendarat main basket, langsung bengkak dan agak biru, masih takut dipakai napak.&quot;</p>"
+              ],
+              [
+                "<p>Diagnosis</p>",
+                "<p>Ankle Sprain Lateral Grade II Dekstra (Robekan Parsial Ligamen Talofibular Anterior / ATFL) — SKDI 3A. Diagnosis Banding (urut dari paling mungkin): 1. Fraktur maleolus lateralis (fibula distal); 2. Fraktur avulsi basis metatarsal V; 3. Ankle sprain Grade III (robekan total ligamen).</p>"
+              ]
+            ]
+          },
+          {
+            "title": "Pemeriksaan Fisik, Penunjang & Tata Laksana",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>1. Keadaan Umum dan Tanda Vital</p>",
+                "<p>Kesadaran: Compos Mentis (GCS E4V5M6), tampak sakit ringan–sedang. TD: 120/78 mmHg, Nadi: 84 x/menit reguler, RR: 18 x/menit, Suhu: 36,6 °C, SpO2: 99%.</p>"
+              ],
+              [
+                "<p>2. Pemeriksaan Fisik (Head-to-Toe)</p>",
+                "<p>Kepala/leher, toraks, abdomen, dan ekstremitas lain dalam batas normal.</p>"
+              ],
+              [
+                "<p>3. Status Lokalis: Regio Ankle Dekstra</p>",
+                "<p>Look: Bengkak sedang dan ekimosis ringan pada anterolateral pergelangan kaki kanan, deformitas tulang (-), luka terbuka (-). Feel: Nyeri tekan lokal hebat (+) pada ligamen ATFL &amp; CFL anterior-inferior maleolus lateralis; nyeri tekan tulang tepi posterior maleolus lateralis/medialis (-), basis metatarsal V (-), navikular (-); krepitasi (-); pulsasi a. dorsalis pedis kuat, CRT &lt; 2 detik. Move: Inversi pasif sangat nyeri; anterior drawer test (+ ringan/laksitas parsial).</p>"
+              ],
+              [
+                "<p>4. Laboratorium Darah Rutin &amp; Kimia Darah</p>",
+                "<p>Tidak diindikasikan.</p>"
+              ],
+              [
+                "<p>5. Pemeriksaan Penunjang Spesifik</p>",
+                "<p>Foto X-Ray Ankle Dekstra proyeksi AP dan Lateral (dilakukan untuk menyingkirkan fraktur karena nyeri &amp; bengkak nyata): Tampak pembengkakan jaringan lunak (soft tissue swelling) pada sisi lateral pergelangan kaki kanan; korteks os tibia distal, os fibula distal, talus, dan kalkaneus tampak intak, tidak tampak garis fraktur maupun dislokasi.</p>"
+              ],
+              [
+                "<p>6. Tata Laksana Awal &amp; Edukasi (PRINSIP PRICE + Balut Elastis)</p>",
+                "<p>Pembalutan elastis (elastic bandage teknik angka delapan / figure-of-eight) yang rapi, tidak kendor dan tidak terlalu ketat; cek CRT dan pulsasi a. dorsalis pedis sebelum &amp; sesudah pembalutan; prinsip PRICE (Protection dengan ankle brace/bebat, Rest kurangi beban, Ice kompres es 15–20 menit tiap 2–3 jam dalam 48 jam pertama, Compression, Elevation di atas level jantung); analgetik (ibuprofen 400 mg 3x1 sesudah makan atau parasetamol 500 mg). KIE: jangan diurut keras, latihan ROM bertahap setelah nyeri mereda, kontrol ulang bila nyeri/bengkak memburuk atau tidak membaik dalam 5–7 hari.</p>"
+              ],
+              [
+                "<p>7. Cara Diagnosis &amp; Kriteria Diagnostik</p>",
+                "<p>Trauma inversi dengan bengkak, ekimosis, nyeri tekan lokal ligamen ATFL/CFL, laksitas parsial ringan pada anterior drawer test, dan X-Ray ankle AP-Lateral tanpa garis fraktur (hanya soft tissue swelling).</p>"
+              ]
+            ]
+          }
+        ],
+        "images": [
+          {
+            "src": "https://www.researchgate.net/publication/255987447/figure/fig1/AS:267707836792880@1440837930654/AP-and-lateral-X-ray-right-ankle-with-soft-tissue-swelling.png",
+            "caption": "X-Ray Ankle Dekstra AP & Lateral: Pembengkakan jaringan lunak lateral tanpa garis fraktur (tulang tibia, fibula, dan talus intak)."
+          }
+        ]
+      },
+      {
+        "id": "kms-23",
+        "block": "KMS",
+        "blockLabel": "Blok KMS (Muskuloskeletal)",
+        "num": 23,
+        "title": "Muscle Strain Otot Gastrocnemius Grade II Dekstra (Tennis Leg)",
+        "skdi": "3A (Trauma otot / jaringan lunak)",
+        "category": "Cedera Otot Betis · Puskesmas / IGD RS",
+        "patientHint": "Tn. Hendrianto",
+        "complaint": "Nyeri tajam mendadak di betis kanan seperti ditendang saat bermain bulu tangkis",
+        "tables": [
+          {
+            "title": "Anamnesis & Diagnosis",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>Nama</p>",
+                "<p>Tn. Hendrianto</p>"
+              ],
+              [
+                "<p>Umur</p>",
+                "<p>36 Tahun</p>"
+              ],
+              [
+                "<p>Jenis kelamin</p>",
+                "<p>Laki-laki</p>"
+              ],
+              [
+                "<p>Alamat</p>",
+                "<p>Jln. Pramuka Komplek Rahayu No. 12, Banjarmasin</p>"
+              ],
+              [
+                "<p>Pekerjaan</p>",
+                "<p>Pegawai bank</p>"
+              ],
+              [
+                "<p>Setting layanan</p>",
+                "<p>Puskesmas / Klinik Pratama</p>"
+              ],
+              [
+                "<p>Keluhan utama</p>",
+                "<p>Nyeri tajam mendadak di betis kanan saat bermain bulu tangkis</p>"
+              ],
+              [
+                "<p>Mulai kapan</p>",
+                "<p>Sejak ± 3 jam yang lalu</p>"
+              ],
+              [
+                "<p>Berapa sering</p>",
+                "<p>Terus-menerus, memberat hebat saat jinjit atau dorsofleksi kaki</p>"
+              ],
+              [
+                "<p>Sifat munculnya</p>",
+                "<p>Akut mendadak saat kontraksi eksentrik cepat</p>"
+              ],
+              [
+                "<p>Durasi</p>",
+                "<p>± 3 jam</p>"
+              ],
+              [
+                "<p>Sifat keluhan</p>",
+                "<p>Nyeri terasa sangat tajam seperti tertarik/terobek atau seperti terkena lemparan benda keras (skala 7/10) di bagian tengah-atas betis kanan sebelah dalam. Muncul mendadak saat menolak kuat mengejar kok tanpa pemanasan cukup. Pasien masih bisa menapak pelan dengan tumit tetapi tidak mampu berjinjit.</p>"
+              ],
+              [
+                "<p>Lokasi</p>",
+                "<p>Posterior-medial betis kanan (musculotendinous junction kaput medial otot gastrocnemius)</p>"
+              ],
+              [
+                "<p>Hubungan dengan fungsi fisiologis</p>",
+                "<p>Tidak ada demam, sesak napas, atau nyeri dada.</p>"
+              ],
+              [
+                "<p>Akibat terhadap aktivitas</p>",
+                "<p>Berjalan sangat pincang dan harus menghentikan olahraga.</p>"
+              ],
+              [
+                "<p>Upaya yang dilakukan</p>",
+                "<p>Sudah istirahat duduk dan mengompres air dingin sebentar; belum diurut dan belum minum obat.</p>"
+              ],
+              [
+                "<p>Penyakit serupa</p>",
+                "<p>Belum pernah mengalami cedera betis serupa sebelumnya.</p>"
+              ],
+              [
+                "<p>Penyakit lain</p>",
+                "<p>Tidak ada riwayat penggunaan antibiotik fluorokuinolon, kortikosteroid, diabetes, atau riwayat DVT/varises berat.</p>"
+              ],
+              [
+                "<p>Riwayat penyakit keluarga</p>",
+                "<p>Tidak ada riwayat gangguan pembekuan darah di keluarga.</p>"
+              ],
+              [
+                "<p>Keluhan penyerta</p>",
+                "<p>Bengkak ringan dan rasa tegang di betis kanan atas-tengah. Tidak ada celah kosong di atas tumit belakang, tidak ada kemerahan/panas difus seluruh tungkai bawah.</p>"
+              ],
+              [
+                "<p>Kalimat yang harus dimunculkan</p>",
+                "<p>&quot;Dok, pas saya mau loncat ngejar kok tadi, betis kanan saya tiba-tiba nyeri tajam kayak ditendang dari belakang, sekarang sakit banget kalau mau jinjit.&quot;</p>"
+              ],
+              [
+                "<p>Diagnosis</p>",
+                "<p>Muscle Strain Otot Gastrocnemius Kaput Medial Grade II Dekstra (Tennis Leg) — SKDI 3A. Diagnosis Banding (urut dari paling mungkin): 1. Ruptur tendon Achilles; 2. Deep Vein Thrombosis (DVT) tungkai bawah; 3. Fraktur stres / avulsi os tibia-fibula.</p>"
+              ]
+            ]
+          },
+          {
+            "title": "Pemeriksaan Fisik, Penunjang & Tata Laksana",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>1. Keadaan Umum dan Tanda Vital</p>",
+                "<p>Kesadaran: Compos Mentis (GCS E4V5M6), tampak sakit sedang berjalan pincang. TD: 124/80 mmHg, Nadi: 86 x/menit reguler, RR: 18 x/menit, Suhu: 36,6 °C, SpO2: 99%.</p>"
+              ],
+              [
+                "<p>2. Pemeriksaan Fisik (Head-to-Toe)</p>",
+                "<p>Kepala/leher, toraks, abdomen dalam batas normal.</p>"
+              ],
+              [
+                "<p>3. Status Lokalis: Regio Cruris Posterior Dekstra</p>",
+                "<p>Look: Bengkak lokal ringan dan ekimosis samar di posteromedial betis kanan (proksimal dari tendon Achilles), deformitas tulang (-), luka terbuka (-). Feel: Nyeri tekan fokal (+) pada musculotendinous junction kaput medial gastrocnemius kanan; tendon Achilles teraba utuh dan tidak terdapat celah/gap di atas kalkaneus; krepitasi tulang (-); pulsasi a. dorsalis pedis &amp; a. tibialis posterior kuat, CRT &lt; 2 detik. Move &amp; Tes Khusus: Dorsofleksi pasif &amp; plantarfleksi melawan tahanan memicu nyeri tajam di betis (kekuatan 4/5 karena nyeri); Thompson test NEGATIF (plantarfleksi kaki tetap muncul saat betis diremas — menyingkirkan ruptur total tendon Achilles).</p>"
+              ],
+              [
+                "<p>4. Laboratorium Darah Rutin &amp; Kimia Darah</p>",
+                "<p>Tidak rutin diperlukan (kecuali bila curiga DVT → D-dimer).</p>"
+              ],
+              [
+                "<p>5. Pemeriksaan Penunjang Spesifik</p>",
+                "<p>Foto X-Ray Cruris Dekstra AP-Lateral (untuk menyingkirkan fraktur tulang/avulsi): Korteks os tibia dan os fibula dekstra intak, tidak tampak garis fraktur maupun lesi tulang. USG Muskuloskeletal betis (bila tersedia): Robekan parsial serabut kaput medial m. gastrocnemius dengan hematoma lokal kecil, tendon Achilles intak.</p>"
+              ],
+              [
+                "<p>6. Tata Laksana Awal &amp; Edukasi (PRINSIP PRICE + Balut Kompresi)</p>",
+                "<p>Pembalutan kompresi elastis (elastic bandage) dari distal ke proksimal betis secara rapi tanpa mengganggu sirkulasi (cek CRT &amp; a. dorsalis pedis sebelum/sesudah); prinsip PRICE (Protection/hindari beban berat, Rest istirahatkan olahraga 2–4 minggu, Ice kompres es 15–20 menit tiap 2–3 jam pada 48–72 jam pertama, Compression, Elevation); analgetik (parasetamol 500–1000 mg atau ibuprofen 400 mg 3x1 sesudah makan). KIE: JANGAN dipijat/diurut pada fase akut (memperberat perdarahan/hematoma otot), pemanasan memadai sebelum olahraga, rujuk/kontrol bila betis makin bengkak tegang keras, hangat merah luas, atau sesak (waspada DVT/kompartemen).</p>"
+              ],
+              [
+                "<p>7. Cara Diagnosis &amp; Kriteria Diagnostik</p>",
+                "<p>Onset mendadak nyeri tajam betis posteromedial saat kontraksi eksentrik, nyeri tekan fokal pada musculotendinous junction gastrocnemius, Thompson test negatif (tendon Achilles intak), dan X-Ray cruris normal tanpa fraktur.</p>"
+              ]
+            ]
+          }
+        ],
+        "images": [
+          {
+            "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Lower_Leg_Tib_Fib_Right_x-ray_0000_-_no_info.jpg?width=800",
+            "caption": "X-Ray Cruris Dekstra: Tulang tibia dan fibula tampak intak tanpa garis fraktur (menyingkirkan fraktur tulang pada cedera jaringan lunak/strain betis)."
+          }
+        ]
+      },
+      {
+        "id": "kms-24",
+        "block": "KMS",
+        "blockLabel": "Blok KMS (Muskuloskeletal)",
+        "num": 24,
+        "title": "Wrist Injury — Fraktur Distal Radius (Colles Fracture) Dekstra",
+        "skdi": "3B (Fraktur tertutup)",
+        "category": "Cedera Pergelangan Tangan · IGD RS / Puskesmas",
+        "patientHint": "Ny. Hj. Siti Aminah",
+        "complaint": "Pergelangan tangan kanan nyeri hebat, bengkak, dan tampak bengkok seperti garpu setelah jatuh menumpu tangan",
+        "tables": [
+          {
+            "title": "Anamnesis & Diagnosis",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>Nama</p>",
+                "<p>Ny. Hj. Siti Aminah</p>"
+              ],
+              [
+                "<p>Umur</p>",
+                "<p>58 Tahun</p>"
+              ],
+              [
+                "<p>Jenis kelamin</p>",
+                "<p>Perempuan</p>"
+              ],
+              [
+                "<p>Alamat</p>",
+                "<p>Jln. Belitung Darat No. 33, Banjarmasin</p>"
+              ],
+              [
+                "<p>Pekerjaan</p>",
+                "<p>Ibu rumah tangga</p>"
+              ],
+              [
+                "<p>Setting layanan</p>",
+                "<p>IGD Rumah Sakit</p>"
+              ],
+              [
+                "<p>Keluhan utama</p>",
+                "<p>Nyeri hebat, bengkak, dan bengkok pada pergelangan tangan kanan</p>"
+              ],
+              [
+                "<p>Mulai kapan</p>",
+                "<p>Sejak ± 1 jam yang lalu</p>"
+              ],
+              [
+                "<p>Berapa sering</p>",
+                "<p>Terus-menerus hebat, bertambah berat bila jari atau pergelangan tangan digerakkan</p>"
+              ],
+              [
+                "<p>Sifat munculnya</p>",
+                "<p>Akut mendadak pascatrauma (FOOSH — Fall On Outstretched Hand)</p>"
+              ],
+              [
+                "<p>Durasi</p>",
+                "<p>± 1 jam</p>"
+              ],
+              [
+                "<p>Sifat keluhan</p>",
+                "<p>Nyeri terasa sangat tajam dan berdenyut (skala 8/10) di pergelangan tangan kanan setelah pasien terpeleset di lantai kamar mandi dan menahan badan dengan telapak tangan kanan dalam posisi ekstensi. Pergelangan tangan langsung membengkak dan tampak menonjol ke arah punggung tangan.</p>"
+              ],
+              [
+                "<p>Lokasi</p>",
+                "<p>Regio pergelangan tangan (distal antebrachium / wrist) dekstra</p>"
+              ],
+              [
+                "<p>Hubungan dengan fungsi fisiologis</p>",
+                "<p>Tidak ada pingsan, nyeri kepala, nyeri panggul, atau sesak napas.</p>"
+              ],
+              [
+                "<p>Akibat terhadap aktivitas</p>",
+                "<p>Tidak mampu menggerakkan pergelangan tangan kanan maupun menggenggam benda.</p>"
+              ],
+              [
+                "<p>Upaya yang dilakukan</p>",
+                "<p>Pasien langsung menopang tangan kanannya dengan kain dan diantar anak ke IGD tanpa diurut.</p>"
+              ],
+              [
+                "<p>Penyakit serupa</p>",
+                "<p>Belum pernah mengalami patah tulang sebelumnya.</p>"
+              ],
+              [
+                "<p>Penyakit lain</p>",
+                "<p>Menopause sejak usia 50 tahun (faktor risiko osteoporosis). Hipertensi ringan terkontrol amlodipin 5 mg. Tidak ada alergi obat.</p>"
+              ],
+              [
+                "<p>Riwayat penyakit keluarga</p>",
+                "<p>Ibu pasien pernah mengalami patah tulang panggul di usia lanjut.</p>"
+              ],
+              [
+                "<p>Keluhan penyerta</p>",
+                "<p>Bengkak nyata di pergelangan tangan kanan. Tidak ada luka terbuka; jari-jari tangan kanan tidak kebas/kesemutan berat (waspada kompresi n. medianus) dan ujung jari hangat merah muda.</p>"
+              ],
+              [
+                "<p>Kalimat yang harus dimunculkan</p>",
+                "<p>&quot;Dok, saya tadi kepleset di kamar mandi terus tangan kanan saya dipakai nahan jatuh, langsung bengkak dan bentuk pergelangannya agak bengkok ke atas.&quot;</p>"
+              ],
+              [
+                "<p>Diagnosis</p>",
+                "<p>Fraktur Tertutup Distal Os Radius Dekstra dengan Angulasi Dorsal (Colles Fracture) — SKDI 3B. Diagnosis Banding (urut dari paling mungkin): 1. Fraktur Smith (angulasi volar) / fraktur Barton; 2. Fraktur os skafoid / dislokasi tulang karpal (perilunate); 3. Wrist sprain berat.</p>"
+              ]
+            ]
+          },
+          {
+            "title": "Pemeriksaan Fisik, Penunjang & Tata Laksana",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>1. Keadaan Umum dan Tanda Vital</p>",
+                "<p>Kesadaran: Compos Mentis (GCS E4V5M6), tampak sakit sedang menahan nyeri. TD: 135/85 mmHg, Nadi: 90 x/menit reguler, RR: 18 x/menit, Suhu: 36,6 °C, SpO2: 99%.</p>"
+              ],
+              [
+                "<p>2. Pemeriksaan Fisik (Head-to-Toe)</p>",
+                "<p>Kepala/leher, toraks, abdomen, dan panggul/ekstremitas bawah dalam batas normal (tidak ada cedera penyerta).</p>"
+              ],
+              [
+                "<p>3. Status Lokalis: Regio Wrist / Antebrachium Distal Dekstra</p>",
+                "<p>Look: Bengkak nyata dan deformitas khas berupa angulasi dorsal pada pergelangan tangan kanan (dinner fork deformity), luka terbuka (-), ujung jari merah muda. Feel: Nyeri tekan tulang hebat (+) pada distal os radius (± 2 cm proksimal sendi radiokarpal), krepitasi (+); nyeri tekan anatomical snuffbox sulit dibedakan karena bengkak; pulsasi a. radialis kuat, CRT &lt; 2 detik, sensasi distribusi n. medianus (jari I–III &amp; setengah radial IV) masih baik. Move: ROM fleksi-ekstensi pergelangan tangan dan pronasi-supinasi terbatas berat karena nyeri.</p>"
+              ],
+              [
+                "<p>4. Laboratorium Darah Rutin &amp; Kimia Darah</p>",
+                "<p>Hb 12,6 g/dL, Leukosit 8.100 /µL, Trombosit 275.000 /µL (persiapan bila tindakan).</p>"
+              ],
+              [
+                "<p>5. Pemeriksaan Penunjang Spesifik</p>",
+                "<p>Foto X-Ray Wrist / Antebrachium Distal Dekstra proyeksi AP dan Lateral: Tampak garis fraktur transversal komplit ekstraartikular pada metafisis distal os radius dekstra dengan pergeseran dan angulasi ke arah dorsal (gambaran klasik Colles fracture).</p>"
+              ],
+              [
+                "<p>6. Tata Laksana Awal &amp; Edukasi (SKDI 3B — Stabilisasi &amp; Rujuk Sp.OT)</p>",
+                "<p>Imobilisasi balut bidai lengan bawah melewati sendi pergelangan tangan (2 papan bidai terbalut padding + mitela / arm sling), cek NVD (CRT, pulsasi a. radialis, sensasi n. medianus) sebelum &amp; sesudah pembidaian, elevasi tangan, analgetik (parasetamol/ketorolac sesuai kondisi lambung &amp; TD), konsul/rujuk Sp.OT untuk reposisi tertutup + gips (cast) atau ORIF. KIE: jangan diurut/ditarik sendiri, pantau tanda bahaya (jari makin bengkak pucat, dingin, atau kesemutan/kebas hebat), serta edukasi pencegahan jatuh di kamar mandi &amp; evaluasi risiko osteoporosis pascamenopause.</p>"
+              ],
+              [
+                "<p>7. Cara Diagnosis &amp; Kriteria Diagnostik</p>",
+                "<p>Trauma FOOSH pada usia lanjut/pascamenopause dengan dinner fork deformity, nyeri tekan tulang distal radius, krepitasi, dan konfirmasi X-Ray wrist AP-Lateral menunjukkan fraktur distal radius dengan dorsal displacement/angulation.</p>"
+              ]
+            ]
+          }
+        ],
+        "images": [
+          {
+            "src": "https://www.researchgate.net/publication/280585394/figure/fig2/AS:267391783403533@1440762577266/Colles-fracture-Lateral-a-and-AP-b-wrist-radiographs-Transverse-distal-radial.png",
+            "caption": "X-Ray Wrist Lateral (A) & AP (B): Fraktur transversal distal os radius dengan angulasi dorsal (Colles fracture)."
+          }
+        ]
+      },
+      {
+        "id": "kms-25",
+        "block": "KMS",
+        "blockLabel": "Blok KMS (Muskuloskeletal)",
+        "num": 25,
+        "title": "Fraktur Tertutup 1/3 Proksimal Os Ulna Sinistra (Monteggia)",
+        "skdi": "3B (Fraktur tertutup)",
+        "category": "Ekstremitas Superior · IGD RS",
+        "patientHint": "Tn. Wahyu Nugroho",
+        "complaint": "Lengan bawah kiri bagian atas dekat siku nyeri hebat, bengkak, dan tidak dapat diluruskan pasca-terbentur",
+        "tables": [
+          {
+            "title": "Anamnesis & Diagnosis",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>Nama</p>",
+                "<p>Tn. Wahyu Nugroho</p>"
+              ],
+              [
+                "<p>Umur</p>",
+                "<p>27 Tahun</p>"
+              ],
+              [
+                "<p>Jenis kelamin</p>",
+                "<p>Laki-laki</p>"
+              ],
+              [
+                "<p>Alamat</p>",
+                "<p>Jln. Cempaka Besar No. 16, Banjarmasin</p>"
+              ],
+              [
+                "<p>Pekerjaan</p>",
+                "<p>Teknisi jaringan</p>"
+              ],
+              [
+                "<p>Setting layanan</p>",
+                "<p>IGD Rumah Sakit</p>"
+              ],
+              [
+                "<p>Keluhan utama</p>",
+                "<p>Nyeri hebat dan bengkak pada lengan bawah kiri bagian atas dekat siku</p>"
+              ],
+              [
+                "<p>Mulai kapan</p>",
+                "<p>Sejak ± 1 jam yang lalu</p>"
+              ],
+              [
+                "<p>Berapa sering</p>",
+                "<p>Terus-menerus hebat, memberat bila siku atau lengan bawah digerakkan</p>"
+              ],
+              [
+                "<p>Sifat munculnya</p>",
+                "<p>Akut mendadak pascatrauma tumpul langsung</p>"
+              ],
+              [
+                "<p>Durasi</p>",
+                "<p>± 1 jam</p>"
+              ],
+              [
+                "<p>Sifat keluhan</p>",
+                "<p>Nyeri terasa sangat tajam dan berdenyut (skala 8/10) pada sisi belakang-atas lengan bawah kiri dekat lipat siku setelah terpeleset dan lengan bawah kiri terbentur keras tepi trotoar dalam posisi menahan badan. Pasien menopang lengan kirinya dengan tangan kanan dan sama sekali tidak sanggup menekuk, meluruskan, atau memutar lengan bawah.</p>"
+              ],
+              [
+                "<p>Lokasi</p>",
+                "<p>Regio antebrachium proksimal (1/3 proksimal os ulna) dan sendi siku sinistra</p>"
+              ],
+              [
+                "<p>Hubungan dengan fungsi fisiologis</p>",
+                "<p>Tidak ada pingsan, nyeri kepala, sesak napas, atau nyeri dada.</p>"
+              ],
+              [
+                "<p>Akibat terhadap aktivitas</p>",
+                "<p>Tidak mampu menggerakkan sendi siku dan lengan bawah kiri sama sekali.</p>"
+              ],
+              [
+                "<p>Upaya yang dilakukan</p>",
+                "<p>Belum dibidai, belum diurut, dan belum minum obat antinyeri.</p>"
+              ],
+              [
+                "<p>Penyakit serupa</p>",
+                "<p>Belum pernah mengalami patah tulang sebelumnya.</p>"
+              ],
+              [
+                "<p>Penyakit lain</p>",
+                "<p>Tidak ada riwayat penyakit kronis, diabetes, atau alergi obat.</p>"
+              ],
+              [
+                "<p>Riwayat penyakit keluarga</p>",
+                "<p>Tidak ada riwayat kelainan tulang/pembekuan darah di keluarga.</p>"
+              ],
+              [
+                "<p>Keluhan penyerta</p>",
+                "<p>Bengkak cepat di siku dan lengan bawah kiri bagian atas. Tidak ada luka terbuka; jari tangan kiri masih hangat merah muda, tidak kebas, dan masih mampu meluruskan jari/ibu jari (ekstensi MCP baik — menyingkirkan cedera n. interosseus posterior).</p>"
+              ],
+              [
+                "<p>Kalimat yang harus dimunculkan</p>",
+                "<p>&quot;Dok, lengan kiri atas dekat siku saya terbentur keras trotoar tadi, langsung bengkak bengkok dan sama sekali tidak bisa ditekuk atau diputar.&quot;</p>"
+              ],
+              [
+                "<p>Diagnosis</p>",
+                "<p>Fraktur Tertutup 1/3 Proksimal Os Ulna Sinistra disertai Dislokasi Kaput Radius (Fraktur-Dislokasi Monteggia) — SKDI 3B. Diagnosis Banding (urut dari paling mungkin): 1. Fraktur terisolasi diafisis ulna (nightstick fracture); 2. Fraktur olekranon / kaput radius; 3. Fraktur kedua tulang antebrachium (radius-ulna).</p>"
+              ]
+            ]
+          },
+          {
+            "title": "Pemeriksaan Fisik, Penunjang & Tata Laksana",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>1. Keadaan Umum dan Tanda Vital</p>",
+                "<p>Kesadaran: Compos Mentis (GCS E4V5M6), tampak sakit sedang–berat menahan nyeri. TD: 126/80 mmHg, Nadi: 94 x/menit reguler, RR: 18 x/menit, Suhu: 36,6 °C, SpO2: 99%.</p>"
+              ],
+              [
+                "<p>2. Pemeriksaan Fisik (Head-to-Toe)</p>",
+                "<p>Primary survey ABCDE stabil; kepala/leher, toraks, abdomen, dan ekstremitas lain dalam batas normal.</p>"
+              ],
+              [
+                "<p>3. Status Lokalis: Regio Antebrachium Proksimal &amp; Cubiti Sinistra</p>",
+                "<p>Look: Tampak bengkak nyata di sisi posterior-proksimal lengan bawah kiri dan sendi siku, deformitas angulasi pada 1/3 proksimal ulna, luka terbuka (-), warna jari merah muda. Feel: Nyeri tekan hebat (+) dan krepitasi (+) pada 1/3 proksimal os ulna sinistra, disertai nyeri tekan dan tonjolan abnormal kaput radius di sisi anterior siku; pulsasi a. radialis &amp; a. ulnaris kuat, CRT &lt; 2 detik; sensasi jari dan motorik ekstensi jari/ibu jari (n. interosseus posterior / cabang n. radialis) masih baik. Move: Fleksi-ekstensi siku dan pronasi-supinasi antebrachium terbatas berat karena nyeri.</p>"
+              ],
+              [
+                "<p>4. Laboratorium Darah Rutin &amp; Kimia Darah</p>",
+                "<p>Hb 14,3 g/dL, Leukosit 8.900 /µL, Trombosit 258.000 /µL (persiapan pra-tindakan).</p>"
+              ],
+              [
+                "<p>5. Pemeriksaan Penunjang Spesifik</p>",
+                "<p>Usulkan foto X-Ray Antebrachium &amp; Cubiti (Siku) Sinistra proyeksi AP dan Lateral (wajib mencakup 2 sendi: siku dan pergelangan tangan!). Hasil: Tampak garis fraktur komplit pada 1/3 proksimal diafisis os ulna sinistra dengan angulasi anterior disertai dislokasi kaput os radius ke arah anterior (garis radiokapitular terputus — gambaran klasik Fraktur-Dislokasi Monteggia tipe Bado I).</p>"
+              ],
+              [
+                "<p>6. Tata Laksana Awal &amp; Edukasi (SKDI 3B — Stabilisasi &amp; Konsul Sp.OT)</p>",
+                "<p>Imobilisasi balut bidai melewati 2 sendi (sendi siku hingga pergelangan tangan dengan 2 papan bidai terbalut padding) + mitela (arm sling); cek NVD (CRT, pulsasi a. radialis, dan fungsi n. interosseus posterior/ekstensi jari) sebelum &amp; sesudah pembidaian; analgetik (ketorolac 30 mg IV atau parasetamol/ibuprofen oral); konsul segera Sp.OT untuk tatalaksana definitif (ORIF platina ulna + reduksi kaput radius). KIE: jangan diurut/ditarik sendiri, pantau tanda bahaya (jari sulit diluruskan/kebas, pucat, dingin, nyeri makin tegang).</p>"
+              ],
+              [
+                "<p>7. Cara Diagnosis &amp; Kriteria Diagnostik</p>",
+                "<p>Trauma langsung lengan bawah proksimal dengan nyeri tekan/krepitasi 1/3 proksimal ulna + nyeri/deformitas siku, dikonfirmasi X-Ray antebrachium &amp; siku AP-Lateral (fraktur 1/3 proksimal ulna + dislokasi kaput radius / terputusnya garis radiokapitular) serta evaluasi wajib n. interosseus posterior.</p>"
+              ]
+            ]
+          }
+        ],
+        "images": [
+          {
+            "src": "https://www.researchgate.net/publication/280585394/figure/fig5/AS:267625104146460@1440818205900/Monteggia-fracture-PA-a-and-lateral-b-radiographs-of-the-forearm-demonstrate.png",
+            "caption": "X-Ray Antebrachium & Siku Sinistra AP (A) & Lateral (B): Fraktur 1/3 proksimal os ulna disertai dislokasi kaput radius (Fraktur-Dislokasi Monteggia)."
+          }
+        ]
       }
     ]
   },
   {
     "code": "KSI",
     "label": "Blok KSI (Kulit, Mata & THT)",
-    "count": 13,
+    "count": 14,
     "scenarios": [
       {
         "id": "ksi-01",
@@ -5113,13 +5749,162 @@
             "caption": "Foto klinis 5. Sumber: Wikimedia Commons (Adenoviral keratoconjunctivitis)."
           }
         ]
+      },
+      {
+        "id": "ksi-14",
+        "block": "KSI",
+        "blockLabel": "Blok KSI (Kulit, Mata & THT)",
+        "num": 14,
+        "title": "Morbus Hansen / Lepra (Kusta Tipe Pausibasiler / PB)",
+        "skdi": "4A (Sistem Integumen — Lepra)",
+        "category": "Kulit (Kronis/Infeksi)",
+        "patientHint": "Tn. Suryadi",
+        "complaint": "Bercak putih mati rasa di leher belakang dan lengan atas sejak 6 bulan lalu",
+        "tables": [
+          {
+            "title": "Anamnesis & Diagnosis",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>Nama</p>",
+                "<p>Tn. Suryadi</p>"
+              ],
+              [
+                "<p>Umur</p>",
+                "<p>38 Tahun</p>"
+              ],
+              [
+                "<p>Jenis kelamin</p>",
+                "<p>Laki-laki</p>"
+              ],
+              [
+                "<p>Alamat</p>",
+                "<p>Jln. Alalak Selatan No. 28, Banjarmasin</p>"
+              ],
+              [
+                "<p>Pekerjaan</p>",
+                "<p>Buruh pelabuhan</p>"
+              ],
+              [
+                "<p>Keluhan utama</p>",
+                "<p>Bercak putih mati rasa di leher belakang dan lengan atas kanan</p>"
+              ],
+              [
+                "<p>Mulai kapan</p>",
+                "<p>Sejak ± 6 bulan yang lalu</p>"
+              ],
+              [
+                "<p>Berapa sering</p>",
+                "<p>Menetap dan meluas perlahan</p>"
+              ],
+              [
+                "<p>Sifat munculnya</p>",
+                "<p>Kronis (berkembang perlahan tanpa keluhan gatal/nyeri)</p>"
+              ],
+              [
+                "<p>Durasi</p>",
+                "<p>± 6 bulan</p>"
+              ],
+              [
+                "<p>Sifat keluhan</p>",
+                "<p>Bercak berwarna lebih pucat dari kulit sekitar, tidak terasa gatal meski berkeringat, dan kulit di area bercak terasa tebal/baal bila disentuh atau terkena panas. Pasien baru menyadari ketika digigit nyamuk atau tersentuh ujung sisir tidak terasa sakit pada bercak tersebut.</p>"
+              ],
+              [
+                "<p>Lokasi</p>",
+                "<p>Regio colli posterior (leher belakang) dan regio brachium dekstra (jumlah total 2 lesi, asimetris)</p>"
+              ],
+              [
+                "<p>Hubungan dengan fungsi fisiologis</p>",
+                "<p>Tidak mengganggu tidur, tidak ada demam, tidak ada nyeri sendi hebat atau benjolan merah nyeri (menyingkirkan reaksi ENL).</p>"
+              ],
+              [
+                "<p>Akibat terhadap aktivitas</p>",
+                "<p>Masih dapat bekerja normal, namun pasien merasa khawatir karena bercak tidak kunjung sembuh dan kadang jari kelingking kanan terasa sedikit kesemutan ringan.</p>"
+              ],
+              [
+                "<p>Upaya yang dilakukan</p>",
+                "<p>Sudah membeli salep ketokonazol/mikonazol bebas di apotek selama 2 bulan karena dikira panu, namun bercak sama sekali tidak membaik.</p>"
+              ],
+              [
+                "<p>Penyakit serupa</p>",
+                "<p>Belum pernah mengalami keluhan serupa sebelumnya.</p>"
+              ],
+              [
+                "<p>Penyakit lain</p>",
+                "<p>Tidak ada riwayat diabetes melitus, hipertensi, alergi obat, maupun konsumsi steroid jangka panjang.</p>"
+              ],
+              [
+                "<p>Riwayat penyakit keluarga / kontak</p>",
+                "<p>Tetangga satu kompleks dan rekan kerja pasien 2 tahun lalu pernah menjalani pengobatan kusta/lepra selama 6–12 bulan.</p>"
+              ],
+              [
+                "<p>Keluhan penyerta</p>",
+                "<p>Kulit di atas bercak terasa lebih kering (anhidrosis) dan rambut halus di area bercak berkurang. Tidak ada mata merah/lagoftalmus, tidak ada kelemahan kaki (drop foot) maupun luka ulkus di telapak kaki.</p>"
+              ],
+              [
+                "<p>Riwayat kebiasaan</p>",
+                "<p>Tinggal di lingkungan padat penduduk dengan ventilasi rumah kurang baik.</p>"
+              ],
+              [
+                "<p>Kalimat yang harus dimunculkan</p>",
+                "<p>&quot;Dok, bercak putih di leher belakang saya ini sudah 6 bulan, nggak gatal sama sekali tapi kalau disentuh rasanya kebas/mati rasa, diobati obat panu juga nggak hilang.&quot;</p>"
+              ],
+              [
+                "<p>Diagnosis</p>",
+                "<p>Morbus Hansen / Lepra (Kusta Tipe Pausibasiler / PB — ≤ 5 lesi, 1 saraf tepi terlibat, BTA negatif) — SKDI 4A. Diagnosis Banding (urut dari paling mungkin): 1. Pitiriasis versikolor (panu); 2. Pitiriasis alba / vitiligo; 3. Tinea korporis / dermatitis seboroik.</p>"
+              ]
+            ]
+          },
+          {
+            "title": "Pemeriksaan Fisik, Status Dermatologi, Penunjang & Tata Laksana",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>1. Keadaan Umum dan Tanda Vital</p>",
+                "<p>Kesadaran: Compos Mentis (GCS E4V5M6), tampak sehat. TD: 120/80 mmHg, Nadi: 78 x/menit reguler, RR: 18 x/menit, Suhu: 36,6 °C.</p>"
+              ],
+              [
+                "<p>2. Pemeriksaan Fisik (Head-to-Toe)</p>",
+                "<p>Kepala/leher (madarosis -, lagoftalmus -), toraks &amp; abdomen dalam batas normal, ekstremitas akral hangat, ulkus plantar (-), claw hand (-), drop foot (-).</p>"
+              ],
+              [
+                "<p>3. Status Dermatologi &amp; Saraf Tepi (Sesuai Modul KSI)</p>",
+                "<p>1) Lokasi: Regio colli posterior dan regio brachium dekstra; 2) Efloresensi primer: Makula hingga plak hipopigmentasi; 3) Ukuran: Numular hingga plakat (diameter ± 4–6 cm); 4) Batas: Tegas (sirkumskrip); 5) Bentuk/konfigurasi: Bulat-oval, permukaan kering (anhidrosis) dengan skuama halus minimal; 6) Distribusi: Asimetris, jumlah 2 lesi (≤ 5 lesi = tipe PB); 7) Uji sensibilitas &amp; saraf tepi: Hipoestesi/anestesi positif pada tes raba kapas, tes nyeri jarum tumpul/tajam, dan tes suhu panas/dingin di dalam lesi; palpasi saraf tepi menunjukkan penebalan ringan n. ulnaris dekstra tanpa nyeri tekan hebat (1 saraf tepi).</p>"
+              ],
+              [
+                "<p>4. Pemeriksaan Penunjang Spesifik</p>",
+                "<p>Usulkan pemeriksaan BTA kerokan jaringan kulit (Slit-Skin Smear / SSS) dari cuping telinga dan tepi lesi dengan pewarnaan Ziehl-Neelsen: Indeks Bakteri (IB) = 0 (negatif, mendukung tipe PB). Pemeriksaan KOH 10%: negatif (menyingkirkan pitiriasis versikolor/tinea).</p>"
+              ],
+              [
+                "<p>5. Tata Laksana (SKDI 4A — MDT-PB WHO)</p>",
+                "<p>Regimen MDT-PB dewasa selama 6 bulan (6 blister, maksimal diselesaikan dalam 9 bulan): Rifampisin 600 mg diminum 1 kali/bulan (hari ke-1, diawasi petugas) + Dapson 100 mg diminum 1 kali/hari setiap hari. Evaluasi klinis &amp; fungsi saraf setiap bulan saat pengambilan obat.</p>"
+              ],
+              [
+                "<p>6. Edukasi / KIE</p>",
+                "<p>Jelaskan bahwa kusta/lepra disebabkan bakteri Mycobacterium leprae, BUKAN kutukan/penyakit keturunan, dan DAPAT SEMBUH TOTAL dengan minum obat MDT teratur selama 6 bulan (gratis di Puskesmas). Jelaskan efek samping wajar Rifampisin (urine/keringat berwarna merah-oranye, tidak berbahaya). Edukasi perlindungan area mati rasa agar tidak terluka/melepuh, segera kontrol bila muncul reaksi kusta (bercak makin merah bengkak, demam, nyeri saraf), serta anjurkan pemeriksaan kontak serumah.</p>"
+              ]
+            ]
+          }
+        ],
+        "images": [
+          {
+            "src": "https://assets.medlink.com/content/article-media/rgnl1.jpg",
+            "caption": "Gambaran klinis Morbus Hansen / Lepra tipe PB: makula/plak hipopigmentasi berbatas tegas, kering, dan anestesi pada leher belakang."
+          }
+        ]
       }
     ]
   },
   {
     "code": "KNP",
     "label": "Blok KNP (Neuro & Psikiatri)",
-    "count": 18,
+    "count": 21,
     "scenarios": [
       {
         "id": "knp-01",
@@ -5711,7 +6496,12 @@
             ]
           }
         ],
-        "images": []
+        "images": [
+          {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Bellspalsy.JPG/960px-Bellspalsy.JPG",
+            "caption": "Foto klinis Bell's Palsy Dekstra (paresis N. VII perifer/LMN): kerutan dahi kanan menghilang, lipatan nasolabial kanan mendatar, dan sudut mulut tertarik ke sisi sehat (kiri). Sumber: Wikimedia Commons (James Heilman, MD)."
+          }
+        ]
       },
       {
         "id": "knp-05",
@@ -5859,7 +6649,12 @@
             ]
           }
         ],
-        "images": []
+        "images": [
+          {
+            "src": "https://movementdisorders.ufhealth.org/files/2012/03/IMG_4448.jpg",
+            "caption": "Foto klinis Penyakit Parkinson: postur tubuh membungkuk ke depan (stooped/flexed posture) khas gangguan ekstrapiramidal. Sumber: UF Health Norman Fixel Institute."
+          }
+        ]
       },
       {
         "id": "knp-06",
@@ -6007,7 +6802,12 @@
             ]
           }
         ],
-        "images": []
+        "images": [
+          {
+            "src": "https://www.researchgate.net/profile/Elizabeth-Thiele/publication/5871203/figure/fig5/AS:278660817932299@1443449324600/EEG-tracing-showing-a-generalized-3-Hz-spike-and-wave-discharge-lasting-6-seconds-in-a.png",
+            "caption": "EEG Epilepsi Generalisata: tampak letupan gelombang epileptiform umum (generalized spike-and-wave discharge) bilateral simetris. Sumber: Thiele et al. (ResearchGate)."
+          }
+        ]
       },
       {
         "id": "knp-07",
@@ -6155,7 +6955,12 @@
             ]
           }
         ],
-        "images": []
+        "images": [
+          {
+            "src": "https://www.radiology.expert/content/images/modules/CVA%20-%20interventional%20radiology/ENG/resized/RadiologyExpert_English_module_Interventional%20radiology_stroke_patient_fig12_hemorrhagic_vs_ischemic_stroke_BLANCO_640x0.jpg",
+            "caption": "CT-Scan Kepala Non-Kontras: perbandingan stroke hemoragik (lesi hiperdens putih, kiri) vs stroke iskemik (area hipodens gelap tanpa perdarahan, kanan). Sumber: Radiology.Expert."
+          }
+        ]
       },
       {
         "id": "knp-08",
@@ -7626,7 +8431,12 @@
             ]
           }
         ],
-        "images": []
+        "images": [
+          {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Cryptococcus_neoformans_using_a_light_India_ink_staining_preparation_PHIL_3771_lores.jpg",
+            "caption": "Mikroskopi LCS Pengecatan Tinta India (India Ink): tampak sel ragi berkapsul tebal jernih (halo terang) khas Cryptococcus neoformans. Sumber: CDC PHIL #3771 / Wikimedia Commons."
+          }
+        ]
       },
       {
         "id": "knp-15",
@@ -7774,7 +8584,12 @@
             ]
           }
         ],
-        "images": []
+        "images": [
+          {
+            "src": "https://www.ccjm.org/content/ccjom/84/2/104/F1.large.jpg",
+            "caption": "MRI Kepala T1+Kontras (A) & FLAIR (B): tampak lesi multipel penyengatan cincin (multiple ring-enhancing lesions) disertai edema perifokal khas Toksoplasmosis Serebri. Sumber: Cleveland Clinic Journal of Medicine."
+          }
+        ]
       },
       {
         "id": "knp-16",
@@ -8453,6 +9268,509 @@
             ]
           }
         ]
+      },
+      {
+        "id": "knp-19",
+        "block": "KNP",
+        "blockLabel": "Blok KNP (Neurologi & Psikiatri)",
+        "num": 19,
+        "title": "Meningitis Tuberkulosis e.c. HIV (Imunokompromais)",
+        "skdi": "3B (Meningitis TB / Infeksi SSP Oportunistik)",
+        "category": "Neurologi — Berat / Gawat Darurat (Alloanamnesis)",
+        "patientHint": "Tn. Dimas Pratama (alloanamnesis keluarga)",
+        "complaint": "Penurunan kesadaran, demam sumeng 3 minggu, sakit kepala hebat, dan kaku leher",
+        "tables": [
+          {
+            "title": "Anamnesis & Diagnosis",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>Nama</p>",
+                "<p>Tn. Dimas Pratama (alloanamnesis bersama kakak kandung: Tn. Arif)</p>"
+              ],
+              [
+                "<p>Umur</p>",
+                "<p>29 Tahun</p>"
+              ],
+              [
+                "<p>Jenis kelamin</p>",
+                "<p>Laki-laki</p>"
+              ],
+              [
+                "<p>Alamat</p>",
+                "<p>Jln. Pangeran Antasari No. 54, Banjarmasin</p>"
+              ],
+              [
+                "<p>Pekerjaan</p>",
+                "<p>Karyawan swasta (belum menikah)</p>"
+              ],
+              [
+                "<p>Keluhan utama</p>",
+                "<p>Penurunan kesadaran disertai demam sumeng, sakit kepala hebat, dan kaku leher</p>"
+              ],
+              [
+                "<p>Mulai kapan</p>",
+                "<p>Demam sumeng dan sakit kepala sejak 3 minggu lalu; kaku leher sejak 5 hari lalu; tampak makin mengantuk dan bingung sejak 1 hari lalu</p>"
+              ],
+              [
+                "<p>Berapa sering</p>",
+                "<p>Terus-menerus dan progresif memburuk (subakut)</p>"
+              ],
+              [
+                "<p>Sifat munculnya</p>",
+                "<p>Subakut progresif (mingguan), memberat akut dalam 24 jam terakhir</p>"
+              ],
+              [
+                "<p>Durasi</p>",
+                "<p>± 3 minggu</p>"
+              ],
+              [
+                "<p>Sifat keluhan</p>",
+                "<p>Menurut kakak pasien, awalnya pasien mengeluh sakit kepala menyeluruh yang makin berat, demam tidak terlalu tinggi terutama malam hari disertai keringat malam, dan mual-muntah. Sejak kemarin pasien hanya terbaring, mata tertutup namun masih membuka bila dipanggil keras, bicara melantur, dan lehernya kaku saat dibantu duduk.</p>"
+              ],
+              [
+                "<p>Lokasi</p>",
+                "<p>Menyeluruh di kepala dan leher belakang disertai penurunan kesadaran difus</p>"
+              ],
+              [
+                "<p>Hubungan dengan fungsi fisiologis</p>",
+                "<p>Nafsu makan turun drastis, berat badan turun ± 9 kg dalam 3 bulan terakhir, sulit makan/minum sejak kemarin.</p>"
+              ],
+              [
+                "<p>Akibat terhadap aktivitas</p>",
+                "<p>Tidak mampu bekerja selama 2 minggu terakhir dan sejak kemarin membutuhkan bantuan total.</p>"
+              ],
+              [
+                "<p>Upaya yang dilakukan</p>",
+                "<p>Hanya minum obat penurun panas warung tanpa perbaikan, lalu dibawa ke IGD RS.</p>"
+              ],
+              [
+                "<p>Penyakit serupa</p>",
+                "<p>Belum pernah mengalami radang selaput otak atau kejang sebelumnya.</p>"
+              ],
+              [
+                "<p>Penyakit lain &amp; Faktor Risiko HIV/TB</p>",
+                "<p>Mengalami batuk berdahak &gt; 3 minggu dan sariawan putih di lidah/mulut yang kambuh-kambuhan sejak 3 bulan lalu, serta diare kronis hilang-timbul. Bila ditanya secara empatik &amp; non-judgmental, kakak menyampaikan pasien memiliki riwayat hubungan seksual berisiko sesama jenis (LSL) tanpa pengaman dan belum pernah melakukan tes HIV. Ayah/rekan indekos pernah riwayat TB paru.</p>"
+              ],
+              [
+                "<p>Riwayat penyakit keluarga</p>",
+                "<p>Tidak ada riwayat stroke, epilepsi, atau keganasan otak di keluarga.</p>"
+              ],
+              [
+                "<p>Keluhan penyerta</p>",
+                "<p>Batuk lama, keringat malam, sariawan oral berulang (kandidiasis oral), penurunan BB drastis, penglihatan sempat dikeluhkan agak ganda 3 hari lalu. Tidak ada kelemahan separuh tubuh mendadak.</p>"
+              ],
+              [
+                "<p>Kalimat yang harus dimunculkan</p>",
+                "<p>&quot;Dok, adik saya ini badannya makin kurus, batuk lama, sariawan terus, terus tiga minggu ini sakit kepala dan demam, eh sejak kemarin malah mengantuk terus susah diajak ngobrol.&quot;</p>"
+              ],
+              [
+                "<p>Diagnosis</p>",
+                "<p>Meningitis Tuberkulosis pada Pasien Imunokompromais (Susp. HIV/AIDS) — SKDI 3B. Diagnosis Banding (urut dari paling mungkin): 1. Meningitis Kriptokokus; 2. Meningitis Bakterialis Akut; 3. Toksoplasmosis Serebri / Ensefalitis HIV.</p>"
+              ]
+            ]
+          },
+          {
+            "title": "Pemeriksaan Fisik, Penunjang, Tata Laksana & KIE",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>1. Keadaan Umum dan Tanda Vital</p>",
+                "<p>Kesadaran: Somnolen (GCS E3V3M5 = 11). Keadaan umum: Tampak sakit berat, kaheksia ringan. TB 170 cm, BB 51 kg (IMT 17,6 kg/m²). TD: 110/70 mmHg, Nadi: 102 x/menit reguler, RR: 22 x/menit, Suhu: 37,9 °C, SpO2: 97% room air.</p>"
+              ],
+              [
+                "<p>2. Pemeriksaan Fisik (Head-to-Toe)</p>",
+                "<p>Kepala/leher: Konjungtiva anemis ringan (+/+), plak putih pada mukosa lidah &amp; palatum (kandidiasis oral +), limfadenopati servikal multipel kecil. Toraks: Ronki basah halus di apeks paru kanan. Abdomen: Datar, supel. Ekstremitas: Akral hangat, CRT &lt; 2 detik.</p>"
+              ],
+              [
+                "<p>3. Status Lokalis: Neurologis</p>",
+                "<p>Tanda Rangsang Meningeal: Kaku kuduk (+), Brudzinski I (+), Brudzinski II (+), Kernig (+). Saraf Kranial: Paresis ringan N. VI dekstra (esotropia ringan), pupil bulat isokor Ø 3 mm/3 mm, refleks cahaya (+/+). Motorik: Lateralisasi (-), refleks patologis Babinski (-/-).</p>"
+              ],
+              [
+                "<p>4. Laboratorium Darah &amp; Skrining HIV</p>",
+                "<p>Hb 10,8 g/dL, Leukosit 6.200 /µL (limfopenia), LED 68 mm/jam, Rapid Test HIV (PITC dengan informed consent keluarga): Reaktif, hitung CD4: 72 sel/µL.</p>"
+              ],
+              [
+                "<p>5. Pemeriksaan Penunjang Spesifik</p>",
+                "<p>1) CT-Scan Kepala dengan kontras (dilakukan SEBELUM pungsi lumbal): Penyengatan meningeal basal (basal meningeal enhancement), tidak tampak massa/herniasi; 2) Pungsi Lumbal &amp; Analisis LCS: Cairan jernih-xantokrom, tekanan buka meningkat, sel 220/µL (dominasi limfosit &gt; 80%), protein sangat meningkat (185 mg/dL), glukosa rendah (28 mg/dL; rasio LCS/serum &lt; 0,4), TCM (GeneXpert) M. tuberculosis POSITIF, tinta India negatif; 3) Foto Toraks PA: Infiltrat fibrokavitas pada apeks paru kanan.</p>"
+              ],
+              [
+                "<p>6. Tata Laksana Awal &amp; KIE (SKDI 3B — Gawat Darurat / Rujuk Sp.N)</p>",
+                "<p>Stabilisasi ABC (posisi kepala elevasi 30°, oksigen bila SpO2 &lt; 94%, akses IV NaCl 0,9%, antipiretik parasetamol), rujuk/konsul CITO Sp.N untuk rawat inap, inisiasi OAT lini pertama (RHZE 9–12 bulan) + kortikosteroid ajuvan (deksametason IV tapering off), serta inisiasi ARV tertunda (sekitar 4–8 minggu setelah OAT untuk mencegah IRIS SSP). KIE Keluarga: Jelaskan kondisi gawat darurat infeksi selaput otak, minta informed consent CT-Scan, pungsi lumbal, dan tes HIV secara netral, empatik, tanpa stigma, dan jaga kerahasiaan medis penuh; pantau tanda bahaya (kejang, sesak, muntah proyektil, kesadaran makin turun).</p>"
+              ]
+            ]
+          }
+        ],
+        "images": []
+      },
+      {
+        "id": "knp-20",
+        "block": "KNP",
+        "blockLabel": "Blok KNP (Neurologi & Psikiatri)",
+        "num": 20,
+        "title": "Spondilitis TB (Pott's Disease) dengan Paraparesis Inferior UMN",
+        "skdi": "3A (Sistem Saraf; catatan SKDI 2019: 3B)",
+        "category": "Neurologi — Berat / Kompresi Medula Spinalis",
+        "patientHint": "Tn. Rahmat Hidayat",
+        "complaint": "Nyeri punggung kronis, benjolan tulang punggung (gibbus), dan kelemahan kedua tungkai makin memberat",
+        "tables": [
+          {
+            "title": "Anamnesis & Diagnosis",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>Nama</p>",
+                "<p>Tn. Rahmat Hidayat</p>"
+              ],
+              [
+                "<p>Umur</p>",
+                "<p>42 Tahun</p>"
+              ],
+              [
+                "<p>Jenis kelamin</p>",
+                "<p>Laki-laki</p>"
+              ],
+              [
+                "<p>Alamat</p>",
+                "<p>Jln. Kelayan Timur No. 41, Banjarmasin</p>"
+              ],
+              [
+                "<p>Pekerjaan</p>",
+                "<p>Pedagang kaki lima</p>"
+              ],
+              [
+                "<p>Keluhan utama</p>",
+                "<p>Nyeri punggung tengah kronis disertai kelemahan kedua tungkai dan benjolan punggung</p>"
+              ],
+              [
+                "<p>Mulai kapan</p>",
+                "<p>Nyeri punggung sejak 4 bulan lalu; kelemahan tungkai dan kesemutan sejak 3 minggu terakhir</p>"
+              ],
+              [
+                "<p>Berapa sering</p>",
+                "<p>Nyeri menetap terus-menerus, memberat di malam hari (night pain) dan saat membungkuk</p>"
+              ],
+              [
+                "<p>Sifat munculnya</p>",
+                "<p>Kronis progresif (berkembang perlahan lalu muncul defisit neurologis)</p>"
+              ],
+              [
+                "<p>Durasi</p>",
+                "<p>± 4 bulan</p>"
+              ],
+              [
+                "<p>Sifat keluhan</p>",
+                "<p>Nyeri tumpul dalam (skala 7/10) di punggung tengah-bawah setinggi torakolumbal. Dalam 3 minggu terakhir kedua kaki makin berat dan sering tersandung saat berjalan, disertai rasa baal/kesemutan mulai setinggi batas pusar (dermatom T10) ke bawah.</p>"
+              ],
+              [
+                "<p>Lokasi</p>",
+                "<p>Regio vertebra torakolumbal (T9–T11) dengan kelemahan motorik &amp; hipestesi kedua tungkai (paraparesis inferior)</p>"
+              ],
+              [
+                "<p>Hubungan dengan fungsi fisiologis</p>",
+                "<p>Mulai agak sulit menahan kencing (urgensi ringan) 3 hari terakhir; BAB masih dapat ditahan namun agak sembelit. Tidur terganggu karena nyeri punggung malam hari dan keringat malam.</p>"
+              ],
+              [
+                "<p>Akibat terhadap aktivitas</p>",
+                "<p>Tidak mampu lagi berjualan keliling dan harus berpegangan dinding/tongkat untuk berjalan.</p>"
+              ],
+              [
+                "<p>Upaya yang dilakukan</p>",
+                "<p>Hanya minum obat pegal linu/jamu dan diurut 2 kali (keluhan justru makin berat).</p>"
+              ],
+              [
+                "<p>Penyakit serupa</p>",
+                "<p>Belum pernah mengalami kelumpuhan tungkai sebelumnya.</p>"
+              ],
+              [
+                "<p>Penyakit lain</p>",
+                "<p>Riwayat batuk lama &gt; 1 bulan sekitar 1 tahun lalu namun tidak berobat tuntas; tidak ada riwayat trauma jatuh keras atau keganasan.</p>"
+              ],
+              [
+                "<p>Riwayat penyakit keluarga / kontak</p>",
+                "<p>Kakak serumah pernah menjalani pengobatan TB paru 2 tahun lalu.</p>"
+              ],
+              [
+                "<p>Keluhan penyerta</p>",
+                "<p>Demam sumeng hilang-timbul, keringat malam, nafsu makan turun, dan berat badan turun ± 8 kg dalam 4 bulan terakhir. Tampak tonjolan tulang punggung belakang (gibbus).</p>"
+              ],
+              [
+                "<p>Kalimat yang harus dimunculkan</p>",
+                "<p>&quot;Dok, punggung saya sudah empat bulan sakit terus makin bungkuk, badan makin kurus, dan tiga minggu ini kedua kaki jadi lemas dan kebas dari pusar ke bawah.&quot;</p>"
+              ],
+              [
+                "<p>Diagnosis</p>",
+                "<p>Spondilitis Tuberkulosis (Pott&#x27;s Disease) Vertebra Torakalis (T9–T10) dengan Paraparesis Inferior Tipe UMN — SKDI 3A (catatan SKDI 2019: 3B). Diagnosis Banding (urut dari paling mungkin): 1. Metastasis tulang belakang / tumor intraspinal; 2. Spondilitis piogenik (bakterial non-TB); 3. Fraktur kompresi vertebra osteoporotik / HNP torakalis.</p>"
+              ]
+            ]
+          },
+          {
+            "title": "Pemeriksaan Fisik, Pencitraan MRI & Tata Laksana",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>1. Keadaan Umum dan Tanda Vital</p>",
+                "<p>Kesadaran: Compos Mentis (GCS E4V5M6), tampak sakit sedang, kurus. TB 166 cm, BB 49 kg (IMT 17,8 kg/m²). TD: 115/75 mmHg, Nadi: 88 x/menit reguler, RR: 20 x/menit, Suhu: 37,6 °C (subfebris), SpO2: 98%.</p>"
+              ],
+              [
+                "<p>2. Pemeriksaan Fisik (Head-to-Toe)</p>",
+                "<p>Konjungtiva anemis ringan (+/+), ronki basah halus ringan di apeks paru kanan, abdomen datar supel, buli tidak penuh.</p>"
+              ],
+              [
+                "<p>3. Status Lokalis: Vertebra &amp; Neurologis</p>",
+                "<p>Inspeksi punggung: Deformitas kifosis angular tajam (gibbus) pada regio torakalis bawah (T9–T10), tidak ada tanda radang kulit akut (cold abscess). Palpasi: Nyeri tekan dan nyeri ketok prosesus spinosus T9–T10 (+), spasme otot paravertebral (+). Motorik: Ekstremitas atas 5/5; Paraparesis inferior spastik (kekuatan tungkai kanan 3/5, kiri 3/5), tonus meningkat. Sensorik: Hipestesi bilateral mulai setinggi dermatom T10 (umbilikus) ke bawah. Refleks: Refleks patela dan Achilles hiperrefleks (+3/+3), klonus pergelangan kaki (+/+), refleks patologis Babinski (+/+).</p>"
+              ],
+              [
+                "<p>4. Laboratorium Darah Rutin &amp; Kimia Darah</p>",
+                "<p>Hb 11,2 g/dL (anemia penyakit kronis), Leukosit 8.400 /µL (limfositosis relatif), LED meningkat tajam 82 mm/jam, CRP meningkat, tes HIV disarankan (PITC).</p>"
+              ],
+              [
+                "<p>5. Pemeriksaan Penunjang Spesifik &amp; Interpretasi</p>",
+                "<p>1) MRI Vertebra Torakolumbal Sagital &amp; Aksial (baku emas): Tampak destruksi korpus vertebra torakalis yang berdekatan disertai penyempitan/destruksi diskus intervertebralis, penyebaran subligamentosa, pembentukan abses dingin paraspinal/epidural (paraspinal &amp; epidural cold abscess), kifosis angular (gibbus), serta kompresi nyata pada medula spinalis (myelopathy). 2) Foto X-Ray Vertebra Torakolumbal AP/Lateral: Destruksi kolaps anterior korpus vertebra berbentuk baji (wedge collapse), penyempitan celah diskus, bayangan fusiform paravertebral (abses dingin), dan kifosis angular. 3) Foto Toraks PA: Infiltrat fibrokavitas apeks paru kanan. (Sumber gambar: Consultant360 &amp; PMC3691403 / European Spine Journal).</p>"
+              ],
+              [
+                "<p>6. Tata Laksana Awal &amp; Edukasi (SKDI 3A/3B — Rujuk Sp.OT / Sp.BS / Sp.N)</p>",
+                "<p>Stabilisasi &amp; imobilisasi tulang belakang (hindari manipulasi/urut punggung!), analgetik untuk nyeri, rujuk segera ke Sp.OT/Sp.BS/Sp.N untuk terapi OAT jangka panjang (kategori TB tulang/ekstraparu: 2RHZE / 7–10RH total 9–12 bulan) serta evaluasi indikasi dekompresi bedah dan stabilisasi vertebra karena adanya defisit neurologis progresif (paraparesis + tanda gangguan miksi). KIE: larang keras pemijatan punggung, jelaskan pentingnya kepatuhan OAT 9–12 bulan, nutrisi tinggi protein, dan segera ke IGD bila tidak bisa BAK (retensi urine) atau kaki makin lumpuh total.</p>"
+              ]
+            ]
+          }
+        ],
+        "images": [
+          {
+            "src": "https://s3.amazonaws.com/HMP/c360/imported/Screen%20Shot%202016-12-07%20at%203.52.54%20PM.png",
+            "caption": "Foto klinis pasien Spondilitis TB (Pott's Disease): tampak deformitas kifosis angular menonjol di punggung (gibbus). Sumber: Consultant360."
+          },
+          {
+            "src": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/4f73/3691403/2890f43eb36c/586_2012_2333_Fig4_HTML.jpg",
+            "caption": "MRI Vertebra Torakalis Sagital (A, B) & Aksial (C, D): destruksi korpus vertebra, abses epidural/paraspinal dingin, dan kompresi medula spinalis. Sumber: European Spine Journal (PMC3691403)."
+          }
+        ]
+      },
+      {
+        "id": "knp-21",
+        "block": "KNP",
+        "blockLabel": "Blok KNP (Neurologi & Psikiatri)",
+        "num": 21,
+        "title": "Gangguan Hipokondrik / Hipokondriasis (Illness Anxiety Disorder, F45.2)",
+        "skdi": "3A / 4A (Kelompok Gangguan Somatoform — Psikiatri)",
+        "category": "Psikiatri — Sedang (Preokupasi Penyakit Berat)",
+        "patientHint": "Tn. Adi Nugroho",
+        "complaint": "Sangat yakin dan takut menderita kanker otak atau penyakit jantung berat meski hasil pemeriksaan berkali-kali normal",
+        "tables": [
+          {
+            "title": "Anamnesis & Diagnosis",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>Nama</p>",
+                "<p>Tn. Adi Nugroho</p>"
+              ],
+              [
+                "<p>Umur</p>",
+                "<p>34 Tahun</p>"
+              ],
+              [
+                "<p>Jenis kelamin</p>",
+                "<p>Laki-laki</p>"
+              ],
+              [
+                "<p>Alamat</p>",
+                "<p>Jln. Sungai Jingah No. 25, Banjarmasin</p>"
+              ],
+              [
+                "<p>Pekerjaan</p>",
+                "<p>Pegawai administrasi swasta (menikah, 1 anak, S1, Islam, Banjar)</p>"
+              ],
+              [
+                "<p>Keluhan utama</p>",
+                "<p>Sangat yakin dan ketakutan menderita kanker otak atau penyakit jantung berat</p>"
+              ],
+              [
+                "<p>Mulai kapan</p>",
+                "<p>Sejak ± 8 bulan yang lalu (≥ 6 bulan)</p>"
+              ],
+              [
+                "<p>Berapa sering</p>",
+                "<p>Hampir setiap hari, memburuk setiap kali merasakan sensasi tubuh ringan (pusing ringan/detak jantung)</p>"
+              ],
+              [
+                "<p>Sifat munculnya</p>",
+                "<p>Kronis (berkembang bertahap sejak paman pasien meninggal mendadak karena serangan jantung)</p>"
+              ],
+              [
+                "<p>Durasi</p>",
+                "<p>± 8 bulan</p>"
+              ],
+              [
+                "<p>Sifat keluhan</p>",
+                "<p>Pasien sangat terpaku (preokupasi menetap) pada keyakinan bahwa dirinya mengidap satu atau dua penyakit berat yang belum terdeteksi—terutama kanker otak atau penyakit jantung koroner. Gejala fisiknya sebenarnya sangat minimal atau tidak ada (hanya sesekali kepala terasa berat ringan atau jantung terasa berdetak saat mengecek nadi sendiri), namun pasien menafsirkan sensasi fisiologis normal tersebut secara katastrofik sebagai tanda penyakit mematikan. Penjelasan dokter dan hasil lab/EKG/CT-Scan normal hanya menenangkan pasien sesaat (1–2 hari), lalu ketakutan muncul lagi.</p>"
+              ],
+              [
+                "<p>Lokasi</p>",
+                "<p>Preokupasi kognitif pada kesehatan/penyakit (bukan keluhan fisik multipel berat seperti somatisasi)</p>"
+              ],
+              [
+                "<p>Hubungan dengan fungsi fisiologis</p>",
+                "<p>Sulit tidur malam karena sering mencari gejala penyakit di internet (cyberchondria). Nafsu makan sedikit menurun saat cemas memuncak.</p>"
+              ],
+              [
+                "<p>Akibat terhadap aktivitas</p>",
+                "<p>Sering izin kerja untuk berobat ke berbagai dokter/RS (doctor shopping), berulang kali mengecek tensi dan denyut nadi sendiri di rumah, dan hubungan dengan istri mulai tegang.</p>"
+              ],
+              [
+                "<p>Upaya yang dilakukan</p>",
+                "<p>Sudah memeriksakan diri ke 5 dokter dan 3 RS berbeda (EKG 3×, darah rutin, kolesterol, CT-Scan kepala — seluruhnya NORMAL), namun tetap meminta pemeriksaan ulang atau MRI karena takut ada yang terlewat.</p>"
+              ],
+              [
+                "<p>Penyakit serupa</p>",
+                "<p>Belum pernah didiagnosis gangguan psikiatri sebelumnya.</p>"
+              ],
+              [
+                "<p>Penyakit lain</p>",
+                "<p>Tidak ada penyakit organik berat, riwayat trauma kepala, kejang, maupun penyalahgunaan NAPZA/alkohol.</p>"
+              ],
+              [
+                "<p>Riwayat penyakit keluarga</p>",
+                "<p>Paman pasien meninggal mendadak akibat serangan jantung 9 bulan lalu (pencetus utama ketakutan).</p>"
+              ],
+              [
+                "<p>Keluhan penyerta</p>",
+                "<p>Kecemasan tinggi terkait kesehatan, perilaku memeriksa tubuh berulang (body checking) atau meminta kepastian medis berulang. Tidak ada halusinasi, tidak ada waham somatik yang mustahil/bizarre (seperti yakin otaknya sudah membusuk dimakan cacing), tidak ada ide bunuh diri.</p>"
+              ],
+              [
+                "<p>Kalimat yang harus dimunculkan</p>",
+                "<p>&quot;Dok, saya tahu hasil EKG dan CT-Scan kemarin katanya normal, tapi tiap kepala saya agak berat sedikit saya tetap yakin jangan-jangan ada kanker otak yang belum kelihatan. Boleh nggak saya cek MRI lagi?&quot;</p>"
+              ],
+              [
+                "<p>Diagnosis</p>",
+                "<p>Gangguan Hipokondrik / Hipokondriasis (Illness Anxiety Disorder — F45.2, PPDGJ-III / DSM-5-TR). Diagnosis Banding (urut dari paling mungkin): 1. Gangguan Somatisasi / Somatic Symptom Disorder (fokus keluhan fisik multipel nyata); 2. Gangguan Cemas Menyeluruh (GAD — cemas mengambang ke banyak hal, bukan hanya penyakit); 3. Gangguan Obsesif-Kompulsif (OCD) / Gangguan Waham Somatik.</p>"
+              ]
+            ]
+          },
+          {
+            "title": "Pemeriksaan Fisik, Penunjang & Tata Laksana",
+            "rows": [
+              [
+                "<p>Keterangan</p>",
+                "<p>Isi</p>"
+              ],
+              [
+                "<p>1. Keadaan Umum dan Tanda Vital</p>",
+                "<p>Kesadaran: Compos Mentis (GCS E4V5M6), tampak sehat, gelisah ringan membawa map berisi hasil lab/EKG lama. TD: 122/78 mmHg, Nadi: 84 x/menit reguler, RR: 18 x/menit, Suhu: 36,5 °C, SpO2: 99%.</p>"
+              ],
+              [
+                "<p>2. Pemeriksaan Fisik (Head-to-Toe)</p>",
+                "<p>Kepala/leher, toraks (jantung S1–S2 tunggal reguler tanpa murmur, paru vesikuler), abdomen, dan neurologis seluruhnya dalam batas normal.</p>"
+              ],
+              [
+                "<p>3. Ringkasan Status Mental</p>",
+                "<p>Lihat rincian lengkap pada Instrumen Evaluasi Status Mental Lengkap (Tabel 3 &amp; 4).</p>"
+              ],
+              [
+                "<p>4. Laboratorium &amp; Penunjang Sebelumnya</p>",
+                "<p>Darah rutin, GDS, profil lipid, EKG (3×), dan CT-Scan kepala sebelumnya seluruhnya NORMAL. Tidak diindikasikan mengulang pemeriksaan radiologi/lab invasif tanpa temuan objektif baru.</p>"
+              ],
+              [
+                "<p>5. Tata Laksana Awal &amp; KIE</p>",
+                "<p>Psikoterapi suportif &amp; Cognitive Behavioral Therapy (CBT) sebagai terapi utama: validasi rasa cemas pasien secara empatik tanpa mengonfirmasi adanya penyakit fatal, edukasi bahwa sensasi tubuh ringan (berdebar/pegal) adalah respons fisiologis normal terhadap stres/kecemasan, kurangi perilaku mencari gejala di internet (cyberchondria) &amp; body checking berulang, jadwalkan kontrol rutin terjadwal pada satu dokter tetap untuk mencegah doctor shopping &amp; pemeriksaan berlebih. Farmakologis bila cemas berat/komorbid depresi: SSRI (mis. fluoksetin 20 mg 1×1 atau sertralin 50 mg 1×1) atau rujuk Sp.KJ.</p>"
+              ],
+              [
+                "<p>6. Cara Diagnosis &amp; Kriteria Diagnostik</p>",
+                "<p>PPDGJ-III (F45.2 Gangguan Hipokondrik) / DSM-5-TR (Illness Anxiety Disorder): (1) Preokupasi menetap (≥ 6 bulan) akan kemungkinan menderita satu atau lebih penyakit fisik berat progresif; (2) Gejala somatik tidak ada atau hanya ringan; (3) Tetap menolak menerima nasihat/jaminan medis meski hasil pemeriksaan normal; (4) Perilaku terkait kesehatan berlebih (care-seeking / body checking) yang mengganggu fungsi sosial/pekerjaan, bukan waham bizarre.</p>"
+              ]
+            ]
+          },
+          {
+            "title": "Anamnesis Lengkap Psikiatri (Modul KNP 2026)",
+            "rows": [
+              [
+                "<p>Komponen</p>",
+                "<p>Deskripsi Hasil Anamnesis</p>"
+              ],
+              [
+                "<p>Identitas Pasien</p>",
+                "<p>Tn. Adi Nugroho, 34 Tahun, Laki-laki, Banjar, Islam, S1, Pegawai administrasi, Menikah (1 anak), Jln. Sungai Jingah No. 25 Banjarmasin.</p>"
+              ],
+              [
+                "<p>Keluhan Utama &amp; Alasan Datang</p>",
+                "<p>Pasien datang sendiri membawa map hasil lab/CT-Scan lama, sangat khawatir menderita kanker otak/penyakit jantung berat.</p>"
+              ],
+              [
+                "<p>Riwayat Gangguan Sekarang</p>",
+                "<p>Onset ± 8 bulan lalu setelah paman meninggal mendadak akibat serangan jantung. Pasien terus memantau denyut nadi, mencari gejala di internet setiap malam, dan sudah periksa ke 5 dokter/3 RS dengan hasil normal namun ketakutan selalu kambuh dalam 1–2 hari.</p>"
+              ],
+              [
+                "<p>Riwayat Gangguan Sebelumnya</p>",
+                "<p>Tidak ada riwayat gangguan jiwa sebelumnya, tidak ada penyakit fisik berat, tidak menggunakan NAPZA/alkohol. Kepribadian pramorbid: teliti, cemas ringan terhadap keselamatan, bertanggung jawab.</p>"
+              ],
+              [
+                "<p>Riwayat Kehidupan Pribadi</p>",
+                "<p>Tumbuh kembang normal, pendidikan S1 lancar, bekerja tetap 8 tahun, hubungan pernikahan harmonis namun akhir-akhir ini istri kewalahan karena pasien terus meminta diantar cek medis.</p>"
+              ]
+            ]
+          },
+          {
+            "title": "Pemeriksaan Status Mental 1–9 (Modul KNP 2026)",
+            "rows": [
+              [
+                "<p>Komponen Status Mental</p>",
+                "<p>Deskripsi Hasil Pemeriksaan</p>"
+              ],
+              [
+                "<p>1. Deskripsi Umum (Penampilan, Perilaku, Sikap)</p>",
+                "<p>Penampilan rapi, bersih, sesuai usia, membawa map tebal hasil lab/radiologi. Psikomotor tenang namun sesekali meraba nadi pergelangan tangan sendiri. Sikap kooperatif tetapi berulang kali mencari kepastian medis.</p>"
+              ],
+              [
+                "<p>2. Mood, Afek &amp; Keserasian</p>",
+                "<p>Mood: Cemas / khawatir. Afek: Terbatas-cemas, serasi (kongruen) dengan isi pembicaraan.</p>"
+              ],
+              [
+                "<p>3. Gangguan Persepsi</p>",
+                "<p>Halusinasi auditorik/visual (-), ilusi (-), depersonalisasi/derealisasi (-).</p>"
+              ],
+              [
+                "<p>4. Pembicaraan</p>",
+                "<p>Spontan, lancar, volume cukup, artikulasi jelas, agak berfokus menceritakan detail hasil lab dan ketakutan penyakitnya.</p>"
+              ],
+              [
+                "<p>5. Pikiran (Bentuk, Arus, Isi)</p>",
+                "<p>Bentuk pikir realistik; arus pikir koheren dan logis. Isi pikir: Preokupasi berlebih (overvalued idea) terhadap keyakinan menderita penyakit berat (kanker otak/jantung); waham somatik bizarre (-); ide bunuh diri (-).</p>"
+              ],
+              [
+                "<p>6. Sensorium &amp; Kognitif</p>",
+                "<p>Kesadaran compos mentis; orientasi waktu/tempat/orang baik; daya ingat segera/pendek/panjang baik; konsentrasi &amp; perhatian cukup baik (sedikit teralihkan oleh rasa cemas); pikiran abstrak &amp; intelegensia sesuai S1; perawatan diri baik.</p>"
+              ],
+              [
+                "<p>7. Pengendalian Impuls</p>",
+                "<p>Baik, tidak ada perilaku agresif atau membahayakan diri.</p>"
+              ],
+              [
+                "<p>8. Daya Nilai &amp; Tilikan</p>",
+                "<p>Daya nilai sosial dan penilaian realitas masih baik (masih bisa menerima kemungkinan bahwa ketakutannya berlebihan, tidak berderajat waham). Tilikan: Derajat 3 (sadar dirinya menderita namun masih menyalahkan penyakit fisik yang belum terdeteksi).</p>"
+              ],
+              [
+                "<p>9. Taraf Dapat Dipercaya</p>",
+                "<p>Dapat dipercaya.</p>"
+              ]
+            ]
+          }
+        ],
+        "images": []
       }
     ]
   }

@@ -15,8 +15,8 @@
 
   let BLOCKS = dataEl.dataset.source ? [] : JSON.parse(dataEl.textContent);
   let ALL = BLOCKS.flatMap(block => block.scenarios), request = null;
-  const newCases = new Set(['kms-16', 'kms-17', 'kms-18', 'kms-19', 'kms-20', 'kms-21', 'knp-18']);
-  const knpPsychIds = new Set(['knp-08', 'knp-09', 'knp-10', 'knp-11', 'knp-12', 'knp-16', 'knp-17', 'knp-18']);
+  const newCases = new Set(['kms-22', 'kms-23', 'kms-24', 'kms-25', 'ksi-14', 'knp-19', 'knp-20', 'knp-21']);
+  const knpPsychIds = new Set(['knp-08', 'knp-09', 'knp-10', 'knp-11', 'knp-12', 'knp-16', 'knp-17', 'knp-18', 'knp-21']);
   const isKnpPsych = sc => sc.block === 'KNP' && knpPsychIds.has(sc.id);
   const sidebarHandle = document.getElementById('anSidebarHandle');
   const collapseKey = 'osce_sl4_sidebar_collapsed';

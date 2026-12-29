@@ -27,8 +27,8 @@ async function checkAnamnesisReader(browser) {
   try {
     await page.goto(base + '/ruang-belajar/belajar-osce/#skenario-anamnesis');
     const reader = page.getByRole('dialog', { name: 'Skenario Belajar Anamnesis' });
-    await reader.getByRole('tab', { name: 'Semua (52)' }).waitFor();
-    await reader.getByRole('tab', { name: 'KNP (18)' }).click();
+    await reader.getByRole('tab', { name: 'Semua (60)' }).waitFor();
+    await reader.getByRole('tab', { name: 'KNP (21)' }).click();
     await reader.getByRole('searchbox').fill('Gangguan Panik');
     await reader.locator('[data-id="knp-17"]').waitFor({ state: 'attached' });
     await reader.getByRole('searchbox').fill('F41.0');
@@ -37,9 +37,9 @@ async function checkAnamnesisReader(browser) {
     const mark = reader.getByRole('button', { name: 'Tandai dipelajari' });
     await mark.click();
     assert.equal(await mark.getAttribute('aria-pressed'), 'true');
-    assert.equal(await reader.locator('#anProgressText').textContent(), '1 / 52 dipelajari');
+    assert.equal(await reader.locator('#anProgressText').textContent(), '1 / 60 dipelajari');
     await page.reload();
-    await reader.getByRole('tab', { name: 'Belum dipelajari (51)' }).click();
+    await reader.getByRole('tab', { name: 'Belum dipelajari (59)' }).click();
     assert.equal(await reader.locator('[data-id="knp-17"]').count(), 0);
     await page.keyboard.press('Escape');
     await reader.waitFor({ state: 'hidden' });
@@ -57,6 +57,7 @@ async function checkStudyUpdate(browser) {
     await dialog.waitFor();
     assert.equal(await dialog.locator('time').getAttribute('datetime'), await dialog.getAttribute('data-study-update'));
     assert.match(await dialog.textContent(), /Fitur Baru: Simulasi Station OSCE/);
+    assert.match(await dialog.textContent(), /60 kasus/i);
     assert.match(await dialog.textContent(), /Patologi Anatomi/);
     assert.equal(await dialog.getByRole('link', { name: 'Buka Simulasi Station' }).getAttribute('href'), '/ruang-belajar/simulasi-station-osce/');
     assert.equal(await dialog.getByRole('link', { name: 'Lihat skenario OSCE' }).getAttribute('href'), '/ruang-belajar/belajar-osce/#skenario-anamnesis');

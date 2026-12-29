@@ -1331,15 +1331,15 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
             for target, icon, label, description in features
         )
         update_dialog = (
-            '<dialog class="study-update-dialog" data-study-update="2026-12-28" aria-labelledby="study-update-title">'
+            '<dialog class="study-update-dialog" data-study-update="2026-12-29" aria-labelledby="study-update-title">'
             '<div class="study-update-header"><div><h2 id="study-update-title">Pembaruan Ruang Belajar</h2>'
-            '<time class="meta" datetime="2026-12-28">28 Desember 2026</time></div>'
+            '<time class="meta" datetime="2026-12-29">29 Desember 2026</time></div>'
             '<form method="dialog"><button class="study-update-close" type="submit" aria-label="Tutup" autofocus>'
             '<span aria-hidden="true">×</span></button></form></div>'
             '<dl class="study-update-list">'
-            '<div><dt>Fitur Baru: Simulasi Station OSCE</dt><dd>Latihan rotasi 6 station ala ujian asli lengkap dengan audio bel (15 dtk duduk, 1 mnt baca soal, 8 mnt ujian, lonceng 3 mnt &amp; 10× tet), lembar depan pintu A4 Landscape (PNG/PDF/Fullscreen), kartu PF &amp; X-Ray AP-Lateral yang langsung terbuka untuk penguji, dan penilaian checklist NBL 70%.</dd></div>'
+            '<div><dt>Fitur Baru: Simulasi Station OSCE</dt><dd>Latihan rotasi 6 station 2-2-2 ala ujian asli lengkap dengan audio bel, lembar depan pintu A4 Landscape (PNG/PDF/Fullscreen), kartu PF &amp; penunjang, serta checklist penguji NBL 70%.</dd></div>'
+            '<div><dt>Update Skenario Anamnesis: 60 Kasus</dt><dd>Diperluas menjadi 60 kasus lintas KMS (25), KSI (14), dan KNP (21) lengkap dengan foto klinis, X-Ray, CT, MRI, dan EEG. <a href="/ruang-belajar/belajar-osce/#skenario-anamnesis">Lihat skenario OSCE</a>.</dd></div>'
             '<div><dt>Prioritas Ujian</dt><dd>Buka latihan praktikum, ujian praktikum, dan pretest Patologi Anatomi dari satu tempat.</dd></div>'
-            '<div><dt>Belajar OSCE</dt><dd>Tautan langsung ke skenario anamnesis sudah diperbaiki. <a href="/ruang-belajar/belajar-osce/#skenario-anamnesis">Lihat skenario OSCE</a>.</dd></div>'
             '<div><dt>Resep Penyakit</dt><dd>Buka Generator Resep dari halaman penyakit. Tautan panduan resmi Glaukoma juga sudah diperbarui.</dd></div>'
             '</dl><div class="study-update-actions">'
             '<a class="btn" href="/ruang-belajar/simulasi-station-osce/">Buka Simulasi Station</a>'
