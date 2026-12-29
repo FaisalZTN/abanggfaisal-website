@@ -69,6 +69,8 @@ function mount(i){
     const doc=frame.contentDocument
     if(!doc || doc.URL==='about:blank')return
     paintFrame(doc)
+    const notes=doc.querySelector('#releaseNotes[open]')
+    if(notes)notes.scrollTop=0
     const style=doc.createElement('link')
     style.rel='stylesheet'
     style.href='/study-module.css'
@@ -379,7 +381,7 @@ function greeting(hour=new Date().getHours()){return 'Selamat '+(hour>=4&&hour<1
 setInterval(()=>{const n=$('#greet');if(n)n.textContent=greeting()},30000)
 function profile(){
 const u=person()
-return `<div class="profile3"><form id="profileForm" class="panel stack"><div class="row">${brand}${theme()}</div><div><h1>Lengkapi profilmu</h1><p>Profil dan rekap nilai tersimpan di browser ini untuk akun Google kamu.</p></div>
+return `<div role="main" class="profile3"><form id="profileForm" class="panel stack"><div class="row">${brand}${theme()}</div><div><h1>Lengkapi profilmu</h1><p>Profil dan rekap nilai tersimpan di browser ini untuk akun Google kamu.</p></div>
 <label>Username<input required name="username" minlength="3" maxlength="24" pattern="[a-zA-Z0-9_.]{3,24}" title="3–24 huruf, angka, titik atau garis bawah" value="${esc(u.username)}"></label>
 <label>Asal universitas<input required name="uni" maxlength="95" value="${esc(u.uni)}"></label>
 <fieldset><legend>Status pendidikan</legend>${['Mahasiswa','Koas','Dokter'].map(s=>'<label><input type="radio" name="role" value="'+s+'" '+(u.role===s?'checked':'')+'><span class="btn">'+s+'</span></label>').join('')}</fieldset>
@@ -410,7 +412,7 @@ ${preview()}<section id="harga" class="price"><div class="meta">Harga</div><h2>S
 ].map(([q,a])=>'<details name="faq"><summary>'+q+'</summary><p>'+a+'</p></details>').join('')}</section></div></div>
 <section class="cta"><h2>Siap latihan satu kasus?</h2><p>Mulai dari anamnesis, lalu cek pertanyaan yang terlewat.</p>${btn('Coba Belajar OSCE','feature1')}</section></main>
 ${support()}`}
-function auth(){const reg=route==='signup';return `<div class="auth"><div class="sky">${brand}<h1>${reg?'Mulai latihan pertamamu':'Lanjut dari langkah terakhir'}</h1><article class="panel"><div class="meta">Contoh progres OSCE</div><h3>Pemeriksaan telinga</h3>${meter(6)}<p>6 dari 10 langkah selesai</p></article></div><div class="stack"><div class="row">${link('‹ Kembali ke beranda','landing')}${theme()}</div><div class="panel stack"><div class="tabs"><button data-do="login" class="${reg?'':'active'}">Masuk</button><button data-do="signup" class="${reg?'active':''}">Daftar</button></div><h2>${reg?'Buat akun gratis':'Masuk ke Ruang Belajar'}</h2>${btn((reg?'Daftar':'Masuk')+' dengan Google','google',true)}
+function auth(){const reg=route==='signup';return `<div role="main" class="auth"><div class="sky">${brand}<h1>${reg?'Mulai latihan pertamamu':'Lanjut dari langkah terakhir'}</h1><article class="panel"><div class="meta">Contoh progres OSCE</div><h3>Pemeriksaan telinga</h3>${meter(6)}<p>6 dari 10 langkah selesai</p></article></div><div class="stack"><div class="row">${link('‹ Kembali ke beranda','landing')}${theme()}</div><div class="panel stack"><div class="tabs"><button data-do="login" class="${reg?'':'active'}">Masuk</button><button data-do="signup" class="${reg?'active':''}">Daftar</button></div><h2>${reg?'Buat akun gratis':'Masuk ke Ruang Belajar'}</h2>${btn((reg?'Daftar':'Masuk')+' dengan Google','google',true)}
 <small>Gunakan akun Google yang sama dengan Latihan Soal. Profil dan rekap nilai tersimpan di browser ini.</small>${link('Lanjut sebagai tamu','guest')}</div></div></div>`}
 const navs=[['home','Dashboard','home'],['features','Fitur belajar','book-open'],['grade','Rekap nilai','file-text'],['rank','Peringkat','target']]
 function shell(content){return `<header class="mobile row">${fold}${brand}${theme()}</header><div class="shade" data-do="toggle"></div>
@@ -489,11 +491,11 @@ return {weight,summary:total.toLocaleString('id-ID',{minimumFractionDigits:2,max
 function data(){return simulation?draft:current()}
 function input(group,i,k,v,label,num=true){return `<input aria-label="${label} ${i+1}" data-field="${group},${i},${k}" ${num?'type="number" min="0" max="100" step="any"':'maxlength="40"'} value="${esc(v)}">`}
 function grades(){const d=data();return `<div class="row">${link('Ganti blok','block')}${theme()}</div><div class="row"><h1>${simulation?'Simulasi nilai':'Rekap nilai'}</h1>${btn(simulation?'Tutup simulasi':'Simulasikan nilai','sim',true)}</div><p>${blocks[state.block]} · ${simulation?'Nilai asli tetap tersimpan':'Skala contoh · Sesuaikan dengan aturan kampus'}</p>
-<div class="grades"><section class="panel"><h3>Komponen penilaian</h3><div class="fields">${['Komponen','Bobot %','Nilai','Hasil'].map(s=>'<span class="meta">'+s+'</span>').join('')}</div>
+<div class="grades"><section class="panel"><h2 class="grade-heading">Komponen penilaian</h2><div class="fields">${['Komponen','Bobot %','Nilai','Hasil'].map(s=>'<span class="meta">'+s+'</span>').join('')}</div>
 ${d.rows.map(([name,w,v],i)=>`<div class="fields">${input('rows',i,0,name,'Komponen',false)}${input('rows',i,1,w,'Bobot')}${input('rows',i,2,v,'Nilai')}<output id="r${i}"></output><button aria-label="Hapus komponen ${i+1}" data-do="del${i}">×</button></div>`).join('')}
 <div class="row">${link('+ Tambah komponen','add')}<strong id="total"></strong></div></section>
-<section class="panel stack result"><h3>Estimasi nilai akhir</h3><h2 id="value"></h2><label>Target nilai<select id="target"></select></label><p id="hint"></p>${btn(simulation?'Kembali ke nilai asli':'Coba simulasi','sim')}</section></div>
-<section class="panel stack"><h3>Batas bawah nilai huruf</h3><div class="scale">${d.scale.map(([s,v],i)=>'<div>'+input('scale',i,0,s,'Huruf',false)+input('scale',i,1,v,'Batas')+'<button aria-label="Hapus huruf '+(i+1)+'" data-do="cut'+i+'">×</button></div>').join('')}</div><p>Urutkan dari tertinggi ke terendah. Gunakan skala kampusmu.</p><div class="row">${link('+ Tambah huruf','more')}${link('Pulihkan contoh','reset')}</div></section>`}
+<section class="panel stack result"><h2 class="grade-heading">Estimasi nilai akhir</h2><h2 id="value"></h2><label>Target nilai<select id="target"></select></label><p id="hint"></p>${btn(simulation?'Kembali ke nilai asli':'Coba simulasi','sim')}</section></div>
+<section class="panel stack"><h2 class="grade-heading">Batas bawah nilai huruf</h2><div class="scale">${d.scale.map(([s,v],i)=>'<div>'+input('scale',i,0,s,'Huruf',false)+input('scale',i,1,v,'Batas')+'<button aria-label="Hapus huruf '+(i+1)+'" data-do="cut'+i+'">×</button></div>').join('')}</div><p>Urutkan dari tertinggi ke terendah. Gunakan skala kampusmu.</p><div class="row">${link('+ Tambah huruf','more')}${link('Pulihkan contoh','reset')}</div></section>`}
 function update(){
 const d=data(),r=calc(d)
 $('#value').textContent=r.summary;$('#value').style.fontSize=r.valid?'44px':'21px'
