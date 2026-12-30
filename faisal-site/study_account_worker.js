@@ -426,13 +426,13 @@ async function studyVisits(request, db, user, url) {
   } else return quizResponse({},405);
   await db.prepare(`CREATE TABLE IF NOT EXISTS study_visits (
     user_id TEXT PRIMARY KEY, last_day INTEGER NOT NULL, visits INTEGER NOT NULL,
-    streak INTEGER NOT NULL, publish INTEGER NOT NULL DEFAULT 0
+    streak INTEGER NOT NULL, publish INTEGER NOT NULL DEFAULT 1
   )`).bind().run();
   await db.prepare(`CREATE INDEX IF NOT EXISTS study_visits_order
     ON study_visits(publish,visits DESC,streak DESC,user_id)`).bind().run();
   const today = Math.floor((Date.now()+28800000)/86400000);
   await db.prepare(`INSERT INTO study_visits(user_id,last_day,visits,streak,publish)
-    VALUES(?,?,1,1,COALESCE(?,0)) ON CONFLICT(user_id) DO UPDATE SET
+    VALUES(?,?,1,1,COALESCE(?,1)) ON CONFLICT(user_id) DO UPDATE SET
     visits=visits+(excluded.last_day>last_day),
     streak=CASE WHEN excluded.last_day=last_day+1 THEN streak+1 WHEN excluded.last_day>last_day THEN 1 ELSE streak END,
     last_day=MAX(last_day,excluded.last_day),publish=COALESCE(?,publish)`)
@@ -446,6 +446,357 @@ async function studyVisits(request, db, user, url) {
     .bind(user,today-1,user).all();
   const self = await db.prepare('SELECT visits,streak,publish FROM study_visits WHERE user_id=?').bind(user).first();
   return quizResponse({rows:results.map(r=>({...r,picture:studyPicture(r.picture)})),self});
+}
+
+const v3Banners = new Set(['orbit-bumi','galaksi-nebula','monitor-ekg','anatomi-tengkorak']);
+const v3Frames = new Set(['none','api-streak','ki-petir','headphone','telinga-kucing','orbit-saturnus','stetoskop','ekg-maroon','mahkota-koroner']);
+const v3Titles = new Set(['Mahasiswa Preklinik','Co-Ass / Koas','Dokter Umum','Pejuang OSCE','Fokus Hunter','Kontributor Komunitas']);
+const v3Badges = new Set(['api-7','api-14','api-30','morning','night','fokus-5h','osce-1','contrib-1','contrib-3']);
+const v3Categories = new Set(['KSI','KMS','KNP','MP II','Umum']);
+
+async function readJsonBody(request, maxBytes) {
+  const ct = (request.headers.get('Content-Type') || '').split(';')[0].trim();
+  if (ct !== 'application/json') return { error: 415 };
+  if (Number(request.headers.get('Content-Length') || 0) > maxBytes) return { error: 413 };
+  const reader = request.body?.getReader();
+  if (!reader) return { error: 400 };
+  let size = 0, text = '';
+  const decode = new TextDecoder();
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > maxBytes) { await reader.cancel(); return { error: 413 }; }
+    text += decode.decode(value, { stream: true });
+  }
+  try { return { data: JSON.parse(text + decode.decode()) }; } catch { return { error: 400 }; }
+}
+
+async function ensureV3Tables(db) {
+  await db.batch([
+    db.prepare(`CREATE TABLE IF NOT EXISTS study_visits (
+      user_id TEXT PRIMARY KEY, last_day INTEGER NOT NULL, visits INTEGER NOT NULL,
+      streak INTEGER NOT NULL, publish INTEGER NOT NULL DEFAULT 1
+    )`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS study_profile_custom (
+      user_id TEXT PRIMARY KEY, banner TEXT NOT NULL DEFAULT 'orbit-bumi',
+      frame TEXT NOT NULL DEFAULT 'none', title TEXT NOT NULL DEFAULT 'Mahasiswa Preklinik',
+      pinned_badges TEXT NOT NULL DEFAULT '[]', updated_at INTEGER NOT NULL
+    )`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS study_focus_sessions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT NOT NULL, mode TEXT NOT NULL,
+      minutes INTEGER NOT NULL, wita_day INTEGER NOT NULL, wita_hour INTEGER NOT NULL,
+      block_idx INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL
+    )`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS study_focus_user_day ON study_focus_sessions(user_id, wita_day)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS study_flashcard_decks (
+      id TEXT PRIMARY KEY, owner_id TEXT NOT NULL, title TEXT NOT NULL,
+      category TEXT NOT NULL, visibility TEXT NOT NULL DEFAULT 'private',
+      cards_json TEXT NOT NULL, card_count INTEGER NOT NULL,
+      learners_count INTEGER NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL
+    )`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS study_decks_vis ON study_flashcard_decks(visibility, updated_at DESC)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS study_flashcard_progress (
+      user_id TEXT NOT NULL, deck_id TEXT NOT NULL, progress_json TEXT NOT NULL,
+      updated_at INTEGER NOT NULL, PRIMARY KEY(user_id, deck_id)
+    )`),
+  ]);
+}
+
+function witaNow() {
+  const shifted = new Date(Date.now() + 28800000);
+  return {
+    day: Math.floor(shifted.getTime() / 86400000),
+    hour: shifted.getUTCHours(),
+  };
+}
+
+function parseBadgesJson(raw) {
+  try {
+    const arr = JSON.parse(raw || '[]');
+    return Array.isArray(arr) ? arr.filter(b => v3Badges.has(b)).slice(0, 3) : [];
+  } catch { return []; }
+}
+
+async function computeUserStats(db, targetUserId, today) {
+  const [visit, focusAll, focusWeek, focusHours, deckAgg] = await Promise.all([
+    db.prepare('SELECT visits, streak, last_day, publish FROM study_visits WHERE user_id=?').bind(targetUserId).first(),
+    db.prepare('SELECT COALESCE(SUM(minutes),0) AS mins, COUNT(*) AS sessions FROM study_focus_sessions WHERE user_id=?').bind(targetUserId).first(),
+    db.prepare('SELECT COALESCE(SUM(minutes),0) AS mins FROM study_focus_sessions WHERE user_id=? AND wita_day>=?').bind(targetUserId, today - 6).first(),
+    db.prepare('SELECT SUM(CASE WHEN wita_hour<6 THEN 1 ELSE 0 END) AS morning, SUM(CASE WHEN wita_hour>=23 THEN 1 ELSE 0 END) AS night FROM study_focus_sessions WHERE user_id=?').bind(targetUserId).first(),
+    db.prepare("SELECT COUNT(*) AS decks, COALESCE(SUM(card_count),0) AS cards, COALESCE(SUM(learners_count),0) AS learners FROM study_flashcard_decks WHERE owner_id=? AND visibility='public'").bind(targetUserId).first(),
+  ]);
+  const streak = visit && visit.last_day >= today - 1 ? visit.streak : 0;
+  const visits = visit?.visits || 0;
+  const focusMinutes = focusAll?.mins || 0;
+  const focusWeekMinutes = focusWeek?.mins || 0;
+  const publicDecks = deckAgg?.decks || 0;
+  const publicCards = deckAgg?.cards || 0;
+  const learners = deckAgg?.learners || 0;
+  const morning = focusHours?.morning || 0;
+  const night = focusHours?.night || 0;
+  const unlockedBadges = [];
+  if (streak >= 7) unlockedBadges.push('api-7');
+  if (streak >= 14) unlockedBadges.push('api-14');
+  if (streak >= 30) unlockedBadges.push('api-30');
+  if (morning >= 1) unlockedBadges.push('morning');
+  if (night >= 1) unlockedBadges.push('night');
+  if (focusMinutes >= 300) unlockedBadges.push('fokus-5h');
+  if (publicDecks >= 1) unlockedBadges.push('contrib-1');
+  if (publicDecks >= 3) unlockedBadges.push('contrib-3');
+  return { visits, streak, publish: visit ? visit.publish : 1, focusMinutes, focusWeekMinutes, focusSessions: focusAll?.sessions || 0, publicDecks, publicCards, learners, unlockedBadges };
+}
+
+async function studyLeaderboard(request, db, user, url) {
+  if (request.method !== 'GET') return quizResponse({}, 405);
+  await ensureV3Tables(db);
+  const tab = ['active', 'focus', 'contrib'].includes(url.searchParams.get('tab')) ? url.searchParams.get('tab') : 'active';
+  const period = url.searchParams.get('period') === 'all' ? 'all' : 'week';
+  const { day: today } = witaNow();
+  await db.prepare(`INSERT INTO study_visits(user_id,last_day,visits,streak,publish)
+    VALUES(?,?,1,1,1) ON CONFLICT(user_id) DO UPDATE SET
+    visits=visits+(excluded.last_day>last_day),
+    streak=CASE WHEN excluded.last_day=last_day+1 THEN streak+1 WHEN excluded.last_day>last_day THEN 1 ELSE streak END,
+    last_day=MAX(last_day,excluded.last_day)`).bind(user, today).run();
+  const focusSince = period === 'week' ? today - 6 : 0;
+  const { results } = await db.prepare(`
+    SELECT
+      v.user_id,
+      v.user_id = ? AS self,
+      v.visits,
+      CASE WHEN v.last_day >= ? THEN v.streak ELSE 0 END AS streak,
+      v.publish,
+      json_extract(d.payload, '$.profile.username') AS name,
+      json_extract(d.payload, '$.profile.uni') AS uni,
+      json_extract(a.payload, '$.picture') AS picture,
+      COALESCE(c.banner, 'orbit-bumi') AS banner,
+      COALESCE(c.frame, 'none') AS frame,
+      COALESCE(c.title, 'Mahasiswa Preklinik') AS title,
+      COALESCE(c.pinned_badges, '[]') AS pinned_badges,
+      COALESCE((SELECT SUM(minutes) FROM study_focus_sessions fs WHERE fs.user_id = v.user_id AND fs.wita_day >= ?), 0) AS focus_minutes,
+      COALESCE((SELECT COUNT(*) FROM study_flashcard_decks fd WHERE fd.owner_id = v.user_id AND fd.visibility = 'public'), 0) AS public_decks,
+      COALESCE((SELECT SUM(card_count) FROM study_flashcard_decks fd WHERE fd.owner_id = v.user_id AND fd.visibility = 'public'), 0) AS public_cards,
+      COALESCE((SELECT SUM(learners_count) FROM study_flashcard_decks fd WHERE fd.owner_id = v.user_id AND fd.visibility = 'public'), 0) AS learners
+    FROM study_visits v
+    JOIN quiz_progress d ON d.user_id = 'dashboard:' || v.user_id
+    LEFT JOIN quiz_progress a ON a.user_id = 'avatar:' || v.user_id
+    LEFT JOIN study_profile_custom c ON c.user_id = v.user_id
+    WHERE v.publish = 1 OR v.user_id = ?
+    LIMIT 100
+  `).bind(user, today - 1, focusSince, user).all();
+  const rows = results
+    .filter(r => r.name)
+    .map(r => ({
+      self: !!r.self,
+      name: String(r.name),
+      uni: String(r.uni || ''),
+      picture: studyPicture(r.picture),
+      banner: v3Banners.has(r.banner) ? r.banner : 'orbit-bumi',
+      frame: v3Frames.has(r.frame) ? r.frame : 'none',
+      title: v3Titles.has(r.title) ? r.title : 'Mahasiswa Preklinik',
+      badges: parseBadgesJson(r.pinned_badges),
+      visits: Number(r.visits || 0),
+      streak: Number(r.streak || 0),
+      focusMinutes: Number(r.focus_minutes || 0),
+      publicDecks: Number(r.public_decks || 0),
+      publicCards: Number(r.public_cards || 0),
+      learners: Number(r.learners || 0),
+    }));
+  if (tab === 'focus') {
+    rows.sort((a, b) => b.focusMinutes - a.focusMinutes || b.streak - a.streak || b.visits - a.visits);
+  } else if (tab === 'contrib') {
+    rows.sort((a, b) => b.publicDecks - a.publicDecks || b.publicCards - a.publicCards || b.learners - a.learners || b.visits - a.visits);
+  } else {
+    rows.sort((a, b) => b.visits - a.visits || b.streak - a.streak || b.focusMinutes - a.focusMinutes);
+  }
+  const selfRow = await db.prepare('SELECT visits, streak, publish FROM study_visits WHERE user_id=?').bind(user).first();
+  return quizResponse({ tab, period, rows: rows.slice(0, 50), self: selfRow || { visits: 1, streak: 1, publish: 1 } });
+}
+
+async function studyProfileV3(request, db, user, url) {
+  await ensureV3Tables(db);
+  const { day: today } = witaNow();
+  if (request.method === 'GET') {
+    const targetUsername = (url.searchParams.get('user') || '').trim();
+    let targetUserId = user;
+    if (targetUsername) {
+      const found = await db.prepare(
+        "SELECT substr(user_id, 11) AS uid FROM quiz_progress WHERE user_id LIKE 'dashboard:%' AND lower(json_extract(payload, '$.profile.username')) = lower(?) LIMIT 1"
+      ).bind(targetUsername).first();
+      if (!found?.uid) return quizResponse({ error: 'not_found' }, 404);
+      targetUserId = found.uid;
+    }
+    const isSelf = targetUserId === user;
+    const [dashRow, avatarRow, customRow, stats] = await Promise.all([
+      db.prepare('SELECT payload FROM quiz_progress WHERE user_id=?').bind('dashboard:' + targetUserId).first(),
+      db.prepare('SELECT payload FROM quiz_progress WHERE user_id=?').bind('avatar:' + targetUserId).first(),
+      db.prepare('SELECT banner, frame, title, pinned_badges FROM study_profile_custom WHERE user_id=?').bind(targetUserId).first(),
+      computeUserStats(db, targetUserId, today),
+    ]);
+    if (!isSelf && stats.publish === 0) return quizResponse({ error: 'private' }, 403);
+    const profileData = dashRow ? JSON.parse(dashRow.payload)?.profile : null;
+    const avatarData = avatarRow ? JSON.parse(avatarRow.payload) : null;
+    const { results: decks } = await db.prepare(
+      "SELECT id, title, category, card_count, learners_count, updated_at FROM study_flashcard_decks WHERE owner_id=? AND visibility='public' ORDER BY updated_at DESC LIMIT 20"
+    ).bind(targetUserId).all();
+    return quizResponse({
+      isSelf,
+      username: profileData?.username || 'Medstud',
+      uni: profileData?.uni || '',
+      role: profileData?.role || 'Mahasiswa',
+      picture: studyPicture(avatarData?.picture),
+      banner: customRow && v3Banners.has(customRow.banner) ? customRow.banner : 'orbit-bumi',
+      frame: customRow && v3Frames.has(customRow.frame) ? customRow.frame : 'none',
+      title: customRow && v3Titles.has(customRow.title) ? customRow.title : 'Mahasiswa Preklinik',
+      pinnedBadges: parseBadgesJson(customRow?.pinned_badges),
+      showInLeaderboard: !!stats.publish,
+      stats,
+      publicDecks: decks.map(d => ({ id: d.id, title: d.title, category: d.category, cardCount: d.card_count, learnersCount: d.learners_count, updatedAt: d.updated_at })),
+    });
+  }
+  if (request.method === 'PUT') {
+    if (request.headers.get('Origin') !== url.origin) return quizResponse({}, 403);
+    const parsed = await readJsonBody(request, 4096);
+    if (parsed.error) return quizResponse({}, parsed.error);
+    const d = parsed.data || {};
+    const banner = v3Banners.has(d.banner) ? d.banner : 'orbit-bumi';
+    const frame = v3Frames.has(d.frame) ? d.frame : 'none';
+    const title = v3Titles.has(d.title) ? d.title : 'Mahasiswa Preklinik';
+    const pinned = Array.isArray(d.pinnedBadges) ? [...new Set(d.pinnedBadges.filter(b => v3Badges.has(b)))].slice(0, 3) : [];
+    const show = typeof d.showInLeaderboard === 'boolean' ? Number(d.showInLeaderboard) : null;
+    await db.prepare(`INSERT INTO study_profile_custom(user_id,banner,frame,title,pinned_badges,updated_at)
+      VALUES(?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET
+      banner=excluded.banner,frame=excluded.frame,title=excluded.title,pinned_badges=excluded.pinned_badges,updated_at=excluded.updated_at`)
+      .bind(user, banner, frame, title, JSON.stringify(pinned), Date.now()).run();
+    if (show !== null) {
+      await db.prepare('UPDATE study_visits SET publish=? WHERE user_id=?').bind(show, user).run();
+    }
+    return quizResponse({ ok: true, banner, frame, title, pinnedBadges: pinned, showInLeaderboard: show !== 0 });
+  }
+  return quizResponse({}, 405);
+}
+
+async function studyFocusV3(request, db, user, url) {
+  await ensureV3Tables(db);
+  const { day: today, hour } = witaNow();
+  if (request.method === 'GET') {
+    const [todayRow, weekRow, totalRow, rankRow] = await Promise.all([
+      db.prepare('SELECT COALESCE(SUM(minutes),0) AS mins, COUNT(*) AS sessions FROM study_focus_sessions WHERE user_id=? AND wita_day=?').bind(user, today).first(),
+      db.prepare('SELECT COALESCE(SUM(minutes),0) AS mins FROM study_focus_sessions WHERE user_id=? AND wita_day>=?').bind(user, today - 6).first(),
+      db.prepare('SELECT COALESCE(SUM(minutes),0) AS mins FROM study_focus_sessions WHERE user_id=?').bind(user).first(),
+      db.prepare(`SELECT COUNT(*)+1 AS rank FROM (
+        SELECT user_id, SUM(minutes) AS mins FROM study_focus_sessions WHERE wita_day>=? GROUP BY user_id
+      ) WHERE mins > COALESCE((SELECT SUM(minutes) FROM study_focus_sessions WHERE user_id=? AND wita_day>=?), 0)`).bind(today - 6, user, today - 6).first(),
+    ]);
+    return quizResponse({
+      todayMinutes: todayRow?.mins || 0,
+      todaySessions: todayRow?.sessions || 0,
+      weekMinutes: weekRow?.mins || 0,
+      totalMinutes: totalRow?.mins || 0,
+      weekRank: rankRow?.rank || 1,
+    });
+  }
+  if (request.method === 'POST') {
+    if (request.headers.get('Origin') !== url.origin) return quizResponse({}, 403);
+    const parsed = await readJsonBody(request, 1024);
+    if (parsed.error) return quizResponse({}, parsed.error);
+    const mode = ['pomodoro', 'deepwork', 'custom'].includes(parsed.data?.mode) ? parsed.data.mode : 'pomodoro';
+    const minutes = Math.round(Number(parsed.data?.minutes));
+    const blockIdx = Number.isInteger(parsed.data?.blockIdx) && parsed.data.blockIdx >= 0 && parsed.data.blockIdx <= 3 ? parsed.data.blockIdx : 0;
+    if (!Number.isFinite(minutes) || minutes < 1 || minutes > 180) return quizResponse({ error: 'invalid_minutes' }, 400);
+    await db.prepare('INSERT INTO study_focus_sessions(user_id,mode,minutes,wita_day,wita_hour,block_idx,created_at) VALUES(?,?,?,?,?,?,?)')
+      .bind(user, mode, minutes, today, hour, blockIdx, Date.now()).run();
+    const todayRow = await db.prepare('SELECT COALESCE(SUM(minutes),0) AS mins, COUNT(*) AS sessions FROM study_focus_sessions WHERE user_id=? AND wita_day=?').bind(user, today).first();
+    const weekRow = await db.prepare('SELECT COALESCE(SUM(minutes),0) AS mins FROM study_focus_sessions WHERE user_id=? AND wita_day>=?').bind(user, today - 6).first();
+    return quizResponse({ ok: true, todayMinutes: todayRow?.mins || 0, todaySessions: todayRow?.sessions || 0, weekMinutes: weekRow?.mins || 0 });
+  }
+  return quizResponse({}, 405);
+}
+
+function validFlashcardDeck(d) {
+  if (!d || typeof d !== 'object') return null;
+  const title = typeof d.title === 'string' ? d.title.trim() : '';
+  const category = v3Categories.has(d.category) ? d.category : 'KSI';
+  const visibility = d.visibility === 'public' ? 'public' : 'private';
+  if (!title || title.length > 90 || !Array.isArray(d.cards) || d.cards.length > 200) return null;
+  const cards = [];
+  for (const c of d.cards) {
+    const front = typeof c?.front === 'string' ? c.front.trim().slice(0, 500) : '';
+    const back = typeof c?.back === 'string' ? c.back.trim().slice(0, 500) : '';
+    if (front && back) cards.push({ front, back });
+  }
+  return { title, category, visibility, cards };
+}
+
+async function studyFlashcardsV3(request, db, user, url) {
+  await ensureV3Tables(db);
+  if (url.pathname.endsWith('/review') && request.method === 'POST') {
+    if (request.headers.get('Origin') !== url.origin) return quizResponse({}, 403);
+    const parsed = await readJsonBody(request, 32768);
+    if (parsed.error) return quizResponse({}, parsed.error);
+    const deckId = typeof parsed.data?.deckId === 'string' ? parsed.data.deckId.slice(0, 64) : '';
+    const progress = parsed.data?.progress && typeof parsed.data.progress === 'object' ? parsed.data.progress : {};
+    if (!deckId) return quizResponse({}, 400);
+    await db.prepare(`INSERT INTO study_flashcard_progress(user_id,deck_id,progress_json,updated_at) VALUES(?,?,?,?)
+      ON CONFLICT(user_id,deck_id) DO UPDATE SET progress_json=excluded.progress_json,updated_at=excluded.updated_at`)
+      .bind(user, deckId, JSON.stringify(progress).slice(0, 24000), Date.now()).run();
+    if (!deckId.startsWith('admin-')) {
+      await db.prepare("UPDATE study_flashcard_decks SET learners_count = (SELECT COUNT(*) FROM study_flashcard_progress p WHERE p.deck_id = study_flashcard_decks.id) WHERE id=?").bind(deckId).run();
+    }
+    return quizResponse({ ok: true });
+  }
+  if (request.method === 'GET') {
+    const id = url.searchParams.get('id');
+    if (id) {
+      const row = await db.prepare('SELECT id, owner_id, title, category, visibility, cards_json, card_count, learners_count, updated_at FROM study_flashcard_decks WHERE id=?').bind(id).first();
+      if (!row || (row.visibility !== 'public' && row.owner_id !== user)) return quizResponse({}, 404);
+      const author = await db.prepare("SELECT json_extract(payload,'$.profile.username') AS name FROM quiz_progress WHERE user_id=?").bind('dashboard:' + row.owner_id).first();
+      return quizResponse({ id: row.id, isOwner: row.owner_id === user, author: author?.name || 'Medstud', title: row.title, category: row.category, visibility: row.visibility, cards: JSON.parse(row.cards_json), cardCount: row.card_count, learnersCount: row.learners_count, updatedAt: row.updated_at });
+    }
+    const tab = url.searchParams.get('tab') || 'mine';
+    const sql = tab === 'community'
+      ? `SELECT d.id, d.owner_id, d.title, d.category, d.visibility, d.cards_json, d.card_count, d.learners_count, d.updated_at, json_extract(p.payload,'$.profile.username') AS author
+         FROM study_flashcard_decks d LEFT JOIN quiz_progress p ON p.user_id='dashboard:'||d.owner_id
+         WHERE d.visibility='public' ORDER BY d.learners_count DESC, d.updated_at DESC LIMIT 60`
+      : `SELECT id, owner_id, title, category, visibility, cards_json, card_count, learners_count, updated_at, '' AS author
+         FROM study_flashcard_decks WHERE owner_id=? ORDER BY updated_at DESC LIMIT 60`;
+    const { results } = await (tab === 'community' ? db.prepare(sql) : db.prepare(sql).bind(user)).all();
+    return quizResponse({
+      decks: results.map(r => ({
+        id: r.id, isOwner: r.owner_id === user, author: r.author || '',
+        title: r.title, category: r.category, visibility: r.visibility,
+        cards: JSON.parse(r.cards_json), cardCount: r.card_count,
+        learnersCount: r.learners_count, updatedAt: r.updated_at,
+      })),
+    });
+  }
+  if (request.headers.get('Origin') !== url.origin) return quizResponse({}, 403);
+  if (request.method === 'POST' || request.method === 'PUT') {
+    const parsed = await readJsonBody(request, 128 * 1024);
+    if (parsed.error) return quizResponse({}, parsed.error);
+    const clean = validFlashcardDeck(parsed.data);
+    if (!clean) return quizResponse({ error: 'invalid_deck' }, 400);
+    const deckId = typeof parsed.data?.id === 'string' && /^fc-[a-z0-9-]{4,40}$/.test(parsed.data.id) ? parsed.data.id : 'fc-' + quizRandom().slice(0, 16);
+    if (request.method === 'PUT') {
+      const existing = await db.prepare('SELECT owner_id FROM study_flashcard_decks WHERE id=?').bind(deckId).first();
+      if (existing && existing.owner_id !== user) return quizResponse({}, 403);
+    }
+    const now = Date.now();
+    await db.prepare(`INSERT INTO study_flashcard_decks(id,owner_id,title,category,visibility,cards_json,card_count,learners_count,updated_at)
+      VALUES(?,?,?,?,?,?,?,0,?) ON CONFLICT(id) DO UPDATE SET
+      title=excluded.title,category=excluded.category,visibility=excluded.visibility,
+      cards_json=excluded.cards_json,card_count=excluded.card_count,updated_at=excluded.updated_at
+      WHERE owner_id=excluded.owner_id`)
+      .bind(deckId, user, clean.title, clean.category, clean.visibility, JSON.stringify(clean.cards), clean.cards.length, now).run();
+    return quizResponse({ ok: true, id: deckId, cardCount: clean.cards.length, updatedAt: now });
+  }
+  if (request.method === 'DELETE') {
+    const id = url.searchParams.get('id') || '';
+    if (!id) return quizResponse({}, 400);
+    await db.prepare('DELETE FROM study_flashcard_decks WHERE id=? AND owner_id=?').bind(id, user).run();
+    return quizResponse({ ok: true });
+  }
+  return quizResponse({}, 405);
 }
 
 function studyPicture(value) {
@@ -500,6 +851,14 @@ async function handleQuizAccount(request, env, url) {
     return account?studyCalendar(request,env,url,account.user_id):quizResponse({},401);
   if (url.pathname === quizAccountPath + '/visits')
     return account ? studyVisits(request,db,account.user_id,url) : quizResponse({},401);
+  if (url.pathname === quizAccountPath + '/leaderboard')
+    return account ? studyLeaderboard(request,db,account.user_id,url) : quizResponse({},401);
+  if (url.pathname === quizAccountPath + '/profile')
+    return account ? studyProfileV3(request,db,account.user_id,url) : quizResponse({},401);
+  if (url.pathname === quizAccountPath + '/focus')
+    return account ? studyFocusV3(request,db,account.user_id,url) : quizResponse({},401);
+  if (url.pathname === quizAccountPath + '/flashcards' || url.pathname === quizAccountPath + '/flashcards/review')
+    return account ? studyFlashcardsV3(request,db,account.user_id,url) : quizResponse({},401);
   // Google user IDs are hashes. A fixed prefix gives dashboard saves their own
   // revision without changing the quiz schema or accepting a client-supplied key.
   const dashboard = url.searchParams.get('scope') === 'dashboard';
