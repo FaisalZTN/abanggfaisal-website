@@ -2089,7 +2089,7 @@ async function checkStudyShell(browser) {
           await reader.locator('#sumber-belajar').waitFor();
         }
         if (i === 1) {
-          await reader.locator('.choosing [aria-controls="osce-semester-5"]').click();
+          await reader.locator('[data-osce-semester-picker] summary').waitFor();
           await reader.locator('#osce-semester-5 [data-osce-block] a').first().waitFor();
         }
         if (i === 3 && width === 360) {
