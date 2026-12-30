@@ -738,10 +738,47 @@ nav.querySelectorAll('a').forEach(a=>{if(a.hash===active)a.setAttribute('aria-cu
 let ticking=false
 function schedule(){if(route!=='landing'||ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;syncSection()})}
 window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule)
+// Ease discrete wheel steps on the landing. Trackpads, touch, and keyboard use browser scrolling.
+let landingWheelFrame=0,landingWheelTarget=0
+function stopLandingWheel(){
+ cancelAnimationFrame(landingWheelFrame)
+ landingWheelFrame=0
+}
+function easeLandingWheel(){
+ if(route!=='landing'||reduce.matches){stopLandingWheel();return}
+ const delta=landingWheelTarget-window.scrollY
+ if(Math.abs(delta)<1.5){
+   window.scrollTo({top:landingWheelTarget,behavior:'instant'})
+   stopLandingWheel()
+   return
+ }
+ window.scrollTo({top:window.scrollY+delta*.24,behavior:'instant'})
+ landingWheelFrame=requestAnimationFrame(easeLandingWheel)
+}
+window.addEventListener('wheel',e=>{
+ if(route!=='landing'||reduce.matches||modal.open||e.defaultPrevented||!e.cancelable||e.ctrlKey||e.metaKey||e.shiftKey||
+    Math.abs(e.deltaX)>Math.abs(e.deltaY)||(!e.deltaMode&&Math.abs(e.deltaY)<75)){
+   stopLandingWheel()
+   return
+ }
+ for(let el=e.target;el instanceof Element&&el!==document.body;el=el.parentElement){
+   if(el.scrollHeight>el.clientHeight+1&&/auto|scroll/.test(getComputedStyle(el).overflowY))return
+ }
+ const limit=document.documentElement.scrollHeight-window.innerHeight
+ const top=landingWheelFrame?landingWheelTarget:window.scrollY
+ const step=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?window.innerHeight:1)
+ landingWheelTarget=Math.max(0,Math.min(limit,top+step))
+ e.preventDefault()
+ if(!landingWheelFrame)landingWheelFrame=requestAnimationFrame(easeLandingWheel)
+},{passive:false})
+window.addEventListener('pointerdown',stopLandingWheel,{passive:true})
+window.addEventListener('keydown',stopLandingWheel)
+
 document.addEventListener('click',e=>{const a=e.target.closest('.sticky a[href^="#"]')
 const section=a&&document.getElementById(a.hash.slice(1))
 if(!section)return
 e.preventDefault()
+stopLandingWheel()
 const offset=$('.sticky').offsetHeight+22
 window.scrollTo({top:Math.max(0,window.scrollY+section.getBoundingClientRect().top-offset),behavior:reduce.matches?'instant':'smooth'})})
 function support(){return `<div class="shell"><section class="support" aria-label="Traktir kopi"><h2>Traktir kopi</h2><p>Bantu kami memperbarui jadwal, latihan soal, dan materi OSCE.</p>${btn('Traktir kopi via QRIS','qris')}<small>Dukungan bersifat sukarela.</small></section></div>
