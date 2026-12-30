@@ -186,6 +186,10 @@ def build_study(root, output, write, head, escape, render_article, preview=False
                      icon=icon, comments=comments, prescriptions=search_entries(prescriptions, preview),
                      combined_schedule=[(item, blocks[entry_block(item)]) for item in published]
                      if block_id == DEFAULT_BLOCK else None)
+        if block_id == DEFAULT_BLOCK:
+            materi_dir = output / 'ruang-belajar' / 'materi'
+            materi_dir.mkdir(parents=True, exist_ok=True)
+            (materi_dir / 'index.html').write_bytes((output / 'ruang-belajar' / 'index.html').read_bytes())
 
     catalogue = json.loads((root / 'content/study-osce.json').read_text(encoding='utf-8'))
     materials = records('study-osce-materials')
@@ -578,7 +582,7 @@ def block_selector(blocks, current, e):
             group = courses if course else links
             destination = block_path(block["id"])
             if destination == '/ruang-belajar/':
-                destination += '?tampilan=blok'
+                destination = BASE + 'materi/'
             group.append(f'<a href="{destination}"{selected}>{e(block["title"])}{badge}</a>')
     content = f'<div class="study-selector-group"><div>{"".join(links)}</div></div>'
     if courses:

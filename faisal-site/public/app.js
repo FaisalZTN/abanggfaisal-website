@@ -1,7 +1,9 @@
-// Keep deep links and the complete block catalogue accessible without the dashboard.
-if (location.pathname === '/ruang-belajar/' && !location.hash && (!location.search || /^\?calendar=(connected|denied)$/.test(location.search)) && window.self === window.top) {
+// Redirect legacy ?tampilan=blok URLs to clean paths while keeping V4.3 as the main hub.
+if (location.pathname === '/ruang-belajar/' && new URLSearchParams(location.search).get('tampilan') === 'blok') {
+  location.replace(location.hash ? `/ruang-belajar/materi/${location.hash}` : '/ruang-belajar/');
+} else if (location.pathname === '/ruang-belajar/' && !location.hash && (!location.search || /^\?calendar=(connected|denied)$/.test(location.search)) && window.self === window.top) {
   import('/study-v3.js').then(module => module.startStudy()).catch(() => {
-    location.replace('/ruang-belajar/?tampilan=blok');
+    location.replace('/ruang-belajar/materi/');
   });
 } else {
 const theme = document.querySelector('#theme');

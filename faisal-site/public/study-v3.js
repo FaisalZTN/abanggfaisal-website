@@ -407,7 +407,7 @@ function mount(i){
   const path=paths[i]
   const section=path.startsWith('#')
   const prefix=i===0 || i===9 ? blockPaths[state.block] : ''
-  const url=base+prefix+(section?'?tampilan=blok':'')+path
+  const url=base+(section && !prefix ? 'materi/' : prefix)+path
   let requested=pending47
   pending47=null
   busyFrame(frame)
@@ -852,7 +852,7 @@ function press5(doc){
 press5(document)
 function landing(){return `<header class="sticky"><nav class="row top shell">${brand}<div class="flex"><div class="flex links"><a href="#fitur">Fitur</a><a href="#harga">Harga</a><a href="#faq">FAQ</a>${signed?btn('Dashboard','home'):btn('Masuk','login')}</div>${theme()}</div></nav></header><main class="landing"><div class="shell">
 <section class="hero sky"><div class="meta">RUANG BELAJAR　 /　 KEDOKTERAN</div><h1>Latihan OSCE sebelum <br>masuk ruang ujian</h1><p>Latih anamnesis dengan pasien simulasi dan periksa langkah yang terlewat.</p><div class="flex">${signed?btn('Buka dashboard','home'):btn('Coba sebagai tamu','guest')+btn('Daftar gratis','signup',true)}</div></section>
-<div class="inner"><section id="fitur"><h2>Fitur belajar</h2>${grid()}<a class="materi" href="?tampilan=blok">Jadwal, katalog, dan materi blok</a></section>
+<div class="inner"><section id="fitur"><h2>Fitur belajar</h2>${grid()}<a class="materi" href="/ruang-belajar/materi/">Jadwal, katalog, dan materi blok</a></section>
 ${spotlight45()}${preview()}<section id="harga" class="price"><div class="meta">Harga</div><h2>Semua fitur gratis</h2><b>Rp0</b><p>Akses sembilan fitur belajar tanpa kartu pembayaran.</p></section><section class="faq" id="faq"><div class="meta">FAQ</div><h2>Yang sering ditanyakan</h2>${[
 ['Harus punya akun untuk mulai?','Tidak. Pilih “Coba sebagai tamu” untuk langsung membuka fitur belajar.'],
 ['Bagaimana cara masuk atau daftar?','Pilih Masuk atau Daftar, lalu gunakan akun Google yang sama dengan Latihan Soal.'],
@@ -1233,7 +1233,7 @@ if(i===4||i===0){const target=i===4?[...d.querySelectorAll('.exam-departments su
 
 function dashboard(){return `${head3(true)}${search47()}<div class="today4"><section class="sky dashboard"><div class="meta">Belajar OSCE</div><h2>Latihan anamnesis</h2><p>Pilih skenario dan periksa kembali pertanyaan yang terlewat.</p>${btn('Pilih skenario','feature1')}</section><section class="panel plan4"><div class="row"><h3>Agenda hari ini <small>· WITA</small></h3>${link('Kalender','calToday49')}</div>${agenda47()}${signed?'<button class="row recap-link" data-do="showReport"><span>Rekap nilai</span><b>'+stats(state.records).gpa+' · IPK　 ›</b></button>':''}</section></div><h2 class="feature-heading">Fitur belajar</h2>${grid()}<h2 class="sep">Materi blok</h2>${grid(true)}${materialLink()}`}
 function catalogue(){return header46('Fitur belajar',[['Fitur belajar']])+`<section class="wide46">${head3(false)}${grid()}<h2 class="sep">Materi blok</h2>${grid(true)}${materialLink()}</section>`}
-function materialLink(){return `<a class="materi" href="/ruang-belajar/${blockPaths[state.block]}?tampilan=blok">Semua materi blok dan tutorial</a>`}
+function materialLink(){return `<a class="materi" href="/ruang-belajar/${blockPaths[state.block]||'materi/'}">Semua materi blok dan tutorial</a>`}
 function content(){if(route.startsWith('feature')&&route!=='features')return toolView(+route.slice(7));if(route==='guest')return dashboard();
 switch(route){
 case 'calendar':return calendar47()
