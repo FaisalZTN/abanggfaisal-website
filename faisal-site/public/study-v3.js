@@ -752,7 +752,7 @@ function easeLandingWheel(){
    stopLandingWheel()
    return
  }
- window.scrollTo({top:window.scrollY+delta*.24,behavior:'instant'})
+ window.scrollTo({top:window.scrollY+Math.sign(delta)*Math.max(1,Math.abs(delta)*.24),behavior:'instant'})
  landingWheelFrame=requestAnimationFrame(easeLandingWheel)
 }
 window.addEventListener('wheel',e=>{
