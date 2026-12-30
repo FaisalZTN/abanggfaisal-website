@@ -790,6 +790,9 @@ quiz_dispatch = """if ((url.pathname === '/admin/' || url.pathname === '/admin/p
       page ??= await env.ASSETS.fetch(request);
       const headers = new Headers(page.headers);
       headers.set('Permissions-Policy', 'camera=(), microphone=(self), geolocation=()');
+      const reportPolicy=headers.get('Content-Security-Policy-Report-Only');
+      if(reportPolicy)headers.set('Content-Security-Policy-Report-Only',
+        reportPolicy.replace(/img-src [^;]+/, value=>value+' https://*.googleusercontent.com'));
       return new Response(page.body, { status: page.status, headers });
     }
     if (contentEnv && ['GET','HEAD'].includes(request.method)) {
