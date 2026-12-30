@@ -152,7 +152,10 @@ function loadState(account){
   state = {grades:stored?.grades || {},profile:signed ? stored?.profile:null,
     dark:document.documentElement.classList.contains('dark'),slim:!!stored?.slim,
     block:Number.isInteger(stored?.block) && blockPaths[stored.block]!==undefined ? stored.block : 0}
+  try{calendarItems=JSON.parse(localStorage.getItem('calendar:'+(key||'guest'))||'[]')}catch{calendarItems=[]}
   if(signed)restoreDashboard(account,stored)
+  state.sem=state.profile?.semester||1
+  try{state.records=JSON.parse(localStorage.getItem('report:'+key)||'[]')}catch{state.records=[]}
 }
 async function session(){
   try {
@@ -611,18 +614,171 @@ ${preview()}<section id="harga" class="price"><div class="meta">Harga</div><h2>S
 ${support()}`}
 function auth(){const reg=route==='signup';return `<div role="main" class="auth"><div class="sky">${brand}<h1>${reg?'Mulai latihan pertamamu':'Lanjut dari langkah terakhir'}</h1><article class="panel"><div class="meta">Contoh progres OSCE</div><h3>Pemeriksaan telinga</h3>${meter(6)}<p>6 dari 10 langkah selesai</p></article></div><div class="stack"><div class="row">${link('‹ Kembali ke beranda','landing')}${theme()}</div><div class="panel stack"><div class="tabs"><button data-do="login" class="${reg?'':'active'}">Masuk</button><button data-do="signup" class="${reg?'active':''}">Daftar</button></div><h2>${reg?'Buat akun gratis':'Masuk ke Ruang Belajar'}</h2>${btn((reg?'Daftar':'Masuk')+' dengan Google','google',true)}
 <small>Gunakan akun Google yang sama dengan Latihan Soal. Profil dan rekap nilai tersinkron lewat akun Google yang sama.</small>${link('Lanjut sebagai tamu','guest')}</div></div></div>`}
-const navs=[['home','Dashboard','home'],['features','Fitur belajar','book-open'],['grade','Rekap nilai','file-text'],['rank','Peringkat','target']]
+const navs=[['home','Dashboard','home'],['features','Fitur belajar','book-open'],['calendar','My Calendar','calendar-day'],['grade','Rekap nilai','file-text'],['rank','Peringkat','target']]
 function shell(content){return `<header class="mobile row">${fold}${brand}${/^feature\d+$/.test(route)?link('‹ Fitur','features'):''}${theme()}</header><div class="shade" data-do="toggle"></div>
-<aside id="side"><div class="row">${brand}${fold}</div>${(signed?navs:[["landing","Beranda","home"],navs[1]]).map(([id,s,i])=>`<button class="${id===route||id==='features'&&(route.startsWith('feature')||route==='guest')?'active':''}" title="${s}" data-do="${id}">${icon(i)}<span>${s}</span></button>`).join('')}${!signed?'<button class="user" data-do="login"><b>T</b><span>Tamu<small>Masuk atau daftar</small></span></button>':'<button class="user" title="Profil" data-do="account"><b>'+uname()[0].toUpperCase()+'</b><span>'+uname()+'<small>Akun gratis</small></span></button>'}</aside>
+<aside id="side"><div class="row">${brand}${fold}</div>${(signed?navs:[["landing","Beranda","home"],navs[0],navs[1],navs[2]]).map(([id,s,i])=>`<button class="${id===route||id==='features'&&route.startsWith('feature')||id==='home'&&route==='guest'?'active':''}" title="${s}" data-do="${id}">${icon(i)}<span>${s}</span></button>`).join('')}
+<button title="Ajukan usulan" data-do="request46">${icon('plus')}<span>Ajukan usulan</span></button>
+<button title="Kritik dan saran" data-do="feedback45">${icon('pencil')}<span>Kritik dan saran</span></button>
+${!signed?'<button class="user" data-do="login"><b>T</b><span>Tamu<small>Masuk atau daftar</small></span></button>':'<button class="user" title="Profil" data-do="account"><b>'+uname()[0].toUpperCase()+'</b><span>'+uname()+'<small>Akun gratis</small></span></button>'}</aside>
 <main><div class="content">${content}</div></main>`}
-function dashboard(){return `${head3(true)}<section class="sky dashboard"><div class="meta">Belajar OSCE</div><h2>Latihan anamnesis</h2><p>Pilih skenario dan periksa kembali pertanyaan yang terlewat.</p>${btn('Pilih skenario','feature1')}</section><h2 class="sep">Fitur belajar</h2>${grid()}<h2 class="sep">Materi blok</h2>${grid(true)}${materialLink()}`}
+function studyMessage(feedback){
+ const heading=feedback?'Kritik dan saran':'Ajukan usulan'
+ if(!signed){
+   popup(heading,'<p>Masuk dengan Google untuk mengirim pesan ke pemilik Ruang Admin.</p>'+btn('Masuk dengan Google','google'))
+   return
+ }
+ popup(heading,`<form class="stack" id="study-message">
+ ${feedback?'':'<label>Jenis usulan<select name="kind"><option>Fitur baru</option><option>Materi baru</option></select></label>'}
+ <label>Judul<input name="title" required maxlength="90"></label>
+ <label>Pesan<textarea required name="details" rows="5" maxlength="1500"></textarea></label>
+ <small role="status">Hanya pemilik Ruang Admin yang bisa membaca pesan ini. Jangan cantumkan data pasien.</small>
+ <button class="btn primary">Kirim ke Ruang Admin</button></form>`)
+ const form=$('#study-message')
+ form.onsubmit=async e=>{
+   e.preventDefault()
+   const data=Object.fromEntries(new FormData(form))
+   if(feedback)data.kind=heading
+   const status=form.querySelector('small')
+   if(!data.title.trim()||!data.details.trim()){status.textContent='Isi judul dan pesan.';return}
+   const send=form.querySelector('button')
+   send.disabled=true
+   status.textContent='Mengirim…'
+   try{
+     const response=await fetch(accountPath+'/inbox',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+     if(!form.isConnected||!modal.open)return
+     if(response.status===201&&(await response.json()).ok){
+       popup('Pesan terkirim','<p>Pesanmu sudah masuk ke Ruang Admin.</p>'+btn('Tutup','close'))
+       return
+     }
+     if(response.status===429){status.textContent='Batas lima pesan per jam tercapai. Coba lagi nanti.';return}
+     if(response.status===401){status.textContent='Sesi berakhir. Salin pesanmu lalu masuk kembali.';return}
+     throw Error()
+   }catch{status.textContent='Pengiriman belum terkonfirmasi. Periksa koneksi dan coba lagi.'}
+   finally{send.disabled=false}
+ }
+}
+
+const day47=(d=new Date())=>new Date(+d+28800000).toISOString().slice(0,10)
+const date47=s=>new Date(s+'T00:00:00Z'),shift47=(s,n)=>new Date(+date47(s)+86400000*n).toISOString().slice(0,10)
+const fmt47=(s,opt={day:'numeric',month:'long',year:'numeric'})=>date47(s).toLocaleDateString('id-ID',{...opt,timeZone:'UTC'})
+let chosen47=day47(),mode47='week',filter47='Semua'
+let calendarItems=[]
+const safe=esc
+function events47(){return calendarItems}
+function saveCalendar(){
+ try{localStorage.setItem('calendar:'+(key||'guest'),JSON.stringify(calendarItems))}
+ catch{statusSync('Agenda hanya tersimpan sementara. Penyimpanan browser tidak tersedia.')}
+}
+function month47(step){const d=date47(chosen47);d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+step);return d.toISOString().slice(0,10)}
+const lectures48=/* CALENDAR */ [],labels48=['KSI','KMS','KNP','MP II']
+function block48(){return lectures48[state.block]}
+function combined48(){return [...events47(),...block48()].sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time)||a.title.localeCompare(b.title))}
+function closest48(){return (block48().find(x=>x.date>=day47())||block48().at(-1)).date}
+function goClass48(){chosen47=block48().length?closest48():day47();filter47='Semua'}
+function label48(x){return x.kind==='Kuliah'?(x.time?x.time+'–'+x.end:'Jam belum tersedia'):x.time}
+function switch48(){
+const list=block48(),key=labels48[state.block]
+if(!list.length)return '<button class="btn" data-do="block">'+blocks[state.block]+' · Belum ada jadwal</button>'
+return `<section class="block48"><button data-do="block" aria-label="Ganti blok aktif"><span>Blok aktif · ${key}</span><strong>${blocks[state.block]} ${icon('chevron-right')}</strong></button><div><small>${list.length} kuliah · ${fmt47(list[0].date,{day:'numeric',month:'short'})} – ${fmt47(list.at(-1).date)}</small>${btn('Lihat minggu kuliah','week48',true)}</div></section>`
+}
+function open48(id){
+const x=block48().find(e=>e.id===id)
+if(!x)return
+const stamp=t=>new Date(x.date+'T'+t+':00+08:00').toISOString().replace(/[-:]/g,'').replace('.000','')
+const params=new URLSearchParams({action:'TEMPLATE',text:x.title,location:x.room,details:[x.people,x.note].filter(Boolean).join('\n'),dates:x.time?stamp(x.time)+'/'+stamp(x.end):[x.date,shift47(x.date,1)].join('/').replaceAll('-','')})
+popup('Kuliah · '+labels48[state.block],`<h3>${safe(x.title)}</h3><p>${fmt47(x.date)} · ${label48(x)}${x.time?' WITA':''}</p><div class="info48">${[['Lokasi',x.room||'Belum tersedia'],['Pengajar',x.people||'Belum tersedia'],['Keterangan',x.note]].filter(r=>r[1]).map(([k,v])=>`<div><small>${k}</small><div>${safe(v)}</div></div>`).join('')}</div><small>Jadwal mengikuti blok aktif. ${x.time?'':'Di Google Calendar, kuliah ini akan ditandai sepanjang hari.'}</small><a class="btn primary" href="https://calendar.google.com/calendar/render?${safe(params.toString())}" target="_blank" rel="noopener noreferrer">Tambahkan ke Google Calendar ↗</a>${btn('Tutup','close',true)}`)
+}
+function dayList48(active){
+const personal=active.filter(x=>x.kind!=='Kuliah'),count=active.length-personal.length
+return `<p>${count} kuliah · ${personal.filter(x=>x.done).length}/${personal.length} agenda pribadi selesai</p>${active.map(x=>x.kind==='Kuliah'?`<div class="item47 class48"><button data-do="${x.id}"><small>Kuliah · ${label48(x)}</small>${safe(x.title)}<small>${safe(x.room)}</small></button></div>`:`<div class="item47"><input type="checkbox" aria-label="Tandai selesai" data-do="done${x.id}" ${x.done?'checked':''}><button data-do="edit${x.id}">${safe(x.title)}<small>${x.time} · ${x.kind}</small></button></div>`).join('')||'<p>Belum ada agenda.</p>'}`
+}
+function cell48(x){const c=x.kind==='Kuliah'
+return `<button class="event47 ${c?'lecture48':x.kind==='Tugas'?'task47':''}" data-do="${c?x.id:'edit'+x.id}"><span>${c?'Kuliah':x.kind}${x.done?' ✓':''}</span><br>${c&&x.time?x.time+'<span class="end48">–'+x.end+'</span>':label48(x)}<strong>${safe(x.title)}</strong>${c&&x.room?`<small>${safe(x.room)}</small>`:''}</button>`}
+
+function calendar47(){
+const today=day47(),first=month47(0),mon=s=>shift47(s,-((date47(s).getUTCDay()+6)%7)),list=combined48(),on=s=>list.filter(x=>x.date===s&&(filter47==='Semua'||filter47===x.kind))
+const month=Array.from({length:42},(_,i)=>shift47(mon(first),i)),days=mode47==='month'?month:mode47==='week'?Array.from({length:7},(_,i)=>shift47(mon(chosen47),i)):[chosen47]
+const active=on(chosen47),title=fmt47(first,{month:'long',year:'numeric'})
+return `<section class="wide46 cal47">
+<div class="row"><div><h1>My Calendar</h1><p>${signed?uname():'Tamu'} · WITA · Tersimpan di browser ini</p></div>${btn('+ Tambah tugas atau kegiatan','new47')}</div>
+${switch48()}<div class="layout47"><div><section class="paper47"><div class="row"><strong>${title}</strong><div>${link('‹','prevM47')}${link('›','nextM47')}</div></div><div class="mini47">${'Sen Sel Rab Kam Jum Sab Min'.split(' ').map(s=>`<small>${s}</small>`).join('')}${month.map(s=>`<button data-do="date${s}" title="${fmt47(s)}" class="${s===chosen47?'selected47':''} ${s.slice(0,7)!==first.slice(0,7)?'dim47':''} ${on(s).length?'has47':''}">${+s.slice(-2)}</button>`).join('')}</div></section>
+<section class="paper47"><h3>${fmt47(chosen47,{weekday:'long',day:'numeric',month:'short'})}</h3>${dayList48(active)}${link('+ Tambah agenda','new47')}</section></div>
+<div class="paper47"><div class="row bar47"><div>${link('‹','prev47')}${btn('Hari ini','today47',true)}${link('›','next47')}</div><div>${[['day','Harian'],['week','Mingguan'],['month','Bulanan']].map(([v,t])=>`<button aria-pressed="${mode47===v}" data-do="view${v}">${t}</button>`).join('')}</div><select aria-label="Filter kalender" id="filter47">${options(['Semua','Kuliah','Tugas','Kegiatan'],filter47)}</select></div>
+<div class="dates47 ${mode47}">${days.map(s=>`<section class="${s===today?'today47':''} ${s===chosen47?'focus47':''}"><button class="day47" data-do="date${s}">${fmt47(s,{weekday:'short'})} <b>${+s.slice(-2)}</b></button>${on(s).map(cell48).join('')}<button class="plus47" aria-label="Tambah ${fmt47(s)}" data-do="add${s}">+</button></section>`).join('')}</div><small>Pilih + pada tanggal untuk menambah agenda. Klik kuliah untuk melihat detail. Agenda pribadi tetap ada saat kamu ganti blok.</small></div></div></section>`
+}
+function form47(id){
+const arr=events47(),x=arr.find(x=>x.id===id),e=x||{title:'',date:['home','guest'].includes(route)?day47():chosen47,time:'09:00',minutes:60,kind:'Tugas',notes:''}
+popup(x?'Detail agenda':'Tambah agenda',`<form id="calForm47" class="stack"><label>Judul<input required name="title" maxlength="95" value="${safe(e.title)}" placeholder="Misalnya, latihan anamnesis KMS"></label><div class="row"><label>Jenis<select name="kind">${options(['Tugas','Kegiatan'],e.kind)}</select></label><label>Tanggal<input type="hidden" required min="1900-01-01" max="2100-12-31" name="date" value="${e.date}"><button id="pick49" type="button" aria-expanded="false" aria-controls="days49"></button></label></div><div hidden id="days49"></div><div class="row"><label>Mulai (WITA)<input type="time" required name="time" value="${e.time}"></label><label>Durasi (menit)<input type="number" required name="minutes" min="1" max="1440" value="${e.minutes}"></label></div><label>Catatan<textarea name="notes" maxlength="800">${safe(e.notes)}</textarea></label><button class="btn primary">Simpan agenda</button><button type="button" class="btn" id="google47">Tambahkan ke Google Calendar ↗</button><small>Google akan membuka salinan untuk kamu simpan. Perubahan berikutnya tidak tersinkron otomatis.</small>${x?'<button type="button" data-do="del'+id+'">Hapus agenda lokal</button>':''}</form>`)
+const form=$('#calForm47');picker49(form)
+function commit(google){
+if(!form.reportValidity())return
+const v=Object.fromEntries(new FormData(form));v.title=v.title.trim();if(!v.title){form.elements.title.value='';form.reportValidity();return}
+if(google){
+const start=Date.parse(v.date+'T'+v.time+':00+08:00'),stamp=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace('.000','')
+const params=new URLSearchParams({action:'TEMPLATE',text:v.title,details:v.notes,dates:stamp(start)+'/'+stamp(start+60000*v.minutes)})
+window.open('https://calendar.google.com/calendar/render?'+params,'_blank','noopener,noreferrer')
+}
+if(x)Object.assign(x,v);else arr.push({...v,id:String(Date.now()),done:false})
+chosen47=v.date;filter47='Semua';saveCalendar();go(route==='home'?'home':'calendar')}
+form.onsubmit=e=>{e.preventDefault();commit(false)}
+$('#google47').onclick=()=>commit(true)
+}
+function action47(id){
+if(id==='calToday49'){chosen47=day47();filter47='Semua';go('calendar');return true}
+
+if(['home','guest'].includes(route)&&id.startsWith('erase')){const list=events47(),i=list.findIndex(x=>x.id===id.slice(5));if(i>=0)list.splice(i,1);saveCalendar();go('home');return true}
+if(id==='week48'){goClass48();mode47='week';render();return true}
+if(id.startsWith('lecture48-')){open48(id);return true}
+if(id==='new47')form47()
+else if(/^add\d{4}-/.test(id)){chosen47=id.slice(3);form47()}
+else if(/^edit\d+$/.test(id))form47(id.slice(4))
+else if(/^del\d+$/.test(id))popup('Hapus agenda lokal?',btn('Hapus','erase'+id.slice(3))+btn('Batal','close',true))
+
+else if(route==='calendar'){
+if(/^done\d+$/.test(id)){const x=events47().find(x=>x.id===id.slice(4));x.done=!x.done;saveCalendar()}
+else if(/^erase\d+$/.test(id)){const a=events47(),j=a.findIndex(x=>x.id===id.slice(5));if(j>=0)a.splice(j,1);saveCalendar();modal.close()}
+else if(id.startsWith('view'))mode47=id.slice(4)
+else if(id.startsWith('date'))chosen47=id.slice(4)
+else if(id==='today47')chosen47=day47()
+else if(/^(next|prev)M?47$/.test(id)){const n=id.startsWith('next')?1:-1;chosen47=mode47==='month'||id.includes('M')?month47(n):shift47(chosen47,n*(mode47==='day'?1:7))}
+else return false
+render()
+}else return false
+return true}
+
+document.addEventListener('change',e=>{if(e.target.id==='filter47'){filter47=e.target.value;render()}})
+function agenda47(){
+ const rows=combined48().filter(x=>x.date===day47()).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'))
+ return '<div class="daily49">'+(rows.map(x=>`<button class="slot49" title="${safe(x.title).replaceAll('"','&quot;')}" data-do="${x.kind==='Kuliah'?x.id:'edit'+x.id}"><time>${x.time||'Tanpa jam'}</time><span><small>${x.kind}${x.done?' · Selesai':''}</small><strong>${safe(x.title)}</strong></span>›</button>`).join('')||'<button class="slot49" data-do="new47"><span>Belum ada agenda hari ini<small>+ Tambah tugas atau kegiatan</small></span></button>')+'</div>'
+}
+function picker49(form){
+ const input=form.elements.date,trigger=form.querySelector('#pick49'),grid=form.querySelector('#days49')
+ let first=input.value.slice(0,7)+'-01'
+ function paint(){
+ trigger.textContent=fmt47(input.value,{day:'numeric',month:'short',year:'numeric'})+'　▾'
+ const start=shift47(first,-((date47(first).getUTCDay()+6)%7))
+ grid.innerHTML='<div class="row"><button type="button" aria-label="Bulan sebelumnya" data-delta="-1" '+(first==='1900-01-01'?'disabled':'')+'>‹</button><b aria-live="polite">'+fmt47(first,{month:'long',year:'numeric'})+'</b><button type="button" aria-label="Bulan berikutnya" data-delta="1" '+(first==='2100-12-01'?'disabled':'')+'>›</button></div>'+
+ 'Sen Sel Rab Kam Jum Sab Min'.split(' ').map(d=>'<small>'+d+'</small>').join('')+Array.from({length:42},(_,i)=>{
+ const d=shift47(start,i)
+ return `<button type="button" data-day="${d}" aria-label="${fmt47(d)}" aria-pressed="${d===input.value}" class="${d.slice(0,7)!==first.slice(0,7)?'dim49':''}" ${d<'1900-01-01'||d>'2100-12-31'?'disabled':''}>${+d.slice(-2)}</button>`}).join('')+'<button type="button" data-day="'+day47()+'">Hari ini</button>'
+ }
+ function toggle(open){grid.hidden=!open;trigger.setAttribute('aria-expanded',open);if(open){first=input.value.slice(0,7)+'-01';paint();grid.querySelector('[aria-pressed=true]').focus()}else trigger.focus()}
+ trigger.onclick=()=>toggle(grid.hidden)
+ grid.onclick=e=>{const {day,delta}=e.target.dataset;if(day){input.value=day;paint();toggle(false)}else if(delta){const d=date47(first);d.setUTCMonth(d.getUTCMonth()+Number(delta));first=d.toISOString().slice(0,10);paint();grid.querySelector('[data-delta="'+delta+'"]').focus()}}
+ form.onkeydown=e=>{if(e.key==='Escape'&&!grid.hidden){e.preventDefault();toggle(false)}}
+ paint()
+}
+function options(list,v){return list.map(x=>`<option ${x==v?'selected':''}>${safe(x)}</option>`).join('')}
+
+function dashboard(){return `${head3(true)}<div class="today4"><section class="sky dashboard"><div class="meta">Belajar OSCE</div><h2>Latihan anamnesis</h2><p>Pilih skenario dan periksa kembali pertanyaan yang terlewat.</p>${btn('Pilih skenario','feature1')}</section><section class="panel plan4"><div class="row"><h3>Agenda hari ini <small>· WITA</small></h3>${link('Kalender','calToday49')}</div>${agenda47()}${signed?link('Rapor Akademik','showReport'):''}</section></div><h2 class="sep">Fitur belajar</h2>${grid()}<h2 class="sep">Materi blok</h2>${grid(true)}${materialLink()}`}
 function catalogue(){return `${head3(false)}${grid()}<h2 class="sep">Materi blok</h2>${grid(true)}${materialLink()}`}
 function materialLink(){return `<a class="materi" href="/ruang-belajar/${blockPaths[state.block]}?tampilan=blok">Semua materi blok dan tutorial</a>`}
-function content(){if(route.startsWith('feature')&&route!=='features')return toolView(+route.slice(7));if(route==='guest')return catalogue();
+function content(){if(route.startsWith('feature')&&route!=='features')return toolView(+route.slice(7));if(route==='guest')return dashboard();
 switch(route){
+case 'calendar':return calendar47()
 case 'home':return dashboard()
 case 'features':return catalogue()
-case 'grade':return grades()
+case 'grade':return reportOpen?reportView():grades()
 case 'account':return `<div class="stack"><h1>Pengaturan akun</h1><div class="panel row"><div><small>Akun Google</small><h3 class="wrap3">@${esc(person().username)}</h3><p class="wrap3">${esc(person().uni)}</p><p>${person().role}${person().role==='Mahasiswa'?' · Semester '+person().semester:''}</p>${link("Edit profil","editProfile")}</div>${btn('Keluar','logout',true)}</div><h3>Tampilan</h3>${themeOptions()}<h3>Progres belajar</h3><p>Profil dan rekap nilai tersimpan di akun Ruang Belajar.</p>${link('Kembali ke Dashboard','home')}</div>`
 case 'rank':return '<div class="sky stack"><h1>Peringkat</h1><p>Peringkat belum tersedia. Kamu tetap bisa melihat hasil latihanmu di Dashboard.</p><div>'+btn('Buka Dashboard','home')+'</div></div>'
 }}
@@ -659,10 +815,40 @@ function roleUI(){
 function render(){stopPreview();stopPreview=()=>{};
 document.body.className=(state.dark?'dark ':'')+(state.slim?'slim':'')
 app.innerHTML=route==='profile'?profile():route==='landing'?landing():['login','signup'].includes(route)?auth():shell(content())
-if(route==='landing'){if(visitors){visitors.classList.add('stats');$('#visitors').append(visitors)}startPreview();schedule()}roleUI();syncNav();if($('#reader'))mount(+route.slice(7));if(route==='grade')update()
+if(route==='landing'){if(visitors){visitors.classList.add('stats');$('#visitors').append(visitors)}startPreview();schedule()}roleUI();syncNav();if($('#reader'))mount(+route.slice(7));if(route==='grade'&&!reportOpen)update()
 }
 function go(id){if(location.hash)history.replaceState(null,'',location.href.split('#')[0]);if(signed&&!state.profile && id!=='profile')id='profile';modal.close();route=id;simulation=false;render();window.scrollTo(0,0)}
 function popup(title,body){modal.innerHTML='<div class="row"><h3>'+title+'</h3><button data-do="close" aria-label="Tutup">'+icon('x')+'</button></div><div class="stack" style="margin-top:18px">'+body+'</div>';if(!modal.open)modal.showModal()}
+let reportOpen=false
+const semesters=[1,2,3,4,5,6,7,8]
+function persistReport(){
+ try{localStorage.setItem('report:'+key,JSON.stringify(state.records))}
+ catch{statusSync('Rapor hanya tersimpan sementara di tab ini.')}
+ go('grade')
+}
+function reportView(){
+ return '<div class="row"><h1>Rekap nilai</h1>'+theme()+'</div><section class="academic"><p>Rapor Akademik · Tersimpan di browser ini</p>'+btn('Hitung Nilai Akhir','showCalc',true)+rapor()+'</section>'
+}
+const letters=['A','A−','B+','B','B−','C+','C','D+','D','E'],points=[4,3.75,3.5,3,2.75,2.5,2,1.5,1,0]
+const fmt=n=>Number(n).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2})
+function stats(records){let credits=0,quality=0;for(let c of records){credits+=c.credit;quality+=c.credit*points[letters.indexOf(c.letter)]}return {credits,quality,gpa:credits?fmt(quality/credits):'—'}}
+function rapor(){
+let records=state.records.filter(c=>c.sem===state.sem),{credits,quality,gpa}=stats(records)
+return `<div class="card43 stats43">${[['Semester',state.sem,state.sem%2?'Ganjil':'Genap'],['Kredit semester',credits+' SKS',records.length+' mata kuliah'],['Jumlah mutu',fmt(quality),'Kredit × bobot nilai'],['IP semester',gpa,'IPK simulasi  ·  '+stats(state.records).gpa]].map(([s,n,d])=>`<div><span>${s}</span><b>${n}</b><span>${d}</span></div>`).join('')}</div>
+<div class="row courses"><h2>Mata kuliah</h2><div class="flex"><select id="semester43" aria-label="Semester">${semesters.map(n=>`<option value="${n}" ${n===state.sem?'selected':''}>Semester ${n}</option>`).join('')}</select>${btn('+ Tambah nilai','new43')}</div></div>
+<div class="card43"><table><thead><tr>${['Kode','Mata kuliah','SKS (K)','Huruf','Bobot (N)','K × N'].map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${records.map(c=>`<tr><td>${safe(c.code)}</td><td><button data-do="edit43-${state.records.indexOf(c)}">${safe(c.title)}</button></td><td>${c.credit}</td><td><b>${c.letter}</b></td><td>${fmt(points[letters.indexOf(c.letter)])}</td><td>${fmt(c.credit*points[letters.indexOf(c.letter)])}</td></tr>`).join('')||'<tr><td colspan="6">Belum ada nilai di semester ini.</td></tr>'}</tbody><tfoot><tr><td></td><td>Total semester</td><td>${credits}</td><td></td><td></td><td>${fmt(quality)}</td></tr></tfoot></table></div>
+<p class="muted foot43">Pilih nama mata kuliah untuk mengedit nilai. IPK simulasi mencakup semua semester yang diisi, termasuk mata kuliah yang diulang.</p>`
+}
+function courseForm(idx){
+let c=state.records[idx]||{title:'',code:'',sem:state.sem,credit:3,letter:'A'}
+popup(idx<0?'Tambah nilai':'Edit nilai',`<form id="course43" class="stack"><label>Nama mata kuliah<input required maxlength="90" name="title" value="${safe(c.title)}"></label><label>Kode<input required maxlength="16" name="code" value="${safe(c.code)}"></label><div class="flex"><label>Semester<select name="sem">${options(semesters,c.sem)}</select></label><label>SKS<input type="number" name="credit" min="1" max="40" required value="${c.credit}"></label><label>Huruf<select name="letter">${options(letters,c.letter)}</select></label></div><p role="alert"></p><button class="btn primary" type="submit">Simpan nilai</button></form>${idx>=0?link('Hapus mata kuliah','remove43-'+idx):''}`)
+let form=$('#course43')
+function collect(){let v=Object.fromEntries(new FormData(form));v.title=v.title.trim();v.code=v.code.trim().toUpperCase();v.sem=+v.sem;v.credit=+v.credit;if(!v.title||!v.code){form.querySelector('p').textContent='Lengkapi nama dan kode.';return}return v}
+form.onsubmit=e=>{e.preventDefault();let v=collect();if(!v)return;if(state.records.some((a,j)=>j!==idx&&a.sem===v.sem&&a.code===v.code)){form.querySelector('p').textContent='Kode sudah dipakai pada semester ini.';return}state.records[idx<0?state.records.length:idx]=v;state.sem=v.sem;persistReport()}
+}
+document.addEventListener('change',e=>{
+ if(e.target.id==='semester43'){state.sem=Number(e.target.value);render()}
+})
 function current(){
 return state.grades[state.block]??={rows:[['Tutorial',30,''],['OSCE',20,''],['Ujian blok',50,'']],scale:[['A',85],['A−',80],['B+',75],['B',70],['B−',65],['C',60],['D',50],['E',0]],target:85}
 }
@@ -687,7 +873,7 @@ return {weight,summary:total.toLocaleString('id-ID',{minimumFractionDigits:2,max
 }
 function data(){return simulation?draft:current()}
 function input(group,i,k,v,label,num=true){return `<input aria-label="${label} ${i+1}" data-field="${group},${i},${k}" ${num?'type="number" min="0" max="100" step="any"':'maxlength="40"'} value="${esc(v)}">`}
-function grades(){const d=data();return `<div class="row">${link('Ganti blok','block')}${theme()}</div><div class="row"><h1>${simulation?'Simulasi nilai':'Rekap nilai'}</h1>${btn(simulation?'Tutup simulasi':'Simulasikan nilai','sim',true)}</div><p>${blocks[state.block]} · ${simulation?'Nilai asli tetap tersimpan':'Skala contoh · Sesuaikan dengan aturan kampus'}</p>
+function grades(){const d=data();return `<div class="row">${link('Ganti blok','block')}${btn('Rapor Akademik','showReport',true)}${theme()}</div><div class="row"><h1>${simulation?'Simulasi nilai':'Rekap nilai'}</h1>${btn(simulation?'Tutup simulasi':'Simulasikan nilai','sim',true)}</div><p>${blocks[state.block]} · ${simulation?'Nilai asli tetap tersimpan':'Skala contoh · Sesuaikan dengan aturan kampus'}</p>
 <div class="grades"><section class="panel"><h2 class="grade-heading">Komponen penilaian</h2><div class="fields">${['Komponen','Bobot %','Nilai','Hasil'].map(s=>'<span class="meta">'+s+'</span>').join('')}</div>
 ${d.rows.map(([name,w,v],i)=>`<div class="fields">${input('rows',i,0,name,'Komponen',false)}${input('rows',i,1,w,'Bobot')}${input('rows',i,2,v,'Nilai')}<output id="r${i}"></output><button aria-label="Hapus komponen ${i+1}" data-do="del${i}">×</button></div>`).join('')}
 <div class="row">${link('+ Tambah komponen','add')}<strong id="total"></strong></div></section>
@@ -707,6 +893,14 @@ if(!simulation)save();update()}
 document.addEventListener('click',async e=>{
 const t=e.target.closest('[data-do]');if(!t)return
 const id=t.dataset.do
+if(id==='feedback45'||id==='request46'){studyMessage(id==='feedback45');return}
+if(action47(id))return
+if(id==='grade')reportOpen=false
+if(id==='showReport'||id==='showCalc'){reportOpen=id==='showReport';go('grade');return}
+if(id==='new43'){courseForm(-1);return}
+if(/^edit43-\d+$/.test(id)){courseForm(Number(id.split('-')[1]));return}
+if(id.startsWith('remove43-')){popup('Hapus nilai ini?',btn('Hapus',id.replace('remove43','yes43'))+btn('Batal','close',true));return}
+if(id.startsWith('yes43-')){state.records.splice(Number(id.split('-')[1]),1);persistReport();return}
 if(id==='resolve'){resolveConflict();return}
 if(id==='retrySync'){flush();return}
 if(['login','signup'].includes(id)&&['login','signup'].includes(route)&&!reduce.matches){switchAuth(id);return}
@@ -745,7 +939,7 @@ if(id==='logout'){
 if(id==='toggle'){if(narrow.matches){drawer(!document.body.classList.contains('open'));return}state.slim=!state.slim;save();document.body.classList.toggle('slim',state.slim);syncNav();return}
 if(id==='privacy'||id==='terms'){popup(t.textContent,'<p>'+(id==='privacy'?'Login menggunakan akun Google Latihan Soal. Progres CBT mengikuti akun. Profil dan rekap nilai tersimpan di akun dan di browser ini. Jangan simpan data pasien asli.':'Materi ditujukan untuk belajar. Gunakan pedoman resmi untuk keputusan klinis dan periksa aturan kampus untuk penilaian.')+'</p>'+btn('Tutup','close'));return}
 if(id==='block'){choose();return}
-if(/^block\d/.test(id)){state.block=+id.slice(-1);modal.close();simulation=false}
+if(/^block\d/.test(id)){state.block=+id.slice(-1);if(route==="calendar")goClass48();modal.close();simulation=false}
 if(id==='theme'||modes.includes(id)){
   updateTheme(id==='theme'?(state.dark?'light':'dark'):id)
   return

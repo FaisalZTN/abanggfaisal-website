@@ -1356,3 +1356,7 @@ body:has([class*="-CollectionContainer"]) [class*="-AppHeaderNavList"] button {
 body:has([class*="StyledModal"]) [class*="-AppHeaderNavList"] button {
   color: var(--admin-ink); background: var(--admin-wash);
 }
+
+.review-confirm[aria-label="Pesan Ruang Belajar"]{width:min(620px,92vw);max-height:80vh;overflow:auto;padding:24px}
+.review-confirm article{padding:16px 0;border-top:1px solid currentColor;overflow-wrap:anywhere}
+.review-confirm article p{white-space:pre-wrap}
