@@ -24,6 +24,133 @@ syncBar.hidden=true
 syncBar.setAttribute('role','status')
 
 
+// Personal entries only. Published lectures remain derived from the active block.
+const plannerBar=syncBar.cloneNode(false)
+plannerBar.classList.add('planner-status')
+
+let planBase,planBusy=false,planDirty=false,planConflict=null,planTimer
+const currentPlan=()=>({events:calendarItems,records:state.records})
+const equalPlan=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+function planStatus(text,action){
+ clearTimeout(planTimer)
+ plannerBar.hidden=!text
+ plannerBar.textContent=text
+ if(action){
+   const button=document.createElement('button')
+   button.textContent=action==='reviewPlan'?'Tinjau':'Coba lagi'
+   button.dataset.do=action
+   plannerBar.append(button)
+ }
+}
+function planCache(){
+ try{
+   localStorage.setItem('planner:'+key,JSON.stringify({base:planBase,draft:planDirty?currentPlan():null}))
+ }catch{ /* Keep the unsaved change in memory until the server confirms. */ }
+}
+function installPlan(plan){
+ calendarItems=structuredClone(plan.events)
+ state.records=structuredClone(plan.records)
+}
+function loadPlan(remote){
+ let cached
+ try{cached=JSON.parse(localStorage.getItem('planner:'+key))}catch{}
+ planBase=cached?.base||{revision:0,events:[],records:[]}
+ if(cached)installPlan(cached.draft||planBase)
+ // On the first visit, merge the old per-account local lists once.
+ mergePlan(remote||planBase)
+}
+function mergePlan(remote,choice){
+ if(remote.revision<planBase.revision)return
+ const merged={events:[],records:[]},conflicts=[]
+ for(const field of ['events','records']){
+   const id=field==='events'?x=>x.id:x=>x.sem+':'+x.code
+   const index=list=>new Map(list.map(x=>[id(x),x]))
+   const base=index(planBase[field]),local=index(currentPlan()[field]),cloud=index(remote[field])
+   for(const k of new Set([...cloud.keys(),...local.keys()])){
+     const before=base.get(k),mine=local.get(k),theirs=cloud.get(k)
+     let row=theirs
+     if(!equalPlan(mine,before)&&!equalPlan(mine,theirs)){
+       if(equalPlan(theirs,before)||choice==='local')row=mine
+       else if(!choice)conflicts.push((mine||theirs).title)
+     }
+     if(row)merged[field].push(row)
+   }
+ }
+ if(conflicts.length){
+   planConflict={remote,conflicts}
+   planDirty=true
+   planCache()
+   planStatus('Agenda atau nilai berubah di dua perangkat.','reviewPlan')
+   return
+ }
+ planConflict=null
+ planBase=remote
+ installPlan(merged)
+ planDirty=!equalPlan(merged.events,remote.events)||!equalPlan(merged.records,remote.records)
+ planCache()
+ if(planDirty)flushPlan()
+ else planStatus('')
+}
+function reviewPlan(){
+ if(!planConflict)return
+ const {remote,conflicts}=planConflict
+ popup('Pilih salinan untuk perubahan yang bertabrakan',
+   '<p>'+conflicts.map(esc).join(', ')+'</p><p>Pilihan ini juga berlaku untuk penghapusan. Perubahan lain tetap digabung.</p>'+
+   btn('Pakai akun','takeCloud')+btn('Pakai perangkat ini','takeDevice',true))
+ for(const [id,choice] of [['takeCloud','cloud'],['takeDevice','local']]){
+   modal.querySelector('[data-do='+id+']').onclick=e=>{
+     e.stopPropagation()
+     modal.close()
+     mergePlan(remote,choice)
+     if(!$('#reader'))render()
+   }
+ }
+}
+function savePlan(){
+ planDirty=true
+ planCache()
+ flushPlan()
+}
+async function flushPlan(){
+ if(!signed||!planDirty||planBusy||planConflict)return
+ planBusy=true
+ const sent=structuredClone(currentPlan())
+ planStatus('Menyimpan kalender dan rapor…')
+ let retry=false
+ try{
+   const body=JSON.stringify({...sent,revision:planBase.revision,accountRef:key.slice('study-v3:'.length)})
+   const response=await fetch(accountPath+'?scope=planner',{method:'PUT',headers:{'Content-Type':'application/json'},
+     body,keepalive:body.length<14000,signal:AbortSignal.timeout(12000)})
+   const reply=await response.json()
+   if(response.status===401||reply.error==='account_changed'){refreshAccount();return}
+   if(response.status===409&&reply.error==='conflict'){
+     const account=await session()
+     if(!account?.planner||key!=='study-v3:'+account.accountRef)throw Error()
+     mergePlan(account.planner)
+     retry=planDirty&&!planConflict
+     if(!modal.open&&!$('#reader')&&['home','calendar','grade'].includes(route))render()
+     return
+   }
+   if([400,413].includes(response.status)){
+     planStatus(response.status===413?'Kalender dan rapor melebihi 512 KB. Kurangi data untuk menyimpan.':'Periksa isian agenda dan nilai yang belum tersimpan.','retryPlan')
+     return
+   }
+   if(!response.ok||reply.revision!==planBase.revision+1)throw Error()
+   planBase={revision:reply.revision,...sent}
+   retry=planDirty=!equalPlan(sent,currentPlan())
+   planCache()
+   if(!retry){
+     planStatus('Kalender dan rapor tersimpan di akun')
+     planTimer=setTimeout(()=>planStatus(''),1900)
+   }
+ }catch{planStatus('Kalender dan rapor belum tersinkron. Periksa koneksi.','retryPlan')}
+ finally{
+   planBusy=false
+   if(retry)setTimeout(flushPlan,100)
+ }
+}
+window.addEventListener('online',flushPlan)
+
 function statusSync(message, action='', label=''){
   syncBar.hidden=!message
   syncBar.replaceChildren(document.createTextNode(message))
@@ -45,6 +172,7 @@ function refreshAccount(){
   // Keep the old account's draft in its own cache, never submit it under a new session.
   clearTimeout(timer)
   pending=false
+  planDirty=false
   location.reload()
 }
 function warnConflict(){
@@ -95,7 +223,8 @@ async function flush(){
 window.addEventListener('online',flush)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()})
 window.addEventListener('beforeunload',event=>{
-  if(!pending)return
+  if(!pending&&!planDirty)return
+  flushPlan()
   flush()
   event.preventDefault()
   event.returnValue=true
@@ -156,6 +285,7 @@ function loadState(account){
   if(signed)restoreDashboard(account,stored)
   state.sem=state.profile?.semester||1
   try{state.records=JSON.parse(localStorage.getItem('report:'+key)||'[]')}catch{state.records=[]}
+  if(signed)loadPlan(account.planner)
 }
 async function session(){
   try {
@@ -608,7 +738,7 @@ ${preview()}<section id="harga" class="price"><div class="meta">Harga</div><h2>S
 ['Bagaimana cara masuk atau daftar?','Pilih Masuk atau Daftar, lalu gunakan akun Google yang sama dengan Latihan Soal.'],
 ['Apakah ada fitur berbayar?','Semua fitur gratis. Belum ada paket berlangganan.'],
 ['Bisa dipakai di HP dan laptop?','Bisa. Di HP, ketuk ikon di kiri atas untuk membuka menu. Di laptop, kamu bisa meringkas sidebar.'],
-['Di mana progres saya disimpan?','Saat masuk, progres CBT mengikuti akun Latihan Soal. Profil dan rekap nilai bisa dibuka di perangkat lain dengan akun Google yang sama. Data tamu tetap di browser ini.']
+['Di mana progres saya disimpan?','Saat masuk, progres CBT mengikuti akun Latihan Soal. Profil, My Calendar, dan Rapor Akademik bisa dibuka di perangkat lain dengan akun Google yang sama. Data tamu tetap di browser ini.']
 ].map(([q,a])=>'<details name="faq"><summary>'+q+'</summary><p>'+a+'</p></details>').join('')}</section></div></div>
 <section class="cta"><h2>Siap latihan satu kasus?</h2><p>Mulai dari anamnesis, lalu cek pertanyaan yang terlewat.</p>${btn('Coba Belajar OSCE','feature1')}</section></main>
 ${support()}`}
@@ -666,6 +796,7 @@ let calendarItems=[]
 const safe=esc
 function events47(){return calendarItems}
 function saveCalendar(){
+ if(signed)return savePlan()
  try{localStorage.setItem('calendar:'+(key||'guest'),JSON.stringify(calendarItems))}
  catch{statusSync('Agenda hanya tersimpan sementara. Penyimpanan browser tidak tersedia.')}
 }
@@ -700,7 +831,7 @@ const today=day47(),first=month47(0),mon=s=>shift47(s,-((date47(s).getUTCDay()+6
 const month=Array.from({length:42},(_,i)=>shift47(mon(first),i)),days=mode47==='month'?month:mode47==='week'?Array.from({length:7},(_,i)=>shift47(mon(chosen47),i)):[chosen47]
 const active=on(chosen47),title=fmt47(first,{month:'long',year:'numeric'})
 return `<section class="wide46 cal47">
-<div class="row"><div><h1>My Calendar</h1><p>${signed?uname():'Tamu'} · WITA · Tersimpan di browser ini</p></div>${btn('+ Tambah tugas atau kegiatan','new47')}</div>
+<div class="row"><div><h1>My Calendar</h1><p>${signed?uname():'Tamu'} · WITA · ${signed?'Mengikuti akun Ruang Belajar':'Tersimpan di browser ini'}</p></div>${btn('+ Tambah tugas atau kegiatan','new47')}</div>
 ${switch48()}<div class="layout47"><div><section class="paper47"><div class="row"><strong>${title}</strong><div>${link('‹','prevM47')}${link('›','nextM47')}</div></div><div class="mini47">${'Sen Sel Rab Kam Jum Sab Min'.split(' ').map(s=>`<small>${s}</small>`).join('')}${month.map(s=>`<button data-do="date${s}" title="${fmt47(s)}" class="${s===chosen47?'selected47':''} ${s.slice(0,7)!==first.slice(0,7)?'dim47':''} ${on(s).length?'has47':''}">${+s.slice(-2)}</button>`).join('')}</div></section>
 <section class="paper47"><h3>${fmt47(chosen47,{weekday:'long',day:'numeric',month:'short'})}</h3>${dayList48(active)}${link('+ Tambah agenda','new47')}</section></div>
 <div class="paper47"><div class="row bar47"><div>${link('‹','prev47')}${btn('Hari ini','today47',true)}${link('›','next47')}</div><div>${[['day','Harian'],['week','Mingguan'],['month','Bulanan']].map(([v,t])=>`<button aria-pressed="${mode47===v}" data-do="view${v}">${t}</button>`).join('')}</div><select aria-label="Filter kalender" id="filter47">${options(['Semua','Kuliah','Tugas','Kegiatan'],filter47)}</select></div>
@@ -708,7 +839,7 @@ ${switch48()}<div class="layout47"><div><section class="paper47"><div class="row
 }
 function form47(id){
 const arr=events47(),x=arr.find(x=>x.id===id),e=x||{title:'',date:['home','guest'].includes(route)?day47():chosen47,time:'09:00',minutes:60,kind:'Tugas',notes:''}
-popup(x?'Detail agenda':'Tambah agenda',`<form id="calForm47" class="stack"><label>Judul<input required name="title" maxlength="95" value="${safe(e.title)}" placeholder="Misalnya, latihan anamnesis KMS"></label><div class="row"><label>Jenis<select name="kind">${options(['Tugas','Kegiatan'],e.kind)}</select></label><label>Tanggal<input type="hidden" required min="1900-01-01" max="2100-12-31" name="date" value="${e.date}"><button id="pick49" type="button" aria-expanded="false" aria-controls="days49"></button></label></div><div hidden id="days49"></div><div class="row"><label>Mulai (WITA)<input type="time" required name="time" value="${e.time}"></label><label>Durasi (menit)<input type="number" required name="minutes" min="1" max="1440" value="${e.minutes}"></label></div><label>Catatan<textarea name="notes" maxlength="800">${safe(e.notes)}</textarea></label><button class="btn primary">Simpan agenda</button><button type="button" class="btn" id="google47">Tambahkan ke Google Calendar ↗</button><small>Google akan membuka salinan untuk kamu simpan. Perubahan berikutnya tidak tersinkron otomatis.</small>${x?'<button type="button" data-do="del'+id+'">Hapus agenda lokal</button>':''}</form>`)
+popup(x?'Detail agenda':'Tambah agenda',`<form id="calForm47" class="stack"><label>Judul<input required name="title" maxlength="95" value="${safe(e.title)}" placeholder="Misalnya, latihan anamnesis KMS"></label><div class="row"><label>Jenis<select name="kind">${options(['Tugas','Kegiatan'],e.kind)}</select></label><label>Tanggal<input type="hidden" required min="1900-01-01" max="2100-12-31" name="date" value="${e.date}"><button id="pick49" type="button" aria-expanded="false" aria-controls="days49"></button></label></div><div hidden id="days49"></div><div class="row"><label>Mulai (WITA)<input type="time" required name="time" value="${e.time}"></label><label>Durasi (menit)<input type="number" required name="minutes" min="1" max="1440" value="${e.minutes}"></label></div><label>Catatan<textarea name="notes" maxlength="800">${safe(e.notes)}</textarea></label><button class="btn primary">Simpan agenda</button><button type="button" class="btn" id="google47">Tambahkan ke Google Calendar ↗</button><small>Google akan membuka salinan untuk kamu simpan. Perubahan berikutnya tidak tersinkron otomatis.</small>${x?'<button type="button" data-do="del'+id+'">Hapus agenda</button>':''}</form>`)
 const form=$('#calForm47');picker49(form)
 function commit(google){
 if(!form.reportValidity())return
@@ -732,7 +863,7 @@ if(id.startsWith('lecture48-')){open48(id);return true}
 if(id==='new47')form47()
 else if(/^add\d{4}-/.test(id)){chosen47=id.slice(3);form47()}
 else if(/^edit\d+$/.test(id))form47(id.slice(4))
-else if(/^del\d+$/.test(id))popup('Hapus agenda lokal?',btn('Hapus','erase'+id.slice(3))+btn('Batal','close',true))
+else if(/^del\d+$/.test(id))popup('Hapus agenda?',btn('Hapus','erase'+id.slice(3))+btn('Batal','close',true))
 
 else if(route==='calendar'){
 if(/^done\d+$/.test(id)){const x=events47().find(x=>x.id===id.slice(4));x.done=!x.done;saveCalendar()}
@@ -779,7 +910,7 @@ case 'calendar':return calendar47()
 case 'home':return dashboard()
 case 'features':return catalogue()
 case 'grade':return reportOpen?reportView():grades()
-case 'account':return `<div class="stack"><h1>Pengaturan akun</h1><div class="panel row"><div><small>Akun Google</small><h3 class="wrap3">@${esc(person().username)}</h3><p class="wrap3">${esc(person().uni)}</p><p>${person().role}${person().role==='Mahasiswa'?' · Semester '+person().semester:''}</p>${link("Edit profil","editProfile")}</div>${btn('Keluar','logout',true)}</div><h3>Tampilan</h3>${themeOptions()}<h3>Progres belajar</h3><p>Profil dan rekap nilai tersimpan di akun Ruang Belajar.</p>${link('Kembali ke Dashboard','home')}</div>`
+case 'account':return `<div class="stack"><h1>Pengaturan akun</h1><div class="panel row"><div><small>Akun Google</small><h3 class="wrap3">@${esc(person().username)}</h3><p class="wrap3">${esc(person().uni)}</p><p>${person().role}${person().role==='Mahasiswa'?' · Semester '+person().semester:''}</p>${link("Edit profil","editProfile")}</div>${btn('Keluar','logout',true)}</div><h3>Tampilan</h3>${themeOptions()}<h3>Progres belajar</h3><p>Profil, agenda pribadi, rapor, dan rekap nilai mengikuti akun Ruang Belajar.</p>${link('Kembali ke Dashboard','home')}</div>`
 case 'rank':return '<div class="sky stack"><h1>Peringkat</h1><p>Peringkat belum tersedia. Kamu tetap bisa melihat hasil latihanmu di Dashboard.</p><div>'+btn('Buka Dashboard','home')+'</div></div>'
 }}
 function switchAuth(id){
@@ -822,12 +953,11 @@ function popup(title,body){modal.innerHTML='<div class="row"><h3>'+title+'</h3><
 let reportOpen=false
 const semesters=[1,2,3,4,5,6,7,8]
 function persistReport(){
- try{localStorage.setItem('report:'+key,JSON.stringify(state.records))}
- catch{statusSync('Rapor hanya tersimpan sementara di tab ini.')}
+ savePlan()
  go('grade')
 }
 function reportView(){
- return '<div class="row"><h1>Rekap nilai</h1>'+theme()+'</div><section class="academic"><p>Rapor Akademik · Tersimpan di browser ini</p>'+btn('Hitung Nilai Akhir','showCalc',true)+rapor()+'</section>'
+ return '<div class="row"><h1>Rekap nilai</h1>'+theme()+'</div><section class="academic"><p>Rapor Akademik · Mengikuti akun Ruang Belajar</p>'+btn('Hitung Nilai Akhir','showCalc',true)+rapor()+'</section>'
 }
 const letters=['A','A−','B+','B','B−','C+','C','D+','D','E'],points=[4,3.75,3.5,3,2.75,2.5,2,1.5,1,0]
 const fmt=n=>Number(n).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2})
@@ -901,6 +1031,8 @@ if(id==='new43'){courseForm(-1);return}
 if(/^edit43-\d+$/.test(id)){courseForm(Number(id.split('-')[1]));return}
 if(id.startsWith('remove43-')){popup('Hapus nilai ini?',btn('Hapus',id.replace('remove43','yes43'))+btn('Batal','close',true));return}
 if(id.startsWith('yes43-')){state.records.splice(Number(id.split('-')[1]),1);persistReport();return}
+if(id==='reviewPlan'){reviewPlan();return}
+if(id==='retryPlan'){flushPlan();return}
 if(id==='resolve'){resolveConflict();return}
 if(id==='retrySync'){flush();return}
 if(['login','signup'].includes(id)&&['login','signup'].includes(route)&&!reduce.matches){switchAuth(id);return}
@@ -933,11 +1065,12 @@ if(id==='google'){
 }
 
 if(id==='logout'){
+ if(planDirty){if(planConflict)reviewPlan();else flushPlan();return}
  if(pending){if(conflict)resolveConflict();else flush();return}
  popup('Keluar dari akun?', '<form method="post" action="'+accountPath+'/logout'+authReturn+'"><button type="submit" class="btn primary">Keluar</button></form>'+btn('Batal','close',true));return
 }
 if(id==='toggle'){if(narrow.matches){drawer(!document.body.classList.contains('open'));return}state.slim=!state.slim;save();document.body.classList.toggle('slim',state.slim);syncNav();return}
-if(id==='privacy'||id==='terms'){popup(t.textContent,'<p>'+(id==='privacy'?'Login menggunakan akun Google Latihan Soal. Progres CBT mengikuti akun. Profil dan rekap nilai tersimpan di akun dan di browser ini. Jangan simpan data pasien asli.':'Materi ditujukan untuk belajar. Gunakan pedoman resmi untuk keputusan klinis dan periksa aturan kampus untuk penilaian.')+'</p>'+btn('Tutup','close'));return}
+if(id==='privacy'||id==='terms'){popup(t.textContent,'<p>'+(id==='privacy'?'Login menggunakan akun Google Latihan Soal. Progres CBT mengikuti akun. Profil, agenda pribadi, rapor, dan rekap nilai disimpan di akun Ruang Belajar dan di browser ini. Jangan simpan data pasien asli.':'Materi ditujukan untuk belajar. Gunakan pedoman resmi untuk keputusan klinis dan periksa aturan kampus untuk penilaian.')+'</p>'+btn('Tutup','close'));return}
 if(id==='block'){choose();return}
 if(/^block\d/.test(id)){state.block=+id.slice(-1);if(route==="calendar")goClass48();modal.close();simulation=false}
 if(id==='theme'||modes.includes(id)){
@@ -955,7 +1088,7 @@ save();render()
 })
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open&&document.body.classList.contains('open'))drawer(false)})
 function start(){
-  document.body.append(syncBar)
+  document.body.append(syncBar,plannerBar)
   const account = session()
   loadState(null)
   state.dark=themePreference()==='system'?systemTheme.matches:themePreference()==='dark'
@@ -964,6 +1097,7 @@ function start(){
     if(user?.mode!=='account')return
     loadState(user)
     if(!signed)return
+    if(modal.open)modal.close()
     if(!state.profile) go('profile')
     else if(['landing','signup','login','guest'].includes(route))go('home')
     else if(!$('#reader'))render()
@@ -981,6 +1115,10 @@ function start(){
     const next=await session()
     if(!next)return
     if(next.mode!=='account'||key!=='study-v3:'+next.accountRef){refreshAccount();return}
+    if(next.planner?.revision>planBase.revision&&!planDirty&&!planBusy&&!modal.open&&!simulation&&route!=='profile'){
+      mergePlan(next.planner)
+      if(['home','calendar','grade'].includes(route))render()
+    }
     if(next.revision>revision && !pending && !saving && !modal.open && !simulation && route!=='profile'){
       restoreDashboard(next,null)
       if(!$('#reader'))render()

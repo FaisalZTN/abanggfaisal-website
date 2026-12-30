@@ -169,6 +169,24 @@ function validDashboard(data) {
       list(grade.rows, 3) && list(grade.scale, 2) && typeof grade.target === 'number' && score(grade.target));
 }
 
+function validPlanner({revision,events,records}) {
+  const text=(v,max)=>typeof v==='string' && v.trim().length>0 && v.length<=max;
+  const unique=(rows,key)=>new Set(rows.map(key)).size===rows.length;
+  return Number.isSafeInteger(revision) && revision>=0 &&
+    Array.isArray(events) && events.every(e=>e && Object.keys(e).length===8 &&
+      typeof e.id==='string' && /^\d{1,20}$/.test(e.id) && ['Tugas','Kegiatan'].includes(e.kind) &&
+      text(e.title,95) && typeof e.notes==='string' && e.notes.length<=800 && typeof e.done==='boolean' &&
+      typeof e.date==='string' && /^\d{4}-\d\d-\d\d$/.test(e.date) && e.date>='1900-01-01' && e.date<='2100-12-31' &&
+      Number.isFinite(Date.parse(e.date)) && new Date(e.date).toISOString().startsWith(e.date) &&
+      typeof e.time==='string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(e.time) &&
+      typeof e.minutes==='string' && /^\d{1,4}$/.test(e.minutes) && +e.minutes>=1 && +e.minutes<=1440) &&
+    unique(events,e=>e.id) && Array.isArray(records) && records.every(r=>r && Object.keys(r).length===5 &&
+      Number.isInteger(r.sem) && r.sem>=1 && r.sem<=8 && text(r.title,90) && text(r.code,16) &&
+      Number.isInteger(r.credit) && r.credit>=1 && r.credit<=40 &&
+      ['A','A−','B+','B','B−','C+','C','D+','D','E'].includes(r.letter)) &&
+    unique(records,r=>r.sem+':'+r.code.trim().toUpperCase());
+}
+
 function quizValidProgress(data) {
   if (!data || typeof data !== 'object' || !Number.isSafeInteger(data.revision) || data.revision < 0 ||
       !data.sessions || typeof data.sessions !== 'object' || Array.isArray(data.sessions) ||
@@ -256,12 +274,17 @@ async function handleQuizAccount(request, env, url) {
   // Google user IDs are hashes. A fixed prefix gives dashboard saves their own
   // revision without changing the quiz schema or accepting a client-supplied key.
   const dashboard = url.searchParams.get('scope') === 'dashboard';
-  const storageKey = dashboard ? 'dashboard:' + account?.user_id : account?.user_id;
+  const planner = url.searchParams.get('scope') === 'planner';
+  const plannerKey = 'planner:' + account?.user_id;
+  const storageKey = planner ? plannerKey : dashboard ? 'dashboard:' + account?.user_id : account?.user_id;
   if (url.pathname === quizAccountPath && request.method === 'GET') {
     if (!account) return quizResponse({ mode: 'guest' });
-    const row = await db.prepare('SELECT revision, payload FROM quiz_progress WHERE user_id = ?').bind(storageKey).first();
+    const read = key=>db.prepare('SELECT revision, payload FROM quiz_progress WHERE user_id = ?').bind(key).first();
+    const [row,plan] = await Promise.all([read(storageKey), dashboard ? read(plannerKey) : null]);
+    const unpack = record => ({revision:record?.revision??0,...(record?JSON.parse(record.payload):{events:[],records:[]})});
     return quizResponse({ mode: 'account', accountRef: account.user_id, accountHint: account.account_hint ?? account.user_id.slice(0, 8),
-      revision: row?.revision ?? 0, ...(row ? JSON.parse(row.payload) : dashboard ? {profile:null,grades:{}} : { sessions: {}, history: [] }) });
+      ...(dashboard ? {planner:unpack(plan)} : {}),
+      revision: row?.revision ?? 0, ...(planner ? unpack(row) : row ? JSON.parse(row.payload) : dashboard ? {profile:null,grades:{}} : { sessions: {}, history: [] }) });
   }
   if (!account) return quizResponse({ error: 'sign_in_required' }, 401);
   if (request.headers.get('Origin') !== url.origin) return quizResponse({ error: 'origin' }, 403);
@@ -290,8 +313,8 @@ async function handleQuizAccount(request, env, url) {
   let data;
   try { data = JSON.parse(input + decoder.decode()); } catch { return quizResponse({ error: 'bad_json' }, 400); }
   if (data?.accountRef !== account.user_id) return quizResponse({ error: 'account_changed' }, 409);
-  if (dashboard ? !validDashboard(data) : !quizValidProgress(data)) return quizResponse({ error: 'invalid_progress' }, 400);
-  const payload = JSON.stringify(dashboard ? {profile:data.profile, grades:data.grades} : { sessions: data.sessions, history: data.history });
+  if (planner ? !validPlanner(data) : dashboard ? !validDashboard(data) : !quizValidProgress(data)) return quizResponse({ error: 'invalid_progress' }, 400);
+  const payload = JSON.stringify(planner ? {events:data.events,records:data.records} : dashboard ? {profile:data.profile, grades:data.grades} : { sessions: data.sessions, history: data.history });
   // Do not overwrite a newer snapshot that was written by another device.
   const change = data.revision === 0
     ? await db.prepare('INSERT INTO quiz_progress (user_id, revision, payload) VALUES (?, 1, ?) ON CONFLICT(user_id) DO NOTHING')

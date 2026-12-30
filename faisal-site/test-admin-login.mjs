@@ -361,5 +361,28 @@ test('Dashboard sync uses the study session, isolates accounts and preserves CBT
   assert.equal((await (await send('a',undefined,'')).json()).profile,undefined);
   assert.equal((await send('b',{...data,revision:1,profile:{...data.profile,role:'Dokter',semester:null}})).status,200);
   assert.equal((await (await send('a')).json()).profile.role,'Dokter');
+  const planner={accountRef:'one',revision:0,
+    events:[{id:'123',title:'Presentasi',date:'2027-01-02',time:'08:30',kind:'Tugas',notes:'Bab 1',minutes:'60',done:false}],
+    records:[{sem:5,code:'MK01',title:'Skill Lab',letter:'A−',credit:3}]};
+  const savePlan=(letter,changes={})=>send(letter,{...planner,...changes},'?scope=planner');
+  for(const changes of [
+    {events:[{...planner.events[0],date:'2027-02-29'}]},
+    {events:[{...planner.events[0],kind:'Kuliah'}]},
+    {events:planner.events.concat(planner.events)},
+    {records:[{...planner.records[0],sem:9}]},
+    {records:[{...planner.records[0],letter:'invalid'}]},
+    {records:planner.records.concat(planner.records)}
+  ]) assert.equal((await savePlan('a',changes)).status,400);
+  assert.equal((await savePlan('a')).status,200);
+  const synced=await (await send('b')).json();
+  assert.deepEqual(synced.planner,{revision:1,events:planner.events,records:planner.records});
+  assert.equal(synced.revision,2);
+  assert.equal((await (await send('a',undefined,'')).json()).revision,1);
+  assert.equal((await savePlan('b')).status,409);
+  assert.equal((await savePlan('c')).status,409);
+  assert.equal((await savePlan('d')).status,401);
+  assert.equal((await (await send('c')).json()).planner.revision,0);
+  assert.equal((await savePlan('b',{revision:1,records:[],events:[]})).status,200);
+  assert.deepEqual((await (await send('a')).json()).planner,{revision:2,records:[],events:[]});
   sql.close();
 });
