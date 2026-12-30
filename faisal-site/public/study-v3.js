@@ -161,12 +161,36 @@ async function session(){
   } catch {}
   return null
 }
+const systemTheme=matchMedia('(prefers-color-scheme: dark)')
+const modes=['dark','light','system']
+function themePreference(){
+  try { return localStorage.getItem('theme') || 'system' } catch { return 'system' }
+}
 function setTheme(pref){
+  state.dark=pref==='dark'||(pref==='system'&&systemTheme.matches)
   try {
     if(pref==='system') localStorage.removeItem('theme')
     else localStorage.setItem('theme',state.dark?'dark':'light')
   } catch {}
   document.documentElement.classList.toggle('dark',state.dark)
+}
+function updateTheme(mode){
+  setTheme(mode)
+  document.body.classList.toggle('dark',state.dark)
+  paintFrame($('#reader')?.contentDocument)
+  document.querySelectorAll('[data-do=theme]').forEach(b=>b.setAttribute('aria-label',state.dark?'Mode terang':'Mode gelap'))
+  const group=$('.theme-options')
+  if(group){
+    group.style.setProperty('--idx',modes.indexOf(mode))
+    for(const b of group.children)b.setAttribute('aria-pressed',b.dataset.do===mode)
+  }
+}
+systemTheme.addEventListener('change',()=>{if(themePreference()==='system')updateTheme('system')})
+function themeOptions(){
+  const labels=['Malam','Siang','Ikuti perangkat']
+  const shapes=['<path d="M20 14a9 9 0 0 1-10-11 9 9 0 0 0 10 11Z"/>','<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>','<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/>']
+  const pref=themePreference()
+  return '<div class="theme-options" role="group" aria-label="Tema" style="--idx:'+modes.indexOf(pref)+'">'+modes.map((id,i)=>'<button data-do="'+id+'" title="'+labels[i]+'" aria-label="'+labels[i]+'" aria-pressed="'+(pref===id)+'"><svg aria-hidden="true" viewBox="0 0 24 24">'+shapes[i]+'</svg></button>').join('')+'</div>'
 }
 function paintFrame(d){
   if(!d)return
@@ -176,9 +200,58 @@ function paintFrame(d){
   root.style.colorScheme=root.dataset.theme
   root.classList.toggle('dark',state.dark)
 }
+function prepareModule(doc,i){
+  doc.documentElement.dataset.studyTool=String(i)
+  if(i===1){
+    const picker=doc.querySelector('[data-osce-semester-picker]')
+    if(!picker || doc.location.hash || doc.location.search)return
+    const osce=picker.closest('[data-study-osce]')
+    osce.classList.add('choosing')
+    picker.open=true
+    const showModules=()=>{
+      osce.classList.remove('choosing')
+      picker.open=false
+    }
+    picker.addEventListener('click',e=>{
+      if(e.target.closest('button:not(:disabled)')){
+        showModules()
+        picker.querySelector('summary').focus({preventScroll:true})
+      }
+    })
+    picker.addEventListener('toggle',()=>{
+      if(!picker.open && osce.classList.contains('choosing'))picker.open=true
+    })
+    doc.getElementById('openAnamnesisBtn')?.addEventListener('click',showModules)
+  }
+  if(i===4){
+    const overview=doc.querySelector('.exam-overview')
+    const bars=doc.querySelectorAll('.exam-departments progress')
+    if(!overview || bars.length<3 || overview.querySelector('.exam-stats'))return
+    const total=bars[0].max
+    const major=Array.from(bars).slice(0,3).reduce((n,b)=>n+b.value,0)
+    const stats=doc.createElement('dl')
+    stats.className='exam-stats'
+    for(const [label,value] of [['Soal CBT',total],['Kulit, Mata, THT',major],['Porsi utama',Math.round(100*major/total)+'%']]){
+      const group=doc.createElement('div')
+      const dt=doc.createElement('dt'),dd=doc.createElement('dd')
+      dt.textContent=label
+      dd.textContent=value
+      group.append(dt,dd)
+      stats.append(group)
+    }
+    overview.replaceChildren(stats)
+  }
+}
+function moduleNav(i){
+  const items=[[0,'Jadwal lengkap'],[10,'Arsip kelas'],[9,'Katalog Kuliah'],[11,'Sumber Belajar']]
+  if(!items.some(([id])=>id===i))return ''
+  return '<nav class="schedule-nav" aria-label="Materi blok">'+items.map(([id,name])=>
+    '<button data-do="feature'+id+'" '+(id===i?'aria-current="page" disabled':'')+'>'+name+'</button>'
+  ).join('')+'</nav>'
+}
 function toolView(i){
   const title=features[i]?.[0]||['Katalog Kuliah','Arsip Kelas','Sumber Belajar'][i-9]
-  return '<div class="bar row">'+link('‹ Fitur belajar','features')+'<strong>'+title+'</strong><span class="desktop">'+theme()+'</span></div><iframe title="'+title+'" id="reader" allow="microphone '+(i===2?"\'self\'":"\'none\'")+'"></iframe>'
+  return '<div class="bar row">'+link('‹ Fitur belajar','features')+'<strong>'+title+'</strong><span class="desktop">'+theme()+'</span></div>'+moduleNav(i)+'<iframe title="'+title+'" id="reader" allow="microphone '+(i===2?"\'self\'":"\'none\'")+'"></iframe>'
 }
 function mount(i){
   const frame=$('#reader')
@@ -190,6 +263,7 @@ function mount(i){
     const doc=frame.contentDocument
     if(!doc || doc.URL==='about:blank')return
     paintFrame(doc)
+    prepareModule(doc,i)
     const notes=doc.querySelector('#releaseNotes[open]')
     if(notes)notes.scrollTop=0
     const style=doc.createElement('link')
@@ -547,7 +621,7 @@ switch(route){
 case 'home':return dashboard()
 case 'features':return catalogue()
 case 'grade':return grades()
-case 'account':return `<div class="stack"><h1>Pengaturan akun</h1><div class="panel row"><div><small>Akun Google</small><h3 class="wrap3">@${esc(person().username)}</h3><p class="wrap3">${esc(person().uni)}</p><p>${person().role}${person().role==='Mahasiswa'?' · Semester '+person().semester:''}</p>${link("Edit profil","editProfile")}</div>${btn('Keluar','logout',true)}</div><h3>Tampilan</h3><div class="flex">${btn('Awan putih','light',state.dark)}${btn('Malam','dark',!state.dark)}${btn('Ikuti perangkat','system',true)}</div><h3>Progres belajar</h3><p>Profil dan rekap nilai tersimpan di akun Ruang Belajar.</p>${link('Kembali ke Dashboard','home')}</div>`
+case 'account':return `<div class="stack"><h1>Pengaturan akun</h1><div class="panel row"><div><small>Akun Google</small><h3 class="wrap3">@${esc(person().username)}</h3><p class="wrap3">${esc(person().uni)}</p><p>${person().role}${person().role==='Mahasiswa'?' · Semester '+person().semester:''}</p>${link("Edit profil","editProfile")}</div>${btn('Keluar','logout',true)}</div><h3>Tampilan</h3>${themeOptions()}<h3>Progres belajar</h3><p>Profil dan rekap nilai tersimpan di akun Ruang Belajar.</p>${link('Kembali ke Dashboard','home')}</div>`
 case 'rank':return '<div class="sky stack"><h1>Peringkat</h1><p>Peringkat belum tersedia. Kamu tetap bisa melihat hasil latihanmu di Dashboard.</p><div>'+btn('Buka Dashboard','home')+'</div></div>'
 }}
 function switchAuth(id){
@@ -670,9 +744,10 @@ if(id==='toggle'){if(narrow.matches){drawer(!document.body.classList.contains('o
 if(id==='privacy'||id==='terms'){popup(t.textContent,'<p>'+(id==='privacy'?'Login menggunakan akun Google Latihan Soal. Progres CBT mengikuti akun. Profil dan rekap nilai tersimpan di akun dan di browser ini. Jangan simpan data pasien asli.':'Materi ditujukan untuk belajar. Gunakan pedoman resmi untuk keputusan klinis dan periksa aturan kampus untuk penilaian.')+'</p>'+btn('Tutup','close'));return}
 if(id==='block'){choose();return}
 if(/^block\d/.test(id)){state.block=+id.slice(-1);modal.close();simulation=false}
-if(id==='theme'){state.dark=!state.dark;setTheme();save();document.body.classList.toggle('dark',state.dark);paintFrame($('#reader')?.contentDocument);document.querySelectorAll('[data-do=theme]').forEach(b=>b.setAttribute('aria-label',state.dark?'Mode terang':'Mode gelap'));return}
-if(['light','dark','system'].includes(id))state.dark=id==='dark'||id==='system'&&matchMedia('(prefers-color-scheme:dark)').matches;if(['light','dark','system'].includes(id))setTheme(id)
-
+if(id==='theme'||modes.includes(id)){
+  updateTheme(id==='theme'?(state.dark?'light':'dark'):id)
+  return
+}
 if(id==='sim'){draft=structuredClone(current());simulation=!simulation}
 if(id==='add')data().rows.push(['Komponen baru',0,''])
 if(id==='more')data().scale.splice(-1,0,['', ''])
@@ -687,6 +762,7 @@ function start(){
   document.body.append(syncBar)
   const account = session()
   loadState(null)
+  state.dark=themePreference()==='system'?systemTheme.matches:themePreference()==='dark'
   render()
   account.then(user=>{
     if(user?.mode!=='account')return
