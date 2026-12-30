@@ -2076,6 +2076,11 @@ async function checkStudyShell(browser) {
           if (!body.innerText.trim() || body.scrollWidth > body.clientWidth + 1) throw Error(body.ownerDocument.title);
         });
         if (i === 0) {
+          const assets = await page.evaluate(() => performance.getEntriesByType('resource').map(entry => new URL(entry.name).pathname));
+          assert.ok(assets.some(path => /^\/study-v3[.][a-f0-9]{12}[.]js$/.test(path)));
+          assert.ok(assets.some(path => /^\/study-v3[.][a-f0-9]{12}[.]css$/.test(path)));
+          const moduleCss = reader.locator('link[href^="/study-module."]');
+          assert.match(await moduleCss.getAttribute('href'), /^\/study-module[.][a-f0-9]{12}[.]css$/);
           await page.locator('.schedule-nav [data-do="feature9"]').click();
           await reader.locator('#kuliah').waitFor();
           await page.locator('.schedule-nav [data-do="feature10"]').click();
