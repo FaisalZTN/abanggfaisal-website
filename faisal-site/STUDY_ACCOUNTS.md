@@ -16,3 +16,9 @@ Progres browser yang lama tidak diunggah otomatis. Timer CBT memakai waktu akhir
 Dashboard menggunakan sesi Google yang sama melalui GET dan PUT `/api/study-account?scope=dashboard`. D1 menyimpan satu salinan profil dan rekap semua blok pada kunci `dashboard:<hash pengguna>` di tabel `quiz_progress`. Kunci progres CBT tetap berupa hash pengguna tanpa prefiks. Kedua catatan memiliki revisi independen. Tidak ada migrasi atau variabel baru.
 
 Saat masuk, browser memulihkan data akun atau mengunggah profil lokal lama jika akun masih kosong. Perubahan yang belum terkirim tetap di cache per akun bila penyimpanan browser tersedia. Jika revisi bertabrakan, pengguna memilih salinan akun atau perangkat untuk profil dan seluruh rekap. Simulasi nilai tidak ikut disimpan.
+
+### My Calendar dan Rapor Akademik
+
+GET dashboard juga mengembalikan `planner`. PUT `/api/study-account?scope=planner` memakai sesi Google Latihan Soal dan menyimpan agenda pribadi serta mata kuliah rapor di `quiz_progress` dengan kunci `planner:<hash pengguna>`. Revisi terpisah dari CBT dan profil. Batas satu permintaan 512 KiB. Tidak ada migrasi D1 atau izin Google tambahan. Jadwal kuliah tetap berasal dari blok aktif. Ekspor Google Calendar tetap manual.
+
+Saat perangkat pertama kali membuka versi ini, browser menggabungkan agenda dan rapor lokal milik akun tersebut dengan salinan server. Agenda tamu tetap lokal. Perubahan independen digabung berdasarkan ID agenda atau pasangan semester dan kode mata kuliah. Jika dua perangkat mengubah entri yang sama, pengguna memilih versi yang dipertahankan lewat Tinjau. Perubahan tertunda dicoba lagi saat jaringan kembali atau halaman dibuka ulang.

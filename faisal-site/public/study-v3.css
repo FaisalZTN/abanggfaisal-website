@@ -644,3 +644,5 @@ h1,h2{font-weight:700}.paper47{background:var(--card);border:1px solid var(--lin
 .academic{width:100%;max-width:none}.academic .flex,#course43 .flex{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .academic .card43{overflow-x:auto;margin-top:18px}.academic .courses{flex-wrap:wrap;gap:12px}
 @media(max-width:950px){.stats43{grid-template-columns:1fr 1fr;gap:12px}.stats43>div{padding:0 12px}}
+
+.sync-bar:not([hidden]) ~ .planner-status:not([hidden]){bottom:100px}
