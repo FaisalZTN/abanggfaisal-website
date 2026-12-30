@@ -184,6 +184,36 @@ function quizValidProgress(data) {
       typeof entry.weakest === 'string' && entry.weakest.length <= 240);
 }
 
+async function studyInbox(db) {
+  await db.prepare(`CREATE TABLE IF NOT EXISTS study_inbox (
+    id INTEGER PRIMARY KEY, sender TEXT NOT NULL, kind TEXT NOT NULL,
+    title TEXT NOT NULL, details TEXT NOT NULL, created INTEGER NOT NULL
+  )`).run();
+  await db.prepare('CREATE INDEX IF NOT EXISTS study_inbox_rate ON study_inbox(sender, created)').run();
+}
+
+async function submitStudyMessage(request, url, db, account) {
+  if (!account) return quizResponse({},401);
+  if (!db) return quizResponse({},503);
+  if (request.method !== 'POST') return quizResponse({},405);
+  if (request.headers.get('Origin') !== url.origin) return quizResponse({},403);
+  if (request.headers.get('Content-Type')?.split(';')[0] !== 'application/json' ||
+      !(Number(request.headers.get('Content-Length')) > 0 && Number(request.headers.get('Content-Length')) <= 12000))
+    return quizResponse({},400);
+  const data = await request.json().catch(()=>null);
+  if (!['Fitur baru','Materi baru','Kritik dan saran'].includes(data?.kind) ||
+      typeof data.title !== 'string' || typeof data.details !== 'string' ||
+      !data.title.trim() || !data.details.trim() || data.title.length > 90 || data.details.length > 1500)
+    return quizResponse({},400);
+  await studyInbox(db);
+  const now = Date.now();
+  const sender = await quizHash('study-inbox:' + account.user_id);
+  const result = await db.prepare(`INSERT INTO study_inbox(sender,kind,title,details,created)
+    SELECT ?,?,?,?,? WHERE (SELECT COUNT(*) FROM study_inbox WHERE sender=? AND created>?) < 5`)
+    .bind(sender,data.kind,data.title.trim(),data.details.trim(),now,sender,now-3600000).run();
+  return result.meta.changes ? quizResponse({ok:true},201) : quizResponse({},429);
+}
+
 async function handleQuizAccount(request, env, url) {
   const adminPreviewPath = quizAccountPath + '/admin-preview';
   if (url.pathname === adminPreviewPath || url.pathname.startsWith(adminPreviewPath + '/')) {
@@ -221,6 +251,8 @@ async function handleQuizAccount(request, env, url) {
   const db = env.STUDY_ACCOUNTS_DB;
   if ([quizAccountPath + '/admin', quizAccountPath + '/admin/items'].includes(url.pathname)) return adminAccess(request, env, url);
   const account = await quizUser(request, db);
+  if (url.pathname === quizAccountPath + '/inbox')
+    return submitStudyMessage(request,url,contentEnv?.ADMIN_PREVIEW_DB,account);
   // Google user IDs are hashes. A fixed prefix gives dashboard saves their own
   // revision without changing the quiz schema or accepting a client-supplied key.
   const dashboard = url.searchParams.get('scope') === 'dashboard';
@@ -481,6 +513,17 @@ async function handleAdminPreviewAccount(request, env, url, path) {
   if (!env) return quizResponse({error:'admin_unavailable'},404);
   const settings = adminOAuthSettings(env, url, path);
   const operation = url.pathname.slice(path.length);
+  if (operation === '/inbox') {
+    if (request.method !== 'GET') return quizResponse({},405);
+    const profile = await collectionUser(request,settings,url,path);
+    if (profile instanceof Response) return profile;
+    if (!profile.owner) return quizResponse({},403);
+    const db=env.ADMIN_PREVIEW_DB;
+    await studyInbox(db);
+    const before=Number(url.searchParams.get('before')) || Number.MAX_SAFE_INTEGER;
+    const {results}=await db.prepare('SELECT id,kind,title,details,created FROM study_inbox WHERE id < ? ORDER BY id DESC LIMIT 30').bind(before).all();
+    return quizResponse({messages:results});
+  }
   if (operation === '/voice-access' && request.method === 'GET') return adminAccess(request, settings, url, true);
   if (['/package','/bank','/discard','/catalog','/pending','/decap','/config.yml','/release','/activity','/links'].includes(operation)) {
     const user=await collectionUser(request,settings,url,path);

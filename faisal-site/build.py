@@ -130,6 +130,24 @@ celestial_icons = asset('celestial-icons.svg')
 favicon_revision = hashlib.sha256((P / 'public/favicon.svg').read_bytes() + (P / 'public/favicon.ico').read_bytes()).hexdigest()[:12]
 # Version the lazy dashboard and both stylesheets before hashing their importer.
 study_shell = (P / 'public/study-v3.js').read_bytes()
+# Use the same published lecture sources as the block pages.
+def calendar_rows():
+    def entries(folder):
+        for path in sorted((P/'content'/folder).glob('*.json')):
+            yield json.loads(path.read_text(encoding='utf8'))
+    teachers = {t['id']: t['title'] for t in entries('study-teachers')}
+    blocks = {key: [] for key in ('ksi', 'kms', 'neuropsikiatri', 'metodologi-riset-ii')}
+    for row in entries('study-lectures'):
+        block = row.get('block', 'ksi')
+        if block not in blocks or not row.get('lecture_date') or row.get('status') != 'published':
+            continue
+        blocks[block].append(dict(id='lecture48-'+row['id'], title=row['title'], date=row['lecture_date'],
+            kind='Kuliah', time=row.get('lecture_start') or '', end=row.get('lecture_end') or '',
+            room=row.get('lecture_location') or '', note=row.get('schedule_note') or '',
+            people=', '.join(teachers[k] for k in row.get('teachers', []) if k in teachers)))
+    return [sorted(rows, key=lambda r: (r['date'],r['time'])) for rows in blocks.values()]
+
+study_shell = study_shell.replace(b'/* CALENDAR */ []', json.dumps(calendar_rows(),ensure_ascii=False).encode())
 for name in ('study-v3.css', 'study-module.css'):
     study_shell = study_shell.replace(('/' + name).encode(), asset(name).encode())
 study_url = asset('study-v3.js', study_shell)
@@ -157,6 +175,8 @@ admin_html = admin.read_text()
 for filename in ('editor.js', 'editor.css', 'journal-layout.js'):
     path = 'admin/' + filename
     admin_html = admin_html.replace('/' + path, asset(path))
+members = D/'admin/members.js'
+members.write_text(members.read_text().replace('./dashboard.js', './dashboard.js?v='+hashlib.sha256((D/'admin/dashboard.js').read_bytes()).hexdigest()[:12]))
 for filename in ('members.js','quiz-editor.js','image-input.js'):
     path = 'admin/' + filename
     admin_html = admin_html.replace('/'+path, '/'+path+'?v='+hashlib.sha256((D/path).read_bytes()).hexdigest()[:12])

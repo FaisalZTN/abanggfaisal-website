@@ -113,6 +113,38 @@ export function differences(previous,data) {
   return box;
 }
 
+async function showStudyInbox() {
+  const dialog=el('dialog',null,'review-confirm');
+  dialog.setAttribute('aria-label','Pesan Ruang Belajar');
+  const list=el('div');
+  const status=el('p','Memuat pesan…');
+  const more=button('Muat pesan sebelumnya',load);
+  const footer=el('footer');
+  footer.append(more,button('Tutup',()=>dialog.close()));
+  dialog.append(el('h2','Pesan Ruang Belajar'),status,list,footer);
+  document.body.append(dialog);
+  dialog.onclose=()=>dialog.remove();
+  dialog.showModal();
+  let before=0;
+  async function load(){
+    more.disabled=true;
+    try{
+      const {messages}=await request('/inbox?before='+before);
+      for(const item of messages){
+        const row=el('article');
+        const date=new Date(item.created).toLocaleString('id-ID',{timeZone:'Asia/Makassar'});
+        row.append(el('small',item.kind+' · '+date+' WITA'),el('h3',item.title),el('p',item.details));
+        list.append(row);
+        before=item.id;
+      }
+      status.textContent=before?'':'Belum ada pesan.';
+      more.hidden=messages.length<30;
+    }catch{status.textContent='Pesan belum bisa dimuat. Coba lagi.'}
+    more.disabled=false;
+  }
+  await load();
+}
+
 export function dashboard(profile,preview,profileLink,create,category,refreshCount) {
   const can=(feature,action)=>profile.owner||profile.permissions?.[feature]?.includes(action);
   // Keep Decap responsible for validation and persistence.
@@ -145,7 +177,7 @@ export function dashboard(profile,preview,profileLink,create,category,refreshCou
   menu.popover='auto';
   const role=profile.owner?'Pemilik':'Anggota';
   menu.append(el('strong',role),profileLink);
-  if (profile.owner) menu.append(document.getElementById('members-open'));
+  if (profile.owner) menu.append(button('Pesan Ruang Belajar',showStudyInbox),document.getElementById('members-open'));
   menu.append(document.getElementById('admin-logout'));
   account.append(toggle,menu);
   menu.querySelector('strong').textContent=role;
