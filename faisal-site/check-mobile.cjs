@@ -2073,6 +2073,23 @@ async function checkStudyShell(browser) {
           await body.ownerDocument.fonts.ready;
           if (!body.innerText.trim() || body.scrollWidth > body.clientWidth + 1) throw Error(body.ownerDocument.title);
         });
+        if (i === 0) {
+          await page.locator('.schedule-nav [data-do="feature9"]').click();
+          await reader.locator('#kuliah').waitFor();
+          await page.locator('.schedule-nav [data-do="feature10"]').click();
+          await reader.locator('#arsip-kelas').waitFor();
+          await page.locator('.schedule-nav [data-do="feature11"]').click();
+          await reader.locator('#sumber-belajar').waitFor();
+        }
+        if (i === 1) {
+          await reader.locator('.choosing [aria-controls="osce-semester-5"]').click();
+          await reader.locator('#osce-semester-5 [data-osce-block] a').first().waitFor();
+        }
+        if (i === 4) {
+          assert.deepEqual(await reader.locator('.exam-stats dd').allTextContents(), ['150', '84', '56%']);
+          await reader.locator('.exam-departments summary').first().click();
+          await reader.locator('.exam-departments details[open] .study-topic-body').waitFor();
+        }
         await act('features');
       }
       mode = 'account';
@@ -2091,6 +2108,14 @@ async function checkStudyShell(browser) {
       await checkWidth(page, 'Dashboard', width);
       const saved = page.getByText('Tersimpan di akun',{exact:true});
       await saved.waitFor();
+      if (width === 360) await act('toggle');
+      await act('account');
+      await act('dark');
+      await page.emulateMedia({colorScheme:'light'});
+      await act('system');
+      await page.locator('body:not(.dark)').waitFor();
+      await page.emulateMedia({colorScheme:'dark'});
+      await page.locator('body.dark').waitFor();
       if (width === 360) await act('toggle');
       await act('grade');
       const score = page.locator('[data-field="rows,0,2"]');

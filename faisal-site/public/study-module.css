@@ -37,3 +37,78 @@ html.rb-module body>main.container .celestial-hero{margin-top:-64px}
 html.rb-module a:is([href="/ruang-belajar/"],[href="/ruang-belajar/#jadwal-kuliah"]){display:none!important}
 html.rb-module dialog#releaseNotes{scroll-behavior:auto}
 }
+
+/* Celestial Blue 4.2 · shared module surfaces. Keep print styles independent. */
+@media screen {
+  html.rb-module{--rb-bg:#f5f9ff;--rb-line:#d9e5f4;--rb-soft:#e6f0ff}
+  html.rb-module:is(.dark,[data-theme=dark]){--rb-bg:#0a1339;--rb-card:#14234c;--rb-line:#2c4671;--rb-soft:#203764}
+  html.rb-module body>main.container{width:min(calc(100% - 32px),1126px);padding-top:22px}
+  html.rb-module :is(.study-slot,.study-catalogue details,.study-archive,.osce-block-list li,.metpen-card,.skdi-summary,.skdi-row,.resep-list details,.station-card,.panel-card,.section-card,.stage-panel,.scenario-card,.drug-item-card){
+    border:1px solid var(--rb-line);border-radius:14px;background:var(--rb-card);color:var(--rb-text);box-shadow:none
+  }
+  html.rb-module :is(.study-agenda-list,.osce-block-list,.skdi-list,.resep-list){gap:10px}
+  html.rb-module :is(.study-slot,.skdi-row){margin-block:0}
+  html.rb-module :is(.field-input,.field-textarea,.template-tab,.phase-pill,.tab-btn,.topic-tab,.btn,.btn-ghost,.btn-primary,.study-search input,.metpen-mode-options label,select){border-radius:11px}
+  html.rb-module :is(.template-tab.active,.phase-pill.active,.tab-btn.active,.topic-tab.active,.station-card.active,.scenario-card.active,.metpen-mode-options label:has(input:checked)){
+    background:var(--rb-soft);border-color:var(--rb-accent);color:var(--rb-text)
+  }
+  html.rb-module :is(.skdi-summary,.metpen-card,.skdi-row,.study-slot){padding:clamp(14px,2vw,24px)}
+  html.rb-module :is(.skdi-row-info,.metpen-question-card,.panel-body,.study-slot-title){min-width:0;overflow-wrap:anywhere}
+  html.rb-module :is(.skdi-pager button,.tab-btn,.topic-tab,.template-tab,.metpen-mode-options label,.resep-tool-btn,.timer-controls button,.btn-sm){min-height:44px}
+  html.rb-module .metpen-numbers button{min-height:40px}
+  html.rb-module .timer-clock{font-variant-numeric:tabular-nums;color:var(--rb-accent)}
+  html.rb-module .scenario-grid:not(.collapsed){max-height:min(50dvh,520px);gap:10px}
+  html.rb-module #audioCanvas{border-radius:14px;background:var(--rb-soft)}
+  html.rb-module .resep-list details[open]>summary{background:var(--rb-soft);border-radius:13px 13px 0 0}
+  html.rb-module .resep-list summary{min-height:60px}
+  html.rb-module .study-osce.choosing .editorial-forest,
+  html.rb-module .choosing :is(.osce-hero-meta,.osce-semester-dropdown>summary){display:none}
+  html.rb-module .choosing .celestial-hero .editorial-inner{display:flex;flex-direction:column;gap:16px}
+  html.rb-module .choosing .osce-hero-heading{order:-1;margin:0}
+  html.rb-module .choosing :is(.osce-hero-toolbar,.osce-semester-dropdown){display:block;width:100%}
+  html.rb-module .choosing .osce-semester-panel{position:static;width:100%;padding:20px;background:var(--rb-card);box-shadow:none}
+  html.rb-module .choosing .osce-semester-panel p{font:600 18px/1.4 Inter,sans-serif;text-transform:none;letter-spacing:0;color:var(--rb-text)}
+  html.rb-module .choosing .osce-semester-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,224px),1fr));gap:12px}
+  html.rb-module .choosing .osce-semester-buttons button{min-height:60px;padding:12px;border-radius:11px;border:1px solid var(--rb-line)}
+  html.rb-module .choosing .osce-semester-buttons button:not(:disabled){background:var(--rb-accent);color:var(--rb-on)}
+  html.rb-module .study-exam-panel[open]{padding:0;background:transparent;border:0}
+  html.rb-module .study-exam-panel[open]>summary{font:400 clamp(28px,4vw,42px)/1.15 Newsreader,Georgia,serif;padding-block:12px}
+  html.rb-module .study-exam-panel>summary small{font:400 15px/1.5 Inter,sans-serif;letter-spacing:0}
+  html.rb-module :is(.exam-distribution,.exam-departments,.exam-departments details){display:block}
+  html.rb-module .exam-overview{padding:0;background:none}
+  html.rb-module .exam-stats{display:flex;align-items:center;background:var(--rb-card);border:1px solid var(--rb-line);border-radius:15px;padding:18px 0;margin:0 0 16px}
+  html.rb-module .exam-stats div{flex:1;display:flex;flex-direction:column-reverse;text-align:center;color:var(--rb-muted);font-size:14px}
+  html.rb-module .exam-stats div+div{border-left:1px solid var(--rb-line)}
+  html.rb-module .exam-stats dd{margin:0;color:var(--rb-accent);font:600 24px/1.4 Inter,sans-serif}
+  html.rb-module .exam-departments .study-topic{border:1px solid var(--rb-line);border-radius:12px;margin:10px 0;background:var(--rb-card)}
+  html.rb-module .exam-departments .study-topic>summary{padding:14px 46px 26px 18px;position:relative;border:0;font-weight:600;border-radius:12px}
+  html.rb-module .exam-departments .study-topic[open]>summary{background:var(--rb-soft)}
+  html.rb-module .exam-departments .study-exam-weight progress{position:absolute;inset:auto 18px 12px;width:calc(100% - 36px);height:5px;accent-color:var(--rb-accent)}
+  html.rb-module .exam-distribution .study-topic-body{background:transparent;margin:0;padding:18px}
+  @media(max-width:620px){
+    html.rb-module .exam-departments .study-topic>summary{display:grid;grid-template-columns:1fr;gap:4px}
+    html.rb-module .exam-departments .study-exam-weight{text-align:left}
+    html.rb-module .exam-stats dt{font-size:12px}
+    html.rb-module .timer-controls{flex-wrap:wrap}
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  .rb-module :is(button,summary,.station-card,.scenario-card,.osce-block-list a){transition:scale .2s cubic-bezier(.2,1.35,.4,1),background-color .16s,border-color .16s}
+  .rb-module :is(button,summary,.station-card,.osce-block-list a):active:not(:disabled){scale:.975;transition-duration:85ms}
+  .rb-module :is(.study-topic[open]>.study-topic-body,.resep-list details[open]>.resep-panel,.metpen-question-heading,.osce-semester-panel,[data-osce-semester]:not([hidden]),.drug-item-card){animation:rb-reveal .18s ease-out}
+  @keyframes rb-reveal{from{opacity:.6;translate:0 4px}}
+}
+@media screen{
+  html.rb-module .metpen-breadcrumb,html.rb-module .metpen-back{display:none}
+  html.rb-module .metpen-setup form,html.rb-module .metpen-setup>section{background:var(--rb-card);border-radius:15px}
+  html.rb-module .exam-departments>h3{margin-top:24px;border-bottom:0}
+  html.rb-module .choosing .osce-semester-buttons button:disabled{opacity:1;color:var(--rb-muted)}
+  html.rb-module .choosing .osce-semester-buttons button small{color:inherit}
+  html.rb-module .choosing .osce-semester-buttons{grid-template-columns:repeat(3,1fr)}
+  html.rb-module .study-slot{margin-block:10px}
+  @media(max-width:800px){html.rb-module .choosing .osce-semester-buttons{grid-template-columns:1fr}}
+}
+@media screen and (max-width:760px){
+  html.rb-module[data-study-tool="3"] .tabs-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px}
+  html.rb-module[data-study-tool="3"] .tabs-bar .tab-btn{height:auto;white-space:normal;line-height:1.4;padding:8px;justify-content:center}
+}
