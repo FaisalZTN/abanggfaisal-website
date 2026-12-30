@@ -665,7 +665,8 @@ async function checkPageTransition(browser) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.locator('.project-pair a[href="/ruang-belajar/"]').tap();
     await page.waitForURL('**/ruang-belajar/');
-    await page.locator('.landing .materi').click();
+    await page.getByRole('heading', { name: /Aktifkan situs\s*desktop/i }).waitFor();
+    await page.goto(base + '/ruang-belajar/materi/');
     const search = page.getByRole('searchbox', { name: 'Cari di Ruang Belajar' });
     await search.fill('agng');
     assert.match(await page.locator('#study-search-results').textContent(), /Agung Biworo/i);
@@ -2064,10 +2065,34 @@ async function checkStudyShell(browser) {
     const act = action => page.locator('[data-do="' + action + '"]:visible').first().click();
     try {
       await page.goto(base + '/ruang-belajar/');
+      await page.locator('[data-v2-preview="osce"]').click();
+      await page.locator('#v2PreviewPanel').getByText('Ny. Sri Wahyuni').waitFor();
+      await page.locator('[data-v2-tab="1"]').click();
+      await page.locator('[data-cbt="B"]').click();
+      await page.locator('#v2ShowcasePanel').getByText(/Tepat!/).waitFor();
       await act('login');
-      await act('signup');
-      await page.getByRole('heading', { name: 'Buat akun gratis' }).waitFor();
+      await page.getByRole('heading', { name: 'Masuk ke Ruang Belajar' }).waitFor();
       await act('guest');
+      await page.getByRole('heading', { name: 'Pratinjau Ruang Belajar' }).waitFor();
+      await page.locator('[data-unlock="feature1"]').click();
+      await page.getByRole('heading', { name: /Buka Belajar OSCE/ }).waitFor();
+      await page.keyboard.press('Escape');
+      mode = 'account';
+      await page.reload();
+      const form = page.locator('#profileForm');
+      await form.waitFor();
+      assert.equal(await form.locator('option').count(), 8);
+      await form.locator('[name=username]').fill('tester');
+      await form.locator('[name=uni]').fill('Universitas Contoh');
+      for (const label of ['Koas','Dokter']) {
+        await form.getByRole('radio', {name:label}).check();
+        assert.ok(await form.locator('select').isDisabled());
+      }
+      await form.getByRole('button',{name:'Simpan dan lanjutkan'}).click();
+      await page.locator('#greet').waitFor();
+      await checkWidth(page, 'Dashboard', width);
+      const saved = page.getByText('Tersimpan di akun',{exact:true});
+      await saved.waitFor();
       for (let i = 0; i < 9; i++) {
         await act('feature' + i);
         const reader = page.frameLocator('#reader');
@@ -2109,22 +2134,6 @@ async function checkStudyShell(browser) {
         }
         await act('features');
       }
-      mode = 'account';
-      await page.reload();
-      const form = page.locator('#profileForm');
-      await form.waitFor();
-      assert.equal(await form.locator('option').count(), 8);
-      await form.locator('[name=username]').fill('tester');
-      await form.locator('[name=uni]').fill('Universitas Contoh');
-      for (const label of ['Koas','Dokter']) {
-        await form.getByRole('radio', {name:label}).check();
-        assert.ok(await form.locator('select').isDisabled());
-      }
-      await form.getByRole('button',{name:'Simpan dan lanjutkan'}).click();
-      await page.locator('#greet').waitFor();
-      await checkWidth(page, 'Dashboard', width);
-      const saved = page.getByText('Tersimpan di akun',{exact:true});
-      await saved.waitFor();
       if (width === 360) await act('toggle');
       await act('account');
       await act('dark');
