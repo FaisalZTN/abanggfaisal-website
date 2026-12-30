@@ -541,7 +541,8 @@ footer .row{display:flex}
 @media(prefers-reduced-motion:reduce){.auth .tabs:before{transition:none}
 }
 
-main.landing,.slim main.landing{margin:0;padding:0}
+#app main.landing{margin:0;padding:0}
+.sticky:has(+ main.landing){margin-bottom:0}
 .landing .hero h1{overflow-wrap:normal}
 .stats[hidden]{display:none}
 .stats dl{display:flex;gap:28px;margin:8px 0}
