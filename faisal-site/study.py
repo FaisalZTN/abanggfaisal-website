@@ -155,7 +155,7 @@ def build_study(root, output, write, head, escape, render_article, preview=False
             'end': item.get('lecture_end') or '',
             'location': item.get('lecture_location') or '',
             'block': blocks[block_id]['title'],
-            'url': block_path(block_id) + '#' + item['id'],
+            'url': (BASE + 'materi/' if block_id == DEFAULT_BLOCK else block_path(block_id)) + '#' + item['id'],
         })
     output.mkdir(parents=True, exist_ok=True)
     (output / 'study-schedule.json').write_text(
@@ -186,6 +186,22 @@ def build_study(root, output, write, head, escape, render_article, preview=False
                      icon=icon, comments=comments, prescriptions=search_entries(prescriptions, preview),
                      combined_schedule=[(item, blocks[entry_block(item)]) for item in published]
                      if block_id == DEFAULT_BLOCK else None)
+        if block_id == DEFAULT_BLOCK:
+            index_file = output / 'ruang-belajar' / 'index.html'
+            if index_file.is_file():
+                materi_dir = output / 'ruang-belajar' / 'materi'
+                materi_dir.mkdir(parents=True, exist_ok=True)
+                materi_html = index_file.read_text(encoding='utf-8').replace(
+                    'https://abanggfaisal.my.id/ruang-belajar/"',
+                    'https://abanggfaisal.my.id/ruang-belajar/materi/"',
+                ).replace(
+                    'href="/ruang-belajar/#',
+                    'href="/ruang-belajar/materi/#',
+                ).replace(
+                    'Katalog kuliah, daftar dosen pengajar, dan catatan tutorial Keluhan Sensoris dan Integumentum.',
+                    'Jadwal lengkap, katalog kuliah, daftar dosen pengajar, dan catatan tutorial blok Keluhan Sensoris dan Integumentum.',
+                )
+                (materi_dir / 'index.html').write_text(materi_html, encoding='utf-8')
 
     catalogue = json.loads((root / 'content/study-osce.json').read_text(encoding='utf-8'))
     materials = records('study-osce-materials')
@@ -578,7 +594,7 @@ def block_selector(blocks, current, e):
             group = courses if course else links
             destination = block_path(block["id"])
             if destination == '/ruang-belajar/':
-                destination += '?tampilan=blok'
+                destination = BASE + 'materi/'
             group.append(f'<a href="{destination}"{selected}>{e(block["title"])}{badge}</a>')
     content = f'<div class="study-selector-group"><div>{"".join(links)}</div></div>'
     if courses:
@@ -849,7 +865,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
     def schedule_dashboard(controls=''):
         entries = defaultdict(list)
         for item, source_block in scheduled:
-            session_url = block_path(source_block['id']) + '#' + item['id']
+            session_url = (BASE + 'materi/' if source_block['id'] == DEFAULT_BLOCK else block_path(source_block['id'])) + '#' + item['id']
             source = source_block.get('schedule_source') or 'Sumber jadwal'
             reference = schedule_reference(item, source)
             if combined_schedule is not None:

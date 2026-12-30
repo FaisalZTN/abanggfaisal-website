@@ -1,7 +1,9 @@
-// Keep deep links and the complete block catalogue accessible without the dashboard.
-if (location.pathname === '/ruang-belajar/' && !location.hash && (!location.search || /^\?calendar=(connected|denied)$/.test(location.search)) && window.self === window.top) {
+// Redirect legacy ?tampilan=blok URLs to clean paths while keeping V4.3 as the main hub.
+if (location.pathname === '/ruang-belajar/' && new URLSearchParams(location.search).get('tampilan') === 'blok') {
+  location.replace(location.hash ? `/ruang-belajar/materi/${location.hash}` : '/ruang-belajar/');
+} else if (location.pathname === '/ruang-belajar/' && !location.hash && (!location.search || /^\?calendar=(connected|denied)$/.test(location.search)) && window.self === window.top) {
   import('/study-v3.js').then(module => module.startStudy()).catch(() => {
-    location.replace('/ruang-belajar/?tampilan=blok');
+    location.replace('/ruang-belajar/materi/');
   });
 } else {
 const theme = document.querySelector('#theme');
@@ -144,6 +146,13 @@ function initializeFullSchedule(schedule, signal) {
 }
 
 function initializeStudyAgenda(agenda, schedule, signal) {
+  const studyHome = p => p === '/ruang-belajar/' || p === '/ruang-belajar/materi/';
+  if (studyHome(location.pathname)) {
+    for (const link of schedule.querySelectorAll('.study-slot-title a')) {
+      const target = new URL(link.getAttribute('href'), location.href);
+      if (target.hash && studyHome(target.pathname)) link.setAttribute('href', target.hash);
+    }
+  }
   const dateLabel = new Intl.DateTimeFormat('id-ID', { dateStyle: 'full', timeZone: 'UTC' });
   const clock = agenda.querySelector('[data-agenda-clock]');
   const clockTime = clock.querySelector('time');
@@ -210,8 +219,8 @@ function initializeStudyAgenda(agenda, schedule, signal) {
       details.querySelector('[data-next-room]').textContent = room || 'Lokasi belum tercantum';
       details.querySelector('[data-next-people]').textContent = teachers || 'Dosen belum tercantum';
       const url = new URL(session.getAttribute('href'), location.href);
-      material.href = url.href;
-      const otherPage = url.pathname !== location.pathname;
+      const otherPage = url.pathname !== location.pathname && !(studyHome(url.pathname) && studyHome(location.pathname));
+      material.href = otherPage ? url.href : url.hash;
       const lecture = document.getElementById(url.hash.slice(1));
       material.textContent = otherPage ? 'Lihat sesi' : 'Buka materi';
       material.hidden = !otherPage && !lecture?.querySelector('.study-material');
