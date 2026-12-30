@@ -91,4 +91,8 @@ for preview in [False,True]:
             assert (P/'dist'/route/item['id']/'index.html').exists()==(preview or item['status']=='published')
     assert ('noindex,nofollow' in (P/'dist/index.html').read_text())==preview
 subprocess.run(['python3','build.py'],cwd=P,env=dict(os.environ,PREVIEW_CONTENT='0'),check=True)
+study_js=(P/'public/study-v3.js').read_text(encoding='utf-8')
+study_css=(P/'public/study-v3.css').read_text(encoding='utf-8')
+assert '\U0001f512' not in study_js, 'Use monochrome Tabler #lock SVG instead of lock emoji in study-v3.js'
+assert 'transition:transform 260ms var(--v2-ease-tab),width' not in study_css, 'Avoid non-GPU width transition on .v2-tab-indicator'
 print('PASS: production/preview builds, internal links, one H1, metadata, draft isolation')

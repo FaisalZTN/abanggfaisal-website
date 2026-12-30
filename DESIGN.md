@@ -77,3 +77,49 @@ Gunakan durasi dari `public/motion.css` untuk hover 150 ms, chevron 250 ms, menu
 `public/celestial.css` dimuat sekali di seluruh halaman publik dan dipertahankan saat navigasi. Modul mandiri OSCE dan PBL memuatnya langsung dan tetap memakai kontrol tema masing-masing. Preferensi situs publik tetap memakai `theme`. Workroom memakai Worker, tema, aset dan navigasi terpisah.
 
 Aset lokal mencakup [Newsreader](https://fontsource.org/fonts/newsreader) dengan lisensi OFL dan [Tabler Icons](https://github.com/tabler/tabler-icons) dengan lisensi MIT. Gambar gelombang WebP berasal dari aset sumber Figma. Tidak ada permintaan font atau gambar ke Figma saat situs dibuka.
+
+## Ruang Belajar V2 (Celestial Blue)
+
+Berlaku khusus untuk aplikasi Ruang Belajar (`faisal-site/public/study-v3.js` dan `faisal-site/public/study-v3.css`); situs publik editorial dan Ruang Admin tetap mengikuti aturan di atas.
+
+### Color & Typography
+- **Seluruh antarmuka Ruang Belajar V2 memakai `Plus Jakarta Sans` dan token `--v2-*`: Malam `#081031` canvas / `#0f1b47` surface / `#142254` card / `#b4d9fc` accent; Awan `#f5f9ff` canvas / `#ffffff` surface / `#174da6` accent.**
+  Why: menyatukan Landing, Auth, Dashboard Tamu/Akun, dan seluruh halaman dalam (`My Calendar`, `Rekap nilai`, `Peringkat`) dalam satu identitas Celestial Blue.
+  <!-- 2026-12-30: "palet Celestial Blue V2" -->
+
+### Iconography
+- **Gunakan SVG Tabler monokrom (`stroke-width: 1.75`, `2px` saat aktif, `currentColor`) untuk seluruh ikon UI, termasuk indikator kunci `#lock`; jangan pernah memakai emoji (`🔒`, `🖥`, `🔥`) untuk kontrol atau status UI.**
+  Why: emoji merender inkonsisten antar OS dan memutus kesatuan visual monokrom Celestial Blue.
+  <!-- 2026-12-30: "ikon Tabler monokrom 1.75px tanpa emoji gembok" -->
+
+### Surfaces
+- **Setiap kartu `.sky` wajib memakai `overflow: hidden; background-clip: padding-box;`, dan `.dark .sky` wajib `background-image: none; background-color: #09143f;`.**
+  Why: mencegah gambar awan terang (`study-clouds.webp`) bocor di tepi sub-pixel sudut rounded pada mode Malam.
+  <!-- 2026-12-30: "ada box yang ada putihnya gitu di sekitar roundednya" -->
+
+### Spacing & layout
+- **Chevron dropdown/picker, ikon kunci, dan tombol fold sidebar selalu rata kanan dan simetris secara vertikal dengan label/logo; saat sidebar `.slim` (`68px`), tombol fold (`40×40px`) berada tepat di sumbu tengah ikon navigasi tanpa `position: absolute`.**
+  Why: offset absolut dari ukuran lama (`44px`) membuat tombol fold meleset beberapa piksel saat sidebar terbuka maupun diciutkan.
+  <!-- 2026-12-30: "posisi chevron dropdown rata kanan" & "bagian ini masih gak simetris" -->
+- **Sidebar desktop Ruang Belajar lebar `224px` (`68px` `.slim`), selalu menampilkan 5 item nav di kedua mode, memindahkan 4 tool sekunder ke grup borderless di bawah hairline, mereset `padding: 0` pada `.v2-side-nav`, dan memaksa `margin-left: var(--side)` pada `main:not(.landing)` di `min-width: 901px`.**
+  Why: mencegah teks nav terpotong oleh padding `<nav>` global dan mencegah sidebar menimpa `<main>` saat resize dari `900px` ke `1440px`.
+  <!-- 2026-12-30: "sidebar 224px tanpa overlap" -->
+
+### Interaction
+- **Item terkunci di Mode Tamu tidak pernah memakai `<button disabled>`. Pertahankan tombol fokus-keyboard (`data-unlock`, `aria-label="[Nama Fitur] · Masuk dengan Google untuk membuka"`), kontras WCAG AA (`#d4e3f7` / `#23395d`), 1 lock pill pada header bagian, dan klik membuka `<dialog>` kontekstual Google (`Esc` menutup & mengembalikan fokus ke pemicu).**
+  Why: tombol `disabled` mematikan akses keyboard, menurunkan kontras, dan terasa rusak dibanding modal 1-klik yang menjelaskan cara membuka fitur gratis.
+  <!-- 2026-12-30: "mode Tamu terkunci tanpa disabled native" -->
+- **Di `My Calendar`, hanya agenda pribadi (`Tugas`, `Kegiatan`) yang draggable (`⋮⋮` grip, threshold `>= 6px` agar klik tetap membuka modal); jadwal kuliah blok (`lecture48`) tetap terkunci.**
+  Why: melindungi jadwal kuliah resmi agar tidak tergeser tidak sengaja sambil menjaga pengalaman penjadwalan ulang yang cepat.
+  <!-- 2026-12-30: "drag-and-drop 1:1 untuk agenda pribadi saja" -->
+- **Mobile Desktop-Mode Gate hanya tampil saat `innerWidth < 900 && matchMedia('(pointer: coarse)').matches`; jangan pernah mengunci desktop yang di-zoom (`pointer: fine`), jangan memakai `user-scalable=no`, dan selalu kecualikan `/ruang-belajar/privasi/`.**
+  Why: memastikan pengguna desktop yang memperbesar halaman tetap dapat memakai aplikasi dan halaman kebijakan privasi selalu terbuka di HP.
+  <!-- 2026-12-30: V2 Mobile Desktop-Mode Gate spec -->
+
+### Motion
+- **Drag-and-drop `My Calendar` memakai dua fase: track phase menulis `transform: translate3d(dx, dy, 0) scale(1.03)` langsung pada kartu (`transition: none`, guard `if (active) return` untuk multi-pointer, tanpa CSS variable di parent); release phase settle `220ms cubic-bezier(0.22, 1, 0.36, 1)` + undo toast + sinkron D1/Google, dan cancel snap-back `200ms cubic-bezier(0.165, 0.84, 0.44, 1)`.**
+  Why: menjaga respons fisik 1:1 tanpa lag style recalc di parent dan tanpa ghost drag yatim.
+  <!-- 2026-12-30: "drag-and-drop 1:1 untuk agenda pribadi saja" -->
+- **Ikon api streak selalu memakai `.flame45` dengan animasi GPU `flick45` (`transform`, `transform-origin: center 88%`) di semua layar; tab indicator memakai `clip-path` GPU-only (bukan `width`); modal memakai `@starting-style` (`200ms var(--ease-out)`); `prefers-reduced-motion: reduce` menghapus pergerakan sambil mempertahankan fade `opacity 180ms ease`.**
+  Why: api statis terasa mati sedangkan animasi `width` memicu layout/paint; mempertahankan fade opacity saat reduced-motion menjaga keterbacaan perubahan state.
+  <!-- 2026-12-30: "api itu harusnya ada animasi geraknya" & "Ya apply semuanya" -->
