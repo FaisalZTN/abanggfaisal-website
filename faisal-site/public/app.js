@@ -212,8 +212,9 @@ function initializeStudyAgenda(agenda, schedule, signal) {
       details.querySelector('[data-next-room]').textContent = room || 'Lokasi belum tercantum';
       details.querySelector('[data-next-people]').textContent = teachers || 'Dosen belum tercantum';
       const url = new URL(session.getAttribute('href'), location.href);
-      material.href = url.href;
-      const otherPage = url.pathname !== location.pathname;
+      const studyHome = p => p === '/ruang-belajar/' || p === '/ruang-belajar/materi/';
+      const otherPage = url.pathname !== location.pathname && !(studyHome(url.pathname) && studyHome(location.pathname));
+      material.href = otherPage ? url.href : url.hash;
       const lecture = document.getElementById(url.hash.slice(1));
       material.textContent = otherPage ? 'Lihat sesi' : 'Buka materi';
       material.hidden = !otherPage && !lecture?.querySelector('.study-material');
