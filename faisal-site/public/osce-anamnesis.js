@@ -51,13 +51,17 @@
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  const searchText = new WeakMap();
   function filtered() {
     const q = query.trim().toLowerCase();
     const list = ALL.filter(sc => {
       if (activeBlock === 'TODO' ? done.has(sc.id) : activeBlock !== 'ALL' && sc.block !== activeBlock) return false;
       if (!q) return true;
-      return [sc.title, sc.category, sc.patientHint, sc.complaint, sc.skdi, sc.block,
-        stripTags(diagnosisRow(sc)?.[1] || '')].join(' ').toLowerCase().includes(q);
+      if (!searchText.has(sc)) {
+        searchText.set(sc, [sc.title, sc.category, sc.patientHint, sc.complaint, sc.skdi, sc.block,
+          stripTags(diagnosisRow(sc)?.[1] || '')].join(' ').toLowerCase());
+      }
+      return searchText.get(sc).includes(q);
     });
     if (activeBlock === 'KNP') {
       return [...list.filter(sc => !isKnpPsych(sc)), ...list.filter(isKnpPsych)];
@@ -102,8 +106,9 @@
     </button>`;
   }
 
-  function renderSidebar() {
-    const list = filtered();
+  let visibleCases = [];
+  function renderSidebar(list = filtered()) {
+    visibleCases = list;
     if (!list.length) {
       sidebar.innerHTML = '<p class="an-empty">Tidak ada skenario yang cocok.</p>';
       return;
@@ -124,20 +129,22 @@
     } else {
       sidebar.innerHTML = list.map(renderCaseBtn).join('');
     }
-    sidebar.querySelectorAll('.an-case-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeId = btn.dataset.id;
-        renderSidebar();
-        renderDetail();
-        bodyEl.classList.remove('list-open');
-        listToggle.setAttribute('aria-expanded', 'false');
-        detail.scrollTop = 0;
-      });
-    });
   }
 
-  function renderDetail() {
-    const list = filtered();
+  sidebar.addEventListener('click', event => {
+    const btn = event.target.closest('.an-case-btn');
+    if (!btn) return;
+    activeId = btn.dataset.id;
+    sidebar.querySelector('.active')?.classList.remove('active');
+    btn.classList.add('active');
+    renderDetail(visibleCases);
+    bodyEl.classList.remove('list-open');
+    listToggle.setAttribute('aria-expanded', 'false');
+    detail.scrollTop = 0;
+  });
+
+  function renderDetail(list = filtered()) {
+    if (detail._scrollHandler) detail.removeEventListener('scroll', detail._scrollHandler);
     const sc = list.find(s => s.id === activeId) || list[0];
     if (!sc) {
       detail.innerHTML = '<p class="an-empty">Tidak ada skenario yang cocok. Ubah filter atau kata kunci.</p>';
@@ -220,11 +227,10 @@
     tocLinks.forEach(btn => {
       btn.addEventListener('click', () => {
         const el = document.getElementById(btn.dataset.target);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
         tocLinks.forEach(b => b.classList.toggle('active', b === btn));
       });
     });
-    if (detail._scrollHandler) detail.removeEventListener('scroll', detail._scrollHandler);
     detail._scrollHandler = () => {
       const containerTop = detail.getBoundingClientRect().top;
       let currentId = tocSecs[0]?.id || '';
@@ -314,9 +320,10 @@
   searchInput.addEventListener('input', () => {
     query = searchInput.value;
     const list = filtered();
+    if (visibleCases.length === list.length && list.every((sc, i) => visibleCases[i] === sc)) return;
     if (list.length && !list.some(s => s.id === activeId)) activeId = list[0].id;
-    renderSidebar();
-    renderDetail();
+    renderSidebar(list);
+    renderDetail(list);
   });
   function toggleDesktopSidebar() {
     const collapsed = bodyEl.classList.toggle('sidebar-collapsed');

@@ -93,6 +93,8 @@ async function checkStudyUpdate(browser) {
     await page.locator('#openDictBtn').click();
     const dictionary = page.getByRole('dialog', { name: /Kamus Singkatan Latin/ });
     await dictionary.waitFor();
+    await page.locator('#latinDictSearch').fill('sdd');
+    await dictionary.getByRole('button', { name: 'Salin s.d.d.', exact: true }).waitFor();
     await page.locator('#latinDictSearch').fill('ophth');
     assert.ok(await dictionary.getByRole('button', { name: /^Salin / }).count());
     await page.keyboard.press('Escape');
@@ -2084,6 +2086,15 @@ async function checkStudyShell(browser) {
         if (i === 1) {
           await reader.locator('.choosing [aria-controls="osce-semester-5"]').click();
           await reader.locator('#osce-semester-5 [data-osce-block] a').first().waitFor();
+        }
+        if (i === 3 && width === 360) {
+          await reader.locator('[data-tab="pf"]').click();
+          const table = reader.locator('.data-table-wrap:visible').first();
+          await table.waitFor();
+          assert.ok(await table.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+          await reader.locator('[data-tab="checklist"]').click();
+          const score = await reader.locator('.score-btn:visible').first().boundingBox();
+          assert.ok(score.width >= 44 && score.height >= 44);
         }
         if (i === 4) {
           assert.deepEqual(await reader.locator('.exam-stats dd').allTextContents(), ['150', '84', '56%']);

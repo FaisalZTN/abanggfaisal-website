@@ -275,6 +275,7 @@ function mount(i){
       const node=doc.getElementById(path.slice(1))
       if(node){
         for(let a=node;a && a!==doc.body;a=a.parentElement){
+          a.dataset.panelRoot=''
           for(const other of a.parentElement.children){
             if(other!==a && !other.matches('dialog,svg,script')) other.dataset.isolated=''
           }
@@ -282,6 +283,7 @@ function mount(i){
         node.hidden=false
         // Linked lectures and references can live outside the isolated panel.
         frame.contentWindow.addEventListener('hashchange', () => {
+          doc.querySelectorAll('[data-panel-root]').forEach(el => delete el.dataset.panelRoot)
           doc.querySelectorAll('[data-isolated]').forEach(el => delete el.dataset.isolated)
           doc.getElementById(doc.location.hash.slice(1))?.scrollIntoView()
         }, {once:true})
@@ -493,7 +495,7 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceA
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>'
 const btn=(name,id,sec=false)=>'<button class="btn '+(sec?'':'primary')+'" data-do="'+id+'">'+name+'</button>'
 const link=(name,id)=>'<button class="link" data-do="'+id+'">'+name+'</button>'
-const brand='<button class="brand logo" data-do="landing"><img alt="" src="/signum/main.svg"><span>Ruang Belajar<small>Learn, Write, Explore</small></span></button>'
+const brand='<button class="brand logo" aria-label="Ruang Belajar" data-do="landing"><img alt="" src="/signum/main.svg"><span>Ruang Belajar<small>Learn, Write, Explore</small></span></button>'
 const theme=()=>'<button class="square" data-do="theme" aria-label="'+(state.dark?'Mode terang':'Mode gelap')+'"><svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>'
 const fold='<button class="fold" data-do="toggle" aria-controls="side"><svg viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="17" rx="3"/><path d="M9 4v16m7-11-3 3 3 3"/></svg></button>'
 const narrow=matchMedia('(max-width:900px)'),tip=document.createElement('div')
@@ -610,7 +612,7 @@ ${support()}`}
 function auth(){const reg=route==='signup';return `<div role="main" class="auth"><div class="sky">${brand}<h1>${reg?'Mulai latihan pertamamu':'Lanjut dari langkah terakhir'}</h1><article class="panel"><div class="meta">Contoh progres OSCE</div><h3>Pemeriksaan telinga</h3>${meter(6)}<p>6 dari 10 langkah selesai</p></article></div><div class="stack"><div class="row">${link('‹ Kembali ke beranda','landing')}${theme()}</div><div class="panel stack"><div class="tabs"><button data-do="login" class="${reg?'':'active'}">Masuk</button><button data-do="signup" class="${reg?'active':''}">Daftar</button></div><h2>${reg?'Buat akun gratis':'Masuk ke Ruang Belajar'}</h2>${btn((reg?'Daftar':'Masuk')+' dengan Google','google',true)}
 <small>Gunakan akun Google yang sama dengan Latihan Soal. Profil dan rekap nilai tersinkron lewat akun Google yang sama.</small>${link('Lanjut sebagai tamu','guest')}</div></div></div>`}
 const navs=[['home','Dashboard','home'],['features','Fitur belajar','book-open'],['grade','Rekap nilai','file-text'],['rank','Peringkat','target']]
-function shell(content){return `<header class="mobile row">${fold}${brand}${theme()}</header><div class="shade" data-do="toggle"></div>
+function shell(content){return `<header class="mobile row">${fold}${brand}${/^feature\d+$/.test(route)?link('‹ Fitur','features'):''}${theme()}</header><div class="shade" data-do="toggle"></div>
 <aside id="side"><div class="row">${brand}${fold}</div>${(signed?navs:[["landing","Beranda","home"],navs[1]]).map(([id,s,i])=>`<button class="${id===route||id==='features'&&(route.startsWith('feature')||route==='guest')?'active':''}" title="${s}" data-do="${id}">${icon(i)}<span>${s}</span></button>`).join('')}${!signed?'<button class="user" data-do="login"><b>T</b><span>Tamu<small>Masuk atau daftar</small></span></button>':'<button class="user" title="Profil" data-do="account"><b>'+uname()[0].toUpperCase()+'</b><span>'+uname()+'<small>Akun gratis</small></span></button>'}</aside>
 <main><div class="content">${content}</div></main>`}
 function dashboard(){return `${head3(true)}<section class="sky dashboard"><div class="meta">Belajar OSCE</div><h2>Latihan anamnesis</h2><p>Pilih skenario dan periksa kembali pertanyaan yang terlewat.</p>${btn('Pilih skenario','feature1')}</section><h2 class="sep">Fitur belajar</h2>${grid()}<h2 class="sep">Materi blok</h2>${grid(true)}${materialLink()}`}

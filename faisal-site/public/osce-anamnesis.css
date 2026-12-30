@@ -42,7 +42,9 @@ html.dark .an-reader {
 }
 .an-reader.is-open {
   display: flex;
-  animation: anFadeIn 180ms ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .an-reader.is-open .an-detail { animation: anFadeIn 180ms ease-out; }
 }
 @keyframes anFadeIn { from { opacity: 0; } to { opacity: 1; } }
 body.an-modal-open { overflow: hidden; }

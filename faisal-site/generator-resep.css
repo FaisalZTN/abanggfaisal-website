@@ -56,3 +56,24 @@
   align-items: center;
   gap: 8px;
 }
+
+.dict-category { display: none; }
+@media screen and (max-width: 700px) {
+  .dict-modal { grid-template-columns: minmax(0,1fr); max-height: 92dvh; gap: 8px; }
+  .dict-modal > div:first-child > div { flex: 1; min-width: 0; }
+  #latinDictTitle { font-size: 17px; }
+  .dict-modal .dict-filters { display: none; }
+  .dict-modal .dict-category { display: block; width: 100%; padding: 0 10px; min-height: 44px; }
+  .dict-table, .dict-table tbody, .dict-table tr { display: block; }
+  .dict-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .dict-table .dict-row { display: grid; grid-template-columns: minmax(0,1fr) auto; padding: 8px 12px; border-bottom: 1px solid var(--border-subtle); }
+  .dict-table tbody tr td { display: block; border: 0; padding: 2px 0; white-space: normal; overflow-wrap: anywhere; grid-column: 1/-1; }
+  .dict-table .dict-row .dict-abbr { grid-column: 1; }
+  .dict-table .dict-row td:last-child { grid-area: 1/2; align-self: center; }
+  .dict-table .dict-copy { min-width: 44px; min-height: 44px; text-align: left; white-space: normal; }
+  .dict-cat { max-width: 32vw; white-space: normal; }
+  @media (max-height: 560px) {
+    .dict-modal { display: block; overflow-y: auto; }
+    .dict-table-wrap { margin-block: 8px; }
+  }
+}

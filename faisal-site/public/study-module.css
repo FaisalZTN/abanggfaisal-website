@@ -112,3 +112,46 @@ html.rb-module dialog#releaseNotes{scroll-behavior:auto}
   html.rb-module[data-study-tool="3"] .tabs-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px}
   html.rb-module[data-study-tool="3"] .tabs-bar .tab-btn{height:auto;white-space:normal;line-height:1.4;padding:8px;justify-content:center}
 }
+
+/* The shell handles navigation motion, including modules without a transition opt-in. */
+@view-transition { navigation: none; }
+@media screen {
+  html.rb-module body [data-panel-root] { margin-block-start:0; padding-block-start:0; min-height:0 }
+  html.rb-module body>main.container[data-panel-root]:has(.celestial-hero) { padding-top:12px }
+  html.rb-module :is(.toc-mini-btn,.jump-link,.filter-pill,.sc-mini-btn,.sc-select,.phase-pill,.btn.btn-sq,.resep-chips button,.coffee-link,.preset-group .btn,.score-btn,#metpen-sound) { min-height:44px; min-width:44px }
+  html.rb-module :is(.study-slot-title a,.jump-link,.coffee-link,a[href*="/belajar-osce/?semester"]) { display:inline-flex; align-items:center; min-height:44px }
+}
+@media screen and (max-width:900px) {
+  html.rb-module .an-topbar-brand { grid-column:1/-1 }
+  html.rb-module .an-search-wrap { grid-column:1; min-width:0 }
+  html.rb-module .an-list-toggle { grid-column:2; grid-row:2 }
+}
+@media screen and (max-width:700px) {
+  html.rb-module .study-osce .celestial-hero { padding-top:0 }
+  html.rb-module .study-resep .editorial-inner,html.rb-module .metpen .metpen-heading { padding-top:0 }
+  html.rb-module .study-resep .editorial-inner h1,html.rb-module .metpen .metpen-heading #metpen-page-title {
+    font-size:clamp(26px,8vw,32px); margin-top:0
+  }
+  html.rb-module .skdi-levels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+  html.rb-module .skdi-levels button { padding-inline:2px; border-radius:10px }
+  html.rb-module .cl-row { flex-direction:column; align-items:stretch }
+  html.rb-module .cl-btns .score-btn { flex:1 }
+  html.rb-module .phase-pills { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+  html.rb-module .phase-pill { white-space:normal; padding:6px 3px; line-height:1.35 }
+  html.rb-module .preset-group { display:grid; width:100%; grid-template-columns:minmax(0,1fr) }
+  html.rb-module .preset-group .btn { white-space:normal }
+  html.rb-module .header-brand { flex-direction:column; align-items:flex-start; gap:4px }
+  html.rb-module .header-brand h1 { font-size:28px }
+  html.rb-module .template-tabs,html.rb-module[data-study-tool="2"] .topic-tabs {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px
+  }
+  html.rb-module :is(.template-tab,.topic-tab) { min-width:0; padding:10px; white-space:normal; overflow-wrap:anywhere }
+  html.rb-module :is(.data-table,.an-table),html.rb-module :is(.data-table,.an-table) tbody { display:block }
+  html.rb-module :is(.data-table,.an-table) thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  html.rb-module :is(.data-table,.an-table) tr { display:grid; grid-template-columns:minmax(0,1fr) }
+  html.rb-module :is(.data-table,.an-table) td { padding:10px 12px; white-space:normal; overflow-wrap:anywhere }
+  html.rb-module :is(.data-table,.an-table) td:first-child { width:auto; min-width:0; color:var(--rb-accent); background:var(--rb-soft) }
+  html.rb-module .an-detail { scroll-padding-top:64px }
+  html.rb-module .metpen-card { padding:12px }
+  html.rb-module .metpen-numbers button { min-height:44px }
+}
