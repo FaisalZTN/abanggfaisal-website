@@ -187,17 +187,18 @@ def build_study(root, output, write, head, escape, render_article, preview=False
                      combined_schedule=[(item, blocks[entry_block(item)]) for item in published]
                      if block_id == DEFAULT_BLOCK else None)
         if block_id == DEFAULT_BLOCK:
-            materi_dir = output / 'ruang-belajar' / 'materi'
-            materi_dir.mkdir(parents=True, exist_ok=True)
-            materi_html = (output / 'ruang-belajar' / 'index.html').read_text(encoding='utf-8')
-            materi_html = materi_html.replace(
-                'https://abanggfaisal.my.id/ruang-belajar/"',
-                'https://abanggfaisal.my.id/ruang-belajar/materi/"',
-            ).replace(
-                'Katalog kuliah, daftar dosen pengajar, dan catatan tutorial Keluhan Sensoris dan Integumentum.',
-                'Jadwal lengkap, katalog kuliah, daftar dosen pengajar, dan catatan tutorial blok Keluhan Sensoris dan Integumentum.',
-            )
-            (materi_dir / 'index.html').write_text(materi_html, encoding='utf-8')
+            index_file = output / 'ruang-belajar' / 'index.html'
+            if index_file.is_file():
+                materi_dir = output / 'ruang-belajar' / 'materi'
+                materi_dir.mkdir(parents=True, exist_ok=True)
+                materi_html = index_file.read_text(encoding='utf-8').replace(
+                    'https://abanggfaisal.my.id/ruang-belajar/"',
+                    'https://abanggfaisal.my.id/ruang-belajar/materi/"',
+                ).replace(
+                    'Katalog kuliah, daftar dosen pengajar, dan catatan tutorial Keluhan Sensoris dan Integumentum.',
+                    'Jadwal lengkap, katalog kuliah, daftar dosen pengajar, dan catatan tutorial blok Keluhan Sensoris dan Integumentum.',
+                )
+                (materi_dir / 'index.html').write_text(materi_html, encoding='utf-8')
 
     catalogue = json.loads((root / 'content/study-osce.json').read_text(encoding='utf-8'))
     materials = records('study-osce-materials')
