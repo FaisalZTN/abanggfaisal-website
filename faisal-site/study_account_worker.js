@@ -73,7 +73,7 @@ async function quizSignIn(request, env, url) {
     const target = new URL('https://accounts.google.com/o/oauth2/v2/auth');
     target.search = new URLSearchParams({
       client_id: env.STUDY_GOOGLE_CLIENT_ID, redirect_uri: redirectUri,
-      response_type: 'code', scope: 'openid email', prompt: 'select_account',
+      response_type: 'code', scope: env.adminLoginPath?'openid email':'openid email profile', prompt: 'select_account',
       state, code_challenge: challenge, code_challenge_method: 'S256',
     });
     const back = env.adminLoginPath ? '/admin/' : quizReturn(url.searchParams.get('return'));
@@ -100,7 +100,7 @@ async function quizSignIn(request, env, url) {
       headers: { Authorization: 'Bearer ' + token.access_token }, signal: AbortSignal.timeout(8000),
     });
     if (!account.ok) return fail();
-    const { sub, email, email_verified, name } = await account.json();
+    const { sub, email, email_verified, name, picture } = await account.json();
     if (typeof sub !== 'string' || !/^[A-Za-z0-9_-]{1,255}$/.test(sub)) return fail();
     const user = await quizHash('google:' + sub);
     const verifiedEmail = email_verified === true && typeof email === 'string' && email.length <= 254
@@ -122,6 +122,11 @@ async function quizSignIn(request, env, url) {
       db.prepare('DELETE FROM quiz_login WHERE expires <= ? OR token_hash = ?').bind(Date.now(), await quizHash(previous)),
       insert,
     ];
+    if (!env.adminLoginPath) {
+      changes.push(db.prepare(`INSERT INTO quiz_progress(user_id,revision,payload) VALUES(?,1,?)
+        ON CONFLICT(user_id) DO UPDATE SET revision=revision+1,payload=excluded.payload`)
+        .bind('avatar:'+user,JSON.stringify({picture:studyPicture(picture)})));
+    }
     if (identity && env.adminLoginPath) {
       await adminLoginStore(db);
       changes.push(db.prepare(`INSERT INTO admin_last_login(identity,time)
@@ -232,6 +237,64 @@ async function submitStudyMessage(request, url, db, account) {
   return result.meta.changes ? quizResponse({ok:true},201) : quizResponse({},429);
 }
 
+async function studyVisits(request, db, user, url) {
+  const method = request.method;
+  let publish;
+  if (method === 'PUT') {
+    if (request.headers.get('Origin') !== url.origin) return quizResponse({},403);
+    if (request.headers.get('Content-Type') !== 'application/json' ||
+        Number(request.headers.get('Content-Length')) > 256) return quizResponse({},400);
+    const reader = request.body?.getReader();
+    if (!reader) return quizResponse({},400);
+    let size=0, body='';
+    const decode=new TextDecoder();
+    for (;;) {
+      const {done,value}=await reader.read();
+      if(done)break;
+      size+=value.length;
+      if(size>256){await reader.cancel();return quizResponse({},400);}
+      body+=decode.decode(value,{stream:true});
+    }
+    let payload;
+    try { payload=JSON.parse(body+decode.decode()); } catch { return quizResponse({},400); }
+    if (typeof payload?.publish !== 'boolean') return quizResponse({},400);
+    publish = Number(payload.publish);
+  } else if (method === 'POST') {
+    if (request.headers.get('Origin') !== url.origin) return quizResponse({},403);
+  } else return quizResponse({},405);
+  await db.prepare(`CREATE TABLE IF NOT EXISTS study_visits (
+    user_id TEXT PRIMARY KEY, last_day INTEGER NOT NULL, visits INTEGER NOT NULL,
+    streak INTEGER NOT NULL, publish INTEGER NOT NULL DEFAULT 0
+  )`).bind().run();
+  await db.prepare(`CREATE INDEX IF NOT EXISTS study_visits_order
+    ON study_visits(publish,visits DESC,streak DESC,user_id)`).bind().run();
+  const today = Math.floor((Date.now()+28800000)/86400000);
+  await db.prepare(`INSERT INTO study_visits(user_id,last_day,visits,streak,publish)
+    VALUES(?,?,1,1,COALESCE(?,0)) ON CONFLICT(user_id) DO UPDATE SET
+    visits=visits+(excluded.last_day>last_day),
+    streak=CASE WHEN excluded.last_day=last_day+1 THEN streak+1 WHEN excluded.last_day>last_day THEN 1 ELSE streak END,
+    last_day=MAX(last_day,excluded.last_day),publish=COALESCE(?,publish)`)
+    .bind(user,today,publish??null,publish??null).run();
+  const {results} = await db.prepare(`SELECT v.user_id=? AS self,v.visits,
+    CASE WHEN v.last_day>=? THEN v.streak ELSE 0 END AS streak,
+    json_extract(d.payload,'$.profile.username') AS name,json_extract(a.payload,'$.picture') AS picture
+    FROM study_visits v JOIN quiz_progress d ON d.user_id='dashboard:'||v.user_id
+    LEFT JOIN quiz_progress a ON a.user_id='avatar:'||v.user_id
+    WHERE v.publish=1 OR v.user_id=? ORDER BY v.visits DESC,streak DESC,v.user_id LIMIT 50`)
+    .bind(user,today-1,user).all();
+  const self = await db.prepare('SELECT visits,streak,publish FROM study_visits WHERE user_id=?').bind(user).first();
+  return quizResponse({rows:results.map(r=>({...r,picture:studyPicture(r.picture)})),self});
+}
+
+function studyPicture(value) {
+  if (typeof value !== 'string' || value.length>1024) return '';
+  try {
+    const url=new URL(value);
+    return url.protocol==='https:' && /^lh\d+\.googleusercontent\.com$/.test(url.hostname) &&
+      !url.username && !url.password && !url.port ? url.href : '';
+  } catch { return ''; }
+}
+
 async function handleQuizAccount(request, env, url) {
   const adminPreviewPath = quizAccountPath + '/admin-preview';
   if (url.pathname === adminPreviewPath || url.pathname.startsWith(adminPreviewPath + '/')) {
@@ -271,6 +334,8 @@ async function handleQuizAccount(request, env, url) {
   const account = await quizUser(request, db);
   if (url.pathname === quizAccountPath + '/inbox')
     return submitStudyMessage(request,url,contentEnv?.ADMIN_PREVIEW_DB,account);
+  if (url.pathname === quizAccountPath + '/visits')
+    return account ? studyVisits(request,db,account.user_id,url) : quizResponse({},401);
   // Google user IDs are hashes. A fixed prefix gives dashboard saves their own
   // revision without changing the quiz schema or accepting a client-supplied key.
   const dashboard = url.searchParams.get('scope') === 'dashboard';
@@ -280,10 +345,12 @@ async function handleQuizAccount(request, env, url) {
   if (url.pathname === quizAccountPath && request.method === 'GET') {
     if (!account) return quizResponse({ mode: 'guest' });
     const read = key=>db.prepare('SELECT revision, payload FROM quiz_progress WHERE user_id = ?').bind(key).first();
-    const [row,plan] = await Promise.all([read(storageKey), dashboard ? read(plannerKey) : null]);
+    const [row,plan,avatar] = await Promise.all([
+      read(storageKey), dashboard ? read(plannerKey) : null, dashboard ? read('avatar:'+account.user_id) : null
+    ]);
     const unpack = record => ({revision:record?.revision??0,...(record?JSON.parse(record.payload):{events:[],records:[]})});
     return quizResponse({ mode: 'account', accountRef: account.user_id, accountHint: account.account_hint ?? account.user_id.slice(0, 8),
-      ...(dashboard ? {planner:unpack(plan)} : {}),
+      ...(dashboard ? {planner:unpack(plan),picture:studyPicture(avatar&&JSON.parse(avatar.payload).picture)} : {}),
       revision: row?.revision ?? 0, ...(planner ? unpack(row) : row ? JSON.parse(row.payload) : dashboard ? {profile:null,grades:{}} : { sessions: {}, history: [] }) });
   }
   if (!account) return quizResponse({ error: 'sign_in_required' }, 401);

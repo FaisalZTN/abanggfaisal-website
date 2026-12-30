@@ -187,3 +187,9 @@ html.rb-module body .metpen :is(.metpen-setup,.metpen-quiz)>:first-child{backgro
 
 }
 }
+
+@media screen{
+ html.rb-module .study-osce .celestial-hero::before,html.rb-module .study-osce .celestial-hero::after{background-image:none!important}
+ html.rb-module #wave43{background-color:transparent}
+ html.rb-module :is(.celestial-hero,.study-osce,.editorial-forest){background-color:transparent!important}
+}

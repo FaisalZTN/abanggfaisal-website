@@ -283,6 +283,7 @@ function loadState(account){
     block:Number.isInteger(stored?.block) && blockPaths[stored.block]!==undefined ? stored.block : 0}
   try{calendarItems=JSON.parse(localStorage.getItem('calendar:'+(key||'guest'))||'[]')}catch{calendarItems=[]}
   if(signed)restoreDashboard(account,stored)
+  googlePicture=signed?account.picture||'':''
   state.sem=state.profile?.semester||1
   try{state.records=JSON.parse(localStorage.getItem('report:'+key)||'[]')}catch{state.records=[]}
   if(signed)loadPlan(account.planner)
@@ -321,7 +322,7 @@ function updateTheme(mode){
 systemTheme.addEventListener('change',()=>{if(themePreference()==='system')updateTheme('system')})
 function themeOptions(){
   const labels=['Malam','Siang','Ikuti perangkat']
-  const shapes=['<path d="M20 14a9 9 0 0 1-10-11 9 9 0 0 0 10 11Z"/>','<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>','<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/>']
+  const shapes=['<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472 7 7 0 0 0 9.473 9.472Z"/>','<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>','<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/>']
   const pref=themePreference()
   return '<div class="theme-options" role="group" aria-label="Tema" style="--idx:'+modes.indexOf(pref)+'">'+modes.map((id,i)=>'<button data-do="'+id+'" title="'+labels[i]+'" aria-label="'+labels[i]+'" aria-pressed="'+(pref===id)+'"><svg aria-hidden="true" viewBox="0 0 24 24">'+shapes[i]+'</svg></button>').join('')+'</div>'
 }
@@ -511,7 +512,7 @@ document.body.innerHTML=`<div id="wave43" aria-hidden="true"></div><div id="stat
       <path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2" />
     </g>
   </symbol>
-  <symbol id="target" viewBox="0 0 24 24">
+  <symbol id="rb-target" viewBox="0 0 24 24">
     <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
       <path d="M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" />
@@ -653,7 +654,7 @@ document.body.innerHTML=`<div id="wave43" aria-hidden="true"></div><div id="stat
   <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
 </symbol></svg><div id="app"></div><dialog id="modal"></dialog>`
 const $=s=>document.querySelector(s), app=$('#app'), modal=$('#modal')
-const features=[["Jadwal Kuliah","Waktu, lokasi, dan dosen","calendar-day"],["Belajar OSCE","Modul dan daftar tilik","stethoscope"],["OSCE Live","Anamnesis dengan suara","user"],["Simulasi Station OSCE","Rotasi stasiun dengan timer","checklist"],["Prioritas Ujian","Bobot soal per topik","target"],["Resep Penyakit","Obat dan dosis per penyakit","file-text"],["Generator Resep","Susun dan cetak resep latihan","pencil"],["Latihan Soal / CBT","Soal latihan dan simulasi ujian","book"],["Database SKDI","Tingkat kompetensi penyakit","database"]]
+const features=[["Jadwal Kuliah","Waktu, lokasi, dan dosen","calendar-day"],["Belajar OSCE","Modul dan daftar tilik","stethoscope"],["OSCE Live","Anamnesis dengan suara","user"],["Simulasi Station OSCE","Rotasi stasiun dengan timer","checklist"],["Prioritas Ujian","Bobot soal per topik","rb-target"],["Resep Penyakit","Obat dan dosis per penyakit","file-text"],["Generator Resep","Susun dan cetak resep latihan","pencil"],["Latihan Soal / CBT","Soal latihan dan simulasi ujian","book"],["Database SKDI","Tingkat kompetensi penyakit","database"]]
 const paths=['jadwal-lengkap/','belajar-osce/','osce-live/','simulasi-station-osce/','#prioritas-ujian','resep/','generator-resep/','latihan-soal/','skdi/','#kuliah','#arsip-kelas','#sumber-belajar']
 const blocks=['Keluhan Sensoris dan Integumentum','Keluhan Muskuloskeletal','Keluhan Neuropsikiatri','Metodologi Riset II']
 let state
@@ -664,7 +665,7 @@ const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>'
 const btn=(name,id,sec=false)=>'<button class="btn '+(sec?'':'primary')+'" data-do="'+id+'">'+name+'</button>'
 const link=(name,id)=>'<button class="link" data-do="'+id+'">'+name+'</button>'
 const brand='<button class="brand logo" aria-label="Ruang Belajar" data-do="landing"><img alt="" src="/signum/main.svg"><span>Ruang Belajar<small>Learn, Write, Explore</small></span></button>'
-const theme=()=>'<button class="square" data-do="theme" aria-label="'+(state.dark?'Mode terang':'Mode gelap')+'"><svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>'
+const theme=()=>'<button class="square" data-do="theme" aria-label="'+(state.dark?'Mode terang':'Mode gelap')+'"><svg class="moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472 7 7 0 0 0 9.473 9.472Z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>'
 const fold='<button class="fold" data-do="toggle" aria-controls="side"><svg viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="17" rx="3"/><path d="M9 4v16m7-11-3 3 3 3"/></svg></button>'
 const narrow=matchMedia('(max-width:900px)'),tip=document.createElement('div')
 tip.id='hintBar';tip.setAttribute('aria-hidden','true');document.body.append(tip)
@@ -735,7 +736,12 @@ nav.querySelectorAll('a').forEach(a=>{if(a.hash===active)a.setAttribute('aria-cu
 let ticking=false
 function schedule(){if(route!=='landing'||ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;syncSection()})}
 window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule)
-document.addEventListener('click',e=>{const a=e.target.closest('.sticky a');if(!a)return;e.preventDefault();$(a.hash).scrollIntoView({behavior:reduce.matches?'instant':'smooth'})})
+document.addEventListener('click',e=>{const a=e.target.closest('.sticky a[href^="#"]')
+const section=a&&document.getElementById(a.hash.slice(1))
+if(!section)return
+e.preventDefault()
+const offset=$('.sticky').offsetHeight+22
+window.scrollTo({top:Math.max(0,window.scrollY+section.getBoundingClientRect().top-offset),behavior:reduce.matches?'instant':'smooth'})})
 function support(){return `<div class="shell"><section class="support" aria-label="Traktir kopi"><h2>Traktir kopi</h2><p>Bantu kami memperbarui jadwal, latihan soal, dan materi OSCE.</p>${btn('Traktir kopi via QRIS','qris')}<small>Dukungan bersifat sukarela.</small></section></div>
 <footer><div class="shell"><div class="row">${brand}<div id="visitors"></div></div>
 <div class="row legal"><small>© 2026 Ruang Belajar</small><div class="flex"><button data-do="privacy">Kebijakan Privasi</button><button data-do="terms">Ketentuan Penggunaan</button></div></div></div></footer>`}
@@ -819,7 +825,7 @@ ${spotlight45()}${preview()}<section id="harga" class="price"><div class="meta">
 ${support()}`}
 function auth(){const reg=route==='signup';return `<div role="main" class="auth"><div class="sky">${brand}<h1>${reg?'Mulai latihan pertamamu':'Lanjut dari langkah terakhir'}</h1><article class="panel"><div class="meta">Contoh progres OSCE</div><h3>Pemeriksaan telinga</h3>${meter(6)}<p>6 dari 10 langkah selesai</p></article></div><div class="stack"><div class="row">${link('‹ Kembali ke beranda','landing')}${theme()}</div><div class="panel stack"><div class="tabs"><button data-do="login" class="${reg?'':'active'}">Masuk</button><button data-do="signup" class="${reg?'active':''}">Daftar</button></div><h2>${reg?'Buat akun gratis':'Masuk ke Ruang Belajar'}</h2>${btn((reg?'Daftar':'Masuk')+' dengan Google','google',true)}
 <small>Gunakan akun Google yang sama dengan Latihan Soal. Profil dan rekap nilai tersinkron lewat akun Google yang sama.</small>${link('Lanjut sebagai tamu','guest')}</div></div></div>`}
-const navs=[['home','Dashboard','home'],['features','Fitur belajar','book-open'],['calendar','My Calendar','calendar-day'],['grade','Rekap nilai','file-text'],['rank','Peringkat','target']]
+const navs=[['home','Dashboard','home'],['features','Fitur belajar','book-open'],['calendar','My Calendar','calendar-day'],['grade','Rekap nilai','file-text'],['rank','Peringkat','rb-target']]
 const fire43='/study-flame.png'
 let visit43
 function mark43(){
@@ -834,20 +840,58 @@ function mark43(){
 const levels45=[[1,'Jingga',0],[3,'Merah',-19],[10,'Emas',15],[15,'Hijau',93],[30,'Toska',137],[100,'Biru',183],[200,'Ungu',235],[365,'Aurora',285]]
 function flame45(l){return `<img class="flame45 ${l[0]===365?'aurora45':''}" style="--h:${l[2]}deg" alt="" src="${fire43}">`}
 function level45(n){return levels45.filter(l=>l[0]<=n).at(-1)}
-function streak43(){const n=mark43().count,l=level45(n);return `<button class="streak43" data-do="streak45" aria-label="Streak ${n} hari, lihat tingkatan" title="${l[1]} · ${n} hari berturut-turut">${flame45(l)}${n}</button>`}
+function streak43(){const n=visitBoard?.self?.streak||mark43().count,l=level45(n);return `<button class="streak43" data-do="streak45" aria-label="Streak ${n} hari, lihat tingkatan" title="${l[1]} · ${n} hari berturut-turut">${flame45(l)}${n}</button>`}
 function show45(){
-const {count:n}=mark43(),l=level45(n),next=levels45.find(x=>x[0]>n)
+const n=visitBoard?.self?.streak||mark43().count,l=level45(n),next=levels45.find(x=>x[0]>n)
 popup('Streak kunjungan',`<section class="fire45"><div>${flame45(l)}<strong>${n} hari</strong></div><p>${next?`${next[0]-n} hari lagi menuju api ${next[1].toLowerCase()}.`:'Setahun penuh! Api auroramu menyala.'}</p></section>
 <div class="levels45">${levels45.map(x=>`<div class="${x===l?'now45':''}">${flame45(x)}<b>${x[0]} hari</b><small>${x[1]}</small></div>`).join('')}</div>
-<small>Kunjungi Ruang Belajar setiap hari. Hitungan berganti pukul 00.00 WITA di browser ini.</small>
+<small>Kunjungi Ruang Belajar setiap hari. Hari aktif berganti pukul 00.00 WITA.</small>
 ${btn('Lanjut belajar','close')}`)
 
 }
 function tools45(){return [['updates45','Pembaruan terbaru','Ruang Belajar Versi 1.0.0','feather'],['request46','Ajukan usulan','','plus'],['feedback45','Kritik dan saran','','pencil'],['qris','Traktir admin kopi','','coffee']].map(([id,label,sub,ico])=>`<button class="tool45" title="${label} ${sub}" aria-label="${label} ${sub}" data-do="${id}">${icon(ico)}<span>${label}${sub?`<small>${sub}</small>`:''}</span></button>`).join('')}
+let googlePicture='', visitBoard=null, visitLoad=null
+function avatar53(name,picture,cls='profile-avatar'){
+ const initial=esc((name||'T').charAt(0).toUpperCase())
+ // Picture URLs come from the Google profile returned by the account endpoint.
+ const src=typeof picture==='string'&&/^https:\/\/lh\d+\.googleusercontent\.com\//.test(picture)?picture:''
+ return `<span class="${cls}" aria-hidden="true"><b>${initial}</b>${src?`<img alt="" referrerpolicy="no-referrer" src="${esc(src)}">`:''}</span>`
+}
+document.addEventListener('error',e=>{if(e.target.matches?.('.profile-avatar img'))e.target.remove()},true)
+function rank53(){
+ const board=visitBoard
+ if(!board)return '<section class="wide46 board46"><h1>Peringkat kunjungan</h1><p role="status">Memuat peringkat…</p></section>'
+ if(board.error)return '<section class="wide46 board46"><h1>Peringkat kunjungan</h1><p>Peringkat belum bisa dimuat. Periksa koneksi dan coba lagi.</p>'+btn('Coba lagi','rankRetry53')+'</section>'
+ const body=board.rows.map((r,i)=>`<tr class="${r.self?'self46':''}"><td>${i+1}</td><td><span class="rank-person">${avatar53(r.name,r.picture)}<span>@${esc(r.name)}${r.self?' · Kamu':''}</span></span></td><td>${r.visits}</td><td>${r.streak?flame45(level45(r.streak)):''} ${r.streak} hari</td></tr>`).join('')
+ return `<section class="wide46 board46"><h1>Peringkat kunjungan</h1><p>Diurutkan berdasarkan jumlah hari aktif. Jika sama, pengguna dengan streak lebih panjang berada di atas.</p>
+ <div class="card43 rank-table"><table aria-label="Peringkat kunjungan"><thead><tr><th>Posisi</th><th>Nama pengguna</th><th>Kunjungan</th><th>Streak</th></tr></thead><tbody>${body||'<tr><td colspan="4">Belum ada pengguna yang tampil.</td></tr>'}</tbody></table></div>
+ <p>Kunjungan dihitung satu kali per hari (WITA). ${board.self.publish?'Username dan foto profilmu terlihat oleh pengguna Ruang Belajar yang masuk.':'Baris pribadi hanya terlihat olehmu. Jika memilih tampil, pengguna lain yang masuk dapat melihat username, foto profil, dan aktivitasmu.'}</p>
+ ${btn(board.self.publish?'Sembunyikan saya':'Tampilkan saya di peringkat','rankShare53',true)}</section>`
+}
+function loadVisits53(publish){
+ if(visitLoad)return visitLoad
+ const change=typeof publish==='boolean'
+ const account=key
+ visitLoad=fetch(accountPath+'/visits',change?{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({publish})}:{method:'POST'})
+ .then(async res=>{
+   if(!res.ok)throw Error()
+   const result=await res.json()
+   if(account===key)visitBoard=result
+ }).catch(()=>{if(account===key)visitBoard={error:true}})
+ .finally(()=>{
+   visitLoad=null
+   if(account!==key)return
+   if(route==='rank')render()
+   const badge=$('.streak43')
+   if(badge&&visitBoard?.self)badge.outerHTML=streak43()
+ })
+ return visitLoad
+}
+
 function shell(content){return `<header class="mobile row">${fold}${brand}${/^feature\d+$/.test(route)?link('‹ Fitur','features'):''}${theme()}</header><div class="shade" data-do="toggle"></div>
 <aside id="side"><div class="row">${brand}${fold}</div>${(signed?navs:[["landing","Beranda","home"],navs[0],navs[1],navs[2]]).map(([id,s,i])=>`<button class="${id===route||id==='features'&&route.startsWith('feature')||id==='home'&&route==='guest'?'active':''}" title="${s}" data-do="${id}">${icon(i)}<span>${s}</span></button>`).join('')}
 ${tools45()}
-${!signed?'<button class="user" data-do="login"><b>T</b><span>Tamu<small>Masuk atau daftar</small></span></button>':'<button class="user" title="Profil" data-do="account"><b>'+uname()[0].toUpperCase()+'</b><span>'+uname()+'<small>Akun gratis</small></span></button>'}</aside>
+${!signed?'<button class="user" data-do="login"><b>T</b><span>Tamu<small>Masuk atau daftar</small></span></button>':'<button class="user" title="Profil" data-do="account">'+avatar53(person().username,googlePicture)+'<span>'+uname()+'<small>Akun gratis</small></span></button>'}</aside>
 <main><div class="content">${content}</div></main>`}
 function studyMessage(feedback){
  const heading=feedback?'Kritik dan saran':'Ajukan usulan'
@@ -1037,7 +1081,7 @@ document.addEventListener('click',e=>{const o=$('#results47');if(o)o.hidden=!e.t
 function jump47(j){
 const r=matches47[j], [i,t,l,k]=r
 if(i==='calendar'){if(k)chosen47=l;go(i);if(k?.startsWith('lecture48-'))open48(k);else if(k)form47(k);return}
-if(i==='grade'){if(!signed)return go('login');if(k)state.sem=k;reportOpen=true;go('grade');return}
+if(i==='grade'){if(!signed)return go('login');if(k)state.sem=k;gradeSheet='report';go('grade');return}
 if(typeof i==='string')return go(i)
 pending47=l==='Fitur belajar'||l==='Menu'?null:r;go('feature'+i)
 }
@@ -1076,7 +1120,7 @@ if(i===7){const [b,p]=key.split('|');change('#metpen-block',b,'change');change('
 if(i===4||i===0){const target=i===4?[...d.querySelectorAll('.exam-departments summary')].find(el=>clean47(el.textContent).startsWith(clean47(t.split(/\d+ soal/)[0]))):[...d.querySelectorAll('.study-slot')].find(el=>'jadwal-'+el.dataset.day===key&&el.textContent.includes(t))||d.getElementById(key);if(target){for(let a=target;a;a=a.parentElement)if(a.tagName==='DETAILS')a.open=true;target.scrollIntoView({behavior:'instant'})}}
 }
 
-function dashboard(){return `${head3(true)}${search47()}<div class="today4"><section class="sky dashboard"><div class="meta">Belajar OSCE</div><h2>Latihan anamnesis</h2><p>Pilih skenario dan periksa kembali pertanyaan yang terlewat.</p>${btn('Pilih skenario','feature1')}</section><section class="panel plan4"><div class="row"><h3>Agenda hari ini <small>· WITA</small></h3>${link('Kalender','calToday49')}</div>${agenda47()}${signed?link('Rapor Akademik','showReport'):''}</section></div><h2 class="sep">Fitur belajar</h2>${grid()}<h2 class="sep">Materi blok</h2>${grid(true)}${materialLink()}`}
+function dashboard(){return `${head3(true)}${search47()}<div class="today4"><section class="sky dashboard"><div class="meta">Belajar OSCE</div><h2>Latihan anamnesis</h2><p>Pilih skenario dan periksa kembali pertanyaan yang terlewat.</p>${btn('Pilih skenario','feature1')}</section><section class="panel plan4"><div class="row"><h3>Agenda hari ini <small>· WITA</small></h3>${link('Kalender','calToday49')}</div>${agenda47()}${signed?'<button class="row recap-link" data-do="showReport"><span>Rekap nilai</span><b>'+stats(state.records).gpa+' · IPK　 ›</b></button>':''}</section></div><h2 class="feature-heading">Fitur belajar</h2>${grid()}<h2 class="sep">Materi blok</h2>${grid(true)}${materialLink()}`}
 function catalogue(){return header46('Fitur belajar',[['Fitur belajar']])+`<section class="wide46">${head3(false)}${grid()}<h2 class="sep">Materi blok</h2>${grid(true)}${materialLink()}</section>`}
 function materialLink(){return `<a class="materi" href="/ruang-belajar/${blockPaths[state.block]}?tampilan=blok">Semua materi blok dan tutorial</a>`}
 function content(){if(route.startsWith('feature')&&route!=='features')return toolView(+route.slice(7));if(route==='guest')return dashboard();
@@ -1084,9 +1128,9 @@ switch(route){
 case 'calendar':return calendar47()
 case 'home':return dashboard()
 case 'features':return catalogue()
-case 'grade':return header46(reportOpen?'Rapor Akademik':'Hitung Nilai Akhir',[['Rekap nilai']])+'<div class="wide46">'+(reportOpen?reportView():grades())+'</div>'
-case 'account':return `<div class="stack"><h1>Pengaturan akun</h1><div class="panel row"><div><small>Akun Google</small><h3 class="wrap3">@${esc(person().username)}</h3><p class="wrap3">${esc(person().uni)}</p><p>${person().role}${person().role==='Mahasiswa'?' · Semester '+person().semester:''}</p>${link("Edit profil","editProfile")}</div>${btn('Keluar','logout',true)}</div><h3>Tampilan</h3>${themeOptions()}<h3>Progres belajar</h3><p>Profil, agenda pribadi, rapor, dan rekap nilai mengikuti akun Ruang Belajar.</p>${link('Kembali ke Dashboard','home')}</div>`
-case 'rank':return header46('Peringkat',[['Peringkat']])+'<div class="wide46"><div class="sky stack"><h1>Peringkat</h1><p>Peringkat belum tersedia. Kamu tetap bisa melihat hasil latihanmu di Dashboard.</p><div>'+btn('Buka Dashboard','home')+'</div></div>'
+case 'grade':return gradeView()
+case 'account':return `<div class="stack"><h1>Pengaturan akun</h1><div class="panel row"><div class="account-person">${avatar53(person().username,googlePicture)}<div><small>Akun Google</small><h3 class="wrap3">@${esc(person().username)}</h3><p class="wrap3">${esc(person().uni)}</p><p>${person().role}${person().role==='Mahasiswa'?' · Semester '+person().semester:''}</p>${link("Edit profil","editProfile")}${googlePicture?"":link("Muat foto dari Google","googlePicture53")}</div></div>${btn('Keluar','logout',true)}</div><h3>Tampilan</h3>${themeOptions()}<h3>Progres belajar</h3><p>Profil, agenda pribadi, rapor, dan rekap nilai mengikuti akun Ruang Belajar.</p>${link('Kembali ke Dashboard','home')}</div>`
+case 'rank':return header46('Peringkat',[['Peringkat']])+rank53()
 }}
 function switchAuth(id){
  if(id===route)return
@@ -1121,18 +1165,23 @@ function roleUI(){
 function render(){stopPreview();stopPreview=()=>{};
 document.body.className=(state.dark?'dark ':'')+(state.slim?'slim':'')
 app.innerHTML=route==='profile'?profile():route==='landing'?landing():['login','signup'].includes(route)?auth():shell(content())
-if(route==='landing'){if(visitors){visitors.classList.add('stats');$('#visitors').append(visitors)}startPreview();start45();schedule()}roleUI();syncNav();if($('#reader'))mount(+route.slice(7));if(route==='grade'&&!reportOpen)update()
+if(route==='landing'){if(visitors){visitors.classList.add('stats');$('#visitors').append(visitors)}startPreview();start45();schedule()}roleUI();syncNav();if($('#reader'))mount(+route.slice(7));if(route==='grade'&&gradeSheet==='calc')update()
 }
 function go(id){if(location.hash)history.replaceState(null,'',location.href.split('#')[0]);if(signed&&!state.profile && id!=='profile')id='profile';modal.close();route=id;simulation=false;render();window.scrollTo(0,0)}
 function popup(title,body){modal.innerHTML='<div class="row"><h3>'+title+'</h3><button data-do="close" aria-label="Tutup">'+icon('x')+'</button></div><div class="stack" style="margin-top:18px">'+body+'</div>';if(!modal.open)modal.showModal()}
-let reportOpen=false
+let gradeSheet='report'
 const semesters=[1,2,3,4,5,6,7,8]
 function persistReport(){
  savePlan()
  go('grade')
 }
-function reportView(){
- return '<div class="row"><h1>Rekap nilai</h1></div><section class="academic"><p>Rapor Akademik · Mengikuti akun Ruang Belajar</p>'+btn('Hitung Nilai Akhir','showCalc',true)+rapor()+'</section>'
+function gradeView(){
+ const tabs=[['showReport','report','Rapor Akademik'],['showCalc','calc','Hitung Nilai Akhir'],['showScale','scale','Skala nilai']]
+ const title=tabs.find(([,sheet])=>sheet===gradeSheet)[2]
+ return header46(title,[['Rekap nilai']])+
+ `<section class="academic"><div class="row"><h1>Rekap nilai</h1><span>Akun Ruang Belajar　 /　 Semester ${state.sem}</span></div>
+ <nav class="tabs43" aria-label="Bagian rekap nilai">${tabs.map(([id,sheet,text])=>`<button data-do="${id}" aria-current="${gradeSheet===sheet}">${text}</button>`).join('')}</nav>
+ ${gradeSheet==='report'?rapor():gradeSheet==='calc'?grades():scaleView()}</section>`
 }
 const letters=['A','A−','B+','B','B−','C+','C','D+','D','E'],points=[4,3.75,3.5,3,2.75,2.5,2,1.5,1,0]
 const fmt=n=>Number(n).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2})
@@ -1154,8 +1203,9 @@ form.onsubmit=e=>{e.preventDefault();let v=collect();if(!v)return;if(state.recor
 document.addEventListener('change',e=>{
  if(e.target.id==='semester43'){state.sem=Number(e.target.value);render()}
 })
+const ulmScale=[['A',80],['A−',77],['B+',75],['B',70],['B−',67],['C+',64],['C',60],['D+',50],['D',40],['E',0]]
 function current(){
-return state.grades[state.block]??={rows:[['Tutorial',30,''],['OSCE',20,''],['Ujian blok',50,'']],scale:[['A',85],['A−',80],['B+',75],['B',70],['B−',65],['C',60],['D',50],['E',0]],target:85}
+return state.grades[state.block]??={rows:[['Tutorial',30,''],['OSCE',20,''],['Ujian blok',50,'']],scale:structuredClone(ulmScale),target:80}
 }
 function calc(d){
 const {rows,scale}=d
@@ -1178,30 +1228,49 @@ return {weight,summary:total.toLocaleString('id-ID',{minimumFractionDigits:2,max
 }
 function data(){return simulation?draft:current()}
 function input(group,i,k,v,label,num=true){return `<input aria-label="${label} ${i+1}" data-field="${group},${i},${k}" ${num?'type="number" min="0" max="100" step="any"':'maxlength="40"'} value="${esc(v)}">`}
-function grades(){const d=data();return `<div class="row">${link('Ganti blok','block')}${btn('Rapor Akademik','showReport',true)}</div><div class="row"><h1>${simulation?'Simulasi nilai':'Rekap nilai'}</h1>${btn(simulation?'Tutup simulasi':'Simulasikan nilai','sim',true)}</div><p>${blocks[state.block]} · ${simulation?'Nilai asli tetap tersimpan':'Skala contoh · Sesuaikan dengan aturan kampus'}</p>
-<div class="grades"><section class="panel"><h2 class="grade-heading">Komponen penilaian</h2><div class="fields">${['Komponen','Bobot %','Nilai','Hasil'].map(s=>'<span class="meta">'+s+'</span>').join('')}</div>
-${d.rows.map(([name,w,v],i)=>`<div class="fields">${input('rows',i,0,name,'Komponen',false)}${input('rows',i,1,w,'Bobot')}${input('rows',i,2,v,'Nilai')}<output id="r${i}"></output><button aria-label="Hapus komponen ${i+1}" data-do="del${i}">×</button></div>`).join('')}
-<div class="row">${link('+ Tambah komponen','add')}<strong id="total"></strong></div></section>
-<section class="panel stack result"><h2 class="grade-heading">Estimasi nilai akhir</h2><h2 id="value"></h2><label>Target nilai<select id="target"></select></label><p id="hint"></p>${btn(simulation?'Kembali ke nilai asli':'Coba simulasi','sim')}</section></div>
-<section class="panel stack"><h2 class="grade-heading">Batas bawah nilai huruf</h2><div class="scale">${d.scale.map(([s,v],i)=>'<div>'+input('scale',i,0,s,'Huruf',false)+input('scale',i,1,v,'Batas')+'<button aria-label="Hapus huruf '+(i+1)+'" data-do="cut'+i+'">×</button></div>').join('')}</div><p>Urutkan dari tertinggi ke terendah. Gunakan skala kampusmu.</p><div class="row">${link('+ Tambah huruf','more')}${link('Pulihkan contoh','reset')}</div></section>`}
+function grades(){
+ const d=data()
+ return `<div class="row grade-tools"><div><h2>Komponen penilaian</h2><p>${blocks[state.block]}${simulation?' · Simulasi':''}</p></div>
+ <div class="flex">${btn('Ganti blok','block',true)}${btn(simulation?'Tutup simulasi':'Simulasikan nilai','sim',true)}</div></div>
+ <div class="cols43"><div class="card43 weights43"><div class="line43 muted">${['Komponen','Bobot %','Nilai','Kontribusi'].map(t=>'<span>'+t+'</span>').join('')}</div>
+ ${d.rows.map(([label,weight,score],i)=>`<div class="line43">${input('rows',i,0,label,'Komponen',false)}${input('rows',i,1,weight,'Bobot')}${input('rows',i,2,score,'Nilai')}<output id="r${i}"></output><button aria-label="Hapus komponen ${i+1}" data-do="del${i}">×</button></div>`).join('')}
+ <div class="row calc-footer">${link('+ Tambah komponen','add')}<strong id="total"></strong></div></div>
+ <section class="card43 prediction"><h2>Perkiraan nilai akhir</h2><strong id="value"></strong><label>Target nilai<select id="grade-target"></select></label><p id="hint"></p></section></div>`
+}
+function scaleView(){
+ return `<div class="row grade-tools"><div><h2>Batas bawah nilai huruf</h2><p>${blocks[state.block]}</p></div>${btn('Ganti blok','block',true)}</div>
+ <div class="card43"><table class="scale43"><thead><tr><th scope="col">Nilai huruf</th><th scope="col">Batas bawah</th><th scope="col">Aksi</th></tr></thead><tbody>
+ ${data().scale.map(([letter,score],i)=>`<tr><td>${input('scale',i,0,letter,'Huruf',false)}</td><td>${input('scale',i,1,score,'Batas')}</td><td><button aria-label="Hapus huruf ${i+1}" data-do="cut${i}">×</button></td></tr>`).join('')}
+ </tbody></table><div class="row calc-footer">${link('+ Tambah huruf','more')}${link('Pulihkan skala ULM','resetScale')}</div></div>
+ <p class="foot43">Urutkan batas dari nilai tertinggi hingga 0. Gunakan skala kampusmu.</p>`
+}
 function update(){
 const d=data(),r=calc(d)
 $('#value').textContent=r.summary;$('#value').style.fontSize=r.valid?'44px':'21px'
 $('#hint').textContent=r.hint||'';$('#total').textContent='Total '+Number(r.weight.toFixed(3))+'%'
-$('#target').innerHTML=d.scale.map(([s,v])=>'<option value="'+esc(v)+'" '+(+v===+d.target?'selected':'')+'>'+esc(s)+' · '+esc(v)+'</option>').join('')
+$('#grade-target').innerHTML=d.scale.map(([s,v])=>'<option value="'+esc(v)+'" '+(+v===+d.target?'selected':'')+'>'+esc(s)+' · '+esc(v)+'</option>').join('')
 d.rows.forEach((row,i)=>$('#r'+i).textContent=row[2]===''?'—':(row[1]*row[2]/100).toFixed(2))
 }
-app.oninput=e=>{const t=e.target;if(t.id==='target')data().target=+t.value
+app.oninput=e=>{const t=e.target;if(t.id==='grade-target')data().target=+t.value
 else if(t.dataset.field){const [g,i,k]=t.dataset.field.split(',');data()[g][i][k]=t.value}else return
-if(!simulation)save();update()}
+if(!simulation)save();if(gradeSheet==='calc')update()}
 
 document.addEventListener('click',async e=>{
 const t=e.target.closest('[data-do]');if(!t)return
 const id=t.dataset.do
 if(id==='feedback45'||id==='request46'){studyMessage(id==='feedback45');return}
 if(action47(id))return
-if(id==='grade')reportOpen=false
-if(id==='showReport'||id==='showCalc'){reportOpen=id==='showReport';go('grade');return}
+if(id==='rank'){go('rank');loadVisits53();return}
+if(id==='rankRetry53'){visitBoard=null;render();loadVisits53();return}
+if(id==='rankShare53'){loadVisits53(!visitBoard?.self.publish);return}
+if(id==='googlePicture53'){location.assign(accountPath+'/login'+authReturn);return}
+if(id==='grade')gradeSheet='report'
+if(['showReport','showCalc','showScale'].includes(id)){
+ gradeSheet={showReport:'report',showCalc:'calc',showScale:'scale'}[id]
+ if(route==='grade'){render();$('[data-do="'+id+'"]')?.focus({preventScroll:true})}
+ else go('grade')
+ return
+}
 if(id==='new43'){courseForm(-1);return}
 if(/^edit43-\d+$/.test(id)){courseForm(Number(id.split('-')[1]));return}
 if(id.startsWith('remove43-')){popup('Hapus nilai ini?',btn('Hapus',id.replace('remove43','yes43'))+btn('Batal','close',true));return}
@@ -1261,6 +1330,8 @@ if(id==='add')data().rows.push(['Komponen baru',0,''])
 if(id==='more')data().scale.splice(-1,0,['', ''])
 if(id.startsWith('del')&&data().rows.length>1)data().rows.splice(+id.slice(3),1)
 if(id.startsWith('cut')&&data().scale.length>1)data().scale.splice(+id.slice(3),1)
+if(id==='resetScale'){popup('Pulihkan skala ULM?',btn('Pulihkan','restoreScale')+btn('Batal','close',true));return}
+if(id==='restoreScale'){data().scale=structuredClone(ulmScale);modal.close()}
 if(id==='reset'){popup('Pulihkan nilai contoh?',btn('Pulihkan','restore')+btn('Batal','close',true));return}
 if(id==='restore'){modal.close();if(simulation){const old=current();delete state.grades[state.block];draft=current();state.grades[state.block]=old}else delete state.grades[state.block]}
 save();render()
@@ -1276,6 +1347,7 @@ function start(){
     if(user?.mode!=='account')return
     loadState(user)
     if(!signed)return
+    loadVisits53()
     if(modal.open)modal.close()
     if(!state.profile) go('profile')
     else if(['landing','signup','login','guest'].includes(route))go('home')

@@ -2134,6 +2134,7 @@ async function checkStudyShell(browser) {
       await page.locator('body.dark').waitFor();
       if (width === 360) await act('toggle');
       await act('grade');
+      await act('showCalc');
       const score = page.locator('[data-field="rows,0,2"]');
       await score.fill('87');
       await page.waitForResponse(r => r.request().method() === 'PUT' && r.url().endsWith('?scope=dashboard'));
@@ -2145,6 +2146,7 @@ async function checkStudyShell(browser) {
         await second.locator('#greet').waitFor();
         assert.match(await second.locator('#greet').locator('..').textContent(), /tester/);
         await second.locator('[data-do="grade"]').click();
+        await second.locator('[data-do="showCalc"]').click();
         assert.equal(await second.locator('[data-field="rows,0,2"]').inputValue(),'87');
         await second.locator('[data-field="rows,0,2"]').fill('91');
         await second.getByText('Tersimpan di akun',{exact:true}).waitFor();
