@@ -155,7 +155,7 @@ def build_study(root, output, write, head, escape, render_article, preview=False
             'end': item.get('lecture_end') or '',
             'location': item.get('lecture_location') or '',
             'block': blocks[block_id]['title'],
-            'url': block_path(block_id) + '#' + item['id'],
+            'url': (BASE + 'materi/' if block_id == DEFAULT_BLOCK else block_path(block_id)) + '#' + item['id'],
         })
     output.mkdir(parents=True, exist_ok=True)
     (output / 'study-schedule.json').write_text(
