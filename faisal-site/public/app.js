@@ -1,5 +1,5 @@
 // Keep deep links and the complete block catalogue accessible without the dashboard.
-if (location.pathname === '/ruang-belajar/' && !location.hash && !location.search && window.self === window.top) {
+if (location.pathname === '/ruang-belajar/' && !location.hash && (!location.search || /^\?calendar=(connected|denied)$/.test(location.search)) && window.self === window.top) {
   import('/study-v3.js').then(module => module.startStudy()).catch(() => {
     location.replace('/ruang-belajar/?tampilan=blok');
   });
