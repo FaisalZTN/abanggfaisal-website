@@ -2074,6 +2074,7 @@ async function checkStudyShell(browser) {
       await page.getByRole('heading', { name: 'Masuk ke Ruang Belajar' }).waitFor();
       await act('guest');
       await page.getByRole('heading', { name: 'Pratinjau Ruang Belajar' }).waitFor();
+      assert.equal(await page.locator('[data-unlock][disabled], .v2-locked-card[disabled]').count(), 0);
       await page.locator('[data-unlock="feature1"]').click();
       await page.getByRole('heading', { name: /Buka Belajar OSCE/ }).waitFor();
       await page.keyboard.press('Escape');
