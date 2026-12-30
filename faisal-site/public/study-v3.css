@@ -719,7 +719,7 @@ body{background-image:none}
 #fitur h2{font-size:38px}.grid{margin-top:21px}
 .today4 .dashboard{margin:0;padding:32px;min-height:296px}
 .dashboard h2{font-size:42px;margin:25px 0 17px}.dashboard p{margin:0;font-size:14px;color:var(--ink)}
-html{scrollbar-gutter:stable}body{--head:65px;background-image:none}
+body{--head:65px}
 .sticky .top{padding:10px 0;height:64px}.sticky .brand img{width:42px;height:42px}.sticky .brand{font-weight:750;line-height:1.15}
 html body .grid:has(>button.card){row-gap:14px}body .hero h1{font-size:clamp(38px,3.25vw,53px);max-width:680px}
 .dashhead .desktop{display:flex;align-items:center}.dashhead .square{height:68px;width:68px;border-radius:15px}.dashhead .square svg{width:29px;height:29px}.square svg{width:23px;height:23px}
