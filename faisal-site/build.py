@@ -147,6 +147,35 @@ def calendar_rows():
             people=', '.join(teachers[k] for k in row.get('teachers', []) if k in teachers)))
     return [sorted(rows, key=lambda r: (r['date'],r['time'])) for rows in blocks.values()]
 
+def study_topics():
+    def load(name):
+        return json.loads((P/name).read_text(encoding='utf-8'))
+    for group in load('content/osce-anamnesis.json'):
+        for case in group['scenarios']:
+            label = 'Skenario '+group['code']+' · '+str(case['num'])
+            yield [1,case['title'],label,case['id'],case.get('complaint','')]
+    for path in sorted((P/'content/study-prescriptions').glob('*.json')):
+        item=load(path)
+        if item.get('status')=='published':
+            yield [5,item['title'],'Resep Penyakit','',item.get('system','')]
+    for year in ('2012','2024'):
+        for item in load('public/skdi-'+year+'.json'):
+            yield [8,item['name'],'SKDI '+year,year,item['system']]
+    generator=(P/'generator-resep.js').read_text(encoding='utf8')
+    for group in json.loads(generator.split('const FORNAS_PACKED = ')[1].split(';\n')[0]).values():
+        for drug in group.split(';'):
+            if drug:
+                yield [6,drug.split('|')[0],'e-Fornas','',drug]
+    for case in load('osce-live.json'):
+        yield [2,case['patientName'],'Pasien '+case['block'],case['patientName'],case['neutralLabel']]
+    semesters = load('content/study-osce.json')
+    for code in ('kms','knp','ksi'):
+        name=next((b['title'] for sem in semesters if sem['semester']==5 for b in sem['blocks'] if b['id']==code),None)
+        if name:
+            yield [1,name,'Modul Skill Lab 4','/modul/osce-'+code+'.html','']
+
+topics_index = asset('study-topics.json', json.dumps(list(study_topics()), ensure_ascii=False, separators=(',', ':')).encode(), generated=True)
+study_shell = study_shell.replace(b'/generated/study-topics.json', topics_index.encode())
 study_shell = study_shell.replace(b'/* CALENDAR */ []', json.dumps(calendar_rows(),ensure_ascii=False).encode())
 for name in ('study-v3.css', 'study-module.css'):
     study_shell = study_shell.replace(('/' + name).encode(), asset(name).encode())
