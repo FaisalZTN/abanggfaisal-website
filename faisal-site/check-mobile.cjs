@@ -506,7 +506,7 @@ async function checkDashboardOverview(page, width) {
   for (const [name, destination] of [
     ['Jadwal Kuliah', '/ruang-belajar/jadwal-lengkap/'],
     ['Belajar OSCE', '/ruang-belajar/belajar-osce/'],
-    ['Prioritas Ujian', '/ruang-belajar/#prioritas-ujian'],
+    ['Prioritas Ujian', '/ruang-belajar/materi/#prioritas-ujian'],
     ['Resep Penyakit', '/ruang-belajar/resep/'],
     ['Latihan Soal / CBT', practiceUrl],
     ['Database SKDI', '/ruang-belajar/skdi/'],
