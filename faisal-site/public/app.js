@@ -146,6 +146,13 @@ function initializeFullSchedule(schedule, signal) {
 }
 
 function initializeStudyAgenda(agenda, schedule, signal) {
+  const studyHome = p => p === '/ruang-belajar/' || p === '/ruang-belajar/materi/';
+  if (studyHome(location.pathname)) {
+    for (const link of schedule.querySelectorAll('.study-slot-title a')) {
+      const target = new URL(link.getAttribute('href'), location.href);
+      if (target.hash && studyHome(target.pathname)) link.setAttribute('href', target.hash);
+    }
+  }
   const dateLabel = new Intl.DateTimeFormat('id-ID', { dateStyle: 'full', timeZone: 'UTC' });
   const clock = agenda.querySelector('[data-agenda-clock]');
   const clockTime = clock.querySelector('time');
@@ -212,7 +219,6 @@ function initializeStudyAgenda(agenda, schedule, signal) {
       details.querySelector('[data-next-room]').textContent = room || 'Lokasi belum tercantum';
       details.querySelector('[data-next-people]').textContent = teachers || 'Dosen belum tercantum';
       const url = new URL(session.getAttribute('href'), location.href);
-      const studyHome = p => p === '/ruang-belajar/' || p === '/ruang-belajar/materi/';
       const otherPage = url.pathname !== location.pathname && !(studyHome(url.pathname) && studyHome(location.pathname));
       material.href = otherPage ? url.href : url.hash;
       const lecture = document.getElementById(url.hash.slice(1));
