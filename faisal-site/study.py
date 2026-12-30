@@ -195,6 +195,9 @@ def build_study(root, output, write, head, escape, render_article, preview=False
                     'https://abanggfaisal.my.id/ruang-belajar/"',
                     'https://abanggfaisal.my.id/ruang-belajar/materi/"',
                 ).replace(
+                    'href="/ruang-belajar/#',
+                    'href="/ruang-belajar/materi/#',
+                ).replace(
                     'Katalog kuliah, daftar dosen pengajar, dan catatan tutorial Keluhan Sensoris dan Integumentum.',
                     'Jadwal lengkap, katalog kuliah, daftar dosen pengajar, dan catatan tutorial blok Keluhan Sensoris dan Integumentum.',
                 )
