@@ -654,6 +654,13 @@ document.body.innerHTML=`<div id="wave43" aria-hidden="true"></div><div id="stat
 <symbol id="user" viewBox="0 0 24 24">
   <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
   <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</symbol>
+<symbol id="lock" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="11" width="14" height="10" rx="2" />
+    <circle cx="12" cy="16" r="1" />
+    <path d="M8 11v-4a4 4 0 0 1 8 0v4" />
+  </g>
 </symbol></svg><div id="app"></div><dialog id="modal"></dialog>`
 const $=s=>document.querySelector(s), app=$('#app'), modal=$('#modal')
 const features=[["Jadwal Kuliah","Waktu, lokasi, dan dosen","calendar-day"],["Belajar OSCE","Modul dan daftar tilik","stethoscope"],["OSCE Live","Anamnesis dengan suara","user"],["Simulasi Station OSCE","Rotasi stasiun dengan timer","checklist"],["Prioritas Ujian","Bobot soal per topik","rb-target"],["Resep Penyakit","Obat dan dosis per penyakit","file-text"],["Generator Resep","Susun dan cetak resep latihan","pencil"],["Latihan Soal / CBT","Soal latihan dan simulasi ujian","book"],["Database SKDI","Tingkat kompetensi penyakit","database"]]
@@ -690,50 +697,187 @@ document.addEventListener('focusin',e=>{if(e.target.matches('.fold:focus-visible
 document.addEventListener('transitionend',e=>{if(e.target.id==='side'&&e.propertyName==='width'){const b=$('aside .fold');if(b.matches(':hover,:focus-visible'))describe(b);else tip.classList.remove('show')}})
 
 const meter=n=>'<div class="meter"><i style="width:'+n*10+'%"></i></div>'
-function grid(extra=false){return '<div class="grid">'+(extra?[['Katalog Kuliah','Topik dan dosen','book'],['Arsip Kelas','Riwayat jadwal','calendar-day'],['Sumber Belajar','Referensi blok','link']]:features).map(([s,d,i],j)=>'<button class="card" data-do="feature'+(extra?9+j:j)+'">'+icon(i)+'<span>'+s+'<small>'+d+'</small></span>'+icon('chevron-right')+'</button>').join('')+'</div>'}
-const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-let paused=reduce.matches, stopPreview=()=>{}, editing=false
-function preview(){
-return `<section class="why" aria-label="Demo fitur belajar">
-<div><h2>Kenapa kamu harus menggunakan Ruang Belajar?</h2>
-<div class="copy3"><div class="first"><h3>Materi dan kasus dalam satu tempat</h3><p>Pilih blok, buka daftar skenario, lalu mulai latihan. Kamu bisa membandingkan kasus tanpa harus mencari bahan lagi di banyak tab.</p></div>
-<div class="second"><h3>Latihan ngobrol dengan pasien AI</h3><p>Ajukan pertanyaan dengan suaramu sendiri. Pasien AI menjawab sesuai skenario. Setelah sesi, cek pertanyaan yang masih terlewat.</p></div></div>
-<div class="democtrl"><button class="dot" aria-label="Demo anamnesis"></button><button class="dot" aria-label="Demo OSCE Live"></button><button class="pause"></button></div></div>
-<div class="preview3"><div class="row"><h3>Ruang Belajar</h3><small>Demo</small></div><div class="slides">
-<div class="slide selected"><div class="row"><h4>Fitur belajar</h4></div>${[1,2,3].map(i=>'<button class="demoitem" data-do="feature'+i+'">'+features[i][0]+'<span>›</span></button>').join('')}</div>
-<div class="slide"><div class="row"><h4>Skenario anamnesis</h4><span class="meta">60 kasus</span></div>${['KMS · Muskuloskeletal','KSI · Kulit, Mata dan THT','KNP · Neuropsikiatri'].map((s,i)=>'<button class="demoitem" data-do="case'+i+'">'+s+'<b>'+[25,14,21][i]+'</b></button>').join('')}</div>
-<div class="slide"><div class="row"><h4>OSCE Live</h4></div><button class="demoitem" data-do="feature2">Ny. Sri Wahyuni <b>08:00</b></button><div class="demoitem">Selamat pagi, Dokter.</div><div class="demoitem">Sejak kapan Ibu kesemutan?</div></div></div>
-<div class="cursor3" aria-hidden="true"><svg viewBox="0 0 30 34"><path d="M3 2L26 19L16 20L21 29L16 32L11 22L4 29Z"/></svg></div></div></section>`}
-function startPreview(){
-const root=$('.why'),slides=[...root.querySelectorAll('.slide')],dots=[...root.querySelectorAll('.dot')],pause=$('.pause'),area=$('.preview3'),pointer=$('.cursor3')
-let step=0,visible=false,timer,holding=false
-function queue(){clearTimeout(timer);if(visible&&!paused&&!document.hidden&&!holding)timer=setTimeout(()=>show((step+1)%8),[1100,770,460,3200][step%4])}
-function show(n){
-step=n
-const live=n>=4,j=n%4,active=j===3?(live?2:1):0
-root.classList.toggle('live',live);root.classList.toggle('press',j===2)
-$('.first').setAttribute('aria-hidden',live);$('.second').setAttribute('aria-hidden',!live)
-dots.forEach((a,i)=>a.setAttribute('aria-pressed',!!i===live))
-slides.forEach((a,i)=>{a.classList.toggle('selected',i===active);a.inert=i!==active})
-root.querySelectorAll('.pick').forEach(e=>e.classList.remove('pick'))
-const target=slides[active].querySelectorAll('.demoitem')[active?0:+live];target.classList.add('pick')
-pointer.style.transform=j===1||j===2?'translate(-38px,'+(target.offsetTop+target.offsetHeight/2-pointer.offsetTop)+'px) scale('+(j===2?.83:1)+')':'none'
-pause.setAttribute('aria-label',paused?'Putar demo':'Jeda demo');pause.title=pause.getAttribute('aria-label');pause.textContent=paused?'▶':'Ⅱ'
-queue()}
-const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;queue()},{threshold:.12});io.observe(area)
-pause.onclick=()=>{paused=!paused;show(step)}
-dots.forEach((b,i)=>b.onclick=()=>show(i*4+3))
-area.onfocusin=()=>{holding=true;queue()};area.onfocusout=()=>{holding=false;queue()}
-const motion=()=>{paused=reduce.matches;show(paused?3:0)}
-document.addEventListener('visibilitychange',queue);reduce.addEventListener('change',motion)
-show(paused?3:0)
-stopPreview=()=>{clearTimeout(timer);visible=false;io.disconnect();document.removeEventListener('visibilitychange',queue);reduce.removeEventListener('change',motion)}
+const segMeter=(done=6,total=10)=>'<div class="v2-segs" aria-hidden="true">'+Array.from({length:total},(_,i)=>'<i'+(i<done?' class="on"':'')+'></i>').join('')+'</div>'
+function grid(extra=false,locked=false){
+ const items=extra?[['Katalog Kuliah','Topik dan dosen','book'],['Arsip Kelas','Riwayat jadwal','calendar-day'],['Sumber Belajar','Referensi blok','link']]:features
+ return '<div class="grid v2-dash-grid">'+items.map(([s,d,i],j)=>{
+  const key='feature'+(extra?9+j:j)
+  if(locked)return `<button class="card v2-locked-card" data-unlock="${key}" aria-label="${esc(s)} · Masuk dengan Google untuk membuka">${icon(i)}<span>${s}<small>${d}</small></span><span class="v2-lock-ic" aria-hidden="true">${icon('lock')}</span></button>`
+  return `<button class="card" data-do="${key}">${icon(i)}<span>${s}<small>${d}</small></span>${icon('chevron-right')}</button>`
+ }).join('')+'</div>'
 }
+const unlockCopy={
+ features:['Fitur belajar','Masuk gratis dengan akun Google untuk membuka 9 fitur belajar kedokteran, dari OSCE hingga Database SKDI.'],
+ calendar:['My Calendar','Masuk gratis dengan akun Google untuk menyinkronkan jadwal WITA, latihan OSCE, CBT, Rapor Akademik, dan Peringkat.'],
+ grade:['Rekap nilai','Masuk gratis dengan akun Google untuk menyimpan Rapor Akademik, menghitung nilai akhir, dan mensimulasikan IPK.'],
+ rank:['Peringkat','Masuk gratis dengan akun Google untuk melacak streak kunjungan harian dan melihat papan peringkat belajar.'],
+ block:['Ganti blok aktif','Masuk gratis dengan akun Google untuk berpindah blok dan menyesuaikan jadwal kuliah, OSCE, serta materi belajar.'],
+ request46:['Ajukan usulan','Masuk gratis dengan akun Google untuk mengusulkan fitur atau materi baru ke Ruang Admin.'],
+ feedback45:['Kritik dan saran','Masuk gratis dengan akun Google untuk mengirim masukan langsung ke pengelola Ruang Belajar.'],
+ search:['Pencarian Ruang Belajar','Masuk gratis dengan akun Google untuk mencari dan membuka skenario OSCE, penyakit, obat, jadwal, dan bank soal.'],
+ feature0:['Jadwal Kuliah','Masuk gratis dengan akun Google untuk membuka jadwal kuliah WITA lengkap dengan lokasi, dosen, dan ekspor kalender.'],
+ feature1:['Belajar OSCE','Masuk gratis dengan akun Google untuk membuka 60 skenario anamnesis, modul Skill Lab, dan daftar tilik klinis.'],
+ feature2:['OSCE Live','Masuk gratis dengan akun Google untuk berlatih anamnesis suara dengan 53 skenario pasien AI dan evaluasi otomatis.'],
+ feature3:['Simulasi Station OSCE','Masuk gratis dengan akun Google untuk menjalankan simulasi 6 station OSCE dengan bel asli dan checklist NBL 70%.'],
+ feature4:['Prioritas Ujian','Masuk gratis dengan akun Google untuk melihat bobot soal per departemen dan memfokuskan belajar sebelum CBT.'],
+ feature5:['Resep Penyakit','Masuk gratis dengan akun Google untuk membuka referensi terapi, obat, dan dosis klinis per penyakit.'],
+ feature6:['Generator Resep','Masuk gratis dengan akun Google untuk menyusun resep latihan dari katalog e-Fornas dan mengekspor PNG.'],
+ feature7:['Latihan Soal / CBT','Masuk gratis dengan akun Google untuk mengerjakan bank soal CBT per blok dan menyimpan progres lintas perangkat.'],
+ feature8:['Database SKDI','Masuk gratis dengan akun Google untuk mencari tingkat kompetensi SKDI dan menandai progres belajarmu.'],
+ feature9:['Katalog Kuliah','Masuk gratis dengan akun Google untuk membuka katalog topik kuliah dan daftar pengajar blok aktif.'],
+ feature10:['Arsip Kelas','Masuk gratis dengan akun Google untuk melihat riwayat jadwal dan arsip kelas blok aktif.'],
+ feature11:['Sumber Belajar','Masuk gratis dengan akun Google untuk membuka referensi dan panduan belajar blok aktif.']
+}
+let unlockReturnEl=null
+function unlockModal(key,customTitle){
+ unlockReturnEl=document.activeElement instanceof HTMLElement?document.activeElement:null
+ const [name,desc]=unlockCopy[key]||[customTitle||'fitur belajar','Masuk gratis dengan akun Google untuk menyinkronkan jadwal WITA, latihan OSCE, CBT, Rapor Akademik, dan Peringkat.']
+ modal.classList.add('v2-unlock-dialog')
+ modal.innerHTML=`<div class="v2-unlock-head"><span class="v2-unlock-badge">${icon('lock')}<span>Fitur akun gratis</span></span><button class="v2-unlock-x" data-do="close" aria-label="Tutup">${icon('x')}</button></div>
+ <h2 class="v2-unlock-title">Buka ${esc(name)} &amp; seluruh fitur belajar</h2>
+ <p class="v2-unlock-desc">${esc(desc)}</p>
+ <div class="v2-unlock-actions"><button class="btn primary v2-google-btn" data-do="google"><span class="v2-g-badge" aria-hidden="true">G</span><span>Lanjutkan dengan Google</span></button><button class="btn v2-btn-full" data-do="close">Kembali ke pratinjau</button></div>
+ <small class="v2-unlock-note">100% gratis · Tanpa kartu pembayaran · Bisa langsung dipakai</small>`
+ if(!modal.open)modal.showModal()
+}
+modal.addEventListener('close',()=>{
+ modal.classList.remove('v2-unlock-dialog')
+ if(unlockReturnEl?.isConnected){unlockReturnEl.focus({preventScroll:true});unlockReturnEl=null}
+})
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const coarsePointer=matchMedia('(pointer: coarse)')
+const fineHover=matchMedia('(hover: hover) and (pointer: fine)')
+let stopPreview=()=>{}, editing=false, v2PreviewTab='dashboard', v2ShowcaseTab=0, v2CbtChoice='', v2RxChoice=0, wasMobileGate=false, gateToastTimer=0
+
+function needsDesktopMode(){
+ if(location.pathname.startsWith('/ruang-belajar/privasi'))return false
+ return window.innerWidth<900&&coarsePointer.matches
+}
+function showGateToast(msg){
+ const el=$('#v2-toast');if(!el)return
+ clearTimeout(gateToastTimer)
+ el.textContent=msg;el.hidden=false
+ el.classList.add('show')
+ gateToastTimer=setTimeout(()=>{el.classList.remove('show');gateToastTimer=setTimeout(()=>{if(el.isConnected)el.hidden=true},220)},2600)
+}
+function mobileGate(){
+ const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+ const chromeCard=`<article class="v2-gate-card${isIOS?'':' is-primary'}"><div class="row"><strong>Chrome atau Brave</strong>${isIOS?'':'<span class="v2-os-pill">Browser kamu</span>'}</div><p>1. Ketuk menu ⋮ di pojok kanan atas browser.<br>2. Centang <b>Situs desktop</b> lalu tunggu halaman dimuat ulang.</p></article>`
+ const safariCard=`<article class="v2-gate-card${isIOS?' is-primary':''}"><div class="row"><strong>Safari di iPhone</strong>${isIOS?'<span class="v2-os-pill">Browser kamu</span>':''}</div><p>Ketuk ikon menu halaman di bilah alamat, lalu pilih <b>Minta Situs Web Desktop</b>.</p></article>`
+ const monitorIcon=`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8m-4-4v4"/></svg>`
+ return `<div role="main" class="v2-gate"><header class="v2-gate-head row">${brand}${theme()}</header><section class="v2-gate-body"><div class="v2-gate-icon" aria-hidden="true">${monitorIcon}</div><div class="v2-gate-copy"><h1>Aktifkan situs<br>desktop</h1><p>Ruang Belajar dirancang untuk layar lebar agar simulasi OSCE, CBT, dan resep tampil optimal.</p></div><div class="v2-gate-guides">${isIOS?safariCard+chromeCard:chromeCard+safariCard}</div><div class="v2-gate-actions"><button class="btn primary v2-btn-full" data-do="recheckDesktop">Periksa tampilan lagi</button><button class="btn v2-btn-full" data-do="copyLink">Salin tautan untuk dibuka di laptop</button></div></section><div class="v2-gate-foot"><p>URL tujuanmu tetap tersimpan setelah dimuat ulang.</p></div><div id="v2-toast" class="v2-toast" role="status" aria-live="polite" hidden></div></div>`
+}
+
+function v2PreviewContent(tab){
+ if(tab==='osce'){
+  return `<div class="v2-pv-head"><div><span class="v2-pv-eyebrow">OSCE LIVE · SUARA PASIEN AI</span><h3>Ny. Sri Wahyuni · Keluhan Kesemutan</h3></div><span class="v2-pv-timer"><span class="v2-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>06:42</span></div>
+  <div class="v2-pv-chat"><div class="v2-bubble"><small>Pasien AI</small><p>Selamat pagi, Dokter. Tangan kanan saya sering kesemutan terutama malam hari.</p></div>
+  <div class="v2-bubble is-user"><small>Kamu</small><p>Sudah sejak kapan kesemutannya dirasakan, Bu? Apakah menjalar ke jari tertentu?</p></div></div>
+  <div class="v2-pv-foot"><span>Checklist anamnesis · <b>4 dari 5 poin terjawab</b></span><button class="v2-pv-link" data-do="feature2">Buka OSCE Live ›</button></div>`
+ }
+ if(tab==='grade'){
+  return `<div class="v2-pv-head"><div><span class="v2-pv-eyebrow">RAPOR AKADEMIK · SEMESTER 5</span><h3>Rekap nilai &amp; simulasi IPK</h3></div><button class="v2-pv-pill" data-do="${signed?'grade':'login'}">Semester 5 ›</button></div>
+  <div class="v2-pv-kpis"><div><small>IP Semester</small><b>3,72</b></div><div><small>IPK Simulasi</small><b>3,68</b></div><div><small>SKS Lulus</small><b>96 SKS</b></div></div>
+  <div class="v2-pv-rows"><div><span>Blok Sensoris &amp; Integumentum (KSI)</span><b>A</b></div><div><span>Blok Muskuloskeletal (KMS)</span><b>A−</b></div><div><span>Blok Neuropsikiatri (KNP)</span><b>A</b></div></div>`
+ }
+ const previewName=signed?uname():'Abang'
+ return `<div class="v2-pv-head"><h3>${greeting()}, ${previewName} <span class="v2-pv-streak" aria-hidden="true">🔥 1</span></h3><span class="v2-pv-pill">Keluhan Sensoris &amp; Integumentum ›</span></div>
+ <div class="v2-pv-split"><article class="v2-pv-osce sky"><span class="v2-pv-eyebrow">Belajar OSCE &nbsp;/&nbsp; Skill Lab 4</span><h4>Pemeriksaan telinga</h4>${meter(6)}<p>6 dari 10 langkah selesai</p></article>
+ <article class="v2-pv-agenda"><div class="v2-pv-agenda-top"><span>Agenda hari ini · WITA</span><div class="v2-pv-slot"><b>09.00 WITA · Praktikum THT</b><small>Lab. Keterampilan Klinik</small></div></div>
+ <div class="v2-pv-ipk"><span>Rekap nilai</span><b>3,68 · IPK ›</b></div></article></div>`
+}
+
+function v2ShowcasePanel(idx){
+ if(idx===1){
+  const opts=[['A','OR'],['B','AND'],['C','NOT']]
+  const fb=v2CbtChoice==='B'?'✓ Tepat! Operator AND mewajibkan kedua istilah muncul bersamaan sehingga hasil pencarian lebih spesifik.':v2CbtChoice?'Belum tepat. Operator OR memperluas hasil dan NOT mengecualikan istilah. Jawaban benar: B (AND).':'Pilih salah satu jawaban di atas untuk melihat pembahasan instan.'
+  return `<div class="v2-sc-copy"><span class="v2-eyebrow">LATIHAN SOAL / CBT · BANK SOAL KEDOKTERAN</span><h3>Coba satu soal, lalu periksa pembahasanmu</h3><p>Pilih topik sesuai blok aktif, kerjakan soal pilihan ganda bergaya ujian, dan tandai soal sulit untuk diulang menjelang CBT.</p>
+  <ul class="v2-checks"><li>Soal pilihan ganda terstruktur per blok dan departemen</li><li>Pembahasan langsung untuk setiap opsi jawaban</li><li>Progres tersinkron otomatis ke akun Google kamu</li></ul>
+  <div class="v2-sc-action"><button class="btn primary" data-do="feature7">Buka Latihan Soal &nbsp;→</button></div></div>
+  <div class="v2-sc-mock"><div class="v2-mock-bar"><strong>Metodologi Penelitian · Soal Contoh</strong><span class="v2-mock-badge">CBT</span></div>
+  <p class="v2-cbt-q">Operator pencarian mana yang mempersempit hasil literatur dengan mewajibkan kedua istilah muncul bersamaan?</p>
+  <div class="v2-cbt-opts" role="group" aria-label="Pilihan jawaban contoh soal">${opts.map(([code,label])=>{
+    const chosen=v2CbtChoice===code
+    const cls=chosen?(code==='B'?' is-correct':' is-wrong'):(v2CbtChoice&&code==='B'?' is-correct-hint':'')
+    return `<button type="button" class="v2-cbt-opt${cls}" data-cbt="${code}" aria-pressed="${chosen}"><span><b>${code}</b>${label}</span><i>${chosen?(code==='B'?'✓':'×'):(v2CbtChoice&&code==='B'?'✓':'')}</i></button>`
+  }).join('')}</div>
+  <div class="v2-mock-status${v2CbtChoice==='B'?' is-ok':v2CbtChoice?' is-warn':''}" role="status" aria-live="polite">${fb}</div></div>`
+ }
+ if(idx===2){
+  const forms=[
+   ['Tablet 500 mg','R/ Parasetamol tab. 500 mg No. X','S 3 dd 1 tab p.r.n. demam'],
+   ['Sirup 120 mg/5 mL','R/ Parasetamol syr. 120 mg/5 mL fl. No. I','S 3 dd 1 cth p.r.n. demam'],
+   ['Drops 100 mg/mL','R/ Parasetamol drops 100 mg/mL fl. No. I','S 3 dd 0,8 mL p.r.n. demam']
+  ]
+  const cur=forms[v2RxChoice]||forms[0]
+  return `<div class="v2-sc-copy"><span class="v2-eyebrow">GENERATOR RESEP · KATALOG e-FORNAS</span><h3>Susun resep latihan dan cek pratinjau seketika</h3><p>Cari obat di katalog e-Fornas, pilih bentuk sediaan dan signatura Latin, lalu cek pratinjau resep serta etiket obat sebelum mencetak.</p>
+  <ul class="v2-checks"><li>Katalog obat e-Fornas dan kamus singkatan Latin klinis</li><li>Pratinjau resep standar dengan penomoran Romawi otomatis</li><li>Ekspor resep dan etiket ke PNG langsung dari browser</li></ul>
+  <div class="v2-sc-action"><button class="btn primary" data-do="feature6">Buka Generator Resep &nbsp;→</button></div></div>
+  <div class="v2-sc-mock"><div class="v2-mock-bar"><strong>Katalog e-Fornas · Parasetamol</strong><span class="v2-mock-badge">e-Fornas</span></div>
+  <div class="v2-rx-pills" role="group" aria-label="Pilih bentuk sediaan">${forms.map(([label],i)=>`<button type="button" class="v2-rx-pill${i===v2RxChoice?' is-active':''}" data-rx="${i}" aria-pressed="${i===v2RxChoice}">${label}</button>`).join('')}</div>
+  <div class="v2-rx-sheet"><div class="v2-rx-head"><span>Pratinjau Resep Latihan</span><small>Contoh edukasi</small></div><p class="v2-rx-line">${cur[1]}</p><p class="v2-rx-sig">${cur[2]}</p></div>
+  <div class="v2-mock-status"><span>Siap dicetak atau diunduh sebagai PNG</span><button class="v2-pv-link" data-do="feature6">Coba editor ›</button></div></div>`
+ }
+ return `<div class="v2-sc-copy"><span class="v2-eyebrow">OSCE LIVE · 53 SKENARIO SUARA</span><h3>Latih anamnesis dengan suara sebelum masuk ruang ujian</h3><p>Ajukan pertanyaan langsung seperti di stasiun OSCE. Pasien AI menjawab sesuai skenario klinis, lalu sistem menandai poin anamnesis yang terlewat.</p>
+ <ul class="v2-checks"><li>Timer stasiun 8 menit seperti ujian asli</li><li>Evaluasi otomatis pertanyaan yang belum ditanyakan</li><li>Mencakup blok KMS, KSI, dan KNP Semester 5</li></ul>
+ <div class="v2-sc-action"><button class="btn primary" data-do="feature2">Coba OSCE Live &nbsp;→</button></div></div>
+ <div class="v2-sc-mock"><div class="v2-mock-bar"><strong>Ny. Sri Wahyuni · Keluhan Kesemutan</strong><span class="v2-pv-timer"><span class="v2-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>06:42</span></div>
+ <div class="v2-bubble"><small>Pasien AI</small><p>Selamat pagi, Dokter. Tangan kanan saya sering kesemutan terutama malam hari.</p></div>
+ <div class="v2-bubble is-user"><small>Kamu</small><p>Sudah sejak kapan kesemutannya dirasakan, Bu? Apakah menjalar ke jari tertentu?</p></div>
+ <div class="v2-bubble"><small>Pasien AI</small><p>Sekitar dua bulan lalu, Dok. Paling terasa di ibu jari, telunjuk, dan jari tengah.</p></div>
+ <div class="v2-mock-status"><span>Checklist anamnesis · <b>4 dari 5 poin terjawab</b></span><button class="v2-pv-link" data-do="feature2">Lihat evaluasi ›</button></div></div>`
+}
+
+function positionTabIndicator(){
+ const list=$('.v2-tabs'),ind=$('.v2-tab-indicator'),active=list?.querySelector('[aria-selected="true"]')
+ if(!list||!ind||!active)return
+ const lr=list.getBoundingClientRect(),ar=active.getBoundingClientRect()
+ ind.style.width=ar.width+'px'
+ ind.style.transform=`translateX(${ar.left-lr.left-5}px)`
+}
+
+function startV2Landing(){
+ const cleanups=[]
+ // 1. Once-only scroll reveal
+ const reveals=[...document.querySelectorAll('.v2-reveal')]
+ if(reduce.matches){
+  reveals.forEach(el=>el.classList.add('is-visible'))
+ }else if(reveals.length){
+  const io=new IntersectionObserver(entries=>{
+   for(const e of entries){
+    if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}
+   }
+  },{threshold:.08,rootMargin:'0px 0px -24px 0px'})
+  reveals.forEach(el=>io.observe(el))
+  cleanups.push(()=>io.disconnect())
+ }
+ // 2. Pointer-tracked radial glow on cluster cards (fine pointer + no reduced motion)
+ if(fineHover.matches&&!reduce.matches){
+  document.querySelectorAll('.v2-cluster').forEach(card=>{
+   const onMove=e=>{
+    const r=card.getBoundingClientRect()
+    card.style.setProperty('--mx',(e.clientX-r.left)+'px')
+    card.style.setProperty('--my',(e.clientY-r.top)+'px')
+   }
+   card.addEventListener('pointermove',onMove)
+   cleanups.push(()=>card.removeEventListener('pointermove',onMove))
+  })
+ }
+ // 3. Sliding tab indicator
+ requestAnimationFrame(positionTabIndicator)
+ window.addEventListener('resize',positionTabIndicator)
+ cleanups.push(()=>window.removeEventListener('resize',positionTabIndicator))
+ stopPreview=()=>{cleanups.forEach(fn=>fn())}
+}
+
 function syncSection(){
 const nav=$('.sticky');if(!nav)return
 let active=''
-for(const a of nav.querySelectorAll('a'))if($(a.hash).getBoundingClientRect().top<=nav.offsetHeight+45)active=a.hash
-nav.querySelectorAll('a').forEach(a=>{if(a.hash===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
+for(const a of nav.querySelectorAll('a[href^="#"]')){
+ const sec=$(a.hash)
+ if(sec&&sec.getBoundingClientRect().top<=nav.offsetHeight+60)active=a.hash
+}
+nav.querySelectorAll('a[href^="#"]').forEach(a=>{if(a.hash===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
 }
 let ticking=false
 function schedule(){if(route!=='landing'||ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;syncSection()})}
@@ -781,8 +925,7 @@ e.preventDefault()
 stopLandingWheel()
 const offset=$('.sticky').offsetHeight+22
 window.scrollTo({top:Math.max(0,window.scrollY+section.getBoundingClientRect().top-offset),behavior:reduce.matches?'instant':'smooth'})})
-function support(){return `<div class="shell"><section class="support" aria-label="Traktir kopi"><h2>Traktir kopi</h2><p>Bantu kami memperbarui jadwal, latihan soal, dan materi OSCE.</p>${btn('Traktir kopi via QRIS','qris')}<small>Dukungan bersifat sukarela.</small></section></div>
-<footer><div class="shell"><div class="row">${brand}<div id="visitors"></div></div>
+function support(){return `<footer class="v2-footer"><div class="v2-shell"><div class="row v2-footer-top">${brand}<div id="visitors"></div></div>
 <div class="row legal"><small>© 2026 Ruang Belajar</small><div class="flex"><a href="/ruang-belajar/privasi/">Kebijakan Privasi</a><button data-do="terms">Ketentuan Penggunaan</button></div></div></div></footer>`}
 const sample={username:'',uni:'',role:'Mahasiswa',semester:1}
 const person=()=>state.profile||sample
@@ -807,26 +950,21 @@ go(editing?'account':'home')
 })
 
 function head3(home){
-return `<div class="dashhead"><div><h1>${home?'<span id="greet">'+greeting()+'</span>, '+uname()+streak43():'Fitur belajar'}</h1><p>${signed?person().role+(person().role==='Mahasiswa'?'　/　Semester '+person().semester:''):'Tamu · Progres di perangkat ini'}</p></div><button class="picker" data-do="block" aria-haspopup="dialog"><span><small>Blok aktif</small>${blocks[state.block]}</span>${icon('chevron-right')}</button><span class="desktop">${theme()}</span></div>`}
+ const locked=!signed&&home
+ const title=home?(signed?'<span id="greet">'+greeting()+'</span>, '+uname()+streak43():'Pratinjau Ruang Belajar'):'Fitur belajar'
+ const sub=signed?person().role+(person().role==='Mahasiswa'?'　/　Semester '+person().semester:''):'Tamu · Tampilan overview (baca saja)'
+ const picker=locked
+  ?`<button class="picker v2-locked-picker" data-unlock="block" aria-label="Blok aktif: ${esc(blocks[state.block])} · Masuk dengan Google untuk membuka"><span><small>Blok aktif</small>${blocks[state.block]}</span><span class="v2-lock-ic" aria-hidden="true">${icon('lock')}</span></button>`
+  :`<button class="picker" data-do="block" aria-haspopup="dialog"><span><small>Blok aktif</small>${blocks[state.block]}</span>${icon('chevron-right')}</button>`
+ return `<div class="dashhead v2-dashhead"><div><h1>${title}</h1><p>${sub}</p></div>${picker}<span class="desktop">${theme()}</span></div>`
+}
 function choose(){popup('Pilih blok','<div class="choices">'+blocks.map((s,i)=>'<button aria-pressed="'+(i===state.block)+'" data-do="block'+i+'">'+s+'<small>'+(i===state.block?'Aktif · ':'')+['KSI','KMS','KNP','MP II'][i]+'</small></button>').join('')+'<button disabled>Blok berikutnya<small>Segera hadir</small></button></div>')}
 
-function spotlight45(){
-const list=[
-[7,'Latihan Soal / CBT','Coba satu soal, lalu periksa jawabanmu','Pilih topik, kerjakan latihan, dan tandai soal yang ingin kamu ulang.','Mulai latihan','Metodologi penelitian','Operator pencarian mana yang mempersempit hasil dengan mewajibkan kedua istilah?',['A　 OR','B　 AND','C　 NOT'],'B benar. Kedua istilah harus muncul.'],
-[1,'Belajar OSCE','Temukan catatan untuk setiap skenario','Pilih blok, cari keluhan, lalu tinjau pertanyaan anamnesis sebelum berlatih dengan teman.','Buka Skill Lab','Skenario anamnesis','60 kasus di Semester 5',['Muskuloskeletal · 25','Sensoris dan Integumentum · 14','Neuropsikiatri · 21'],'14 kasus KSI · Mata, THT, dan kulit'],
-[6,'Generator Resep + e-Fornas','Susun resep latihan dari katalog obat','Cari nama obat di e-Fornas, pilih bentuk sediaan, lalu cek pratinjau sebelum mencetak resep latihan.','Buka generator','Katalog e-Fornas','Cari obat   ·   Parasetamol',['Pilih obat','Pilih sediaan · Tablet','Pratinjau resep'],'R/  Parasetamol tab.   ·   Contoh latihan']]
-return `<div class="showcase45">${list.map(([i,tag,title,body,cta,head,q,rows,done],j)=>`<section class="spot45"><div><div class="meta">${icon(features[i][2])}${tag}</div><h2>${title}</h2><p>${body}</p>${btn(cta,'feature'+i)}</div><div class="mock45"><div class="row"><strong>${head}</strong><button class="pause45" aria-label="Jeda animasi">Ⅱ</button></div><p>${q}</p><div class="scene45">${rows.map((r,k)=>`<div ${k===1?'class="chosen45"':''}>${r}<b>${k===1?'✓':''}</b></div>`).join('')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l17 12-8 1-4 7Z"/></svg></div><small>${done}</small></div></section>`).join('')}</div>`
-}
-function start45(){
-const stop=stopPreview,io=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('running45',e.isIntersecting)),{threshold:.15})
-document.querySelectorAll('.mock45').forEach(el=>{io.observe(el);const b=el.querySelector('button');b.onclick=()=>{const was=el.classList.toggle('hold45');b.textContent=was?'▶':'Ⅱ';b.setAttribute('aria-label',was?'Putar animasi':'Jeda animasi')}})
-stopPreview=()=>{io.disconnect();stop()}
-}
 function press5(doc){
  const held=new Map(),pending=new WeakMap()
  function down(e,key){
  if(reduce.matches||held.has(key)||e.button>0)return
- const el=e.target.closest?.('#side button:not(:disabled),button.card[data-do^=feature]:not(:disabled)')
+ const el=e.target.closest?.('#side button:not(:disabled),button.card[data-do^=feature]:not(:disabled),button.v2-tool[data-do^=feature]:not(:disabled)')
  if(!el||el.closest('[inert]'))return
  const size=el.getBoundingClientRect().width,ratio=size<=60?.89:size<=220?.955:.982
  pending.get(el)?.cancel()
@@ -850,20 +988,71 @@ function press5(doc){
  doc.addEventListener('visibilitychange',reset)
 }
 press5(document)
-function landing(){return `<header class="sticky"><nav class="row top shell">${brand}<div class="flex"><div class="flex links"><a href="#fitur">Fitur</a><a href="#harga">Harga</a><a href="#faq">FAQ</a>${signed?btn('Dashboard','home'):btn('Masuk','login')}</div>${theme()}</div></nav></header><main class="landing"><div class="shell">
-<section class="hero sky"><div class="meta">RUANG BELAJAR　 /　 KEDOKTERAN</div><h1>Latihan OSCE sebelum <br>masuk ruang ujian</h1><p>Latih anamnesis dengan pasien simulasi dan periksa langkah yang terlewat.</p><div class="flex">${signed?btn('Buka dashboard','home'):btn('Coba sebagai tamu','guest')+btn('Daftar gratis','signup',true)}</div></section>
-<div class="inner"><section id="fitur"><h2>Fitur belajar</h2>${grid()}<a class="materi" href="?tampilan=blok">Jadwal, katalog, dan materi blok</a></section>
-${spotlight45()}${preview()}<section id="harga" class="price"><div class="meta">Harga</div><h2>Semua fitur gratis</h2><b>Rp0</b><p>Akses sembilan fitur belajar tanpa kartu pembayaran.</p></section><section class="faq" id="faq"><div class="meta">FAQ</div><h2>Yang sering ditanyakan</h2>${[
-['Harus punya akun untuk mulai?','Tidak. Pilih “Coba sebagai tamu” untuk langsung membuka fitur belajar.'],
-['Bagaimana cara masuk atau daftar?','Pilih Masuk atau Daftar, lalu gunakan akun Google yang sama dengan Latihan Soal.'],
-['Apakah ada fitur berbayar?','Semua fitur gratis. Belum ada paket berlangganan.'],
-['Bisa dipakai di HP dan laptop?','Bisa. Di HP, ketuk ikon di kiri atas untuk membuka menu. Di laptop, kamu bisa meringkas sidebar.'],
-['Di mana progres saya disimpan?','Saat masuk, progres CBT mengikuti akun Latihan Soal. Profil, My Calendar, dan Rapor Akademik bisa dibuka di perangkat lain dengan akun Google yang sama. Data tamu tetap di browser ini.']
-].map(([q,a])=>'<details name="faq"><summary>'+q+'</summary><p>'+a+'</p></details>').join('')}</section></div></div>
-<section class="cta"><h2>Siap latihan satu kasus?</h2><p>Mulai dari anamnesis, lalu cek pertanyaan yang terlewat.</p>${btn('Coba Belajar OSCE','feature1')}</section></main>
-${support()}`}
-function auth(){const reg=route==='signup';return `<div role="main" class="auth"><div class="sky">${brand}<h1>${reg?'Mulai latihan pertamamu':'Lanjut dari langkah terakhir'}</h1><article class="panel"><div class="meta">Contoh progres OSCE</div><h3>Pemeriksaan telinga</h3>${meter(6)}<p>6 dari 10 langkah selesai</p></article></div><div class="stack"><div class="row">${link('‹ Kembali ke beranda','landing')}${theme()}</div><div class="panel stack"><div class="tabs"><button data-do="login" class="${reg?'':'active'}">Masuk</button><button data-do="signup" class="${reg?'active':''}">Daftar</button></div><h2>${reg?'Buat akun gratis':'Masuk ke Ruang Belajar'}</h2>${btn((reg?'Daftar':'Masuk')+' dengan Google','google',true)}
-<small>Gunakan akun Google yang sama dengan Latihan Soal. Profil dan rekap nilai tersinkron lewat akun Google yang sama.</small>${link('Lanjut sebagai tamu','guest')}</div></div></div>`}
+function landing(){
+const clusters=[
+ ['01  ·  PERSIAPAN OSCE','Latih keterampilan klinis dari catatan sampai simulasi stasiun.',[1,2,3]],
+ ['02  ·  UJIAN & KOMPETENSI','Fokuskan waktu pada topik berbobot tinggi sebelum CBT.',[7,4,8]],
+ ['03  ·  JADWAL & RESEP','Atur agenda WITA dan latih penulisan resep berbasis e-Fornas.',[0,5,6]]
+]
+const metrics=[
+ ['60 Kasus','Skenario anamnesis KMS, KSI, KNP',false],
+ ['53 Skenario','Latihan suara pasien AI (OSCE Live)',false],
+ ['6 Station','Bel asli, soal A4 & checklist NBL 70%',false],
+ ['Rp0 · Gratis','Langsung pakai sebagai tamu',true]
+]
+const faqs=[
+ ['Harus punya akun untuk mulai?','Tidak. Pilih “Coba sebagai tamu” untuk langsung membuka semua fitur belajar tanpa mendaftar.'],
+ ['Bagaimana cara masuk atau daftar?','Pilih Masuk atau Daftar, lalu lanjutkan dengan akun Google yang sama dengan Latihan Soal. Akun dibuat otomatis jika baru pertama kali masuk.'],
+ ['Apakah ada fitur berbayar?','Semua fitur gratis tanpa kartu pembayaran dan tanpa paket berlangganan.'],
+ ['Bisa dipakai di HP dan laptop?','Ruang Belajar dirancang optimal untuk layar lebar laptop atau desktop. Di HP, aktifkan mode Situs desktop pada browser untuk membuka seluruh fitur.'],
+ ['Di mana progres saya disimpan?','Saat masuk dengan Google, progres CBT, profil, My Calendar, dan Rapor Akademik tersinkron lintas perangkat. Progres tamu tetap tersimpan di browser ini.']
+]
+const pvTabs=[['dashboard','Dashboard','home'],['osce','OSCE Live','user'],['grade','Rekap nilai','file-text']]
+const scTabs=['OSCE Live','Latihan CBT','Generator Resep']
+return `<header class="sticky v2-nav"><nav class="row top v2-shell" aria-label="Navigasi utama">${brand}<div class="v2-nav-links"><a href="#fitur">Fitur</a><a href="#cara-kerja">Cara Kerja</a><a href="#faq">FAQ</a></div><div class="v2-nav-actions">${signed?btn('Dashboard','home'):'<button class="btn v2-nav-ghost" data-do="login">Masuk</button><button class="btn primary v2-nav-cta" data-do="guest">Coba gratis</button>'}${theme()}</div></nav></header>
+<main class="landing v2-landing">
+<section class="v2-hero"><div class="v2-shell v2-hero-inner">
+ <button type="button" class="v2-pill" data-do="feature3"><span class="v2-pill-badge">Baru</span><span>60 kasus anamnesis &amp; Simulasi Station OSCE &nbsp;→</span></button>
+ <h1>Latihan OSCE sebelum<br>masuk ruang ujian.</h1>
+ <p class="v2-hero-sub">Anamnesis pasien AI, simulasi 6 station dengan bel asli, bank soal CBT, dan generator resep e-Fornas dalam satu ruang belajar.</p>
+ <div class="v2-hero-ctas">${signed?btn('Buka dashboard &nbsp;→','home'):'<button class="btn primary" data-do="guest">Coba sebagai tamu &nbsp;→</button><button class="btn" data-do="login">Daftar gratis</button>'}</div>
+ <div class="v2-window" aria-label="Pratinjau antarmuka Ruang Belajar">
+  <div class="v2-win-bar"><div class="v2-dots" aria-hidden="true"><i></i><i></i><i></i></div><div class="v2-url">abanggfaisal.my.id/ruang-belajar</div><span class="v2-win-block">Blok KSI · Sem 5</span></div>
+  <div class="v2-win-canvas">
+   <div class="v2-mini-side" role="tablist" aria-label="Pratinjau tampilan Ruang Belajar">${pvTabs.map(([id,label,ico])=>`<button type="button" role="tab" aria-selected="${v2PreviewTab===id}" data-v2-preview="${id}" class="${v2PreviewTab===id?'is-active':''}">${icon(ico)}<span>${label}</span></button>`).join('')}<span class="v2-mini-sep" aria-hidden="true"></span><button type="button" class="v2-mini-link" data-do="guest">${icon('book-open')}<span>Fitur belajar</span></button><button type="button" class="v2-mini-link" data-do="calendar">${icon('calendar-day')}<span>My Calendar</span></button></div>
+   <div class="v2-mini-main" id="v2PreviewPanel" role="tabpanel">${v2PreviewContent(v2PreviewTab)}</div>
+  </div>
+ </div>
+</div></section>
+<div class="v2-shell v2-sections">
+ <section class="v2-proof v2-reveal" aria-label="Ringkasan materi">${metrics.map(([val,desc,accent])=>`<div class="v2-metric"><b${accent?' class="is-accent"':''}>${val}</b><span>${desc}</span></div>`).join('')}</section>
+ <section id="fitur" class="v2-clusters-sec v2-reveal">
+  <div class="v2-sec-head"><div><span class="v2-eyebrow">SEMUA ALAT DI SATU TEMPAT</span><h2>Tiga alur belajar yang saling terhubung</h2></div><a class="materi v2-materi" href="?tampilan=blok">Jadwal, katalog, dan materi blok &nbsp;→</a></div>
+  <div class="v2-clusters">${clusters.map(([label,desc,idxs])=>`<article class="v2-cluster"><span class="v2-eyebrow">${label}</span><p>${desc}</p><div class="v2-cluster-list">${idxs.map(i=>`<button class="v2-tool" data-do="feature${i}">${icon(features[i][2])}<span><b>${features[i][0]}</b><small>${features[i][1]}</small></span>${icon('chevron-right')}</button>`).join('')}</div></article>`).join('')}</div>
+ </section>
+ <section id="cara-kerja" class="v2-showcase v2-reveal">
+  <div class="v2-sec-head"><div><span class="v2-eyebrow">CARA KERJA</span><h2>Pilih kasus, latih langsung, cek yang terlewat</h2></div>
+   <div class="v2-tabs" role="tablist" aria-label="Pilih fitur demo"><span class="v2-tab-indicator" aria-hidden="true"></span>${scTabs.map((t,i)=>`<button type="button" role="tab" aria-selected="${v2ShowcaseTab===i}" data-v2-tab="${i}">${t}</button>`).join('')}</div>
+  </div>
+  <div class="v2-showcase-card" id="v2ShowcasePanel" role="tabpanel">${v2ShowcasePanel(v2ShowcaseTab)}</div>
+ </section>
+ <section class="faq v2-faq v2-reveal" id="faq"><span class="v2-eyebrow">FAQ</span><h2>Yang sering ditanyakan</h2><div class="v2-faq-list">${faqs.map(([q,a])=>'<details name="faq"><summary><span>'+q+'</span></summary><div class="v2-faq-body"><p>'+a+'</p></div></details>').join('')}</div></section>
+ <section class="v2-bottom v2-reveal">
+  <div class="v2-cta sky"><h2>Siap latihan satu kasus?</h2><p>Mulai dari anamnesis, lalu cek pertanyaan yang terlewat.</p><div class="v2-hero-ctas"><button class="btn primary" data-do="feature1">Coba Belajar OSCE &nbsp;→</button>${signed?btn('Buka dashboard','home',true):'<button class="btn" data-do="guest">Masuk sebagai tamu</button>'}</div></div>
+  <div class="v2-support" role="complementary" aria-label="Traktir kopi"><div><strong>Dukung pembaruan jadwal, latihan soal, dan materi OSCE</strong><p>Dukungan bersifat sukarela · Membantu operasional Ruang Belajar tetap gratis.</p></div><button class="btn" data-do="qris">Traktir kopi via QRIS</button></div>
+ </section>
+</div></main>${support()}`}
+function auth(){
+return `<div role="main" class="v2-auth"><header class="v2-auth-top row">${link('‹ &nbsp;Kembali ke beranda','landing')}${theme()}</header>
+<section class="v2-auth-card" aria-labelledby="v2AuthHeading">
+ <div class="v2-auth-brand">${brand}</div>
+ <div class="v2-auth-head"><h1 id="v2AuthHeading">Masuk ke Ruang Belajar</h1><p>Satu akun Google untuk masuk atau mendaftar otomatis.</p></div>
+ <ul class="v2-auth-benefits"><li>Progres CBT &amp; OSCE sinkron di HP dan laptop</li><li>My Calendar terhubung dengan Google Calendar</li><li>Rapor Akademik &amp; IPK tersimpan aman di akun</li></ul>
+ <button class="btn primary v2-google-btn" data-do="google"><span class="v2-g-badge" aria-hidden="true">G</span><span>Lanjutkan dengan Google</span></button>
+ <div class="or">atau</div>
+ <div class="v2-auth-guest"><button class="btn v2-btn-full" data-do="guest">Lanjut sebagai tamu</button><small>Progres tamu hanya tersimpan di browser ini.</small></div>
+</section>
+<div class="v2-auth-legal"><a href="/ruang-belajar/privasi/">Kebijakan Privasi</a><span aria-hidden="true">·</span><button data-do="terms">Ketentuan Penggunaan</button></div></div>`}
 const navs=[['home','Dashboard','home'],['features','Fitur belajar','book-open'],['calendar','My Calendar','calendar-day'],['grade','Rekap nilai','file-text'],['rank','Peringkat','rb-target']]
 const fire43='/study-flame.png'
 let visit43
@@ -888,7 +1077,18 @@ popup('Streak kunjungan',`<section class="fire45"><div>${flame45(l)}<strong>${n}
 ${btn('Lanjut belajar','close')}`)
 
 }
-function tools45(){return [['updates45','Pembaruan terbaru','Ruang Belajar Versi 1.0.0','feather'],['request46','Ajukan usulan','','plus'],['feedback45','Kritik dan saran','','pencil'],['qris','Traktir admin kopi','','coffee']].map(([id,label,sub,ico])=>`<button class="tool45" title="${label} ${sub}" aria-label="${label} ${sub}" data-do="${id}">${icon(ico)}<span>${label}${sub?`<small>${sub}</small>`:''}</span></button>`).join('')}
+function tools45(){
+ const items=[
+  ['updates45','Pembaruan · v1.0.0','feather',false],
+  ['request46','Ajukan usulan','plus',!signed],
+  ['feedback45','Kritik dan saran','pencil',!signed],
+  ['qris','Traktir admin kopi','coffee',false]
+ ]
+ return `<div class="v2-side-tools">${items.map(([id,label,ico,locked])=>locked
+  ?`<button class="tool45 v2-side-tool is-locked" title="${label}" aria-label="${label} · Masuk dengan Google untuk membuka" data-unlock="${id}">${icon(ico)}<span>${label}</span><span class="v2-lock-ic" aria-hidden="true">${icon('lock')}</span></button>`
+  :`<button class="tool45 v2-side-tool" title="${label}" aria-label="${label}" data-do="${id}">${icon(ico)}<span>${label}</span></button>`
+ ).join('')}</div>`
+}
 let googlePicture='', visitBoard=null, visitLoad=null
 function avatar53(name,picture,cls='profile-avatar'){
  const initial=esc((name||'T').charAt(0).toUpperCase())
@@ -927,11 +1127,20 @@ function loadVisits53(publish){
  return visitLoad
 }
 
-function shell(content){return `<header class="mobile row">${fold}${brand}${/^feature\d+$/.test(route)?link('‹ Fitur','features'):''}${theme()}</header><div class="shade" data-do="toggle"></div>
-<aside id="side"><div class="row">${brand}${fold}</div>${(signed?navs:[["landing","Beranda","home"],navs[0],navs[1],navs[2]]).map(([id,s,i])=>`<button class="${id===route||id==='features'&&route.startsWith('feature')||id==='home'&&route==='guest'?'active':''}" title="${s}" data-do="${id}">${icon(i)}<span>${s}</span></button>`).join('')}
-${tools45()}
-${!signed?'<button class="user" data-do="login"><b>T</b><span>Tamu<small>Masuk atau daftar</small></span></button>':'<button class="user" title="Profil" data-do="account">'+avatar53(person().username,googlePicture)+'<span>'+uname()+'<small>Akun gratis</small></span></button>'}</aside>
-<main><div class="content">${content}</div></main>`}
+function shell(content){
+ const navMarkup=navs.map(([id,s,i])=>{
+  const active=id===route||(id==='features'&&route.startsWith('feature'))||(id==='home'&&route==='guest')
+  const locked=!signed&&id!=='home'
+  if(locked)return `<button class="v2-nav-item is-locked" title="${s}" aria-label="${s} · Masuk dengan Google untuk membuka" data-unlock="${id}">${icon(i)}<span>${s}</span><span class="v2-lock-ic" aria-hidden="true">${icon('lock')}</span></button>`
+  return `<button class="v2-nav-item${active?' active':''}" title="${s}" data-do="${!signed&&id==='home'?'guest':id}">${icon(i)}<span>${s}</span></button>`
+ }).join('')
+ const userCard=!signed
+  ?'<button class="user v2-side-user is-guest" data-do="login"><b>T</b><span>Mode Tamu<small>Masuk Google →</small></span></button>'
+  :'<button class="user v2-side-user" title="Profil" data-do="account">'+avatar53(person().username,googlePicture)+'<span>'+uname()+'<small>Akun Google · Gratis</small></span></button>'
+ return `<header class="mobile row">${fold}${brand}${/^feature\d+$/.test(route)?link('‹ Fitur','features'):''}${theme()}</header><div class="shade" data-do="toggle"></div>
+<aside id="side" class="v2-side"><div class="row">${brand}${fold}</div><nav class="v2-side-nav" aria-label="Menu utama">${navMarkup}</nav>${tools45()}${userCard}</aside>
+<main><div class="content">${content}</div></main>`
+}
 function studyMessage(feedback){
  const heading=feedback?'Kritik dan saran':'Ajukan usulan'
  if(!signed){
@@ -1133,7 +1342,8 @@ return true}
 document.addEventListener('change',e=>{if(e.target.id==='filter47'){filter47=e.target.value;render()}})
 function agenda47(){
  const rows=combined48().filter(x=>x.date===day47()).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'))
- return '<div class="daily49">'+(rows.map(x=>`<button class="slot49" title="${safe(x.title).replaceAll('"','&quot;')}" data-do="${['Kuliah','Google'].includes(x.kind)?x.id:'edit'+x.id}"><time>${x.time||'Tanpa jam'}</time><span><small>${x.kind}${x.done?' · Selesai':''}</small><strong>${safe(x.title)}</strong></span>›</button>`).join('')||'<button class="slot49" data-do="new47"><span>Belum ada agenda hari ini<small>+ Tambah tugas atau kegiatan</small></span></button>')+'</div>'
+ if(!rows.length)return '<div class="v2-agenda-empty"><p>Belum ada agenda hari ini.</p><button class="btn v2-add-agenda" data-do="new47">+ Tambah agenda</button></div>'
+ return '<div class="daily49">'+rows.map(x=>`<button class="slot49" title="${safe(x.title).replaceAll('"','&quot;')}" data-do="${['Kuliah','Google'].includes(x.kind)?x.id:'edit'+x.id}"><time>${x.time||'Tanpa jam'}</time><span><small>${x.kind}${x.done?' · Selesai':''}</small><strong>${safe(x.title)}</strong></span>›</button>`).join('')+'</div>'
 }
 function picker49(form){
  const input=form.elements.date,trigger=form.querySelector('#pick49'),grid=form.querySelector('#days49')
@@ -1180,6 +1390,7 @@ matches47=[...library47,...topics,...combined48().map(x=>['calendar',x.title,x.d
 out.innerHTML=`<small role="status">${matches47.length?matches47.length+' hasil':'Tidak ada hasil. Coba kata kunci lain.'}</small>`+matches47.slice(0,60).map(([,t,label],j)=>`<button data-do="find47-${j}"><span>${safe(t)}</span><small>${safe(label)}</small></button>`).join('')+(matches47.length>60?'<small>Persempit pencarian untuk melihat hasil lainnya.</small>':'')+(incomplete?'<small>Indeks materi belum tersedia. Ketik ulang untuk mencoba lagi.</small>':'')
 })
 document.addEventListener('keydown',e=>{
+if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!modal.open&&!signed&&route==='guest'){e.preventDefault();unlockModal('search');return}
 const input=$('#global47'),out=$('#results47')
 if(!input||modal.open)return
 if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();input.focus();input.select()}
@@ -1231,10 +1442,35 @@ if(i===7){const [b,p]=key.split('|');change('#metpen-block',b,'change');change('
 if(i===4||i===0){const target=i===4?[...d.querySelectorAll('.exam-departments summary')].find(el=>clean47(el.textContent).startsWith(clean47(t.split(/\d+ soal/)[0]))):[...d.querySelectorAll('.study-slot')].find(el=>'jadwal-'+el.dataset.day===key&&el.textContent.includes(t))||d.getElementById(key);if(target){for(let a=target;a;a=a.parentElement)if(a.tagName==='DETAILS')a.open=true;target.scrollIntoView({behavior:'instant'})}}
 }
 
-function dashboard(){return `${head3(true)}${search47()}<div class="today4"><section class="sky dashboard"><div class="meta">Belajar OSCE</div><h2>Latihan anamnesis</h2><p>Pilih skenario dan periksa kembali pertanyaan yang terlewat.</p>${btn('Pilih skenario','feature1')}</section><section class="panel plan4"><div class="row"><h3>Agenda hari ini <small>· WITA</small></h3>${link('Kalender','calToday49')}</div>${agenda47()}${signed?'<button class="row recap-link" data-do="showReport"><span>Rekap nilai</span><b>'+stats(state.records).gpa+' · IPK　 ›</b></button>':''}</section></div><h2 class="feature-heading">Fitur belajar</h2>${grid()}<h2 class="sep">Materi blok</h2>${grid(true)}${materialLink()}`}
-function catalogue(){return header46('Fitur belajar',[['Fitur belajar']])+`<section class="wide46">${head3(false)}${grid()}<h2 class="sep">Materi blok</h2>${grid(true)}${materialLink()}</section>`}
+function materiBar(locked=false){
+ const items=[['Katalog Kuliah','feature9'],['Arsip Kelas','feature10'],['Sumber Belajar','feature11']]
+ return `<section class="v2-materi-bar" aria-label="Materi blok"><strong>Materi blok</strong><div class="v2-materi-links">${items.map(([label,id])=>locked
+  ?`<button class="btn v2-materi-btn is-locked" data-unlock="${id}" aria-label="${label} · Masuk dengan Google untuk membuka"><span>${label}</span><span class="v2-lock-ic" aria-hidden="true">${icon('lock')}</span></button>`
+  :`<button class="btn v2-materi-btn" data-do="${id}"><span>${label}</span></button>`
+ ).join('')}</div></section>`
+}
+function dashboard(){
+ if(!signed){
+  return `<div class="v2-guest-banner" role="region" aria-label="Mode pratinjau tamu"><div class="v2-guest-banner-copy"><span class="v2-preview-pill">Mode pratinjau</span><span>Masuk gratis dengan Google untuk membuka 9 fitur belajar, My Calendar, Rekap nilai, dan Peringkat.</span></div><button class="btn primary v2-banner-cta" data-do="google">Masuk dengan Google</button></div>
+  ${head3(true)}
+  <div class="search47 v2-search-locked"><button type="button" class="v2-search-trigger" data-unlock="search" aria-label="Cari fitur atau topik · Masuk dengan Google untuk membuka"><span class="v2-search-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Cari fitur atau topik (masuk dengan Google untuk membuka hasil)…</span></span><kbd>Ctrl K</kbd></button></div>
+  <div class="today4 v2-today">
+   <section class="sky dashboard v2-osce-hero"><div class="meta">PRATINJAU OSCE &nbsp;/&nbsp; CONTOH PROGRES</div><h2>Pemeriksaan telinga</h2><p>Contoh progres · 6 dari 10 langkah selesai</p>${segMeter(6,10)}<div class="v2-hero-btn-wrap"><button class="btn primary" data-do="google">Masuk dengan Google untuk mulai &nbsp;→</button></div></section>
+   <section class="panel plan4 v2-agenda-card"><div class="row"><h3>Agenda hari ini <small>· WITA</small></h3><button class="v2-preview-tag" data-unlock="calendar" aria-label="Agenda hari ini · Masuk dengan Google untuk membuka">${icon('lock')}<span>Pratinjau</span></button></div>
+   <button class="v2-sample-slot" data-unlock="calendar" aria-label="Contoh agenda Praktikum THT · Masuk dengan Google untuk membuka"><strong>09.00 WITA · Praktikum THT</strong><small>Lab. Keterampilan Klinik · Sinkron Google Calendar</small></button>
+   <button class="row recap-link v2-locked-recap" data-unlock="grade" aria-label="Rekap nilai · Masuk dengan Google untuk membuka"><span>Rekap nilai · 3,68 IPK</span><b>Masuk <span class="v2-lock-ic" aria-hidden="true">${icon('lock')}</span></b></button></section>
+  </div>
+  <div class="v2-feat-head"><h2 class="feature-heading">Fitur belajar</h2><span class="v2-lock-cue">${icon('lock')}<span>Masuk dengan Google untuk membuka semua fitur</span></span></div>
+  ${grid(false,true)}
+  ${materiBar(true)}`
+ }
+ return `${head3(true)}${search47()}<div class="today4 v2-today"><section class="sky dashboard v2-osce-hero"><div class="meta">Belajar OSCE &nbsp;/&nbsp; Skill Lab 4</div><h2>Pemeriksaan telinga</h2><p>6 dari 10 langkah selesai</p>${segMeter(6,10)}<div class="v2-hero-btn-wrap"><button class="btn primary" data-do="feature1">Lanjutkan latihan &nbsp;→</button></div></section><section class="panel plan4 v2-agenda-card"><div class="row"><h3>Agenda hari ini <small>· WITA</small></h3>${link('Kalender','calToday49')}</div>${agenda47()}<button class="row recap-link" data-do="showReport"><span>Rekap nilai</span><b>${stats(state.records).gpa} · IPK &nbsp; ›</b></button></section></div><div class="v2-feat-head"><h2 class="feature-heading">Fitur belajar</h2></div>${grid(false,false)}${materiBar(false)}`
+}
+function catalogue(){return header46('Fitur belajar',[['Fitur belajar']])+`<section class="wide46">${head3(false)}${grid(false,false)}<h2 class="sep">Materi blok</h2>${grid(true,false)}${materialLink()}</section>`}
 function materialLink(){return `<a class="materi" href="/ruang-belajar/${blockPaths[state.block]}?tampilan=blok">Semua materi blok dan tutorial</a>`}
-function content(){if(route.startsWith('feature')&&route!=='features')return toolView(+route.slice(7));if(route==='guest')return dashboard();
+function content(){
+ if(!signed&&route!=='guest')return dashboard()
+ if(route.startsWith('feature')&&route!=='features')return toolView(+route.slice(7));if(route==='guest')return dashboard();
 switch(route){
 case 'calendar':return calendar47()
 case 'home':return dashboard()
@@ -1243,42 +1479,30 @@ case 'grade':return gradeView()
 case 'account':return `<div class="stack"><h1>Pengaturan akun</h1><div class="panel row"><div class="account-person">${avatar53(person().username,googlePicture)}<div><small>Akun Google</small><h3 class="wrap3">@${esc(person().username)}</h3><p class="wrap3">${esc(person().uni)}</p><p>${person().role}${person().role==='Mahasiswa'?' · Semester '+person().semester:''}</p><div class="profile-actions">${link("Edit profil","editProfile")}${googlePicture?"":link("Muat foto dari Google","googlePicture53")}</div></div></div>${btn('Keluar','logout',true)}</div><h3>Tampilan</h3>${themeOptions()}<h3>Progres belajar</h3><p>Profil, agenda pribadi, rapor, dan rekap nilai mengikuti akun Ruang Belajar.</p>${link('Kembali ke Dashboard','home')}</div>`
 case 'rank':return header46('Peringkat',[['Peringkat']])+rank53()
 }}
-function switchAuth(id){
- if(id===route)return
- const box=$('.auth .panel.stack')
- const next=document.createElement('template')
- route=id
- next.innerHTML=auth()
- const form=next.content.querySelector('.panel.stack')
- const tabs=box.querySelector('.tabs')
- const oldHeight=box.offsetHeight
- box.animate([{transform:'translateX('+(id==='signup'?-10:10)+'px)'},{transform:'translateX(0)'}],{duration:300,easing:'ease-out'})
- for(const b of tabs.children)b.classList.toggle('active',b.dataset.do===id)
- const before=box.querySelectorAll(':scope > :not(.tabs)')
- const hide=Array.from(before,n=>n.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(8px)'}],{duration:115,fill:'forwards'}))
- Promise.allSettled(hide.map(a=>a.finished)).then(()=>{
-  if(route!==id||!box.isConnected||box.dataset.move!==version)return
-  const fields=Array.from(form.children).slice(1)
-  box.replaceChildren(tabs,...fields)
-  const height=box.offsetHeight
-  box.animate([{height:oldHeight+'px',overflow:'hidden'},{height:height+'px',overflow:'hidden'}],{duration:240,easing:'ease-out'})
-  for(const n of fields)n.animate([{opacity:0,transform:'translateY(-10px)'},{opacity:1,transform:'translateY(0)'}],{duration:240,easing:'ease-out'})
-  $('.auth h1').textContent=next.content.querySelector('h1').textContent
- })
- const version=box.dataset.move=String((Number(box.dataset.move)||0)+1)
+function render(){stopPreview();stopPreview=()=>{};
+wasMobileGate=needsDesktopMode()
+if(wasMobileGate){
+ document.body.className=(state.dark?'dark ':'')+'is-mobile-gate'
+ app.innerHTML=mobileGate()
+ return
+}
+document.body.className=(state.dark?'dark ':'')+(state.slim?'slim':'')
+app.innerHTML=route==='profile'?profile():route==='landing'?landing():['login','signup'].includes(route)?auth():shell(content())
+if(route==='landing'){if(visitors){visitors.classList.add('stats');$('#visitors').append(visitors)}startV2Landing();schedule()}roleUI();syncNav();if($('#reader'))mount(+route.slice(7));if(route==='grade'&&gradeSheet==='calc')update()
 }
 function roleUI(){
  const form=$('#profileForm');if(!form)return
  const field=form.elements.semester,hide=form.elements.role.value!=='Mahasiswa'
  field.disabled=hide;field.closest('label').hidden=hide
 }
-
-function render(){stopPreview();stopPreview=()=>{};
-document.body.className=(state.dark?'dark ':'')+(state.slim?'slim':'')
-app.innerHTML=route==='profile'?profile():route==='landing'?landing():['login','signup'].includes(route)?auth():shell(content())
-if(route==='landing'){if(visitors){visitors.classList.add('stats');$('#visitors').append(visitors)}startPreview();start45();schedule()}roleUI();syncNav();if($('#reader'))mount(+route.slice(7));if(route==='grade'&&gradeSheet==='calc')update()
+function go(id){
+ if(!signed&&!['landing','login','signup','guest','profile'].includes(id)){
+  if(route!=='guest'&&route!=='landing'){route='guest';render()}
+  unlockModal(id)
+  return
+ }
+ if(location.hash)history.replaceState(null,'',location.href.split('#')[0]);if(signed&&!state.profile && id!=='profile')id='profile';modal.close();route=id;simulation=false;render();window.scrollTo(0,0)
 }
-function go(id){if(location.hash)history.replaceState(null,'',location.href.split('#')[0]);if(signed&&!state.profile && id!=='profile')id='profile';modal.close();route=id;simulation=false;render();window.scrollTo(0,0)}
 function popup(title,body){modal.innerHTML='<div class="row"><h3>'+title+'</h3><button data-do="close" aria-label="Tutup">'+icon('x')+'</button></div><div class="stack" style="margin-top:18px">'+body+'</div>';if(!modal.open)modal.showModal()}
 let gradeSheet='report'
 const semesters=[1,2,3,4,5,6,7,8]
@@ -1367,8 +1591,68 @@ else if(t.dataset.field){const [g,i,k]=t.dataset.field.split(',');data()[g][i][k
 if(!simulation)save();if(gradeSheet==='calc')update()}
 
 document.addEventListener('click',async e=>{
+const pvBtn=e.target.closest('[data-v2-preview]')
+if(pvBtn){
+ const next=pvBtn.dataset.v2Preview
+ if(next===v2PreviewTab)return
+ v2PreviewTab=next
+ document.querySelectorAll('[data-v2-preview]').forEach(b=>{const on=b.dataset.v2Preview===next;b.setAttribute('aria-selected',on);b.classList.toggle('is-active',on)})
+ const panel=$('#v2PreviewPanel')
+ if(panel){
+  if(reduce.matches){panel.innerHTML=v2PreviewContent(next);return}
+  panel.classList.add('is-swapping')
+  setTimeout(()=>{if(!panel.isConnected)return;panel.innerHTML=v2PreviewContent(next);requestAnimationFrame(()=>panel.classList.remove('is-swapping'))},90)
+ }
+ return
+}
+const scBtn=e.target.closest('[data-v2-tab]')
+if(scBtn){
+ const next=Number(scBtn.dataset.v2Tab)
+ if(next===v2ShowcaseTab)return
+ v2ShowcaseTab=next
+ document.querySelectorAll('[data-v2-tab]').forEach(b=>b.setAttribute('aria-selected',Number(b.dataset.v2Tab)===next))
+ positionTabIndicator()
+ const panel=$('#v2ShowcasePanel')
+ if(panel){
+  if(reduce.matches){panel.innerHTML=v2ShowcasePanel(next);return}
+  panel.classList.add('is-swapping')
+  setTimeout(()=>{if(!panel.isConnected)return;panel.innerHTML=v2ShowcasePanel(next);requestAnimationFrame(()=>panel.classList.remove('is-swapping'))},90)
+ }
+ return
+}
+const cbtBtn=e.target.closest('[data-cbt]')
+if(cbtBtn){
+ v2CbtChoice=cbtBtn.dataset.cbt
+ const panel=$('#v2ShowcasePanel')
+ if(panel)panel.innerHTML=v2ShowcasePanel(1)
+ return
+}
+const rxBtn=e.target.closest('[data-rx]')
+if(rxBtn){
+ v2RxChoice=Number(rxBtn.dataset.rx)
+ const panel=$('#v2ShowcasePanel')
+ if(panel)panel.innerHTML=v2ShowcasePanel(2)
+ return
+}
+const unlockBtn=e.target.closest('[data-unlock]')
+if(unlockBtn){
+ unlockModal(unlockBtn.dataset.unlock)
+ return
+}
 const t=e.target.closest('[data-do]');if(!t)return
 const id=t.dataset.do
+if(id==='recheckDesktop'){
+ if(!needsDesktopMode()){render();return}
+ showGateToast('Tampilan masih mode HP. Aktifkan “Situs desktop” di menu browser lalu muat ulang.')
+ return
+}
+if(id==='copyLink'){
+ const url=location.href
+ const done=()=>showGateToast('Tautan berhasil disalin')
+ if(navigator.clipboard?.writeText){navigator.clipboard.writeText(url).then(done,()=>{prompt('Salin tautan berikut:',url)})}
+ else{try{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();document.execCommand('copy');ta.remove();done()}catch{prompt('Salin tautan berikut:',url)}}
+ return
+}
 if(id==='feedback45'||id==='request46'){studyMessage(id==='feedback45');return}
 if(action47(id))return
 if(id==='rank'){go('rank');loadVisits53();return}
@@ -1394,8 +1678,7 @@ if(id==='reviewPlan'){reviewPlan();return}
 if(id==='retryPlan'){flushPlan();return}
 if(id==='resolve'){resolveConflict();return}
 if(id==='retrySync'){flush();return}
-if(['login','signup'].includes(id)&&['login','signup'].includes(route)&&!reduce.matches){switchAuth(id);return}
-if(['landing','login','signup','guest'].includes(id)){go(id);return}
+if(['landing','login','signup','guest'].includes(id)){go(id==='signup'?'login':id);return}
 if(navs.some(r=>r[0]===id)||id==='account'){go(id);if(id==='calendar')scheduleGoogle();return}
 if(/^feature\d+$/.test(id)){go(id);return}
 if(id==='close'){modal.close();return}
@@ -1488,7 +1771,10 @@ function start(){
       if(!$('#reader'))render()
     }
   })
-  window.addEventListener('hashchange',()=>{if(location.hash && location.hash!=='#fitur' && location.hash!=='#harga' && location.hash!=='#faq')location.reload()})
+  const syncGate=()=>{if(needsDesktopMode()!==wasMobileGate)render()}
+  window.addEventListener('resize',syncGate)
+  coarsePointer.addEventListener('change',syncGate)
+  window.addEventListener('hashchange',()=>{if(location.hash && !['#fitur','#cara-kerja','#harga','#faq'].includes(location.hash))location.reload()})
 }
 start()
 }
