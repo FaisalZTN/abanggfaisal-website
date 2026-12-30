@@ -1802,29 +1802,45 @@ const closeBtn = document.getElementById('closeDictModalBtn');
 if (!modal || !body) return;
 const cats = ['Semua', ...Array.from(new Set(LATIN_DICT.map((r) => r[3])))];
 let activeCat = 'Semua';
-function renderFilters() {
-filtersEl.innerHTML = cats.map((c) => `<button type="button" class="quick-chip ${c === activeCat ? 'active' : ''}" data-dict-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('');
-filtersEl.querySelectorAll('button[data-dict-cat]').forEach((b) => {
-b.addEventListener('click', () => {
-activeCat = b.dataset.dictCat;
-renderFilters();
-renderRows();
-});
-});
+const category = document.createElement('select');
+category.className = 'dict-category';
+category.setAttribute('aria-label', 'Kategori kamus');
+for (const cat of cats) category.add(new Option(cat, cat));
+filtersEl.before(category);
+filtersEl.innerHTML = cats.map(c => `<button type="button" class="quick-chip" data-dict-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('');
+function selectCategory(cat) {
+  activeCat = category.value = cat;
+  for (const btn of filtersEl.children) {
+    const selected = btn.dataset.dictCat === cat;
+    btn.classList.toggle('active', selected);
+    btn.setAttribute('aria-pressed', String(selected));
+  }
+  renderRows();
 }
+category.addEventListener('change', () => selectCategory(category.value));
+filtersEl.addEventListener('click', event => {
+  const btn = event.target.closest('[data-dict-cat]');
+  if (btn) selectCategory(btn.dataset.dictCat);
+});
+let entries;
 function renderRows() {
-const q = (search.value || '').trim().toLowerCase();
-const rows = LATIN_DICT.filter(([abbr, lat, mean, cat]) => {
-if (activeCat !== 'Semua' && cat !== activeCat) return false;
-if (!q) return true;
-return (abbr + ' ' + lat + ' ' + mean + ' ' + cat).toLowerCase().includes(q);
-});
-countEl.textContent = `${rows.length} dari ${LATIN_DICT.length} istilah · klik baris untuk salin singkatan`;
-if (!rows.length) {
-body.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:16px;">Tidak ada istilah yang cocok.</td></tr>';
-return;
-}
-body.innerHTML = rows.map(([abbr, lat, mean, cat]) => `<tr class="dict-row" data-copy-abbr="${escapeHtml(abbr)}"><td class="dict-abbr"><button type="button" class="dict-copy" aria-label="Salin ${escapeHtml(abbr)}">${escapeHtml(abbr)}</button></td><td class="dict-lat">${escapeHtml(lat)}</td><td>${escapeHtml(mean)}</td><td><span class="dict-cat">${escapeHtml(cat)}</span></td></tr>`).join('');
+  if (!entries) {
+    body.innerHTML = LATIN_DICT.map(([abbr, lat, mean, cat]) => `<tr class="dict-row" data-copy-abbr="${escapeHtml(abbr)}"><td class="dict-abbr"><button type="button" class="dict-copy" aria-label="Salin ${escapeHtml(abbr)}">${escapeHtml(abbr)}</button></td><td class="dict-lat">${escapeHtml(lat)}</td><td>${escapeHtml(mean)}</td><td><span class="dict-cat">${escapeHtml(cat)}</span></td></tr>`).join('');
+    entries = LATIN_DICT.map((terms, i) => ({
+      row: body.children[i], cat: terms[3], text: terms.join(' ').toLowerCase(),
+      abbr: terms[0].toLowerCase().replaceAll('.', '')
+    }));
+  }
+  const q = search.value.trim().toLowerCase();
+  const short = q.replaceAll('.', '');
+  const rows = entries.filter(entry => (activeCat === 'Semua' || entry.cat === activeCat) &&
+    (entry.text.includes(q) || (short && entry.abbr.includes(short))));
+  countEl.textContent = `${rows.length} dari ${entries.length} istilah · klik baris untuk salin singkatan`;
+  if (!rows.length) {
+    body.innerHTML = '<tr><td colspan="4">Tidak ada istilah yang cocok.</td></tr>';
+  } else if (rows.length !== body.children.length || rows.some((entry, i) => entry.row !== body.children[i])) {
+    body.replaceChildren(...rows.map(entry => entry.row));
+  }
 }
 body.addEventListener('click', async event => {
   const row = event.target.closest('tr[data-copy-abbr]');
@@ -1835,8 +1851,7 @@ body.addEventListener('click', async event => {
 let dictionaryOpener;
 function openDict(event) {
   dictionaryOpener = event.currentTarget;
-  renderFilters();
-  renderRows();
+  selectCategory(activeCat);
   modal.showModal();
   search.focus();
 }

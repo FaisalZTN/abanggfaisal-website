@@ -463,9 +463,12 @@
     el.muteBtn.style.display = isSim ? 'none' : 'inline-flex';
   }
 
-  function renderScenarios() {
-    updateSkdiCounts();
+  let displayedScenarios = [];
+  function renderScenarios(searchOnly = false) {
     const list = getFilteredScenarios();
+    if (searchOnly && list.length === displayedScenarios.length && list.every((sc, i) => displayedScenarios[i] === sc)) return;
+    displayedScenarios = list;
+    updateSkdiCounts();
     const hist = loadHistory();
     const completedCount = SCENARIOS.filter(s => (hist[s.id]?.attempts || 0) > 0).length;
     el.libraryCountTag.textContent = `${list.length} Kasus`;
@@ -3266,7 +3269,7 @@
 
   el.searchScenarioInput.addEventListener('input', (e) => {
     state.searchQuery = e.target.value;
-    renderScenarios();
+    renderScenarios(true);
   });
 
   if (el.filterUnfinishedBtn) {

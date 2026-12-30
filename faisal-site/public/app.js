@@ -536,6 +536,7 @@ async function initializeSkdiTracker(signal) {
       if (!signal.aborted && version === loadVersion) count.textContent = 'Database gagal dimuat. Muat ulang halaman untuk mencoba kembali.';
     }
   }
+  let visibleRows = new Map();
   const stateOf = row => progress[row.id] || 'new';
   const pageSize = 30;
   function updateSummary() {
@@ -557,9 +558,14 @@ async function initializeSkdiTracker(signal) {
     const resultCount = matches.length.toLocaleString('id') + ' entri ditemukan';
     const resultStatus = pages > 1 ? resultCount + ' · Halaman ' + page + ' dari ' + pages : resultCount;
     if (count.textContent !== resultStatus) count.textContent = resultStatus;
-    list.replaceChildren();
-    const fragment = document.createDocumentFragment();
+    const nextRows = new Map();
     for (const row of matches.slice((page-1)*pageSize,page*pageSize)) {
+      if (visibleRows.has(row)) {
+        const article = visibleRows.get(row);
+        article.querySelector('select').value = stateOf(row);
+        nextRows.set(row, article);
+        continue;
+      }
       const article = make('article',undefined,'skdi-row');
       const info = make('div',undefined,'skdi-row-info');
       info.append(make('strong',row.name),make('small',row.system+' · Hlm. '+row.page+' · No. '+row.number));
@@ -585,10 +591,13 @@ async function initializeSkdiTracker(signal) {
           (remaining[index] || remaining[remaining.length - 1] || status).focus();
         }
       });
-      article.append(info,badge,select); fragment.append(article);
+      article.append(info,badge,select);
+      nextRows.set(row, article);
     }
-    if (!matches.length) fragment.append(make('p','Tidak ada entri yang cocok. Ubah kata kunci atau filter.','notice'));
-    list.append(fragment);
+    visibleRows = nextRows;
+    const rows = Array.from(visibleRows.values());
+    if (!matches.length) list.replaceChildren(make('p','Tidak ada entri yang cocok. Ubah kata kunci atau filter.','notice'));
+    else if (rows.length !== list.children.length || rows.some((row, i) => list.children[i] !== row)) list.replaceChildren(...rows);
     pager.hidden = pages <= 1;
     get('page').textContent = page+' / '+pages;
     get('prev').disabled = page <= 1;
