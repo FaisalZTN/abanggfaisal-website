@@ -128,7 +128,16 @@ celestial_url = asset('celestial.css', celestial_css)
 (D / 'celestial.css').write_bytes(celestial_css)
 celestial_icons = asset('celestial-icons.svg')
 favicon_revision = hashlib.sha256((P / 'public/favicon.svg').read_bytes() + (P / 'public/favicon.ico').read_bytes()).hexdigest()[:12]
-script_url=asset('app.js')
+# Version the lazy dashboard and both stylesheets before hashing their importer.
+study_shell = (P / 'public/study-v3.js').read_bytes()
+for name in ('study-v3.css', 'study-module.css'):
+    study_shell = study_shell.replace(('/' + name).encode(), asset(name).encode())
+study_url = asset('study-v3.js', study_shell)
+app_source = (P / 'public/app.js').read_bytes().replace(b'/study-v3.js', study_url.encode())
+script_url = asset('app.js', app_source)
+# Old tabs can still request the previous, unversioned URLs.
+for name in ('study-v3.js', 'study-v3.css', 'study-module.css'):
+    shutil.copyfile(P / 'public' / name, D / name)
 journal_story_url=asset('journal-story.js')
 theme_bootstrap = '''<script>
 (() => {
