@@ -865,7 +865,7 @@ def render_block(block, selector, guidelines, lectures, tutorials, teachers, ros
     def schedule_dashboard(controls=''):
         entries = defaultdict(list)
         for item, source_block in scheduled:
-            session_url = block_path(source_block['id']) + '#' + item['id']
+            session_url = (BASE + 'materi/' if source_block['id'] == DEFAULT_BLOCK else block_path(source_block['id'])) + '#' + item['id']
             source = source_block.get('schedule_source') or 'Sumber jadwal'
             reference = schedule_reference(item, source)
             if combined_schedule is not None:
