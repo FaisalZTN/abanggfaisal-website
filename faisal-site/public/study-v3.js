@@ -140,6 +140,7 @@ async function flushPlan(){
    retry=planDirty=!equalPlan(sent,currentPlan())
    planCache()
    if(!retry){
+     scheduleGoogle()
      planStatus('Kalender dan rapor tersimpan di akun')
      planTimer=setTimeout(()=>planStatus(''),1900)
    }
@@ -286,6 +287,7 @@ function loadState(account){
   googlePicture=signed?account.picture||'':''
   state.sem=state.profile?.semester||1
   try{state.records=JSON.parse(localStorage.getItem('report:'+key)||'[]')}catch{state.records=[]}
+  state.googleConnected=!!account?.calendarConnected
   if(signed)loadPlan(account.planner)
 }
 async function session(){
@@ -736,10 +738,47 @@ nav.querySelectorAll('a').forEach(a=>{if(a.hash===active)a.setAttribute('aria-cu
 let ticking=false
 function schedule(){if(route!=='landing'||ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;syncSection()})}
 window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule)
+// Ease discrete wheel steps on the landing. Trackpads, touch, and keyboard use browser scrolling.
+let landingWheelFrame=0,landingWheelTarget=0
+function stopLandingWheel(){
+ cancelAnimationFrame(landingWheelFrame)
+ landingWheelFrame=0
+}
+function easeLandingWheel(){
+ if(route!=='landing'||reduce.matches){stopLandingWheel();return}
+ const delta=landingWheelTarget-window.scrollY
+ if(Math.abs(delta)<1.5){
+   window.scrollTo({top:landingWheelTarget,behavior:'instant'})
+   stopLandingWheel()
+   return
+ }
+ window.scrollTo({top:window.scrollY+Math.sign(delta)*Math.max(1,Math.abs(delta)*.24),behavior:'instant'})
+ landingWheelFrame=requestAnimationFrame(easeLandingWheel)
+}
+window.addEventListener('wheel',e=>{
+ if(route!=='landing'||reduce.matches||modal.open||e.defaultPrevented||!e.cancelable||e.ctrlKey||e.metaKey||e.shiftKey||
+    Math.abs(e.deltaX)>Math.abs(e.deltaY)||(!e.deltaMode&&Math.abs(e.deltaY)<75)){
+   stopLandingWheel()
+   return
+ }
+ for(let el=e.target;el instanceof Element&&el!==document.body;el=el.parentElement){
+   if(el.scrollHeight>el.clientHeight+1&&/auto|scroll/.test(getComputedStyle(el).overflowY))return
+ }
+ const limit=document.documentElement.scrollHeight-window.innerHeight
+ const top=landingWheelFrame?landingWheelTarget:window.scrollY
+ const step=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?window.innerHeight:1)
+ landingWheelTarget=Math.max(0,Math.min(limit,top+step))
+ e.preventDefault()
+ if(!landingWheelFrame)landingWheelFrame=requestAnimationFrame(easeLandingWheel)
+},{passive:false})
+window.addEventListener('pointerdown',stopLandingWheel,{passive:true})
+window.addEventListener('keydown',stopLandingWheel)
+
 document.addEventListener('click',e=>{const a=e.target.closest('.sticky a[href^="#"]')
 const section=a&&document.getElementById(a.hash.slice(1))
 if(!section)return
 e.preventDefault()
+stopLandingWheel()
 const offset=$('.sticky').offsetHeight+22
 window.scrollTo({top:Math.max(0,window.scrollY+section.getBoundingClientRect().top-offset),behavior:reduce.matches?'instant':'smooth'})})
 function support(){return `<div class="shell"><section class="support" aria-label="Traktir kopi"><h2>Traktir kopi</h2><p>Bantu kami memperbarui jadwal, latihan soal, dan materi OSCE.</p>${btn('Traktir kopi via QRIS','qris')}<small>Dukungan bersifat sukarela.</small></section></div>
@@ -945,7 +984,67 @@ function saveCalendar(){
 function month47(step){const d=date47(chosen47);d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+step);return d.toISOString().slice(0,10)}
 const lectures48=/* CALENDAR */ [],labels48=['KSI','KMS','KNP','MP II']
 function block48(){return lectures48[state.block]}
-function combined48(){return [...events47(),...block48()].sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time)||a.title.localeCompare(b.title))}
+let googleEvents=[],googleState='disconnected',googlePending=false,googleTimer,googleRange=''
+const calendarURL=accountPath+'/calendar'
+async function googleSync(){
+ if(!signed||!state.profile||googlePending||(!state.googleConnected&&googleState==='disconnected'))return
+ if(planDirty||planBusy||planConflict)return
+ googlePending=true
+ const month=month47(0)
+ const before=JSON.stringify([googleState,googleEvents])
+ let repeat=45000
+ try{
+   const res=await fetch(calendarURL+'?date='+encodeURIComponent(month),{method:'POST',signal:AbortSignal.timeout(75000)})
+   const data=await res.json()
+   googleState=data.state||'error'
+   if(data.state==='busy'){repeat=5000;return}
+   if(data.state==='disconnected'){state.googleConnected=false;googleEvents=[]}
+   if(data.state==='connected'){
+     googleEvents=data.events.map((e,i)=>({...e,kind:'Google',id:'gcal'+i,time:e.time||''}))
+     googleRange=month
+     if(data.truncated)googleState='truncated'
+     if(data.pulled){
+       const account=await session()
+       if(account?.planner&&key==='study-v3:'+account.accountRef&&!planDirty&&!planBusy)mergePlan(account.planner)
+     }
+     if(data.more)repeat=4500
+   }
+ }catch{googleState='error'}
+ finally{
+   googlePending=false
+   if(!modal.open&&before!==JSON.stringify([googleState,googleEvents])){
+     if(route==='calendar')render()
+     else if(route==='home'&&$('.daily49'))$('.daily49').outerHTML=agenda47()
+   }
+   scheduleGoogle(repeat)
+ }
+}
+function scheduleGoogle(delay=350){
+ clearTimeout(googleTimer)
+ if(signed&&state.googleConnected&&!document.hidden)googleTimer=setTimeout(googleSync,delay)
+}
+function calendarGoogle(){
+ if(!signed)return ''
+ const result=new URLSearchParams(location.search).get('calendar')
+ if(!state.googleConnected)return '<div class="google-cal row"><p>'+(
+   result==='denied'?'Koneksi dibatalkan atau izin belum diberikan. Pilih akun Google yang sama.':'Tampilkan agenda Google dan sinkronkan agenda pribadi Ruang Belajar.')+'</p>'+btn('Hubungkan Google Calendar','googleConnect',true)+'</div>'
+ const label=({connected:'Google Calendar tersinkron',busy:'Sinkronisasi sedang berjalan',reconnect:'Izin Google berakhir. Hubungkan ulang.',
+   truncated:'Google terhubung · 250 agenda pertama ditampilkan',google_error:'Google Calendar tidak bisa diakses. Coba hubungkan ulang.',error:'Sinkronisasi Google tertunda.'})[googleState]||'Google Calendar terhubung · memuat agenda'
+ return '<div class="google-cal row"><p role="status">'+label+'</p><div class="flex">'+
+   (googleState==='reconnect'||googleState==='google_error'?btn('Hubungkan ulang','googleConnect',true):btn('Sinkronkan','googleSync',true))+
+   link('Putuskan','googleDisconnect')+'</div></div>'
+}
+function googleDetail(id){
+ const item=googleEvents.find(e=>e.id===id)
+ if(!item)return
+ popup('Agenda Google Calendar','<h3>'+esc(item.title)+'</h3><p>'+fmt47(item.date)+' · '+(item.time?item.time+' WITA':'Sepanjang hari')+'</p>'+
+   (item.note?'<p class="google-note">'+esc(item.note)+'</p>':'')+
+   (item.href?'<a class="btn" href="'+esc(item.href)+'" target="_blank" rel="noopener noreferrer">Buka di Google Calendar ↗</a>':''))
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleGoogle()})
+
+
+function combined48(){return [...events47(),...block48(),...googleEvents].sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time)||a.title.localeCompare(b.title))}
 function closest48(){return (block48().find(x=>x.date>=day47())||block48().at(-1)).date}
 function goClass48(){chosen47=block48().length?closest48():day47();filter47='Semua'}
 function label48(x){return x.kind==='Kuliah'?(x.time?x.time+'–'+x.end:'Jam belum tersedia'):x.time}
@@ -962,11 +1061,11 @@ const params=new URLSearchParams({action:'TEMPLATE',text:x.title,location:x.room
 popup('Kuliah · '+labels48[state.block],`<h3>${safe(x.title)}</h3><p>${fmt47(x.date)} · ${label48(x)}${x.time?' WITA':''}</p><div class="info48">${[['Lokasi',x.room||'Belum tersedia'],['Pengajar',x.people||'Belum tersedia'],['Keterangan',x.note]].filter(r=>r[1]).map(([k,v])=>`<div><small>${k}</small><div>${safe(v)}</div></div>`).join('')}</div><small>Jadwal mengikuti blok aktif. ${x.time?'':'Di Google Calendar, kuliah ini akan ditandai sepanjang hari.'}</small><a class="btn primary" href="https://calendar.google.com/calendar/render?${safe(params.toString())}" target="_blank" rel="noopener noreferrer">Tambahkan ke Google Calendar ↗</a>${btn('Tutup','close',true)}`)
 }
 function dayList48(active){
-const personal=active.filter(x=>x.kind!=='Kuliah'),count=active.length-personal.length
-return `<p>${count} kuliah · ${personal.filter(x=>x.done).length}/${personal.length} agenda pribadi selesai</p>${active.map(x=>x.kind==='Kuliah'?`<div class="item47 class48"><button data-do="${x.id}"><small>Kuliah · ${label48(x)}</small>${safe(x.title)}<small>${safe(x.room)}</small></button></div>`:`<div class="item47"><input type="checkbox" aria-label="Tandai selesai" data-do="done${x.id}" ${x.done?'checked':''}><button data-do="edit${x.id}">${safe(x.title)}<small>${x.time} · ${x.kind}</small></button></div>`).join('')||'<p>Belum ada agenda.</p>'}`
+const personal=active.filter(x=>['Tugas','Kegiatan'].includes(x.kind)),count=active.filter(x=>x.kind==='Kuliah').length
+return `<p>${count} kuliah · ${personal.filter(x=>x.done).length}/${personal.length} agenda pribadi selesai</p>${active.map(x=>x.kind==='Google'?`<div class="item47 google-item"><button data-do="${x.id}"><small>Google Calendar · ${x.time||'Sepanjang hari'}</small>${safe(x.title)}</button></div>`:x.kind==='Kuliah'?`<div class="item47 class48"><button data-do="${x.id}"><small>Kuliah · ${label48(x)}</small>${safe(x.title)}<small>${safe(x.room)}</small></button></div>`:`<div class="item47"><input type="checkbox" aria-label="Tandai selesai" data-do="done${x.id}" ${x.done?'checked':''}><button data-do="edit${x.id}">${safe(x.title)}<small>${x.time} · ${x.kind}</small></button></div>`).join('')||'<p>Belum ada agenda.</p>'}`
 }
 function cell48(x){const c=x.kind==='Kuliah'
-return `<button class="event47 ${c?'lecture48':x.kind==='Tugas'?'task47':''}" data-do="${c?x.id:'edit'+x.id}"><span>${c?'Kuliah':x.kind}${x.done?' ✓':''}</span><br>${c&&x.time?x.time+'<span class="end48">–'+x.end+'</span>':label48(x)}<strong>${safe(x.title)}</strong>${c&&x.room?`<small>${safe(x.room)}</small>`:''}</button>`}
+return `<button class="event47 ${c?'lecture48':x.kind==='Tugas'?'task47':''}" data-do="${c||x.kind==='Google'?x.id:'edit'+x.id}"><span>${c?'Kuliah':x.kind}${x.done?' ✓':''}</span><br>${c&&x.time?x.time+'<span class="end48">–'+x.end+'</span>':label48(x)}<strong>${safe(x.title)}</strong>${c&&x.room?`<small>${safe(x.room)}</small>`:''}</button>`}
 
 function calendar47(){
 const today=day47(),first=month47(0),mon=s=>shift47(s,-((date47(s).getUTCDay()+6)%7)),list=combined48(),on=s=>list.filter(x=>x.date===s&&(filter47==='Semua'||filter47===x.kind))
@@ -974,14 +1073,14 @@ const month=Array.from({length:42},(_,i)=>shift47(mon(first),i)),days=mode47==='
 const active=on(chosen47),title=fmt47(first,{month:'long',year:'numeric'})
 return header46('My Calendar',[['My Calendar']])+`<section class="wide46 cal47">
 <div class="row"><div><h1>My Calendar</h1><p>${signed?uname():'Tamu'} · WITA · ${signed?'Mengikuti akun Ruang Belajar':'Tersimpan di browser ini'}</p></div>${btn('+ Tambah tugas atau kegiatan','new47')}</div>
-${switch48()}<div class="layout47"><div><section class="paper47"><div class="row"><strong>${title}</strong><div>${link('‹','prevM47')}${link('›','nextM47')}</div></div><div class="mini47">${'Sen Sel Rab Kam Jum Sab Min'.split(' ').map(s=>`<small>${s}</small>`).join('')}${month.map(s=>`<button data-do="date${s}" title="${fmt47(s)}" class="${s===chosen47?'selected47':''} ${s.slice(0,7)!==first.slice(0,7)?'dim47':''} ${on(s).length?'has47':''}">${+s.slice(-2)}</button>`).join('')}</div></section>
+${calendarGoogle()}${switch48()}<div class="layout47"><div><section class="paper47"><div class="row"><strong>${title}</strong><div>${link('‹','prevM47')}${link('›','nextM47')}</div></div><div class="mini47">${'Sen Sel Rab Kam Jum Sab Min'.split(' ').map(s=>`<small>${s}</small>`).join('')}${month.map(s=>`<button data-do="date${s}" title="${fmt47(s)}" class="${s===chosen47?'selected47':''} ${s.slice(0,7)!==first.slice(0,7)?'dim47':''} ${on(s).length?'has47':''}">${+s.slice(-2)}</button>`).join('')}</div></section>
 <section class="paper47"><h3>${fmt47(chosen47,{weekday:'long',day:'numeric',month:'short'})}</h3>${dayList48(active)}${link('+ Tambah agenda','new47')}</section></div>
-<div class="paper47"><div class="row bar47"><div>${link('‹','prev47')}${btn('Hari ini','today47',true)}${link('›','next47')}</div><div>${[['day','Harian'],['week','Mingguan'],['month','Bulanan']].map(([v,t])=>`<button aria-pressed="${mode47===v}" data-do="view${v}">${t}</button>`).join('')}</div><select aria-label="Filter kalender" id="filter47">${options(['Semua','Kuliah','Tugas','Kegiatan'],filter47)}</select></div>
+<div class="paper47"><div class="row bar47"><div>${link('‹','prev47')}${btn('Hari ini','today47',true)}${link('›','next47')}</div><div>${[['day','Harian'],['week','Mingguan'],['month','Bulanan']].map(([v,t])=>`<button aria-pressed="${mode47===v}" data-do="view${v}">${t}</button>`).join('')}</div><select aria-label="Filter kalender" id="filter47">${options(['Semua','Kuliah','Tugas','Kegiatan','Google'],filter47)}</select></div>
 <div class="dates47 ${mode47}">${days.map(s=>`<section class="${s===today?'today47':''} ${s===chosen47?'focus47':''}"><button class="day47" data-do="date${s}">${fmt47(s,{weekday:'short'})} <b>${+s.slice(-2)}</b></button>${on(s).map(cell48).join('')}<button class="plus47" aria-label="Tambah ${fmt47(s)}" data-do="add${s}">+</button></section>`).join('')}</div><small>Pilih + pada tanggal untuk menambah agenda. Klik kuliah untuk melihat detail. Agenda pribadi tetap ada saat kamu ganti blok.</small></div></div></section>`
 }
 function form47(id){
 const arr=events47(),x=arr.find(x=>x.id===id),e=x||{title:'',date:['home','guest'].includes(route)?day47():chosen47,time:'09:00',minutes:60,kind:'Tugas',notes:''}
-popup(x?'Detail agenda':'Tambah agenda',`<form id="calForm47" class="stack"><label>Judul<input required name="title" maxlength="95" value="${safe(e.title)}" placeholder="Misalnya, latihan anamnesis KMS"></label><div class="row"><label>Jenis<select name="kind">${options(['Tugas','Kegiatan'],e.kind)}</select></label><label>Tanggal<input type="hidden" required min="1900-01-01" max="2100-12-31" name="date" value="${e.date}"><button id="pick49" type="button" aria-expanded="false" aria-controls="days49"></button></label></div><div hidden id="days49"></div><div class="row"><label>Mulai (WITA)<input type="time" required name="time" value="${e.time}"></label><label>Durasi (menit)<input type="number" required name="minutes" min="1" max="1440" value="${e.minutes}"></label></div><label>Catatan<textarea name="notes" maxlength="800">${safe(e.notes)}</textarea></label><button class="btn primary">Simpan agenda</button><button type="button" class="btn" id="google47">Tambahkan ke Google Calendar ↗</button><small>Google akan membuka salinan untuk kamu simpan. Perubahan berikutnya tidak tersinkron otomatis.</small>${x?'<button type="button" data-do="del'+id+'">Hapus agenda</button>':''}</form>`)
+popup(x?'Detail agenda':'Tambah agenda',`<form id="calForm47" class="stack"><label>Judul<input required name="title" maxlength="95" value="${safe(e.title)}" placeholder="Misalnya, latihan anamnesis KMS"></label><div class="row"><label>Jenis<select name="kind">${options(['Tugas','Kegiatan'],e.kind)}</select></label><label>Tanggal<input type="hidden" required min="1900-01-01" max="2100-12-31" name="date" value="${e.date}"><button id="pick49" type="button" aria-expanded="false" aria-controls="days49"></button></label></div><div hidden id="days49"></div><div class="row"><label>Mulai (WITA)<input type="time" required name="time" value="${e.time}"></label><label>Durasi (menit)<input type="number" required name="minutes" min="1" max="1440" value="${e.minutes}"></label></div><label>Catatan<textarea name="notes" maxlength="800">${safe(e.notes)}</textarea></label><button class="btn primary">Simpan agenda</button>${state.googleConnected?'<small>Perubahan agenda ini ikut tersinkron ke Google Calendar.</small>':'<button type="button" class="btn" id="google47">Tambahkan ke Google Calendar ↗</button><small>Hubungkan Google Calendar di My Calendar untuk menyimpan otomatis.</small>'}${x?'<button type="button" data-do="del'+id+'">Hapus agenda</button>':''}</form>`)
 const form=$('#calForm47');picker49(form)
 function commit(google){
 if(!form.reportValidity())return
@@ -994,9 +1093,20 @@ window.open('https://calendar.google.com/calendar/render?'+params,'_blank','noop
 if(x)Object.assign(x,v);else arr.push({...v,id:String(Date.now()),done:false})
 chosen47=v.date;filter47='Semua';saveCalendar();go(route==='home'?'home':'calendar')}
 form.onsubmit=e=>{e.preventDefault();commit(false)}
-$('#google47').onclick=()=>commit(true)
+if($('#google47'))$('#google47').onclick=()=>commit(true)
 }
 function action47(id){
+if(id==='googleConnect'){location.assign(accountPath+'/login?return=%2Fruang-belajar%2F&calendar=1');return true}
+if(id==='googleSync'){googleSync();return true}
+if(id==='googleDisconnect'){
+ popup('Putuskan Google Calendar?','<p>Agenda yang sudah tersimpan di Google tetap ada.</p>'+btn('Putuskan','googleDisconnectYes')+btn('Batal','close',true))
+ return true
+}
+if(id==='googleDisconnectYes'){
+ fetch(calendarURL,{method:'DELETE'}).then(r=>{if(!r.ok)throw Error();state.googleConnected=false;googleState='disconnected';googleEvents=[];modal.close();render()}).catch(()=>popup('Koneksi belum terputus',btn('Coba lagi','googleDisconnectYes')))
+ return true
+}
+if(id.startsWith('gcal')){googleDetail(id);return true}
 if(id==='calToday49'){chosen47=day47();filter47='Semua';go('calendar');return true}
 
 if(['home','guest'].includes(route)&&id.startsWith('erase')){const list=events47(),i=list.findIndex(x=>x.id===id.slice(5));if(i>=0)list.splice(i,1);saveCalendar();go('home');return true}
@@ -1016,13 +1126,14 @@ else if(id==='today47')chosen47=day47()
 else if(/^(next|prev)M?47$/.test(id)){const n=id.startsWith('next')?1:-1;chosen47=mode47==='month'||id.includes('M')?month47(n):shift47(chosen47,n*(mode47==='day'?1:7))}
 else return false
 render()
+if(route==='calendar'&&googleRange!==month47(0))scheduleGoogle()
 }else return false
 return true}
 
 document.addEventListener('change',e=>{if(e.target.id==='filter47'){filter47=e.target.value;render()}})
 function agenda47(){
  const rows=combined48().filter(x=>x.date===day47()).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'))
- return '<div class="daily49">'+(rows.map(x=>`<button class="slot49" title="${safe(x.title).replaceAll('"','&quot;')}" data-do="${x.kind==='Kuliah'?x.id:'edit'+x.id}"><time>${x.time||'Tanpa jam'}</time><span><small>${x.kind}${x.done?' · Selesai':''}</small><strong>${safe(x.title)}</strong></span>›</button>`).join('')||'<button class="slot49" data-do="new47"><span>Belum ada agenda hari ini<small>+ Tambah tugas atau kegiatan</small></span></button>')+'</div>'
+ return '<div class="daily49">'+(rows.map(x=>`<button class="slot49" title="${safe(x.title).replaceAll('"','&quot;')}" data-do="${['Kuliah','Google'].includes(x.kind)?x.id:'edit'+x.id}"><time>${x.time||'Tanpa jam'}</time><span><small>${x.kind}${x.done?' · Selesai':''}</small><strong>${safe(x.title)}</strong></span>›</button>`).join('')||'<button class="slot49" data-do="new47"><span>Belum ada agenda hari ini<small>+ Tambah tugas atau kegiatan</small></span></button>')+'</div>'
 }
 function picker49(form){
  const input=form.elements.date,trigger=form.querySelector('#pick49'),grid=form.querySelector('#days49')
@@ -1080,7 +1191,7 @@ if(['ArrowDown','ArrowUp'].includes(e.key)&&!out.hidden){e.preventDefault();cons
 document.addEventListener('click',e=>{const o=$('#results47');if(o)o.hidden=!e.target.closest('.search47')||!$('#global47').value.trim()})
 function jump47(j){
 const r=matches47[j], [i,t,l,k]=r
-if(i==='calendar'){if(k)chosen47=l;go(i);if(k?.startsWith('lecture48-'))open48(k);else if(k)form47(k);return}
+if(i==='calendar'){if(k)chosen47=l;go(i);if(k?.startsWith('lecture48-'))open48(k);else if(k?.startsWith('gcal'))googleDetail(k);else if(k)form47(k);return}
 if(i==='grade'){if(!signed)return go('login');if(k)state.sem=k;gradeSheet='report';go('grade');return}
 if(typeof i==='string')return go(i)
 pending47=l==='Fitur belajar'||l==='Menu'?null:r;go('feature'+i)
@@ -1129,7 +1240,7 @@ case 'calendar':return calendar47()
 case 'home':return dashboard()
 case 'features':return catalogue()
 case 'grade':return gradeView()
-case 'account':return `<div class="stack"><h1>Pengaturan akun</h1><div class="panel row"><div class="account-person">${avatar53(person().username,googlePicture)}<div><small>Akun Google</small><h3 class="wrap3">@${esc(person().username)}</h3><p class="wrap3">${esc(person().uni)}</p><p>${person().role}${person().role==='Mahasiswa'?' · Semester '+person().semester:''}</p>${link("Edit profil","editProfile")}${googlePicture?"":link("Muat foto dari Google","googlePicture53")}</div></div>${btn('Keluar','logout',true)}</div><h3>Tampilan</h3>${themeOptions()}<h3>Progres belajar</h3><p>Profil, agenda pribadi, rapor, dan rekap nilai mengikuti akun Ruang Belajar.</p>${link('Kembali ke Dashboard','home')}</div>`
+case 'account':return `<div class="stack"><h1>Pengaturan akun</h1><div class="panel row"><div class="account-person">${avatar53(person().username,googlePicture)}<div><small>Akun Google</small><h3 class="wrap3">@${esc(person().username)}</h3><p class="wrap3">${esc(person().uni)}</p><p>${person().role}${person().role==='Mahasiswa'?' · Semester '+person().semester:''}</p><div class="profile-actions">${link("Edit profil","editProfile")}${googlePicture?"":link("Muat foto dari Google","googlePicture53")}</div></div></div>${btn('Keluar','logout',true)}</div><h3>Tampilan</h3>${themeOptions()}<h3>Progres belajar</h3><p>Profil, agenda pribadi, rapor, dan rekap nilai mengikuti akun Ruang Belajar.</p>${link('Kembali ke Dashboard','home')}</div>`
 case 'rank':return header46('Peringkat',[['Peringkat']])+rank53()
 }}
 function switchAuth(id){
@@ -1285,7 +1396,7 @@ if(id==='resolve'){resolveConflict();return}
 if(id==='retrySync'){flush();return}
 if(['login','signup'].includes(id)&&['login','signup'].includes(route)&&!reduce.matches){switchAuth(id);return}
 if(['landing','login','signup','guest'].includes(id)){go(id);return}
-if(navs.some(r=>r[0]===id)||id==='account'){go(id);return}
+if(navs.some(r=>r[0]===id)||id==='account'){go(id);if(id==='calendar')scheduleGoogle();return}
 if(/^feature\d+$/.test(id)){go(id);return}
 if(id==='close'){modal.close();return}
 if(id==='editProfile'){editing=true;go('profile');return}
@@ -1348,8 +1459,10 @@ function start(){
     loadState(user)
     if(!signed)return
     loadVisits53()
+    scheduleGoogle()
     if(modal.open)modal.close()
     if(!state.profile) go('profile')
+    else if(new URLSearchParams(location.search).has('calendar'))go('calendar')
     else if(['landing','signup','login','guest'].includes(route))go('home')
     else if(!$('#reader'))render()
     else {

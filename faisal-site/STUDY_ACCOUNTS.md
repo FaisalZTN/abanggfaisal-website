@@ -19,6 +19,13 @@ Saat masuk, browser memulihkan data akun atau mengunggah profil lokal lama jika 
 
 ### My Calendar dan Rapor Akademik
 
-GET dashboard juga mengembalikan `planner`. PUT `/api/study-account?scope=planner` memakai sesi Google Latihan Soal dan menyimpan agenda pribadi serta mata kuliah rapor di `quiz_progress` dengan kunci `planner:<hash pengguna>`. Revisi terpisah dari CBT dan profil. Batas satu permintaan 512 KiB. Tidak ada migrasi D1 atau izin Google tambahan. Jadwal kuliah tetap berasal dari blok aktif. Ekspor Google Calendar tetap manual.
+GET dashboard juga mengembalikan `planner`. PUT `/api/study-account?scope=planner` memakai sesi Google Latihan Soal dan menyimpan agenda pribadi serta mata kuliah rapor di `quiz_progress` dengan kunci `planner:<hash pengguna>`. Revisi terpisah dari CBT dan profil. Batas satu permintaan 512 KiB. Tidak ada migrasi D1 untuk data agenda dan rapor. Jadwal kuliah tetap berasal dari blok aktif.
 
 Saat perangkat pertama kali membuka versi ini, browser menggabungkan agenda dan rapor lokal milik akun tersebut dengan salinan server. Agenda tamu tetap lokal. Perubahan independen digabung berdasarkan ID agenda atau pasangan semester dan kode mata kuliah. Jika dua perangkat mengubah entri yang sama, pengguna memilih versi yang dipertahankan lewat Tinjau. Perubahan tertunda dicoba lagi saat jaringan kembali atau halaman dibuka ulang.
+
+
+### Google Calendar
+
+Di My Calendar, pengguna memilih Hubungkan Google Calendar dan memberikan izin `calendar.events.owned` untuk kalender utama. Gunakan akun Google yang sama dengan akun Ruang Belajar. Calendar API perlu aktif pada proyek OAuth dan layar izin perlu mengizinkan scope ini bagi pengguna yang dituju. Callback memakai URL yang sudah terdaftar. Server mengenkripsi refresh token dengan kunci dari secret OAuth dan menghapus token tersimpan saat koneksi diputus. Event yang sudah tersalin tetap ada.
+
+Agenda Google pada rentang bulan yang sedang dibuka tampil di My Calendar dan bisa dibuka di Google untuk diedit. Agenda pribadi Ruang Belajar disalin ke kalender utama, termasuk perubahan waktu, judul, catatan, dan penghapusan. Perubahan Google pada salinan tersebut ditarik kembali saat sinkronisasi. Jika keduanya mengubah entri yang sama, edit Ruang Belajar yang belum terkirim diprioritaskan, kecuali Google sudah menghapus salinannya. Sinkronisasi berjalan saat Ruang Belajar dibuka, saat agenda tersimpan, dan saat tab aktif. Koneksi ini tidak menyalin kuliah bawaan blok.
