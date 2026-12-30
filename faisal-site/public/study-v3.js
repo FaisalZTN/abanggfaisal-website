@@ -407,7 +407,7 @@ function mount(i){
   const path=paths[i]
   const section=path.startsWith('#')
   const prefix=i===0 || i===9 ? blockPaths[state.block] : ''
-  const url=base+prefix+(section?'?tampilan=blok':'')+path
+  const url=base+(section && !prefix ? 'materi/' : prefix)+path
   let requested=pending47
   pending47=null
   busyFrame(frame)
@@ -1027,7 +1027,7 @@ return `<header class="sticky v2-nav"><nav class="row top v2-shell" aria-label="
 <div class="v2-shell v2-sections">
  <section class="v2-proof v2-reveal" aria-label="Ringkasan materi">${metrics.map(([val,desc,accent])=>`<div class="v2-metric"><b${accent?' class="is-accent"':''}>${val}</b><span>${desc}</span></div>`).join('')}</section>
  <section id="fitur" class="v2-clusters-sec v2-reveal">
-  <div class="v2-sec-head"><div><span class="v2-eyebrow">SEMUA ALAT DI SATU TEMPAT</span><h2>Tiga alur belajar yang saling terhubung</h2></div><a class="materi v2-materi" href="?tampilan=blok">Jadwal, katalog, dan materi blok &nbsp;→</a></div>
+  <div class="v2-sec-head"><div><span class="v2-eyebrow">SEMUA ALAT DI SATU TEMPAT</span><h2>Tiga alur belajar yang saling terhubung</h2></div><a class="materi v2-materi" href="/ruang-belajar/materi/">Jadwal, katalog, dan materi blok &nbsp;→</a></div>
   <div class="v2-clusters">${clusters.map(([label,desc,idxs])=>`<article class="v2-cluster"><span class="v2-eyebrow">${label}</span><p>${desc}</p><div class="v2-cluster-list">${idxs.map(i=>`<button class="v2-tool" data-do="feature${i}">${icon(features[i][2])}<span><b>${features[i][0]}</b><small>${features[i][1]}</small></span>${icon('chevron-right')}</button>`).join('')}</div></article>`).join('')}</div>
  </section>
  <section id="cara-kerja" class="v2-showcase v2-reveal">
@@ -1467,7 +1467,7 @@ function dashboard(){
  return `${head3(true)}${search47()}<div class="today4 v2-today"><section class="sky dashboard v2-osce-hero"><div class="meta">Belajar OSCE &nbsp;/&nbsp; Skill Lab 4</div><h2>Pemeriksaan telinga</h2><p>6 dari 10 langkah selesai</p>${segMeter(6,10)}<div class="v2-hero-btn-wrap"><button class="btn primary" data-do="feature1">Lanjutkan latihan &nbsp;→</button></div></section><section class="panel plan4 v2-agenda-card"><div class="row"><h3>Agenda hari ini <small>· WITA</small></h3>${link('Kalender','calToday49')}</div>${agenda47()}<button class="row recap-link" data-do="showReport"><span>Rekap nilai</span><b>${stats(state.records).gpa} · IPK &nbsp; ›</b></button></section></div><div class="v2-feat-head"><h2 class="feature-heading">Fitur belajar</h2></div>${grid(false,false)}${materiBar(false)}`
 }
 function catalogue(){return header46('Fitur belajar',[['Fitur belajar']])+`<section class="wide46">${head3(false)}${grid(false,false)}<h2 class="sep">Materi blok</h2>${grid(true,false)}${materialLink()}</section>`}
-function materialLink(){return `<a class="materi" href="/ruang-belajar/${blockPaths[state.block]}?tampilan=blok">Semua materi blok dan tutorial</a>`}
+function materialLink(){return `<a class="materi" href="/ruang-belajar/${blockPaths[state.block]||'materi/'}">Semua materi blok dan tutorial</a>`}
 function content(){
  if(!signed&&route!=='guest')return dashboard()
  if(route.startsWith('feature')&&route!=='features')return toolView(+route.slice(7));if(route==='guest')return dashboard();
