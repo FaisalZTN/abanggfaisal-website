@@ -396,11 +396,12 @@ test('Dashboard sync uses the study session, isolates accounts and preserves CBT
   assert.equal((await enter('a','yes')).status,400);
   assert.equal((await (await enter('a')).json()).self.visits,1);
   assert.equal((await (await enter('b')).json()).self.visits,1);
-  assert.equal((await (await enter('c')).json()).rows.length,0);
-  assert.equal((await enter('a',true)).status,200);
+  assert.equal((await (await enter('c')).json()).rows.length,1);
   assert.equal((await (await enter('c')).json()).rows[0].name,'student');
   assert.equal((await enter('a',false)).status,200);
   assert.equal((await (await enter('c')).json()).rows.length,0);
+  assert.equal((await enter('a',true)).status,200);
+  assert.equal((await (await enter('c')).json()).rows[0].name,'student');
   sql.close();
 });
 

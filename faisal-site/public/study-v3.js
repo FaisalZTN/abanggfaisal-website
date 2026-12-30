@@ -661,7 +661,107 @@ document.body.innerHTML=`<div id="wave43" aria-hidden="true"></div><div id="stat
     <circle cx="12" cy="16" r="1" />
     <path d="M8 11v-4a4 4 0 0 1 8 0v4" />
   </g>
-</symbol></svg><div id="app"></div><dialog id="modal"></dialog>`
+</symbol>
+<symbol id="cards" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.604 7.197l7.138 -3.109a.96 .96 0 0 1 1.27 .527l4.924 11.902a1 1 0 0 1 -.514 1.304l-7.137 3.109a.96 .96 0 0 1 -1.271 -.527l-4.924 -11.903a1 1 0 0 1 .514 -1.304z" />
+    <path d="M15 4h1a1 1 0 0 1 1 1v3.5" />
+    <path d="M20 6c.264 .112 .52 .217 .768 .315a1 1 0 0 1 .53 1.311l-2.298 5.374" />
+  </g>
+</symbol>
+<symbol id="cloud-rain" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 18a4.6 4.4 0 0 1 0 -9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7" />
+    <path d="M11 13v2m0 3v2m4 -5v2m0 3v2" />
+  </g>
+</symbol>
+<symbol id="trophy" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 21l8 0" />
+    <path d="M12 17l0 4" />
+    <path d="M7 4l10 0" />
+    <path d="M17 4v8a5 5 0 0 1 -10 0v-8" />
+    <path d="M5 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+    <path d="M19 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  </g>
+</symbol>
+<symbol id="flame" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.621 -2.333 5.588c0 3.704 3.134 6.706 7 6.706s7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235z" />
+  </g>
+</symbol>
+<symbol id="moon" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+  </g>
+</symbol>
+<symbol id="sunrise" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 17h1m16 0h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7m-9.7 5.7a4 4 0 0 1 8 0" />
+    <path d="M3 21l18 0" />
+    <path d="M12 9v-6l3 3m-6 0l3 -3" />
+  </g>
+</symbol>
+<symbol id="clock" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 3" />
+  </g>
+</symbol>
+<symbol id="award" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="9" r="6" />
+    <path d="M12 15l3.4 5.89l1.598 -3.233l3.598 .232l-3.4 -5.889" />
+    <path d="M6.802 12l-3.4 5.89l3.598 -.233l1.598 3.232l3.4 -5.889" />
+  </g>
+</symbol>
+<symbol id="sparkles" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z" />
+  </g>
+</symbol>
+<symbol id="volume" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 8a5 5 0 0 1 0 8" />
+    <path d="M17.7 5a9 9 0 0 1 0 14" />
+    <path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" />
+  </g>
+</symbol>
+<symbol id="volume-off" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 8a5 5 0 0 1 1.912 4.934m-1.377 2.602a5 5 0 0 1 -.535 .464" />
+    <path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v5.5m0 4v4a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" />
+    <path d="M3 3l18 18" />
+  </g>
+</symbol>
+<symbol id="globe" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3.6 9h16.8" />
+    <path d="M3.6 15h16.8" />
+    <path d="M11.5 3a17 17 0 0 0 0 18" />
+    <path d="M12.5 3a17 17 0 0 1 0 18" />
+  </g>
+</symbol>
+<symbol id="chevron-down" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 9l6 6l6 -6" />
+  </g>
+</symbol>
+<symbol id="arrow-up" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5l0 14" />
+    <path d="M18 11l-6 -6" />
+    <path d="M6 11l6 -6" />
+  </g>
+</symbol>
+<symbol id="arrow-down" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5l0 14" />
+    <path d="M18 13l-6 6" />
+    <path d="M6 13l6 6" />
+  </g>
+</symbol></svg><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="v3g-fire" x1="0.5" y1="1" x2="0.5" y2="0"><stop offset="0%" stop-color="#dc2626"/><stop offset="48%" stop-color="#fb923c"/><stop offset="100%" stop-color="#fef08a"/></linearGradient><linearGradient id="v3g-crown" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#ca8a04"/><stop offset="55%" stop-color="#facc15"/><stop offset="100%" stop-color="#fef08a"/></linearGradient><linearGradient id="v3g-saturn-back" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#a5b4fc"/></linearGradient><linearGradient id="v3g-saturn-front" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs></svg><div id="app"></div><dialog id="modal"></dialog>`
 const $=s=>document.querySelector(s), app=$('#app'), modal=$('#modal')
 const features=[["Jadwal Kuliah","Waktu, lokasi, dan dosen","calendar-day"],["Belajar OSCE","Modul dan daftar tilik","stethoscope"],["OSCE Live","Anamnesis dengan suara","user"],["Simulasi Station OSCE","Rotasi stasiun dengan timer","checklist"],["Prioritas Ujian","Bobot soal per topik","rb-target"],["Resep Penyakit","Obat dan dosis per penyakit","file-text"],["Generator Resep","Susun dan cetak resep latihan","pencil"],["Latihan Soal / CBT","Soal latihan dan simulasi ujian","book"],["Database SKDI","Tingkat kompetensi penyakit","database"]]
 const paths=['jadwal-lengkap/','belajar-osce/','osce-live/','simulasi-station-osce/','#prioritas-ujian','resep/','generator-resep/','latihan-soal/','skdi/','#kuliah','#arsip-kelas','#sumber-belajar']
@@ -708,9 +808,12 @@ function grid(extra=false,locked=false){
 }
 const unlockCopy={
  features:['Fitur belajar','Masuk gratis dengan akun Google untuk membuka 9 fitur belajar kedokteran, dari OSCE hingga Database SKDI.'],
- calendar:['My Calendar','Masuk gratis dengan akun Google untuk menyinkronkan jadwal WITA, latihan OSCE, CBT, Rapor Akademik, dan Peringkat.'],
+ flashcards:['Flashcard','Masuk gratis dengan akun Google untuk mempelajari deck resmi, deck komunitas, dan membuat deck flashcard pribadi maupun publik.'],
+ focus:['Mode Fokus','Masuk gratis dengan akun Google untuk memakai timer Pomodoro/Deep Work dengan suara hujan dan masuk Leaderboard Fokus.'],
+ customize:['Kustomisasi Profil','Masuk gratis dengan akun Google untuk memilih banner, dekorasi avatar menyala, title, dan badge favoritmu.'],
+ calendar:['My Calendar','Masuk gratis dengan akun Google untuk menyinkronkan jadwal WITA, latihan OSCE, CBT, Rapor Akademik, dan Leaderboard.'],
  grade:['Rekap nilai','Masuk gratis dengan akun Google untuk menyimpan Rapor Akademik, menghitung nilai akhir, dan mensimulasikan IPK.'],
- rank:['Peringkat','Masuk gratis dengan akun Google untuk melacak streak kunjungan harian dan melihat papan peringkat belajar.'],
+ rank:['Leaderboard','Masuk gratis dengan akun Google untuk melacak streak kunjungan, durasi fokus, dan kontribusi flashcard komunitas.'],
  block:['Ganti blok aktif','Masuk gratis dengan akun Google untuk berpindah blok dan menyesuaikan jadwal kuliah, OSCE, serta materi belajar.'],
  request46:['Ajukan usulan','Masuk gratis dengan akun Google untuk mengusulkan fitur atau materi baru ke Ruang Admin.'],
  feedback45:['Kritik dan saran','Masuk gratis dengan akun Google untuk mengirim masukan langsung ke pengelola Ruang Belajar.'],
@@ -731,7 +834,7 @@ const unlockCopy={
 let unlockReturnEl=null
 function unlockModal(key,customTitle){
  unlockReturnEl=document.activeElement instanceof HTMLElement?document.activeElement:null
- const [name,desc]=unlockCopy[key]||[customTitle||'fitur belajar','Masuk gratis dengan akun Google untuk menyinkronkan jadwal WITA, latihan OSCE, CBT, Rapor Akademik, dan Peringkat.']
+ const [name,desc]=unlockCopy[key]||[customTitle||'fitur belajar','Masuk gratis dengan akun Google untuk menyinkronkan jadwal WITA, latihan OSCE, CBT, Rapor Akademik, Mode Fokus, Flashcard, dan Leaderboard.']
  modal.classList.add('v2-unlock-dialog')
  modal.innerHTML=`<div class="v2-unlock-head"><span class="v2-unlock-badge">${icon('lock')}<span>Fitur akun gratis</span></span><button class="v2-unlock-x" data-do="close" aria-label="Tutup">${icon('x')}</button></div>
  <h2 class="v2-unlock-title">Buka ${esc(name)} &amp; seluruh fitur belajar</h2>
@@ -1053,7 +1156,7 @@ return `<div role="main" class="v2-auth"><header class="v2-auth-top row">${link(
  <div class="v2-auth-guest"><button class="btn v2-btn-full" data-do="guest">Lanjut sebagai tamu</button><small>Progres tamu hanya tersimpan di browser ini.</small></div>
 </section>
 <div class="v2-auth-legal"><a href="/ruang-belajar/privasi/">Kebijakan Privasi</a><span aria-hidden="true">·</span><button data-do="terms">Ketentuan Penggunaan</button></div></div>`}
-const navs=[['home','Dashboard','home'],['features','Fitur belajar','book-open'],['calendar','My Calendar','calendar-day'],['grade','Rekap nilai','file-text'],['rank','Peringkat','rb-target']]
+const navs=[['home','Dashboard','home'],['features','Fitur belajar','book-open'],['flashcards','Flashcard','cards'],['focus','Mode Fokus','cloud-rain'],['calendar','My Calendar','calendar-day'],['grade','Rekap nilai','file-text'],['rank','Leaderboard','trophy']]
 const fire43='/study-flame.png'
 let visit43
 function mark43(){
@@ -1097,21 +1200,504 @@ function avatar53(name,picture,cls='profile-avatar'){
  return `<span class="${cls}" aria-hidden="true"><b>${initial}</b>${src?`<img alt="" referrerpolicy="no-referrer" src="${esc(src)}">`:''}</span>`
 }
 document.addEventListener('error',e=>{if(e.target.matches?.('.profile-avatar img'))e.target.remove()},true)
-function rank53(){
- const board=visitBoard
- if(!board)return '<section class="wide46 board46 v2-inner-page"><h1>Peringkat kunjungan</h1><p role="status">Memuat peringkat…</p></section>'
- if(board.error)return '<section class="wide46 board46 v2-inner-page"><h1>Peringkat kunjungan</h1><p>Peringkat belum bisa dimuat. Periksa koneksi dan coba lagi.</p>'+btn('Coba lagi','rankRetry53')+'</section>'
- const fmtInt=n=>Number(n||0).toLocaleString('id-ID')
- const top3=board.rows.slice(0,3)
- const podium=top3.length?`<div class="v2-podium" aria-label="Tiga besar peringkat">${top3.map((r,i)=>`<article class="v2-podium-card${i===0?' is-first':''}${r.self?' is-self':''}"><div class="v2-podium-top"><span class="v2-rank-badge">#${i+1}</span><span class="v2-podium-streak">${r.streak?flame45(level45(r.streak)):''} ${fmtInt(r.streak)} hari</span></div><div class="v2-podium-user">${avatar53(r.name,r.picture)}<div><strong title="@${esc(r.name)}">@${esc(r.name)}${r.self?' · Kamu':''}</strong><small>${fmtInt(r.visits)} hari aktif</small></div></div></article>`).join('')}</div>`:''
- const body=board.rows.map((r,i)=>`<tr class="${r.self?'self46':''}"><td>#${i+1}</td><td><span class="rank-person">${avatar53(r.name,r.picture)}<span title="@${esc(r.name)}">@${esc(r.name)}${r.self?' · Kamu':''}</span></span></td><td>${fmtInt(r.visits)} hari</td><td>${r.streak?flame45(level45(r.streak)):''} ${fmtInt(r.streak)} hari</td></tr>`).join('')
- const statusPill=board.self.publish?'<span class="v2-status-pill is-active">Tampil di peringkat · Aktif</span>':'<span class="v2-status-pill">Mode privat · Tersembunyi</span>'
- return `<section class="wide46 board46 v2-inner-page"><div class="row v2-page-head"><div><h1>Peringkat kunjungan</h1><p>Diurutkan berdasarkan jumlah hari aktif (WITA). Jika sama, pengguna dengan streak lebih panjang berada di atas.</p></div>${statusPill}</div>
- ${podium}
- <div class="card43 rank-table"><table aria-label="Peringkat kunjungan"><thead><tr><th>Posisi</th><th>Nama pengguna</th><th>Kunjungan</th><th>Streak</th></tr></thead><tbody>${body||'<tr><td colspan="4">Belum ada pengguna yang tampil.</td></tr>'}</tbody></table></div>
- <div class="row v2-rank-foot"><p>Kunjungan dihitung satu kali per hari (WITA). ${board.self.publish?'Username dan foto profilmu hanya terlihat oleh pengguna yang masuk.':'Baris pribadi hanya terlihat olehmu. Jika memilih tampil, pengguna lain yang masuk dapat melihat username, foto profil, dan aktivitasmu.'}</p>
- ${btn(board.self.publish?'Sembunyikan saya':'Tampilkan saya di peringkat','rankShare53',true)}</div></section>`
+/* ==========================================================================
+   V3 · Leaderboard, Profil Publik & Katalog, Mode Fokus (Hujan), Flashcard
+   ========================================================================== */
+const V3_BANNERS=[
+ {id:'orbit-bumi',name:'Orbit Bumi',group:'Kosmos',src:'/study-banners/orbit-bumi.webp',req:'Gratis · Default',unlock:()=>true},
+ {id:'galaksi-nebula',name:'Galaksi Nebula',group:'Kosmos',src:'/study-banners/galaksi-nebula.webp',req:'Gratis',unlock:()=>true},
+ {id:'monitor-ekg',name:'Monitor EKG Klinis',group:'Kedokteran',src:'/study-banners/monitor-ekg.webp',req:'Gratis',unlock:()=>true},
+ {id:'anatomi-tengkorak',name:'Anatomi Tengkorak',group:'Kedokteran',src:'/study-banners/anatomi-tengkorak.webp',req:'Lulus 1 OSCE / Gratis',unlock:()=>true}
+]
+const V3_FRAMES=[
+ {id:'none',name:'Tanpa Frame',group:'Dasar',req:'Default',unlock:()=>true},
+ {id:'telinga-kucing',name:'Telinga Kucing',group:'Fokus & Fun',req:'Gratis',unlock:()=>true},
+ {id:'orbit-saturnus',name:'Orbit Saturnus',group:'Kosmos',req:'Gratis',unlock:()=>true},
+ {id:'stetoskop',name:'Stetoskop Klinis',group:'Kedokteran',req:'Gratis · 1 OSCE',unlock:()=>true},
+ {id:'headphone',name:'Headphone Fokus',group:'Fokus & Fun',req:'Fokus 5 jam',unlock:s=>(s?.focusMinutes||0)>=300},
+ {id:'api-streak',name:'Api Streak 30h',group:'Streak & Energi',req:'Streak 30 hari',unlock:s=>(s?.streak||0)>=30},
+ {id:'ki-petir',name:'Ki Energy Petir',group:'Streak & Energi',req:'Top 10 Fokus',unlock:s=>(s?.focusMinutes||0)>=600},
+ {id:'ekg-maroon',name:'EKG Maroon',group:'Kedokteran',req:'3 Deck Publik',unlock:s=>(s?.publicDecks||0)>=3},
+ {id:'mahkota-koroner',name:'Mahkota Koroner',group:'Kedokteran',req:'Top 3 Kontributor',unlock:s=>(s?.publicDecks||0)>=5}
+]
+const V3_BADGES=[
+ {id:'api-7',label:'Streak 7 Hari',icon:'flame',tone:'amber'},
+ {id:'api-14',label:'Streak 14 Hari',icon:'flame',tone:'orange'},
+ {id:'api-30',label:'Streak 30 Hari',icon:'flame',tone:'rose'},
+ {id:'morning',label:'Morning Person',icon:'sunrise',tone:'sky'},
+ {id:'night',label:'Night Person',icon:'moon',tone:'indigo'},
+ {id:'fokus-5h',label:'Fokus 5+ Jam',icon:'clock',tone:'cyan'},
+ {id:'osce-1',label:'Lulus OSCE',icon:'award',tone:'blue'},
+ {id:'contrib-1',label:'Kontributor Deck',icon:'cards',tone:'teal'},
+ {id:'contrib-3',label:'3+ Deck Publik',icon:'trophy',tone:'gold'}
+]
+const V3_TITLES=['Mahasiswa Preklinik','Co-Ass / Koas','Dokter Umum','Pejuang OSCE','Fokus Hunter','Kontributor Komunitas']
+const V3_ADMIN_DECKS=[
+ {id:'admin-ksi-kusta',title:'Kusta (Lepra) & Reaksi Kusta',category:'KSI',author:'Admin · Faisal',visibility:'public',cardCount:6,learnersCount:128,cards:[
+  {front:'Sebutkan 3 tanda kardinal Kusta menurut pedoman WHO & PNPK Kemenkes RI.',back:'1. Lesi kulit hipopigmentasi/eritema disertai hilangnya sensasi (anestesi).\n2. Penebalan saraf tepi disertai gangguan fungsi saraf.\n3. Ditemukan BTA positif pada kerokan jaringan kulit (slit skin smear).'},
+  {front:'Kapan Kusta diklasifikasikan sebagai tipe MB (Multibasiler)?',back:'Bila ditemukan >5 lesi kulit, >1 gangguan saraf tepi, atau hasil pemeriksaan BTA (slit skin smear) positif.'},
+  {front:'Sebutkan regimen MDT-PB dewasa (lama pengobatan & komponen).',back:'Selama 6 bulan (6–9 bulan): Rifampisin 600 mg/bulan (supervisi) + Dapson 100 mg/hari (mandiri).'},
+  {front:'Sebutkan regimen MDT-MB dewasa.',back:'Selama 12 bulan (12–18 bulan): Rifampisin 600 mg/bulan + Klofazimin 300 mg/bulan (supervisi), serta Dapson 100 mg/hari + Klofazimin 50 mg/hari (mandiri).'},
+  {front:'Bedakan Reaksi Kusta Tipe 1 (Reversal) dan Tipe 2 (ENL).',back:'Tipe 1 (hipersensitivitas tipe IV): lesi lama menjadi eritema/edema/hangat, neuritis akut. Tipe 2 (tipe III/ENL): nodul subkutan nyeri baru, demam, artralgia, gejala sistemik.'},
+  {front:'Saraf tepi tersering yang diraba pada skrining Kusta di OSCE?',back:'N. auricularis magnus, N. ulnaris, N. medianus, N. radialis, N. peroneus communis, dan N. tibialis posterior.'}
+ ]},
+ {id:'admin-ksi-tht',title:'THT-BKL High-Yield OSCE',category:'KSI',author:'Admin · Faisal',visibility:'public',cardCount:5,learnersCount:94,cards:[
+  {front:'Sebutkan 4 stadium Otitis Media Akut (OMA) yang tampak pada otoskopi.',back:'1. Oklusi tuba (retraksi MT)\n2. Hiperemis (MT merah & edema)\n3. Supurasi (MT menonjol/bulging)\n4. Perforasi (sekret keluar)\n5. Resolusi.'},
+  {front:'Interpretasi uji Rinne dan Weber pada tuli konduktif telinga kanan.',back:'Rinne kanan negatif (BC > AC), Rinne kiri positif. Weber lateralisasi ke telinga kanan (yang sakit).'},
+  {front:'Tatalaksana awal benda asing baterai kancing di telinga/hidung?',back:'Kegawatdaruratan! Ekstraksi segera tanpa irigasi air (mencegah nekrosis listrik/kimia) dan rujuk Sp.THT-KL bila sulit.'},
+  {front:'Trias klasik Rhinosinusitis Akut Bakterialis menurut panduan klinis?',back:'Gejala persisten >=10 hari tanpa perbaikan, atau gejala berat (>=39°C + sekret purulen >=3 hari), atau double sickening.'},
+  {front:'Manuver diagnostik standar untuk BPPV kanal semisirkularis posterior?',back:'Uji Dix-Hallpike (positif bila muncul nistagmus torsional-upbeat disertai vertigo setelah periode laten).'}
+ ]},
+ {id:'admin-mp2-riset',title:'Metodologi Riset & SKDI',category:'MP II',author:'Admin · Faisal',visibility:'public',cardCount:4,learnersCount:72,cards:[
+  {front:'Apa arti Tingkat Kemampuan SKDI 4A?',back:'Lulusan dokter mampu membuat diagnosis klinik dan melakukan penatalaksanaan penyakit tersebut secara mandiri dan tuntas.'},
+  {front:'Bedakan Sensitivitas dan Spesifisitas uji diagnostik.',back:'Sensitivitas: TP / (TP + FN) — baik untuk skrining (rule out, SnNout). Spesifisitas: TN / (TN + FP) — baik untuk konfirmasi (rule in, SpPin).'},
+  {front:'Desain studi mana yang tepat untuk menghitung Odds Ratio (OR)?',back:'Studi Kasus-Kontrol (Case-Control), karena berangkat dari efek/penyakit lalu menelusuri paparan ke belakang.'},
+  {front:'Operator Boolean mana yang mempersempit hasil pencarian PubMed?',back:'AND — mewajibkan kedua kata kunci muncul bersamaan dalam artikel.'}
+ ]}
+]
+
+let v3LbTab='active', v3LbPeriod='week', v3LbData=null, v3LbLoading=false
+let v3SelfCustom={banner:'orbit-bumi',frame:'none',title:'Mahasiswa Preklinik',pinnedBadges:['api-7','night','contrib-1'],showInLeaderboard:true}
+let v3CustomDraft=null, v3CustomLoaded=false, v3CatalogFilter='all'
+let v3Focus={mode:'pomodoro',focusMin:25,breakMin:5,targetSessions:4,autoBreak:true,phase:'focus',remaining:25*60,running:false,endAt:0,sessionsDone:0,todayMinutes:0,todaySessions:0,weekMinutes:0,weekRank:1,rainAnim:true,rainSoundOn:false,rainProfile:'drizzle',rainVolume:0.35}
+let v3FocusTick=0, v3RainCtx=null, v3RainRaf=0, v3Audio=null
+let v3FcTab='admin', v3FcMyDecks=[], v3FcCommunityDecks=[], v3FcActiveDeck=null, v3FcIdx=0, v3FcFlipped=false, v3FcProgress={}, v3EditorDeck=null, v3EditorSaveTimer=0, v3EditorStatus=''
+try{const savedFc=JSON.parse(localStorage.getItem('rb-v3-fc-progress')||'{}');if(savedFc&&typeof savedFc==='object')v3FcProgress=savedFc}catch{}
+try{const savedCustom=JSON.parse(localStorage.getItem('rb-v3-custom')||'null');if(savedCustom)v3SelfCustom={...v3SelfCustom,...savedCustom}}catch{}
+
+const bannerSrc=id=>(V3_BANNERS.find(b=>b.id===id)||V3_BANNERS[0]).src
+const badgeById=id=>V3_BADGES.find(b=>b.id===id)
+const fmtMins=m=>{const n=Math.max(0,Math.round(m||0)),h=Math.floor(n/60),r=n%60;return h?`${h}j ${String(r).padStart(2,'0')}m`:`${r}m`}
+
+function v3AvatarLayers(frame){
+ if(!frame||frame==='none')return {back:'',front:''}
+ if(frame==='api-streak')return {
+  back:`<span class="v3-deco v3-deco-back v3-deco-fire-back" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="f1" d="M50 4c8 12 19 14 23 28 7-7 15 3 13 18 5 11-2 29-15 38-9 6-33 6-42 0C16 79 9 61 14 50c-2-15 6-25 13-18 4-14 15-16 23-28z" fill="url(#v3g-fire)"/></svg></span>`,
+  front:`<span class="v3-deco v3-deco-front v3-deco-fire-front" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="f-rim" d="M18 66c4 15 16 24 32 24s28-9 32-24c-5 10-16 16-32 16s-27-6-32-16z" fill="#fb923c" opacity=".92"/></svg><i class="ember e1"></i><i class="ember e2"></i><i class="ember e3"></i></span>`
+ }
+ if(frame==='ki-petir')return {
+  back:`<span class="v3-deco v3-deco-back v3-deco-ki-back" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 2l8 16 18-7-5 18 20 5-14 13 15 12-18 4 8 18-19-6-6 18-10-15-17 9 4-19-19-4 13-13-14-14 19-3-5-18 17 8z" fill="rgb(2 132 199 / 45%)" stroke="#38bdf8" stroke-width="2.6" stroke-linejoin="round"/></svg></span>`,
+  front:`<span class="v3-deco v3-deco-front v3-deco-ki-front" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="bolt b1" d="M84 14L72 30h9L68 48" fill="none" stroke="#facc15" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path class="bolt b2" d="M18 86l12-16h-9l13-18" fill="none" stroke="#7dd3fc" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`
+ }
+ if(frame==='headphone')return {
+  back:`<span class="v3-deco v3-deco-back v3-deco-hp-back" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M14 52C14 19 30 6 50 6s36 13 36 46" fill="none" stroke="#b4d9fc" stroke-width="7.5" stroke-linecap="round"/></svg></span>`,
+  front:`<span class="v3-deco v3-deco-front v3-deco-hp-front" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="4" y="40" width="15" height="28" rx="7.5" fill="#1e3a8a" stroke="#b4d9fc" stroke-width="2.8"/><rect x="81" y="40" width="15" height="28" rx="7.5" fill="#1e3a8a" stroke="#b4d9fc" stroke-width="2.8"/><path class="w1" d="M-2 46v16" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/><path class="w2" d="M102 46v16" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/></svg></span>`
+ }
+ if(frame==='telinga-kucing')return {
+  back:`<span class="v3-deco v3-deco-back v3-deco-cat-back" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="ear ear-l"><path d="M16 32L18 4l22 14z" fill="#0f172a" stroke="#b4d9fc" stroke-width="2.8" stroke-linejoin="round"/><path d="M20 27L21 11l13 9z" fill="#f472b6"/></g><g class="ear ear-r"><path d="M84 32L82 4L60 18z" fill="#0f172a" stroke="#b4d9fc" stroke-width="2.8" stroke-linejoin="round"/><path d="M80 27L79 11L66 20z" fill="#f472b6"/></g></svg></span>`,
+  front:''
+ }
+ if(frame==='orbit-saturnus')return {
+  back:`<span class="v3-deco v3-deco-back v3-deco-saturn-back" aria-hidden="true"><svg viewBox="0 0 100 100"><g transform="rotate(-22 50 50)"><path d="M 3 50 A 47 16 0 0 1 97 50" fill="none" stroke="url(#v3g-saturn-back)" stroke-width="5.2" stroke-linecap="round"/><path d="M 10 50 A 40 12.5 0 0 1 90 50" fill="none" stroke="#c7d2fe" stroke-width="1.3" opacity=".55"/></g></svg></span>`,
+  front:`<span class="v3-deco v3-deco-front v3-deco-saturn-front" aria-hidden="true"><svg viewBox="0 0 100 100"><g transform="rotate(-22 50 50)"><path d="M 97 50 A 47 16 0 0 1 3 50" fill="none" stroke="url(#v3g-saturn-front)" stroke-width="5.2" stroke-linecap="round"/><path d="M 90 50 A 40 12.5 0 0 1 10 50" fill="none" stroke="#e0f2fe" stroke-width="1.4" opacity=".8"/><circle class="moon" cx="81" cy="62" r="4.8" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.8"/></g><circle class="saturn-star" cx="16" cy="24" r="2.2" fill="#e0f2fe" opacity=".85"/></svg></span>`
+ }
+ if(frame==='stetoskop')return {
+  back:'',
+  front:`<span class="v3-deco v3-deco-front v3-deco-steth-front" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M 18 40 C 12 62, 26 84, 50 84 C 66 84, 78 76, 82 64" fill="none" stroke="#334155" stroke-width="7.2" stroke-linecap="round"/><path d="M 18 40 C 12 62, 26 84, 50 84 C 66 84, 78 76, 82 64" fill="none" stroke="#93c5fd" stroke-width="3.6" stroke-linecap="round"/><path d="M 18 40 C 12 31, 10 24, 13 18" fill="none" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/><path d="M 18 40 C 23 30, 26 24, 24 16" fill="none" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/><circle cx="13" cy="18" r="3" fill="#0f1b47" stroke="#e2e8f0" stroke-width="1.8"/><circle cx="24" cy="16" r="3" fill="#0f1b47" stroke="#e2e8f0" stroke-width="1.8"/><circle cx="18" cy="40" r="3.4" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/><circle cx="83" cy="59" r="9.8" fill="#0f1b47" stroke="#e2e8f0" stroke-width="2.6"/><circle class="steth-dot" cx="83" cy="59" r="4.2" fill="#34d399"/></svg></span>`
+ }
+ if(frame==='ekg-maroon')return {
+  back:`<span class="v3-deco v3-deco-back v3-deco-ekg-back" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#9f1239" stroke-width="5"/><circle cx="50" cy="50" r="46" fill="none" stroke="#f43f5e" stroke-width="1.8" opacity=".9"/></svg></span>`,
+  front:`<span class="v3-deco v3-deco-front v3-deco-ekg-front" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M2 88h20l6-10 7 18 8-26 6 22 6-5h43" fill="none" stroke="#881337" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/><path class="ekg-line" d="M2 88h20l6-10 7 18 8-26 6 22 6-5h43" fill="none" stroke="#fb7185" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/></svg></span>`
+ }
+ if(frame==='mahkota-koroner')return {
+  back:'',
+  front:`<span class="v3-deco v3-deco-front v3-deco-crown" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="crown-body"><path d="M20 78L15 36l22 18L50 18l13 36 22-18-5 42z" fill="url(#v3g-crown)" stroke="#fef08a" stroke-width="2.6" stroke-linejoin="round"/><rect x="20" y="76" width="60" height="12" rx="6" fill="#ca8a04"/><circle class="crown-gem" cx="50" cy="58" r="7.5" fill="#be123c" stroke="#fda4af" stroke-width="2"/></g></svg></span>`
+ }
+ return {back:'',front:''}
 }
+function framedAvatar(name,picture,frame='none',cls='profile-avatar'){
+ const f=frame||'none'
+ const l=v3AvatarLayers(f)
+ return `<span class="v3-avatar-wrap v3-frame-${esc(f)} ${cls==='lg'?'is-lg':''}">${l.back}${avatar53(name,picture,cls==='lg'?'profile-avatar lg':'profile-avatar')}${l.front}</span>`
+}
+function badgeCoins(ids,max=3){
+ const list=(ids||[]).map(badgeById).filter(Boolean).slice(0,max)
+ if(!list.length)return ''
+ return `<span class="v3-badge-tray">${list.map(b=>`<span class="v3-coin tone-${b.tone}" title="${esc(b.label)}" aria-label="${esc(b.label)}">${icon(b.icon)}</span>`).join('')}</span>`
+}
+
+/* ---- Leaderboard (renamed from Peringkat) ---- */
+async function loadLeaderboardV3(tab=v3LbTab,period=v3LbPeriod){
+ v3LbTab=tab;v3LbPeriod=period;v3LbLoading=true
+ const account=key
+ try{
+  const res=await fetch(`${accountPath}/leaderboard?tab=${encodeURIComponent(tab)}&period=${encodeURIComponent(period)}`,{cache:'no-store'})
+  if(!res.ok)throw Error()
+  const data=await res.json()
+  if(account===key){
+   v3LbData=data
+   if(data.self)visitBoard={self:data.self,rows:data.rows}
+  }
+ }catch{
+  if(account===key)v3LbData={error:true,rows:[]}
+ }finally{
+  v3LbLoading=false
+  if(account===key&&route==='rank')render()
+ }
+}
+function rank53(){
+ const data=v3LbData
+ const tabs=[['active','Paling Aktif'],['focus','Mode Fokus'],['contrib','Paling Berkontribusi (Flashcard)']]
+ const periodSel=v3LbTab==='focus'?`<select id="v3LbPeriod" class="v3-select" aria-label="Filter periode"><option value="week"${v3LbPeriod==='week'?' selected':''}>Minggu ini</option><option value="all"${v3LbPeriod==='all'?' selected':''}>Sepanjang waktu</option></select>`:''
+ const header=`<div class="row v2-page-head"><div><h1>Leaderboard</h1><p>Pengguna yang login Google tampil otomatis. Klik baris mana saja untuk melihat profil &amp; kontribusi teman.</p></div>${periodSel}</div>
+ <nav class="tabs43 v3-tabs" aria-label="Kategori leaderboard">${tabs.map(([id,lbl])=>`<button data-do="lbTab-${id}" aria-current="${v3LbTab===id}">${lbl}</button>`).join('')}</nav>`
+ if(!data&&v3LbLoading)return `<section class="wide46 board46 v2-inner-page">${header}<p role="status">Memuat leaderboard…</p></section>`
+ if(!data||data.error)return `<section class="wide46 board46 v2-inner-page">${header}<p>Leaderboard belum bisa dimuat. Periksa koneksi dan coba lagi.</p>${btn('Coba lagi','lbRetry')}</section>`
+ const fmtInt=n=>Number(n||0).toLocaleString('id-ID')
+ const metricVal=r=>v3LbTab==='focus'?fmtMins(r.focusMinutes):v3LbTab==='contrib'?`${fmtInt(r.publicDecks)} deck`:`${fmtInt(r.visits)} hari`
+ const metricSub=r=>v3LbTab==='focus'?`${r.streak} hari streak · ${r.publicDecks} deck`:v3LbTab==='contrib'?`${fmtInt(r.publicCards)} kartu · ${fmtInt(r.learners)} pelajar`:`${r.streak} hari streak · ${fmtMins(r.focusMinutes)} fokus`
+ const colHead=v3LbTab==='focus'?'Total Fokus':v3LbTab==='contrib'?'Kontribusi':'Hari Aktif'
+ const top3=(data.rows||[]).slice(0,3)
+ const podium=top3.length?`<div class="v2-podium v3-podium" aria-label="Tiga besar leaderboard">${top3.map((r,i)=>`<button type="button" class="v2-podium-card v3-podium-btn${i===0?' is-first':''}${r.self?' is-self':''}" data-open-profile="${esc(r.name)}"><div class="v2-podium-top"><span class="v2-rank-badge">#${i+1}</span>${badgeCoins(r.badges,3)}</div><div class="v2-podium-user">${framedAvatar(r.name,r.picture,r.frame)}<div><strong title="@${esc(r.name)}">@${esc(r.name)}${r.self?' · Kamu':''}</strong><small>${metricVal(r)}</small></div></div><span class="v3-podium-meta">${metricSub(r)}</span></button>`).join('')}</div>`:''
+ const rest=(data.rows||[])
+ const body=rest.map((r,i)=>`<tr class="${r.self?'self46':''} v3-lb-row" data-open-profile="${esc(r.name)}" tabindex="0" role="button" aria-label="Lihat profil @${esc(r.name)}"><td>#${i+1}</td><td><span class="rank-person">${framedAvatar(r.name,r.picture,r.frame)}<span class="v3-lb-name"><strong title="@${esc(r.name)}">@${esc(r.name)}${r.self?' · Kamu':''}</strong><small>${esc(r.uni||r.title)}</small></span></span></td><td>${badgeCoins(r.badges,3)||'<span class="muted">—</span>'}</td><td class="v3-num">${metricVal(r)}</td><td class="v3-num">${r.streak?flame45(level45(r.streak)):''} ${fmtInt(r.streak)} hari</td></tr>`).join('')
+ const pub=data.self?.publish!==0
+ const privacyBar=`<div class="row v2-rank-foot v3-privacy-bar"><p>${pub?'Profilmu saat ini tampil di Leaderboard. Kamu bisa menyembunyikannya kapan saja.':'Profilmu saat ini disembunyikan dari pengguna lain (mode privat).'}</p>${btn(pub?'Sembunyikan profil saya':'Tampilkan profil saya','lbTogglePrivacy',true)}</div>`
+ return `<section class="wide46 board46 v2-inner-page">${header}${podium}
+ <div class="card43 rank-table"><table aria-label="Leaderboard Ruang Belajar"><thead><tr><th>Posisi</th><th>Pengguna</th><th>Badge</th><th>${colHead}</th><th>Streak</th></tr></thead><tbody>${body||'<tr><td colspan="5">Belum ada pengguna yang tampil.</td></tr>'}</tbody></table></div>
+ ${privacyBar}</section>`
+}
+
+/* ---- Profil Publik Modal & Katalog Dekorasi/Banner ---- */
+async function openPublicProfile(username){
+ popup('Profil Publik','<p role="status">Memuat profil @'+esc(username)+'…</p>')
+ modal.classList.add('v3-profile-dialog')
+ let p=null
+ try{
+  const res=await fetch(`${accountPath}/profile?user=${encodeURIComponent(username)}`,{cache:'no-store'})
+  if(!res.ok)throw Error()
+  p=await res.json()
+ }catch{
+  const fallback=(v3LbData?.rows||[]).find(r=>r.name===username)
+  if(fallback)p={isSelf:fallback.self,username:fallback.name,uni:fallback.uni,picture:fallback.picture,banner:fallback.banner,frame:fallback.frame,title:fallback.title,pinnedBadges:fallback.badges,stats:{visits:fallback.visits,streak:fallback.streak,focusMinutes:fallback.focusMinutes,publicDecks:fallback.publicDecks},publicDecks:[]}
+ }
+ if(!modal.open)return
+ if(!p){modal.innerHTML=`<div class="row v2-modal-head"><h3>Profil tidak tersedia</h3><button class="v2-unlock-x" data-do="close" aria-label="Tutup">${icon('x')}</button></div><p>Profil ini disembunyikan atau tidak ditemukan.</p>`;return}
+ const decksHtml=(p.publicDecks||[]).length
+  ?(p.publicDecks||[]).map(d=>`<button type="button" class="v3-prof-deck" data-study-deck="${esc(d.id)}"><div><strong>${esc(d.title)}</strong><small>${esc(d.category)} · ${d.cardCount} kartu · ${d.learnersCount||0} pelajar</small></div><span>Pelajari →</span></button>`).join('')
+  :'<p class="muted">Belum ada deck flashcard publik.</p>'
+ const rankPos=(v3LbData?.rows||[]).findIndex(r=>r.name===p.username)
+ const rankPill=rankPos>=0?`<span class="v3-rank-pill">#${rankPos+1} ${v3LbTab==='focus'?'Fokus':v3LbTab==='contrib'?'Kontributor':'Aktif'}</span>`:''
+ const activeFrame=p.frame||'none'
+ modal.innerHTML=`<div class="v3-prof-card v3-live-preview" data-frame="${esc(activeFrame)}">
+  <div class="v3-prof-banner" style="background-image:url(${bannerSrc(p.banner)})">
+   <span class="v3-banner-pill">${esc((V3_BANNERS.find(b=>b.id===p.banner)||V3_BANNERS[0]).name)}</span>
+   <button type="button" class="v3-prof-close" data-do="close" aria-label="Tutup">${icon('x')}</button>
+  </div>
+  <div class="v3-prof-overlap">
+   ${framedAvatar(p.username,p.picture,activeFrame,'lg')}
+   <div class="v3-prof-tray">${badgeCoins(p.pinnedBadges,3)}${rankPill}${p.isSelf?'<button type="button" class="btn v3-edit-btn" data-do="openCustomize">'+icon('sparkles')+'<span>Edit tampilan</span></button>':''}</div>
+  </div>
+  <div class="v3-prof-body">
+   <div class="v3-prof-id"><h2>@${esc(p.username)}</h2><p>${esc(p.title)}${p.uni?' · '+esc(p.uni):''}</p></div>
+   <div class="v3-prof-stats">
+    <div><small>Hari Aktif</small><b>${Number(p.stats?.visits||0).toLocaleString('id-ID')}</b></div>
+    <div><small>Total Fokus</small><b>${fmtMins(p.stats?.focusMinutes||0)}</b></div>
+    <div><small>Kontribusi Publik</small><b>${Number(p.stats?.publicDecks||0).toLocaleString('id-ID')} deck</b></div>
+   </div>
+   <div class="v3-prof-contrib"><h3>Kontribusi flashcard di komunitas (${(p.publicDecks||[]).length})</h3><div class="v3-prof-decks">${decksHtml}</div></div>
+  </div>
+ </div>`
+}
+modal.addEventListener('close',()=>{modal.classList.remove('v3-profile-dialog')})
+
+async function loadSelfCustom(){
+ if(v3CustomLoaded)return
+ try{
+  const res=await fetch(accountPath+'/profile',{cache:'no-store'})
+  if(res.ok){
+   const p=await res.json()
+   v3SelfCustom={banner:p.banner||'orbit-bumi',frame:p.frame||'none',title:p.title||'Mahasiswa Preklinik',pinnedBadges:p.pinnedBadges||[],showInLeaderboard:p.showInLeaderboard!==false}
+   v3SelfCustom.stats=p.stats
+   v3CustomLoaded=true
+  }
+ }catch{}
+ if(!v3CustomDraft)v3CustomDraft=structuredClone(v3SelfCustom)
+ if(route==='customize')render()
+}
+function customizeView(){
+ const d=v3CustomDraft||structuredClone(v3SelfCustom)
+ const stats=d.stats||{visits:visitBoard?.self?.visits||1,streak:visitBoard?.self?.streak||1,focusMinutes:v3Focus.totalMinutes||0,publicDecks:v3FcMyDecks.filter(x=>x.visibility==='public').length}
+ const unlockedCount=V3_FRAMES.filter(f=>f.id!=='none'&&f.unlock(stats)).length+V3_BANNERS.filter(b=>b.unlock(stats)).length
+ const totalItems=V3_FRAMES.filter(f=>f.id!=='none').length+V3_BANNERS.length
+ const decoCards=V3_FRAMES.filter(f=>f.id!=='none')
+ const lbChecked=d.showInLeaderboard!==false
+ return header46('Kustomisasi profil',[['Pengaturan akun','account'],['Kustomisasi']])+`
+ <section class="wide46 v2-inner-page v3-customize">
+  <div class="row v2-page-head"><div><h1>Katalog Dekorasi Avatar &amp; Banner</h1><p>Seluruh item Rp0 — terbuka otomatis dari streak, jam fokus, dan kontribusi belajarmu.</p></div><span class="v2-status-pill is-active">${icon('sparkles')}<span>${unlockedCount} / ${totalItems} Terbuka · Semua Rp0</span></span></div>
+  <div class="v3-cust-split">
+   <div class="v3-cust-preview v3-live-preview">
+    <div class="v3-prof-card is-embedded" data-frame="${esc(d.frame||'none')}">
+     <div class="v3-prof-banner" style="background-image:url(${bannerSrc(d.banner)})"><span class="v3-banner-pill">${esc((V3_BANNERS.find(b=>b.id===d.banner)||V3_BANNERS[0]).name)}</span></div>
+     <div class="v3-prof-overlap">${framedAvatar(person().username,googlePicture,d.frame,'lg')}<div class="v3-prof-tray">${badgeCoins(d.pinnedBadges,3)}</div></div>
+     <div class="v3-prof-body">
+      <div class="v3-prof-id"><h2>@${esc(person().username||'Medstud')}</h2><p>${esc(d.title)}${person().uni?' · '+esc(person().uni):''}</p></div>
+      <div class="v3-prof-stats"><div><small>Hari Aktif</small><b>${stats.visits||0}</b></div><div><small>Total Fokus</small><b>${fmtMins(stats.focusMinutes||0)}</b></div><div><small>Deck Publik</small><b>${stats.publicDecks||0}</b></div></div>
+     </div>
+    </div>
+    <div class="card43 v3-cust-settings">
+     <label>Title profil<select id="v3TitleSel">${V3_TITLES.map(t=>`<option value="${esc(t)}"${d.title===t?' selected':''}>${esc(t)}</option>`).join('')}</select></label>
+     <div><span class="v3-field-label">Badge tampil (${(d.pinnedBadges||[]).length}/3)</span><div class="v3-badge-chips">${V3_BADGES.map(b=>{const on=(d.pinnedBadges||[]).includes(b.id);return `<button type="button" class="v3-bchip${on?' is-on':''}" data-toggle-badge="${b.id}" aria-pressed="${on}">${icon(b.icon)}<span>${esc(b.label)}</span></button>`}).join('')}</div></div>
+     <label class="v3-switch-row" for="v3LbShow"><span><strong>Tampilkan profil di Leaderboard</strong><small>Efek animasi otomatis berhenti saat reduced motion aktif.</small></span><span class="v3-toggle-wrap"><input type="checkbox" id="v3LbShow" class="v3-toggle-input"${lbChecked?' checked':''}><span class="v3-toggle-track" aria-hidden="true"><i class="v3-toggle-knob"></i></span></span></label>
+     <div class="v3-cust-actions"><button type="button" class="btn primary" data-do="saveCustom">Simpan tampilan</button><button type="button" class="btn" data-do="account">Batal</button></div>
+    </div>
+   </div>
+   <div class="v3-cust-catalog">
+    <section class="card43 v3-cat-panel"><div class="v3-cat-head"><h2>Dekorasi Avatar (${decoCards.length} opsi)</h2><button type="button" class="v3-reset-frame${(d.frame||'none')==='none'?' is-active':''}" data-pick-frame="none">Tanpa Frame</button></div><div class="v3-frame-grid">${decoCards.map(f=>{const ok=f.unlock(stats),sel=d.frame===f.id;return `<button type="button" class="v3-frame-item${sel?' is-selected':''}${ok?'':' is-locked-item'}" data-pick-frame="${f.id}">${framedAvatar(person().username||'M',googlePicture,f.id)}<strong>${esc(f.name)}</strong><small>${sel?'Dipakai · '+esc(f.group):ok?'Gratis · Terbuka':esc(f.req)}</small></button>`}).join('')}</div></section>
+    <section class="card43 v3-cat-panel"><div class="v3-cat-head"><h2>Banner Profil 5:2 (${V3_BANNERS.length} opsi)</h2><span class="v3-cat-sub">Rasio 5:2 · 1px outline netral</span></div><div class="v3-banner-grid">${V3_BANNERS.map(b=>`<button type="button" class="v3-banner-item${d.banner===b.id?' is-selected':''}" data-pick-banner="${b.id}"><span class="v3-banner-thumb" style="background-image:url(${b.src})"></span><strong>${esc(b.name)}</strong><small>${esc(b.group)} · ${d.banner===b.id?'Dipakai':esc(b.req)}</small></button>`).join('')}</div></section>
+   </div>
+  </div>
+ </section>`
+}
+
+/* ---- Mode Fokus (Pomodoro / Deep Work / Kustom + Suara & Animasi Hujan) ---- */
+function ensureRainAudio(){
+ if(v3Audio)return v3Audio
+ const Ctx=window.AudioContext||window.webkitAudioContext
+ if(!Ctx)return null
+ const ctx=new Ctx(),len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),data=buf.getChannelData(0)
+ let last=0
+ for(let i=0;i<len;i++){const white=Math.random()*2-1;last=(last+0.04*white)/1.04;data[i]=last*3.2}
+ const src=ctx.createBufferSource();src.buffer=buf;src.loop=true
+ const filter=ctx.createBiquadFilter();filter.type='bandpass';filter.frequency.value=900;filter.Q.value=0.6
+ const gain=ctx.createGain();gain.gain.value=0
+ src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);src.start()
+ v3Audio={ctx,filter,gain}
+ return v3Audio
+}
+function syncRainAudio(){
+ if(!v3Focus.rainSoundOn){if(v3Audio){v3Audio.gain.gain.setTargetAtTime(0,v3Audio.ctx.currentTime,0.12)}return}
+ const a=ensureRainAudio();if(!a)return
+ if(a.ctx.state==='suspended')a.ctx.resume().catch(()=>{})
+ const prof={drizzle:[750,0.45,0.65],heavy:[1350,0.38,1.0],tin:[2200,1.2,0.55]}[v3Focus.rainProfile]||[900,0.6,0.7]
+ a.filter.frequency.setTargetAtTime(prof[0],a.ctx.currentTime,0.15)
+ a.filter.Q.setTargetAtTime(prof[1],a.ctx.currentTime,0.15)
+ a.gain.gain.setTargetAtTime(v3Focus.rainVolume*prof[2]*0.32,a.ctx.currentTime,0.12)
+}
+function stopRainCanvas(){cancelAnimationFrame(v3RainRaf);v3RainRaf=0}
+function startRainCanvas(){
+ stopRainCanvas()
+ const cv=$('#v3RainCanvas')
+ if(!cv||!v3Focus.rainAnim||reduce.matches||document.hidden)return
+ const ctx=cv.getContext('2d');if(!ctx)return
+ const resize=()=>{cv.width=cv.offsetWidth;cv.height=cv.offsetHeight}
+ resize()
+ const drops=Array.from({length:65},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,l:14+Math.random()*18,v:5+Math.random()*5,o:0.1+Math.random()*0.25}))
+ const draw=()=>{
+  if(!cv.isConnected||!v3Focus.rainAnim||reduce.matches||route!=='focus'){stopRainCanvas();return}
+  ctx.clearRect(0,0,cv.width,cv.height)
+  const dark=document.body.classList.contains('dark')
+  ctx.lineWidth=1
+  for(const d of drops){
+   ctx.strokeStyle=dark?`rgba(180,217,252,${d.o})`:`rgba(23,77,166,${d.o*0.55})`
+   ctx.beginPath();ctx.moveTo(d.x,d.y);ctx.lineTo(d.x-1.6,d.y+d.l);ctx.stroke()
+   d.y+=d.v;d.x-=0.35
+   if(d.y>cv.height){d.y=-d.l;d.x=Math.random()*(cv.width+40)}
+  }
+  v3RainRaf=requestAnimationFrame(draw)
+ }
+ v3RainRaf=requestAnimationFrame(draw)
+}
+async function loadFocusStats(){
+ try{
+  const res=await fetch(accountPath+'/focus',{cache:'no-store'})
+  if(res.ok){
+   const d=await res.json()
+   v3Focus.todayMinutes=d.todayMinutes||0
+   v3Focus.todaySessions=d.todaySessions||0
+   v3Focus.weekMinutes=d.weekMinutes||0
+   v3Focus.weekRank=d.weekRank||1
+   if(route==='focus')render()
+  }
+ }catch{}
+}
+async function recordFocusSession(mins){
+ const m=Math.max(1,Math.min(180,Math.round(mins)))
+ v3Focus.todayMinutes+=m;v3Focus.todaySessions+=1;v3Focus.weekMinutes+=m;v3Focus.sessionsDone+=1
+ try{
+  const res=await fetch(accountPath+'/focus',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:v3Focus.mode,minutes:m,blockIdx:state.block})})
+  if(res.ok){const d=await res.json();v3Focus.todayMinutes=d.todayMinutes;v3Focus.todaySessions=d.todaySessions;v3Focus.weekMinutes=d.weekMinutes}
+ }catch{}
+ showCalToast(`Sesi fokus ${m} menit tercatat ke Leaderboard Fokus.`,false)
+}
+function tickFocusTimer(){
+ clearInterval(v3FocusTick)
+ if(!v3Focus.running)return
+ v3FocusTick=setInterval(()=>{
+  const left=Math.max(0,Math.ceil((v3Focus.endAt-Date.now())/1000))
+  v3Focus.remaining=left
+  const el=$('#v3TimerText'),bar=$('#v3TimerFill')
+  if(el)el.textContent=fmtClock(left)
+  if(bar){const total=(v3Focus.phase==='focus'?v3Focus.focusMin:v3Focus.breakMin)*60;bar.style.transform=`scaleX(${Math.min(1,Math.max(0,1-left/total))})`}
+  if(left<=0){
+   v3Focus.running=false;clearInterval(v3FocusTick)
+   if(v3Focus.phase==='focus'){
+    recordFocusSession(v3Focus.focusMin)
+    if(v3Focus.autoBreak){v3Focus.phase='break';v3Focus.remaining=v3Focus.breakMin*60}
+    else{v3Focus.remaining=v3Focus.focusMin*60}
+   }else{v3Focus.phase='focus';v3Focus.remaining=v3Focus.focusMin*60}
+   if(route==='focus')render()
+  }
+ },250)
+}
+const fmtClock=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`
+function focusView(){
+ const f=v3Focus,total=(f.phase==='focus'?f.focusMin:f.breakMin)*60
+ const pct=Math.min(1,Math.max(0,1-f.remaining/total))
+ const targetMin=f.targetSessions*f.focusMin,goalPct=Math.min(100,Math.round((f.todayMinutes/Math.max(1,targetMin))*100))
+ const presets=[['pomodoro','Pomodoro 25/5',25,5],['deepwork','Deep Work 50/10',50,10],['custom','Kustom',f.focusMin,f.breakMin]]
+ const customPanel=f.mode==='custom'?`<div class="v3-custom-timer card43">
+  <div class="v3-quick-pills">${[[30,5],[45,15],[60,10],[90,20]].map(([fm,bm])=>`<button type="button" class="v2-rx-pill${f.focusMin===fm&&f.breakMin===bm?' is-active':''}" data-focus-preset="${fm},${bm}">${fm}/${bm}</button>`).join('')}</div>
+  <div class="v3-steppers">
+   <label>Durasi Fokus (mnt)<input type="number" id="v3FocusMin" min="10" max="120" value="${f.focusMin}"></label>
+   <label>Istirahat (mnt)<input type="number" id="v3BreakMin" min="3" max="30" value="${f.breakMin}"></label>
+   <label>Target Sesi<input type="number" id="v3TargetSes" min="1" max="8" value="${f.targetSessions}"></label>
+  </div>
+  <label class="v3-switch-row compact" for="v3AutoBreak"><span>Auto-mulai istirahat</span><span class="v3-toggle-wrap"><input type="checkbox" id="v3AutoBreak" class="v3-toggle-input"${f.autoBreak?' checked':''}><span class="v3-toggle-track" aria-hidden="true"><i class="v3-toggle-knob"></i></span></span></label>
+ </div>`:''
+ return header46('Mode Fokus',[['Mode Fokus']])+`
+ <section class="wide46 v2-inner-page v3-focus-page">
+  <div class="row v2-page-head"><div><h1>Mode Fokus</h1><p>Menit fokusmu tercatat otomatis untuk Leaderboard Fokus &amp; badge waktu belajar.</p></div><button type="button" class="btn v3-rain-toggle" data-do="toggleRainAnim">${icon('cloud-rain')}<span>Animasi hujan: ${f.rainAnim&&!reduce.matches?'Aktif':'Mati'}</span></button></div>
+  <div class="v3-focus-stage${f.mode==='deepwork'?' is-deepwork':''}">
+   <canvas id="v3RainCanvas" class="v3-rain-canvas" aria-hidden="true"></canvas>
+   <div class="v3-focus-inner">
+    <div class="v3-mode-pills" role="tablist" aria-label="Pilih mode fokus">${presets.map(([id,lbl])=>`<button type="button" role="tab" aria-selected="${f.mode===id}" data-focus-mode="${id}" class="${f.mode===id?'is-active':''}">${lbl}</button>`).join('')}</div>
+    ${customPanel}
+    <div class="v3-timer-block">
+     <span class="v2-eyebrow">${f.phase==='focus'?'SESI FOKUS':'WAKTU ISTIRAHAT'} &nbsp;·&nbsp; BLOK ${labels48[state.block]}</span>
+     <div id="v3TimerText" class="v3-timer-num">${fmtClock(f.remaining)}</div>
+     <p>${f.phase==='focus'?`Istirahat ${f.breakMin} menit setelah sesi selesai`:`Kembali fokus setelah istirahat selesai`}</p>
+    </div>
+    <div class="v3-timer-track"><i id="v3TimerFill" style="transform:scaleX(${pct})"></i></div>
+    <div class="v3-timer-controls">
+     <button type="button" class="btn primary" data-do="toggleFocusTimer">${f.running?'Jeda Fokus':'Mulai Fokus'}</button>
+     <button type="button" class="btn" data-do="resetFocusTimer">Reset</button>
+     <button type="button" class="btn" data-do="completeFocusNow">Selesaikan sesi</button>
+    </div>
+    <div class="v3-sound-bar" aria-label="Pengaturan suara hujan">
+     <button type="button" class="v3-sound-btn${f.rainSoundOn?' is-on':''}" data-do="toggleRainSound" aria-pressed="${f.rainSoundOn}">${icon(f.rainSoundOn?'volume':'volume-off')}<span>${f.rainSoundOn?'Suara hujan aktif':'Suara hujan'}</span></button>
+     <div class="v3-sound-modes">${[['drizzle','Gerimis'],['heavy','Hujan Deras'],['tin','Atap Seng']].map(([id,lbl])=>`<button type="button" class="${f.rainProfile===id?'is-active':''}" data-rain-profile="${id}">${lbl}</button>`).join('')}</div>
+     <label class="v3-vol"><span>Vol</span><input type="range" id="v3RainVol" min="0" max="1" step="0.05" value="${f.rainVolume}" aria-label="Volume suara hujan"></label>
+    </div>
+   </div>
+  </div>
+  <div class="v3-focus-stats">
+   <div class="card43"><small>Fokus hari ini</small><b>${fmtMins(f.todayMinutes)}</b><span>${f.todaySessions} sesi selesai</span></div>
+   <div class="card43"><small>Target harian</small><b>${fmtMins(targetMin)}</b><span>${goalPct}% tercapai</span></div>
+   <button type="button" class="card43 v3-stat-link" data-do="lbJumpFocus"><small>Posisi Leaderboard Fokus</small><b>#${f.weekRank}</b><span>Minggu ini · ${fmtMins(f.weekMinutes)} total</span></button>
+  </div>
+ </section>`
+}
+
+/* ---- Flashcard (Admin, Komunitas, Deck Saya + Editor 2-Kolom + Impor Cepat ::) ---- */
+async function loadFlashcardsV3(tab=v3FcTab){
+ v3FcTab=tab
+ if(tab==='admin')return
+ try{
+  const res=await fetch(`${accountPath}/flashcards?tab=${encodeURIComponent(tab)}`,{cache:'no-store'})
+  if(res.ok){
+   const data=await res.json()
+   if(tab==='community')v3FcCommunityDecks=data.decks||[]
+   else v3FcMyDecks=data.decks||[]
+  }
+ }catch{}
+ if(route==='flashcards')render()
+}
+function saveFcProgress(){try{localStorage.setItem('rb-v3-fc-progress',JSON.stringify(v3FcProgress))}catch{}}
+function flashcardsView(){
+ const tabs=[['admin','Dari Admin'],['community','Komunitas'],['mine','Deck Saya']]
+ const list=v3FcTab==='admin'?V3_ADMIN_DECKS:v3FcTab==='community'?v3FcCommunityDecks:v3FcMyDecks
+ if(!v3FcActiveDeck&&list.length)v3FcActiveDeck=list[0]
+ const cardsHtml=list.length?`<div class="v3-deck-grid">${list.map(d=>{
+  const sel=v3FcActiveDeck?.id===d.id
+  return `<article class="v3-deck-card${sel?' is-active':''}"><div class="v3-deck-top"><span class="v3-cat-badge">${esc(d.category)}</span>${d.visibility==='private'?'<span class="v3-vis-badge">Privat</span>':'<span class="v3-vis-badge is-pub">'+icon('globe')+'Publik</span>'}</div>
+  <button type="button" class="v3-deck-open" data-select-deck="${esc(d.id)}"><h3>${esc(d.title)}</h3></button>
+  <div class="v3-deck-bot"><span>${d.cardCount} kartu · ${d.isOwner?`<button type="button" class="link v3-inline-link" data-edit-deck="${esc(d.id)}">Edit</button>`:`<button type="button" class="link v3-inline-link" data-open-profile="${esc(d.author||'Admin')}">${esc(d.author||'Admin')}</button>`}</span><small>${d.learnersCount||0} pelajar</small></div></article>`
+ }).join('')}</div>`:`<div class="card43 v3-empty-box"><p>${v3FcTab==='mine'?'Kamu belum membuat deck flashcard.':'Belum ada deck komunitas yang dipublikasikan.'}</p><button type="button" class="btn primary" data-do="newDeck">+ Buat Deck Pertama</button></div>`
+ let stage=''
+ if(v3FcActiveDeck&&v3FcActiveDeck.cards?.length){
+  const curIdx=Math.min(v3FcIdx,v3FcActiveDeck.cards.length-1),card=v3FcActiveDeck.cards[curIdx]
+  stage=`<section class="card43 v3-review-stage" aria-label="Area belajar flashcard">
+   <div class="row v3-review-head"><span>Sedang dipelajari &nbsp;·&nbsp; <strong>${esc(v3FcActiveDeck.title)}</strong></span><span class="v3-num">Kartu ${curIdx+1} / ${v3FcActiveDeck.cards.length}</span></div>
+   <button type="button" class="v3-flashcard${v3FcFlipped?' is-flipped':''}" data-do="flipCard" aria-label="Klik atau tekan Spasi untuk membalik kartu">
+    <span class="v3-fc-label">${v3FcFlipped?'JAWABAN':'PERTANYAAN'}</span>
+    <span class="v3-fc-text">${esc(v3FcFlipped?card.back:card.front)}</span>
+    <span class="v3-fc-hint">${v3FcFlipped?'Nilai ingatanmu di bawah':'Tekan Spasi atau klik untuk menampilkan jawaban'}</span>
+   </button>
+   <div class="v3-recall-bar">
+    <button type="button" class="btn v3-rate-again" data-rate-card="again">Lagi · 1m</button>
+    <button type="button" class="btn v3-rate-hard" data-rate-card="hard">Sulit · 6m</button>
+    <button type="button" class="btn primary" data-do="flipCard">${v3FcFlipped?'Lihat Pertanyaan':'Tampilkan Jawaban'}</button>
+    <button type="button" class="btn v3-rate-easy" data-rate-card="easy">Mudah · 4h</button>
+   </div>
+  </section>`
+ }
+ return header46('Flashcard',[['Flashcard']])+`
+ <section class="wide46 v2-inner-page v3-fc-page">
+  <div class="row v2-page-head"><div><h1>Flashcard</h1><p>Pelajari deck resmi, jelajahi deck komunitas, atau buat deck sendiri (privat maupun publik).</p></div><button type="button" class="btn primary" data-do="newDeck">+ Buat Deck</button></div>
+  <nav class="tabs43 v3-tabs" aria-label="Sumber flashcard">${tabs.map(([id,lbl])=>`<button data-do="fcTab-${id}" aria-current="${v3FcTab===id}">${lbl}</button>`).join('')}</nav>
+  ${cardsHtml}
+  ${stage}
+ </section>`
+}
+function flashcardEditorView(){
+ const d=v3EditorDeck||(v3EditorDeck={id:'',title:'',category:['KSI','KMS','KNP','MP II'][state.block]||'KSI',visibility:'private',cards:[{front:'',back:''},{front:'',back:''}]})
+ const rows=(d.cards||[]).map((c,i)=>`<div class="v3-ed-row" data-ed-idx="${i}">
+  <div class="v3-ed-row-head"><span class="v3-num">Kartu ${String(i+1).padStart(2,'0')}</span><div class="v3-ed-row-acts"><button type="button" data-ed-move="${i},-1" aria-label="Naikkan kartu ${i+1}">${icon('arrow-up')}</button><button type="button" data-ed-move="${i},1" aria-label="Turunkan kartu ${i+1}">${icon('arrow-down')}</button><button type="button" data-ed-del="${i}" aria-label="Hapus kartu ${i+1}">${icon('trash')}</button></div></div>
+  <div class="v3-ed-cols"><label><span>Sisi Depan (Pertanyaan)</span><textarea data-ed-field="${i},front" rows="2" maxlength="500" placeholder="Tulis pertanyaan atau istilah…">${esc(c.front)}</textarea></label><label><span>Sisi Belakang (Jawaban)</span><textarea data-ed-field="${i},back" rows="2" maxlength="500" placeholder="Tulis jawaban ringkas…">${esc(c.back)}</textarea></label></div>
+ </div>`).join('')
+ return `<section class="wide46 v2-inner-page v3-editor-page">
+  <div class="v3-ed-topbar">
+   <div class="v3-ed-left"><button type="button" class="link" data-do="fcBack">‹ &nbsp;Flashcard</button><small id="v3EdStatus" role="status">${esc(v3EditorStatus||'Draf belum disimpan')}</small></div>
+   <div class="v3-ed-right">
+    <div class="v3-vis-toggle" role="group" aria-label="Visibilitas deck">
+     <button type="button" class="${d.visibility==='private'?'is-active':''}" data-ed-vis="private">${icon('lock')}<span>Privat</span></button>
+     <button type="button" class="${d.visibility==='public'?'is-active':''}" data-ed-vis="public">${icon('globe')}<span>Publik</span></button>
+    </div>
+    <button type="button" class="btn primary" data-do="saveAndStudyDeck">Selesai &amp; Pelajari</button>
+   </div>
+  </div>
+  <div class="v3-ed-meta card43">
+   <label><span>Judul deck</span><input id="v3EdTitle" maxlength="90" placeholder="Contoh: Kusta (Lepra) & Reaksi Kusta · Blok KSI" value="${esc(d.title)}"></label>
+   <label><span>Blok / Kategori</span><select id="v3EdCat">${['KSI','KMS','KNP','MP II','Umum'].map(c=>`<option value="${c}"${d.category===c?' selected':''}>${c}</option>`).join('')}</select></label>
+  </div>
+  <div class="v3-ed-split">
+   <div class="v3-ed-cards">${rows}<button type="button" class="btn v3-add-card-btn" data-do="edAddCard">+ Tambah kartu baru (Ctrl + Enter)</button></div>
+   <section class="card43 v3-bulk-panel" aria-label="Impor cepat catatan">
+    <h2>Impor cepat (::)</h2>
+    <p>Tempel daftar catatan dari Word, Notion, atau Google Docs dengan pemisah <code>::</code> per baris.</p>
+    <textarea id="v3BulkInput" rows="7" placeholder="Tanda kardinal Kusta :: Lesi hipopigmentasi anestesi, penebalan saraf tepi, BTA positif&#10;Regimen MDT-PB :: Rifampisin + Dapson selama 6 bulan"></textarea>
+    <div id="v3BulkCount" class="v3-bulk-count">0 kartu terdeteksi</div>
+    <button type="button" class="btn primary v2-btn-full" data-do="bulkImportCards">Impor ke deck</button>
+   </section>
+  </div>
+ </section>`
+}
+async function saveEditorDeck(silent=false){
+ const d=v3EditorDeck;if(!d)return null
+ const cards=d.cards.filter(c=>c.front.trim()&&c.back.trim())
+ if(!d.title.trim()){v3EditorStatus='Isi judul deck dulu.';if(!silent&&$('#v3EdStatus'))$('#v3EdStatus').textContent=v3EditorStatus;return null}
+ try{
+  const res=await fetch(accountPath+'/flashcards',{method:d.id?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:d.id||undefined,title:d.title.trim(),category:d.category,visibility:d.visibility,cards})})
+  if(!res.ok)throw Error()
+  const out=await res.json()
+  d.id=out.id
+  v3EditorStatus=`Tersimpan (${out.cardCount} kartu)`
+  if($('#v3EdStatus'))$('#v3EdStatus').textContent=v3EditorStatus
+  return {...d,cards,cardCount:cards.length,isOwner:true}
+ }catch{
+  v3EditorStatus='Belum tersimpan · periksa koneksi.'
+  if($('#v3EdStatus'))$('#v3EdStatus').textContent=v3EditorStatus
+  return null
+ }
+}
+const v3RainIO=new IntersectionObserver(entries=>{
+ for(const e of entries){
+  if(route!=='focus')return
+  if(e.isIntersecting)startRainCanvas()
+  else stopRainCanvas()
+ }
+},{threshold:.05})
 function loadVisits53(publish){
  if(visitLoad)return visitLoad
  const change=typeof publish==='boolean'
@@ -1483,7 +2069,7 @@ function getStudyTopics(){
  }).catch(error=>{topicRequest=null;throw error})
  return topicRequest
 }
-const library47=[...features.map(([t,d],i)=>[i,t,'Fitur belajar','',d]),...[['Katalog Kuliah',9],['Arsip Kelas',10],['Sumber Belajar',11],['My Calendar','calendar'],['Rekap Nilai','grade'],['Peringkat','rank']].map(([t,i])=>[i,t,'Menu','',''])]
+const library47=[...features.map(([t,d],i)=>[i,t,'Fitur belajar','',d]),...[['Katalog Kuliah',9],['Arsip Kelas',10],['Sumber Belajar',11],['Flashcard','flashcards'],['Mode Fokus','focus'],['My Calendar','calendar'],['Rekap Nilai','grade'],['Leaderboard','rank']].map(([t,i])=>[i,t,'Menu','',''])]
 let matches47=[],pending47
 function search47(){return `<div class="search47"><div><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input autocomplete="off" type="search" id="global47" placeholder="Cari skenario, penyakit, obat, jadwal, atau fitur…" aria-label="Cari di Ruang Belajar"><kbd>Ctrl K</kbd></div><section hidden id="results47"></section></div>`}
 document.addEventListener('input',async e=>{
@@ -1561,7 +2147,7 @@ function materiBar(locked=false){
 }
 function dashboard(){
  if(!signed){
-  return `<div class="v2-guest-banner" role="region" aria-label="Mode pratinjau tamu"><div class="v2-guest-banner-copy"><span class="v2-preview-pill">Mode pratinjau</span><span>Masuk gratis dengan Google untuk membuka 9 fitur belajar, My Calendar, Rekap nilai, dan Peringkat.</span></div><button class="btn primary v2-banner-cta" data-do="google">Masuk dengan Google</button></div>
+  return `<div class="v2-guest-banner" role="region" aria-label="Mode pratinjau tamu"><div class="v2-guest-banner-copy"><span class="v2-preview-pill">Mode pratinjau</span><span>Masuk gratis dengan Google untuk membuka 9 fitur belajar, Flashcard, Mode Fokus, My Calendar, Rekap nilai, dan Leaderboard.</span></div><button class="btn primary v2-banner-cta" data-do="google">Masuk dengan Google</button></div>
   ${head3(true)}
   <div class="search47 v2-search-locked"><button type="button" class="v2-search-trigger" data-unlock="search" aria-label="Cari fitur atau topik · Masuk dengan Google untuk membuka"><span class="v2-search-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Cari fitur atau topik (masuk dengan Google untuk membuka hasil)…</span></span><kbd>Ctrl K</kbd></button></div>
   <div class="today4 v2-today">
@@ -1586,8 +2172,12 @@ case 'calendar':return calendar47()
 case 'home':return dashboard()
 case 'features':return catalogue()
 case 'grade':return gradeView()
-case 'account':return `<div class="stack"><h1>Pengaturan akun</h1><div class="panel row"><div class="account-person">${avatar53(person().username,googlePicture)}<div><small>Akun Google</small><h3 class="wrap3">@${esc(person().username)}</h3><p class="wrap3">${esc(person().uni)}</p><p>${person().role}${person().role==='Mahasiswa'?' · Semester '+person().semester:''}</p><div class="profile-actions">${link("Edit profil","editProfile")}${googlePicture?"":link("Muat foto dari Google","googlePicture53")}</div></div></div>${btn('Keluar','logout',true)}</div><h3>Tampilan</h3>${themeOptions()}<h3>Progres belajar</h3><p>Profil, agenda pribadi, rapor, dan rekap nilai mengikuti akun Ruang Belajar.</p>${link('Kembali ke Dashboard','home')}</div>`
-case 'rank':return header46('Peringkat',[['Peringkat']])+rank53()
+case 'account':return `<div class="stack v3-account"><h1>Pengaturan akun</h1><div class="panel row"><div class="account-person">${framedAvatar(person().username,googlePicture,v3SelfCustom.frame)}<div><small>Akun Google</small><h3 class="wrap3">@${esc(person().username)}</h3><p class="wrap3">${esc(person().uni)}</p><p>${person().role}${person().role==='Mahasiswa'?' · Semester '+person().semester:''}</p><div class="profile-actions">${link("Edit profil","editProfile")}${link("Kustomisasi banner & frame","openCustomize")}${googlePicture?"":link("Muat foto dari Google","googlePicture53")}</div></div></div>${btn('Keluar','logout',true)}</div><h3>Tampilan</h3>${themeOptions()}<h3>Progres belajar</h3><p>Profil, agenda pribadi, rapor, durasi fokus, flashcard, dan rekap nilai mengikuti akun Ruang Belajar.</p>${link('Kembali ke Dashboard','home')}</div>`
+case 'customize':return customizeView()
+case 'focus':return focusView()
+case 'flashcards':return flashcardsView()
+case 'flashcard-editor':return flashcardEditorView()
+case 'rank':return header46('Leaderboard',[['Leaderboard']])+rank53()
 }}
 function render(){stopPreview();stopPreview=()=>{};
 wasMobileGate=needsDesktopMode()
@@ -1598,7 +2188,9 @@ if(wasMobileGate){
 }
 document.body.className=(state.dark?'dark ':'')+(state.slim?'slim':'')
 app.innerHTML=route==='profile'?profile():route==='landing'?landing():['login','signup'].includes(route)?auth():shell(content())
-if(route==='landing'){if(visitors){visitors.classList.add('stats');$('#visitors').append(visitors)}startV2Landing();schedule()}roleUI();syncNav();if($('#reader'))mount(+route.slice(7));if(route==='grade'&&gradeSheet==='calc')update()
+if(route==='landing'){if(visitors){visitors.classList.add('stats');$('#visitors').append(visitors)}startV2Landing();schedule()}
+if(route==='focus'){startRainCanvas();const rc=$('#v3RainCanvas');if(rc)v3RainIO.observe(rc)}else{stopRainCanvas();v3RainIO.disconnect()}
+roleUI();syncNav();if($('#reader'))mount(+route.slice(7));if(route==='grade'&&gradeSheet==='calc')update()
 }
 function roleUI(){
  const form=$('#profileForm');if(!form)return
@@ -1736,6 +2328,89 @@ else if(t.dataset.field){const [g,i,k]=t.dataset.field.split(',');data()[g][i][k
 if(!simulation)save();if(gradeSheet==='calc')update()}
 
 document.addEventListener('click',async e=>{
+const profBtn=e.target.closest('[data-open-profile]')
+if(profBtn&&signed){openPublicProfile(profBtn.dataset.openProfile);return}
+const studyDeckBtn=e.target.closest('[data-study-deck]')
+if(studyDeckBtn){
+ const did=studyDeckBtn.dataset.studyDeck
+ modal.close()
+ let found=[...V3_ADMIN_DECKS,...v3FcCommunityDecks,...v3FcMyDecks].find(d=>d.id===did)
+ if(!found){try{const r=await fetch(`${accountPath}/flashcards?id=${encodeURIComponent(did)}`);if(r.ok)found=await r.json()}catch{}}
+ if(found){
+  v3FcActiveDeck=found;v3FcIdx=0;v3FcFlipped=false;
+  v3FcTab=did.startsWith('admin-')?'admin':found.isOwner?'mine':'community';
+  if(v3FcTab==='community'&&!v3FcCommunityDecks.some(d=>d.id===found.id))v3FcCommunityDecks.unshift(found);
+  go('flashcards');
+  loadFlashcardsV3(v3FcTab);
+ }
+ return
+}
+const pickBan=e.target.closest('[data-pick-banner]')
+if(pickBan&&v3CustomDraft){v3CustomDraft.banner=pickBan.dataset.pickBanner;render();return}
+const pickFr=e.target.closest('[data-pick-frame]')
+if(pickFr&&v3CustomDraft){
+ const fr=V3_FRAMES.find(x=>x.id===pickFr.dataset.pickFrame)
+ if(fr){v3CustomDraft.frame=fr.id;render()}
+ return
+}
+const togBadge=e.target.closest('[data-toggle-badge]')
+if(togBadge&&v3CustomDraft){
+ const bid=togBadge.dataset.toggleBadge,arr=v3CustomDraft.pinnedBadges||[]
+ const i=arr.indexOf(bid)
+ if(i>=0)arr.splice(i,1)
+ else if(arr.length<3)arr.push(bid)
+ else showCalToast('Maksimal 3 badge dapat ditampilkan.',false)
+ v3CustomDraft.pinnedBadges=arr;render();return
+}
+const fmBtn=e.target.closest('[data-focus-mode]')
+if(fmBtn){
+ const m=fmBtn.dataset.focusMode
+ v3Focus.running=false;clearInterval(v3FocusTick);v3Focus.mode=m;v3Focus.phase='focus'
+ if(m==='pomodoro'){v3Focus.focusMin=25;v3Focus.breakMin=5}
+ else if(m==='deepwork'){v3Focus.focusMin=50;v3Focus.breakMin=10}
+ v3Focus.remaining=v3Focus.focusMin*60;render();return
+}
+const fpBtn=e.target.closest('[data-focus-preset]')
+if(fpBtn){
+ const [fm,bm]=fpBtn.dataset.focusPreset.split(',').map(Number)
+ v3Focus.running=false;clearInterval(v3FocusTick);v3Focus.phase='focus';v3Focus.focusMin=fm;v3Focus.breakMin=bm;v3Focus.remaining=fm*60;render();return
+}
+const rpBtn=e.target.closest('[data-rain-profile]')
+if(rpBtn){v3Focus.rainProfile=rpBtn.dataset.rainProfile;syncRainAudio();render();return}
+const sdBtn=e.target.closest('[data-select-deck]')
+if(sdBtn){
+ const did=sdBtn.dataset.selectDeck
+ const found=[...V3_ADMIN_DECKS,...v3FcCommunityDecks,...v3FcMyDecks].find(d=>d.id===did)
+ if(found){v3FcActiveDeck=found;v3FcIdx=0;v3FcFlipped=false;render()}
+ return
+}
+const edBtn=e.target.closest('[data-edit-deck]')
+if(edBtn){
+ const found=v3FcMyDecks.find(d=>d.id===edBtn.dataset.editDeck)
+ if(found){v3EditorDeck=structuredClone(found);v3EditorStatus='Siap diedit';go('flashcard-editor')}
+ return
+}
+const rateBtn=e.target.closest('[data-rate-card]')
+if(rateBtn&&v3FcActiveDeck){
+ const rating=rateBtn.dataset.rateCard
+ v3FcProgress[v3FcActiveDeck.id]=v3FcProgress[v3FcActiveDeck.id]||{}
+ v3FcProgress[v3FcActiveDeck.id][v3FcIdx]=rating
+ saveFcProgress()
+ if(signed)fetch(accountPath+'/flashcards/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({deckId:v3FcActiveDeck.id,progress:v3FcProgress[v3FcActiveDeck.id]})}).catch(()=>{})
+ v3FcFlipped=false
+ v3FcIdx=(v3FcIdx+1)%Math.max(1,v3FcActiveDeck.cards.length)
+ render();return
+}
+const edVis=e.target.closest('[data-ed-vis]')
+if(edVis&&v3EditorDeck){v3EditorDeck.visibility=edVis.dataset.edVis;render();clearTimeout(v3EditorSaveTimer);v3EditorSaveTimer=setTimeout(()=>saveEditorDeck(true),500);return}
+const edMove=e.target.closest('[data-ed-move]')
+if(edMove&&v3EditorDeck){
+ const [i,dir]=edMove.dataset.edMove.split(',').map(Number),j=i+dir
+ if(j>=0&&j<v3EditorDeck.cards.length){const tmp=v3EditorDeck.cards[i];v3EditorDeck.cards[i]=v3EditorDeck.cards[j];v3EditorDeck.cards[j]=tmp;render()}
+ return
+}
+const edDel=e.target.closest('[data-ed-del]')
+if(edDel&&v3EditorDeck&&v3EditorDeck.cards.length>1){v3EditorDeck.cards.splice(Number(edDel.dataset.edDel),1);render();return}
 const pvBtn=e.target.closest('[data-v2-preview]')
 if(pvBtn){
  const next=pvBtn.dataset.v2Preview
@@ -1826,8 +2501,57 @@ if(id==='copyLink'){
 }
 if(id==='feedback45'||id==='request46'){studyMessage(id==='feedback45');return}
 if(action47(id))return
-if(id==='rank'){go('rank');loadVisits53();return}
-if(id==='rankRetry53'){visitBoard=null;render();loadVisits53();return}
+if(id==='rank'){go('rank');loadLeaderboardV3();return}
+if(id==='lbRetry'){v3LbData=null;render();loadLeaderboardV3();return}
+if(id.startsWith('lbTab-')){loadLeaderboardV3(id.slice(6),v3LbPeriod);return}
+if(id==='lbJumpFocus'){v3LbTab='focus';go('rank');loadLeaderboardV3('focus',v3LbPeriod);return}
+if(id==='lbTogglePrivacy'){
+ const next=v3LbData?.self?.publish===0
+ fetch(accountPath+'/visits',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({publish:next})})
+  .then(()=>loadLeaderboardV3(v3LbTab,v3LbPeriod)).catch(()=>{})
+ return
+}
+if(id==='openCustomize'){modal.close();v3CustomDraft=structuredClone(v3SelfCustom);go('customize');loadSelfCustom();return}
+if(id==='saveCustom'){
+ if(!v3CustomDraft)return
+ v3SelfCustom=structuredClone(v3CustomDraft)
+ try{localStorage.setItem('rb-v3-custom',JSON.stringify(v3SelfCustom))}catch{}
+ fetch(accountPath+'/profile',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(v3SelfCustom)}).then(()=>{v3CustomLoaded=true;showCalToast('Tampilan profil disimpan.',false);go('account')}).catch(()=>{showCalToast('Tampilan tersimpan lokal.',false);go('account')})
+ return
+}
+if(id==='focus'){go('focus');loadFocusStats();return}
+if(id==='toggleRainAnim'){v3Focus.rainAnim=!v3Focus.rainAnim;render();return}
+if(id==='toggleRainSound'){v3Focus.rainSoundOn=!v3Focus.rainSoundOn;syncRainAudio();render();return}
+if(id==='toggleFocusTimer'){
+ if(v3Focus.running){v3Focus.running=false;clearInterval(v3FocusTick)}
+ else{v3Focus.running=true;v3Focus.endAt=Date.now()+v3Focus.remaining*1000;tickFocusTimer()}
+ render();return
+}
+if(id==='resetFocusTimer'){v3Focus.running=false;clearInterval(v3FocusTick);v3Focus.phase='focus';v3Focus.remaining=v3Focus.focusMin*60;render();return}
+if(id==='completeFocusNow'){
+ v3Focus.running=false;clearInterval(v3FocusTick)
+ recordFocusSession(v3Focus.phase==='focus'?v3Focus.focusMin:1)
+ v3Focus.phase='focus';v3Focus.remaining=v3Focus.focusMin*60
+ render();return
+}
+if(id==='flashcards'){go('flashcards');loadFlashcardsV3(v3FcTab);return}
+if(id.startsWith('fcTab-')){v3FcActiveDeck=null;v3FcIdx=0;v3FcFlipped=false;const next=id.slice(6);v3FcTab=next;render();loadFlashcardsV3(next);return}
+if(id==='flipCard'){v3FcFlipped=!v3FcFlipped;render();return}
+if(id==='newDeck'){v3EditorDeck={id:'',title:'',category:['KSI','KMS','KNP','MP II'][state.block]||'KSI',visibility:'private',cards:[{front:'',back:''},{front:'',back:''}]};v3EditorStatus='Draf baru';go('flashcard-editor');return}
+if(id==='fcBack'){go('flashcards');loadFlashcardsV3('mine');return}
+if(id==='edAddCard'){if(v3EditorDeck){v3EditorDeck.cards.push({front:'',back:''});render()}return}
+if(id==='bulkImportCards'){
+ const raw=($('#v3BulkInput')?.value||'').split(/\r?\n/).map(l=>l.trim()).filter(l=>l.includes('::'))
+ const parsed=raw.map(l=>{const idx=l.indexOf('::');return {front:l.slice(0,idx).trim().slice(0,500),back:l.slice(idx+2).trim().slice(0,500)}}).filter(c=>c.front&&c.back)
+ if(parsed.length&&v3EditorDeck){v3EditorDeck.cards=[...v3EditorDeck.cards.filter(c=>c.front||c.back),...parsed].slice(0,200);showCalToast(`${parsed.length} kartu berhasil diimpor.`,false);render()}
+ return
+}
+if(id==='saveAndStudyDeck'){
+ const saved=await saveEditorDeck(false)
+ if(saved){v3FcActiveDeck=saved;v3FcIdx=0;v3FcFlipped=false;v3FcTab='mine';go('flashcards');loadFlashcardsV3('mine')}
+ return
+}
+if(id==='rankRetry53'){v3LbData=null;render();loadLeaderboardV3();return}
 if(id==='rankShare53'){loadVisits53(!visitBoard?.self.publish);return}
 if(id==='googlePicture53'){location.assign(accountPath+'/login'+authReturn);return}
 if(id==='grade')gradeSheet='report'
@@ -1901,7 +2625,48 @@ if(id==='reset'){popup('Pulihkan nilai contoh?',btn('Pulihkan','restore')+btn('B
 if(id==='restore'){modal.close();if(simulation){const old=current();delete state.grades[state.block];draft=current();state.grades[state.block]=old}else delete state.grades[state.block]}
 save();render()
 })
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open&&document.body.classList.contains('open'))drawer(false)})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!modal.open&&document.body.classList.contains('open'))drawer(false)
+ if(route==='rank'&&e.key==='Enter'&&e.target.matches?.('.v3-lb-row[data-open-profile]')){openPublicProfile(e.target.dataset.openProfile);return}
+ if(route==='flashcards'&&v3FcActiveDeck&&!modal.open&&!e.target.matches('input,textarea,select')){
+  if(e.code==='Space'){e.preventDefault();v3FcFlipped=!v3FcFlipped;render()}
+  else if(['1','2','3'].includes(e.key)&&v3FcFlipped){
+   const r={1:'again',2:'hard',3:'easy'}[e.key]
+   document.querySelector(`[data-rate-card="${r}"]`)?.click()
+  }
+ }
+ if(route==='flashcard-editor'&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'&&v3EditorDeck){
+  e.preventDefault();v3EditorDeck.cards.push({front:'',back:''});render()
+ }
+})
+document.addEventListener('change',e=>{
+ if(e.target.id==='v3LbPeriod'){loadLeaderboardV3(v3LbTab,e.target.value);return}
+ if(e.target.id==='v3TitleSel'&&v3CustomDraft){v3CustomDraft.title=e.target.value;render();return}
+ if(e.target.id==='v3LbShow'&&v3CustomDraft){v3CustomDraft.showInLeaderboard=e.target.checked;return}
+ if(e.target.id==='v3AutoBreak'){v3Focus.autoBreak=e.target.checked;return}
+ if(e.target.id==='v3EdCat'&&v3EditorDeck){v3EditorDeck.category=e.target.value;clearTimeout(v3EditorSaveTimer);v3EditorSaveTimer=setTimeout(()=>saveEditorDeck(true),600);return}
+ if(['v3FocusMin','v3BreakMin','v3TargetSes'].includes(e.target.id)){
+  const v=Math.round(Number(e.target.value))
+  if(e.target.id==='v3FocusMin')v3Focus.focusMin=Math.max(10,Math.min(120,v||25))
+  if(e.target.id==='v3BreakMin')v3Focus.breakMin=Math.max(3,Math.min(30,v||5))
+  if(e.target.id==='v3TargetSes')v3Focus.targetSessions=Math.max(1,Math.min(8,v||4))
+  if(!v3Focus.running&&v3Focus.phase==='focus')v3Focus.remaining=v3Focus.focusMin*60
+  render()
+ }
+})
+document.addEventListener('input',e=>{
+ if(e.target.id==='v3RainVol'){v3Focus.rainVolume=Number(e.target.value);syncRainAudio();return}
+ if(e.target.id==='v3EdTitle'&&v3EditorDeck){v3EditorDeck.title=e.target.value;v3EditorStatus='Mengetik…';clearTimeout(v3EditorSaveTimer);v3EditorSaveTimer=setTimeout(()=>saveEditorDeck(true),700);return}
+ if(e.target.dataset.edField&&v3EditorDeck){
+  const [i,f]=e.target.dataset.edField.split(',')
+  if(v3EditorDeck.cards[i])v3EditorDeck.cards[i][f]=e.target.value
+  v3EditorStatus='Mengetik…';clearTimeout(v3EditorSaveTimer);v3EditorSaveTimer=setTimeout(()=>saveEditorDeck(true),900);return
+ }
+ if(e.target.id==='v3BulkInput'){
+  const count=(e.target.value||'').split(/\r?\n/).map(l=>l.trim()).filter(l=>{const i=l.indexOf('::');return i>0&&l.slice(i+2).trim().length>0}).length
+  const el=$('#v3BulkCount');if(el)el.textContent=`${count} kartu terdeteksi`
+ }
+})
 function start(){
   document.body.append(syncBar,plannerBar)
   const account = session()
@@ -1913,6 +2678,7 @@ function start(){
     loadState(user)
     if(!signed)return
     loadVisits53()
+    loadSelfCustom()
     scheduleGoogle()
     if(modal.open)modal.close()
     if(!state.profile) go('profile')
