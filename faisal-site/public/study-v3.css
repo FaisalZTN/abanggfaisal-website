@@ -798,3 +798,13 @@ html:has(.landing) .inner section[id]{scroll-margin-top:0}
  .board46 :is(th,td){padding:12px 9px;font-size:13px}
 }
 @media(max-width:1160px){.cols43{grid-template-columns:1fr}}
+
+#side .row{align-items:center;padding:0 10px;justify-content:space-between}
+#side .row .brand{margin:0;align-self:center}
+#side .row .fold{top:50%;transform:translateY(-50%);right:0}
+@media(min-width:901px){.slim #side .row .fold{right:calc(50% - 22px)}}
+.profile-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:10px}
+.google-cal{margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);gap:12px;flex-wrap:wrap}
+.google-note{white-space:pre-wrap;overflow-wrap:anywhere}
+.google-item{border-left:3px solid var(--blue);padding-left:8px}
+@media(prefers-reduced-motion:no-preference){html:has(.landing),html:has(.landing) *{scroll-behavior:smooth}}

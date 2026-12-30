@@ -432,3 +432,61 @@ test('Study Google callback saves only an approved profile picture and returns i
     }
   }finally{globalThis.fetch=realFetch;sql.close();}
 });
+
+test('Calendar consent, import, export, edits, and disconnect use the signed-in study account',async()=>{
+  const {database,handleQuizAccount,quizHash}=await import('./admin-db.mjs');
+  const {sql,db}=database();
+  const origin='https://abanggfaisal.my.id', user=await quizHash('google:calendar-test');
+  const env={STUDY_ACCOUNTS_ENABLED:'1',STUDY_ACCOUNTS_DB:db,STUDY_GOOGLE_ORIGIN:origin,
+    STUDY_GOOGLE_CLIENT_ID:'fixture',STUDY_GOOGLE_CLIENT_SECRET:'fixture'};
+  const cookie='__Host-study-session='+'a'.repeat(64);
+  sql.prepare('INSERT INTO quiz_login(token_hash,user_id,expires) VALUES(?,?,?)')
+    .run(await quizHash('a'.repeat(64)),user,Date.now()+60000);
+  const invoke=(path,method='GET',session=cookie)=>{
+    const url=new URL(origin+'/api/study-account'+path);
+    return handleQuizAccount(new Request(url,{method,headers:{Origin:origin,Cookie:session}}),env,url);
+  };
+  const route='/calendar?date=2027-01-01';
+  const scope='https://www.googleapis.com/auth/calendar.events.owned';
+  let event;
+  const foreign={id:'google1',summary:'Agenda dari Google',start:{date:'2027-01-03'},end:{date:'2027-01-04'}};
+  const original=globalThis.fetch;
+  try{
+    globalThis.fetch=async (url,init)=>{
+      if(url==='https://oauth2.googleapis.com/token')return Response.json({access_token:'access',refresh_token:'refreshFixture',scope});
+      if(url.includes('userinfo'))return Response.json({sub:'calendar-test'});
+      if(url.includes('/primary/events?'))return Response.json({items:[foreign,...(event?[event]:[])]});
+      if(init.method==='POST'||init.method==='PATCH'){
+        event={...event,...JSON.parse(init.body),etag:'etag-from-google'};
+        return Response.json(event);
+      }
+      if(init.method==='DELETE'){event=undefined;return new Response(null,{status:204});}
+      throw Error('Unexpected Calendar fixture request');
+    };
+    assert.equal((await invoke(route,'POST','')).status,401);
+    assert.equal((await (await invoke(route,'POST')).json()).state,'disconnected');
+    const login=await invoke('/login?calendar=1');
+    const target=new URL(login.headers.get('location'));
+    assert.equal(target.searchParams.get('access_type'),'offline');
+    assert.ok(target.searchParams.get('scope').includes(scope));
+    const callback=await invoke('/callback?code=sample&state='+target.searchParams.get('state'),'GET',
+      cookie+'; '+login.headers.getSetCookie()[0].split(';')[0]);
+    assert.match(callback.headers.get('location'),/calendar=connected/);
+    assert.ok(!sql.prepare('SELECT payload FROM quiz_progress WHERE user_id=?').get('calendar:'+user).payload.includes('refreshFixture'));
+    const task={id:'123',title:'Belajar OSCE',kind:'Tugas',date:'2027-01-03',time:'09:00',minutes:'60',notes:'Buka checklist',done:false};
+    sql.prepare('INSERT INTO quiz_progress VALUES(?,1,?)').run('planner:'+user,JSON.stringify({events:[task],records:[]}));
+    const synced=await (await invoke(route,'POST')).json();
+    assert.equal(synced.state,'connected');
+    assert.equal(synced.events[0].title,foreign.summary);
+    assert.equal(event.start.dateTime,'2027-01-03T01:00:00.000Z');
+    event={...event,summary:'Diedit di Google',etag:'changed-etag'};
+    assert.equal((await (await invoke(route,'POST')).json()).pulled,true);
+    assert.equal((await (await invoke('?scope=planner')).json()).events[0].title,'Diedit di Google');
+    sql.prepare('UPDATE quiz_progress SET payload=?, revision=revision+1 WHERE user_id=?')
+      .run(JSON.stringify({events:[],records:[]}),'planner:'+user);
+    await invoke(route,'POST');
+    assert.equal(event,undefined);
+    assert.equal((await (await invoke(route,'DELETE')).json()).state,'disconnected');
+    assert.equal((await (await invoke('?scope=dashboard')).json()).calendarConnected,false);
+  }finally{globalThis.fetch=original;sql.close();}
+});

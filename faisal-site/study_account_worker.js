@@ -60,6 +60,149 @@ async function quizUser(request, db) {
     .bind(await quizHash(cookie), Date.now()).first();
 }
 
+const calendarScope='https://www.googleapis.com/auth/calendar.events.owned';
+
+async function calendarKey(env) {
+  const encoder=new TextEncoder();
+  const material=await crypto.subtle.importKey('raw',encoder.encode(env.STUDY_GOOGLE_CLIENT_SECRET),'HKDF',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:encoder.encode('ruang-belajar'),
+    info:encoder.encode('calendar-refresh-token-v1')},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function sealCalendarToken(env,user,refresh) {
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const encoder=new TextEncoder();
+  const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:encoder.encode(user)},await calendarKey(env),encoder.encode(refresh));
+  return {iv:btoa(String.fromCharCode(...iv)),ciphertext:btoa(String.fromCharCode(...new Uint8Array(ciphertext)))};
+}
+async function calendarAccess(env,user,stored) {
+  const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const key=await calendarKey(env);
+  const refresh=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(stored.iv),
+    additionalData:new TextEncoder().encode(user)},key,decode(stored.ciphertext)));
+  const response=await fetch('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({
+    grant_type:'refresh_token',refresh_token:refresh,client_id:env.STUDY_GOOGLE_CLIENT_ID,client_secret:env.STUDY_GOOGLE_CLIENT_SECRET
+  }),signal:AbortSignal.timeout(10000)});
+  const token=await response.json();
+  if(token.error==='invalid_grant')return '';
+  if(!response.ok||typeof token.access_token!=='string')throw Error('calendar_token');
+  return token.access_token;
+}
+const calendarApi='https://www.googleapis.com/calendar/v3/calendars/primary/events';
+const witaDay = value=>new Date(Date.parse(value)+28800000).toISOString().slice(0,10);
+
+async function studyCalendar(request,env,url,user) {
+  const db=env.STUDY_ACCOUNTS_DB;
+  if(request.headers.get('Origin')!==url.origin)return quizResponse({},403);
+  const key='calendar:'+user;
+  if(request.method==='DELETE'){
+    await db.prepare(`UPDATE quiz_progress SET payload=json_remove(payload,'$.iv','$.ciphertext') WHERE user_id=?`).bind(key).run();
+    return quizResponse({state:'disconnected'});
+  }
+  if(request.method!=='POST')return quizResponse({},405);
+  const saved=await db.prepare('SELECT payload FROM quiz_progress WHERE user_id=?').bind(key).first();
+  if(!saved)return quizResponse({state:'disconnected'});
+  // Serialize Google writes across devices without holding a database transaction over the network.
+  await db.prepare('CREATE TABLE IF NOT EXISTS study_calendar_lock (id TEXT PRIMARY KEY, lease INTEGER NOT NULL)').bind().run();
+  const lease=Date.now()+85000;
+  const lock=await db.prepare('INSERT INTO study_calendar_lock VALUES (?,?) ON CONFLICT(id) DO UPDATE SET lease=excluded.lease WHERE lease<?')
+    .bind(user,lease,Date.now()).run();
+  if(!lock.meta.changes)return quizResponse({state:'busy'});
+  try {
+    const start=url.searchParams.get('date');
+    if(!/^\d{4}-\d\d-\d\d$/.test(start||'')||!Number.isFinite(Date.parse(start)))return quizResponse({},400);
+    const stored=JSON.parse(saved.payload);
+    if(!stored.ciphertext)return quizResponse({state:'disconnected'});
+    const access=await calendarAccess(env,user,stored);
+    if(!access)return quizResponse({state:'reconnect'});
+    const headers={Authorization:'Bearer '+access,'Content-Type':'application/json'};
+    const call=(path='',method='GET',data)=>fetch(calendarApi+path,{method,headers,
+      body:data?JSON.stringify(data):undefined,signal:AbortSignal.timeout(5500)});
+    const row=await db.prepare('SELECT revision,payload FROM quiz_progress WHERE user_id=?').bind('planner:'+user).first();
+    const plan=row?JSON.parse(row.payload):{events:[],records:[]};
+    const baseline=stored.entries||{};
+    const local=new Map(plan.events.map(e=>[e.id,e]));
+    let pulls=false,operations=0,more=false;
+    const limits=new URLSearchParams({singleEvents:'true',orderBy:'startTime',maxResults:'250',
+      timeMin:new Date(Date.parse(start)-7*86400000).toISOString(),timeMax:new Date(Date.parse(start)+43*86400000).toISOString()});
+    const listed=await call('?'+limits);
+    if(!listed.ok)return quizResponse({state:'google_error',status:listed.status});
+    const page=await listed.json();
+    const items=Array.isArray(page.items)?page.items:[];
+    const byId=new Map(items.map(e=>[e.id,e]));
+    const entries=Object.entries(baseline);
+    for(const id of new Set([...local.keys(),...entries.map(([id])=>id)])){
+      const event=local.get(id), prev=baseline[id];
+      const googleId=prev?.id||'rb'+(await quizHash(user+':'+id)).slice(0,42);
+      const value=event&&JSON.stringify(event);
+      if(!event&&!prev)continue;
+      if (operations>=10){more=true;break;}
+      let remote=byId.get(googleId);
+      if(prev&&!remote){
+        // Only fetch outside the selected window if it may need a write.
+        if(event&&value===prev.local&&event.date>=start&&event.date<=witaDay(new Date(Date.parse(start)+35*86400000).toISOString())&&!page.nextPageToken){
+          const lookup=await call('/'+googleId);
+          operations++;
+          if(lookup.ok)remote=await lookup.json();
+          else if(![404,410].includes(lookup.status))throw Error('calendar_lookup');
+          else remote={status:'cancelled'};
+        }
+      }
+      if(!event&&prev){
+        const deletion=await call('/'+googleId,'DELETE');
+        operations++;
+        if(!deletion.ok&&![404,410].includes(deletion.status))throw Error('calendar_delete');
+        delete baseline[id];byId.delete(googleId);
+        continue;
+      }
+      if(prev&&value===prev.local){
+        if(remote?.status==='cancelled'){
+          local.delete(id);delete baseline[id];pulls=true;
+        }else if(remote&&remote.etag!==prev.etag&&remote.start?.dateTime&&remote.end?.dateTime){
+          const from=Date.parse(remote.start.dateTime),to=Date.parse(remote.end.dateTime);
+          if(Number.isFinite(from)&&Number.isFinite(to)){
+            const localTime=new Date(from+28800000).toISOString();
+            const updated={...event,title:(remote.summary||'Kegiatan Google').slice(0,95),notes:(remote.description||'').slice(0,800),
+              date:localTime.slice(0,10),time:localTime.slice(11,16),minutes:String(Math.max(1,Math.min(1440,Math.round((to-from)/60000))))};
+            local.set(id,updated);baseline[id]={id:googleId,etag:remote.etag,local:JSON.stringify(updated)};pulls=true;
+          }
+        }
+        continue;
+      }
+      const begins=Date.parse(event.date+'T'+event.time+':00+08:00');
+      const body={summary:event.title,description:event.notes,start:{dateTime:new Date(begins).toISOString()},
+        end:{dateTime:new Date(begins+Number(event.minutes)*60000).toISOString()},extendedProperties:{private:{ruangBelajar:id}}};
+      let write=await call(prev?'/'+googleId:'',prev?'PATCH':'POST',prev?body:{id:googleId,...body});
+      operations++;
+      if(!prev&&write.status===409){write=await call('/'+googleId,'PATCH',body);operations++;}
+      if(prev&&[404,410].includes(write.status)){
+        local.delete(id);delete baseline[id];pulls=true;continue;
+      }
+      if(!write.ok)throw Error('calendar_write');
+      const savedEvent=await write.json();
+      baseline[id]={id:googleId,etag:savedEvent.etag,local:value};
+    }
+    if(pulls&&row){
+      const next={events:[...local.values()],records:plan.records};
+      if(!validPlanner({revision:row.revision,...next}))throw Error('calendar_data');
+      const updated=await db.prepare('UPDATE quiz_progress SET payload=?,revision=revision+1 WHERE user_id=? AND revision=?')
+        .bind(JSON.stringify(next),'planner:'+user,row.revision).run();
+      if(!updated.meta.changes)return quizResponse({state:'busy'});
+    }
+    await db.prepare('UPDATE quiz_progress SET payload=? WHERE user_id=? AND payload=?')
+      .bind(JSON.stringify({...stored,entries:baseline}),key,saved.payload).run();
+    const events=items.filter(e=>!e.extendedProperties?.private?.ruangBelajar&&e.status!=='cancelled'&&(e.start?.date||e.start?.dateTime))
+      .map(e=>({title:(e.summary||'Agenda Google').slice(0,150),date:e.start.date||witaDay(e.start.dateTime),
+        time:e.start.dateTime?new Date(Date.parse(e.start.dateTime)+28800000).toISOString().slice(11,16):'',
+        note:(e.description||'').slice(0,800),end:e.end?.dateTime||e.end?.date||'',
+        href:typeof e.htmlLink==='string'&&e.htmlLink.startsWith('https://www.google.com/calendar/')?e.htmlLink:''}));
+    return quizResponse({state:'connected',events,truncated:Boolean(page.nextPageToken),more,pulled:pulls});
+  } catch {
+    return quizResponse({state:'error'},502);
+  } finally {
+    await db.prepare('DELETE FROM study_calendar_lock WHERE id=? AND lease=?').bind(user,lease).run();
+  }
+}
+
 async function quizSignIn(request, env, url) {
   const loginPath = env.adminLoginPath ?? quizAccountPath;
   const redirectUri = env.STUDY_GOOGLE_ORIGIN + (env.adminCallbackPath ?? (loginPath + '/callback'));
@@ -76,12 +219,19 @@ async function quizSignIn(request, env, url) {
       response_type: 'code', scope: env.adminLoginPath?'openid email':'openid email profile', prompt: 'select_account',
       state, code_challenge: challenge, code_challenge_method: 'S256',
     });
+    const calendar = !env.adminLoginPath && url.searchParams.get('calendar')==='1';
+    if(calendar){
+      if(!await quizUser(request,env.STUDY_ACCOUNTS_DB))return quizRedirect('/ruang-belajar/',[]);
+      target.searchParams.append('access_type','offline');
+      target.searchParams.set('prompt','consent select_account');
+      target.searchParams.set('scope','openid email profile '+calendarScope);
+    }
     const back = env.adminLoginPath ? '/admin/' : quizReturn(url.searchParams.get('return'));
-    return quizRedirect(target.href, [quizCookieHeader(flowCookie, state + '.' + verifier + '.' + encodeURIComponent(back), 600)]);
+    return quizRedirect(target.href, [quizCookieHeader(flowCookie, state + '.' + verifier + '.' + encodeURIComponent(back) + (calendar?'.calendar':''), 600)]);
   }
   const clear = quizCookieHeader(flowCookie, '', 0);
-  const fail = () => quizRedirect((env.adminLoginPath ? '/admin/' : quizPagePath) + '?login=failed', [clear]);
-  const [state, verifier, returnTo] = quizCookie(request, flowCookie).split('.');
+  const [state, verifier, returnTo, purpose] = quizCookie(request, flowCookie).split('.');
+  const fail = () => quizRedirect(purpose==='calendar'?'/ruang-belajar/?calendar=denied':(env.adminLoginPath ? '/admin/' : quizPagePath) + '?login=failed', [clear]);
   const code = url.searchParams.get('code');
   if (!state || state !== url.searchParams.get('state') || !/^[a-f0-9]{64}$/.test(verifier ?? '') || !code) return fail();
   try {
@@ -103,6 +253,18 @@ async function quizSignIn(request, env, url) {
     const { sub, email, email_verified, name, picture } = await account.json();
     if (typeof sub !== 'string' || !/^[A-Za-z0-9_-]{1,255}$/.test(sub)) return fail();
     const user = await quizHash('google:' + sub);
+    if(purpose==='calendar'&&!env.adminLoginPath){
+      const existing=await quizUser(request,env.STUDY_ACCOUNTS_DB);
+      if(existing?.user_id!==user || !String(token.scope||'').split(' ').includes(calendarScope) || typeof token.refresh_token!=='string')
+        return quizRedirect('/ruang-belajar/?calendar=denied',[clear]);
+      const encrypted=await sealCalendarToken(env,user,token.refresh_token);
+      const db=env.STUDY_ACCOUNTS_DB,key='calendar:'+user;
+      const old=await db.prepare('SELECT payload FROM quiz_progress WHERE user_id=?').bind(key).first();
+      const payload=JSON.stringify({...encrypted,entries:old?JSON.parse(old.payload).entries:{}});
+      await db.prepare(`INSERT INTO quiz_progress(user_id,revision,payload) VALUES(?,1,?)
+        ON CONFLICT(user_id) DO UPDATE SET revision=revision+1,payload=excluded.payload`).bind(key,payload).run();
+      return quizRedirect('/ruang-belajar/?calendar=connected',[clear]);
+    }
     const verifiedEmail = email_verified === true && typeof email === 'string' && email.length <= 254
       ? /^([^@\s]+)@([^@\s]+)$/.exec(email) : null;
     const hint = verifiedEmail
@@ -334,6 +496,8 @@ async function handleQuizAccount(request, env, url) {
   const account = await quizUser(request, db);
   if (url.pathname === quizAccountPath + '/inbox')
     return submitStudyMessage(request,url,contentEnv?.ADMIN_PREVIEW_DB,account);
+  if(url.pathname===quizAccountPath+'/calendar')
+    return account?studyCalendar(request,env,url,account.user_id):quizResponse({},401);
   if (url.pathname === quizAccountPath + '/visits')
     return account ? studyVisits(request,db,account.user_id,url) : quizResponse({},401);
   // Google user IDs are hashes. A fixed prefix gives dashboard saves their own
@@ -345,12 +509,12 @@ async function handleQuizAccount(request, env, url) {
   if (url.pathname === quizAccountPath && request.method === 'GET') {
     if (!account) return quizResponse({ mode: 'guest' });
     const read = key=>db.prepare('SELECT revision, payload FROM quiz_progress WHERE user_id = ?').bind(key).first();
-    const [row,plan,avatar] = await Promise.all([
-      read(storageKey), dashboard ? read(plannerKey) : null, dashboard ? read('avatar:'+account.user_id) : null
+    const [row,plan,avatar,calendar] = await Promise.all([
+      read(storageKey), dashboard ? read(plannerKey) : null, dashboard ? read('avatar:'+account.user_id) : null, dashboard ? read('calendar:'+account.user_id) : null
     ]);
     const unpack = record => ({revision:record?.revision??0,...(record?JSON.parse(record.payload):{events:[],records:[]})});
     return quizResponse({ mode: 'account', accountRef: account.user_id, accountHint: account.account_hint ?? account.user_id.slice(0, 8),
-      ...(dashboard ? {planner:unpack(plan),picture:studyPicture(avatar&&JSON.parse(avatar.payload).picture)} : {}),
+      ...(dashboard ? {planner:unpack(plan),calendarConnected:!!(calendar&&JSON.parse(calendar.payload).ciphertext),picture:studyPicture(avatar&&JSON.parse(avatar.payload).picture)} : {}),
       revision: row?.revision ?? 0, ...(planner ? unpack(row) : row ? JSON.parse(row.payload) : dashboard ? {profile:null,grades:{}} : { sessions: {}, history: [] }) });
   }
   if (!account) return quizResponse({ error: 'sign_in_required' }, 401);
