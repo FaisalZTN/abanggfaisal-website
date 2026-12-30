@@ -195,7 +195,7 @@ async function studyCalendar(request,env,url,user) {
         time:e.start.dateTime?new Date(Date.parse(e.start.dateTime)+28800000).toISOString().slice(11,16):'',
         note:(e.description||'').slice(0,800),end:e.end?.dateTime||e.end?.date||'',
         href:typeof e.htmlLink==='string'&&e.htmlLink.startsWith('https://www.google.com/calendar/')?e.htmlLink:''}));
-    return quizResponse({state:'connected',events,truncated:Boolean(page.nextPageToken),more,pulled:pulls});
+    return quizResponse({state:'connected',events,truncated:Boolean(page.nextPageToken),more,pulled:pulls,plannerRevision:(row?.revision??0)+Number(pulls)});
   } catch {
     return quizResponse({state:'error'},502);
   } finally {

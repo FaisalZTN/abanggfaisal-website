@@ -783,7 +783,7 @@ const offset=$('.sticky').offsetHeight+22
 window.scrollTo({top:Math.max(0,window.scrollY+section.getBoundingClientRect().top-offset),behavior:reduce.matches?'instant':'smooth'})})
 function support(){return `<div class="shell"><section class="support" aria-label="Traktir kopi"><h2>Traktir kopi</h2><p>Bantu kami memperbarui jadwal, latihan soal, dan materi OSCE.</p>${btn('Traktir kopi via QRIS','qris')}<small>Dukungan bersifat sukarela.</small></section></div>
 <footer><div class="shell"><div class="row">${brand}<div id="visitors"></div></div>
-<div class="row legal"><small>© 2026 Ruang Belajar</small><div class="flex"><button data-do="privacy">Kebijakan Privasi</button><button data-do="terms">Ketentuan Penggunaan</button></div></div></div></footer>`}
+<div class="row legal"><small>© 2026 Ruang Belajar</small><div class="flex"><a href="/ruang-belajar/privasi/">Kebijakan Privasi</a><button data-do="terms">Ketentuan Penggunaan</button></div></div></div></footer>`}
 const sample={username:'',uni:'',role:'Mahasiswa',semester:1}
 const person=()=>state.profile||sample
 const uname=()=>signed ? esc(person().username || 'Akun') : 'Tamu'
@@ -991,7 +991,7 @@ async function googleSync(){
  if(planDirty||planBusy||planConflict)return
  googlePending=true
  const month=month47(0)
- const before=JSON.stringify([googleState,googleEvents])
+ const before=JSON.stringify([googleState,googleEvents,calendarItems])
  let repeat=45000
  try{
    const res=await fetch(calendarURL+'?date='+encodeURIComponent(month),{method:'POST',signal:AbortSignal.timeout(75000)})
@@ -1003,7 +1003,7 @@ async function googleSync(){
      googleEvents=data.events.map((e,i)=>({...e,kind:'Google',id:'gcal'+i,time:e.time||''}))
      googleRange=month
      if(data.truncated)googleState='truncated'
-     if(data.pulled){
+     if(data.plannerRevision>planBase.revision||data.pulled){
        const account=await session()
        if(account?.planner&&key==='study-v3:'+account.accountRef&&!planDirty&&!planBusy)mergePlan(account.planner)
      }
@@ -1012,7 +1012,7 @@ async function googleSync(){
  }catch{googleState='error'}
  finally{
    googlePending=false
-   if(!modal.open&&before!==JSON.stringify([googleState,googleEvents])){
+   if(!modal.open&&before!==JSON.stringify([googleState,googleEvents,calendarItems])){
      if(route==='calendar')render()
      else if(route==='home'&&$('.daily49'))$('.daily49').outerHTML=agenda47()
    }

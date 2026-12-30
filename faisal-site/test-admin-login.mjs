@@ -480,7 +480,12 @@ test('Calendar consent, import, export, edits, and disconnect use the signed-in 
     assert.equal(synced.events[0].title,foreign.summary);
     assert.equal(event.start.dateTime,'2027-01-03T01:00:00.000Z');
     event={...event,summary:'Diedit di Google',etag:'changed-etag'};
-    assert.equal((await (await invoke(route,'POST')).json()).pulled,true);
+    const changed=await (await invoke(route,'POST')).json();
+    assert.equal(changed.pulled,true);
+    const unchanged=await (await invoke(route,'POST')).json();
+    assert.equal(unchanged.pulled,false);
+    assert.equal(unchanged.plannerRevision,changed.plannerRevision);
+    assert.equal(changed.plannerRevision,2);
     assert.equal((await (await invoke('?scope=planner')).json()).events[0].title,'Diedit di Google');
     sql.prepare('UPDATE quiz_progress SET payload=?, revision=revision+1 WHERE user_id=?')
       .run(JSON.stringify({events:[],records:[]}),'planner:'+user);

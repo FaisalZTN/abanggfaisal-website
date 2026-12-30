@@ -853,6 +853,9 @@ rx_css = asset('generator-resep.css', (P / 'generator-resep.css').read_bytes(), 
 rx_js = asset('generator-resep.js', (P / 'generator-resep.js').read_bytes(), generated=True)
 rx_page = (P / 'templates/generator-resep.html').read_text(encoding='utf-8')
 rx_page = rx_page.replace('@@RX_CSS@@', rx_css).replace('@@RX_JS@@', rx_js)
+write('/ruang-belajar/privasi/', 'Kebijakan Privasi Ruang Belajar',
+      'Cara Ruang Belajar menggunakan data akun, agenda, dan akses Google Calendar.',
+      (P/'templates/study-privacy.html').read_text(encoding='utf8'), 'study')
 write('/ruang-belajar/generator-resep/', 'Generator Resep',
       'Latihan menyusun dan mencetak resep untuk OSCE dengan katalog obat e-Fornas.', rx_page, 'study', standalone=True)
 live_catalogue = []
