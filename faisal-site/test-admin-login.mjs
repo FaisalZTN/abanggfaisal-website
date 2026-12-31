@@ -457,6 +457,10 @@ test('Calendar consent, import, export, edits, and disconnect use the signed-in 
       if(url==='https://oauth2.googleapis.com/token')return Response.json({access_token:'access',refresh_token:'refreshFixture',scope});
       if(url.includes('userinfo'))return Response.json({sub:'calendar-test'});
       if(url.includes('/primary/events?'))return Response.json({items:[foreign,...(event?[event]:[])]});
+      if(init.method==='PATCH'&&url.endsWith('/google1')){
+        Object.assign(foreign,JSON.parse(init.body));
+        return Response.json(foreign);
+      }
       if(init.method==='POST'||init.method==='PATCH'){
         event={...event,...JSON.parse(init.body),etag:'etag-from-google'};
         return Response.json(event);
@@ -479,6 +483,15 @@ test('Calendar consent, import, export, edits, and disconnect use the signed-in 
     const synced=await (await invoke(route,'POST')).json();
     assert.equal(synced.state,'connected');
     assert.equal(synced.events[0].title,foreign.summary);
+    assert.equal(synced.events[0].googleId,'google1');
+    const moveReq=new Request(new URL(origin+'/api/study-account/calendar'),{
+      method:'PATCH',
+      headers:{Origin:origin,Cookie:cookie,'Content-Type':'application/json'},
+      body:JSON.stringify({googleId:'google1',fromDate:'2027-01-03',toDate:'2027-01-05',allDay:true,startRaw:'2027-01-03',endRaw:'2027-01-04'})
+    });
+    const moved=await (await handleQuizAccount(moveReq,env,new URL(moveReq.url))).json();
+    assert.equal(moved.ok,true);
+    assert.equal(moved.date,'2027-01-05');
     assert.equal(event.start.dateTime,'2027-01-03T01:00:00.000Z');
     event={...event,summary:'Diedit di Google',etag:'changed-etag'};
     const changed=await (await invoke(route,'POST')).json();
@@ -495,4 +508,90 @@ test('Calendar consent, import, export, edits, and disconnect use the signed-in 
     assert.equal((await (await invoke(route,'DELETE')).json()).state,'disconnected');
     assert.equal((await (await invoke('?scope=dashboard')).json()).calendarConnected,false);
   }finally{globalThis.fetch=original;sql.close();}
+});
+
+test('V3 profile unlock rules, presence status, and direct messages work end-to-end', async () => {
+  const { database, handleQuizAccount, quizHash } = await import('./admin-db.mjs');
+  const { sql, db } = database();
+  const origin = 'https://abanggfaisal.my.id';
+  const env = {
+    STUDY_ACCOUNTS_ENABLED: '1', STUDY_ACCOUNTS_DB: db, STUDY_GOOGLE_ORIGIN: origin,
+    STUDY_GOOGLE_CLIENT_ID: 'test', STUDY_GOOGLE_CLIENT_SECRET: 'fixture',
+  };
+  for (const [letter, user, uname] of [['a', 'u1', 'faisal'], ['b', 'u2', 'nadia']]) {
+    sql.prepare('INSERT INTO quiz_login(token_hash,user_id,expires) VALUES(?,?,?)')
+      .run(await quizHash(letter.repeat(64)), user, Date.now() + 60000);
+    sql.prepare('INSERT INTO quiz_progress(user_id,revision,payload) VALUES(?,1,?)')
+      .run('dashboard:' + user, JSON.stringify({ profile: { username: uname, uni: 'ULM', role: 'Mahasiswa', semester: 5 }, grades: {} }));
+  }
+  const req = (letter, path, method = 'GET', body) => {
+    const url = new URL(origin + '/api/study-account' + path);
+    return handleQuizAccount(new Request(url, {
+      method,
+      headers: {
+        Cookie: '__Host-study-session=' + letter.repeat(64),
+        Origin: origin,
+        ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+      },
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    }), env, url);
+  };
+  try {
+    // Locked frame must be rejected (403) when streak < 30
+    const lockedRes = await req('a', '/profile', 'PUT', { banner: 'orbit-bumi', frame: 'api-streak', title: 'Mahasiswa Preklinik', pinnedBadges: ['api-30'] });
+    assert.equal(lockedRes.status, 403);
+    // Free frame succeeds and strips unearned badges
+    const freeRes = await req('a', '/profile', 'PUT', { banner: 'galaksi-nebula', frame: 'orbit-saturnus', title: 'Mahasiswa Preklinik', pinnedBadges: ['api-30'] });
+    assert.equal(freeRes.status, 200);
+    const saved = await freeRes.json();
+    assert.equal(saved.frame, 'orbit-saturnus');
+    assert.deepEqual(saved.pinnedBadges, []);
+    // Partial bio update preserves banner & frame and appears on public profile
+    const bioRes = await req('a', '/profile', 'PUT', { bio: 'Mahasiswa semester 5 yang lagi fokus persiapan OSCE.' });
+    assert.equal(bioRes.status, 200);
+    const bioSaved = await bioRes.json();
+    assert.equal(bioSaved.bio, 'Mahasiswa semester 5 yang lagi fokus persiapan OSCE.');
+    assert.equal(bioSaved.frame, 'orbit-saturnus');
+    assert.equal(bioSaved.banner, 'galaksi-nebula');
+    const aPub = await (await req('b', '/profile?user=faisal')).json();
+    assert.equal(aPub.bio, 'Mahasiswa semester 5 yang lagi fokus persiapan OSCE.');
+    // Presence online -> focus -> invisible
+    const p1 = await (await req('a', '/presence', 'POST', { mode: 'online' })).json();
+    assert.equal(p1.status, 'online');
+    const p2 = await (await req('b', '/presence', 'POST', { mode: 'focus' })).json();
+    assert.equal(p2.status, 'focus');
+    const bProf = await (await req('a', '/profile?user=nadia')).json();
+    assert.equal(bProf.status, 'focus');
+    // Direct message send, unread count, thread read
+    const sent = await req('a', '/messages', 'POST', { to: 'nadia', body: 'Halo Nadia, latihan OSCE yuk!' });
+    assert.equal(sent.status, 201);
+    const bPres = await (await req('b', '/presence', 'POST', {})).json();
+    assert.equal(bPres.unreadCount, 1);
+    const bThreads = await (await req('b', '/messages')).json();
+    assert.equal(bThreads.totalUnread, 1);
+    assert.equal(bThreads.threads[0].username, 'faisal');
+    const bChat = await (await req('b', '/messages?user=faisal')).json();
+    assert.equal(bChat.messages.length, 1);
+    assert.equal(bChat.messages[0].body, 'Halo Nadia, latihan OSCE yuk!');
+    // Reading thread clears unread count
+    const bPresAfter = await (await req('b', '/presence', 'POST', {})).json();
+    assert.equal(bPresAfter.unreadCount, 0);
+    // Community CBT create, list with author, fetch bank, and owner delete
+    const cbtRes = await req('a', '/community-cbt', 'POST', {
+      title: 'Latihan Kusta Komunitas', block: 'ksi', visibility: 'public',
+      questions: [{ question: 'Tanda kardinal Kusta?', options: ['Lesi anestesi', 'Demam', 'Batuk', 'Ruam'], correct: 0, explanation: 'Pedoman WHO.' }],
+    });
+    assert.equal(cbtRes.status, 201);
+    const cbtCreated = await cbtRes.json();
+    assert.equal(cbtCreated.author, 'faisal');
+    const cbtList = await (await req('b', '/community-cbt')).json();
+    assert.equal(cbtList.packages.length, 1);
+    assert.equal(cbtList.packages[0].author, 'faisal');
+    const cbtBank = await (await req('b', '/community-cbt/' + cbtCreated.id)).json();
+    assert.equal(cbtBank.questions.length, 1);
+    assert.equal((await req('b', '/community-cbt/' + cbtCreated.id, 'DELETE')).status, 404);
+    assert.equal((await req('a', '/community-cbt/' + cbtCreated.id, 'DELETE')).status, 200);
+  } finally {
+    sql.close();
+  }
 });

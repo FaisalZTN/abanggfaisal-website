@@ -189,16 +189,27 @@ journal_story_url=asset('journal-story.js')
 theme_bootstrap = '''<script>
 (() => {
   let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  let palette = '';
   try {
-    const saved = localStorage.getItem('theme') || localStorage.getItem('osce_sl4_theme');
-    if (saved === 'dark' || saved === 'light') dark = saved === 'dark';
+    const rb = localStorage.getItem('rb-theme');
+    if (rb === 'celestial' || rb === 'black' || rb === 'light' || rb === 'pink') {
+      palette = rb;
+      dark = rb === 'celestial' || rb === 'black';
+    } else {
+      const saved = localStorage.getItem('theme') || localStorage.getItem('osce_sl4_theme');
+      if (saved === 'dark' || saved === 'light') dark = saved === 'dark';
+    }
     if (document.documentElement.dataset.journalReading && localStorage.getItem('journal-reading-mode') === 'standard') {
       delete document.documentElement.dataset.journalReading;
     }
   } catch {}
   document.documentElement.classList.toggle('dark', dark);
+  if (palette === 'pink' || palette === 'black') document.documentElement.dataset.rbTheme = palette;
+  if (location.pathname === '/ruang-belajar/' && window.self === window.top) {
+    document.documentElement.classList.add('rb-v3-boot');
+  }
 })();
-</script>'''
+</script><style>html.rb-v3-boot body{background:#f5f9ff!important;background-image:none!important}html.rb-v3-boot.dark body{background:#081031!important}html.rb-v3-boot[data-rb-theme="pink"] body{background:#fff7fa!important}html.rb-v3-boot[data-rb-theme="black"] body{background:#000!important}html.rb-v3-boot body>:not(#app,#wave43,#status,#modal,#v3ChatHost,#hintBar){display:none!important}</style>'''
 admin = D / 'admin/index.html'
 admin_html = admin.read_text()
 for filename in ('editor.js', 'editor.css', 'journal-layout.js'):

@@ -64,6 +64,13 @@
         <option value="knp-ub-2021" data-block="knp" data-bank="{knp_ub_2021_bank_url}" data-label="UB 2021">UB 2021 · {knp_ub_2021_bank_count} soal</option>
         <option value="knp-pretest-skill" data-block="knp" data-bank="{knp_pretest_bank_url}" data-label="Pretest Skill Lab Neuropsikiatri">Pretest Skill Lab Neuropsikiatri · {knp_pretest_bank_count} soal</option>
       </select>
+      <div class="metpen-source-row">
+        <span id="metpen-package-source" class="metpen-source-badge">Paket Ruang Belajar</span>
+        <div class="metpen-community-bar">
+          <button type="button" id="metpen-edit-community" class="metpen-text-action" hidden>Edit paket</button>
+          <button type="button" id="metpen-create-community" class="metpen-text-action" hidden>+ Buat paket soal</button>
+        </div>
+      </div>
       <p id="metpen-package-help" class="meta metpen-setting-help" hidden>Jumlah di menu UB mencakup pilihan ganda dan recall. Ringkasan sesi menghitung pilihan ganda yang dikerjakan.</p>
       <label for="metpen-deck" id="metpen-deck-label">Bank soal</label>
       <select id="metpen-deck" name="deck"></select>
@@ -314,6 +321,32 @@
     <form method="dialog" class="metpen-actions">
       <button type="submit" value="cancel" id="metpen-confirm-cancel" autofocus>Kembali periksa</button>
       <button class="btn" type="submit" value="accept" id="metpen-confirm-accept">Selesaikan</button>
+    </form>
+  </dialog>
+  <dialog id="metpen-community-editor" class="metpen-comm-dialog" aria-labelledby="metpen-comm-title">
+    <div class="metpen-comm-head">
+      <h2 id="metpen-comm-title">Buat paket soal komunitas</h2>
+      <button type="button" id="metpen-comm-close" aria-label="Tutup">×</button>
+    </div>
+    <form id="metpen-comm-form" class="metpen-comm-form">
+      <div class="metpen-comm-meta">
+        <label>Judul paket<input id="metpen-comm-name" required minlength="3" maxlength="90" placeholder="Misal: Latihan Dermatologi &amp; Infeksi Kulit"></label>
+        <label>Blok<select id="metpen-comm-block"><option value="ksi">Keluhan Sensoris dan Integumentum</option><option value="knp">Keluhan Neuropsikiatri</option><option value="metpen">Metodologi Penelitian II</option></select></label>
+        <label>Visibilitas<select id="metpen-comm-vis"><option value="public">Publik (Komunitas)</option><option value="private">Privat (Hanya saya)</option></select></label>
+      </div>
+      <details class="metpen-comm-bulk">
+        <summary>Impor cepat banyak soal (format teks | )</summary>
+        <p class="meta">Satu baris = satu soal dengan pemisah <code>|</code>: <code>Pertanyaan | Opsi A | Opsi B | Opsi C | Opsi D | Kunci(A-E) | Pembahasan</code></p>
+        <textarea id="metpen-comm-bulk-text" rows="4" placeholder="Tanda kardinal Kusta? | Lesi anestesi | Demam tinggi | Batuk | Ruam petekie | A | Lesi hipopigmentasi anestesi adalah tanda kardinal WHO."></textarea>
+        <button type="button" id="metpen-comm-bulk-add" class="metpen-text-action">+ Impor baris ke daftar soal</button>
+      </details>
+      <div id="metpen-comm-list" class="metpen-comm-list"></div>
+      <button type="button" id="metpen-comm-add-q" class="metpen-comm-add">+ Tambah soal</button>
+      <p id="metpen-comm-status" class="meta" role="status"></p>
+      <div class="metpen-actions metpen-comm-actions">
+        <button type="button" id="metpen-comm-delete" class="metpen-text-action" hidden>Hapus paket</button>
+        <button type="submit" class="btn" id="metpen-comm-save">Simpan paket soal</button>
+      </div>
     </form>
   </dialog>
   <p id="metpen-save" class="meta" role="status"></p><button id="metpen-sync-retry" type="button" hidden>Coba simpan lagi</button>

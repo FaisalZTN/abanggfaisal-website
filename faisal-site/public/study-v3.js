@@ -298,35 +298,71 @@ async function session(){
   return null
 }
 const systemTheme=matchMedia('(prefers-color-scheme: dark)')
-const modes=['dark','light','system']
+const modes=['celestial','light','pink','black','system']
 function themePreference(){
-  try { return localStorage.getItem('theme') || 'system' } catch { return 'system' }
+  try {
+    const rb=localStorage.getItem('rb-theme')
+    if(modes.includes(rb))return rb
+    const legacy=localStorage.getItem('theme')
+    if(legacy==='dark')return 'celestial'
+    if(legacy==='light')return 'light'
+    return 'system'
+  } catch { return 'system' }
+}
+function resolvedTheme(pref=themePreference()){
+  if(pref==='system')return systemTheme.matches?'celestial':'light'
+  return modes.includes(pref)?pref:'celestial'
 }
 function setTheme(pref){
-  state.dark=pref==='dark'||(pref==='system'&&systemTheme.matches)
+  const p=pref==='dark'?'celestial':modes.includes(pref)?pref:'system'
+  const res=resolvedTheme(p)
+  state.dark=res==='celestial'||res==='black'
+  state.themePalette=res
   try {
-    if(pref==='system') localStorage.removeItem('theme')
-    else localStorage.setItem('theme',state.dark?'dark':'light')
+    if(p==='system'){localStorage.removeItem('rb-theme');localStorage.removeItem('theme')}
+    else{
+      localStorage.setItem('rb-theme',p)
+      localStorage.setItem('theme',state.dark?'dark':'light')
+      if(state.dark)localStorage.setItem('rb-last-dark',res)
+      else localStorage.setItem('rb-last-light',res)
+    }
   } catch {}
-  document.documentElement.classList.toggle('dark',state.dark)
+  const root=document.documentElement
+  root.classList.toggle('dark',state.dark)
+  if(res==='pink'||res==='black')root.dataset.rbTheme=res
+  else delete root.dataset.rbTheme
 }
 function updateTheme(mode){
+  const root=document.documentElement
+  root.classList.add('theme-switching')
   setTheme(mode)
   document.body.classList.toggle('dark',state.dark)
+  if(state.themePalette==='pink'||state.themePalette==='black')document.body.dataset.rbTheme=state.themePalette
+  else delete document.body.dataset.rbTheme
+  void root.offsetHeight
+  requestAnimationFrame(()=>root.classList.remove('theme-switching'))
   paintFrame($('#reader')?.contentDocument)
   document.querySelectorAll('[data-do=theme]').forEach(b=>b.setAttribute('aria-label',state.dark?'Mode terang':'Mode gelap'))
-  const group=$('.theme-options')
-  if(group){
-    group.style.setProperty('--idx',modes.indexOf(mode))
-    for(const b of group.children)b.setAttribute('aria-pressed',b.dataset.do===mode)
-  }
+  const pref=themePreference()
+  document.querySelectorAll('.v3-theme-card[data-do]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.do===pref)))
+}
+function nextQuickTheme(){
+  try{
+    if(state.dark)return localStorage.getItem('rb-last-light')==='pink'?'pink':'light'
+    return localStorage.getItem('rb-last-dark')==='black'?'black':'celestial'
+  }catch{return state.dark?'light':'celestial'}
 }
 systemTheme.addEventListener('change',()=>{if(themePreference()==='system')updateTheme('system')})
 function themeOptions(){
-  const labels=['Malam','Siang','Ikuti perangkat']
-  const shapes=['<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472 7 7 0 0 0 9.473 9.472Z"/>','<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>','<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/>']
+  const items=[
+    ['celestial','Celestial Blue','Biru malam khas Ruang Belajar','#081031','#0f1b47','#b4d9fc'],
+    ['light','Putih','Terang bersih & lega','#f5f9ff','#ffffff','#174da6'],
+    ['pink','Pink','Sakura lembut & nyaman dibaca','#fff7fa','#ffffff','#b21657'],
+    ['black','Full Hitam','OLED pekat kontras tinggi','#000000','#121215','#f2f2f5'],
+    ['system','Otomatis','Ikuti tampilan perangkat','linear-gradient(135deg,#081031 50%,#f5f9ff 50%)','#0f1b47','#b4d9fc']
+  ]
   const pref=themePreference()
-  return '<div class="theme-options" role="group" aria-label="Tema" style="--idx:'+modes.indexOf(pref)+'">'+modes.map((id,i)=>'<button data-do="'+id+'" title="'+labels[i]+'" aria-label="'+labels[i]+'" aria-pressed="'+(pref===id)+'"><svg aria-hidden="true" viewBox="0 0 24 24">'+shapes[i]+'</svg></button>').join('')+'</div>'
+  return `<div class="v3-theme-grid" role="group" aria-label="Pilih tema tampilan">${items.map(([id,name,desc,bg,card,acc])=>`<button type="button" class="v3-theme-card" data-do="${id}" aria-pressed="${pref===id}"><span class="v3-theme-swatch" style="background:${bg}" aria-hidden="true"><i style="background:${card};border-color:${acc}"></i><b style="background:${acc}"></b></span><span class="v3-theme-meta"><strong>${name}</strong><small>${desc}</small></span></button>`).join('')}</div>`
 }
 function paintFrame(d){
   if(!d)return
@@ -335,6 +371,13 @@ function paintFrame(d){
   root.dataset.theme=state.dark?'dark':'light'
   root.style.colorScheme=root.dataset.theme
   root.classList.toggle('dark',state.dark)
+  if(state.themePalette==='pink'||state.themePalette==='black'){
+    root.dataset.rbTheme=state.themePalette
+    if(d.body)d.body.dataset.rbTheme=state.themePalette
+  }else{
+    delete root.dataset.rbTheme
+    if(d.body)delete d.body.dataset.rbTheme
+  }
 }
 function prepareModule(doc,i){
   doc.documentElement.dataset.studyTool=String(i)
@@ -761,8 +804,60 @@ document.body.innerHTML=`<div id="wave43" aria-hidden="true"></div><div id="stat
     <path d="M18 13l-6 6" />
     <path d="M6 13l6 6" />
   </g>
+</symbol>
+<symbol id="message" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1" />
+  </g>
+</symbol>
+<symbol id="send" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 14l11 -11" />
+    <path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" />
+  </g>
+</symbol>
+<symbol id="arrow-left" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12l14 0" />
+    <path d="M5 12l6 6" />
+    <path d="M5 12l6 -6" />
+  </g>
+</symbol>
+<symbol id="sliders" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="14" cy="6" r="2" />
+    <path d="M4 6l8 0" />
+    <path d="M16 6l4 0" />
+    <circle cx="8" cy="12" r="2" />
+    <path d="M4 12l2 0" />
+    <path d="M10 12l10 0" />
+    <circle cx="17" cy="18" r="2" />
+    <path d="M4 18l11 0" />
+    <path d="M19 18l1 0" />
+  </g>
+</symbol>
+<symbol id="maximize" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 8v-2a2 2 0 0 1 2 -2h2" />
+    <path d="M4 16v2a2 2 0 0 0 2 2h2" />
+    <path d="M16 4h2a2 2 0 0 1 2 2v2" />
+    <path d="M16 20h2a2 2 0 0 0 2 -2v-2" />
+  </g>
+</symbol>
+<symbol id="minimize" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 9l4 0l0 -4" />
+    <path d="M3 3l6 6" />
+    <path d="M5 15l4 0l0 4" />
+    <path d="M3 21l6 -6" />
+    <path d="M19 9l-4 0l0 -4" />
+    <path d="M15 9l6 -6" />
+    <path d="M19 15l-4 0l0 4" />
+    <path d="M15 15l6 6" />
+  </g>
 </symbol></svg><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="v3g-fire" x1="0.5" y1="1" x2="0.5" y2="0"><stop offset="0%" stop-color="#dc2626"/><stop offset="48%" stop-color="#fb923c"/><stop offset="100%" stop-color="#fef08a"/></linearGradient><linearGradient id="v3g-crown" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#ca8a04"/><stop offset="55%" stop-color="#facc15"/><stop offset="100%" stop-color="#fef08a"/></linearGradient><linearGradient id="v3g-saturn-back" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#a5b4fc"/></linearGradient><linearGradient id="v3g-saturn-front" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs></svg><div id="app"></div><dialog id="modal"></dialog>`
 const $=s=>document.querySelector(s), app=$('#app'), modal=$('#modal')
+document.documentElement.classList.remove('rb-v3-boot')
 const features=[["Jadwal Kuliah","Waktu, lokasi, dan dosen","calendar-day"],["Belajar OSCE","Modul dan daftar tilik","stethoscope"],["OSCE Live","Anamnesis dengan suara","user"],["Simulasi Station OSCE","Rotasi stasiun dengan timer","checklist"],["Prioritas Ujian","Bobot soal per topik","rb-target"],["Resep Penyakit","Obat dan dosis per penyakit","file-text"],["Generator Resep","Susun dan cetak resep latihan","pencil"],["Latihan Soal / CBT","Soal latihan dan simulasi ujian","book"],["Database SKDI","Tingkat kompetensi penyakit","database"]]
 const paths=['jadwal-lengkap/','belajar-osce/','osce-live/','simulasi-station-osce/','#prioritas-ujian','resep/','generator-resep/','latihan-soal/','skdi/','#kuliah','#arsip-kelas','#sumber-belajar']
 const blocks=['Keluhan Sensoris dan Integumentum','Keluhan Muskuloskeletal','Keluhan Neuropsikiatri','Metodologi Riset II']
@@ -799,9 +894,10 @@ document.addEventListener('transitionend',e=>{if(e.target.id==='side'&&e.propert
 const meter=n=>'<div class="meter"><i style="width:'+n*10+'%"></i></div>'
 const segMeter=(done=6,total=10)=>'<div class="v2-segs" aria-hidden="true">'+Array.from({length:total},(_,i)=>'<i'+(i<done?' class="on"':'')+'></i>').join('')+'</div>'
 function grid(extra=false,locked=false){
- const items=extra?[['Katalog Kuliah','Topik dan dosen','book'],['Arsip Kelas','Riwayat jadwal','calendar-day'],['Sumber Belajar','Referensi blok','link']]:features
- return '<div class="grid v2-dash-grid">'+items.map(([s,d,i],j)=>{
-  const key='feature'+(extra?9+j:j)
+ const items=extra
+  ?[['Katalog Kuliah','Topik dan dosen','book','feature9'],['Arsip Kelas','Riwayat jadwal','calendar-day','feature10'],['Sumber Belajar','Referensi blok','link','feature11']]
+  :[...features.map(([s,d,i],j)=>[s,d,i,'feature'+j]),['Flashcard','Dek kartu aktif & komunitas','cards','flashcards'],['Mode Fokus','Pomodoro, Deep Work & hujan','cloud-rain','focus']]
+ return '<div class="grid v2-dash-grid">'+items.map(([s,d,i,key])=>{
   if(locked)return `<button class="card v2-locked-card" data-unlock="${key}" aria-label="${esc(s)} · Masuk dengan Google untuk membuka">${icon(i)}<span>${s}<small>${d}</small></span><span class="v2-lock-ic" aria-hidden="true">${icon('lock')}</span></button>`
   return `<button class="card" data-do="${key}">${icon(i)}<span>${s}<small>${d}</small></span>${icon('chevron-right')}</button>`
  }).join('')+'</div>'
@@ -814,8 +910,9 @@ const unlockCopy={
  calendar:['My Calendar','Masuk gratis dengan akun Google untuk menyinkronkan jadwal WITA, latihan OSCE, CBT, Rapor Akademik, dan Leaderboard.'],
  grade:['Rekap nilai','Masuk gratis dengan akun Google untuk menyimpan Rapor Akademik, menghitung nilai akhir, dan mensimulasikan IPK.'],
  rank:['Leaderboard','Masuk gratis dengan akun Google untuk melacak streak kunjungan, durasi fokus, dan kontribusi flashcard komunitas.'],
+ messages:['Pesan Teman','Masuk gratis dengan akun Google untuk melihat status online teman dan mengobrol langsung di Ruang Belajar.'],
  block:['Ganti blok aktif','Masuk gratis dengan akun Google untuk berpindah blok dan menyesuaikan jadwal kuliah, OSCE, serta materi belajar.'],
- request46:['Ajukan usulan','Masuk gratis dengan akun Google untuk mengusulkan fitur atau materi baru ke Ruang Admin.'],
+ request46:['Ajukan usulan','Masuk gratis dengan akun Google untuk mengusulkan fitur atau materi baru ke Admin.'],
  feedback45:['Kritik dan saran','Masuk gratis dengan akun Google untuk mengirim masukan langsung ke pengelola Ruang Belajar.'],
  search:['Pencarian Ruang Belajar','Masuk gratis dengan akun Google untuk mencari dan membuka skenario OSCE, penyakit, obat, jadwal, dan bank soal.'],
  feature0:['Jadwal Kuliah','Masuk gratis dengan akun Google untuk membuka jadwal kuliah WITA lengkap dengan lokasi, dosen, dan ekspor kalender.'],
@@ -1156,7 +1253,7 @@ return `<div role="main" class="v2-auth"><header class="v2-auth-top row">${link(
  <div class="v2-auth-guest"><button class="btn v2-btn-full" data-do="guest">Lanjut sebagai tamu</button><small>Progres tamu hanya tersimpan di browser ini.</small></div>
 </section>
 <div class="v2-auth-legal"><a href="/ruang-belajar/privasi/">Kebijakan Privasi</a><span aria-hidden="true">·</span><button data-do="terms">Ketentuan Penggunaan</button></div></div>`}
-const navs=[['home','Dashboard','home'],['features','Fitur belajar','book-open'],['flashcards','Flashcard','cards'],['focus','Mode Fokus','cloud-rain'],['calendar','My Calendar','calendar-day'],['grade','Rekap nilai','file-text'],['rank','Leaderboard','trophy']]
+const navs=[['home','Dashboard','home'],['features','Fitur belajar','book-open'],['flashcards','Flashcard','cards'],['feature7','Latihan Soal / CBT','book'],['focus','Mode Fokus','cloud-rain'],['calendar','My Calendar','calendar-day'],['grade','Rekap nilai','file-text'],['rank','Leaderboard','trophy'],['messages','Pesan','message']]
 const fire43='/study-flame.png'
 let visit43
 function mark43(){
@@ -1182,7 +1279,7 @@ ${btn('Lanjut belajar','close')}`)
 }
 function tools45(){
  const items=[
-  ['updates45','Pembaruan · v1.0.0','feather',false],
+  ['updates45','Pembaruan · v1.1.0','feather',false],
   ['request46','Ajukan usulan','plus',!signed],
   ['feedback45','Kritik dan saran','pencil',!signed],
   ['qris','Traktir admin kopi','coffee',false]
@@ -1194,7 +1291,9 @@ function tools45(){
 }
 let googlePicture='', visitBoard=null, visitLoad=null
 function avatar53(name,picture,cls='profile-avatar'){
- const initial=esc((name||'T').charAt(0).toUpperCase())
+ const raw=String(name||'').trim()
+ const first=raw?(typeof Intl!=='undefined'&&Intl.Segmenter?[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(raw)][0]?.segment:Array.from(raw)[0]):'T'
+ const initial=esc((first||'T').toUpperCase())
  // Picture URLs come from the Google profile returned by the account endpoint.
  const src=typeof picture==='string'&&/^https:\/\/lh\d+\.googleusercontent\.com\//.test(picture)?picture:''
  return `<span class="${cls}" aria-hidden="true"><b>${initial}</b>${src?`<img alt="" referrerpolicy="no-referrer" src="${esc(src)}">`:''}</span>`
@@ -1210,26 +1309,26 @@ const V3_BANNERS=[
  {id:'anatomi-tengkorak',name:'Anatomi Tengkorak',group:'Kedokteran',src:'/study-banners/anatomi-tengkorak.webp',req:'Lulus 1 OSCE / Gratis',unlock:()=>true}
 ]
 const V3_FRAMES=[
- {id:'none',name:'Tanpa Frame',group:'Dasar',req:'Default',unlock:()=>true},
- {id:'telinga-kucing',name:'Telinga Kucing',group:'Fokus & Fun',req:'Gratis',unlock:()=>true},
- {id:'orbit-saturnus',name:'Orbit Saturnus',group:'Kosmos',req:'Gratis',unlock:()=>true},
- {id:'stetoskop',name:'Stetoskop Klinis',group:'Kedokteran',req:'Gratis · 1 OSCE',unlock:()=>true},
- {id:'headphone',name:'Headphone Fokus',group:'Fokus & Fun',req:'Fokus 5 jam',unlock:s=>(s?.focusMinutes||0)>=300},
- {id:'api-streak',name:'Api Streak 30h',group:'Streak & Energi',req:'Streak 30 hari',unlock:s=>(s?.streak||0)>=30},
- {id:'ki-petir',name:'Ki Energy Petir',group:'Streak & Energi',req:'Top 10 Fokus',unlock:s=>(s?.focusMinutes||0)>=600},
- {id:'ekg-maroon',name:'EKG Maroon',group:'Kedokteran',req:'3 Deck Publik',unlock:s=>(s?.publicDecks||0)>=3},
- {id:'mahkota-koroner',name:'Mahkota Koroner',group:'Kedokteran',req:'Top 3 Kontributor',unlock:s=>(s?.publicDecks||0)>=5}
+ {id:'none',name:'Tanpa Frame',group:'Dasar',req:'Default',unlock:()=>true,prog:()=>''},
+ {id:'telinga-kucing',name:'Telinga Kucing',group:'Fokus & Fun',req:'Gratis',unlock:()=>true,prog:()=>''},
+ {id:'orbit-saturnus',name:'Orbit Saturnus',group:'Kosmos',req:'Gratis',unlock:()=>true,prog:()=>''},
+ {id:'stetoskop',name:'Stetoskop Klinis',group:'Kedokteran',req:'Gratis',unlock:()=>true,prog:()=>''},
+ {id:'headphone',name:'Headphone Fokus',group:'Fokus & Fun',req:'Fokus 5 jam',unlock:s=>(s?.focusMinutes||0)>=300,prog:s=>`${fmtMins(s?.focusMinutes||0)} / 5j`},
+ {id:'api-streak',name:'Api Streak 30h',group:'Streak & Energi',req:'Streak 30 hari',unlock:s=>(s?.streak||0)>=30,prog:s=>`${s?.streak||0} / 30 hari`},
+ {id:'ki-petir',name:'Ki Energy Petir',group:'Streak & Energi',req:'Fokus 10 jam',unlock:s=>(s?.focusMinutes||0)>=600,prog:s=>`${fmtMins(s?.focusMinutes||0)} / 10j`},
+ {id:'ekg-maroon',name:'EKG Maroon',group:'Kedokteran',req:'3 Deck Publik',unlock:s=>(s?.publicDecks||0)>=3,prog:s=>`${s?.publicDecks||0} / 3 deck`},
+ {id:'mahkota-koroner',name:'Mahkota Koroner',group:'Kedokteran',req:'5 Deck Publik',unlock:s=>(s?.publicDecks||0)>=5,prog:s=>`${s?.publicDecks||0} / 5 deck`}
 ]
 const V3_BADGES=[
- {id:'api-7',label:'Streak 7 Hari',icon:'flame',tone:'amber'},
- {id:'api-14',label:'Streak 14 Hari',icon:'flame',tone:'orange'},
- {id:'api-30',label:'Streak 30 Hari',icon:'flame',tone:'rose'},
- {id:'morning',label:'Morning Person',icon:'sunrise',tone:'sky'},
- {id:'night',label:'Night Person',icon:'moon',tone:'indigo'},
- {id:'fokus-5h',label:'Fokus 5+ Jam',icon:'clock',tone:'cyan'},
- {id:'osce-1',label:'Lulus OSCE',icon:'award',tone:'blue'},
- {id:'contrib-1',label:'Kontributor Deck',icon:'cards',tone:'teal'},
- {id:'contrib-3',label:'3+ Deck Publik',icon:'trophy',tone:'gold'}
+ {id:'api-7',label:'Streak 7 Hari',icon:'flame',tone:'amber',req:'Capai streak 7 hari',unlock:s=>(s?.streak||0)>=7},
+ {id:'api-14',label:'Streak 14 Hari',icon:'flame',tone:'orange',req:'Capai streak 14 hari',unlock:s=>(s?.streak||0)>=14},
+ {id:'api-30',label:'Streak 30 Hari',icon:'flame',tone:'rose',req:'Capai streak 30 hari',unlock:s=>(s?.streak||0)>=30},
+ {id:'morning',label:'Morning Person',icon:'sunrise',tone:'sky',req:'Selesaikan 1 sesi Mode Fokus sebelum 06.00 WITA',unlock:s=>Array.isArray(s?.unlockedBadges)&&s.unlockedBadges.includes('morning')},
+ {id:'night',label:'Night Person',icon:'moon',tone:'indigo',req:'Selesaikan 1 sesi Mode Fokus setelah 23.00 WITA',unlock:s=>Array.isArray(s?.unlockedBadges)&&s.unlockedBadges.includes('night')},
+ {id:'fokus-5h',label:'Fokus 5+ Jam',icon:'clock',tone:'cyan',req:'Kumpulkan total 5 jam di Mode Fokus',unlock:s=>(s?.focusMinutes||0)>=300},
+ {id:'osce-1',label:'Aktif 3 Hari',icon:'award',tone:'blue',req:'Aktif belajar minimal 3 hari',unlock:s=>(s?.visits||0)>=3},
+ {id:'contrib-1',label:'Kontributor Deck',icon:'cards',tone:'teal',req:'Publikasikan 1 deck flashcard ke Komunitas',unlock:s=>(s?.publicDecks||0)>=1},
+ {id:'contrib-3',label:'3+ Deck Publik',icon:'trophy',tone:'gold',req:'Publikasikan 3 deck flashcard ke Komunitas',unlock:s=>(s?.publicDecks||0)>=3}
 ]
 const V3_TITLES=['Mahasiswa Preklinik','Co-Ass / Koas','Dokter Umum','Pejuang OSCE','Fokus Hunter','Kontributor Komunitas']
 const V3_ADMIN_DECKS=[
@@ -1257,9 +1356,10 @@ const V3_ADMIN_DECKS=[
 ]
 
 let v3LbTab='active', v3LbPeriod='week', v3LbData=null, v3LbLoading=false
-let v3SelfCustom={banner:'orbit-bumi',frame:'none',title:'Mahasiswa Preklinik',pinnedBadges:['api-7','night','contrib-1'],showInLeaderboard:true}
+let v3SelfCustom={banner:'orbit-bumi',frame:'none',title:'Mahasiswa Preklinik',bio:'',pinnedBadges:[],showInLeaderboard:true,presenceMode:'online',status:'online'}
 let v3CustomDraft=null, v3CustomLoaded=false, v3CatalogFilter='all'
-let v3Focus={mode:'pomodoro',focusMin:25,breakMin:5,targetSessions:4,autoBreak:true,phase:'focus',remaining:25*60,running:false,endAt:0,sessionsDone:0,todayMinutes:0,todaySessions:0,weekMinutes:0,weekRank:1,rainAnim:true,rainSoundOn:false,rainProfile:'drizzle',rainVolume:0.35}
+let v3UnreadCount=0, v3PresenceTimer=0, v3ChatOpen=false, v3ChatPeer=null, v3ChatThreads=[], v3ChatMessages=[], v3ChatLoading=false, v3ChatPollTimer=0, v3ChatReturnEl=null, v3ProfileMenuOpen=false
+let v3Focus={mode:'pomodoro',focusMin:25,breakMin:5,targetSessions:4,autoBreak:true,phase:'focus',remaining:25*60,running:false,endAt:0,sessionsDone:0,todayMinutes:0,todaySessions:0,weekMinutes:0,weekRank:1,rainAnim:true,rainSoundOn:false,rainProfile:'drizzle',rainVolume:0.35,fullscreen:false}
 let v3FocusTick=0, v3RainCtx=null, v3RainRaf=0, v3Audio=null
 let v3FcTab='admin', v3FcMyDecks=[], v3FcCommunityDecks=[], v3FcActiveDeck=null, v3FcIdx=0, v3FcFlipped=false, v3FcProgress={}, v3EditorDeck=null, v3EditorSaveTimer=0, v3EditorStatus=''
 try{const savedFc=JSON.parse(localStorage.getItem('rb-v3-fc-progress')||'{}');if(savedFc&&typeof savedFc==='object')v3FcProgress=savedFc}catch{}
@@ -1267,7 +1367,7 @@ try{const savedCustom=JSON.parse(localStorage.getItem('rb-v3-custom')||'null');i
 
 const bannerSrc=id=>(V3_BANNERS.find(b=>b.id===id)||V3_BANNERS[0]).src
 const badgeById=id=>V3_BADGES.find(b=>b.id===id)
-const fmtMins=m=>{const n=Math.max(0,Math.round(m||0)),h=Math.floor(n/60),r=n%60;return h?`${h}j ${String(r).padStart(2,'0')}m`:`${r}m`}
+const fmtMins=m=>{const n=Math.max(0,Math.round(m||0)),h=Math.floor(n/60),r=n%60;return h?`${h.toLocaleString('id-ID')}j ${String(r).padStart(2,'0')}m`:`${r}m`}
 
 function v3AvatarLayers(frame){
  if(!frame||frame==='none')return {back:'',front:''}
@@ -1305,10 +1405,36 @@ function v3AvatarLayers(frame){
  }
  return {back:'',front:''}
 }
-function framedAvatar(name,picture,frame='none',cls='profile-avatar'){
+function v3StatusMeta(status,lastSeen){
+ const st=['online','focus','idle','offline'].includes(status)?status:'offline'
+ if(st==='online')return {st,label:'Online',short:'Online'}
+ if(st==='focus')return {st,label:'Sedang Fokus',short:'Fokus'}
+ if(st==='idle')return {st,label:'Idle',short:'Idle'}
+ if(lastSeen&&Number(lastSeen)>0){
+  const mins=Math.max(1,Math.floor((Date.now()-Number(lastSeen))/60000))
+  const ago=mins<60?`${mins}m lalu`:mins<1440?`${Math.floor(mins/60)}j lalu`:`${Math.floor(mins/1440)}h lalu`
+  return {st:'offline',label:`Offline · aktif ${ago}`,short:'Offline'}
+ }
+ return {st:'offline',label:'Offline',short:'Offline'}
+}
+function v3TimeAgo(ts){
+ const num=Number(ts||0)
+ if(!num)return ''
+ const d=Math.max(0,Math.floor((Date.now()-num)/1000))
+ if(d<60)return 'Baru saja'
+ if(d<3600)return `${Math.floor(d/60)}m`
+ if(d<86400)return `${Math.floor(d/3600)}j`
+ return new Date(num).toLocaleDateString('id-ID',{day:'numeric',month:'short'})
+}
+function v3MsgClock(ts){
+ return new Date(Number(ts||Date.now())+28800000).toISOString().slice(11,16)
+}
+function framedAvatar(name,picture,frame='none',cls='profile-avatar',status=''){
  const f=frame||'none'
  const l=v3AvatarLayers(f)
- return `<span class="v3-avatar-wrap v3-frame-${esc(f)} ${cls==='lg'?'is-lg':''}">${l.back}${avatar53(name,picture,cls==='lg'?'profile-avatar lg':'profile-avatar')}${l.front}</span>`
+ const dot=status?`<span class="v3-status-dot st-${esc(status)}" title="${esc(v3StatusMeta(status).short)}" aria-hidden="true"></span>`:''
+ const aria=status?` role="img" aria-label="${esc(name)}, ${esc(v3StatusMeta(status).short)}"`:''
+ return `<span class="v3-avatar-wrap v3-frame-${esc(f)} ${cls==='lg'?'is-lg':''}"${aria}>${l.back}${avatar53(name,picture,cls==='lg'?'profile-avatar lg':'profile-avatar')}${l.front}${dot}</span>`
 }
 function badgeCoins(ids,max=3){
  const list=(ids||[]).map(badgeById).filter(Boolean).slice(0,max)
@@ -1348,9 +1474,9 @@ function rank53(){
  const metricSub=r=>v3LbTab==='focus'?`${r.streak} hari streak · ${r.publicDecks} deck`:v3LbTab==='contrib'?`${fmtInt(r.publicCards)} kartu · ${fmtInt(r.learners)} pelajar`:`${r.streak} hari streak · ${fmtMins(r.focusMinutes)} fokus`
  const colHead=v3LbTab==='focus'?'Total Fokus':v3LbTab==='contrib'?'Kontribusi':'Hari Aktif'
  const top3=(data.rows||[]).slice(0,3)
- const podium=top3.length?`<div class="v2-podium v3-podium" aria-label="Tiga besar leaderboard">${top3.map((r,i)=>`<button type="button" class="v2-podium-card v3-podium-btn${i===0?' is-first':''}${r.self?' is-self':''}" data-open-profile="${esc(r.name)}"><div class="v2-podium-top"><span class="v2-rank-badge">#${i+1}</span>${badgeCoins(r.badges,3)}</div><div class="v2-podium-user">${framedAvatar(r.name,r.picture,r.frame)}<div><strong title="@${esc(r.name)}">@${esc(r.name)}${r.self?' · Kamu':''}</strong><small>${metricVal(r)}</small></div></div><span class="v3-podium-meta">${metricSub(r)}</span></button>`).join('')}</div>`:''
+ const podium=top3.length?`<div class="v2-podium v3-podium" aria-label="Tiga besar leaderboard">${top3.map((r,i)=>`<button type="button" class="v2-podium-card v3-podium-btn${i===0?' is-first':''}${r.self?' is-self':''}" data-open-profile="${esc(r.name)}"><div class="v2-podium-top"><span class="v2-rank-badge">#${i+1}</span>${badgeCoins(r.badges,3)}</div><div class="v2-podium-user">${framedAvatar(r.name,r.picture,r.frame,'profile-avatar',r.status||'offline')}<div><strong title="@${esc(r.name)}">@${esc(r.name)}${r.self?' · Kamu':''}</strong><small>${metricVal(r)}</small></div></div><span class="v3-podium-meta">${metricSub(r)}</span></button>`).join('')}</div>`:''
  const rest=(data.rows||[])
- const body=rest.map((r,i)=>`<tr class="${r.self?'self46':''} v3-lb-row" data-open-profile="${esc(r.name)}" tabindex="0" role="button" aria-label="Lihat profil @${esc(r.name)}"><td>#${i+1}</td><td><span class="rank-person">${framedAvatar(r.name,r.picture,r.frame)}<span class="v3-lb-name"><strong title="@${esc(r.name)}">@${esc(r.name)}${r.self?' · Kamu':''}</strong><small>${esc(r.uni||r.title)}</small></span></span></td><td>${badgeCoins(r.badges,3)||'<span class="muted">—</span>'}</td><td class="v3-num">${metricVal(r)}</td><td class="v3-num">${r.streak?flame45(level45(r.streak)):''} ${fmtInt(r.streak)} hari</td></tr>`).join('')
+ const body=rest.map((r,i)=>`<tr class="${r.self?'self46':''} v3-lb-row" data-open-profile="${esc(r.name)}" tabindex="0" role="button" aria-label="Lihat profil @${esc(r.name)}"><td>#${i+1}</td><td><span class="rank-person">${framedAvatar(r.name,r.picture,r.frame,'profile-avatar',r.status||'offline')}<span class="v3-lb-name"><strong title="@${esc(r.name)}">@${esc(r.name)}${r.self?' · Kamu':''}</strong><small>${esc(r.uni||r.title)}</small></span></span></td><td>${badgeCoins(r.badges,3)||'<span class="muted">—</span>'}</td><td class="v3-num">${metricVal(r)}</td><td class="v3-num">${r.streak?flame45(level45(r.streak)):''} ${fmtInt(r.streak)} hari</td></tr>`).join('')
  const pub=data.self?.publish!==0
  const privacyBar=`<div class="row v2-rank-foot v3-privacy-bar"><p>${pub?'Profilmu saat ini tampil di Leaderboard. Kamu bisa menyembunyikannya kapan saja.':'Profilmu saat ini disembunyikan dari pengguna lain (mode privat).'}</p>${btn(pub?'Sembunyikan profil saya':'Tampilkan profil saya','lbTogglePrivacy',true)}</div>`
  return `<section class="wide46 board46 v2-inner-page">${header}${podium}
@@ -1379,17 +1505,18 @@ async function openPublicProfile(username){
  const rankPos=(v3LbData?.rows||[]).findIndex(r=>r.name===p.username)
  const rankPill=rankPos>=0?`<span class="v3-rank-pill">#${rankPos+1} ${v3LbTab==='focus'?'Fokus':v3LbTab==='contrib'?'Kontributor':'Aktif'}</span>`:''
  const activeFrame=p.frame||'none'
+ const stMeta=v3StatusMeta(p.status||'offline',p.lastSeen)
  modal.innerHTML=`<div class="v3-prof-card v3-live-preview" data-frame="${esc(activeFrame)}">
   <div class="v3-prof-banner" style="background-image:url(${bannerSrc(p.banner)})">
    <span class="v3-banner-pill">${esc((V3_BANNERS.find(b=>b.id===p.banner)||V3_BANNERS[0]).name)}</span>
    <button type="button" class="v3-prof-close" data-do="close" aria-label="Tutup">${icon('x')}</button>
   </div>
   <div class="v3-prof-overlap">
-   ${framedAvatar(p.username,p.picture,activeFrame,'lg')}
-   <div class="v3-prof-tray">${badgeCoins(p.pinnedBadges,3)}${rankPill}${p.isSelf?'<button type="button" class="btn v3-edit-btn" data-do="openCustomize">'+icon('sparkles')+'<span>Edit tampilan</span></button>':''}</div>
+   ${framedAvatar(p.username,p.picture,activeFrame,'lg',stMeta.st)}
+   <div class="v3-prof-tray">${badgeCoins(p.pinnedBadges,3)}${rankPill}${p.isSelf?'<button type="button" class="btn v3-edit-btn" data-do="openCustomize">'+icon('sparkles')+'<span>Edit tampilan</span></button>':'<button type="button" class="btn primary v3-edit-btn" data-open-chat="'+esc(p.username)+'">'+icon('message')+'<span>Kirim Pesan</span></button>'}</div>
   </div>
   <div class="v3-prof-body">
-   <div class="v3-prof-id"><h2>@${esc(p.username)}</h2><p>${esc(p.title)}${p.uni?' · '+esc(p.uni):''}</p></div>
+   <div class="v3-prof-id"><div class="v3-prof-name-row"><h2>@${esc(p.username)}</h2><span class="v3-status-pill st-${stMeta.st}"><i aria-hidden="true"></i><span>${esc(stMeta.label)}</span></span></div><div class="v3-prof-meta"><p class="v3-prof-title">${esc(p.title)}</p>${p.uni?`<p class="v3-prof-uni">${esc(p.uni)}</p>`:''}</div>${p.bio?`<p class="v3-prof-bio">${esc(p.bio)}</p>`:''}</div>
    <div class="v3-prof-stats">
     <div><small>Hari Aktif</small><b>${Number(p.stats?.visits||0).toLocaleString('id-ID')}</b></div>
     <div><small>Total Fokus</small><b>${fmtMins(p.stats?.focusMinutes||0)}</b></div>
@@ -1401,53 +1528,251 @@ async function openPublicProfile(username){
 }
 modal.addEventListener('close',()=>{modal.classList.remove('v3-profile-dialog')})
 
-async function loadSelfCustom(){
- if(v3CustomLoaded)return
+async function loadSelfCustom(force=false){
+ if(v3CustomLoaded&&!force)return
  try{
   const res=await fetch(accountPath+'/profile',{cache:'no-store'})
   if(res.ok){
    const p=await res.json()
-   v3SelfCustom={banner:p.banner||'orbit-bumi',frame:p.frame||'none',title:p.title||'Mahasiswa Preklinik',pinnedBadges:p.pinnedBadges||[],showInLeaderboard:p.showInLeaderboard!==false}
+   v3SelfCustom={banner:p.banner||'orbit-bumi',frame:p.frame||'none',title:p.title||'Mahasiswa Preklinik',bio:p.bio||'',pinnedBadges:p.pinnedBadges||[],showInLeaderboard:p.showInLeaderboard!==false,presenceMode:p.presenceMode||'online',status:p.status||'online'}
    v3SelfCustom.stats=p.stats
    v3CustomLoaded=true
+   try{localStorage.setItem('rb-v3-custom',JSON.stringify(v3SelfCustom))}catch{}
   }
  }catch{}
- if(!v3CustomDraft)v3CustomDraft=structuredClone(v3SelfCustom)
- if(route==='customize')render()
+ if(!v3CustomDraft||force)v3CustomDraft=structuredClone(v3SelfCustom)
+ if(route==='customize'||route==='account')render()
+}
+function selfStatsForUnlock(d){
+ return d?.stats||v3SelfCustom.stats||{visits:visitBoard?.self?.visits||1,streak:visitBoard?.self?.streak||1,focusMinutes:v3Focus.totalMinutes||0,publicDecks:v3FcMyDecks.filter(x=>x.visibility==='public').length,unlockedBadges:[]}
 }
 function customizeView(){
  const d=v3CustomDraft||structuredClone(v3SelfCustom)
- const stats=d.stats||{visits:visitBoard?.self?.visits||1,streak:visitBoard?.self?.streak||1,focusMinutes:v3Focus.totalMinutes||0,publicDecks:v3FcMyDecks.filter(x=>x.visibility==='public').length}
+ const stats=selfStatsForUnlock(d)
  const unlockedCount=V3_FRAMES.filter(f=>f.id!=='none'&&f.unlock(stats)).length+V3_BANNERS.filter(b=>b.unlock(stats)).length
  const totalItems=V3_FRAMES.filter(f=>f.id!=='none').length+V3_BANNERS.length
  const decoCards=V3_FRAMES.filter(f=>f.id!=='none')
  const lbChecked=d.showInLeaderboard!==false
- return header46('Kustomisasi profil',[['Pengaturan akun','account'],['Kustomisasi']])+`
+ const stMeta=v3StatusMeta(v3SelfCustom.status||'online')
+ return header46('Kustomisasi profil',[['Edit profil','account'],['Kustomisasi']])+`
  <section class="wide46 v2-inner-page v3-customize">
   <div class="row v2-page-head"><div><h1>Katalog Dekorasi Avatar &amp; Banner</h1><p>Seluruh item Rp0 — terbuka otomatis dari streak, jam fokus, dan kontribusi belajarmu.</p></div><span class="v2-status-pill is-active">${icon('sparkles')}<span>${unlockedCount} / ${totalItems} Terbuka · Semua Rp0</span></span></div>
   <div class="v3-cust-split">
    <div class="v3-cust-preview v3-live-preview">
     <div class="v3-prof-card is-embedded" data-frame="${esc(d.frame||'none')}">
      <div class="v3-prof-banner" style="background-image:url(${bannerSrc(d.banner)})"><span class="v3-banner-pill">${esc((V3_BANNERS.find(b=>b.id===d.banner)||V3_BANNERS[0]).name)}</span></div>
-     <div class="v3-prof-overlap">${framedAvatar(person().username,googlePicture,d.frame,'lg')}<div class="v3-prof-tray">${badgeCoins(d.pinnedBadges,3)}</div></div>
+     <div class="v3-prof-overlap">${framedAvatar(person().username,googlePicture,d.frame,'lg',stMeta.st)}<div class="v3-prof-tray">${badgeCoins(d.pinnedBadges,3)}</div></div>
      <div class="v3-prof-body">
-      <div class="v3-prof-id"><h2>@${esc(person().username||'Medstud')}</h2><p>${esc(d.title)}${person().uni?' · '+esc(person().uni):''}</p></div>
+      <div class="v3-prof-id"><div class="v3-prof-name-row"><h2>@${esc(person().username||'Medstud')}</h2><span class="v3-status-pill st-${stMeta.st}"><i aria-hidden="true"></i><span>${esc(stMeta.short)}</span></span></div><div class="v3-prof-meta"><p class="v3-prof-title">${esc(d.title)}</p>${person().uni?`<p class="v3-prof-uni">${esc(person().uni)}</p>`:''}</div>${d.bio?`<p class="v3-prof-bio">${esc(d.bio)}</p>`:''}</div>
       <div class="v3-prof-stats"><div><small>Hari Aktif</small><b>${stats.visits||0}</b></div><div><small>Total Fokus</small><b>${fmtMins(stats.focusMinutes||0)}</b></div><div><small>Deck Publik</small><b>${stats.publicDecks||0}</b></div></div>
      </div>
     </div>
     <div class="card43 v3-cust-settings">
      <label>Title profil<select id="v3TitleSel">${V3_TITLES.map(t=>`<option value="${esc(t)}"${d.title===t?' selected':''}>${esc(t)}</option>`).join('')}</select></label>
-     <div><span class="v3-field-label">Badge tampil (${(d.pinnedBadges||[]).length}/3)</span><div class="v3-badge-chips">${V3_BADGES.map(b=>{const on=(d.pinnedBadges||[]).includes(b.id);return `<button type="button" class="v3-bchip${on?' is-on':''}" data-toggle-badge="${b.id}" aria-pressed="${on}">${icon(b.icon)}<span>${esc(b.label)}</span></button>`}).join('')}</div></div>
+     <div><span class="v3-field-label">Badge tampil (${(d.pinnedBadges||[]).length}/3)</span><div class="v3-badge-chips">${V3_BADGES.map(b=>{const ok=b.unlock(stats),on=ok&&(d.pinnedBadges||[]).includes(b.id);return `<button type="button" class="v3-bchip${on?' is-on':''}${ok?'':' is-locked-badge'}" data-toggle-badge="${b.id}" aria-pressed="${on}" aria-label="${esc(b.label)}${ok?'':' · Terkunci: '+esc(b.req)}">${icon(ok?b.icon:'lock')}<span>${esc(b.label)}</span></button>`}).join('')}</div></div>
      <label class="v3-switch-row" for="v3LbShow"><span><strong>Tampilkan profil di Leaderboard</strong><small>Efek animasi otomatis berhenti saat reduced motion aktif.</small></span><span class="v3-toggle-wrap"><input type="checkbox" id="v3LbShow" class="v3-toggle-input"${lbChecked?' checked':''}><span class="v3-toggle-track" aria-hidden="true"><i class="v3-toggle-knob"></i></span></span></label>
      <div class="v3-cust-actions"><button type="button" class="btn primary" data-do="saveCustom">Simpan tampilan</button><button type="button" class="btn" data-do="account">Batal</button></div>
     </div>
    </div>
    <div class="v3-cust-catalog">
-    <section class="card43 v3-cat-panel"><div class="v3-cat-head"><h2>Dekorasi Avatar (${decoCards.length} opsi)</h2><button type="button" class="v3-reset-frame${(d.frame||'none')==='none'?' is-active':''}" data-pick-frame="none">Tanpa Frame</button></div><div class="v3-frame-grid">${decoCards.map(f=>{const ok=f.unlock(stats),sel=d.frame===f.id;return `<button type="button" class="v3-frame-item${sel?' is-selected':''}${ok?'':' is-locked-item'}" data-pick-frame="${f.id}">${framedAvatar(person().username||'M',googlePicture,f.id)}<strong>${esc(f.name)}</strong><small>${sel?'Dipakai · '+esc(f.group):ok?'Gratis · Terbuka':esc(f.req)}</small></button>`}).join('')}</div></section>
-    <section class="card43 v3-cat-panel"><div class="v3-cat-head"><h2>Banner Profil 5:2 (${V3_BANNERS.length} opsi)</h2><span class="v3-cat-sub">Rasio 5:2 · 1px outline netral</span></div><div class="v3-banner-grid">${V3_BANNERS.map(b=>`<button type="button" class="v3-banner-item${d.banner===b.id?' is-selected':''}" data-pick-banner="${b.id}"><span class="v3-banner-thumb" style="background-image:url(${b.src})"></span><strong>${esc(b.name)}</strong><small>${esc(b.group)} · ${d.banner===b.id?'Dipakai':esc(b.req)}</small></button>`).join('')}</div></section>
+    <section class="card43 v3-cat-panel"><div class="v3-cat-head"><h2>Dekorasi Avatar</h2><button type="button" class="v3-reset-frame${(d.frame||'none')==='none'?' is-active':''}" data-pick-frame="none">Tanpa Frame</button></div><div class="v3-frame-grid">${decoCards.map(f=>{const ok=f.unlock(stats),sel=ok&&d.frame===f.id,prog=f.prog(stats);return `<button type="button" class="v3-frame-item${sel?' is-selected':''}${ok?'':' is-locked-item'}" data-pick-frame="${f.id}" aria-label="${esc(f.name)}${ok?'':' · Terkunci ('+esc(f.req)+')'}">${ok?'':'<span class="v3-item-lock" aria-hidden="true">'+icon('lock')+'</span>'}${framedAvatar(person().username||'M',googlePicture,f.id)}<strong>${esc(f.name)}</strong><small>${sel?'Dipakai · '+esc(f.group):ok?'Gratis · Terbuka':esc(f.req)+(prog?' · '+esc(prog):'')}</small></button>`}).join('')}</div></section>
+    <section class="card43 v3-cat-panel"><div class="v3-cat-head"><h2>Banner Profil</h2></div><div class="v3-banner-grid">${V3_BANNERS.map(b=>`<button type="button" class="v3-banner-item${d.banner===b.id?' is-selected':''}" data-pick-banner="${b.id}"><span class="v3-banner-thumb" style="background-image:url(${b.src})"></span><strong>${esc(b.name)}</strong><small>${esc(b.group)} · ${d.banner===b.id?'Dipakai':esc(b.req)}</small></button>`).join('')}</div></section>
    </div>
   </div>
  </section>`
+}
+
+/* ---- Presence Heartbeat & Direct Messages (Pesan Teman) Drawer ---- */
+function updateUnreadBadges(){
+ document.querySelectorAll('.v3-unread-pill').forEach(el=>{
+  el.textContent=v3UnreadCount>99?'99+':String(v3UnreadCount)
+  el.hidden=v3UnreadCount<=0
+ })
+}
+async function pingPresence(explicitMode){
+ if(!signed)return
+ try{
+  const body=explicitMode?{mode:explicitMode}:{}
+  const res=await fetch(accountPath+'/presence',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  if(!res.ok)return
+  const out=await res.json()
+  if(out.mode)v3SelfCustom.presenceMode=out.mode
+  if(out.status)v3SelfCustom.status=out.status
+  if(typeof out.unreadCount==='number'){
+   v3UnreadCount=out.unreadCount
+   updateUnreadBadges()
+  }
+  document.querySelectorAll('.v2-side-user .v3-status-dot').forEach(dot=>{
+   dot.className='v3-status-dot st-'+esc(v3SelfCustom.status||'online')
+  })
+ }catch{}
+}
+function startPresenceLoop(){
+ clearInterval(v3PresenceTimer)
+ if(!signed)return
+ pingPresence()
+ v3PresenceTimer=setInterval(()=>{if(!document.hidden&&signed)pingPresence()},45000)
+}
+function ensureChatDrawer(){
+ let host=$('#v3ChatHost')
+ if(host)return host
+ host=document.createElement('div')
+ host.id='v3ChatHost'
+ host.className='v3-chat-host'
+ host.hidden=true
+ host.innerHTML='<div class="v3-chat-backdrop" data-do="closeChat"></div><section class="v3-chat-drawer" role="dialog" aria-modal="true" aria-label="Pesan Teman"></section>'
+ document.body.append(host)
+ return host
+}
+function renderChatDrawer(){
+ const host=ensureChatDrawer()
+ const drawer=host.querySelector('.v3-chat-drawer')
+ if(!v3ChatOpen){host.classList.remove('is-open');setTimeout(()=>{if(!v3ChatOpen)host.hidden=true},200);return}
+ host.hidden=false
+ requestAnimationFrame(()=>host.classList.add('is-open'))
+ if(v3ChatPeer){
+  const st=v3StatusMeta(v3ChatPeer.status,v3ChatPeer.lastSeen)
+  const msgsHtml=v3ChatLoading&&!v3ChatMessages.length
+   ?'<p class="v3-chat-empty" role="status">Memuat percakapan…</p>'
+   :v3ChatMessages.length
+    ?v3ChatMessages.map(m=>`<div class="v3-bubble ${m.fromSelf?'is-self':'is-peer'}"><p>${esc(m.body)}</p><time class="v3-num">${v3MsgClock(m.createdAt)}</time></div>`).join('')
+    :'<div class="v3-chat-empty"><p>Belum ada pesan dengan <strong>@'+esc(v3ChatPeer.username)+'</strong>.</p><small>Sapa temanmu untuk ajak latihan OSCE, CBT, atau diskusi materi. Jangan kirim data pasien asli.</small></div>'
+  drawer.innerHTML=`
+   <div class="v3-chat-head">
+    <button type="button" class="v3-chat-icon-btn" data-do="chatBack" aria-label="Kembali ke daftar pesan">${icon('arrow-left')}</button>
+    <button type="button" class="v3-chat-peer-btn" data-open-profile="${esc(v3ChatPeer.username)}">
+     ${framedAvatar(v3ChatPeer.username,v3ChatPeer.picture,v3ChatPeer.frame,'profile-avatar',st.st)}
+     <span><strong>@${esc(v3ChatPeer.username)}</strong><small class="v3-chat-st st-${st.st}">${esc(st.label)}</small></span>
+    </button>
+    <button type="button" class="v3-chat-icon-btn" data-do="closeChat" aria-label="Tutup pesan">${icon('x')}</button>
+   </div>
+   <div class="v3-chat-msgs" id="v3ChatMsgs">${msgsHtml}</div>
+   <form class="v3-chat-form" id="v3ChatForm">
+    <textarea id="v3ChatInput" rows="1" maxlength="600" placeholder="Tulis pesan ke @${esc(v3ChatPeer.username)}…" aria-label="Tulis pesan"></textarea>
+    <button type="submit" class="btn primary v3-chat-send" aria-label="Kirim pesan">${icon('send')}</button>
+   </form>`
+  const sc=$('#v3ChatMsgs');if(sc)sc.scrollTop=sc.scrollHeight
+  const form=$('#v3ChatForm'),inp=$('#v3ChatInput')
+  if(form&&inp){
+   inp.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}}
+   form.onsubmit=async e=>{
+    e.preventDefault()
+    const text=(inp.value||'').trim()
+    if(!text||!v3ChatPeer)return
+    inp.value=''
+    const temp={id:'tmp-'+Date.now(),fromSelf:true,body:text,createdAt:Date.now(),read:false}
+    v3ChatMessages.push(temp)
+    renderChatDrawer()
+    $('#v3ChatInput')?.focus()
+    try{
+     const r=await fetch(accountPath+'/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:v3ChatPeer.username,body:text})})
+     if(!r.ok){
+      v3ChatMessages=v3ChatMessages.filter(m=>m.id!==temp.id)
+      showCalToast(r.status===429?'Terlalu cepat mengirim pesan. Tunggu sebentar.':'Pesan gagal terkirim.',false)
+      renderChatDrawer();return
+     }
+     const out=await r.json()
+     if(out.message){const i=v3ChatMessages.findIndex(m=>m.id===temp.id);if(i>=0)v3ChatMessages[i]=out.message}
+     loadChatThreads(true)
+    }catch{
+     v3ChatMessages=v3ChatMessages.filter(m=>m.id!==temp.id)
+     showCalToast('Pesan gagal terkirim. Periksa koneksi.',false)
+     renderChatDrawer()
+    }
+   }
+  }
+  return
+ }
+ const listHtml=v3ChatLoading&&!v3ChatThreads.length
+  ?'<p class="v3-chat-empty" role="status">Memuat percakapan…</p>'
+  :v3ChatThreads.length
+   ?v3ChatThreads.map(t=>{
+    const st=v3StatusMeta(t.status,t.lastSeen)
+    return `<button type="button" class="v3-thread-row" data-open-chat="${esc(t.username)}">${framedAvatar(t.username,t.picture,t.frame,'profile-avatar',st.st)}<span class="v3-thread-copy"><strong>@${esc(t.username)}</strong><small>${t.fromSelf?'Kamu: ':''}${esc(t.lastBody)}</small></span><span class="v3-thread-meta"><time>${v3TimeAgo(t.lastAt)}</time>${t.unreadCount?`<b class="v3-num">${t.unreadCount}</b>`:''}</span></button>`
+   }).join('')
+   :'<div class="v3-chat-empty"><p>Belum ada percakapan.</p><small>Buka <strong>Leaderboard</strong> lalu klik profil teman untuk mulai mengobrol.</small><button type="button" class="btn primary" data-do="chatToRank">Buka Leaderboard</button></div>'
+ drawer.innerHTML=`
+  <div class="v3-chat-head">
+   <div><h3>Pesan Teman</h3><small class="v3-chat-head-sub">Obrolan sesama pelajar · Jangan kirim data pasien</small></div>
+   <button type="button" class="v3-chat-icon-btn" data-do="closeChat" aria-label="Tutup pesan">${icon('x')}</button>
+  </div>
+  <div class="v3-chat-list">${listHtml}</div>`
+}
+async function loadChatThreads(silent=false){
+ if(!signed)return
+ if(!silent){v3ChatLoading=true;renderChatDrawer()}
+ try{
+  const r=await fetch(accountPath+'/messages',{cache:'no-store'})
+  if(r.ok){
+   const d=await r.json()
+   v3ChatThreads=d.threads||[]
+   v3UnreadCount=Number(d.totalUnread||0)
+   updateUnreadBadges()
+  }
+ }catch{}
+ finally{v3ChatLoading=false;if(v3ChatOpen&&!v3ChatPeer)renderChatDrawer()}
+}
+async function openChatWith(username){
+ if(!signed){unlockModal('messages');return}
+ if(modal.open)modal.close()
+ if(!v3ChatOpen)v3ChatReturnEl=document.activeElement instanceof HTMLElement?document.activeElement:null
+ v3ChatOpen=true
+ if(username){
+  v3ChatPeer={username,status:'offline',frame:'none',picture:''}
+  v3ChatMessages=[]
+  v3ChatLoading=true
+  renderChatDrawer()
+  await refreshActiveChat(false)
+  $('#v3ChatInput')?.focus()
+ }else{
+  v3ChatPeer=null
+  renderChatDrawer()
+  loadChatThreads(false)
+ }
+ startChatPolling()
+}
+async function refreshActiveChat(silent=true){
+ if(!v3ChatOpen||!v3ChatPeer||!signed||document.hidden)return
+ const target=v3ChatPeer.username
+ try{
+  const r=await fetch(`${accountPath}/messages?user=${encodeURIComponent(target)}`,{cache:'no-store'})
+  if(!r.ok)return
+  const d=await r.json()
+  if(!v3ChatOpen||v3ChatPeer?.username!==target)return
+  const prevLen=v3ChatMessages.length,prevLast=v3ChatMessages.at(-1)?.id
+  v3ChatPeer=d.peer
+  v3ChatMessages=d.messages||[]
+  const nextLast=v3ChatMessages.at(-1)?.id
+  if(!silent||prevLen!==v3ChatMessages.length||prevLast!==nextLast){
+   const sc=$('#v3ChatMsgs'),nearBot=!sc||(sc.scrollHeight-sc.scrollTop-sc.clientHeight<80)
+   const focused=document.activeElement?.id==='v3ChatInput'
+   const draftVal=$('#v3ChatInput')?.value||''
+   renderChatDrawer()
+   const inp=$('#v3ChatInput')
+   if(inp&&draftVal)inp.value=draftVal
+   if(focused&&inp)inp.focus()
+   const sc2=$('#v3ChatMsgs');if(sc2&&nearBot)sc2.scrollTop=sc2.scrollHeight
+  }
+  loadChatThreads(true)
+ }catch{}
+ finally{v3ChatLoading=false}
+}
+function startChatPolling(){
+ clearInterval(v3ChatPollTimer)
+ if(!v3ChatOpen)return
+ v3ChatPollTimer=setInterval(()=>{
+  if(!v3ChatOpen||document.hidden)return
+  if(v3ChatPeer)refreshActiveChat(true)
+  else loadChatThreads(true)
+ },4000)
+}
+function closeChatDrawer(){
+ if(!v3ChatOpen)return
+ v3ChatOpen=false
+ clearInterval(v3ChatPollTimer)
+ renderChatDrawer()
+ if(v3ChatReturnEl&&v3ChatReturnEl.isConnected)v3ChatReturnEl.focus({preventScroll:true})
+ v3ChatReturnEl=null
 }
 
 /* ---- Mode Fokus (Pomodoro / Deep Work / Kustom + Suara & Animasi Hujan) ---- */
@@ -1486,10 +1811,10 @@ function startRainCanvas(){
  const draw=()=>{
   if(!cv.isConnected||!v3Focus.rainAnim||reduce.matches||route!=='focus'){stopRainCanvas();return}
   ctx.clearRect(0,0,cv.width,cv.height)
-  const dark=document.body.classList.contains('dark')
+  const pal=state.themePalette||(document.body.classList.contains('dark')?'celestial':'light')
   ctx.lineWidth=1
   for(const d of drops){
-   ctx.strokeStyle=dark?`rgba(180,217,252,${d.o})`:`rgba(23,77,166,${d.o*0.55})`
+   ctx.strokeStyle=pal==='black'?`rgba(242,242,245,${d.o*0.8})`:pal==='pink'?`rgba(178,22,87,${d.o*0.5})`:pal==='celestial'?`rgba(180,217,252,${d.o})`:`rgba(23,77,166,${d.o*0.55})`
    ctx.beginPath();ctx.moveTo(d.x,d.y);ctx.lineTo(d.x-1.6,d.y+d.l);ctx.stroke()
    d.y+=d.v;d.x-=0.35
    if(d.y>cv.height){d.y=-d.l;d.x=Math.random()*(cv.width+40)}
@@ -1541,6 +1866,23 @@ function tickFocusTimer(){
  },250)
 }
 const fmtClock=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`
+function setFocusFullscreen(on){
+ v3Focus.fullscreen=!!on
+ document.body.classList.toggle('is-focus-fullscreen',v3Focus.fullscreen)
+ if(v3Focus.fullscreen){
+  document.documentElement.requestFullscreen?.().catch(()=>{})
+ }else if(document.fullscreenElement){
+  document.exitFullscreen?.().catch(()=>{})
+ }
+ if(route==='focus'){render();requestAnimationFrame(()=>startRainCanvas())}
+}
+document.addEventListener('fullscreenchange',()=>{
+ if(!document.fullscreenElement&&v3Focus.fullscreen){
+  v3Focus.fullscreen=false
+  document.body.classList.remove('is-focus-fullscreen')
+  if(route==='focus'){render();requestAnimationFrame(()=>startRainCanvas())}
+ }
+})
 function focusView(){
  const f=v3Focus,total=(f.phase==='focus'?f.focusMin:f.breakMin)*60
  const pct=Math.min(1,Math.max(0,1-f.remaining/total))
@@ -1556,10 +1898,11 @@ function focusView(){
   <label class="v3-switch-row compact" for="v3AutoBreak"><span>Auto-mulai istirahat</span><span class="v3-toggle-wrap"><input type="checkbox" id="v3AutoBreak" class="v3-toggle-input"${f.autoBreak?' checked':''}><span class="v3-toggle-track" aria-hidden="true"><i class="v3-toggle-knob"></i></span></span></label>
  </div>`:''
  return header46('Mode Fokus',[['Mode Fokus']])+`
- <section class="wide46 v2-inner-page v3-focus-page">
-  <div class="row v2-page-head"><div><h1>Mode Fokus</h1><p>Menit fokusmu tercatat otomatis untuk Leaderboard Fokus &amp; badge waktu belajar.</p></div><button type="button" class="btn v3-rain-toggle" data-do="toggleRainAnim">${icon('cloud-rain')}<span>Animasi hujan: ${f.rainAnim&&!reduce.matches?'Aktif':'Mati'}</span></button></div>
+ <section class="wide46 v2-inner-page v3-focus-page${f.fullscreen?' is-fs':''}">
+  <div class="row v2-page-head"><div><h1>Mode Fokus</h1><p>Menit fokusmu tercatat otomatis untuk Leaderboard Fokus &amp; badge waktu belajar.</p></div><div class="v3-focus-head-acts"><button type="button" class="btn v3-rain-toggle" data-do="toggleRainAnim">${icon('cloud-rain')}<span>Animasi hujan: ${f.rainAnim&&!reduce.matches?'Aktif':'Mati'}</span></button><button type="button" class="btn v3-fs-toggle" data-do="toggleFocusFullscreen" aria-pressed="${f.fullscreen}">${icon(f.fullscreen?'minimize':'maximize')}<span>${f.fullscreen?'Keluar layar penuh':'Layar penuh'}</span></button></div></div>
   <div class="v3-focus-stage${f.mode==='deepwork'?' is-deepwork':''}">
    <canvas id="v3RainCanvas" class="v3-rain-canvas" aria-hidden="true"></canvas>
+   ${f.fullscreen?`<div class="v3-fs-topbar"><button type="button" class="btn v3-rain-toggle" data-do="toggleRainAnim">${icon('cloud-rain')}<span>Hujan: ${f.rainAnim&&!reduce.matches?'Aktif':'Mati'}</span></button><button type="button" class="btn v3-fs-toggle" data-do="toggleFocusFullscreen">${icon('minimize')}<span>Keluar layar penuh (Esc)</span></button></div>`:''}
    <div class="v3-focus-inner">
     <div class="v3-mode-pills" role="tablist" aria-label="Pilih mode fokus">${presets.map(([id,lbl])=>`<button type="button" role="tab" aria-selected="${f.mode===id}" data-focus-mode="${id}" class="${f.mode===id?'is-active':''}">${lbl}</button>`).join('')}</div>
     ${customPanel}
@@ -1720,30 +2063,33 @@ function loadVisits53(publish){
 
 function shell(content){
  const navMarkup=navs.map(([id,s,i])=>{
-  const active=id===route||(id==='features'&&route.startsWith('feature'))||(id==='home'&&route==='guest')
+  const active=(id==='messages'&&v3ChatOpen)||id===route||(id==='flashcards'&&route==='flashcard-editor')||(id==='features'&&route.startsWith('feature')&&route!=='feature7')||(id==='home'&&route==='guest')
   const locked=!signed&&id!=='home'
   if(locked)return `<button class="v2-nav-item is-locked" title="${s}" aria-label="${s} · Masuk dengan Google untuk membuka" data-unlock="${id}">${icon(i)}<span>${s}</span><span class="v2-lock-ic" aria-hidden="true">${icon('lock')}</span></button>`
-  return `<button class="v2-nav-item${active?' active':''}" title="${s}" data-do="${!signed&&id==='home'?'guest':id}">${icon(i)}<span>${s}</span></button>`
+  const badge=id==='messages'?`<b class="v3-unread-pill v3-num"${v3UnreadCount>0?'':' hidden'}>${v3UnreadCount>99?'99+':v3UnreadCount}</b>`:''
+  return `<button class="v2-nav-item${active?' active':''}" title="${s}" data-do="${!signed&&id==='home'?'guest':id}">${icon(i)}<span>${s}</span>${badge}</button>`
  }).join('')
+ const mySt=v3SelfCustom.status||'online'
+ const profilePop=signed&&v3ProfileMenuOpen?`<div class="v3-profile-pop" role="menu" aria-label="Menu profil"><button type="button" role="menuitem" class="${['account','customize'].includes(route)?'is-active':''}" data-do="account">${icon('user')}<span><strong>Edit profil</strong><small>Foto, banner, frame &amp; status</small></span></button><button type="button" role="menuitem" class="${route==='settings'?'is-active':''}" data-do="settings">${icon('sliders')}<span><strong>Pengaturan</strong><small>Tema tampilan</small></span></button></div>`:''
  const userCard=!signed
   ?'<button class="user v2-side-user is-guest" data-do="login"><b>T</b><span>Mode Tamu<small>Masuk Google →</small></span></button>'
-  :'<button class="user v2-side-user" title="@'+esc(person().username)+' · Pengaturan akun" data-do="account">'+avatar53(person().username,googlePicture)+'<span>'+uname()+'<small>Akun Google · Gratis</small></span></button>'
+  :`<div class="v3-side-prof-wrap"><button class="user v2-side-user v3-live-preview${v3ProfileMenuOpen?' is-open':''}" title="@${esc(person().username)} · ${esc(v3StatusMeta(mySt).short)}" aria-haspopup="menu" aria-expanded="${v3ProfileMenuOpen}" data-do="toggleProfileMenu">${framedAvatar(person().username,googlePicture,v3SelfCustom.frame,'profile-avatar',mySt)}<span class="v3-side-user-copy"><strong>${uname()}</strong><small>${esc(v3StatusMeta(mySt).short)}</small></span></button>${profilePop}</div>`
  return `<header class="mobile row">${fold}${brand}${/^feature\d+$/.test(route)?link('‹ Fitur','features'):''}${theme()}</header><div class="shade" data-do="toggle"></div>
-<aside id="side" class="v2-side"><div class="row">${brand}${fold}</div><nav class="v2-side-nav" aria-label="Menu utama">${navMarkup}</nav>${tools45()}${userCard}</aside>
+<aside id="side" class="v2-side"><div class="row v2-side-head">${userCard}${fold}</div><nav class="v2-side-nav" aria-label="Menu utama">${navMarkup}</nav>${tools45()}<div class="v2-side-brand-foot">${brand}</div></aside>
 <main><div class="content">${content}</div></main>`
 }
 function studyMessage(feedback){
  const heading=feedback?'Kritik dan saran':'Ajukan usulan'
  if(!signed){
-   popup(heading,'<p>Masuk dengan Google untuk mengirim pesan ke pemilik Ruang Admin.</p>'+btn('Masuk dengan Google','google'))
+   popup(heading,'<p>Masuk dengan Google untuk mengirim pesan ke Admin.</p>'+btn('Masuk dengan Google','google'))
    return
  }
  popup(heading,`<form class="stack" id="study-message">
  ${feedback?'':'<label>Jenis usulan<select name="kind"><option>Fitur baru</option><option>Materi baru</option></select></label>'}
  <label>Judul<input name="title" required maxlength="90"></label>
  <label>Pesan<textarea required name="details" rows="5" maxlength="1500"></textarea></label>
- <small role="status">Hanya pemilik Ruang Admin yang bisa membaca pesan ini. Jangan cantumkan data pasien.</small>
- <button class="btn primary">Kirim ke Ruang Admin</button></form>`)
+ <small role="status">Hanya Admin yang bisa membaca pesan ini. Jangan cantumkan data pasien.</small>
+ <button class="btn primary">Kirim ke Admin</button></form>`)
  const form=$('#study-message')
  form.onsubmit=async e=>{
    e.preventDefault()
@@ -1758,7 +2104,7 @@ function studyMessage(feedback){
      const response=await fetch(accountPath+'/inbox',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
      if(!form.isConnected||!modal.open)return
      if(response.status===201&&(await response.json()).ok){
-       popup('Pesan terkirim','<p>Pesanmu sudah masuk ke Ruang Admin.</p>'+btn('Tutup','close'))
+       popup('Pesan terkirim','<p>Pesanmu sudah masuk ke Admin.</p>'+btn('Tutup','close'))
        return
      }
      if(response.status===429){status.textContent='Batas lima pesan per jam tercapai. Coba lagi nanti.';return}
@@ -1865,9 +2211,21 @@ const personal=active.filter(x=>['Tugas','Kegiatan'].includes(x.kind)),count=act
 return `<p>${count} kuliah · ${personal.filter(x=>x.done).length}/${personal.length} agenda pribadi selesai</p>${active.map(x=>x.kind==='Google'?`<div class="item47 google-item"><button data-do="${x.id}"><small>Google Calendar · ${x.time||'Sepanjang hari'}</small>${safe(x.title)}</button></div>`:x.kind==='Kuliah'?`<div class="item47 class48"><button data-do="${x.id}"><small>Kuliah · ${label48(x)}</small>${safe(x.title)}<small>${safe(x.room)}</small></button></div>`:`<div class="item47"><input type="checkbox" aria-label="Tandai selesai" data-do="done${x.id}" ${x.done?'checked':''}><button data-do="edit${x.id}">${safe(x.title)}<small>${x.time} · ${x.kind}</small></button></div>`).join('')||'<p>Belum ada agenda.</p>'}`
 }
 function cell48(x){
-const c=x.kind==='Kuliah',g=x.kind==='Google',draggable=!c&&!g
-const dragAttrs=draggable?` data-drag-event="${safe(x.id)}" data-drag-date="${safe(x.date)}"`:''
-return `<button class="event47 ${c?'lecture48':x.kind==='Tugas'?'task47':''}${draggable?' v2-draggable':''}" data-do="${c||g?x.id:'edit'+x.id}"${dragAttrs}><div class="v2-ev-top"><span>${c?'Kuliah':x.kind}${x.done?' ✓':''}</span>${draggable?'<span class="v2-grip" aria-hidden="true">⋮⋮</span>':''}</div><div class="v2-ev-time">${c&&x.time?x.time+'<span class="end48">–'+x.end+'</span>':label48(x)}</div><strong>${safe(x.title)}</strong>${c&&x.room?`<small>${safe(x.room)}</small>`:''}</button>`
+const c=x.kind==='Kuliah',g=x.kind==='Google',draggable=!c
+const dragAttrs=draggable?` data-drag-event="${safe(x.id)}" data-drag-date="${safe(x.date)}" data-drag-kind="${g?'google':'local'}"`:''
+return `<button class="event47 ${c?'lecture48':g?'google47':x.kind==='Tugas'?'task47':''}${draggable?' v2-draggable':''}" data-do="${c||g?x.id:'edit'+x.id}"${dragAttrs}><div class="v2-ev-top"><span>${c?'Kuliah':x.kind}${x.done?' ✓':''}</span>${draggable?'<span class="v2-grip" aria-hidden="true">⋮⋮</span>':''}</div><div class="v2-ev-time">${c&&x.time?x.time+'<span class="end48">–'+x.end+'</span>':label48(x)}</div><strong>${safe(x.title)}</strong>${c&&x.room?`<small>${safe(x.room)}</small>`:''}</button>`
+}
+
+async function moveGoogleEventDate(item,fromDate,toDate,prevStart,prevEnd){
+ if(!item.googleId)return false
+ try{
+  const res=await fetch(calendarURL,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({googleId:item.googleId,fromDate,toDate,allDay:!!item.allDay,startRaw:prevStart||fromDate,endRaw:prevEnd||''})})
+  if(!res.ok)return false
+  const out=await res.json()
+  if(out.startRaw)item.startRaw=out.startRaw
+  if(out.endRaw)item.endRaw=out.endRaw
+  return true
+ }catch{return false}
 }
 
 let lastCalMove=null, calToastTimer=0, suppressCalClickUntil=0
@@ -1893,7 +2251,7 @@ function initCalendarDrag(){
   if(active||e.button!==0||route!=='calendar'||modal.open)return
   const card=e.target.closest?.('[data-drag-event]')
   if(!card)return
-  active={card,id:card.dataset.dragEvent,originDate:card.dataset.dragDate,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,dragging:false,ghost:null,hoverCell:null}
+  active={card,id:card.dataset.dragEvent,originDate:card.dataset.dragDate,kind:card.dataset.dragKind||'local',pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,dragging:false,ghost:null,hoverCell:null}
  })
  document.addEventListener('pointermove',e=>{
   if(!active||e.pointerId!==active.pointerId)return
@@ -1935,12 +2293,37 @@ function initCalendarDrag(){
   drag.hoverCell?.classList.remove('v2-drop-target')
   const targetDate=!cancelled&&drag.hoverCell?drag.hoverCell.dataset.calDate:null
   if(targetDate&&targetDate!==drag.originDate){
+   if(drag.kind==='google'){
+    const gv=googleEvents.find(x=>x.id===drag.id)
+    if(gv){
+     const prevDate=gv.date,prevStart=gv.startRaw,prevEnd=gv.endRaw
+     gv.date=targetDate
+     chosen47=targetDate
+     lastCalMove={kind:'google',id:gv.id,googleId:gv.googleId,from:prevDate,to:targetDate,prevStart,prevEnd,title:gv.title}
+     drag.ghost?.remove()
+     drag.card.remove()
+     render()
+     const landed=$(`[data-drag-event="${CSS.escape(gv.id)}"]`)
+     if(landed&&!reduce.matches){
+      landed.animate([{transform:'translateY(-4px) scale(1.03)',opacity:.88},{transform:'none',opacity:1}],{duration:220,easing:'cubic-bezier(0.22, 1, 0.36, 1)'})
+     }
+     showCalToast(`Agenda Google dipindahkan ke ${fmt47(targetDate,{weekday:'long',day:'numeric',month:'short',year:'numeric'})}`,true)
+     moveGoogleEventDate(gv,prevDate,targetDate,prevStart,prevEnd).then(ok=>{
+      if(!ok){
+       gv.date=prevDate;gv.startRaw=prevStart;gv.endRaw=prevEnd
+       lastCalMove=null;if(route==='calendar')render()
+       showCalToast('Agenda Google ini tidak bisa diubah (hanya baca atau koneksi terputus).',false)
+      }
+     })
+     return
+    }
+   }
    const ev=events47().find(x=>x.id===drag.id)
    if(ev){
     const prevDate=ev.date
     ev.date=targetDate
     chosen47=targetDate
-    lastCalMove={id:ev.id,from:prevDate,to:targetDate,title:ev.title}
+    lastCalMove={kind:'local',id:ev.id,from:prevDate,to:targetDate,title:ev.title}
     drag.ghost?.remove()
     drag.card.remove()
     saveCalendar()
@@ -1980,8 +2363,8 @@ return header46('My Calendar',[['My Calendar']])+`<section class="wide46 cal47 v
 ${calendarGoogle()}${switch48()}<div class="layout47"><div><section class="paper47"><div class="row"><strong>${title}</strong><div>${link('‹','prevM47')}${link('›','nextM47')}</div></div><div class="mini47">${'Sen Sel Rab Kam Jum Sab Min'.split(' ').map(s=>`<small>${s}</small>`).join('')}${month.map(s=>`<button data-do="date${s}" title="${fmt47(s)}" class="${s===chosen47?'selected47':''} ${s.slice(0,7)!==first.slice(0,7)?'dim47':''} ${on(s).length?'has47':''}">${+s.slice(-2)}</button>`).join('')}</div></section>
 <section class="paper47"><h3>${fmt47(chosen47,{weekday:'long',day:'numeric',month:'short'})}</h3>${dayList48(active)}${link('+ Tambah agenda','new47')}</section></div>
 <div class="paper47"><div class="row bar47"><div>${link('‹','prev47')}${btn('Hari ini','today47',true)}${link('›','next47')}</div><div>${[['day','Harian'],['week','Mingguan'],['month','Bulanan']].map(([v,t])=>`<button aria-pressed="${mode47===v}" data-do="view${v}">${t}</button>`).join('')}</div><select aria-label="Filter kalender" id="filter47">${options(['Semua','Kuliah','Tugas','Kegiatan','Google'],filter47)}</select></div>
-<div class="v2-cal-legend"><span><i class="dot-kuliah"></i>Kuliah (tetap)</span><span><i class="dot-tugas"></i>Tugas</span><span><i class="dot-kegiatan"></i>Kegiatan</span><span class="v2-drag-pill">Drag &amp; Drop aktif · Geser agenda pribadi ke tanggal lain</span></div>
-<div class="dates47 ${mode47}">${days.map(s=>`<section data-cal-date="${s}" class="${s===today?'today47':''} ${s===chosen47?'focus47':''}"><button class="day47" data-do="date${s}">${fmt47(s,{weekday:'short'})} <b>${+s.slice(-2)}</b></button>${on(s).map(cell48).join('')}<button class="plus47" aria-label="Tambah ${fmt47(s)}" data-do="add${s}">+</button></section>`).join('')}</div><small class="v2-cal-foot">Geser kartu Tugas atau Kegiatan ke tanggal lain untuk menjadwal ulang. Klik kuliah untuk melihat detail. Agenda pribadi tetap ada saat kamu ganti blok.</small></div></div></section>`
+<div class="v2-cal-legend"><span><i class="dot-kuliah"></i>Kuliah (tetap)</span><span><i class="dot-tugas"></i>Tugas</span><span><i class="dot-kegiatan"></i>Kegiatan</span><span><i class="dot-google"></i>Google Calendar</span><span class="v2-drag-pill">Drag &amp; Drop aktif · Geser agenda pribadi &amp; Google ke tanggal lain</span></div>
+<div class="dates47 ${mode47}">${days.map(s=>`<section data-cal-date="${s}" class="${s===today?'today47':''} ${s===chosen47?'focus47':''}"><button class="day47" data-do="date${s}">${fmt47(s,{weekday:'short'})} <b>${+s.slice(-2)}</b></button>${on(s).map(cell48).join('')}<button class="plus47" aria-label="Tambah ${fmt47(s)}" data-do="add${s}">+</button></section>`).join('')}</div><small class="v2-cal-foot">Geser kartu Tugas, Kegiatan, atau Google Calendar ke tanggal lain untuk menjadwal ulang. Jadwal kuliah mengikuti blok aktif dan tetap.</small></div></div></section>`
 }
 function form47(id){
 const arr=events47(),x=arr.find(x=>x.id===id),e=x||{title:'',date:['home','guest'].includes(route)?day47():chosen47,time:'09:00',minutes:60,kind:'Tugas',notes:''}
@@ -2147,7 +2530,7 @@ function materiBar(locked=false){
 }
 function dashboard(){
  if(!signed){
-  return `<div class="v2-guest-banner" role="region" aria-label="Mode pratinjau tamu"><div class="v2-guest-banner-copy"><span class="v2-preview-pill">Mode pratinjau</span><span>Masuk gratis dengan Google untuk membuka 9 fitur belajar, Flashcard, Mode Fokus, My Calendar, Rekap nilai, dan Leaderboard.</span></div><button class="btn primary v2-banner-cta" data-do="google">Masuk dengan Google</button></div>
+  return `<div class="v2-guest-banner" role="region" aria-label="Mode pratinjau tamu"><div class="v2-guest-banner-copy"><span class="v2-preview-pill">Mode pratinjau</span><span>Masuk gratis dengan Google untuk membuka 11 fitur belajar, My Calendar, Rekap nilai, dan Leaderboard.</span></div><button class="btn primary v2-banner-cta" data-do="google">Masuk dengan Google</button></div>
   ${head3(true)}
   <div class="search47 v2-search-locked"><button type="button" class="v2-search-trigger" data-unlock="search" aria-label="Cari fitur atau topik · Masuk dengan Google untuk membuka"><span class="v2-search-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Cari fitur atau topik (masuk dengan Google untuk membuka hasil)…</span></span><kbd>Ctrl K</kbd></button></div>
   <div class="today4 v2-today">
@@ -2172,7 +2555,8 @@ case 'calendar':return calendar47()
 case 'home':return dashboard()
 case 'features':return catalogue()
 case 'grade':return gradeView()
-case 'account':return `<div class="stack v3-account"><h1>Pengaturan akun</h1><div class="panel row"><div class="account-person">${framedAvatar(person().username,googlePicture,v3SelfCustom.frame)}<div><small>Akun Google</small><h3 class="wrap3">@${esc(person().username)}</h3><p class="wrap3">${esc(person().uni)}</p><p>${person().role}${person().role==='Mahasiswa'?' · Semester '+person().semester:''}</p><div class="profile-actions">${link("Edit profil","editProfile")}${link("Kustomisasi banner & frame","openCustomize")}${googlePicture?"":link("Muat foto dari Google","googlePicture53")}</div></div></div>${btn('Keluar','logout',true)}</div><h3>Tampilan</h3>${themeOptions()}<h3>Progres belajar</h3><p>Profil, agenda pribadi, rapor, durasi fokus, flashcard, dan rekap nilai mengikuti akun Ruang Belajar.</p>${link('Kembali ke Dashboard','home')}</div>`
+case 'account':{const pm=v3SelfCustom.presenceMode||'online',st=v3SelfCustom.status||'online',curBio=(v3SelfCustom.bio||'').slice(0,160);return header46('Edit profil',[['Edit profil']])+`<div class="stack wide46 v3-account"><h1>Edit profil</h1><div class="panel row"><div class="account-person v3-live-preview">${framedAvatar(person().username,googlePicture,v3SelfCustom.frame,'profile-avatar',st)}<div><small>Akun Google</small><h3 class="wrap3">@${esc(person().username)}</h3><p class="wrap3">${esc(person().uni)}</p><p>${person().role}${person().role==='Mahasiswa'?' · Semester '+person().semester:''}</p>${curBio?`<p class="v3-prof-bio is-inline">${esc(curBio)}</p>`:''}<div class="profile-actions">${link("Edit biodata","editProfile")}${link("Muat foto dari Google","googlePicture53")}</div></div></div>${btn('Keluar','logout',true)}</div><section class="panel v3-bio-card" aria-labelledby="v3BioHeading"><div class="v3-bio-head"><h3 id="v3BioHeading">Bio profil</h3><span class="v3-bio-count v3-num" id="v3BioCount">${curBio.length}/160</span></div><textarea id="v3BioInput" maxlength="160" rows="2" placeholder="Misal: Mahasiswa semester 5 yang lagi fokus persiapan OSCE dan CBT.">${esc(curBio)}</textarea><div class="v3-bio-foot"><small>Tampil di profil publik saat teman mengklik namamu di Leaderboard.</small><button type="button" class="btn primary" data-do="saveBio">Simpan bio</button></div></section><section class="v3-cust-highlight v3-live-preview" aria-label="Kustomisasi banner dan frame"><div class="v3-cust-hi-banner" style="background-image:url(${bannerSrc(v3SelfCustom.banner)})"><span class="v3-banner-pill">${esc((V3_BANNERS.find(b=>b.id===v3SelfCustom.banner)||V3_BANNERS[0]).name)}</span></div><div class="v3-cust-hi-body"><div class="v3-cust-hi-left">${framedAvatar(person().username,googlePicture,v3SelfCustom.frame,'profile-avatar',st)}<div><strong>Kustomisasi Banner &amp; Frame Avatar</strong><p>Pilih banner, dekorasi avatar menyala, title profil, dan badge favoritmu — semua Rp0.</p></div></div><button type="button" class="btn primary v3-cust-hi-cta" data-do="openCustomize">${icon('sparkles')}<span>Kustomisasi Banner &amp; Frame</span></button></div></section><div class="stack v3-account-sec"><h3>Status kehadiran</h3><div class="v3-presence-picker" role="group" aria-label="Status kehadiran">${[['online','Online','Tampil aktif saat membuka Ruang Belajar'],['focus','Sedang Fokus','Tandai sedang fokus belajar'],['invisible','Tampil Offline','Sembunyikan status online dari teman']].map(([m,lbl,desc])=>`<button type="button" class="v3-presence-opt" data-presence-mode="${m}" aria-pressed="${pm===m}"><span class="v3-status-dot st-${m==='invisible'?'offline':m}" aria-hidden="true"></span><span><strong>${lbl}</strong><small>${desc}</small></span></button>`).join('')}</div></div></div>`}
+case 'settings':return header46('Pengaturan',[['Pengaturan']])+`<div class="stack wide46 v3-account"><h1>Pengaturan</h1><div class="stack v3-account-sec"><h3>Tampilan</h3>${themeOptions()}</div><div class="stack v3-account-sec"><h3>Progres belajar</h3><p>Profil, agenda pribadi, rapor, durasi fokus, flashcard, dan rekap nilai mengikuti akun Google kamu.</p></div></div>`
 case 'customize':return customizeView()
 case 'focus':return focusView()
 case 'flashcards':return flashcardsView()
@@ -2183,10 +2567,14 @@ function render(){stopPreview();stopPreview=()=>{};
 wasMobileGate=needsDesktopMode()
 if(wasMobileGate){
  document.body.className=(state.dark?'dark ':'')+'is-mobile-gate'
+ if(state.themePalette==='pink'||state.themePalette==='black')document.body.dataset.rbTheme=state.themePalette
+ else delete document.body.dataset.rbTheme
  app.innerHTML=mobileGate()
  return
 }
-document.body.className=(state.dark?'dark ':'')+(state.slim?'slim':'')
+document.body.className=(state.dark?'dark ':'')+(state.slim?'slim ':'')+(route==='focus'&&v3Focus.fullscreen?'is-focus-fullscreen':'')
+if(state.themePalette==='pink'||state.themePalette==='black')document.body.dataset.rbTheme=state.themePalette
+else delete document.body.dataset.rbTheme
 app.innerHTML=route==='profile'?profile():route==='landing'?landing():['login','signup'].includes(route)?auth():shell(content())
 if(route==='landing'){if(visitors){visitors.classList.add('stats');$('#visitors').append(visitors)}startV2Landing();schedule()}
 if(route==='focus'){startRainCanvas();const rc=$('#v3RainCanvas');if(rc)v3RainIO.observe(rc)}else{stopRainCanvas();v3RainIO.disconnect()}
@@ -2203,12 +2591,12 @@ function go(id){
   unlockModal(id)
   return
  }
- if(location.hash)history.replaceState(null,'',location.href.split('#')[0]);if(signed&&!state.profile && id!=='profile')id='profile';modal.close();route=id;simulation=false;render();window.scrollTo(0,0)
+ if(location.hash)history.replaceState(null,'',location.href.split('#')[0]);if(signed&&!state.profile && id!=='profile')id='profile';v3ProfileMenuOpen=false;if(id!=='focus'&&v3Focus.fullscreen)setFocusFullscreen(false);modal.close();route=id;simulation=false;render();window.scrollTo(0,0)
 }
 function popup(title,body,rawTitle=false){
  if(!modal.open)unlockReturnEl=document.activeElement instanceof HTMLElement?document.activeElement:null
- modal.classList.remove('v2-unlock-dialog')
- modal.innerHTML='<div class="row v2-modal-head">'+(rawTitle?title:'<h3>'+title+'</h3>')+'<button class="v2-unlock-x" data-do="close" aria-label="Tutup">'+icon('x')+'</button></div><div class="stack" style="margin-top:18px">'+body+'</div>'
+ modal.classList.remove('v2-unlock-dialog','v3-profile-dialog','v3-changelog-dialog')
+ modal.innerHTML='<div class="row v2-modal-head">'+(rawTitle?title:'<h3>'+title+'</h3>')+'<button class="v2-unlock-x" data-do="close" aria-label="Tutup dialog">'+icon('x')+'</button></div><div class="stack" style="margin-top:16px">'+body+'</div>'
  if(!modal.open)modal.showModal()
 }
 let gradeSheet='report'
@@ -2328,6 +2716,7 @@ else if(t.dataset.field){const [g,i,k]=t.dataset.field.split(',');data()[g][i][k
 if(!simulation)save();if(gradeSheet==='calc')update()}
 
 document.addEventListener('click',async e=>{
+if(v3ProfileMenuOpen&&!e.target.closest('.v3-side-prof-wrap')){v3ProfileMenuOpen=false;render()}
 const profBtn=e.target.closest('[data-open-profile]')
 if(profBtn&&signed){openPublicProfile(profBtn.dataset.openProfile);return}
 const studyDeckBtn=e.target.closest('[data-study-deck]')
@@ -2345,17 +2734,41 @@ if(studyDeckBtn){
  }
  return
 }
+const openChatBtn=e.target.closest('[data-open-chat]')
+if(openChatBtn){openChatWith(openChatBtn.dataset.openChat);return}
+const presBtn=e.target.closest('[data-presence-mode]')
+if(presBtn&&signed){
+ const nextMode=presBtn.dataset.presenceMode
+ v3SelfCustom.presenceMode=nextMode
+ v3SelfCustom.status=nextMode==='invisible'?'offline':nextMode
+ render()
+ pingPresence(nextMode).then(()=>showCalToast(`Status diubah ke ${v3StatusMeta(v3SelfCustom.status).short}.`,false))
+ return
+}
 const pickBan=e.target.closest('[data-pick-banner]')
 if(pickBan&&v3CustomDraft){v3CustomDraft.banner=pickBan.dataset.pickBanner;render();return}
 const pickFr=e.target.closest('[data-pick-frame]')
 if(pickFr&&v3CustomDraft){
  const fr=V3_FRAMES.find(x=>x.id===pickFr.dataset.pickFrame)
- if(fr){v3CustomDraft.frame=fr.id;render()}
+ const stats=selfStatsForUnlock(v3CustomDraft)
+ if(fr){
+  if(!fr.unlock(stats)){
+   const prog=fr.prog(stats)
+   showCalToast(`Terkunci · Syarat ${fr.req} untuk membuka ${fr.name}${prog?' (saat ini '+prog+')':''}.`,false)
+   return
+  }
+  v3CustomDraft.frame=fr.id;render()
+ }
  return
 }
 const togBadge=e.target.closest('[data-toggle-badge]')
 if(togBadge&&v3CustomDraft){
- const bid=togBadge.dataset.toggleBadge,arr=v3CustomDraft.pinnedBadges||[]
+ const bid=togBadge.dataset.toggleBadge,badge=badgeById(bid),stats=selfStatsForUnlock(v3CustomDraft)
+ if(badge&&!badge.unlock(stats)){
+  showCalToast(`Badge terkunci · ${badge.req}.`,false)
+  return
+ }
+ const arr=v3CustomDraft.pinnedBadges||[]
  const i=arr.indexOf(bid)
  if(i>=0)arr.splice(i,1)
  else if(arr.length<3)arr.push(bid)
@@ -2466,9 +2879,19 @@ if(performance.now()<suppressCalClickUntil&&t.matches('[data-drag-event]'))retur
 const id=t.dataset.do
 if(id==='undoMove47'){
  if(lastCalMove){
-  const ev=events47().find(x=>x.id===lastCalMove.id)
-  if(ev){ev.date=lastCalMove.from;chosen47=lastCalMove.from;saveCalendar();render();showCalToast('Pemindahan agenda dibatalkan.',false)}
-  lastCalMove=null
+  const m=lastCalMove;lastCalMove=null
+  if(m.kind==='google'){
+   const gv=googleEvents.find(x=>x.id===m.id)
+   if(gv){
+    const curStart=gv.startRaw,curEnd=gv.endRaw
+    gv.date=m.from;gv.startRaw=m.prevStart;gv.endRaw=m.prevEnd;chosen47=m.from;render()
+    showCalToast('Pemindahan agenda Google dibatalkan.',false)
+    moveGoogleEventDate(gv,m.to,m.from,curStart,curEnd)
+   }
+  }else{
+   const ev=events47().find(x=>x.id===m.id)
+   if(ev){ev.date=m.from;chosen47=m.from;saveCalendar();render();showCalToast('Pemindahan agenda dibatalkan.',false)}
+  }
  }
  return
 }
@@ -2511,20 +2934,48 @@ if(id==='lbTogglePrivacy'){
   .then(()=>loadLeaderboardV3(v3LbTab,v3LbPeriod)).catch(()=>{})
  return
 }
-if(id==='openCustomize'){modal.close();v3CustomDraft=structuredClone(v3SelfCustom);go('customize');loadSelfCustom();return}
+if(id==='toggleProfileMenu'){v3ProfileMenuOpen=!v3ProfileMenuOpen;render();return}
+if(id==='settings'){v3ProfileMenuOpen=false;go('settings');return}
+if(id==='toggleFocusFullscreen'){setFocusFullscreen(!v3Focus.fullscreen);return}
+if(id==='messages'){openChatWith('');return}
+if(id==='closeChat'){closeChatDrawer();return}
+if(id==='chatBack'){v3ChatPeer=null;renderChatDrawer();loadChatThreads(false);return}
+if(id==='chatToRank'){closeChatDrawer();go('rank');loadLeaderboardV3();return}
+if(id==='openCustomize'){modal.close();v3CustomDraft=structuredClone(v3SelfCustom);go('customize');loadSelfCustom(true);return}
+if(id==='saveBio'){
+ if(t.disabled)return
+ t.disabled=true
+ const inp=$('#v3BioInput')
+ const bio=(inp?.value||'').replace(/\r?\n+/g,' ').replace(/\s+/g,' ').trim().slice(0,160)
+ fetch(accountPath+'/profile',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({bio})}).then(async r=>{
+  if(!r.ok)throw Error()
+  const out=await r.json()
+  v3SelfCustom={...v3SelfCustom,bio:out.bio??bio}
+  if(v3CustomDraft)v3CustomDraft.bio=v3SelfCustom.bio
+  try{localStorage.setItem('rb-v3-custom',JSON.stringify(v3SelfCustom))}catch{}
+  showCalToast('Bio profil disimpan.',false)
+  if(route==='account')render()
+ }).catch(()=>{showCalToast('Gagal menyimpan bio. Periksa koneksi dan coba lagi.',false)}).finally(()=>{if(t.isConnected)t.disabled=false})
+ return
+}
 if(id==='saveCustom'){
  if(!v3CustomDraft)return
- v3SelfCustom=structuredClone(v3CustomDraft)
- try{localStorage.setItem('rb-v3-custom',JSON.stringify(v3SelfCustom))}catch{}
- fetch(accountPath+'/profile',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(v3SelfCustom)}).then(()=>{v3CustomLoaded=true;showCalToast('Tampilan profil disimpan.',false);go('account')}).catch(()=>{showCalToast('Tampilan tersimpan lokal.',false);go('account')})
+ fetch(accountPath+'/profile',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(v3CustomDraft)}).then(async r=>{
+  if(r.status===403){showCalToast('Item masih terkunci · penuhi syarat progres dulu.',false);loadSelfCustom(true);return}
+  if(!r.ok)throw Error()
+  const out=await r.json()
+  v3SelfCustom={...v3SelfCustom,...v3CustomDraft,frame:out.frame,pinnedBadges:out.pinnedBadges||[]}
+  try{localStorage.setItem('rb-v3-custom',JSON.stringify(v3SelfCustom))}catch{}
+  v3CustomLoaded=true;showCalToast('Tampilan profil disimpan.',false);go('account')
+ }).catch(()=>{showCalToast('Gagal menyimpan. Periksa koneksi dan coba lagi.',false)})
  return
 }
 if(id==='focus'){go('focus');loadFocusStats();return}
 if(id==='toggleRainAnim'){v3Focus.rainAnim=!v3Focus.rainAnim;render();return}
 if(id==='toggleRainSound'){v3Focus.rainSoundOn=!v3Focus.rainSoundOn;syncRainAudio();render();return}
 if(id==='toggleFocusTimer'){
- if(v3Focus.running){v3Focus.running=false;clearInterval(v3FocusTick)}
- else{v3Focus.running=true;v3Focus.endAt=Date.now()+v3Focus.remaining*1000;tickFocusTimer()}
+ if(v3Focus.running){v3Focus.running=false;clearInterval(v3FocusTick);if(v3SelfCustom.presenceMode!=='invisible')pingPresence('online')}
+ else{v3Focus.running=true;v3Focus.endAt=Date.now()+v3Focus.remaining*1000;tickFocusTimer();if(v3SelfCustom.presenceMode!=='invisible')pingPresence('focus')}
  render();return
 }
 if(id==='resetFocusTimer'){v3Focus.running=false;clearInterval(v3FocusTick);v3Focus.phase='focus';v3Focus.remaining=v3Focus.focusMin*60;render();return}
@@ -2567,14 +3018,28 @@ if(id.startsWith('remove43-')){popup('Hapus nilai ini?',btn('Hapus',id.replace('
 if(id.startsWith('yes43-')){state.records.splice(Number(id.split('-')[1]),1);persistReport();return}
 if(id==='lab46'){lab46=true;go('feature1');return}
 if(id==='streak45'){show45();return}
-if(id==='updates45'){popup('Ruang Belajar Versi 1',`<ol class="news46"><li>Ruang Belajar kini punya dashboard sendiri, terpisah dari navigasi situs pribadi.</li><li>Tampilan baru memudahkan kamu menemukan materi dan berpindah halaman.</li><li>Rekap Nilai menyimpan rapor dan memprediksi nilai akhir dengan bobot serta batas nilai yang bisa kamu atur.</li><li>Kamu bisa mengusulkan fitur atau materi baru melalui sidebar.</li><li>Header Fitur Belajar menampilkan jalur halaman agar kamu mudah kembali ke modul sebelumnya.</li></ol>${btn('Ajukan fitur atau materi','request46')}${btn('Tutup','close',true)}`);return}
+if(id==='updates45'){
+ popup('<div class="v3-changelog-title"><h3>Pembaruan Ruang Belajar</h3><span class="v3-ver-pill">v1.1.0</span></div>',`
+  <p class="v3-changelog-lead">Ringkasan fitur dan perbaikan terbaru yang sudah bisa langsung kamu pakai.</p>
+  <ul class="v3-changelog-list">
+   <li><strong>Leaderboard, Status Online &amp; Pesan Teman</strong><p>Pantau posisi Paling Aktif, Mode Fokus, dan Kontribusi Flashcard, lihat teman yang sedang online atau fokus, lalu kirim pesan langsung dari profil mereka.</p></li>
+   <li><strong>Bio, Banner &amp; Frame Profil</strong><p>Tulis bio singkat serta pasang banner dan frame avatar di Edit profil. Semua gratis dan terbuka otomatis mengikuti progres belajarmu.</p></li>
+   <li><strong>Latihan Soal / CBT Komunitas &amp; Tampilan Baru</strong><p>Tampilan latihan soal lebih bersih dan nyaman dibaca. Kamu juga bisa membuat paket soal sendiri untuk dibagikan ke teman satu blok.</p></li>
+   <li><strong>Flashcard &amp; Mode Fokus Layar Penuh</strong><p>Buat deck flashcard pribadi atau publik dengan impor cepat <code>::</code>, serta gunakan timer fokus layar penuh lengkap dengan suara hujan.</p></li>
+   <li><strong>My Calendar Lebih Fleksibel</strong><p>Geser kartu tugas, kegiatan, dan agenda Google Calendar langsung ke tanggal lain. Jadwal kuliah tetap mengikuti blok aktif.</p></li>
+   <li><strong>Empat Pilihan Tema Tampilan</strong><p>Pilih tema Celestial Blue, Putih, Pink, atau Full Hitam melalui menu profil di kiri atas lalu Pengaturan.</p></li>
+  </ul>
+  <div class="v3-modal-foot"><button type="button" class="btn" data-do="request46">Ajukan usulan</button><button type="button" class="btn primary" data-do="close">Mengerti, tutup</button></div>`,true)
+ modal.classList.add('v3-changelog-dialog')
+ return
+}
 if(id.startsWith('find47-')){jump47(+id.slice(7));return}
 if(id==='reviewPlan'){reviewPlan();return}
 if(id==='retryPlan'){flushPlan();return}
 if(id==='resolve'){resolveConflict();return}
 if(id==='retrySync'){flush();return}
 if(['landing','login','signup','guest'].includes(id)){go(id==='signup'?'login':id);return}
-if(navs.some(r=>r[0]===id)||id==='account'){go(id);if(id==='calendar')scheduleGoogle();return}
+if(navs.some(r=>r[0]===id)||id==='account'||id==='settings'){go(id);if(id==='calendar')scheduleGoogle();return}
 if(/^feature\d+$/.test(id)){go(id);return}
 if(id==='close'){modal.close();return}
 if(id==='editProfile'){editing=true;go('profile');return}
@@ -2607,11 +3072,11 @@ if(id==='logout'){
  popup('Keluar dari akun?', '<form method="post" action="'+accountPath+'/logout'+authReturn+'"><button type="submit" class="btn primary">Keluar</button></form>'+btn('Batal','close',true));return
 }
 if(id==='toggle'){if(narrow.matches){drawer(!document.body.classList.contains('open'));return}state.slim=!state.slim;save();document.body.classList.toggle('slim',state.slim);syncNav();return}
-if(id==='privacy'||id==='terms'){popup(t.textContent,'<p>'+(id==='privacy'?'Login menggunakan akun Google Latihan Soal. Progres CBT mengikuti akun. Profil, agenda pribadi, rapor, dan rekap nilai disimpan di akun Ruang Belajar dan di browser ini. Jangan simpan data pasien asli.':'Materi ditujukan untuk belajar. Gunakan pedoman resmi untuk keputusan klinis dan periksa aturan kampus untuk penilaian.')+'</p>'+btn('Tutup','close'));return}
+if(id==='privacy'||id==='terms'){popup(t.textContent,'<p>'+(id==='privacy'?'Login menggunakan akun Google. Progres CBT, profil, agenda pribadi, rapor, durasi fokus, flashcard, dan rekap nilai mengikuti akun Google kamu dan tersimpan di browser ini. Jangan simpan data pasien asli.':'Materi ditujukan untuk belajar. Gunakan pedoman resmi untuk keputusan klinis dan periksa aturan kampus untuk penilaian.')+'</p>'+btn('Tutup','close'));return}
 if(id==='block'){choose();return}
 if(/^block\d/.test(id)){state.block=+id.slice(-1);if(route==="calendar")goClass48();modal.close();simulation=false}
 if(id==='theme'||modes.includes(id)){
-  updateTheme(id==='theme'?(state.dark?'light':'dark'):id)
+  updateTheme(id==='theme'?nextQuickTheme():id)
   return
 }
 if(id==='sim'){draft=structuredClone(current());simulation=!simulation}
@@ -2626,6 +3091,10 @@ if(id==='restore'){modal.close();if(simulation){const old=current();delete state
 save();render()
 })
 document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&v3ProfileMenuOpen){e.preventDefault();v3ProfileMenuOpen=false;render();return}
+ if(e.key==='Escape'&&route==='focus'&&v3Focus.fullscreen){e.preventDefault();setFocusFullscreen(false);return}
+ if(route==='focus'&&!modal.open&&!v3ChatOpen&&!e.target.matches('input,textarea,select')&&e.key.toLowerCase()==='f'){e.preventDefault();setFocusFullscreen(!v3Focus.fullscreen);return}
+ if(e.key==='Escape'&&v3ChatOpen){e.preventDefault();closeChatDrawer();return}
  if(e.key==='Escape'&&!modal.open&&document.body.classList.contains('open'))drawer(false)
  if(route==='rank'&&e.key==='Enter'&&e.target.matches?.('.v3-lb-row[data-open-profile]')){openPublicProfile(e.target.dataset.openProfile);return}
  if(route==='flashcards'&&v3FcActiveDeck&&!modal.open&&!e.target.matches('input,textarea,select')){
@@ -2655,6 +3124,7 @@ document.addEventListener('change',e=>{
  }
 })
 document.addEventListener('input',e=>{
+ if(e.target.id==='v3BioInput'){const el=$('#v3BioCount');if(el)el.textContent=`${(e.target.value||'').length}/160`;return}
  if(e.target.id==='v3RainVol'){v3Focus.rainVolume=Number(e.target.value);syncRainAudio();return}
  if(e.target.id==='v3EdTitle'&&v3EditorDeck){v3EditorDeck.title=e.target.value;v3EditorStatus='Mengetik…';clearTimeout(v3EditorSaveTimer);v3EditorSaveTimer=setTimeout(()=>saveEditorDeck(true),700);return}
  if(e.target.dataset.edField&&v3EditorDeck){
@@ -2668,21 +3138,31 @@ document.addEventListener('input',e=>{
  }
 })
 function start(){
+  const initHash=location.hash
   document.body.append(syncBar,plannerBar)
   const account = session()
   loadState(null)
-  state.dark=themePreference()==='system'?systemTheme.matches:themePreference()==='dark'
+  setTheme(themePreference())
   render()
   account.then(user=>{
-    if(user?.mode!=='account')return
+    if(user?.mode!=='account'){
+      if(initHash==='#dukungan'){popup('Traktir kopi','<img class="qris" src="'+'/study-support/qris-poster.webp'+'" alt="Poster QRIS dukungan Ruang Belajar">'+btn('Tutup','close'))}
+      return
+    }
     loadState(user)
     if(!signed)return
     loadVisits53()
     loadSelfCustom()
+    startPresenceLoop()
     scheduleGoogle()
     if(modal.open)modal.close()
     if(!state.profile) go('profile')
     else if(new URLSearchParams(location.search).has('calendar'))go('calendar')
+    else if(initHash==='#jadwal-kuliah')go('feature0')
+    else if(initHash==='#prioritas-ujian')go('feature4')
+    else if(initHash==='#kuliah')go('feature9')
+    else if(initHash==='#arsip-kelas')go('feature10')
+    else if(initHash==='#sumber-belajar')go('feature11')
     else if(['landing','signup','login','guest'].includes(route))go('home')
     else if(!$('#reader'))render()
     else {
@@ -2692,6 +3172,7 @@ function start(){
       old.replaceWith(temp.content.querySelector('#side'))
       syncNav()
     }
+    if(initHash==='#dukungan'){popup('Traktir kopi','<img class="qris" src="'+'/study-support/qris-poster.webp'+'" alt="Poster QRIS dukungan Ruang Belajar">'+btn('Tutup','close'))}
   })
   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
   window.addEventListener('focus',async()=>{
@@ -2711,7 +3192,6 @@ function start(){
   const syncGate=()=>{if(needsDesktopMode()!==wasMobileGate)render()}
   window.addEventListener('resize',syncGate)
   coarsePointer.addEventListener('change',syncGate)
-  window.addEventListener('hashchange',()=>{if(location.hash && !['#fitur','#cara-kerja','#harga','#faq'].includes(location.hash))location.reload()})
 }
 start()
 }

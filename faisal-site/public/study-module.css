@@ -5,7 +5,7 @@ html.rb-module body{background-color:var(--rb-bg);color:var(--rb-text);font-fami
 html.rb-module body:not(:has(.celestial-grid)){background-image:linear-gradient(90deg,#7faedc22 1px,transparent 1px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='288' height='48'%3E%3Cpath d='M0 24 Q72 14 144 24 T288 24' fill='none' stroke='%235a8fc6' stroke-opacity='.16'/%3E%3C/svg%3E");background-size:48px 48px,288px 48px}
 html.rb-module :is(button,select,input,textarea){font-family:inherit}
 html.rb-module body>main.container{padding:clamp(20px,3vw,44px) 0 60px;width:min(100% - 36px,1144px);margin:auto}
-html.rb-module :is(main.container,.header-brand,.app-header) h1{font:400 clamp(32px,3.6vw,46px)/1.12 Newsreader,Georgia,serif;letter-spacing:-.025em;color:var(--rb-text)}
+html.rb-module :is(main.container,.header-brand,.app-header) h1{font:700 clamp(28px,3.2vw,38px)/1.16 "Plus Jakarta Sans",sans-serif;letter-spacing:-.03em;color:var(--rb-text)}
 html.rb-module :is(.study-slot,.study-exam-panel,.study-catalogue,.recipe-card,.recipe-entry,.skdi-row,.osce-bento-feature a,.osce-bento-secondary a,.metpen-card,.osce-card,.scenario-card,.panel,.form-card,.app-header){border-color:var(--rb-line);border-radius:15px;box-shadow:none}
 html.rb-module :is(.study-slot,.study-exam-panel,.recipe-entry,.skdi-row,.metpen-card,.form-card){background-color:var(--rb-card)}
 html.rb-module :is(.study-slot,.skdi-row){padding:16px;margin-block:8px;border:1px solid var(--rb-line)}
@@ -72,7 +72,7 @@ html.rb-module dialog#releaseNotes{scroll-behavior:auto}
   html.rb-module .choosing .osce-semester-buttons button{min-height:60px;padding:12px;border-radius:11px;border:1px solid var(--rb-line)}
   html.rb-module .choosing .osce-semester-buttons button:not(:disabled){background:var(--rb-accent);color:var(--rb-on)}
   html.rb-module .study-exam-panel[open]{padding:0;background:transparent;border:0}
-  html.rb-module .study-exam-panel[open]>summary{font:400 clamp(28px,4vw,42px)/1.15 Newsreader,Georgia,serif;padding-block:12px}
+  html.rb-module .study-exam-panel[open]>summary{font:700 clamp(26px,3.2vw,36px)/1.18 "Plus Jakarta Sans",sans-serif;letter-spacing:-.028em;padding-block:12px}
   html.rb-module .study-exam-panel>summary small{font:400 15px/1.5 Inter,sans-serif;letter-spacing:0}
   html.rb-module :is(.exam-distribution,.exam-departments,.exam-departments details){display:block}
   html.rb-module .exam-overview{padding:0;background:none}
@@ -158,7 +158,8 @@ html.rb-module dialog#releaseNotes{scroll-behavior:auto}
 
 @font-face{font-family:'Plus Jakarta Sans';src:url('/fonts/plus-jakarta-sans.woff2') format('woff2');font-weight:200 800;font-display:swap}
 @media screen{
-html body,html body *:not(svg,svg *,math,math *),input::placeholder,textarea::placeholder{font-family:"Plus Jakarta Sans",sans-serif!important}
+html.rb-module body{font-family:"Plus Jakarta Sans",sans-serif!important}
+html.rb-module :is(button,input,select,textarea,option),input::placeholder,textarea::placeholder{font-family:"Plus Jakarta Sans",sans-serif!important}
 html body :is(h1,h2){font-weight:700;line-height:1.18;letter-spacing:-.038em}
 html body :is(button,a,summary):not(.card,#side *):active{scale:1!important}
 html body .celestial-grid{display:none!important}
@@ -181,7 +182,7 @@ html.rb-module body .metpen{margin-inline:0!important;width:100%!important;max-w
 html.rb-module body .metpen>*,html.rb-module body .metpen-heading{margin-inline:0!important;max-width:none!important}
 html.rb-module body .metpen-heading{padding-inline:0!important}
 html.rb-module body .osce-title{font-family:"Plus Jakarta Sans",sans-serif!important;font-weight:700}
-@media screen{html.rb-module body .metpen>:is(div,section,article,header):not([role=dialog]){width:100%!important;box-sizing:border-box;max-width:none!important;margin-inline:auto!important;padding-inline:0!important}
+@media screen{html.rb-module body .metpen>:is(div,section,article,header):not([role=dialog],.metpen-account,#metpen-history,#metpen-saved-session){width:100%!important;box-sizing:border-box;max-width:none!important;margin-inline:auto!important;padding-inline:0!important}
 html.rb-module body .metpen :is(.metpen-setup,.metpen-quiz,#metpen-result){width:100%!important;max-width:none!important}
 html.rb-module body .metpen :is(.metpen-setup,.metpen-quiz)>:first-child{background:var(--rb-card)}}
 
@@ -193,3 +194,497 @@ html.rb-module body .metpen :is(.metpen-setup,.metpen-quiz)>:first-child{backgro
  html.rb-module #wave43{background-color:transparent}
  html.rb-module :is(.celestial-hero,.study-osce,.editorial-forest){background-color:transparent!important}
 }
+
+/* ==========================================================================
+   V2/V3 Unified Design System Tokens for Module Pages (All 4 Themes)
+   ========================================================================== */
+@media screen {
+  html.rb-module {
+    --rb-ease-out:cubic-bezier(0.23,1,0.32,1);
+    --rb-bg:#f5f9ff;--rb-surface:#ffffff;--rb-card:#f9fbff;--rb-text:#0a1239;
+    --rb-muted:#4e6785;--rb-line:#d4e2f3;--rb-line-soft:#e2ecf8;--rb-accent:#174da6;
+    --rb-soft:#e8f1fd;--rb-on:#ffffff;
+    --rb-good:#047857;--rb-good-bg:#ecfdf5;--rb-good-line:#6ee7b7;
+    --rb-bad:#be123c;--rb-bad-bg:#fff1f2;--rb-bad-line:#fda4af;
+    --rb-warn:#b45309;--rb-warn-bg:#fffbeb;--rb-warn-line:#fcd34d;
+    --rb-shadow:0 1px 4px rgb(10 18 57 / 6%);
+    --rb-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234e6785' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+  html.rb-module:is(.dark,[data-theme=dark]) {
+    --rb-bg:#081031;--rb-surface:#0f1b47;--rb-card:#142254;--rb-text:#f7faff;
+    --rb-muted:#9fb8da;--rb-line:#273e6b;--rb-line-soft:#1d3159;--rb-accent:#b4d9fc;
+    --rb-soft:#192c63;--rb-on:#081031;
+    --rb-good:#34d399;--rb-good-bg:rgba(52,211,153,.14);--rb-good-line:rgba(52,211,153,.45);
+    --rb-bad:#fb7185;--rb-bad-bg:rgba(251,113,133,.14);--rb-bad-line:rgba(251,113,133,.45);
+    --rb-warn:#fbbf24;--rb-warn-bg:rgba(251,191,36,.14);--rb-warn-line:rgba(251,191,36,.45);
+    --rb-shadow:0 2px 10px rgb(4 10 32 / 14%);
+    --rb-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239fb8da' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+  html.rb-module[data-rb-theme="pink"],html.rb-module body[data-rb-theme="pink"] {
+    --rb-bg:#fff7fa;--rb-surface:#ffffff;--rb-card:#fff0f6;--rb-text:#341023;
+    --rb-muted:#7a425e;--rb-line:#efc4d8;--rb-line-soft:#f7dce9;--rb-accent:#b21657;
+    --rb-soft:#fbdbe9;--rb-on:#ffffff;
+    --rb-good:#047857;--rb-good-bg:#ecfdf5;--rb-good-line:#6ee7b7;
+    --rb-bad:#be123c;--rb-bad-bg:#fff1f2;--rb-bad-line:#fda4af;
+    --rb-warn:#b45309;--rb-warn-bg:#fffbeb;--rb-warn-line:#fcd34d;
+    --rb-shadow:0 1px 4px rgb(178 22 87 / 7%);
+    --rb-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237a425e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+  html.rb-module[data-rb-theme="pink"] #wave43 {
+    background:linear-gradient(90deg,rgb(178 22 87 / 6%) 1px,transparent 1px) 0 0/48px 48px,
+      radial-gradient(ellipse 55% 660px at 100% 18rem,rgb(219 39 119 / 9%),transparent),
+      radial-gradient(ellipse 45% 620px at 0 90%,rgb(244 114 182 / 10%),transparent);
+  }
+  html.rb-module[data-rb-theme="pink"] #wave43:after { opacity:.14;filter:hue-rotate(115deg) saturate(1.1) }
+  html.rb-module[data-rb-theme="black"],html.rb-module body[data-rb-theme="black"] {
+    --rb-bg:#000000;--rb-surface:#0a0a0c;--rb-card:#121215;--rb-text:#f2f2f5;
+    --rb-muted:#9e9eaa;--rb-line:#2b2b33;--rb-line-soft:#1a1a20;--rb-accent:#f2f2f5;
+    --rb-soft:#1b1b22;--rb-on:#000000;
+    --rb-good:#34d399;--rb-good-bg:rgba(52,211,153,.14);--rb-good-line:rgba(52,211,153,.42);
+    --rb-bad:#fb7185;--rb-bad-bg:rgba(251,113,133,.14);--rb-bad-line:rgba(251,113,133,.42);
+    --rb-warn:#fbbf24;--rb-warn-bg:rgba(251,191,36,.14);--rb-warn-line:rgba(251,191,36,.42);
+    --rb-shadow:0 2px 10px rgb(0 0 0 / 35%);
+    --rb-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239e9eaa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+  html.rb-module[data-rb-theme="black"] #wave43 {
+    background:linear-gradient(90deg,rgb(255 255 255 / 4%) 1px,transparent 1px) 0 0/48px 48px,
+      radial-gradient(ellipse 55% 660px at 100% 18rem,rgb(255 255 255 / 3%),transparent);
+  }
+  html.rb-module[data-rb-theme="black"] #wave43:after { opacity:.06;filter:grayscale(1) }
+
+  /* Keep CBT exam canvas 100% static (zero 60fps full-viewport SVG repaint overhead) */
+  html.rb-module:has(.metpen) #wave43:after { animation:none!important }
+
+  /* ========================================================================
+     V2/V3 Latihan Soal & CBT (.metpen) Polish
+     ======================================================================== */
+  html.rb-module .metpen {
+    --ink:var(--rb-text);--paper:var(--rb-bg);--surface:var(--rb-surface);
+    --wash:var(--rb-card);--line:var(--rb-line);--edge:var(--rb-line);
+    --muted:var(--rb-muted);--accent:var(--rb-accent);--radius:16px;
+    --good:var(--rb-good-bg);--on-good:var(--rb-good);
+    --error:var(--rb-bad-bg);--on-error:var(--rb-bad);
+    color:var(--rb-text);padding-block:0 40px;
+  }
+  html.rb-module .metpen .metpen-heading {
+    border-bottom:0!important;margin-bottom:20px!important;padding:0!important;
+  }
+  html.rb-module .metpen .metpen-heading #metpen-page-title {
+    font:700 clamp(28px,2.8vw,34px)/1.18 "Plus Jakarta Sans",sans-serif;
+    letter-spacing:-.032em;color:var(--rb-text);margin:0 0 6px;
+  }
+  html.rb-module .metpen .metpen-intro {
+    font-size:14.5px;line-height:1.55;color:var(--rb-muted);margin:0;max-width:68ch;
+  }
+
+  /* Compact Account Sync Bar (Symmetric Padding + Concentric 14px / 8px Radii) */
+  html.rb-module .metpen .metpen-account {
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    width:100%!important;box-sizing:border-box;
+    margin-bottom:18px;padding:10px 14px 10px 16px!important;border-radius:14px;
+    background:var(--rb-surface);border:1px solid var(--rb-line);box-shadow:var(--rb-shadow);
+  }
+  html.rb-module .metpen .metpen-account:not(:has(> :not([hidden]))) { display:none }
+  html.rb-module .metpen #metpen-account-note {
+    margin:0;font-size:13.5px;font-weight:500;line-height:1.4;color:var(--rb-muted);
+    display:inline-flex;align-items:center;gap:9px;
+  }
+  html.rb-module .metpen #metpen-account-note::before {
+    content:"";width:8px;height:8px;border-radius:50%;background:var(--rb-good);flex:none;
+  }
+  html.rb-module .metpen #metpen-account-logout { margin:0;display:flex;align-items:center }
+  html.rb-module .metpen #metpen-account-logout button {
+    min-height:36px;padding:6px 14px;border-radius:8px;font-size:13px;font-weight:600;
+    background:var(--rb-card);color:var(--rb-text);border:1px solid var(--rb-line);cursor:pointer;
+    transition:background-color 140ms ease,border-color 140ms ease,color 140ms ease;
+  }
+  @media(hover:hover) and (pointer:fine){
+    html.rb-module .metpen #metpen-account-logout button:hover {
+      background:var(--rb-soft);color:var(--rb-text);border-color:var(--rb-accent);
+    }
+  }
+
+  /* Setup Layout & Opaque V2/V3 Cards */
+  html.rb-module .metpen .metpen-setup { gap:20px;align-items:start }
+  @media(min-width:960px){
+    html.rb-module .metpen .metpen-setup { grid-template-columns:minmax(0,1.55fr) minmax(300px,.95fr) }
+  }
+  html.rb-module .metpen .metpen-setup > form.metpen-card,
+  html.rb-module .metpen .metpen-mode-guide,
+  html.rb-module .metpen .metpen-question-card,
+  html.rb-module .metpen .metpen-navigation,
+  html.rb-module .metpen .metpen-result-layout > .metpen-card,
+  html.rb-module .metpen #metpen-history,
+  html.rb-module .metpen #metpen-saved-session {
+    background:var(--rb-surface)!important;
+    border:1px solid var(--rb-line)!important;
+    border-radius:18px!important;
+    padding:clamp(18px,2.2vw,26px)!important;
+    box-shadow:var(--rb-shadow);
+  }
+  html.rb-module .metpen .metpen-setup h2,
+  html.rb-module .metpen #metpen-session-title,
+  html.rb-module .metpen #metpen-review-title,
+  html.rb-module .metpen #metpen-history-title {
+    font:700 20px/1.25 "Plus Jakarta Sans",sans-serif;letter-spacing:-.024em;
+    color:var(--rb-text);margin:0 0 14px;
+  }
+  html.rb-module .metpen .metpen-setup form { gap:12px }
+  html.rb-module .metpen .metpen-setup form > label:not(.metpen-setting) {
+    font-size:13px;font-weight:600;color:var(--rb-text);margin-top:4px;margin-bottom:-4px;
+  }
+
+  /* Custom V2/V3 Selects with Right-Aligned Chevron */
+  html.rb-module .metpen select,
+  html.rb-module .metpen .metpen-setup select {
+    appearance:none;-webkit-appearance:none;
+    width:100%;min-height:44px;height:44px;padding:0 38px 0 14px;
+    border-radius:12px;border:1px solid var(--rb-line);
+    background-color:var(--rb-bg);background-image:var(--rb-chevron);
+    background-repeat:no-repeat;background-position:right 12px center;background-size:16px 16px;
+    color:var(--rb-text);font-size:14px;font-weight:500;cursor:pointer;
+    transition:border-color 150ms ease,background-color 150ms ease;
+  }
+  @media(hover:hover) and (pointer:fine){
+    html.rb-module .metpen select:hover { border-color:var(--rb-accent) }
+  }
+
+  /* Athena XP Bar */
+  html.rb-module .metpen .athena {
+    background:var(--rb-card);border:1px solid var(--rb-line-soft);border-radius:12px;
+    padding:12px 14px;margin:0 0 4px;display:grid;gap:6px;
+  }
+  html.rb-module .metpen .athena-line { font-size:13px;font-variant-numeric:tabular-nums }
+  html.rb-module .metpen .athena progress { height:6px;border-radius:999px;margin:2px 0;accent-color:var(--rb-accent) }
+
+  /* Source Badge & Ghost Pill Buttons (Zero Underlined Text Links) */
+  html.rb-module .metpen .metpen-source-row {
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-2px 0 4px;
+  }
+  html.rb-module .metpen .metpen-source-badge {
+    display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;
+    font-size:12px;font-weight:700;letter-spacing:.01em;
+    background:var(--rb-soft);color:var(--rb-accent);border:1px solid var(--rb-line);
+  }
+  html.rb-module .metpen .metpen-source-badge.is-community {
+    background:var(--rb-good-bg);color:var(--rb-good);border-color:var(--rb-good-line);
+  }
+  html.rb-module .metpen .metpen-community-bar { display:inline-flex;align-items:center;gap:8px }
+  html.rb-module .metpen .metpen-text-action {
+    text-decoration:none!important;min-height:34px;padding:6px 12px;border-radius:9px;
+    font-size:13px;font-weight:600;color:var(--rb-accent);background:var(--rb-soft);
+    border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+    transition:background-color 150ms ease,border-color 150ms ease,transform 150ms var(--rb-ease-out);
+  }
+  @media(hover:hover) and (pointer:fine){
+    html.rb-module .metpen .metpen-text-action:hover { border-color:var(--rb-accent) }
+  }
+  html.rb-module .metpen .metpen-text-action:not(:disabled):active { transform:scale(0.96) }
+  html.rb-module .metpen #metpen-share { width:100%;justify-content:center;margin-top:10px;background:transparent;border:1px solid var(--rb-line);color:var(--rb-text) }
+  @media(hover:hover) and (pointer:fine){
+    html.rb-module .metpen #metpen-share:hover { background:var(--rb-soft);border-color:var(--rb-accent);color:var(--rb-accent) }
+  }
+
+  /* Mode Pengerjaan Cards */
+  html.rb-module .metpen #metpen-mode legend { font-size:13px;font-weight:600;color:var(--rb-text);margin-bottom:8px }
+  html.rb-module .metpen .metpen-mode-options { gap:10px }
+  html.rb-module .metpen .metpen-mode-options label {
+    display:flex;align-items:flex-start;gap:10px;padding:14px;border-radius:12px;
+    background:var(--rb-card);border:1.5px solid var(--rb-line-soft);cursor:pointer;
+    transition:border-color 150ms ease,background-color 150ms ease;
+  }
+  html.rb-module .metpen .metpen-mode-options label strong { display:block;font-size:14px;color:var(--rb-text);margin-bottom:2px }
+  html.rb-module .metpen .metpen-mode-options label small { font-size:12.5px;color:var(--rb-muted);line-height:1.45 }
+  html.rb-module .metpen .metpen-mode-options label:has(input:checked) {
+    background:var(--rb-soft);border-color:var(--rb-accent);
+  }
+  html.rb-module .metpen .metpen-setting {
+    display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;color:var(--rb-text);
+    cursor:pointer;padding:2px 0;
+  }
+  html.rb-module .metpen .metpen-setting input[type=checkbox] {
+    width:17px;height:17px;accent-color:var(--rb-accent);margin:0;cursor:pointer;
+  }
+
+  /* Ringkasan Sesi (Right Sidebar) */
+  html.rb-module .metpen .metpen-mode-guide { position:sticky;top:16px }
+  html.rb-module .metpen .metpen-mode-guide dl {
+    border-inline-start:0;padding-inline-start:0;margin:0 0 18px;display:grid;gap:0;
+  }
+  html.rb-module .metpen .metpen-mode-guide dl > div {
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    padding:10px 0;border-bottom:1px solid var(--rb-line-soft);
+  }
+  html.rb-module .metpen .metpen-mode-guide dl > div:last-child { border-bottom:0 }
+  html.rb-module .metpen .metpen-mode-guide dt { font-size:13.5px;font-weight:500;color:var(--rb-muted) }
+  html.rb-module .metpen .metpen-mode-guide dd {
+    margin:0;font-size:14px;font-weight:700;color:var(--rb-text);font-variant-numeric:tabular-nums;text-align:right;
+  }
+  html.rb-module .metpen #metpen-start,
+  html.rb-module .metpen .btn,
+  html.rb-module .metpen #metpen-retry,
+  html.rb-module .metpen #metpen-resume {
+    background:var(--rb-accent);color:var(--rb-on);border:1px solid transparent;
+    border-radius:12px;min-height:46px;padding:10px 18px;font-size:14px;font-weight:700;
+    cursor:pointer;transition:opacity 150ms ease,transform 150ms var(--rb-ease-out);
+  }
+  html.rb-module .metpen #metpen-start:not(:disabled):active,
+  html.rb-module .metpen .btn:not(:disabled):active { transform:scale(0.96) }
+  @media(hover:hover) and (pointer:fine){
+    html.rb-module .metpen #metpen-start:hover,
+    html.rb-module .metpen .btn:hover { opacity:.92 }
+  }
+  html.rb-module .metpen .metpen-mode-guide .meta { margin-top:12px;font-size:12.5px;line-height:1.5;color:var(--rb-muted) }
+
+  /* Active Quiz Session */
+  html.rb-module .metpen .metpen-layout { gap:20px;align-items:start }
+  @media(min-width:960px){
+    html.rb-module .metpen .metpen-layout { grid-template-columns:minmax(0,1fr) 312px }
+  }
+  html.rb-module .metpen .metpen-question-heading {
+    padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--rb-line-soft);
+  }
+  html.rb-module .metpen .metpen-position { font-size:14px;font-weight:700;color:var(--rb-accent);font-variant-numeric:tabular-nums }
+  html.rb-module .metpen #metpen-topic { font-size:12.5px;color:var(--rb-muted);margin-top:2px }
+  html.rb-module .metpen .metpen-clock-controls { gap:8px }
+  html.rb-module .metpen #metpen-flag {
+    min-height:40px;padding:7px 13px;border-radius:10px;font-size:13px;font-weight:600;
+    background:var(--rb-card);color:var(--rb-text);border:1px solid var(--rb-line);cursor:pointer;
+  }
+  html.rb-module .metpen #metpen-flag[aria-pressed="true"] {
+    background:var(--rb-warn-bg);color:var(--rb-warn);border-color:var(--rb-warn-line);outline:none;
+  }
+  html.rb-module .metpen .metpen-clock {
+    min-width:86px;min-height:40px;padding:4px 12px;border-radius:10px;
+    background:var(--rb-card);border:1px solid var(--rb-line);
+  }
+  html.rb-module .metpen .metpen-clock span { font-size:10.5px;color:var(--rb-muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em }
+  html.rb-module .metpen .metpen-clock strong { font-size:15px;font-weight:700;color:var(--rb-text);font-variant-numeric:tabular-nums }
+  html.rb-module .metpen .metpen-clock.is-low { background:var(--rb-bad-bg);border-color:var(--rb-bad-line) }
+  html.rb-module .metpen .metpen-clock.is-low strong { color:var(--rb-bad) }
+  html.rb-module .metpen #metpen-sound {
+    min-height:32px;min-width:auto;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:600;
+    background:var(--rb-surface);color:var(--rb-text);border:1px solid var(--rb-line);outline:none;
+  }
+  html.rb-module .metpen #metpen-sound[aria-pressed="true"] {
+    background:var(--rb-soft);color:var(--rb-accent);border-color:var(--rb-accent);outline:none;
+  }
+  html.rb-module .metpen #metpen-question {
+    font:500 16.5px/1.68 "Plus Jakarta Sans",sans-serif;color:var(--rb-text);
+    margin:16px 0 14px;letter-spacing:-.01em;
+  }
+  html.rb-module .metpen .metpen-keyboard-hint {
+    display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;font-size:12.5px;color:var(--rb-muted);
+  }
+  html.rb-module .metpen #metpen-shortcuts {
+    min-height:26px;width:26px;height:26px;padding:0;border-radius:7px;font-size:12px;font-weight:700;
+    background:var(--rb-card);color:var(--rb-muted);border:1px solid var(--rb-line);
+  }
+
+  /* Answer Options: Crisp Single Letter Pill (No Redundant Radio Circle) */
+  html.rb-module .metpen .metpen-answer-field legend {
+    font-size:12.5px;font-weight:600;color:var(--rb-muted);margin-bottom:10px;
+  }
+  html.rb-module .metpen #metpen-options { display:grid;gap:8px }
+  html.rb-module .metpen .metpen-option {
+    position:relative;display:flex;align-items:flex-start;gap:12px;margin:0;
+    padding:13px 16px;min-height:50px;border-radius:13px;
+    background:var(--rb-card)!important;border:1.5px solid var(--rb-line-soft);
+    color:var(--rb-text);font-size:14.5px;line-height:1.55;cursor:pointer;
+    transition:border-color 150ms ease,background-color 150ms ease,transform 150ms var(--rb-ease-out);
+  }
+  html.rb-module .metpen .metpen-option input {
+    position:absolute!important;width:1px!important;height:1px!important;
+    opacity:0!important;pointer-events:none!important;margin:0!important;
+  }
+  html.rb-module .metpen .metpen-option-letter {
+    display:inline-grid;place-items:center;width:28px;height:28px;min-height:28px;flex:none;
+    border-radius:8px;border:1px solid var(--rb-line);background:var(--rb-surface);
+    color:var(--rb-accent);font-size:13px;font-weight:700;margin-top:1px;
+    transition:background-color 150ms ease,color 150ms ease,border-color 150ms ease;
+  }
+  @media(hover:hover) and (pointer:fine){
+    html.rb-module .metpen .metpen-option:not(:has(input:disabled)):hover {
+      border-color:var(--rb-accent);background:var(--rb-soft)!important;
+    }
+  }
+  html.rb-module .metpen .metpen-option:has(input:checked) {
+    border-color:var(--rb-accent);background:var(--rb-soft)!important;
+  }
+  html.rb-module .metpen .metpen-option:has(input:checked) .metpen-option-letter {
+    background:var(--rb-accent);color:var(--rb-on);border-color:var(--rb-accent);
+  }
+  html.rb-module .metpen .metpen-option[data-answer="correct"] {
+    background:var(--rb-good-bg)!important;border-color:var(--rb-good-line)!important;color:var(--rb-text);
+  }
+  html.rb-module .metpen .metpen-option[data-answer="correct"] .metpen-option-letter {
+    background:var(--rb-good);color:#ffffff;border-color:var(--rb-good);
+  }
+  html.rb-module .metpen .metpen-option[data-answer="wrong"] {
+    background:var(--rb-bad-bg)!important;border-color:var(--rb-bad-line)!important;color:var(--rb-text);
+  }
+  html.rb-module .metpen .metpen-option[data-answer="wrong"] .metpen-option-letter {
+    background:var(--rb-bad);color:#ffffff;border-color:var(--rb-bad);
+  }
+  html.rb-module .metpen .metpen-mode-note {
+    margin:14px 0;padding:10px 14px;border-radius:11px;
+    background:var(--rb-card);border:1px solid var(--rb-line-soft);border-inline-start:3px solid var(--rb-accent);
+    color:var(--rb-muted);font-size:13px;line-height:1.5;
+  }
+  html.rb-module .metpen #metpen-explanation {
+    margin-top:14px;padding:14px 16px;border-radius:13px;
+    background:var(--rb-card);border:1px solid var(--rb-line);color:var(--rb-text);font-size:14px;line-height:1.65;
+  }
+  html.rb-module .metpen .metpen-question-actions {
+    border-top:1px solid var(--rb-line-soft);margin-top:18px;padding-top:16px;
+  }
+  html.rb-module .metpen .metpen-step-bar { width:100%;margin-top:0 }
+  html.rb-module .metpen .metpen-question-actions button,
+  html.rb-module .metpen .metpen-session-actions button:not(.metpen-text-action) {
+    min-height:42px;padding:8px 16px;border-radius:11px;font-size:13.5px;font-weight:600;
+    background:var(--rb-card);color:var(--rb-text);border:1px solid var(--rb-line);cursor:pointer;
+  }
+  html.rb-module .metpen #metpen-next {
+    background:var(--rb-accent);color:var(--rb-on);border-color:transparent;font-weight:700;
+  }
+  html.rb-module .metpen #metpen-finish {
+    background:var(--rb-soft);color:var(--rb-accent);border-color:var(--rb-line);
+  }
+  html.rb-module .metpen .metpen-session-actions {
+    margin-top:12px;padding-top:12px;border-top:1px solid var(--rb-line-soft);justify-content:space-between;
+  }
+
+  /* Question Navigator Sidebar */
+  html.rb-module .metpen .metpen-navigation { overscroll-behavior:contain }
+  html.rb-module .metpen .metpen-progress { font-size:13px;font-weight:700;color:var(--rb-text);font-variant-numeric:tabular-nums }
+  html.rb-module .metpen #metpen-current-mode { color:var(--rb-accent);font-size:12px;font-weight:700 }
+  html.rb-module .metpen #metpen-meter { height:6px;border-radius:999px;margin:8px 0 14px }
+  html.rb-module .metpen #metpen-jump summary {
+    min-height:36px;font-size:13.5px;font-weight:700;color:var(--rb-text);padding:4px 0;
+  }
+  html.rb-module .metpen #metpen-jump > p.meta {
+    font-size:11.5px;line-height:1.6;color:var(--rb-muted);margin:6px 0 10px;
+  }
+  html.rb-module .metpen .metpen-grade-key {
+    display:inline-block;padding:1px 7px;border-radius:6px;font-weight:700;font-size:11px;
+  }
+  html.rb-module .metpen .metpen-grade-good { background:var(--rb-good-bg);color:var(--rb-good);border:1px solid var(--rb-good-line) }
+  html.rb-module .metpen .metpen-grade-wrong { background:var(--rb-bad-bg);color:var(--rb-bad);border:1px solid var(--rb-bad-line) }
+  html.rb-module .metpen .metpen-numbers {
+    grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0 0;
+  }
+  html.rb-module .metpen .metpen-numbers button {
+    min-height:40px;padding:4px 2px;border-radius:10px;font-size:12.5px;font-weight:600;
+    background:var(--rb-card);color:var(--rb-text);border:1px solid var(--rb-line-soft);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.1;
+  }
+  html.rb-module .metpen .metpen-numbers button span { font-size:10px;opacity:.75 }
+  html.rb-module .metpen .metpen-numbers button[aria-current="step"] {
+    outline:none;border:2px solid var(--rb-accent);background:var(--rb-soft);color:var(--rb-accent);
+  }
+  html.rb-module .metpen .metpen-numbers button.is-answered:not([data-grade]) {
+    background:var(--rb-soft);color:var(--rb-accent);border-color:var(--rb-accent);
+  }
+  html.rb-module .metpen .metpen-numbers button.is-flagged {
+    background:var(--rb-warn-bg);color:var(--rb-warn);border:1.5px dashed var(--rb-warn-line);
+  }
+  html.rb-module .metpen .metpen-numbers button[data-grade="correct"] {
+    background:var(--rb-good-bg);color:var(--rb-good);border-color:var(--rb-good-line);
+  }
+  html.rb-module .metpen .metpen-numbers button[data-grade="wrong"] {
+    background:var(--rb-bad-bg);color:var(--rb-bad);border-color:var(--rb-bad-line);
+  }
+
+  /* Result, Filter Pills, History & FAQ */
+  html.rb-module .metpen .metpen-result-layout { gap:20px;align-items:start }
+  html.rb-module .metpen #metpen-score {
+    font:800 clamp(28px,3vw,36px)/1.15 "Plus Jakarta Sans",sans-serif;
+    letter-spacing:-.03em;color:var(--rb-text);font-variant-numeric:tabular-nums;margin:0 0 12px;
+  }
+  html.rb-module .metpen #metpen-new {
+    min-height:44px;padding:9px 16px;border-radius:11px;font-size:13.5px;font-weight:600;
+    background:var(--rb-card);color:var(--rb-text);border:1px solid var(--rb-line);cursor:pointer;
+  }
+  html.rb-module .metpen .metpen-filter { gap:8px;margin-bottom:14px }
+  html.rb-module .metpen .metpen-filter button {
+    min-height:38px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;
+    background:var(--rb-surface);color:var(--rb-muted);border:1px solid var(--rb-line);
+    outline:none!important;cursor:pointer;
+  }
+  html.rb-module .metpen .metpen-filter button[aria-pressed="true"] {
+    background:var(--rb-accent);color:var(--rb-on);border-color:var(--rb-accent);
+  }
+  html.rb-module .metpen #metpen-review details,
+  html.rb-module .metpen #metpen-info .metpen-info {
+    background:var(--rb-surface);border:1px solid var(--rb-line);border-radius:14px;
+    padding:0 16px;margin-top:10px;margin-bottom:0;
+  }
+  html.rb-module .metpen #metpen-review summary,
+  html.rb-module .metpen #metpen-info .metpen-info summary {
+    min-height:48px;padding:12px 0;background:transparent;color:var(--rb-text);font-size:14px;font-weight:600;
+  }
+  html.rb-module .metpen #metpen-history { margin-top:24px }
+  html.rb-module .metpen #metpen-history-list { list-style:none;padding:0;margin:12px 0;display:grid;gap:10px }
+  html.rb-module .metpen #metpen-history-list > li {
+    padding:14px 16px;border-radius:13px;background:var(--rb-card);border:1px solid var(--rb-line-soft);
+  }
+  html.rb-module .metpen #metpen-topics { list-style:none;padding:0;margin:10px 0 16px;display:grid;gap:10px }
+  html.rb-module .metpen #metpen-topics > li {
+    padding:10px 12px;border-radius:11px;background:var(--rb-card);border:1px solid var(--rb-line-soft);font-size:13px;
+  }
+  html.rb-module .metpen #metpen-info { margin-top:20px }
+  html.rb-module .metpen #metpen-info-overview { font-size:13.5px;color:var(--rb-muted);margin:0 0 10px }
+
+  /* Unified V2/V3 Dialog Modals (Complete, Confirm, Help, Report, Account, Community Editor) */
+  html.rb-module .metpen dialog {
+    margin:auto!important;
+    background:var(--rb-surface);color:var(--rb-text);border:1px solid var(--rb-line);
+    border-radius:20px;padding:24px 26px;width:min(480px,calc(100% - 28px));
+    max-width:min(480px,calc(100% - 28px))!important;
+    max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;
+    box-shadow:0 24px 64px rgb(4 10 32 / 48%);
+  }
+  html.rb-module .metpen dialog.metpen-comm-dialog { width:min(720px,calc(100% - 24px));max-width:min(720px,calc(100% - 24px))!important }
+  html.rb-module .metpen dialog::backdrop {
+    background:rgb(4 10 32 / 72%);
+  }
+  html.rb-module .metpen dialog h2 {
+    font:700 20px/1.25 "Plus Jakarta Sans",sans-serif;letter-spacing:-.024em;
+    color:var(--rb-text);margin:0 0 8px;
+  }
+  html.rb-module .metpen dialog p { font-size:14px;line-height:1.6;color:var(--rb-muted);margin:0 0 12px }
+  html.rb-module .metpen dialog p strong { color:var(--rb-text) }
+  html.rb-module .metpen .metpen-complete-actions {
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;
+  }
+  html.rb-module .metpen .metpen-complete-coffee {
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 14px;
+    border-radius:11px;font-size:13.5px;font-weight:600;text-decoration:none;
+    background:var(--rb-card);color:var(--rb-text);border:1px solid var(--rb-line);
+  }
+  html.rb-module .metpen dialog button:not(.btn):not(.metpen-text-action) {
+    background:var(--rb-card);color:var(--rb-text);border:1px solid var(--rb-line);
+    border-radius:11px;min-height:42px;padding:8px 14px;font-weight:600;cursor:pointer;
+  }
+}
+
+.metpen-comm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.metpen-comm-head h2{margin:0;font-size:20px}
+.metpen-comm-head button{width:36px;height:36px;min-height:36px;padding:0;border-radius:10px;font-size:20px;line-height:1;cursor:pointer}
+.metpen-comm-form{display:grid;gap:14px}
+.metpen-comm-meta{display:grid;grid-template-columns:2fr 1.2fr 1fr;gap:10px}
+.metpen-comm-meta label{display:grid;gap:5px;font-size:12.5px;font-weight:600;color:var(--rb-text)}
+.metpen-comm-meta input,.metpen-comm-q input,.metpen-comm-q textarea,.metpen-comm-bulk textarea{
+  background:var(--rb-bg);color:var(--rb-text);border:1px solid var(--rb-line);border-radius:10px;padding:8px 11px;font-size:13.5px;
+}
+.metpen-comm-bulk{padding:12px 14px;border-radius:12px;border:1px solid var(--rb-line);background:var(--rb-card);display:grid;gap:8px}
+.metpen-comm-bulk textarea{width:100%}
+.metpen-comm-list{display:grid;gap:12px}
+.metpen-comm-q{padding:14px;border-radius:12px;border:1px solid var(--rb-line);background:var(--rb-card);display:grid;gap:8px}
+.metpen-comm-q-head{display:flex;align-items:center;justify-content:space-between}
+.metpen-comm-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.metpen-comm-opt{display:flex;align-items:center;gap:6px}
+.metpen-comm-opt input[type=text]{flex:1;min-width:0}
+.metpen-comm-add{padding:10px;border-radius:11px;border:1.5px dashed var(--rb-line);background:transparent;color:var(--rb-accent);font-weight:600;cursor:pointer}
+.metpen-comm-actions{justify-content:space-between;align-items:center}
+@media(max-width:700px){.metpen-comm-meta,.metpen-comm-opts{grid-template-columns:1fr}}
