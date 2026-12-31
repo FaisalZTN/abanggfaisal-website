@@ -98,6 +98,41 @@ async function studyCalendar(request,env,url,user) {
     await db.prepare(`UPDATE quiz_progress SET payload=json_remove(payload,'$.iv','$.ciphertext') WHERE user_id=?`).bind(key).run();
     return quizResponse({state:'disconnected'});
   }
+  if(request.method==='PATCH'){
+    const parsed=await readJsonBody(request,2048);
+    if(parsed.error)return quizResponse({},parsed.error);
+    const body=parsed.data;
+    if(!body||typeof body.googleId!=='string'||!/^[\w@.-]{4,256}$/.test(body.googleId))return quizResponse({error:'invalid_id'},400);
+    if(!/^\d{4}-\d\d-\d\d$/.test(body.fromDate||'')||!/^\d{4}-\d\d-\d\d$/.test(body.toDate||''))return quizResponse({error:'invalid_date'},400);
+    const deltaDays=Math.round((Date.parse(body.toDate+'T00:00:00Z')-Date.parse(body.fromDate+'T00:00:00Z'))/86400000);
+    if(!Number.isFinite(deltaDays)||Math.abs(deltaDays)>3660)return quizResponse({error:'invalid_delta'},400);
+    const saved=await db.prepare('SELECT payload FROM quiz_progress WHERE user_id=?').bind(key).first();
+    if(!saved)return quizResponse({state:'disconnected'},400);
+    const stored=JSON.parse(saved.payload);
+    if(!stored.ciphertext)return quizResponse({state:'disconnected'},400);
+    const access=await calendarAccess(env,user,stored);
+    if(!access)return quizResponse({state:'reconnect'},401);
+    const headers={Authorization:'Bearer '+access,'Content-Type':'application/json'};
+    let patchBody;
+    if(body.allDay){
+      const shiftDay=s=>new Date(Date.parse(s+'T00:00:00Z')+deltaDays*86400000).toISOString().slice(0,10);
+      const startDay=shiftDay(body.startRaw&&/^\d{4}-\d\d-\d\d$/.test(body.startRaw)?body.startRaw:body.fromDate);
+      const endDay=body.endRaw&&/^\d{4}-\d\d-\d\d$/.test(body.endRaw)?shiftDay(body.endRaw):new Date(Date.parse(startDay+'T00:00:00Z')+86400000).toISOString().slice(0,10);
+      patchBody={start:{date:startDay},end:{date:endDay}};
+    }else{
+      const sMs=Date.parse(body.startRaw||''),eMs=Date.parse(body.endRaw||'');
+      if(!Number.isFinite(sMs))return quizResponse({error:'invalid_start'},400);
+      const shiftMs=deltaDays*86400000;
+      const nextStart=new Date(sMs+shiftMs).toISOString();
+      const nextEnd=new Date((Number.isFinite(eMs)?eMs:sMs+3600000)+shiftMs).toISOString();
+      patchBody={start:{dateTime:nextStart},end:{dateTime:nextEnd}};
+    }
+    const resp=await fetch(calendarApi+'/'+encodeURIComponent(body.googleId),{method:'PATCH',headers,body:JSON.stringify(patchBody),signal:AbortSignal.timeout(8000)});
+    if(!resp.ok)return quizResponse({error:'google_patch_failed',status:resp.status},resp.status===403||resp.status===404?resp.status:502);
+    const updated=await resp.json();
+    const outDate=updated.start?.date||(updated.start?.dateTime?witaDay(updated.start.dateTime):body.toDate);
+    return quizResponse({ok:true,date:outDate,startRaw:updated.start?.dateTime||updated.start?.date||'',endRaw:updated.end?.dateTime||updated.end?.date||''});
+  }
   if(request.method!=='POST')return quizResponse({},405);
   const saved=await db.prepare('SELECT payload FROM quiz_progress WHERE user_id=?').bind(key).first();
   if(!saved)return quizResponse({state:'disconnected'});
@@ -191,7 +226,8 @@ async function studyCalendar(request,env,url,user) {
     await db.prepare('UPDATE quiz_progress SET payload=? WHERE user_id=? AND payload=?')
       .bind(JSON.stringify({...stored,entries:baseline}),key,saved.payload).run();
     const events=items.filter(e=>!e.extendedProperties?.private?.ruangBelajar&&e.status!=='cancelled'&&(e.start?.date||e.start?.dateTime))
-      .map(e=>({title:(e.summary||'Agenda Google').slice(0,150),date:e.start.date||witaDay(e.start.dateTime),
+      .map(e=>({googleId:e.id||'',allDay:!e.start.dateTime,startRaw:e.start.dateTime||e.start.date||'',endRaw:e.end?.dateTime||e.end?.date||'',
+        title:(e.summary||'Agenda Google').slice(0,150),date:e.start.date||witaDay(e.start.dateTime),
         time:e.start.dateTime?new Date(Date.parse(e.start.dateTime)+28800000).toISOString().slice(11,16):'',
         note:(e.description||'').slice(0,800),end:e.end?.dateTime||e.end?.date||'',
         href:typeof e.htmlLink==='string'&&e.htmlLink.startsWith('https://www.google.com/calendar/')?e.htmlLink:''}));
@@ -453,6 +489,89 @@ const v3Frames = new Set(['none','api-streak','ki-petir','headphone','telinga-ku
 const v3Titles = new Set(['Mahasiswa Preklinik','Co-Ass / Koas','Dokter Umum','Pejuang OSCE','Fokus Hunter','Kontributor Komunitas']);
 const v3Badges = new Set(['api-7','api-14','api-30','morning','night','fokus-5h','osce-1','contrib-1','contrib-3']);
 const v3Categories = new Set(['KSI','KMS','KNP','MP II','Umum']);
+const v3CbtBlocks = new Set(['ksi','knp','metpen']);
+
+function validCommunityCbt(d) {
+  if (!d || typeof d !== 'object') return null;
+  const title = typeof d.title === 'string' ? d.title.trim() : '';
+  const block = v3CbtBlocks.has(d.block) ? d.block : '';
+  const visibility = d.visibility === 'private' ? 'private' : 'public';
+  if (!title || title.length < 3 || title.length > 90 || !block || !Array.isArray(d.questions) || d.questions.length < 1 || d.questions.length > 100) return null;
+  const questions = [];
+  for (let i = 0; i < d.questions.length; i++) {
+    const q = d.questions[i];
+    const prompt = typeof q?.question === 'string' ? q.question.trim().slice(0, 800) : '';
+    const opts = Array.isArray(q?.options) ? q.options.map(o => typeof o === 'string' ? o.trim().slice(0, 300) : '').filter(Boolean).slice(0, 5) : [];
+    const correct = Number(q?.correct);
+    const topic = typeof q?.topic === 'string' && q.topic.trim() ? q.topic.trim().slice(0, 80) : 'Umum';
+    const explanation = typeof q?.explanation === 'string' && q.explanation.trim() ? q.explanation.trim().slice(0, 1200) : 'Dibuat oleh kontributor komunitas.';
+    if (!prompt || opts.length < 2 || !Number.isInteger(correct) || correct < 0 || correct >= opts.length) return null;
+    questions.push({ id: i + 1, topic, source: 'Komunitas', question: prompt, options: opts, correct, explanation });
+  }
+  return { title, block, visibility, questions };
+}
+
+async function studyCommunityCbtV3(request, db, user, url) {
+  await ensureV3Tables(db);
+  const prefix = quizAccountPath + '/community-cbt';
+  const itemId = url.pathname.startsWith(prefix + '/') ? decodeURIComponent(url.pathname.slice(prefix.length + 1)) : '';
+  if (request.method === 'GET') {
+    if (itemId) {
+      const row = await db.prepare('SELECT id, owner_id, block, title, questions_json, question_count, visibility, updated_at FROM study_community_cbt WHERE id=?').bind(itemId).first();
+      if (!row || (row.visibility !== 'public' && row.owner_id !== user)) return quizResponse({ error: 'not_found' }, 404);
+      const authorRow = await db.prepare("SELECT json_extract(payload,'$.profile.username') AS name FROM quiz_progress WHERE user_id=?").bind('dashboard:' + row.owner_id).first();
+      return quizResponse({
+        id: row.id, block: row.block, title: row.title, visibility: row.visibility,
+        author: authorRow?.name || 'Medstud', isOwner: !!user && row.owner_id === user,
+        version: 'comm-' + row.updated_at, questions: JSON.parse(row.questions_json),
+      });
+    }
+    const { results } = await db.prepare(`
+      SELECT c.id, c.owner_id, c.block, c.title, c.question_count, c.visibility, c.updated_at,
+        json_extract(p.payload, '$.profile.username') AS author
+      FROM study_community_cbt c
+      LEFT JOIN quiz_progress p ON p.user_id = 'dashboard:' || c.owner_id
+      WHERE c.visibility = 'public' OR c.owner_id = ?
+      ORDER BY c.updated_at DESC LIMIT 80
+    `).bind(user || '').all();
+    return quizResponse({
+      packages: results.map(r => ({
+        id: r.id, block: r.block, title: r.title, count: r.question_count,
+        visibility: r.visibility, author: r.author || 'Medstud',
+        isOwner: !!user && r.owner_id === user, updatedAt: r.updated_at,
+      })),
+    });
+  }
+  if (!user) return quizResponse({}, 401);
+  if (request.headers.get('Origin') !== url.origin) return quizResponse({}, 403);
+  if (request.method === 'DELETE') {
+    const targetId = itemId || url.searchParams.get('id') || '';
+    if (!targetId) return quizResponse({}, 400);
+    const del = await db.prepare('DELETE FROM study_community_cbt WHERE id=? AND owner_id=?').bind(targetId, user).run();
+    return del.meta?.changes ? quizResponse({ ok: true }) : quizResponse({ error: 'not_found' }, 404);
+  }
+  if (request.method === 'POST' || request.method === 'PUT') {
+    const parsed = await readJsonBody(request, 256 * 1024);
+    if (parsed.error) return quizResponse({}, parsed.error);
+    const clean = validCommunityCbt(parsed.data);
+    if (!clean) return quizResponse({ error: 'invalid_package' }, 400);
+    const reqId = typeof parsed.data?.id === 'string' && /^cbt-[a-z0-9-]{4,40}$/.test(parsed.data.id) ? parsed.data.id : '';
+    const pkgId = reqId || ('cbt-' + quizRandom().slice(0, 16));
+    const now = Date.now();
+    if (reqId) {
+      const owned = await db.prepare('SELECT owner_id FROM study_community_cbt WHERE id=?').bind(reqId).first();
+      if (owned && owned.owner_id !== user) return quizResponse({ error: 'forbidden' }, 403);
+    }
+    await db.prepare(`INSERT INTO study_community_cbt(id,owner_id,block,title,questions_json,question_count,visibility,updated_at)
+      VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET
+      block=excluded.block,title=excluded.title,questions_json=excluded.questions_json,
+      question_count=excluded.question_count,visibility=excluded.visibility,updated_at=excluded.updated_at`)
+      .bind(pkgId, user, clean.block, clean.title, JSON.stringify(clean.questions), clean.questions.length, clean.visibility, now).run();
+    const authorRow = await db.prepare("SELECT json_extract(payload,'$.profile.username') AS name FROM quiz_progress WHERE user_id=?").bind('dashboard:' + user).first();
+    return quizResponse({ ok: true, id: pkgId, block: clean.block, title: clean.title, count: clean.questions.length, visibility: clean.visibility, author: authorRow?.name || 'Medstud', isOwner: true }, reqId ? 200 : 201);
+  }
+  return quizResponse({}, 405);
+}
 
 async function readJsonBody(request, maxBytes) {
   const ct = (request.headers.get('Content-Type') || '').split(';')[0].trim();
@@ -477,30 +596,79 @@ async function ensureV3Tables(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS study_visits (
       user_id TEXT PRIMARY KEY, last_day INTEGER NOT NULL, visits INTEGER NOT NULL,
       streak INTEGER NOT NULL, publish INTEGER NOT NULL DEFAULT 1
-    )`),
+    )`).bind(),
     db.prepare(`CREATE TABLE IF NOT EXISTS study_profile_custom (
       user_id TEXT PRIMARY KEY, banner TEXT NOT NULL DEFAULT 'orbit-bumi',
       frame TEXT NOT NULL DEFAULT 'none', title TEXT NOT NULL DEFAULT 'Mahasiswa Preklinik',
+      bio TEXT NOT NULL DEFAULT '',
       pinned_badges TEXT NOT NULL DEFAULT '[]', updated_at INTEGER NOT NULL
-    )`),
+    )`).bind(),
     db.prepare(`CREATE TABLE IF NOT EXISTS study_focus_sessions (
       id INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT NOT NULL, mode TEXT NOT NULL,
       minutes INTEGER NOT NULL, wita_day INTEGER NOT NULL, wita_hour INTEGER NOT NULL,
       block_idx INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL
-    )`),
-    db.prepare(`CREATE INDEX IF NOT EXISTS study_focus_user_day ON study_focus_sessions(user_id, wita_day)`),
+    )`).bind(),
     db.prepare(`CREATE TABLE IF NOT EXISTS study_flashcard_decks (
       id TEXT PRIMARY KEY, owner_id TEXT NOT NULL, title TEXT NOT NULL,
       category TEXT NOT NULL, visibility TEXT NOT NULL DEFAULT 'private',
       cards_json TEXT NOT NULL, card_count INTEGER NOT NULL,
       learners_count INTEGER NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL
-    )`),
-    db.prepare(`CREATE INDEX IF NOT EXISTS study_decks_vis ON study_flashcard_decks(visibility, updated_at DESC)`),
+    )`).bind(),
     db.prepare(`CREATE TABLE IF NOT EXISTS study_flashcard_progress (
       user_id TEXT NOT NULL, deck_id TEXT NOT NULL, progress_json TEXT NOT NULL,
       updated_at INTEGER NOT NULL, PRIMARY KEY(user_id, deck_id)
-    )`),
+    )`).bind(),
+    db.prepare(`CREATE TABLE IF NOT EXISTS study_presence (
+      user_id TEXT PRIMARY KEY, mode TEXT NOT NULL DEFAULT 'online',
+      last_seen INTEGER NOT NULL DEFAULT 0
+    )`).bind(),
+    db.prepare(`CREATE TABLE IF NOT EXISTS study_messages (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, thread_key TEXT NOT NULL,
+      sender_id TEXT NOT NULL, recipient_id TEXT NOT NULL,
+      body TEXT NOT NULL, created_at INTEGER NOT NULL, read_at INTEGER
+    )`).bind(),
+    db.prepare(`CREATE TABLE IF NOT EXISTS study_community_cbt (
+      id TEXT PRIMARY KEY, owner_id TEXT NOT NULL, block TEXT NOT NULL,
+      title TEXT NOT NULL, questions_json TEXT NOT NULL,
+      question_count INTEGER NOT NULL, visibility TEXT NOT NULL DEFAULT 'public',
+      updated_at INTEGER NOT NULL
+    )`).bind(),
   ]);
+  await db.batch([
+    db.prepare(`CREATE INDEX IF NOT EXISTS study_focus_user_day ON study_focus_sessions(user_id, wita_day)`).bind(),
+    db.prepare(`CREATE INDEX IF NOT EXISTS study_decks_vis ON study_flashcard_decks(visibility, updated_at DESC)`).bind(),
+    db.prepare(`CREATE INDEX IF NOT EXISTS study_msg_thread ON study_messages(thread_key, id DESC)`).bind(),
+    db.prepare(`CREATE INDEX IF NOT EXISTS study_msg_recipient ON study_messages(recipient_id, read_at)`).bind(),
+    db.prepare(`CREATE INDEX IF NOT EXISTS study_cbt_vis ON study_community_cbt(visibility, updated_at DESC)`).bind(),
+  ]);
+  try {
+    await db.prepare("ALTER TABLE study_profile_custom ADD COLUMN bio TEXT NOT NULL DEFAULT ''").bind().run();
+  } catch {}
+}
+
+const v3PresenceModes = new Set(['online', 'focus', 'invisible']);
+
+function computePresenceStatus(mode, lastSeen, now = Date.now()) {
+  if (mode === 'invisible') return 'offline';
+  const age = now - Number(lastSeen || 0);
+  if (!lastSeen || age > 10 * 60 * 1000) return 'offline';
+  if (age > 3 * 60 * 1000) return 'idle';
+  return mode === 'focus' ? 'focus' : 'online';
+}
+
+function unlockedFramesFor(stats) {
+  const list = ['none', 'telinga-kucing', 'orbit-saturnus', 'stetoskop'];
+  if ((stats?.focusMinutes || 0) >= 300) list.push('headphone');
+  if ((stats?.streak || 0) >= 30) list.push('api-streak');
+  if ((stats?.focusMinutes || 0) >= 600) list.push('ki-petir');
+  if ((stats?.publicDecks || 0) >= 3) list.push('ekg-maroon');
+  if ((stats?.publicDecks || 0) >= 5) list.push('mahkota-koroner');
+  return list;
+}
+
+function sanitizeFrameFor(frame, stats) {
+  const f = v3Frames.has(frame) ? frame : 'none';
+  return unlockedFramesFor(stats).includes(f) ? f : 'none';
 }
 
 function witaNow() {
@@ -542,9 +710,11 @@ async function computeUserStats(db, targetUserId, today) {
   if (morning >= 1) unlockedBadges.push('morning');
   if (night >= 1) unlockedBadges.push('night');
   if (focusMinutes >= 300) unlockedBadges.push('fokus-5h');
+  if (visits >= 3) unlockedBadges.push('osce-1');
   if (publicDecks >= 1) unlockedBadges.push('contrib-1');
   if (publicDecks >= 3) unlockedBadges.push('contrib-3');
-  return { visits, streak, publish: visit ? visit.publish : 1, focusMinutes, focusWeekMinutes, focusSessions: focusAll?.sessions || 0, publicDecks, publicCards, learners, unlockedBadges };
+  const base = { visits, streak, publish: visit ? visit.publish : 1, focusMinutes, focusWeekMinutes, focusSessions: focusAll?.sessions || 0, publicDecks, publicCards, learners, unlockedBadges };
+  return { ...base, unlockedFrames: unlockedFramesFor(base) };
 }
 
 async function studyLeaderboard(request, db, user, url) {
@@ -573,7 +743,10 @@ async function studyLeaderboard(request, db, user, url) {
       COALESCE(c.frame, 'none') AS frame,
       COALESCE(c.title, 'Mahasiswa Preklinik') AS title,
       COALESCE(c.pinned_badges, '[]') AS pinned_badges,
+      COALESCE(pr.mode, 'online') AS presence_mode,
+      COALESCE(pr.last_seen, 0) AS last_seen,
       COALESCE((SELECT SUM(minutes) FROM study_focus_sessions fs WHERE fs.user_id = v.user_id AND fs.wita_day >= ?), 0) AS focus_minutes,
+      COALESCE((SELECT SUM(minutes) FROM study_focus_sessions fs WHERE fs.user_id = v.user_id), 0) AS focus_total,
       COALESCE((SELECT COUNT(*) FROM study_flashcard_decks fd WHERE fd.owner_id = v.user_id AND fd.visibility = 'public'), 0) AS public_decks,
       COALESCE((SELECT SUM(card_count) FROM study_flashcard_decks fd WHERE fd.owner_id = v.user_id AND fd.visibility = 'public'), 0) AS public_cards,
       COALESCE((SELECT SUM(learners_count) FROM study_flashcard_decks fd WHERE fd.owner_id = v.user_id AND fd.visibility = 'public'), 0) AS learners
@@ -581,27 +754,34 @@ async function studyLeaderboard(request, db, user, url) {
     JOIN quiz_progress d ON d.user_id = 'dashboard:' || v.user_id
     LEFT JOIN quiz_progress a ON a.user_id = 'avatar:' || v.user_id
     LEFT JOIN study_profile_custom c ON c.user_id = v.user_id
+    LEFT JOIN study_presence pr ON pr.user_id = v.user_id
     WHERE v.publish = 1 OR v.user_id = ?
     LIMIT 100
   `).bind(user, today - 1, focusSince, user).all();
+  const now = Date.now();
   const rows = results
     .filter(r => r.name)
-    .map(r => ({
-      self: !!r.self,
-      name: String(r.name),
-      uni: String(r.uni || ''),
-      picture: studyPicture(r.picture),
-      banner: v3Banners.has(r.banner) ? r.banner : 'orbit-bumi',
-      frame: v3Frames.has(r.frame) ? r.frame : 'none',
-      title: v3Titles.has(r.title) ? r.title : 'Mahasiswa Preklinik',
-      badges: parseBadgesJson(r.pinned_badges),
-      visits: Number(r.visits || 0),
-      streak: Number(r.streak || 0),
-      focusMinutes: Number(r.focus_minutes || 0),
-      publicDecks: Number(r.public_decks || 0),
-      publicCards: Number(r.public_cards || 0),
-      learners: Number(r.learners || 0),
-    }));
+    .map(r => {
+      const st = { visits: Number(r.visits || 0), streak: Number(r.streak || 0), focusMinutes: Number(r.focus_total || 0), publicDecks: Number(r.public_decks || 0) };
+      return {
+        self: !!r.self,
+        name: String(r.name),
+        uni: String(r.uni || ''),
+        picture: studyPicture(r.picture),
+        banner: v3Banners.has(r.banner) ? r.banner : 'orbit-bumi',
+        frame: sanitizeFrameFor(r.frame, st),
+        title: v3Titles.has(r.title) ? r.title : 'Mahasiswa Preklinik',
+        badges: parseBadgesJson(r.pinned_badges),
+        status: computePresenceStatus(r.presence_mode, r.last_seen, now),
+        lastSeen: r.presence_mode === 'invisible' ? 0 : Number(r.last_seen || 0),
+        visits: st.visits,
+        streak: st.streak,
+        focusMinutes: Number(r.focus_minutes || 0),
+        publicDecks: st.publicDecks,
+        publicCards: Number(r.public_cards || 0),
+        learners: Number(r.learners || 0),
+      };
+    });
   if (tab === 'focus') {
     rows.sort((a, b) => b.focusMinutes - a.focusMinutes || b.streak - a.streak || b.visits - a.visits);
   } else if (tab === 'contrib') {
@@ -627,10 +807,11 @@ async function studyProfileV3(request, db, user, url) {
       targetUserId = found.uid;
     }
     const isSelf = targetUserId === user;
-    const [dashRow, avatarRow, customRow, stats] = await Promise.all([
+    const [dashRow, avatarRow, customRow, presRow, stats] = await Promise.all([
       db.prepare('SELECT payload FROM quiz_progress WHERE user_id=?').bind('dashboard:' + targetUserId).first(),
       db.prepare('SELECT payload FROM quiz_progress WHERE user_id=?').bind('avatar:' + targetUserId).first(),
-      db.prepare('SELECT banner, frame, title, pinned_badges FROM study_profile_custom WHERE user_id=?').bind(targetUserId).first(),
+      db.prepare('SELECT banner, frame, title, bio, pinned_badges FROM study_profile_custom WHERE user_id=?').bind(targetUserId).first(),
+      db.prepare('SELECT mode, last_seen FROM study_presence WHERE user_id=?').bind(targetUserId).first(),
       computeUserStats(db, targetUserId, today),
     ]);
     if (!isSelf && stats.publish === 0) return quizResponse({ error: 'private' }, 403);
@@ -639,6 +820,10 @@ async function studyProfileV3(request, db, user, url) {
     const { results: decks } = await db.prepare(
       "SELECT id, title, category, card_count, learners_count, updated_at FROM study_flashcard_decks WHERE owner_id=? AND visibility='public' ORDER BY updated_at DESC LIMIT 20"
     ).bind(targetUserId).all();
+    const safeFrame = sanitizeFrameFor(customRow?.frame, stats);
+    const safeBadges = parseBadgesJson(customRow?.pinned_badges).filter(b => stats.unlockedBadges.includes(b));
+    const pMode = presRow && v3PresenceModes.has(presRow.mode) ? presRow.mode : 'online';
+    const pStatus = computePresenceStatus(pMode, presRow?.last_seen);
     return quizResponse({
       isSelf,
       username: profileData?.username || 'Medstud',
@@ -646,10 +831,14 @@ async function studyProfileV3(request, db, user, url) {
       role: profileData?.role || 'Mahasiswa',
       picture: studyPicture(avatarData?.picture),
       banner: customRow && v3Banners.has(customRow.banner) ? customRow.banner : 'orbit-bumi',
-      frame: customRow && v3Frames.has(customRow.frame) ? customRow.frame : 'none',
+      frame: safeFrame,
       title: customRow && v3Titles.has(customRow.title) ? customRow.title : 'Mahasiswa Preklinik',
-      pinnedBadges: parseBadgesJson(customRow?.pinned_badges),
+      bio: typeof customRow?.bio === 'string' ? customRow.bio.trim().slice(0, 160) : '',
+      pinnedBadges: safeBadges,
       showInLeaderboard: !!stats.publish,
+      presenceMode: isSelf ? pMode : undefined,
+      status: pStatus,
+      lastSeen: pMode === 'invisible' ? 0 : Number(presRow?.last_seen || 0),
       stats,
       publicDecks: decks.map(d => ({ id: d.id, title: d.title, category: d.category, cardCount: d.card_count, learnersCount: d.learners_count, updatedAt: d.updated_at })),
     });
@@ -659,19 +848,170 @@ async function studyProfileV3(request, db, user, url) {
     const parsed = await readJsonBody(request, 4096);
     if (parsed.error) return quizResponse({}, parsed.error);
     const d = parsed.data || {};
-    const banner = v3Banners.has(d.banner) ? d.banner : 'orbit-bumi';
-    const frame = v3Frames.has(d.frame) ? d.frame : 'none';
-    const title = v3Titles.has(d.title) ? d.title : 'Mahasiswa Preklinik';
-    const pinned = Array.isArray(d.pinnedBadges) ? [...new Set(d.pinnedBadges.filter(b => v3Badges.has(b)))].slice(0, 3) : [];
+    const [stats, existing] = await Promise.all([
+      computeUserStats(db, user, today),
+      db.prepare('SELECT banner, frame, title, bio, pinned_badges FROM study_profile_custom WHERE user_id=?').bind(user).first(),
+    ]);
+    const banner = 'banner' in d
+      ? (v3Banners.has(d.banner) ? d.banner : 'orbit-bumi')
+      : (existing && v3Banners.has(existing.banner) ? existing.banner : 'orbit-bumi');
+    const reqFrame = 'frame' in d
+      ? (v3Frames.has(d.frame) ? d.frame : 'none')
+      : sanitizeFrameFor(existing?.frame, stats);
+    if ('frame' in d && !stats.unlockedFrames.includes(reqFrame)) {
+      return quizResponse({ error: 'frame_locked', unlockedFrames: stats.unlockedFrames }, 403);
+    }
+    const title = 'title' in d
+      ? (v3Titles.has(d.title) ? d.title : 'Mahasiswa Preklinik')
+      : (existing && v3Titles.has(existing.title) ? existing.title : 'Mahasiswa Preklinik');
+    const rawBio = 'bio' in d ? String(d.bio ?? '') : String(existing?.bio ?? '');
+    const bio = rawBio.replace(/\r?\n+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160);
+    const reqBadges = 'pinnedBadges' in d
+      ? (Array.isArray(d.pinnedBadges) ? [...new Set(d.pinnedBadges.filter(b => v3Badges.has(b)))].slice(0, 3) : [])
+      : parseBadgesJson(existing?.pinned_badges);
+    const pinned = reqBadges.filter(b => stats.unlockedBadges.includes(b));
     const show = typeof d.showInLeaderboard === 'boolean' ? Number(d.showInLeaderboard) : null;
-    await db.prepare(`INSERT INTO study_profile_custom(user_id,banner,frame,title,pinned_badges,updated_at)
-      VALUES(?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET
-      banner=excluded.banner,frame=excluded.frame,title=excluded.title,pinned_badges=excluded.pinned_badges,updated_at=excluded.updated_at`)
-      .bind(user, banner, frame, title, JSON.stringify(pinned), Date.now()).run();
+    await db.prepare(`INSERT INTO study_profile_custom(user_id,banner,frame,title,bio,pinned_badges,updated_at)
+      VALUES(?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET
+      banner=excluded.banner,frame=excluded.frame,title=excluded.title,bio=excluded.bio,pinned_badges=excluded.pinned_badges,updated_at=excluded.updated_at`)
+      .bind(user, banner, reqFrame, title, bio, JSON.stringify(pinned), Date.now()).run();
     if (show !== null) {
       await db.prepare('UPDATE study_visits SET publish=? WHERE user_id=?').bind(show, user).run();
     }
-    return quizResponse({ ok: true, banner, frame, title, pinnedBadges: pinned, showInLeaderboard: show !== 0 });
+    return quizResponse({ ok: true, banner, frame: reqFrame, title, bio, pinnedBadges: pinned, showInLeaderboard: show !== null ? show !== 0 : !!stats.publish });
+  }
+  return quizResponse({}, 405);
+}
+
+async function studyPresenceV3(request, db, user, url) {
+  await ensureV3Tables(db);
+  if (request.method === 'POST') {
+    if (request.headers.get('Origin') !== url.origin) return quizResponse({}, 403);
+    let mode = null;
+    if ((request.headers.get('Content-Type') || '').startsWith('application/json')) {
+      const parsed = await readJsonBody(request, 512);
+      if (!parsed.error && parsed.data && v3PresenceModes.has(parsed.data.mode)) mode = parsed.data.mode;
+    }
+    const now = Date.now();
+    if (mode) {
+      await db.prepare(`INSERT INTO study_presence(user_id,mode,last_seen) VALUES(?,?,?)
+        ON CONFLICT(user_id) DO UPDATE SET mode=excluded.mode,last_seen=excluded.last_seen`).bind(user, mode, now).run();
+    } else {
+      await db.prepare(`INSERT INTO study_presence(user_id,mode,last_seen) VALUES(?,'online',?)
+        ON CONFLICT(user_id) DO UPDATE SET last_seen=excluded.last_seen`).bind(user, now).run();
+    }
+    const [row, unread] = await Promise.all([
+      db.prepare('SELECT mode, last_seen FROM study_presence WHERE user_id=?').bind(user).first(),
+      db.prepare('SELECT COUNT(*) AS n FROM study_messages WHERE recipient_id=? AND read_at IS NULL').bind(user).first(),
+    ]);
+    const effMode = row && v3PresenceModes.has(row.mode) ? row.mode : 'online';
+    return quizResponse({ ok: true, mode: effMode, status: computePresenceStatus(effMode, row?.last_seen, now), unreadCount: Number(unread?.n || 0) });
+  }
+  return quizResponse({}, 405);
+}
+
+async function studyMessagesV3(request, db, user, url) {
+  await ensureV3Tables(db);
+  const threadKeyFor = (a, b) => (a < b ? `${a}:${b}` : `${b}:${a}`);
+  const findUidByName = async username => {
+    const found = await db.prepare(
+      "SELECT substr(user_id, 11) AS uid, json_extract(payload,'$.profile.username') AS name, json_extract(payload,'$.profile.uni') AS uni FROM quiz_progress WHERE user_id LIKE 'dashboard:%' AND lower(json_extract(payload, '$.profile.username')) = lower(?) LIMIT 1"
+    ).bind(username).first();
+    return found?.uid ? found : null;
+  };
+  if (request.method === 'GET') {
+    const peerName = (url.searchParams.get('user') || '').trim();
+    const now = Date.now();
+    if (peerName) {
+      const peer = await findUidByName(peerName);
+      if (!peer || peer.uid === user) return quizResponse({ error: 'not_found' }, 404);
+      const tkey = threadKeyFor(user, peer.uid);
+      await db.prepare('UPDATE study_messages SET read_at=? WHERE thread_key=? AND recipient_id=? AND read_at IS NULL')
+        .bind(now, tkey, user).run();
+      const [msgsRes, avatarRow, customRow, presRow, peerStats] = await Promise.all([
+        db.prepare('SELECT id, sender_id, body, created_at, read_at FROM study_messages WHERE thread_key=? ORDER BY id DESC LIMIT 60').bind(tkey).all(),
+        db.prepare('SELECT payload FROM quiz_progress WHERE user_id=?').bind('avatar:' + peer.uid).first(),
+        db.prepare('SELECT frame, title FROM study_profile_custom WHERE user_id=?').bind(peer.uid).first(),
+        db.prepare('SELECT mode, last_seen FROM study_presence WHERE user_id=?').bind(peer.uid).first(),
+        computeUserStats(db, peer.uid, witaNow().day),
+      ]);
+      const pMode = presRow && v3PresenceModes.has(presRow.mode) ? presRow.mode : 'online';
+      return quizResponse({
+        peer: {
+          username: peer.name,
+          uni: peer.uni || '',
+          title: customRow && v3Titles.has(customRow.title) ? customRow.title : 'Mahasiswa Preklinik',
+          picture: studyPicture(avatarRow ? JSON.parse(avatarRow.payload)?.picture : ''),
+          frame: sanitizeFrameFor(customRow?.frame, peerStats),
+          status: computePresenceStatus(pMode, presRow?.last_seen, now),
+          lastSeen: pMode === 'invisible' ? 0 : Number(presRow?.last_seen || 0),
+        },
+        messages: msgsRes.results.reverse().map(m => ({
+          id: m.id,
+          fromSelf: m.sender_id === user,
+          body: m.body,
+          createdAt: m.created_at,
+          read: !!m.read_at,
+        })),
+      });
+    }
+    const { results } = await db.prepare(`
+      SELECT m.thread_key, m.body, m.created_at, m.sender_id, m.recipient_id,
+        CASE WHEN m.sender_id = ? THEN m.recipient_id ELSE m.sender_id END AS peer_id,
+        (SELECT COUNT(*) FROM study_messages u WHERE u.thread_key = m.thread_key AND u.recipient_id = ? AND u.read_at IS NULL) AS unread
+      FROM study_messages m
+      WHERE m.id IN (
+        SELECT MAX(id) FROM study_messages WHERE sender_id = ? OR recipient_id = ? GROUP BY thread_key
+      )
+      ORDER BY m.created_at DESC LIMIT 30
+    `).bind(user, user, user, user).all();
+    const threads = [];
+    let totalUnread = 0;
+    for (const r of results) {
+      const [dashRow, avatarRow, customRow, presRow, peerStats] = await Promise.all([
+        db.prepare('SELECT payload FROM quiz_progress WHERE user_id=?').bind('dashboard:' + r.peer_id).first(),
+        db.prepare('SELECT payload FROM quiz_progress WHERE user_id=?').bind('avatar:' + r.peer_id).first(),
+        db.prepare('SELECT frame FROM study_profile_custom WHERE user_id=?').bind(r.peer_id).first(),
+        db.prepare('SELECT mode, last_seen FROM study_presence WHERE user_id=?').bind(r.peer_id).first(),
+        computeUserStats(db, r.peer_id, witaNow().day),
+      ]);
+      const prof = dashRow ? JSON.parse(dashRow.payload)?.profile : null;
+      if (!prof?.username) continue;
+      const pMode = presRow && v3PresenceModes.has(presRow.mode) ? presRow.mode : 'online';
+      const unread = Number(r.unread || 0);
+      totalUnread += unread;
+      threads.push({
+        username: prof.username,
+        picture: studyPicture(avatarRow ? JSON.parse(avatarRow.payload)?.picture : ''),
+        frame: sanitizeFrameFor(customRow?.frame, peerStats),
+        status: computePresenceStatus(pMode, presRow?.last_seen, now),
+        lastSeen: pMode === 'invisible' ? 0 : Number(presRow?.last_seen || 0),
+        lastBody: r.body,
+        fromSelf: r.sender_id === user,
+        lastAt: r.created_at,
+        unreadCount: unread,
+      });
+    }
+    return quizResponse({ threads, totalUnread });
+  }
+  if (request.method === 'POST') {
+    if (request.headers.get('Origin') !== url.origin) return quizResponse({}, 403);
+    const parsed = await readJsonBody(request, 2048);
+    if (parsed.error) return quizResponse({}, parsed.error);
+    const to = typeof parsed.data?.to === 'string' ? parsed.data.to.trim() : '';
+    const body = typeof parsed.data?.body === 'string' ? parsed.data.body.trim().slice(0, 600) : '';
+    if (!to || !body) return quizResponse({ error: 'invalid_message' }, 400);
+    const peer = await findUidByName(to);
+    if (!peer || peer.uid === user) return quizResponse({ error: 'not_found' }, 404);
+    const now = Date.now();
+    const recent = await db.prepare('SELECT COUNT(*) AS n FROM study_messages WHERE sender_id=? AND created_at>?').bind(user, now - 300000).first();
+    if ((recent?.n || 0) >= 30) return quizResponse({ error: 'rate_limited' }, 429);
+    const tkey = threadKeyFor(user, peer.uid);
+    const res = await db.prepare('INSERT INTO study_messages(thread_key,sender_id,recipient_id,body,created_at) VALUES(?,?,?,?,?)')
+      .bind(tkey, user, peer.uid, body, now).run();
+    await db.prepare(`INSERT INTO study_presence(user_id,mode,last_seen) VALUES(?,'online',?)
+      ON CONFLICT(user_id) DO UPDATE SET last_seen=excluded.last_seen`).bind(user, now).run();
+    return quizResponse({ ok: true, message: { id: res.meta?.last_row_id || now, fromSelf: true, body, createdAt: now, read: false } }, 201);
   }
   return quizResponse({}, 405);
 }
@@ -855,10 +1195,16 @@ async function handleQuizAccount(request, env, url) {
     return account ? studyLeaderboard(request,db,account.user_id,url) : quizResponse({},401);
   if (url.pathname === quizAccountPath + '/profile')
     return account ? studyProfileV3(request,db,account.user_id,url) : quizResponse({},401);
+  if (url.pathname === quizAccountPath + '/presence')
+    return account ? studyPresenceV3(request,db,account.user_id,url) : quizResponse({},401);
+  if (url.pathname === quizAccountPath + '/messages')
+    return account ? studyMessagesV3(request,db,account.user_id,url) : quizResponse({},401);
   if (url.pathname === quizAccountPath + '/focus')
     return account ? studyFocusV3(request,db,account.user_id,url) : quizResponse({},401);
   if (url.pathname === quizAccountPath + '/flashcards' || url.pathname === quizAccountPath + '/flashcards/review')
     return account ? studyFlashcardsV3(request,db,account.user_id,url) : quizResponse({},401);
+  if (url.pathname === quizAccountPath + '/community-cbt' || url.pathname.startsWith(quizAccountPath + '/community-cbt/'))
+    return studyCommunityCbtV3(request,db,account?.user_id||null,url);
   // Google user IDs are hashes. A fixed prefix gives dashboard saves their own
   // revision without changing the quiz schema or accepting a client-supplied key.
   const dashboard = url.searchParams.get('scope') === 'dashboard';

@@ -1,8 +1,9 @@
-// Redirect legacy ?tampilan=blok URLs to clean paths while keeping V4.3 as the main hub.
+// Always boot Ruang Belajar V3 on /ruang-belajar/ (never fall back to legacy V1 hub on query params or hashes).
 if (location.pathname === '/ruang-belajar/' && new URLSearchParams(location.search).get('tampilan') === 'blok') {
   location.replace(location.hash ? `/ruang-belajar/materi/${location.hash}` : '/ruang-belajar/');
-} else if (location.pathname === '/ruang-belajar/' && !location.hash && (!location.search || /^\?calendar=(connected|denied)$/.test(location.search)) && window.self === window.top) {
+} else if (location.pathname === '/ruang-belajar/' && window.self === window.top) {
   import('/study-v3.js').then(module => module.startStudy()).catch(() => {
+    document.documentElement.classList.remove('rb-v3-boot');
     location.replace('/ruang-belajar/materi/');
   });
 } else {

@@ -360,9 +360,13 @@
       if (!['local', 'guest', 'account'].includes(info.mode)) throw new Error();
       accountMode = info.mode;
       if (accountMode === 'account') {
-        accountProgress = info;
+        accountProgress = {
+          ...info,
+          sessions: info.sessions && typeof info.sessions === 'object' ? info.sessions : {},
+          history: Array.isArray(info.history) ? info.history : [],
+        };
         contributions.clear();
-        for (const option of packages) contributions.set(option.value, readXP(info.sessions[option.value]));
+        for (const option of packages) contributions.set(option.value, readXP(accountProgress.sessions[option.value]));
         totalXP = combinedXP();
       }
     } catch {
@@ -1144,8 +1148,9 @@
       ['Arsip ujian (UB 2021–2023)', available.filter(option => option.value.startsWith('ksi-ub-')).reverse()],
       ['Ujian blok', available.filter(option => option.value.startsWith('knp-ub-'))],
       ['Pretest', available.filter(option => option.value.startsWith('knp-pretest-'))],
-      ['Per departemen', available.filter(option => option.value.startsWith('ksi-') && !option.hasAttribute('data-imported') && !option.value.startsWith('ksi-ub-'))],
+      ['Per departemen', available.filter(option => option.value.startsWith('ksi-') && !option.hasAttribute('data-imported') && !option.hasAttribute('data-community') && !option.value.startsWith('ksi-ub-'))],
       ['Paket impor', available.filter(option => option.hasAttribute('data-imported'))],
+      ['Paket Komunitas', available.filter(option => option.hasAttribute('data-community'))],
     ];
     selector.replaceChildren(...groups.flatMap(([label, options]) => {
       if (!label || !options.length) return options;
@@ -1181,7 +1186,7 @@
   }
 
   async function readBank(url, signal) {
-    if (previewId || url.startsWith(cbtApi + '/') || url.startsWith('/api/study-account/packages/')) {
+    if (previewId || url.startsWith(cbtApi + '/') || url.startsWith('/api/study-account/packages/') || url.startsWith('/api/study-account/community-cbt/')) {
       const response = await fetch(url, { signal });
       if (!response.ok) throw new Error('Bank soal gagal dimuat');
       const data = await response.json();
@@ -1224,7 +1229,16 @@
 
   function syncPackageUrl() {
     const selected = el('package').selectedOptions[0];
-    const { label, block } = selected.dataset;
+    const { label, block, community, author, owner } = selected.dataset;
+    const srcBadge = el('package-source');
+    if (srcBadge) {
+      srcBadge.textContent = community ? `Dibuat oleh @${author || 'Medstud'}` : 'Paket Ruang Belajar';
+      srcBadge.classList.toggle('is-community', Boolean(community));
+    }
+    const createBtn = el('create-community');
+    if (createBtn) createBtn.hidden = accountMode !== 'account';
+    const editBtn = el('edit-community');
+    if (editBtn) editBtn.hidden = !(accountMode === 'account' && community && owner === '1');
     const mode = setupForm.elements.mode.value;
     const url = new URL(location.href);
     if (previewId) {
@@ -1394,6 +1408,198 @@
     } catch {
       // Static packages remain usable without the runtime catalog.
     }
+    await loadCommunityPackages();
+  }
+
+  const commApi = '/api/study-account/community-cbt';
+  async function loadCommunityPackages() {
+    try {
+      const r = await fetch(commApi, { cache: 'no-store', signal: AbortSignal.timeout(5000) });
+      if (!r.ok) return;
+      const data = await r.json();
+      for (let i = packages.length - 1; i >= 0; i--) {
+        if (packages[i].hasAttribute('data-community')) packages.splice(i, 1);
+      }
+      for (const pkg of data.packages || []) {
+        if (![...el('block').options].some(o => o.value === pkg.block)) continue;
+        const opt = new Option(`${pkg.title} · ${pkg.count} soal (@${pkg.author || 'Medstud'})`, pkg.id);
+        Object.assign(opt.dataset, {
+          block: pkg.block, bank: commApi + '/' + encodeURIComponent(pkg.id),
+          label: pkg.title, community: '1', author: pkg.author || 'Medstud',
+          owner: pkg.isOwner ? '1' : '', visibility: pkg.visibility || 'public',
+        });
+        packages.push(opt);
+      }
+    } catch {}
+  }
+
+  let commEditId = '';
+  let commDraftQs = [];
+  function renderCommQuestions() {
+    const list = el('comm-list');
+    if (!list) return;
+    list.replaceChildren(...commDraftQs.map((q, idx) => {
+      const card = item('div', '');
+      card.className = 'metpen-comm-q';
+      const head = item('div', '');
+      head.className = 'metpen-comm-q-head';
+      head.append(item('strong', `Soal ${idx + 1}`));
+      if (commDraftQs.length > 1) {
+        const del = item('button', 'Hapus');
+        del.type = 'button';
+        del.className = 'metpen-text-action';
+        del.addEventListener('click', () => { commDraftQs.splice(idx, 1); renderCommQuestions(); });
+        head.append(del);
+      }
+      const qIn = document.createElement('textarea');
+      qIn.rows = 2; qIn.maxLength = 800; qIn.placeholder = 'Tulis pertanyaan soal…'; qIn.value = q.question || '';
+      qIn.addEventListener('input', () => { q.question = qIn.value; });
+      const optsWrap = item('div', '');
+      optsWrap.className = 'metpen-comm-opts';
+      while (q.options.length < 4) q.options.push('');
+      q.options.forEach((optVal, oi) => {
+        const row = item('div', '');
+        row.className = 'metpen-comm-opt';
+        const radio = document.createElement('input');
+        radio.type = 'radio'; radio.name = `comm-cor-${idx}`; radio.checked = q.correct === oi;
+        radio.setAttribute('aria-label', `Kunci jawaban ${letters[oi]}`);
+        radio.addEventListener('change', () => { q.correct = oi; });
+        const inp = document.createElement('input');
+        inp.type = 'text'; inp.maxLength = 300; inp.placeholder = `Opsi ${letters[oi]}`; inp.value = optVal;
+        inp.addEventListener('input', () => { q.options[oi] = inp.value; });
+        row.append(radio, item('span', letters[oi]), inp);
+        optsWrap.append(row);
+      });
+      const expIn = document.createElement('input');
+      expIn.type = 'text'; expIn.maxLength = 1200; expIn.placeholder = 'Pembahasan singkat (opsional)…'; expIn.value = q.explanation || '';
+      expIn.addEventListener('input', () => { q.explanation = expIn.value; });
+      card.append(head, qIn, optsWrap, expIn);
+      return card;
+    }));
+  }
+
+  function wireCommunityEditor() {
+    const dlg = el('community-editor');
+    const createBtn = el('create-community');
+    const editBtn = el('edit-community');
+    if (!dlg || !createBtn || !editBtn) return;
+    let commDeleteArmed = false;
+    const resetDeleteArm = () => {
+      commDeleteArmed = false;
+      el('comm-delete').textContent = 'Hapus paket';
+    };
+    const openEditor = async (pkgId = '') => {
+      commEditId = pkgId;
+      resetDeleteArm();
+      el('comm-status').textContent = '';
+      el('comm-title').textContent = pkgId ? 'Edit paket soal komunitas' : 'Buat paket soal komunitas';
+      el('comm-delete').hidden = !pkgId;
+      el('comm-block').value = el('block').value || 'ksi';
+      el('comm-vis').value = 'public';
+      el('comm-name').value = '';
+      commDraftQs = [{ question: '', options: ['', '', '', ''], correct: 0, explanation: '' }];
+      if (pkgId) {
+        try {
+          const r = await fetch(commApi + '/' + encodeURIComponent(pkgId), { cache: 'no-store' });
+          if (r.ok) {
+            const d = await r.json();
+            el('comm-name').value = d.title || '';
+            el('comm-block').value = d.block || 'ksi';
+            el('comm-vis').value = d.visibility || 'public';
+            commDraftQs = (d.questions || []).map(q => ({ question: q.question, options: [...q.options], correct: q.correct, explanation: q.explanation || '' }));
+          }
+        } catch {}
+      }
+      renderCommQuestions();
+      dlg.showModal();
+    };
+    createBtn.addEventListener('click', () => openEditor(''));
+    editBtn.addEventListener('click', () => openEditor(el('package').value));
+    el('comm-close').addEventListener('click', () => dlg.close());
+    el('comm-add-q').addEventListener('click', () => {
+      if (commDraftQs.length >= 100) return;
+      commDraftQs.push({ question: '', options: ['', '', '', ''], correct: 0, explanation: '' });
+      renderCommQuestions();
+    });
+    el('comm-bulk-add').addEventListener('click', () => {
+      const lines = (el('comm-bulk-text').value || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      let added = 0, skipped = 0;
+      for (const line of lines) {
+        const parts = line.split('|').map(s => s.trim());
+        if (parts.length < 6) { skipped++; continue; }
+        const [question, a, b, c, d, keyRaw, ...rest] = parts;
+        const opts = [a, b, c, d].filter(Boolean);
+        const keyIdx = Math.max(0, Math.min(opts.length - 1, letters.indexOf((keyRaw || 'A').toUpperCase()[0])));
+        if (question && opts.length >= 2) {
+          commDraftQs.push({ question, options: opts, correct: keyIdx, explanation: rest.join(' | ') });
+          added++;
+        } else {
+          skipped++;
+        }
+      }
+      if (added) {
+        commDraftQs = commDraftQs.filter(q => q.question.trim() || q.options.some(o => o.trim()));
+        el('comm-bulk-text').value = '';
+        el('comm-status').textContent = skipped
+          ? `${added} soal ditambahkan · ${skipped} baris dilewati (format kurang dari 6 kolom).`
+          : `${added} soal ditambahkan.`;
+        renderCommQuestions();
+      } else {
+        el('comm-status').textContent = 'Format belum cocok. Gunakan pemisah | minimal 6 kolom.';
+      }
+    });
+    el('comm-delete').addEventListener('click', async () => {
+      if (!commEditId) return;
+      if (!commDeleteArmed) {
+        commDeleteArmed = true;
+        el('comm-delete').textContent = 'Klik lagi untuk hapus permanen';
+        el('comm-status').textContent = 'Paket yang dihapus tidak bisa dikembalikan. Klik sekali lagi untuk konfirmasi.';
+        return;
+      }
+      el('comm-status').textContent = 'Menghapus paket…';
+      try {
+        const r = await fetch(commApi + '/' + encodeURIComponent(commEditId), { method: 'DELETE' });
+        if (!r.ok) throw new Error();
+        resetDeleteArm();
+        dlg.close();
+        await loadCommunityPackages();
+        showPackages();
+        await loadPackage();
+      } catch {
+        resetDeleteArm();
+        el('comm-status').textContent = 'Gagal menghapus paket. Periksa koneksi dan coba lagi.';
+      }
+    });
+    el('comm-form').addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const title = el('comm-name').value.trim();
+      const block = el('comm-block').value;
+      const visibility = el('comm-vis').value;
+      const questions = commDraftQs
+        .map(q => ({ question: q.question.trim(), options: q.options.map(o => o.trim()).filter(Boolean), correct: q.correct, explanation: (q.explanation || '').trim() }))
+        .filter(q => q.question && q.options.length >= 2 && q.correct >= 0 && q.correct < q.options.length);
+      if (!title || !questions.length) {
+        el('comm-status').textContent = 'Isi judul paket dan minimal 1 soal lengkap beserta opsi & kunci.';
+        return;
+      }
+      el('comm-status').textContent = 'Menyimpan…';
+      try {
+        const r = await fetch(commApi, {
+          method: commEditId ? 'PUT' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: commEditId || undefined, title, block, visibility, questions }),
+        });
+        if (!r.ok) throw new Error();
+        const saved = await r.json();
+        dlg.close();
+        await loadCommunityPackages();
+        el('block').value = saved.block;
+        showPackages(saved.id);
+        await loadPackage();
+      } catch {
+        el('comm-status').textContent = 'Gagal menyimpan paket soal. Periksa kembali isianmu.';
+      }
+    });
   }
 
   async function init() {
@@ -1737,6 +1943,7 @@
       observer.observe(toolbar);
       observer.observe(root.querySelector('.metpen-step-bar'));
     }
+    wireCommunityEditor();
     await loadPackage();
     if (accountMode === 'guest' && params.get('masuk') === '1') promptQuizSignIn();
   }
